@@ -5919,255 +5919,58 @@
 
 ---
 
-### [2026-11-24] Progress #121: Compact Typography & Proportions for Radius Analysis Section
-- **Context & Objective**: Scale down font sizes and compact map and button padding in `#secLokasiRadius`.
+... [truncated for diff preview]
+
+
+### [2026-11-25] Progress #172: Downward Convex Arch Frame for Room 05 (Ruang Bersama)
+- **Context & Objective**: Per user request ("pada bagian ini, buat agar frame nya seperti ini" referencing Room 05 screenshot `media_1795573427232_51d17240.jpg` and reference image `media_1795573485502_1419724a.png`), transformed the visual frame of Room 05 into a downward-curved convex bowl/arch frame.
 - **Key Changes Implemented**:
-  - Compacted `#berandaMapVisualCard` map height to 220px, distance chips to 32px height, and category/radius buttons to 28-30px.
-- **Status**: Completed & Verified.
+  - **Downward Convex Arch Frame (`styles.css`)**:
+    - Applied bespoke compound radius `border-radius: 20px 20px 50% 50% / 20px 20px clamp(48px, 14vw, 68px) clamp(48px, 14vw, 68px) !important;` to `#facilityVisualFrame.facility-carousel-frame`.
+    - Added luxury Japandi champagne border (`border: 1.5px solid rgba(229, 211, 175, 0.32)`) and depth elevation shadow (`box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45)`).
+    - Adjusted padding on `#facilityVisualFrame .room-visual-overlay` and bottom offset for `.facility-carousel-indicators` to ensure badge and dots remain comfortably elevated above the curved lower apex.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
 
----
 
-### [2026-11-24] Progress #122: Navbar Layer Stacking (z-index: 99999), Dark Forest Theme & Horizontal Cards
-- **Context & Objective**: Resolve navbar burial under scrolling content, unify navbar colors with Beranda dark green, convert product and facility cards into horizontal swipe layouts, and compact official social links.
+### [2026-11-25] Progress #173: Relocate Cluster Showcase, Duplicate Siteplan & Catalog to Site Plan Tab
+- **Context & Objective**: Per user request ("hapus ini di bagian beranda, tetapi pindahkan ke bagian site plan"), removed the heavy cluster showcase card, duplicate master plan (`#secMasterPlan`), comfort features, and product showcase section from Beranda (`#panelBeranda`) and consolidated them cleanly into the Site Plan tab (`#panelSitePlan`).
 - **Key Changes Implemented**:
-  - Locked `.landing-navbar` and all sub-navbars to `z-index: 99999 !important;`.
-  - Applied Beranda luxury forest green background (`rgba(12, 35, 24, 0.96) !important;`) across all subpage navbars.
-  - Converted `.product-cards-grid` and `.facilities-six-grid` into smooth manual horizontal swipe tracks.
-  - Rebuilt official social links into compact 2-column layout.
-- **Status**: Completed & Verified.
+  - **Uncluttered Beranda (`#panelBeranda` in `index.html`)**:
+    - Removed `#secBerandaUnitShowcase` (`showcaseHeroCard`, `showcase-summary-bar`, `showcase-carousel-wrapper`).
+    - Removed duplicate site plan container `#secMasterPlan` (`berandaSiteplanMapContainer`, `berandaLotInspector`).
+    - Removed `#productShowcaseSection` and `comfort-features-grid`.
+    - Beranda now flows seamlessly from the video hero & location map radius straight into community social media, 6-grid facilities, KPR simulation, and CTA banner.
+  - **Enriched Site Plan Tab (`#panelSitePlan` in `index.html`)**:
+    - Placed `#secBerandaUnitShowcase` directly under the siteplan navbar header to introduce the selected cluster.
+    - Preserved `#pageMasterPlan` as the primary interactive master plan map.
+    - Inserted `#productShowcaseSection` and `comfort-features-grid` (with brochure download) right below `#pageMasterPlan`.
+  - **Bidirectional Cluster Synchronization (`app.js`)**:
+    - Enhanced `switchLandingSiteplan` and `switchBerandaShowcaseCluster` to maintain synchronized active pill states between the siteplan header and showcase card.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
 
 ---
 
-### [2026-11-24] Progress #123: Unit Navbar Header Two-Tier Layout
-- **Context & Objective**: Resolve horizontal collision between "Katalog Unit" and cluster pills on mobile viewports.
+### [2026-11-25] Progress #174: Unit Detail View Hero Media Stage, Spec Counters & Layout Overhaul
+- **Context & Objective**: Per user request ("perbaiki setelan gambar dan layoutnya" referencing screenshot `media_1795573816728_47684e75.jpg`), overhauled the dedicated unit detail view (`#unitDetailView`): resolved hero image cropping and dark green void, fixed room spec counter values (sitting area & kitchen showing 60/63 instead of room count), organized key dimensions into a distinct tag row, redesigned floating vertical thumbnails into a unified frosted glass dock, and eliminated content overlap behind the fixed bottom sticky bar.
 - **Key Changes Implemented**:
-  - Implemented vertical two-tier flex layout: "Katalog Unit" centered on top, 4 cluster pills centered underneath.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #124: Center Align Surat Cinta Navbar Title
-- **Context & Objective**: Center align "Telusuri 11 Tema Keunggulan" in `.surat-navbar-header`.
-- **Key Changes Implemented**:
-  - Added `width: 100% !important; text-align: center !important; margin: 0 auto !important;` to `.surat-nav-title`.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #125: Masterplan Navbar Two-Tier Stack & Flex Ordering
-- **Context & Objective**: Ensure "Masterplan" title is locked on top and cluster pills below on line 2.
-- **Key Changes Implemented**:
-  - Added `order: 1 !important;` to title and `order: 2 !important;` to cluster tabs.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #126: Fasilitas Navbar Two-Tier Stack & Dedicated Ordering
-- **Context & Objective**: Center "Fasilitas" on top and pill slider (Clubhouse, Super App, Hospitality) centered below.
-- **Key Changes Implemented**:
-  - Locked `.fasilitas-nav-title` to `order: 1` and `.fasilitas-subpage-pills` to `order: 2`.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #127: Unify Cluster Card Frame Structure
-- **Context & Objective**: Group cluster name and location subtitle into one frame, with full-width bottom CTA button.
-- **Key Changes Implemented**:
-  - Placed "Nagoya" and "Dekat Clubhouse" inside `.cluster-title-wrap` within `.cluster-card-top`.
-  - Moved `.btn-cluster-explore` to bottom of card with full width.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #128: Extend Cluster Cards Auto-Layout to Full Viewport Margins
-- **Context & Objective**: Per user request ("buat jadi auto layout sampai ke margin"), extend `.cluster-triptych-grid` to viewport bleed margins and stretch internal card elements edge-to-edge.
-- **Key Changes Implemented**:
-  - **Bleed Margins Auto-Layout (`styles.css`)**:
-    - Applied negative bleed margin `margin-left: -12px !important; margin-right: -12px !important; padding-left: 12px !important; padding-right: 12px !important;` to `.cluster-triptych-grid` for edge-to-edge mobile swipe.
-    - Set `.cluster-triptych-card` to `flex: 0 0 78% !important; max-width: 290px !important; min-width: 235px !important; scroll-snap-align: start;`.
-  - **Edge-to-Edge Internal Auto-Layout (`styles.css`)**:
-    - Configured `.cluster-card-body` with `display: flex; flex-direction: column; justify-content: space-between; gap: 12px; width: 100%; box-sizing: border-box;`.
-    - Button `.btn-cluster-explore` stretches 100% across card margin-to-margin (`align-self: stretch !important;`).
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #129: Stretch Subpage Navbar Pill Tabs Auto-Layout Edge-to-Edge to Margins
-- **Context & Objective**: Per user screenshot (`media_1795491649093_59a6a5c3.png`) and request ("buat jadi auto layout sampai ke margin"), expand the segmented pill tabs in the navbar (Fasilitas, Unit, and Masterplan) so that the pill container stretches all the way to the header margins with equal proportional auto-layout tab distribution.
-- **Key Changes Implemented**:
-  - **Container Fill Auto-Layout (`styles.css`)**:
-    - Configured `.fasilitas-subpage-pills`, `#unitClusterTabs`, and `#siteplanClusterTabs` with `width: 100% !important; max-width: 100% !important; align-self: stretch !important; justify-content: space-between !important; margin: 0 !important;` to span from left to right padding margin.
-  - **Equal Proportional Tab Distribution (`styles.css`)**:
-    - Set `.f-sub-pill` and `.fasilitas-sub-pill` to `flex: 1 1 0 !important; min-width: 0 !important; height: 28px !important; text-align: center !important; justify-content: center !important;`.
-    - Maintained active tab solid white pill state (`background: #ffffff; color: #11332a; font-weight: 700;`) and soft ivory inactive state (`color: rgba(245, 242, 235, 0.85)`).
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #130: Fix Door Closing Transition Glitch (Ruang Kunci Flash)
-- **Context & Objective**: Resolve issue where Room 07 ("Ruang Kunci") briefly reappeared after the door-closing animation before transitioning to the Landing Page.
-- **Root Cause**:
-  - In `finishTourAndExit()`, `closingOverlay.style.opacity = '0'` was called 550ms before hiding `mainTour` and displaying `landingPage`. As the closing overlay faded to transparent, Room 07 directly behind it became visible for 550ms before suddenly snapping to Beranda.
-- **Key Changes Implemented (`app.js`)**:
-  - Restructured transition sequence in `finishTourAndExit()`:
-    1. At 2600ms, while `doorClosingOverlay` is still 100% opaque, immediately set `mainTour.style.display = 'none'`, `tourHeader.style.display = 'none'`, and mount/show `landingPage.style.display = 'flex'`.
-    2. Then smoothly fade out `closingOverlay.style.opacity = '0'` over 600ms directly revealing the Landing Page without exposing the previous room.
-    3. Remove overlay from flow on complete (`closingOverlay.style.display = 'none'`).
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #131: Harmonize Siteplan Metrics Card (Equal Columns & Symmetrical Layout)
-- **Context & Objective**: Per user screenshot (`media_1795497006067_8c5d02b3.png`), resolve awkward multi-line text wrapping ("SARANA & FASILITAS" and "RTH KAWASAN"), uneven column widths, and misaligned vertical dividers in the site plan metrics card.
-- **Key Changes Implemented**:
-  - **Single-Line Label Nomenclature (`index.html`)**:
-    - Simplified and standardized labels to concise single-line architectural terms: `Kavling`, `Prasarana`, `Fasilitas`, and `RTH`.
-  - **Symmetrical 4-Column Auto-Layout & Centering (`styles.css`)**:
-    - Replaced asymmetrical columns (`0.85fr 1.05fr 1.25fr 0.95fr`) with equal `repeat(4, 1fr) !important;`.
-    - Centered content horizontally and vertically (`align-items: center; justify-content: center; text-align: center;`) with `white-space: nowrap;`.
-    - Uniform divider lines (`border-right: 1px solid #eae4d8;`) now segment the card into 4 perfectly balanced quadrants with zero blank trailing space.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #132: Fix Invisible Secondary Button in Penutup & Fasilitas Footer Cards
-- **Context & Objective**: Per user screenshot (`media_1795497181783_5c8a1b14.png`), resolve blank white button bug next to "Amankan Unit Anda" in the "PENUTUP" card.
-- **Root Cause**:
-  - `.btn-secondary-link` had been included in the master button override setting text color to `#ffffff !important;`, while the local container rule `.f-cta-btns-row .btn-secondary-link` set background to `#ffffff !important;`, causing white-on-white invisible text.
-- **Key Changes Implemented**:
-  - **Secondary Outline Button System (`styles.css`)**:
-    - Removed `.btn-secondary-link` from master dark button override.
-    - Explicitly styled `.btn-secondary-link` and `.f-cta-btns-row .btn-secondary-link` as high-contrast outline buttons: `background: #ffffff !important; border: 1.5px solid #11332a !important; color: #11332a !important; font-weight: 600 !important;`.
-    - Configured child spans, strong tags, and SVGs to inherit `#11332a` dark forest green.
-    - Added subtle hover lift and tint (`background: #f0f7f3 !important; transform: translateY(-1px);`).
-  - **Icon Integration (`index.html`)**:
-    - Integrated clean WhatsApp and calculator SVG icons into secondary CTA buttons across all Fasilitas subpages.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #133: Compact Typography Scaling for Ruang Peta & Radius Analysis
-- **Context & Objective**: Per user request ("buat agar lebih kecil tulisannya") for `#secLokasiRadius`, scale down oversized headlines, category labels, distance chips, and controls into a compact, refined typographic hierarchy.
-- **Key Changes Implemented (`styles.css`)**:
-  - **Radius Analysis Card Header**: Scaled `.analysis-facilities-headline` down from 16.5px to 13.5px; `.analysis-label-eyebrow` from 11px to 9.5px; `.analysis-active-badge` from 11.5px to 10px.
-  - **Interactive Facility Categories**: Scaled `.analysis-cat-btn` from 12px / 40px height to 10.5px / 32px height with tighter padding (`6px 9px`), 13px SVG icons, and 9.5px count pills.
-  - **Radius & Cluster Filter Buttons**: Scaled `.analysis-radius-btn` and `.analysis-cluster-btn` from 13px / 38px height to 11px / 32px height (`gap: 6px`).
-  - **Section Headings & Chips**: Scoped `#secLokasiRadius .section-card-title` to 15-17px, subtitle to 11px, `.dist-chip` to 10-10.5px with 4px vertical padding, and action buttons to 10.5px.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #134: Harmonize Siteplan Top Specs Box (Single-Line 2x2 Grid)
-- **Context & Objective**: Per user screenshot (`media_1795497479723_2ec19873.png`), resolve awkward multi-line text wrapping on "Sarana & Clubhouse" and its metric value "254,25 m²", which resulted in ragged row heights and baseline misalignment compared to neighboring metrics.
-- **Key Changes Implemented**:
-  - **Single-Line Label Alignment (`index.html`)**:
-    - Replaced elongated label `Sarana & Clubhouse` with concise standard architectural term `Fasilitas` in `.siteplan-top-specs-box` across both Beranda (`#secMasterPlan`) and Masterplan subpage (`#pageMasterPlan`).
-    - Standardized all 4 metric items (`Kavling`, `Prasarana`, `Fasilitas`, `RTH`) to balanced single-line representations.
-  - **Symmetrical 2x2 Grid Styling (`styles.css`)**:
-    - Enhanced `.siteplan-top-specs-box` and `.sync-masterplan-card .siteplan-top-specs-box` with `display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 14px;` and clean white container framing (`background: #ffffff; border: 1px solid #e8e2d5; border-radius: 12px; padding: 10px 14px;`).
-    - Enforced `white-space: nowrap !important;` on both label spans and value strong elements within `.sp-spec-item` to prevent line wrapping on narrow viewports.
-    - Balanced spacing (`margin-left: 6px; font-size: 11px;`) ensuring crisp alignment and uniform vertical heights across both rows.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #135: Eliminate Text Truncation in Showcase Summary Bar (Symmetrical 3x2 Grid)
-- **Context & Objective**: Per user screenshot (`media_1795505959963_b55a355d.png`), resolve truncated ellipses (`UNIT TER...`, `KAMAR T...`, `Lihat Sem...`) caused by unbalanced column widths (`0.95fr 1.15fr 1.25fr`), oversized icon boxes (28x28px), and elongated text strings.
-- **Key Changes Implemented**:
-  - **Symmetrical 3-Column Auto-Layout (`styles.css`)**:
-    - Replaced uneven column ratios with balanced `repeat(3, 1fr) !important;` (`repeat(6, 1fr)` on desktop).
-    - Reduced padding from `12px 14px` to `10px 10px` and column gap to `6px`, expanding available inline space per cell by ~15-20px.
-    - Optimized icon badges from 28x28px to 24x24px with 13px SVG icons and tighter `gap: 5px`, recovering critical horizontal width for textual contents.
-    - Adjusted typography (`strong` at 10.5px, `span` at 8px with `letter-spacing: 0.01em`) so full words render cleanly without overflowing or truncation.
-  - **Concise Architectural Nomenclature (`index.html`, `app.js`)**:
-    - Updated availability label from verbose `14` / `UNIT TERSEDIA` to clear `14 Unit` / `TERSEDIA`.
-    - Compacted CTA action cell from `Lihat Semua 15` / `KATALOG UNIT` to punchy `Lihat Semua` / `KATALOG UNIT`.
-    - Synchronized dynamic cluster updater in `switchBerandaShowcaseCluster()` (`app.js`) to render `${data.avail} Unit` and `Lihat Semua` across all clusters (Nagoya, Tokyo, Osaka).
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #136: Refine Specification Micro-Card Geometry & Non-Truncating Typography
-- **Context & Objective**: Per user request ("perbaiki layout ini") referencing `media_1795505959963_b55a355d.png`, eliminate horizontal starvation and remove `text-overflow: ellipsis` truncation completely across all 6 spec cells.
-- **Key Changes Implemented**:
-  - **Refined Geometry & Space Reclamation (`styles.css`)**:
-    - Optimized icon badge from 24px down to 22×22px (SVG 12px) with compact `gap: 4px` and tightened container padding (`10px 8px`, `column-gap: 4px`), reclaiming +30px of usable inline width.
-    - Set metric typography to `10px` bold (`strong`) and caption labels to `7.5px` uppercase (`span`, letter-spacing 0.02em).
-    - Removed `overflow: hidden; text-overflow: ellipsis;` to ensure full un-clipped text presentation.
-  - **Balanced Metric Labels (`index.html`, `app.js`)**:
-    - Standardized bedroom and bathroom stats to standard real estate notation: `3-4 KT` / `K. TIDUR` and `2-3 KM` / `K. MANDI`.
-    - Standardized catalog CTA action tile to `Semua Unit` / `KATALOG`.
-    - Synchronized `switchBerandaShowcaseCluster()` (`app.js`) to format `${data.beds} KT`, `${data.baths} KM`, and `Semua Unit` dynamically.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #137: Restore Natural Screen Margins on Horizontal Product & Facility Carousels
-- **Context & Objective**: Per user request ("kenapa tidak ada margin nya") referencing `media_1795506387791_7fc7cd27.jpg`, resolve issue where horizontal swipe product cards (`.product-card-item`) were flush against the screen bezel (0px left margin) without proper breathing room.
-- **Root Cause**:
-  - `.product-cards-grid`, `.facilities-six-grid`, and `.cluster-triptych-grid` had negative horizontal margins (`margin-left: -12px !important; margin-right: -12px !important;`). This cancelled out the parent container's 12px padding and, combined with `scroll-snap-type: x mandatory`, forced cards to snap flush against the physical left screen bezel.
-- **Key Changes Implemented (`styles.css`)**:
-  - **Removed Negative Margins & Restored Inset (`styles.css`)**:
-    - Removed `margin-left: -12px; margin-right: -12px;` across `.product-cards-grid`, `.facilities-six-grid`, and `.cluster-triptych-grid`.
-    - Set `margin: 0 !important;` and balanced internal padding (`padding: 4px 2px 14px 2px !important;`).
-    - Cards now inherit the natural 12-14px screen margin of `.landing-content-scroll`, aligning perfectly with the section headers above ("KATALOG PRODUK UTAMA", "Pilihan Tipe Produk Hunian") while allowing subsequent cards to peek smoothly on the right edge.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #138: Global Luxury Real Estate UI & Design Elevation
-- **Context & Objective**: Per user request ("buat seluruh halaman tanpilannya menjadi lebih mewah"), comprehensively elevate the visual aesthetics of the application to align with bespoke high-end real estate standards (Anti-Slop Craftsmanship).
-- **Key Changes Implemented (`styles.css`)**:
-  - **Refined Architectural Cards & Elevation (`.landing-section-card`, `.sync-masterplan-card`)**:
-    - Increased corner radius to graceful 16px and applied champagne hairline border (`border: 1px solid rgba(226, 219, 205, 0.9);`).
-    - Upgraded elevation shadows to luxury dual-layer ambient lighting (`0 1px 3px rgba(17, 51, 42, 0.02), 0 8px 24px rgba(17, 51, 42, 0.045);`).
-    - Rebalanced padding to `14px 16px` with `gap: 12px`.
-  - **Majestic Typography & Metallic Gold Eyebrow Badges (`.section-tag-gold`, `.section-card-title`)**:
-    - Redesigned `.section-tag-gold` as an exquisite champagne micro-pill badge with subtle gold gradient backing (`linear-gradient(135deg, rgba(253, 248, 237, 0.95), rgba(247, 241, 227, 0.85))`) and hairline border (`rgba(197, 160, 89, 0.35)`).
-    - Elevated `.section-card-title` to 18px Cormorant Garamond in signature royal forest green (`#11332a`), with soft slate-forest body subtext (`#55665d`).
-  - **Master Button & Badge Upgrade (`.btn-primary-forest`, `.product-card-item`)**:
-    - Enhanced master button system with rounded 12px corners, champagne hairline border (`rgba(229, 211, 175, 0.28)`), and dual-layer ambient glow with subtle inner sheen.
-    - Harmonized status badges (`.badge-ready`, `.badge-exclusive`, `.kavling-label`, `.kavling-status-badge`) with brand tokens (forest sage and warm champagne gold), removing generic bootstrap/material colors.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #139: Reposition "Semua Unit Katalog" Underneath Specification Grid
-- **Context & Objective**: Per user request ("buat agar tulisan semua unit katalog beradda di bawah tulisan lainnya") referencing `media_1795507072666_e36a1b23.png`, move the catalog CTA button ("Semua Unit / KATALOG") from sitting inline inside the specification row next to bathroom count to its own dedicated full-width strip underneath all 5 unit specifications.
-- **Key Changes Implemented**:
-  - **Structural Separation (`index.html`)**:
-    - Created `.showcase-stats-grid` wrapping the 5 primary property specifications (`14 Unit / TERSEDIA`, `60 / 80 m² / LB MULAI`, `63–99 m² / LT MULAI`, `3-4 KT / K. TIDUR`, `2-3 KM / K. MANDI`).
-    - Positioned `.showcase-action-cell` outside and beneath `.showcase-stats-grid` within `.showcase-summary-bar`.
-  - **Dedicated Bottom Action Strip Styling (`styles.css`)**:
-    - Converted `.showcase-summary-bar` to flex column container with balanced gap and padding (`10px 10px 8px 10px`).
-    - Styled `.showcase-stats-grid` as responsive 3-column (mobile) / 5-column (desktop) grid, giving the 5 specifications ample space without squeezing.
-    - Styled `.showcase-action-cell` as full-width interactive action banner at the bottom with warm cream background (`#faf6ee`), hairline divider (`#f0eae1`), rounded 9px corners, golden arrow badge, and distinct `Semua Unit` with micro-tag `KATALOG UNIT`.
-- **Status**: Completed & Verified.
-
-
----
-
-### [2026-11-24] Progress #140: Fix Social Media Link Pills Layout Overflow and Truncation
-- **Context & Objective**: Per user request ("biat agar ga error") referencing `media_1795507794739_3fe12bf4.png`, resolve layout defect where the TikTok, Facebook, and YouTube social pills suffered from column blowout, rigid fixed heights, clipping, and text wrapping collisions.
-- **Key Changes Implemented**:
-  - **Overflow-Proof Grid Geometry (`styles.css`)**:
-    - Changed `.social-links-grid` column definition to `grid-template-columns: repeat(2, minmax(0, 1fr)) !important;` with `width: 100% !important; box-sizing: border-box !important;`, preventing column blowout beyond the container.
-    - Replaced fixed rigid `height: 32px !important` with flexible `min-height: 40px !important` and balanced padding (`6px 10px`), `min-width: 0 !important`, and `gap: 6px !important`.
-  - **Typography & Handle Balancing (`styles.css`, `index.html`)**:
-    - Standardized YouTube handle from verbose `The Park Townhouse Official` to consistent standard handle `@theparktownhouse` matching TikTok and Instagram.
-    - Applied `overflow: hidden; text-overflow: ellipsis; white-space: nowrap;` on `.social-name` and `.social-handle` to guarantee zero border collisions or horizontal leaks across small screens.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-24] Progress #141: Enrich Landing Sections with Luxury Architectural Visual Vignettes
-- **Context & Objective**: Per user request to elevate visual luxury and incorporate rich photography across sections, added authentic architectural vignette banners, refined typography, and elevated card styling.
-- **Key Changes Implemented**:
-  - **Cinematic Visual Vignette Banners (index.html)**:
-    - Fasilitas & Keamanan Kawasan: Added comfort-vignette-banner featuring entrance gate render (assets/drive/gate.png) with MAIN GATE & BOULEVARD champagne badge.
-    - 11 Pilar Keunggulan: Added comfort-vignette-banner featuring Japandi facade perspective (assets/drive/housee.jpeg) with JAPANDI ARCHITECTURAL EXCELLENCE badge.
-    - Kata Mereka (Testimoni): Added comfort-vignette-banner showcasing elegant living room interior (assets/drive/dalam-9.png) with WARM LIVING EXPERIENCE badge.
-  - **Luxury Styling & Micro-Interactions (styles.css)**:
-    - Styled .comfort-vignette-banner with 12px corners, champagne hairline border, ambient elevation, and smooth 1.04x hover zoom.
-    - Enhanced hover states across .comfort-feature-card and .testimonial-item with subtle lift, warm gold stars (#dfb96d), and champagne borders.
-- **Status**: Completed & Verified.
+  - **Full-Bleed Hero Media Stage (`styles.css`)**:
+    - Removed legacy duplicate rules where `.unit-detail-media-wrap` was clamped to `height: 220px`, which previously exposed an empty `#111e17` void below the photo.
+    - Set `.unit-detail-hero-stage` to `width: 100%; height: clamp(340px, 46vh, 420px); background: #0d1a14; position: relative; overflow: hidden;`.
+    - Set `.unit-detail-media-wrap` to `position: absolute; inset: 0; width: 100%; height: 100%;` with `.unit-detail-hero-img` set to `width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;`.
+    - Calibrated arch dome sheet (`.unit-detail-dome-sheet`) to overlap the bottom of the photo (`margin-top: -48px`) with `border-top-left-radius: 50% 55px; border-top-right-radius: 50% 55px;`, creating a seamless luxury arch transition directly over the photo without dark gaps.
+  - **Frosted Glass Floating Thumbnail Dock (`styles.css`)**:
+    - Restyled `.unit-detail-gallery-strip.vertical-strip` with `background: rgba(10, 20, 15, 0.45); backdrop-filter: blur(10px); padding: 4px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);`.
+    - Styled 42x42px interactive thumbnail cards with gold accent borders on active selection (`#dfb96d`) and smooth scaling.
+  - **Corrected Room Spec Badges & Key Dimension Tags (`index.html` & `app.js`)**:
+    - Disentangled building/land area (LB & LT) from room counters:
+      - Bedroom: `detailBedsVal` (`3`).
+      - Bathroom: `detailBathsVal` (`2`).
+      - Sitting Area: `detailLivingVal` (`1` instead of `60`).
+      - Kitchen: `detailKitchenVal` (`1` instead of `63`).
+    - Added high-density key specs pill row (`.detail-key-specs-tags`) displaying `<strong id="detailLbVal">60</strong> m² LB`, `<strong id="detailLtVal">63</strong> m² LT`, `2 Lantai`, and `SHM Siap Balik Nama`.
+    - Updated `openUnitDetail()` in `app.js` to correctly bind both room counts and dimension tags.
+  - **Scroll Padding Clearance for Fixed Sticky Bar (`styles.css`)**:
+    - Increased `.unit-detail-dome-sheet` and `.unit-detail-page-container` bottom clearance to `padding-bottom: calc(115px + env(safe-area-inset-bottom, 24px)) !important;`.
+    - Enforced fixed sticky bar container styling with frosted glass backdrop blur (`background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px)`), guaranteeing that the bottom-most content ("Carport Teduh & Row Jalan Lebar", calculator breakdown, disclaimer) is never clipped or obscured when scrolling.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

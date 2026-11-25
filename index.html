@@ -116,16 +116,7 @@
              ROOM 01 · PINTU DEPAN
              ============================================================ -->
         <section class="room-section is-active" id="room-1" data-room="1" data-transition="arch">
-          <div class="hero-arch-card stagger-item" data-delay="120">
-            <img src="assets/drive/dalam-6.png" alt="Interior Ruangan The Park Townhouse" class="hero-arch-img"
-              id="heroArchImg" />
-            <div class="hero-arch-gradient"></div>
-            <canvas class="hero-spark-overlay" id="heroSparkCanvas"></canvas>
-            <div class="hero-pill-badge">Selangkah lebih dekat.</div>
-            <div class="hero-caption-note">Ilustrasi suasana</div>
-          </div>
-
-          <div class="room-progress-row stagger-item" data-delay="260">
+          <div class="room-progress-row stagger-item" data-delay="80">
             <span class="room-step-label">01 / 07 · PINTU DEPAN</span>
             <div class="step-dots" aria-label="Progres 7 ruang">
               <button class="step-dot is-active" onclick="goToRoom(1)" aria-label="Ruang 1"></button>
@@ -138,21 +129,27 @@
             </div>
           </div>
 
-          <h1 class="room-title stagger-item" data-delay="380">
-            Ada rumah.<br />
-            Ada rasa pulang.
-          </h1>
-
-          <p class="hero-subcopy stagger-item" data-delay="500">
-            Bukan sekadar bangunan dua lantai.<br />
-            Ini tempat di mana lelah Anda luruh saat gerbang terbuka.
-          </p>
-
-          <div class="stagger-item" data-delay="620">
-            <button class="btn-primary-forest" onclick="goToRoom(2)" type="button">
-              <span>Mulai perjalanan pulang</span>
-            </button>
+          <div class="room-visual-frame is-arch is-hero-tall mirror-frame stagger-item" id="pintuDepanFrame" data-delay="180">
+            <img src="assets/drive/house.jpeg" alt="The Park Townhouse Tampak Depan" class="room-visual-img" id="heroArchImg" />
+            <div class="mirror-sheen"></div>
+            <canvas class="hero-spark-overlay" id="heroSparkCanvas"></canvas>
+            <div class="room-visual-overlay">
+              <span class="room-visual-tag">Selangkah lebih dekat.</span>
+              <span class="room-visual-sub">Ilustrasi suasana</span>
+            </div>
           </div>
+
+          <div class="room-card compact-card stagger-item" data-delay="280">
+            <h1 class="room-title">
+              Ada rumah. Ada rasa pulang.
+            </h1>
+
+            <p class="hero-subcopy">
+              Bukan sekadar bangunan dua lantai. Ini tempat di mana lelah Anda luruh saat gerbang terbuka.
+            </p>
+          </div>
+
+          <!-- Tombol Mulai dipindahkan ke .room-bottom-bar -->
         </section>
 
         <!-- ============================================================
@@ -234,12 +231,7 @@
               </div>
             </div>
 
-            <div class="room-nav-actions">
-              <button class="btn-back-outline" onclick="goToRoom(1)" type="button" aria-label="Kembali">&lt;</button>
-              <button class="btn-primary-forest" onclick="goToRoom(3)" type="button">
-                <span>Telusuri Jalan Pulangnya</span>
-              </button>
-            </div>
+            <!-- Navigasi dipindahkan ke .room-bottom-bar -->
           </div>
         </section>
 
@@ -358,12 +350,7 @@
             </div>
 
             <p class="next-door-prompt">"Sekarang lihat rumah yang menunggu di ujung perjalanan itu."</p>
-            <div class="room-nav-actions">
-              <button class="btn-back-outline" onclick="goToRoom(2)" type="button" aria-label="Kembali">&lt;</button>
-              <button class="btn-primary-forest" onclick="goToRoom(4)" type="button">
-                <span>Masuk ke Dalam Rumah</span>
-              </button>
-            </div>
+            <!-- Navigasi dipindahkan ke .room-bottom-bar -->
           </div>
         </section>
 
@@ -408,8 +395,7 @@
               </div>
             </div>
             <div class="panorama-badge-pill">
-              <span class="p-360-icon">360°</span>
-              <span id="panoAngleBadge">Sudut Pandang 0°</span>
+              <span id="panoAngleBadge">Sudut pandang 360 derajat</span>
             </div>
             <div class="panorama-drag-hint">
               <span class="drag-hand-icon">
@@ -465,240 +451,8 @@
             </div>
           </div>
 
-          <!-- KUSTOMISASI DENAH & TATA RUANG (Image 2) -->
-          <div class="room-card compact-card customizer-card stagger-item" data-delay="300" id="customizerCard">
-            <div class="customizer-header">
-              <div class="customizer-title-wrap">
-                <span class="customizer-eyebrow">ARSITEKTUR FLEKSIBEL</span>
-                <h3 class="customizer-title">Kustomisasi Tata Ruang &amp; Denah</h3>
-              </div>
-              <div class="facade-locked-pill">
-                <span class="lock-icon">
-                  <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                  </svg>
-                </span>
-                <span>Fasad Luar Tetap</span>
-              </div>
-            </div>
-
-            <div class="facade-policy-box">
-              <p>
-                <strong>Ketentuan Fasad:</strong> Fasad eksterior 2 lantai Modern Japandi dirancang permanen untuk
-                keselarasan kawasan cluster (tidak dapat diubah). Namun, <strong>seluruh sekat, nama ruangan, dan fungsi
-                  interior 100% bebas Anda kustomisasi</strong> sesuai gaya hidup keluarga.
-              </p>
-            </div>
-
-            <!-- Floor Plan Tabs -->
-            <div class="denah-type-selector">
-              <button class="denah-type-btn is-active" id="denahType60" onclick="selectDenahType('60', this)"
-                type="button">Tipe 60 (LB 75 m²)</button>
-              <button class="denah-type-btn" id="denahType80" onclick="selectDenahType('80', this)" type="button">Tipe
-                80 (LB 80 m²)</button>
-              <button class="denah-type-btn" id="denahType110" onclick="selectDenahType('110', this)" type="button">Tipe
-                110 (LB 110 m²)</button>
-            </div>
-
-            <!-- Denah Visual Frame -->
-            <div class="floorplan-visual-wrap">
-              <img src="assets/drive/denah-tipe60.jpg" alt="Denah Arsitektural Lantai 1 dan Lantai 2"
-                class="floorplan-img" id="floorplanImg" />
-              <div class="floorplan-badge-floating">
-                <span id="floorplanBadgeTitle">Denah Tipe 60 / LB 75</span>
-                <span class="sub-badge">Skala Presisi</span>
-              </div>
-            </div>
-
-            <!-- Room Renaming & Function Customizer -->
-            <div class="room-custom-fields-group">
-              <div class="custom-fields-header">
-                <span class="filter-group-label">KUSTOMISASI NAMA &amp; FUNGSI RUANGAN</span>
-                <span class="custom-fields-hint">Ketik untuk mengubah nama ruangan</span>
-              </div>
-
-              <div class="room-inputs-list">
-                <div class="room-input-row" id="roomInputRow1">
-                  <label class="room-input-label" for="roomName1">
-                    <span id="roomLabel1">Ruangan 01 (Lt. 1)</span>
-                    <small id="roomSub1">Default: Kamar 1 (2,5 x 2m)</small>
-                  </label>
-                  <input class="room-input-field" type="text" id="roomName1" value="Kamar Tidur Utama"
-                    placeholder="Nama ruangan kustom Anda..." />
-                  <div class="room-preset-chips">
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomName1', 'Master Suite &amp; Wardrobe')">Master Suite</button>
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomName1', 'Kamar Orang Tua / Lansia')">Kamar Orang Tua</button>
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomName1', 'Ruang Kerja Privat')">Ruang Kerja</button>
-                  </div>
-                </div>
-
-                <div class="room-input-row" id="roomInputRow2">
-                  <label class="room-input-label" for="roomName2">
-                    <span id="roomLabel2">Ruangan 02 (Lt. 2)</span>
-                    <small id="roomSub2">Default: Kamar 2 (3 x 2,6m)</small>
-                  </label>
-                  <input class="room-input-field" type="text" id="roomName2" value="Kamar Tidur Anak 1"
-                    placeholder="Nama ruangan kustom Anda..." />
-                  <div class="room-preset-chips">
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomName2', 'Kamar Anak Montessori')">Kamar Anak</button>
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomName2', 'Studio Kreatif &amp; Library')">Studio / Library</button>
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomName2', 'Walk-in Dressing Room')">Dressing Room</button>
-                  </div>
-                </div>
-
-                <div class="room-input-row" id="roomInputRow3">
-                  <label class="room-input-label" for="roomName3">
-                    <span id="roomLabel3">Ruangan 03 (Lt. 2)</span>
-                    <small id="roomSub3">Default: Kamar 3 (2 x 3,5m)</small>
-                  </label>
-                  <input class="room-input-field" type="text" id="roomName3" value="Kamar Tamu / Studio"
-                    placeholder="Nama ruangan kustom Anda..." />
-                  <div class="room-preset-chips">
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomName3', 'Kamar Tidur Tamu')">Kamar Tamu</button>
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomName3', 'Gym &amp; Yoga Sanctuary')">Gym &amp; Yoga</button>
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomName3', 'Mushola / Ruang Doa')">Mushola</button>
-                  </div>
-                </div>
-
-                <div class="room-input-row is-hidden" id="roomInputRow4" style="display: none;">
-                  <label class="room-input-label" for="roomName4">
-                    <span id="roomLabel4">Ruangan 04 (Lt. 2)</span>
-                    <small id="roomSub4">Default: Kamar 4 (2,5 x 2,4m)</small>
-                  </label>
-                  <input class="room-input-field" type="text" id="roomName4" value="Kamar Anak 2"
-                    placeholder="Nama ruangan kustom Anda..." />
-                  <div class="room-preset-chips">
-                    <button class="preset-chip" type="button" onclick="setRoomPreset('roomName4', 'Kamar Anak 2')">Kamar
-                      Anak 2</button>
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomName4', 'Home Cinema / Gaming')">Home Cinema</button>
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomName4', 'Walk-in Closet')">Walk-in Closet</button>
-                  </div>
-                </div>
-
-                <div class="room-input-row" id="roomInputRowGarden">
-                  <label class="room-input-label" for="roomNameGarden">
-                    <span id="roomLabelGarden">Ruang Terbuka (Lt. 1)</span>
-                    <small id="roomSubGarden">Default: Taman Belakang (3,5 x 1m)</small>
-                  </label>
-                  <input class="room-input-field" type="text" id="roomNameGarden" value="Taman Kering Zen &amp; BBQ"
-                    placeholder="Nama area terbuka kustom Anda..." />
-                  <div class="room-preset-chips">
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomNameGarden', 'Zen Dry Garden')">Zen Garden</button>
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomNameGarden', 'Laundry &amp; Drying Area')">Laundry Area</button>
-                    <button class="preset-chip" type="button"
-                      onclick="setRoomPreset('roomNameGarden', 'Mini Courtyard Koi')">Kolam Koi</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Ringkasan Denah & Standar Fasilitas -->
-            <div class="denah-summary-box">
-              <span class="filter-group-label">RINGKASAN STANDAR DENAH</span>
-              <div class="denah-spec-list">
-                <div class="denah-spec-row"><span>Luas Tanah</span><strong id="denahLotText">63 m²</strong></div>
-                <div class="denah-spec-row"><span>Luas Bangunan</span><strong id="denahBuildingText">75 m²</strong>
-                </div>
-                <div class="denah-spec-row"><span>Lantai</span><strong>2 Lantai</strong></div>
-                <div class="denah-spec-row"><span>Kamar Tidur</span><strong id="denahBedsText">3 Kamar</strong></div>
-                <div class="denah-spec-row"><span>Kamar Mandi</span><strong>2 Dilengkapi Shower &amp; Hairdryer
-                    Ready</strong></div>
-                <div class="denah-spec-row"><span>Carport / Garasi</span><strong>1-2 Mobil (One Gate
-                    Protection)</strong></div>
-              </div>
-              <ul class="denah-bullets-list">
-                <li>1 Pohon Tabebuya berbunga di tiap halaman unit</li>
-                <li>1 Unit sumur resapan air hujan mandiri</li>
-                <li>Pintu utama solid engineered wood dengan smart door lock RFID</li>
-              </ul>
-            </div>
-
-            <!-- Item Tambahan / Add-ons -->
-            <div class="addons-section">
-              <span class="filter-group-label">OPSI ITEM TAMBAHAN</span>
-              <div class="addons-grid">
-                <label class="addon-item">
-                  <div class="addon-main">
-                    <input type="checkbox" id="addonIsland" onchange="updateCustomizerTotal()" />
-                    <span class="addon-name">Kitchen Island &amp; Granit Table</span>
-                  </div>
-                  <span class="addon-price">+Rp 15 Juta</span>
-                </label>
-                <label class="addon-item">
-                  <div class="addon-main">
-                    <input type="checkbox" id="addonSmart" onchange="updateCustomizerTotal()" />
-                    <span class="addon-name">Smart Home Automation Hub</span>
-                  </div>
-                  <span class="addon-price">+Rp 10 Juta</span>
-                </label>
-                <label class="addon-item">
-                  <div class="addon-main">
-                    <input type="checkbox" id="addonBathtub" onchange="updateCustomizerTotal()" />
-                    <span class="addon-name">Freestanding Bathtub Master Bath</span>
-                  </div>
-                  <span class="addon-price">+Rp 12 Juta</span>
-                </label>
-                <label class="addon-item">
-                  <div class="addon-main">
-                    <input type="checkbox" id="addonSolar" onchange="updateCustomizerTotal()" />
-                    <span class="addon-name">Solar Guard Canopy Carport</span>
-                  </div>
-                  <span class="addon-price">+Rp 8 Juta</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- Tombol Simpan Kustomisasi -->
-            <div class="customizer-actions">
-              <button class="btn-primary-forest btn-save-custom" id="btnSaveCustom" onclick="saveRoomCustomization()"
-                type="button">
-                <span>Simpan Desain Ruangan</span>
-              </button>
-              <div class="custom-success-banner" id="customSuccessBanner" aria-live="polite">
-                <span>Desain ruangan tersimpan! Menggeser ke Site Plan untuk konfirmasi kavling...</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- SITE PLAN & PILIHAN KAVLING (Images 3, 4, 5) -->
-          <div class="room-card compact-card siteplan-card step-locked-blur stagger-item" data-delay="360" id="siteplanCard">
-            <!-- Blur Lock Curtain when Room Customization is not yet saved -->
-            <div class="step-lock-curtain" id="siteplanLockCurtain">
-              <div class="step-lock-card">
-                <div class="step-lock-icon">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                  </svg>
-                </div>
-                <span class="step-lock-tag">LANGKAH SELANJUTNYA</span>
-                <h4 class="step-lock-title">Site Plan &amp; Pilihan Kavling</h4>
-                <p class="step-lock-desc">
-                  Kustomisasi tata ruang dan denah di atas harus disimpan terlebih dahulu untuk membuka peta kawasan dan pemilihan kavling.
-                </p>
-                <button type="button" class="btn-step-unlock" onclick="saveRoomCustomization()">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                  <span>Simpan Tata Ruang &amp; Buka Site Plan</span>
-                </button>
-              </div>
-            </div>
-
+          <!-- SITE PLAN & PILIHAN KAVLING (Di Atas) -->
+          <div class="room-card compact-card siteplan-card stagger-item" data-delay="300" id="siteplanCard">
             <div class="siteplan-content-wrap">
               <div class="siteplan-header">
                 <div class="siteplan-title-row">
@@ -779,27 +533,513 @@
                   <span id="btnSaveSiteplanText">Konfirmasi &amp; Simpan Kavling</span>
                 </button>
                 <div class="custom-success-banner siteplan-success-banner" id="siteplanSuccessBanner" aria-live="polite">
-                  <span id="siteplanSuccessText">Pilihan kavling tersimpan!</span>
+                  <span id="siteplanSuccessText">Pilihan kavling tersimpan! Gulir ke bawah untuk kustomisasi denah.</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Bottom Room 04 Nav Actions -->
-          <div class="room-nav-actions" id="room4NavActions">
-            <button class="btn-back-outline" onclick="goToRoom(3)" type="button" aria-label="Kembali">&lt;</button>
-            <button class="btn-primary-forest is-hidden" id="btnNextToRoom5" onclick="goToRoom(5)" type="button">
-              <span>Intip Kehidupan Bersama</span>
-            </button>
-            <div class="nav-hint-locked" id="navHintLocked">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
-                style="display:inline-block; vertical-align:middle; margin-right:4px;">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              <span>Selesaikan kustomisasi tata ruang di atas untuk membuka tombol lanjut</span>
+          <!-- KUSTOMISASI DENAH & TATA RUANG (Di Bawah Setelah Site Plan) -->
+          <div class="room-card compact-card customizer-card stagger-item" data-delay="360" id="customizerCard">
+            <div class="customizer-header">
+              <div class="customizer-title-wrap">
+                <span class="customizer-eyebrow">ARSITEKTUR FLEKSIBEL</span>
+                <h3 class="customizer-title">Kustomisasi Tata Ruang &amp; Denah</h3>
+              </div>
+              <div class="facade-locked-pill">
+                <span class="lock-icon">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
+                <span>Fasad Luar Tetap</span>
+              </div>
+            </div>
+
+            <div class="facade-policy-box">
+              <p>
+                <strong>Ketentuan Fasad:</strong> Fasad eksterior 2 lantai Modern Japandi dirancang permanen untuk
+                keselarasan kawasan cluster (tidak dapat diubah). Namun, <strong>seluruh sekat, nama ruangan, dan fungsi
+                  interior 100% bebas Anda kustomisasi</strong> sesuai gaya hidup keluarga.
+              </p>
+            </div>
+
+            <!-- Floor Plan Tabs -->
+            <div class="denah-type-selector">
+              <button class="denah-type-btn is-active" id="denahType60" onclick="selectDenahType('60', this)"
+                type="button">Tipe 60 (LB 75 m²)</button>
+              <button class="denah-type-btn" id="denahType80" onclick="selectDenahType('80', this)" type="button">Tipe
+                80 (LB 80 m²)</button>
+              <button class="denah-type-btn" id="denahType110" onclick="selectDenahType('110', this)" type="button">Tipe
+                110 (LB 110 m²)</button>
+            </div>
+
+            <!-- Puzzle View Mode Switcher -->
+            <div class="floorplan-view-modes">
+              <button type="button" class="view-mode-btn is-active" id="btnModeDenah" onclick="switchFloorplanView('denah')">
+                <span class="mode-icon">🗺️</span> Denah + Pin Puzzle
+              </button>
+              <button type="button" class="view-mode-btn" id="btnModePuzzle" onclick="switchFloorplanView('puzzle')">
+                <span class="mode-icon">🧩</span> Papan Puzzle Modular
+              </button>
+            </div>
+
+            <!-- Denah Visual Frame with Interactive Puzzle Pins -->
+            <div class="floorplan-visual-wrap" id="floorplanVisualWrap">
+              <img src="assets/drive/denah-tipe60.jpg" alt="Denah Arsitektural Lantai 1 dan Lantai 2"
+                class="floorplan-img" id="floorplanImg" />
+              <div class="floorplan-badge-floating">
+                <span id="floorplanBadgeTitle">Denah Tipe 60 / LB 75</span>
+                <span class="sub-badge">Skala Presisi</span>
+              </div>
+
+              <!-- Interactive Floating Puzzle Pins -->
+              <div class="floorplan-puzzle-pins" id="floorplanPuzzlePins">
+                <button type="button" class="puzzle-pin pin-garden" id="pinGarden" onclick="openPuzzleSlotEditor('garden')" style="top: 13%; left: 20%;" aria-label="Kustomisasi Taman Belakang">
+                  <span class="pin-icon">🌿</span>
+                  <span class="pin-text" id="pinTextGarden">Taman Zen</span>
+                  <span class="pin-puzzle-badge">🧩</span>
+                </button>
+
+                <button type="button" class="puzzle-pin pin-kamar1" id="pinKamar1" onclick="openPuzzleSlotEditor('kamar1')" style="top: 18%; left: 36%;" aria-label="Kustomisasi Ruangan 01">
+                  <span class="pin-icon">🛏️</span>
+                  <span class="pin-text" id="pinTextKamar1">Kamar Utama</span>
+                  <span class="pin-puzzle-badge">🧩</span>
+                </button>
+
+                <button type="button" class="puzzle-pin pin-living" id="pinLiving" onclick="openPuzzleSlotEditor('living')" style="top: 60%; left: 32%;" aria-label="Kustomisasi Ruang Tamu">
+                  <span class="pin-icon">🛋️</span>
+                  <span class="pin-text" id="pinTextLiving">Living Room</span>
+                  <span class="pin-puzzle-badge">🧩</span>
+                </button>
+
+                <button type="button" class="puzzle-pin pin-carport" id="pinCarport" onclick="openPuzzleSlotEditor('carport')" style="top: 76%; left: 21%;" aria-label="Kustomisasi Carport">
+                  <span class="pin-icon">🚗</span>
+                  <span class="pin-text" id="pinTextCarport">2 Mobil</span>
+                  <span class="pin-puzzle-badge">🧩</span>
+                </button>
+
+                <button type="button" class="puzzle-pin pin-kamar3" id="pinKamar3" onclick="openPuzzleSlotEditor('kamar3')" style="top: 36%; left: 72%;" aria-label="Kustomisasi Ruangan 03">
+                  <span class="pin-icon">🛏️</span>
+                  <span class="pin-text" id="pinTextKamar3">Kamar Tamu</span>
+                  <span class="pin-puzzle-badge">🧩</span>
+                </button>
+
+                <button type="button" class="puzzle-pin pin-kamar2" id="pinKamar2" onclick="openPuzzleSlotEditor('kamar2')" style="top: 62%; left: 71%;" aria-label="Kustomisasi Ruangan 02">
+                  <span class="pin-icon">🧸</span>
+                  <span class="pin-text" id="pinTextKamar2">Kamar Anak</span>
+                  <span class="pin-puzzle-badge">🧩</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Modular Architectural Puzzle Board (Toggled View) -->
+            <div class="floorplan-puzzle-board" id="floorplanPuzzleBoard" style="display: none;">
+              <div class="puzzle-board-header">
+                <span class="puzzle-board-title">PAPAN PUZZLE TATA RUANG INTERAKTIF</span>
+                <span class="puzzle-board-subtitle">Ketuk kepingan untuk menukar fungsi ruangan</span>
+              </div>
+              <div class="puzzle-floors-grid">
+                <!-- Lantai 1 -->
+                <div class="puzzle-floor-column">
+                  <div class="floor-column-header">
+                    <span class="floor-badge">LANTAI 1</span>
+                    <small>Akses Dasar &amp; Bersama</small>
+                  </div>
+                  <div class="puzzle-pieces-stack">
+                    <div class="puzzle-card is-interlocking" id="pCardGarden" onclick="openPuzzleSlotEditor('garden')">
+                      <div class="puzzle-card-top">
+                        <span class="puzzle-zone-tag">Area Terbuka · 3,5x1m</span>
+                        <span class="puzzle-notch">🧩</span>
+                      </div>
+                      <div class="puzzle-card-body">
+                        <span class="puzzle-card-icon" id="pIconGarden">🌿</span>
+                        <div class="puzzle-card-info">
+                          <strong id="pNameGarden">Taman Kering Zen &amp; BBQ</strong>
+                          <span id="pDescGarden">Batu koral putih &amp; sirkulasi udara</span>
+                        </div>
+                      </div>
+                      <span class="puzzle-card-action">Ganti Kepingan ▾</span>
+                    </div>
+
+                    <div class="puzzle-card is-interlocking" id="pCardKamar1" onclick="openPuzzleSlotEditor('kamar1')">
+                      <div class="puzzle-card-top">
+                        <span class="puzzle-zone-tag">Ruangan 01 · 2,5x2,6m</span>
+                        <span class="puzzle-notch">🧩</span>
+                      </div>
+                      <div class="puzzle-card-body">
+                        <span class="puzzle-card-icon" id="pIconKamar1">🛏️</span>
+                        <div class="puzzle-card-info">
+                          <strong id="pNameKamar1">Kamar Tidur Utama</strong>
+                          <span id="pDescKamar1">Master bedroom lantai dasar</span>
+                        </div>
+                      </div>
+                      <span class="puzzle-card-action">Ganti Kepingan ▾</span>
+                    </div>
+
+                    <div class="puzzle-card is-interlocking" id="pCardLiving" onclick="openPuzzleSlotEditor('living')">
+                      <div class="puzzle-card-top">
+                        <span class="puzzle-zone-tag">Ruang Tengah · 3,5x3,6m</span>
+                        <span class="puzzle-notch">🧩</span>
+                      </div>
+                      <div class="puzzle-card-body">
+                        <span class="puzzle-card-icon" id="pIconLiving">🛋️</span>
+                        <div class="puzzle-card-info">
+                          <strong id="pNameLiving">Living Room Lapang</strong>
+                          <span id="pDescLiving">Sofa keluarga &amp; cross-ventilation</span>
+                        </div>
+                      </div>
+                      <span class="puzzle-card-action">Ganti Kepingan ▾</span>
+                    </div>
+
+                    <div class="puzzle-card is-interlocking" id="pCardCarport" onclick="openPuzzleSlotEditor('carport')">
+                      <div class="puzzle-card-top">
+                        <span class="puzzle-zone-tag">Carport Depan · 6x2,9m</span>
+                        <span class="puzzle-notch">🧩</span>
+                      </div>
+                      <div class="puzzle-card-body">
+                        <span class="puzzle-card-icon" id="pIconCarport">🚗</span>
+                        <div class="puzzle-card-info">
+                          <strong id="pNameCarport">Carport 2 Mobil</strong>
+                          <span id="pDescCarport">Kapasitas 2 kendaraan berkanopi</span>
+                        </div>
+                      </div>
+                      <span class="puzzle-card-action">Ganti Kepingan ▾</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Lantai 2 -->
+                <div class="puzzle-floor-column">
+                  <div class="floor-column-header">
+                    <span class="floor-badge">LANTAI 2</span>
+                    <small>Zona Privat &amp; Istirahat</small>
+                  </div>
+                  <div class="puzzle-pieces-stack">
+                    <div class="puzzle-card is-interlocking" id="pCardKamar3" onclick="openPuzzleSlotEditor('kamar3')">
+                      <div class="puzzle-card-top">
+                        <span class="puzzle-zone-tag">Ruangan 03 · 3,5x2m</span>
+                        <span class="puzzle-notch">🧩</span>
+                      </div>
+                      <div class="puzzle-card-body">
+                        <span class="puzzle-card-icon" id="pIconKamar3">🛏️</span>
+                        <div class="puzzle-card-info">
+                          <strong id="pNameKamar3">Kamar Tidur Tamu</strong>
+                          <span id="pDescKamar3">View taman belakang tenang</span>
+                        </div>
+                      </div>
+                      <span class="puzzle-card-action">Ganti Kepingan ▾</span>
+                    </div>
+
+                    <div class="puzzle-card is-interlocking" id="pCardKamar2" onclick="openPuzzleSlotEditor('kamar2')">
+                      <div class="puzzle-card-top">
+                        <span class="puzzle-zone-tag">Ruangan 02 · 3x2,6m</span>
+                        <span class="puzzle-notch">🧩</span>
+                      </div>
+                      <div class="puzzle-card-body">
+                        <span class="puzzle-card-icon" id="pIconKamar2">🧸</span>
+                        <div class="puzzle-card-info">
+                          <strong id="pNameKamar2">Kamar Anak Montessori</strong>
+                          <span id="pDescKamar2">Area belajar &amp; tumbuh kembang</span>
+                        </div>
+                      </div>
+                      <span class="puzzle-card-action">Ganti Kepingan ▾</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Puzzle Quick Presets -->
+            <div class="puzzle-presets-bar">
+              <span class="puzzle-presets-label">PILIHAN TEMA PUZZLE:</span>
+              <div class="puzzle-presets-chips">
+                <button type="button" class="puzzle-preset-btn is-active" id="btnPresetJapandi" onclick="applyPuzzlePreset('japandi')">🌟 Japandi Harmony</button>
+                <button type="button" class="puzzle-preset-btn" id="btnPresetWfh" onclick="applyPuzzlePreset('wfh')">💼 Executive WFH</button>
+                <button type="button" class="puzzle-preset-btn" id="btnPresetFamily" onclick="applyPuzzlePreset('family')">🧸 Keluarga Mandiri</button>
+                <button type="button" class="puzzle-preset-btn" id="btnPresetMulti" onclick="applyPuzzlePreset('multi')">👴 Multigenerasi</button>
+              </div>
+            </div>
+
+            <!-- Puzzle Slot Editor Drawer / Panel -->
+            <div class="puzzle-slot-editor-panel" id="puzzleSlotEditorPanel" style="display: none;">
+              <div class="editor-panel-header">
+                <div class="editor-panel-title-wrap">
+                  <span class="editor-eyebrow">PILIH KEPINGAN RUANGAN</span>
+                  <h4 class="editor-title" id="puzzleEditorSlotTitle">Ruangan 01 (Lt. 1)</h4>
+                </div>
+                <button type="button" class="editor-close-btn" onclick="closePuzzleSlotEditor()" aria-label="Tutup Editor">✕</button>
+              </div>
+              <div class="puzzle-options-grid" id="puzzleOptionsGrid">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+
+            <!-- Room Quantity & Facility Customizer -->
+            <div class="room-custom-fields-group">
+              <div class="custom-fields-header">
+                <span class="filter-group-label">KUSTOMISASI FASILITAS &amp; JUMLAH RUANGAN</span>
+                <span class="custom-fields-hint">Atur kuantitas ruang hunian impian</span>
+              </div>
+
+              <!-- Hidden inputs to preserve backward compatibility -->
+              <input type="hidden" id="roomName1" value="3 Kamar Tidur" />
+              <input type="hidden" id="roomName2" value="2 Kamar Mandi" />
+              <input type="hidden" id="roomName3" value="1 Ruang Tamu &amp; Keluarga" />
+              <input type="hidden" id="roomName4" value="Kamar Anak / Ruang Kerja" />
+              <input type="hidden" id="roomNameGarden" value="1 Taman Kering Zen" />
+
+              <div class="room-quantity-list">
+                <!-- Kamar Tidur -->
+                <div class="room-quantity-row">
+                  <div class="qty-info-col">
+                    <div class="qty-title-row">
+                      <span class="qty-icon">🛏️</span>
+                      <span class="qty-title">Kamar Tidur</span>
+                    </div>
+                    <span class="qty-subtitle">Master bedroom &amp; kamar anak keluarga</span>
+                  </div>
+                  <div class="qty-stepper-control">
+                    <button type="button" class="qty-step-btn" id="btnMinusBeds" onclick="adjustRoomQty('beds', -1)" aria-label="Kurangi Kamar Tidur">−</button>
+                    <span class="qty-number" id="qtyBedsVal">3</span>
+                    <button type="button" class="qty-step-btn is-plus" id="btnPlusBeds" onclick="adjustRoomQty('beds', 1)" aria-label="Tambah Kamar Tidur">+</button>
+                  </div>
+                </div>
+
+                <!-- Kamar Mandi -->
+                <div class="room-quantity-row">
+                  <div class="qty-info-col">
+                    <div class="qty-title-row">
+                      <span class="qty-icon">🚿</span>
+                      <span class="qty-title">Kamar Mandi</span>
+                    </div>
+                    <span class="qty-subtitle">Sanitair Toto / setara &amp; shower ready</span>
+                  </div>
+                  <div class="qty-stepper-control">
+                    <button type="button" class="qty-step-btn" id="btnMinusBaths" onclick="adjustRoomQty('baths', -1)" aria-label="Kurangi Kamar Mandi">−</button>
+                    <span class="qty-number" id="qtyBathsVal">2</span>
+                    <button type="button" class="qty-step-btn is-plus" id="btnPlusBaths" onclick="adjustRoomQty('baths', 1)" aria-label="Tambah Kamar Mandi">+</button>
+                  </div>
+                </div>
+
+                <!-- Ruang Tamu & Keluarga -->
+                <div class="room-quantity-row">
+                  <div class="qty-info-col">
+                    <div class="qty-title-row">
+                      <span class="qty-icon">🛋️</span>
+                      <span class="qty-title">Ruang Tamu &amp; Keluarga</span>
+                    </div>
+                    <span class="qty-subtitle">Living room lapang dengan ventilasi silang</span>
+                  </div>
+                  <div class="qty-stepper-control">
+                    <button type="button" class="qty-step-btn" id="btnMinusLiving" onclick="adjustRoomQty('living', -1)" aria-label="Kurangi Ruang Keluarga">−</button>
+                    <span class="qty-number" id="qtyLivingVal">1</span>
+                    <button type="button" class="qty-step-btn is-plus" id="btnPlusLiving" onclick="adjustRoomQty('living', 1)" aria-label="Tambah Ruang Keluarga">+</button>
+                  </div>
+                </div>
+
+                <!-- Dapur / Kitchen & Pantry -->
+                <div class="room-quantity-row">
+                  <div class="qty-info-col">
+                    <div class="qty-title-row">
+                      <span class="qty-icon">🍳</span>
+                      <span class="qty-title">Dapur &amp; Pantry</span>
+                    </div>
+                    <span class="qty-subtitle">Area masak higienis siap instalasi island</span>
+                  </div>
+                  <div class="qty-stepper-control">
+                    <button type="button" class="qty-step-btn" id="btnMinusKitchen" onclick="adjustRoomQty('kitchen', -1)" aria-label="Kurangi Dapur">−</button>
+                    <span class="qty-number" id="qtyKitchenVal">1</span>
+                    <button type="button" class="qty-step-btn is-plus" id="btnPlusKitchen" onclick="adjustRoomQty('kitchen', 1)" aria-label="Tambah Dapur">+</button>
+                  </div>
+                </div>
+
+                <!-- Carport / Parkir Mobil -->
+                <div class="room-quantity-row">
+                  <div class="qty-info-col">
+                    <div class="qty-title-row">
+                      <span class="qty-icon">🚗</span>
+                      <span class="qty-title">Carport Mobil</span>
+                    </div>
+                    <span class="qty-subtitle">Kapasitas mobil dengan kanopi pelindung</span>
+                  </div>
+                  <div class="qty-stepper-control">
+                    <button type="button" class="qty-step-btn" id="btnMinusCarport" onclick="adjustRoomQty('carport', -1)" aria-label="Kurangi Carport">−</button>
+                    <span class="qty-number" id="qtyCarportVal">1</span>
+                    <button type="button" class="qty-step-btn is-plus" id="btnPlusCarport" onclick="adjustRoomQty('carport', 1)" aria-label="Tambah Carport">+</button>
+                  </div>
+                </div>
+
+                <!-- Taman & Ruang Terbuka -->
+                <div class="room-quantity-row">
+                  <div class="qty-info-col">
+                    <div class="qty-title-row">
+                      <span class="qty-icon">🌿</span>
+                      <span class="qty-title">Taman &amp; Ruang Terbuka</span>
+                    </div>
+                    <span class="qty-subtitle">Zen dry garden &amp; sirkulasi cahaya matahari</span>
+                  </div>
+                  <div class="qty-stepper-control">
+                    <button type="button" class="qty-step-btn" id="btnMinusGarden" onclick="adjustRoomQty('garden', -1)" aria-label="Kurangi Taman">−</button>
+                    <span class="qty-number" id="qtyGardenVal">1</span>
+                    <button type="button" class="qty-step-btn is-plus" id="btnPlusGarden" onclick="adjustRoomQty('garden', 1)" aria-label="Tambah Taman">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ringkasan Denah & Standar Fasilitas -->
+            <div class="denah-summary-box">
+              <span class="filter-group-label">RINGKASAN STANDAR DENAH</span>
+              <div class="denah-spec-list">
+                <div class="denah-spec-row"><span>Luas Tanah</span><strong id="denahLotText">63 m²</strong></div>
+                <div class="denah-spec-row"><span>Luas Bangunan</span><strong id="denahBuildingText">75 m²</strong>
+                </div>
+                <div class="denah-spec-row"><span>Lantai</span><strong>2 Lantai</strong></div>
+                <div class="denah-spec-row"><span>Kamar Tidur</span><strong id="denahBedsText">3 Kamar</strong></div>
+                <div class="denah-spec-row"><span>Kamar Mandi</span><strong>2 Dilengkapi Shower &amp; Hairdryer
+                    Ready</strong></div>
+                <div class="denah-spec-row"><span>Carport / Garasi</span><strong>1-2 Mobil (One Gate
+                    Protection)</strong></div>
+              </div>
+              <ul class="denah-bullets-list">
+                <li>1 Pohon Tabebuya berbunga di tiap halaman unit</li>
+                <li>1 Unit sumur resapan air hujan mandiri</li>
+                <li>Pintu utama solid engineered wood dengan smart door lock RFID</li>
+              </ul>
+            </div>
+
+            <!-- Item Tambahan / Add-ons -->
+            <div class="addons-section">
+              <div class="addons-header">
+                <div class="addons-header-title">
+                  <span class="filter-group-label">OPSI ITEM TAMBAHAN &amp; UPGRADE</span>
+                  <span class="addons-subtitle">Pilih fitur premium untuk melengkapi kenyamanan hunian</span>
+                </div>
+                <div class="addons-total-badge" id="addonsTotalBadge">
+                  <span class="badge-label">Tambahan:</span>
+                  <strong class="badge-value" id="addonsTotalValue">+Rp 0</strong>
+                </div>
+              </div>
+
+              <div class="addons-grid">
+                <!-- 01. Kitchen Island -->
+                <label class="addon-card" for="addonIsland">
+                  <div class="addon-card-left">
+                    <div class="addon-checkbox-wrap">
+                      <input type="checkbox" id="addonIsland" onchange="updateCustomizerTotal()" class="addon-native-checkbox" />
+                      <span class="addon-custom-checkbox">
+                        <svg viewBox="0 0 12 10" class="addon-check-icon">
+                          <polyline points="1.5 5 4.5 8 10.5 1.5"></polyline>
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="addon-icon-badge">🍳</div>
+                    <div class="addon-info">
+                      <div class="addon-title-row">
+                        <strong class="addon-name">Kitchen Island &amp; Granit Table</strong>
+                        <span class="addon-category-tag">Interior</span>
+                      </div>
+                      <span class="addon-desc">Meja bar marmer granit mewah &amp; kabinet penyimpanan higienis</span>
+                    </div>
+                  </div>
+                  <div class="addon-card-right">
+                    <span class="addon-price">+Rp 15 Juta</span>
+                  </div>
+                </label>
+
+                <!-- 02. Smart Home Hub -->
+                <label class="addon-card" for="addonSmart">
+                  <div class="addon-card-left">
+                    <div class="addon-checkbox-wrap">
+                      <input type="checkbox" id="addonSmart" onchange="updateCustomizerTotal()" class="addon-native-checkbox" />
+                      <span class="addon-custom-checkbox">
+                        <svg viewBox="0 0 12 10" class="addon-check-icon">
+                          <polyline points="1.5 5 4.5 8 10.5 1.5"></polyline>
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="addon-icon-badge">📱</div>
+                    <div class="addon-info">
+                      <div class="addon-title-row">
+                        <strong class="addon-name">Smart Home Automation Hub</strong>
+                        <span class="addon-category-tag">Teknologi</span>
+                      </div>
+                      <span class="addon-desc">Kontrol AC, smart lighting &amp; sensor keamanan via smartphone</span>
+                    </div>
+                  </div>
+                  <div class="addon-card-right">
+                    <span class="addon-price">+Rp 10 Juta</span>
+                  </div>
+                </label>
+
+                <!-- 03. Bathtub -->
+                <label class="addon-card" for="addonBathtub">
+                  <div class="addon-card-left">
+                    <div class="addon-checkbox-wrap">
+                      <input type="checkbox" id="addonBathtub" onchange="updateCustomizerTotal()" class="addon-native-checkbox" />
+                      <span class="addon-custom-checkbox">
+                        <svg viewBox="0 0 12 10" class="addon-check-icon">
+                          <polyline points="1.5 5 4.5 8 10.5 1.5"></polyline>
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="addon-icon-badge">🛁</div>
+                    <div class="addon-info">
+                      <div class="addon-title-row">
+                        <strong class="addon-name">Freestanding Bathtub Master Bath</strong>
+                        <span class="addon-category-tag">Sanitair</span>
+                      </div>
+                      <span class="addon-desc">Bathtub akrilik oval premium &amp; kran standing bernuansa gold</span>
+                    </div>
+                  </div>
+                  <div class="addon-card-right">
+                    <span class="addon-price">+Rp 12 Juta</span>
+                  </div>
+                </label>
+
+                <!-- 04. Solar Canopy -->
+                <label class="addon-card" for="addonSolar">
+                  <div class="addon-card-left">
+                    <div class="addon-checkbox-wrap">
+                      <input type="checkbox" id="addonSolar" onchange="updateCustomizerTotal()" class="addon-native-checkbox" />
+                      <span class="addon-custom-checkbox">
+                        <svg viewBox="0 0 12 10" class="addon-check-icon">
+                          <polyline points="1.5 5 4.5 8 10.5 1.5"></polyline>
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="addon-icon-badge">☀️</div>
+                    <div class="addon-info">
+                      <div class="addon-title-row">
+                        <strong class="addon-name">Solar Guard Canopy Carport</strong>
+                        <span class="addon-category-tag">Eksterior</span>
+                      </div>
+                      <span class="addon-desc">Atap kanopi tempered glass peredam panas &amp; panel solar cell</span>
+                    </div>
+                  </div>
+                  <div class="addon-card-right">
+                    <span class="addon-price">+Rp 8 Juta</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Tombol Simpan Kustomisasi -->
+            <div class="customizer-actions">
+              <button class="btn-primary-forest btn-save-custom" id="btnSaveCustom" onclick="saveRoomCustomization()"
+                type="button">
+                <span>Simpan Desain Ruangan</span>
+              </button>
+              <div class="custom-success-banner" id="customSuccessBanner" aria-live="polite">
+                <span>Desain ruangan tersimpan! Konfigurasi rumah lengkap.</span>
+              </div>
             </div>
           </div>
+
+          <!-- Bottom Room 04 Nav Actions -->
+          <!-- Navigasi dipindahkan ke .room-bottom-bar -->
         </section>
 
         <!-- ============================================================
@@ -895,12 +1135,7 @@
               </div>
             </div>
 
-            <div class="room-nav-actions">
-              <button class="btn-back-outline" onclick="goToRoom(4)" type="button" aria-label="Kembali">&lt;</button>
-              <button class="btn-primary-forest" onclick="goToRoom(6)" type="button">
-                <span>Simulasi Angsuran</span>
-              </button>
-            </div>
+            <!-- Navigasi dipindahkan ke .room-bottom-bar -->
           </div>
         </section>
 
@@ -1044,12 +1279,7 @@
               </div>
             </div>
 
-            <div class="room-nav-actions">
-              <button class="btn-back-outline" onclick="goToRoom(5)" type="button" aria-label="Kembali">&lt;</button>
-              <button class="btn-primary-forest" onclick="triggerFloatingKeyToRoom7()" type="button">
-                <span>Menuju Ruang Kunci</span>
-              </button>
-            </div>
+            <!-- Navigasi dipindahkan ke .room-bottom-bar -->
           </div>
         </section>
 
@@ -1117,15 +1347,78 @@
               </button>
             </div>
 
-            <div class="room-nav-actions">
-              <button class="btn-back-outline" onclick="goToRoom(6)" type="button" aria-label="Kembali">&lt;</button>
-              <button class="btn-primary-forest" onclick="openQuickModal('save')" type="button">
-                <span>Simpan Konfigurasi</span>
-              </button>
-            </div>
+            <!-- Navigasi dipindahkan ke .room-bottom-bar -->
           </div>
         </section>
       </main>
+
+      <!-- ================================================================
+           ROOM BOTTOM BAR (Fixed Persistent Navigation for Room 1–7)
+           ================================================================ -->
+      <nav class="room-bottom-bar" id="roomBottomBar" aria-label="Navigasi Ruang">
+        <!-- Room 1 Actions -->
+        <div class="room-bar-pane" id="roomBarPane1" data-room="1">
+          <button class="btn-primary-forest" onclick="goToRoom(2)" type="button">
+            <span>Mulai perjalanan pulang</span>
+          </button>
+        </div>
+
+        <!-- Room 2 Actions -->
+        <div class="room-bar-pane" id="roomBarPane2" data-room="2" style="display: none;">
+          <button class="btn-back-outline" onclick="goToRoom(1)" type="button" aria-label="Kembali">&lt;</button>
+          <button class="btn-primary-forest" onclick="goToRoom(3)" type="button">
+            <span>Telusuri Jalan Pulangnya</span>
+          </button>
+        </div>
+
+        <!-- Room 3 Actions -->
+        <div class="room-bar-pane" id="roomBarPane3" data-room="3" style="display: none;">
+          <button class="btn-back-outline" onclick="goToRoom(2)" type="button" aria-label="Kembali">&lt;</button>
+          <button class="btn-primary-forest" onclick="goToRoom(4)" type="button">
+            <span>Masuk ke Dalam Rumah</span>
+          </button>
+        </div>
+
+        <!-- Room 4 Actions -->
+        <div class="room-bar-pane" id="roomBarPane4" data-room="4" style="display: none;">
+          <button class="btn-back-outline" onclick="goToRoom(3)" type="button" aria-label="Kembali">&lt;</button>
+          <div class="nav-hint-locked" id="navHintLocked">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+              style="display:inline-block; vertical-align:middle; margin-right:4px;">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span>Simpan kustomisasi denah di atas untuk membuka langkah berikutnya</span>
+          </div>
+          <button class="btn-primary-forest is-hidden" id="btnNextToRoom5" onclick="goToRoom(5)" type="button">
+            <span>Intip Kehidupan Bersama</span>
+          </button>
+        </div>
+
+        <!-- Room 5 Actions -->
+        <div class="room-bar-pane" id="roomBarPane5" data-room="5" style="display: none;">
+          <button class="btn-back-outline" onclick="goToRoom(4)" type="button" aria-label="Kembali">&lt;</button>
+          <button class="btn-primary-forest" onclick="goToRoom(6)" type="button">
+            <span>Simulasi Angsuran</span>
+          </button>
+        </div>
+
+        <!-- Room 6 Actions -->
+        <div class="room-bar-pane" id="roomBarPane6" data-room="6" style="display: none;">
+          <button class="btn-back-outline" onclick="goToRoom(5)" type="button" aria-label="Kembali">&lt;</button>
+          <button class="btn-primary-forest" onclick="triggerFloatingKeyToRoom7()" type="button">
+            <span>Menuju Ruang Kunci</span>
+          </button>
+        </div>
+
+        <!-- Room 7 Actions -->
+        <div class="room-bar-pane" id="roomBarPane7" data-room="7" style="display: none;">
+          <button class="btn-back-outline" onclick="goToRoom(6)" type="button" aria-label="Kembali">&lt;</button>
+          <button class="btn-primary-forest" onclick="openQuickModal('save')" type="button">
+            <span>Simpan Konfigurasi</span>
+          </button>
+        </div>
+      </nav>
 
       <!-- ================================================================
            FLOATING KEY ANIMATION OVERLAY (Transisi Menuju Ruang Kunci 07)
@@ -1278,33 +1571,24 @@
         <div class="landing-content-scroll" id="landingScrollContent">
           <!-- TAB 1: BERANDA -->
           <section class="landing-tab-panel is-active" id="panelBeranda">
-            <!-- 0. TOP CINEMATIC VIDEO BANNER & RUNNING MARQUEE (Full Bleed, Zero Gap) -->
+            <!-- 0. TOP EDITORIAL LUXURY HERO & RUNNING MARQUEE -->
             <div class="beranda-top-hero-unit">
               <div class="beranda-top-video-banner" id="berandaTopVideoBanner">
-                <div class="top-video-viewport">
-                  <video id="berandaHeroVideo" class="top-video-player" autoplay muted playsinline preload="auto">
-                    <source src="assets/videos/hero_video_1.mp4" type="video/mp4" />
-                  </video>
-                  <div class="top-video-overlay-gradient"></div>
-
-                  <!-- Scene Info & Controls Bar -->
+                <div class="top-video-viewport top-photo-viewport">
+                  <img src="assets/drive/house.jpeg" alt="The Park Townhouse" class="top-photo-img" />
+                  <div class="top-photo-overlay-green"></div>
+                  <div class="top-photo-glow-radial"></div>
+                  <div class="top-photo-content">
+                    <span class="top-photo-eyebrow">THE PARK TOWNHOUSE</span>
+                    <h2 class="top-photo-title">Ada Rumah. Ada Rasa Pulang.</h2>
+                    <p class="top-photo-sub">Ruang teduh untuk meletakkan lelah &amp; merayakan tawa keluarga.</p>
+                  </div>
                   <div class="top-video-info-bar">
-                    <p class="top-video-caption" id="topVideoCaption">Kawasan hunian eksklusif dua lantai diapit
-                      keteduhan
-                      alam dan kemudahan koridor Sukoharjo.</p>
+                    <p class="top-video-caption" id="topVideoCaption">Kawasan hunian eksklusif dua lantai diapit keteduhan alam dan kemudahan koridor Sukoharjo.</p>
                   </div>
                 </div>
               </div>
 
-              <!-- 1. RUNNING ANNOUNCEMENT MARQUEE TICKER -->
-              <div class="marquee-ticker-bar">
-                <div class="marquee-track">
-                  <span>SEBUAH ALAMAT · BEGITU BANYAK ARTI · 30 HUNIAN JAPANDI MODERN · KORIDOR EMAS SUKOHARJO · SHM
-                    PECAH SEMPURNA · RUANG PULANG TEDUH KELUARGA · FASILITAS RESOR EKSKLUSIF · </span>
-                  <span>SEBUAH ALAMAT · BEGITU BANYAK ARTI · 30 HUNIAN JAPANDI MODERN · KORIDOR EMAS SUKOHARJO · SHM
-                    PECAH SEMPURNA · RUANG PULANG TEDUH KELUARGA · FASILITAS RESOR EKSKLUSIF · </span>
-                </div>
-              </div>
             </div>
 
             <!-- 2. PRESALE EXCLUSIVE HERO HEADER -->
@@ -1720,465 +2004,6 @@
               </div>
             </div>
 
-            <!-- 4B. UNIT SHOWCASE PER CLUSTER (Preview Carousel & Link ke Halaman Unit) -->
-            <div class="landing-section-card" id="secBerandaUnitShowcase">
-              <div class="section-card-head">
-                <span class="section-tag-gold">PILIHAN UNIT PER CLUSTER</span>
-                <h2 class="section-card-title">Koleksi Hunian Japandi Modern</h2>
-                <p class="section-card-sub">30 unit hunian terkurasi dalam 3 karakter klaster: Nagoya, Tokyo, dan Osaka.
-                  Temukan yang paling selaras bagi keluarga.</p>
-              </div>
-
-              <!-- Cluster Selector Tabs -->
-              <div class="cluster-pill-tabs" id="berandaShowcaseClusterTabs">
-                <button type="button" class="cluster-pill-btn is-active" id="btnShowcaseNagoya"
-                  onclick="switchBerandaShowcaseCluster('nagoya', this)">
-                  <span>Nagoya (15 Unit)</span>
-                </button>
-                <button type="button" class="cluster-pill-btn" id="btnShowcaseTokyo"
-                  onclick="switchBerandaShowcaseCluster('tokyo', this)">
-                  <span>Tokyo (7 Unit)</span>
-                </button>
-                <button type="button" class="cluster-pill-btn" id="btnShowcaseOsaka"
-                  onclick="switchBerandaShowcaseCluster('osaka', this)">
-                  <span>Osaka (9 Unit)</span>
-                </button>
-              </div>
-
-              <!-- Cluster Showcase Box (Exact Match to User Reference Screenshot) -->
-              <div class="cluster-showcase-display" id="clusterShowcaseDisplay">
-                <!-- Left Tall Hero Card -->
-                <div class="cluster-castle-hero-card" id="showcaseHeroCard">
-                  <div class="castle-card-header">
-                    <div class="castle-title-row">
-                      <h3 class="castle-name" id="showcaseClusterName">Nagoya</h3>
-                      <span class="castle-gold-dot"></span>
-                    </div>
-                    <p class="castle-tagline" id="showcaseClusterTagline">Tipe compact dengan rooftop pribadi.</p>
-                  </div>
-
-                  <div class="castle-visual-banner" id="showcaseVisualBanner">
-                    <img src="assets/drive/gate.png" alt="Klaster Nagoya" class="castle-banner-img"
-                      id="showcaseBannerImg" />
-                    <div class="castle-banner-vignette"></div>
-                    <div class="castle-price-block">
-                      <span class="castle-price-lbl">HARGA MULAI</span>
-                      <strong class="castle-price-val" id="showcaseClusterPrice">Rp 498 Juta</strong>
-                    </div>
-                  </div>
-
-                  <button type="button" class="btn-castle-detail" onclick="switchLandingTab('Unit')">
-                    <span>Lihat Detail Klaster</span>
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.2">
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                  </button>
-                </div>
-
-                <!-- Right Side: Stats Summary Bar & Horizontal Carousel -->
-                <div class="cluster-showcase-right">
-                  <!-- Summary Stats Bar -->
-                  <div class="showcase-summary-bar">
-                    <div class="showcase-stats-grid">
-                      <div class="showcase-stat-item">
-                        <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                          </svg></span>
-                        <div class="stat-text-wrap">
-                          <strong id="showcaseStatAvail">14 Unit</strong>
-                          <span>TERSEDIA</span>
-                        </div>
-                      </div>
-                      <div class="showcase-stat-item">
-                        <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="12" y1="3" x2="12" y2="21"></line>
-                          </svg></span>
-                        <div class="stat-text-wrap">
-                          <strong id="showcaseStatLb">60 / 80 m²</strong>
-                          <span>LB MULAI</span>
-                        </div>
-                      </div>
-                      <div class="showcase-stat-item">
-                        <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <polygon points="3 20 8 4 21 4 16 20 3 20"></polygon>
-                          </svg></span>
-                        <div class="stat-text-wrap">
-                          <strong id="showcaseStatLt">63–99 m²</strong>
-                          <span>LT MULAI</span>
-                        </div>
-                      </div>
-                      <div class="showcase-stat-item">
-                        <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="3" y1="12" x2="21" y2="12"></line>
-                            <line x1="12" y1="3" x2="12" y2="21"></line>
-                          </svg></span>
-                        <div class="stat-text-wrap">
-                          <strong id="showcaseStatBeds">3-4 KT</strong>
-                          <span>K. TIDUR</span>
-                        </div>
-                      </div>
-                      <div class="showcase-stat-item">
-                        <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path>
-                            <path d="M2 12h20"></path>
-                            <path d="M7 12V7a3 3 0 0 1 6 0v5"></path>
-                          </svg></span>
-                        <div class="stat-text-wrap">
-                          <strong id="showcaseStatBaths">2-3 KM</strong>
-                          <span>K. MANDI</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="showcase-action-cell" onclick="switchLandingTab('Unit')"
-                      role="button" tabindex="0" title="Lihat Semua Unit">
-                      <span class="stat-icon stat-icon-action">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                          stroke-width="2.5">
-                          <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                      </span>
-                      <div class="stat-text-wrap">
-                        <strong id="showcaseSeeAllLabel">Semua Unit</strong>
-                        <span>KATALOG UNIT</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Carousel Track Container with Left/Right Arrows -->
-                  <div class="showcase-carousel-wrapper">
-                    <button type="button" class="carousel-arrow-btn prev" onclick="scrollBerandaUnitsCarousel(-1)"
-                      aria-label="Sebelumnya">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <polyline points="15 18 9 12 15 6" />
-                      </svg>
-                    </button>
-                    <div class="showcase-units-carousel" id="berandaUnitsCarousel">
-                      <!-- Rendered dynamically by switchBerandaShowcaseCluster -->
-                    </div>
-                    <button type="button" class="carousel-arrow-btn next" onclick="scrollBerandaUnitsCarousel(1)"
-                      aria-label="Berikutnya">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <polyline points="9 18 15 12 9 6" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- "Lihat Selengkapnya" Bottom CTA Linking to Halaman Unit -->
-              <div class="showcase-cta-bar">
-                <button type="button" class="btn-primary-forest btn-block" onclick="switchLandingTab('Unit')">
-                  <span>Lihat Selengkapnya Katalog 30 Unit</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- 5. MASTER PLAN INTERAKTIF -->
-            <div class="landing-section-card sync-masterplan-card" id="secMasterPlan">
-              <div class="section-card-head">
-                <span class="section-tag-gold">DENAH KAWASAN</span>
-                <h2 class="section-card-title">Temukan Ritme Klaster yang Sesuai</h2>
-                <p class="section-card-sub">Nagoya dekat fasilitas bersama, Osaka yang dinamis, atau Tokyo yang tenang
-                  privat. Temukan sudut terbaik keluarga Anda.</p>
-              </div>
-
-              <div class="cluster-pill-tabs">
-                <button type="button" class="cluster-pill-btn is-active" id="btnBerandaClusterNagoya"
-                  onclick="switchBerandaLotCluster('nagoya', this)">Nagoya</button>
-                <button type="button" class="cluster-pill-btn" id="btnBerandaClusterOsaka"
-                  onclick="switchBerandaLotCluster('osaka', this)">Osaka</button>
-                <button type="button" class="cluster-pill-btn" id="btnBerandaClusterTokyo"
-                  onclick="switchBerandaLotCluster('tokyo', this)">Tokyo</button>
-              </div>
-
-              <!-- Cluster Summary Header & Top Specs (Ruang 4/7 Style) -->
-              <div class="siteplan-header" style="margin-top: 10px;">
-                <div class="siteplan-title-row">
-                  <h3 class="siteplan-cluster-title" id="berandaSpClusterTitle">Nagoya</h3>
-                  <span class="siteplan-shm-badge" id="berandaSpShmBadge">SHM sudah pecah sempurna (Nagoya)</span>
-                </div>
-                <div class="siteplan-top-specs-box">
-                  <div class="sp-spec-item"><span>Kavling</span> <strong id="berandaTopStatKavling">15 unit</strong>
-                  </div>
-                  <div class="sp-spec-item"><span>Prasarana</span> <strong id="berandaTopStatPrasarana">832,30
-                      m²</strong></div>
-                  <div class="sp-spec-item"><span>Sarana &amp; Clubhouse</span> <strong id="berandaTopStatSarana">254,25
-                      m²</strong></div>
-                  <div class="sp-spec-item"><span>RTH</span> <strong id="berandaTopStatRth">119,60 m²</strong></div>
-                </div>
-              </div>
-
-              <!-- Visual Site Plan Map with Clickable Lots -->
-              <div class="siteplan-map-container" id="berandaSiteplanMapContainer" style="margin-top: 10px;">
-                <div class="siteplan-compass-badge">
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-                    <path d="M12 2L16 11H8L12 2Z" fill="#b39255" />
-                    <path d="M12 22L8 13H16L12 22Z" fill="#718277" />
-                  </svg>
-                  <span>UTARA</span>
-                </div>
-                <img src="assets/drive/siteplan-nagoya.jpg" alt="Site Plan Kawasan" class="siteplan-img"
-                  id="berandaSpImg" />
-                <div class="siteplan-lots-overlay" id="berandaSpLotsOverlay">
-                  <!-- Dynamically rendered kavling interactive buttons -->
-                </div>
-              </div>
-
-              <!-- Kavling Quick Selector: Clean 4-Column Pill Grid like Ruang 4/7 -->
-              <div class="kavling-quick-selector" style="margin-top: 14px;">
-                <div class="kavling-pills-scroll" id="berandaKavlingPillsRow">
-                  <!-- Dynamically rendered pills (A.01 · 84 m², etc.) -->
-                </div>
-              </div>
-
-              <!-- Selected Lot Inspector Card (Clean Frosted Vertical Stack like Ruang 4/7) -->
-              <div class="kavling-detail-card clean-frosted-card" id="berandaLotInspector" style="margin-top: 14px;">
-                <div class="kavling-detail-header">
-                  <div>
-                    <span class="kavling-label">KAVLING TERPILIH</span>
-                    <h4 class="kavling-id-title" id="inspLotTag">Kavling A.01</h4>
-                  </div>
-                  <span class="kavling-status-badge status-available" id="inspLotStatus">TERSEDIA</span>
-                </div>
-
-                <div class="kavling-specs-clean">
-                  <div class="kavling-clean-row">
-                    <span class="label">Luas Bangunan</span>
-                    <strong class="val" id="inspLotLb">75 m²</strong>
-                  </div>
-                  <div class="kavling-clean-row">
-                    <span class="label">Luas Tanah</span>
-                    <strong class="val" id="inspLotLt">84 m²</strong>
-                  </div>
-                  <div class="kavling-clean-row">
-                    <span class="label">Tipe Bangunan</span>
-                    <strong class="val" id="inspLotType">Nagoya Gold (LB 75)</strong>
-                  </div>
-                  <div class="kavling-clean-row price-row">
-                    <span class="label">Harga Cash Keras</span>
-                    <strong class="val price-val" id="inspLotPrice">Rp 720 Juta</strong>
-                  </div>
-                </div>
-
-                <button type="button" class="btn-order-kavling-champagne" onclick="orderInspectedLot()">
-                  <span>Pesan Kavling Ini</span>
-                </button>
-              </div>
-
-              <!-- Siteplan Bottom Stats Grid -->
-              <div class="siteplan-stats-grid" style="margin-top: 14px;">
-                <div class="siteplan-stat-cell">
-                  <span class="stat-name">Kavling</span>
-                  <strong class="stat-number" id="berandaStatKavlingVal">15 unit</strong>
-                </div>
-                <div class="siteplan-stat-cell">
-                  <span class="stat-name">Prasarana</span>
-                  <strong class="stat-number" id="berandaStatPrasaranaVal">832,30 m²</strong>
-                </div>
-                <div class="siteplan-stat-cell">
-                  <span class="stat-name">Fasilitas</span>
-                  <strong class="stat-number" id="berandaStatSaranaVal">254,25 m²</strong>
-                </div>
-                <div class="siteplan-stat-cell">
-                  <span class="stat-name">RTH</span>
-                  <strong class="stat-number" id="berandaStatRthVal">119,60 m²</strong>
-                </div>
-              </div>
-            </div>
-
-            <!-- 6. HIDUP LEBIH NYAMAN (FASILITAS & KEAMANAN KAWASAN) -->
-            <div class="landing-section-card">
-              <div class="section-card-head">
-                <span class="section-tag-gold">HIDUP LEBIH NYAMAN</span>
-                <h2 class="section-card-title">Fasilitas &amp; Keamanan Kawasan</h2>
-                <p class="section-card-sub">Kenyamanan bernuansa resor dengan privasi dan keamanan 24 jam untuk
-                  keluarga.</p>
-              </div>
-
-              <!-- Visual Vignette Banner: Kawasan & Gerbang Utama -->
-              <div class="comfort-vignette-banner">
-                <img src="assets/drive/gate.png" alt="Gerbang Utama & Kawasan The Park Townhouse" class="comfort-banner-img" loading="lazy" />
-                <div class="comfort-banner-overlay">
-                  <span class="comfort-banner-badge">MAIN GATE &amp; BOULEVARD</span>
-                  <p class="comfort-banner-caption">Akses eksklusif satu pintu dengan jalan selebar 7 meter dan lanskap hijau asri.</p>
-                </div>
-              </div>
-
-              <div class="comfort-features-grid">
-                <div class="comfort-feature-card">
-                  <div class="comfort-icon">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                      <line x1="4" y1="21" x2="4" y2="14" />
-                      <line x1="4" y1="10" x2="4" y2="3" />
-                      <line x1="12" y1="21" x2="12" y2="12" />
-                      <line x1="12" y1="8" x2="12" y2="3" />
-                      <line x1="20" y1="21" x2="20" y2="16" />
-                      <line x1="20" y1="12" x2="20" y2="3" />
-                      <line x1="1" y1="14" x2="7" y2="14" />
-                      <line x1="9" y1="8" x2="15" y2="8" />
-                      <line x1="17" y1="16" x2="23" y2="16" />
-                    </svg>
-                  </div>
-                  <h3 class="comfort-title">ROW Jalan 7 Meter</h3>
-                  <p class="comfort-desc">Akses jalan lebar, dua mobil papasan leluasa dengan kanopi hijau teduh.</p>
-                </div>
-
-                <div class="comfort-feature-card">
-                  <div class="comfort-icon">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    </svg>
-                  </div>
-                  <h3 class="comfort-title">One Gate System</h3>
-                  <p class="comfort-desc">Akses tunggal dengan pos keamanan 24 jam dan barrier gate otomatis RFID.</p>
-                </div>
-
-                <div class="comfort-feature-card">
-                  <div class="comfort-icon">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                      <circle cx="12" cy="13" r="4" />
-                    </svg>
-                  </div>
-                  <h3 class="comfort-title">CCTV 24 Jam Kawasan</h3>
-                  <p class="comfort-desc">Pemantauan menyeluruh di setiap sudut gerbang, clubhouse, dan area publik.</p>
-                </div>
-
-                <div class="comfort-feature-card">
-                  <div class="comfort-icon">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M12 22v-6M12 16c-3 0-5-2-5-5a5 5 0 0 1 10 0c0 3-2 5-5 5z" />
-                    </svg>
-                  </div>
-                  <h3 class="comfort-title">Ruang Terbuka Hijau</h3>
-                  <p class="comfort-desc">Taman lanskap tematik sebagai paru-paru kawasan dan ruang rileks anak.</p>
-                </div>
-              </div>
-
-              <!-- Brochure Download Action -->
-              <div class="brochure-download-bar">
-                <a href="The%20Park%20Townhouse%20Brochure.pdf" download="The-Park-Townhouse-Brochure.pdf"
-                  class="btn-brochure-action">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span>Unduh E-Brochure Lengkap (PDF)</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- 7. CLUBHOUSE & ANDARA IMPERIAL SUPER APP -->
-            <div class="landing-section-card">
-              <div class="section-card-head">
-                <span class="section-tag-gold">CLUBHOUSE &amp; SUPER APP</span>
-                <h2 class="section-card-title">Satu Aplikasi. Semua Kendali di Genggaman.</h2>
-                <p class="section-card-sub">Akses gerbang, reservasi fasilitas clubhouse, dan layanan hunian dalam satu
-                  sentuhan praktis.</p>
-              </div>
-
-              <div class="app-mockup-frame">
-                <div class="app-screen-container">
-                  <div class="app-header-bar">
-                    <span class="app-brand-name">THE PARK RESIDENCE APP</span>
-                    <span class="app-battery-status">4G 100%</span>
-                  </div>
-
-                  <div class="app-user-greeting">
-                    <span class="app-greet-sub">Selamat Sore,</span>
-                    <h4 class="app-greet-name">Bapak/Ibu Penghuni</h4>
-                  </div>
-
-                  <!-- 6 Smart App Modules -->
-                  <div class="app-icons-grid">
-                    <button type="button" class="app-icon-item" onclick="triggerAppFeature('lock')">
-                      <div class="icon-circle">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                        </svg>
-                      </div>
-                      <span>Smart Lock</span>
-                    </button>
-
-                    <button type="button" class="app-icon-item" onclick="triggerAppFeature('qr')">
-                      <div class="icon-circle">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <rect x="3" y="3" width="7" height="7" />
-                          <rect x="14" y="3" width="7" height="7" />
-                          <rect x="3" y="14" width="7" height="7" />
-                          <rect x="14" y="14" width="7" height="7" />
-                        </svg>
-                      </div>
-                      <span>QR Tamu</span>
-                    </button>
-
-                    <button type="button" class="app-icon-item" onclick="triggerAppFeature('booking')">
-                      <div class="icon-circle">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                          <line x1="16" y1="2" x2="16" y2="6" />
-                          <line x1="8" y1="2" x2="8" y2="6" />
-                          <line x1="3" y1="10" x2="21" y2="10" />
-                        </svg>
-                      </div>
-                      <span>Booking Club</span>
-                    </button>
-
-                    <button type="button" class="app-icon-item" onclick="triggerAppFeature('billing')">
-                      <div class="icon-circle">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <line x1="12" y1="1" x2="12" y2="23" />
-                          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                        </svg>
-                      </div>
-                      <span>Tagihan IPL</span>
-                    </button>
-
-                    <button type="button" class="app-icon-item" onclick="triggerAppFeature('report')">
-                      <div class="icon-circle">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                        </svg>
-                      </div>
-                      <span>Lapor Estate</span>
-                    </button>
-
-                    <button type="button" class="app-icon-item alert-icon" onclick="triggerAppFeature('panic')">
-                      <div class="icon-circle">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <circle cx="12" cy="12" r="10" />
-                          <line x1="12" y1="8" x2="12" y2="12" />
-                          <line x1="12" y1="16" x2="12.01" y2="16" />
-                        </svg>
-                      </div>
-                      <span>Darurat 24H</span>
-                    </button>
-                  </div>
-
-                  <div class="app-toast-feedback" id="appMockToast">Sentuh salah satu fitur untuk demonstrasi</div>
-                </div>
-              </div>
-            </div>
-
             <!-- 8. MEDIA SOSIAL RESMI -->
             <div class="landing-section-card">
               <div class="section-card-head">
@@ -2254,336 +2079,6 @@
                   </div>
                   <span class="social-handle">+62 812-3456-7890</span>
                 </a>
-              </div>
-            </div>
-
-            <!-- 9. 11 PILAR KEUNGGULAN -->
-            <div class="landing-section-card">
-              <div class="section-card-head">
-                <span class="section-tag-gold">STANDAR JAPANDI</span>
-                <h2 class="section-card-title">11 Pilar Keunggulan</h2>
-                <p class="section-card-sub">Standar kenyamanan, mutu konstruksi, dan legalitas untuk hunian bernilai
-                  jangka panjang.</p>
-              </div>
-
-              <!-- Visual Vignette Banner: Arsitektur Japandi & Lingkungan Asri -->
-              <div class="comfort-vignette-banner">
-                <img src="assets/drive/housee.jpeg" alt="Desain Arsitektur Japandi The Park Townhouse" class="comfort-banner-img" loading="lazy" />
-                <div class="comfort-banner-overlay">
-                  <span class="comfort-banner-badge">JAPANDI ARCHITECTURAL EXCELLENCE</span>
-                  <p class="comfort-banner-caption">Harmoni presisi fungsional Jepang dan kehangatan Skandinavia untuk warisan masa depan.</p>
-                </div>
-              </div>
-
-              <div class="eleven-pillars-grid">
-                <div class="eleven-pillar-card">
-                  <div class="ep-num">01</div>
-                  <h4 class="ep-title">Desain Japandi Modern</h4>
-                  <p class="ep-desc">Kombinasi estetika bersih Jepang dan kehangatan Skandinavia dua lantai.</p>
-                </div>
-                <div class="eleven-pillar-card">
-                  <div class="ep-num">02</div>
-                  <h4 class="ep-title">Koridor Emas Sukoharjo</h4>
-                  <p class="ep-desc">Akses tercepat ke Gelora Merdeka, Jl. Jenderal Sudirman, dan fasilitas publik.</p>
-                </div>
-                <div class="eleven-pillar-card">
-                  <div class="ep-num">03</div>
-                  <h4 class="ep-title">Legalitas SHM Pecah</h4>
-                  <p class="ep-desc">Sertifikat sudah pecah per kavling (Nagoya), IMB/PBG siap AJB langsung.</p>
-                </div>
-                <div class="eleven-pillar-card">
-                  <div class="ep-num">04</div>
-                  <h4 class="ep-title">Clubhouse Eksklusif 177 m²</h4>
-                  <p class="ep-desc">Kolam renang dewasa & anak, gym center, serta mini golf 9-hole.</p>
-                </div>
-                <div class="eleven-pillar-card">
-                  <div class="ep-num">05</div>
-                  <h4 class="ep-title">Smart One-Gate RFID</h4>
-                  <p class="ep-desc">Keamanan pos 24 jam dengan barrier gate otomatis dan integrasi mobile app.</p>
-                </div>
-                <div class="eleven-pillar-card">
-                  <div class="ep-num">06</div>
-                  <h4 class="ep-title">ROW Jalan Lebar 7 Meter</h4>
-                  <p class="ep-desc">Paving mutu K-350, manuver kendaraan dua arah leluasa dan kanopi teduh.</p>
-                </div>
-                <div class="eleven-pillar-card">
-                  <div class="ep-num">07</div>
-                  <h4 class="ep-title">Bebas Banjir Dataran Tinggi</h4>
-                  <p class="ep-desc">Elevasi kawasan aman dengan sistem drainase tertutup berskala modern.</p>
-                </div>
-                <div class="eleven-pillar-card">
-                  <div class="ep-num">08</div>
-                  <h4 class="ep-title">Garasi Dalam + Carport</h4>
-                  <p class="ep-desc">Mobil terlindung aman di dalam rumah dengan ventilasi udara terintegrasi.</p>
-                </div>
-                <div class="eleven-pillar-card">
-                  <div class="ep-num">09</div>
-                  <h4 class="ep-title">Potensi Capital Gain 18%</h4>
-                  <p class="ep-desc">Perkembangan kawasan pesat dengan potensi sewa tinggi bagi ekspatriat &
-                    profesional.</p>
-                </div>
-                <div class="eleven-pillar-card">
-                  <div class="ep-num">10</div>
-                  <h4 class="ep-title">Fleksibilitas Denah Ruang</h4>
-                  <p class="ep-desc">Denah lantai 1 & 2 dapat dikustomisasi sesuai preferensi kebutuhan keluarga.</p>
-                </div>
-                <div class="eleven-pillar-card">
-                  <div class="ep-num">11</div>
-                  <h4 class="ep-title">Estate Management Mandiri</h4>
-                  <p class="ep-desc">Perawatan kebersihan lingkungan, keamanan, dan fasilitas clubhouse terkelola
-                    profesional.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- 10. SIMULASI INVESTASI & SEWA (LIVE YIELD & ROI) -->
-            <div class="landing-section-card">
-              <div class="section-card-head">
-                <span class="section-tag-gold">PROYEKSI BISNIS</span>
-                <h2 class="section-card-title">Simulasi Investasi &amp; Sewa</h2>
-                <p class="section-card-sub">Proyeksi pertumbuhan nilai aset dan potensi passive income sewa tahunan
-                  Anda.</p>
-              </div>
-
-              <!-- Type Toggle -->
-              <div class="cluster-pill-tabs">
-                <button type="button" class="cluster-pill-btn is-active" id="btnInvestTipe60"
-                  onclick="switchBerandaInvestType('tipe60', this)">Tipe 60 (The Oasis)</button>
-                <button type="button" class="cluster-pill-btn" id="btnInvestTipe80"
-                  onclick="switchBerandaInvestType('tipe80', this)">Tipe 80 (The Imperial)</button>
-              </div>
-
-              <!-- Calculation Output Box -->
-              <div class="invest-calc-box">
-                <div class="invest-stats-header">
-                  <div class="stat-main">
-                    <span class="stat-label">Total Keuntungan 5 Tahun (ROI)</span>
-                    <h3 class="stat-val" id="investRoiVal">Rp 674.655.879</h3>
-                    <span class="stat-badge-green" id="investRoiPercent">+135% Return on Investment</span>
-                  </div>
-                </div>
-
-                <div class="invest-breakdown-list">
-                  <div class="breakdown-row">
-                    <span>Estimasi Harga Beli Saat Ini:</span>
-                    <strong id="investBuyPrice">Rp 500.000.000</strong>
-                  </div>
-                  <div class="breakdown-row">
-                    <span>Estimasi Sewa Tahunan:</span>
-                    <strong id="investRentalYield">Rp 35.000.000 / thn</strong>
-                  </div>
-                  <div class="breakdown-row">
-                    <span>Kenaikan Properti Tahunan:</span>
-                    <strong id="investCapitalGain">15% / tahun</strong>
-                  </div>
-                  <div class="breakdown-row">
-                    <span>Proyeksi Nilai Tahun ke-5:</span>
-                    <strong id="investYear5Val">Rp 1.174.655.879</strong>
-                  </div>
-                  <div class="breakdown-row highlight-row">
-                    <span>Annualized Capital Gain:</span>
-                    <strong id="investAnnualized">27.1% p.a.</strong>
-                  </div>
-                  <div class="breakdown-row highlight-row">
-                    <span>Rental Yield Rate:</span>
-                    <strong id="investYieldRate">6.9% / tahun</strong>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 11. TIPE UNIT (DEDICATED LUXURY PRODUCT CARDS) -->
-            <div class="product-showcase-section" id="productShowcaseSection">
-              <div class="section-card-head">
-                <span class="section-tag-gold">KATALOG PRODUK UTAMA</span>
-                <h2 class="section-card-title">Pilihan Tipe Produk Hunian</h2>
-                <p class="section-card-sub">Arsitektur Japandi dua lantai, garasi terlindung, dan kepastian sertifikat
-                  SHM pecah sempurna.</p>
-              </div>
-
-              <div class="product-cards-grid">
-                <!-- PRODUCT CARD 1: TIPE GOLD (NAGOYA) -->
-                <div class="product-card-item" onclick="openProductTypeDetail('nagoya', 'B.02')"
-                  style="cursor: pointer;">
-                  <div class="product-card-badge-row">
-                    <span class="badge-ready">Ready &amp; Indent</span>
-                    <span class="badge-cluster">Klaster Nagoya</span>
-                  </div>
-                  <div class="product-card-img-wrap auto-slider-wrap" id="sliderGoldNagoya">
-                    <div class="auto-slider-track">
-                      <img src="assets/drive/house.jpeg" alt="Tipe Gold Nagoya - Tampak Depan"
-                        class="product-card-img slide-item" />
-                      <img src="assets/drive/dalam-9.png" alt="Tipe Gold Nagoya - Interior Ruang Keluarga"
-                        class="product-card-img slide-item" />
-                      <img src="assets/drive/dalam-6.png" alt="Tipe Gold Nagoya - Kamar Tidur &amp; Balkon"
-                        class="product-card-img slide-item" />
-                    </div>
-                    <div class="slider-dot-indicators">
-                      <span class="s-dot is-active"></span>
-                      <span class="s-dot"></span>
-                      <span class="s-dot"></span>
-                    </div>
-                    <span class="product-card-spec-tag">Tipe Gold Nagoya LB 75 m² · LT 60–63 m²</span>
-                  </div>
-                  <div class="product-card-body">
-                    <div class="product-title-row">
-                      <div>
-                        <h4 class="product-name">Tipe Gold (Nagoya)</h4>
-                        <span class="product-code">B.02 – B.04</span>
-                      </div>
-                    </div>
-                    <p class="product-tagline">Hunian Japandi terdepan dengan akses tercepat ke gerbang dan clubhouse.
-                    </p>
-                    <div class="product-features-row">
-                      <div class="feat-badge"><span>KT</span><strong>3</strong></div>
-                      <div class="feat-badge"><span>KM</span><strong>2</strong></div>
-                      <div class="feat-badge"><span>Garasi</span><strong>1+1</strong></div>
-                      <div class="feat-badge"><span>Lantai</span><strong>2</strong></div>
-                    </div>
-                    <div class="product-pricing-box">
-                      <div class="price-row">
-                        <span class="price-label">Cash Keras (Nov 2026):</span>
-                        <strong class="price-val">Rp 650 Juta</strong>
-                      </div>
-                      <div class="price-sub-row">
-                        <span>Cash Tempo 24 bln: <strong>Rp 30,5 jt/bln</strong></span>
-                        <span>KPR: <strong>Rp 4,2 jt/bln</strong></span>
-                      </div>
-                    </div>
-                    <div class="product-card-actions" onclick="event.stopPropagation()">
-                      <button type="button" class="btn-card-denah"
-                        onclick="openDenahSpecModal('Tipe Gold (Nagoya)', 'denah-tipe60.jpg')">
-                        <span>Lihat Denah</span>
-                      </button>
-                      <button type="button" class="btn-card-order"
-                        onclick="openOrderModal('Tipe Gold (Nagoya)', 'B.02-B.04', 'Rp 650 Juta')">
-                        <span>Pesan Unit</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- PRODUCT CARD 2: TIPE DIAMOND (TOKYO) -->
-                <div class="product-card-item" onclick="openProductTypeDetail('tokyo', 'A.05')"
-                  style="cursor: pointer;">
-                  <div class="product-card-badge-row">
-                    <span class="badge-ready badge-exclusive">Eksklusif Intim</span>
-                    <span class="badge-cluster">Klaster Tokyo</span>
-                  </div>
-                  <div class="product-card-img-wrap auto-slider-wrap" id="sliderDiamondTokyo">
-                    <div class="auto-slider-track">
-                      <img src="assets/drive/dalam-6.png" alt="Tipe Diamond Tokyo - Kamar Utama"
-                        class="product-card-img slide-item" />
-                      <img src="assets/drive/house.jpeg" alt="Tipe Diamond Tokyo - Fasad Depan"
-                        class="product-card-img slide-item" />
-                      <img src="assets/drive/dalam-9.png" alt="Tipe Diamond Tokyo - Living Room"
-                        class="product-card-img slide-item" />
-                    </div>
-                    <div class="slider-dot-indicators">
-                      <span class="s-dot is-active"></span>
-                      <span class="s-dot"></span>
-                      <span class="s-dot"></span>
-                    </div>
-                    <span class="product-card-spec-tag">Tipe Diamond Tokyo LB 80 m² · LT 80 m²</span>
-                  </div>
-                  <div class="product-card-body">
-                    <div class="product-title-row">
-                      <div>
-                        <h4 class="product-name">Tipe Diamond (Tokyo)</h4>
-                        <span class="product-code">A.05 – A.08</span>
-                      </div>
-                    </div>
-                    <p class="product-tagline">Skala lingkungan lebih privat dengan taman belakang ekstra dan
-                      fleksibilitas ruang.</p>
-                    <div class="product-features-row">
-                      <div class="feat-badge"><span>KT</span><strong>3–4</strong></div>
-                      <div class="feat-badge"><span>KM</span><strong>2–3</strong></div>
-                      <div class="feat-badge"><span>Garasi</span><strong>1+1</strong></div>
-                      <div class="feat-badge"><span>Lantai</span><strong>2</strong></div>
-                    </div>
-                    <div class="product-pricing-box">
-                      <div class="price-row">
-                        <span class="price-label">Cash Keras (Nov 2026):</span>
-                        <strong class="price-val">Rp 679 Juta</strong>
-                      </div>
-                      <div class="price-sub-row">
-                        <span>Cash Tempo 24 bln: <strong>Rp 31,9 jt/bln</strong></span>
-                        <span>KPR: <strong>Rp 4,4 jt/bln</strong></span>
-                      </div>
-                    </div>
-                    <div class="product-card-actions" onclick="event.stopPropagation()">
-                      <button type="button" class="btn-card-denah"
-                        onclick="openDenahSpecModal('Tipe Diamond (Tokyo)', 'denah-tipe80.jpg')">
-                        <span>Lihat Denah</span>
-                      </button>
-                      <button type="button" class="btn-card-order"
-                        onclick="openOrderModal('Tipe Diamond (Tokyo)', 'A.05-A.08', 'Rp 679 Juta')">
-                        <span>Pesan Unit</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- PRODUCT CARD 3: TIPE ROYAL DIAMOND (OSAKA) -->
-                <div class="product-card-item" onclick="openProductTypeDetail('osaka', 'C.01')"
-                  style="cursor: pointer;">
-                  <div class="product-card-badge-row">
-                    <span class="badge-ready badge-royal">Grand Luxury</span>
-                    <span class="badge-cluster">Klaster Osaka</span>
-                  </div>
-                  <div class="product-card-img-wrap auto-slider-wrap" id="sliderRoyalOsaka">
-                    <div class="auto-slider-track">
-                      <img src="assets/drive/housee.jpeg" alt="Tipe Royal Diamond Osaka - Tampak Fasad"
-                        class="product-card-img slide-item" />
-                      <img src="assets/drive/dalam-6.png" alt="Tipe Royal Diamond Osaka - Interior Suite"
-                        class="product-card-img slide-item" />
-                      <img src="assets/drive/dalam-9.png" alt="Tipe Royal Diamond Osaka - Ruang Keluarga Mewah"
-                        class="product-card-img slide-item" />
-                    </div>
-                    <div class="slider-dot-indicators">
-                      <span class="s-dot is-active"></span>
-                      <span class="s-dot"></span>
-                      <span class="s-dot"></span>
-                    </div>
-                    <span class="product-card-spec-tag">Tipe Royal Diamond Osaka LB 110 m² · LT 90–125 m²</span>
-                  </div>
-                  <div class="product-card-body">
-                    <div class="product-title-row">
-                      <div>
-                        <h4 class="product-name">Tipe Royal Diamond (Osaka)</h4>
-                        <span class="product-code">C.01 – C.06</span>
-                      </div>
-                    </div>
-                    <p class="product-tagline">Varian termewah dengan garasi dobel muat hingga 3 mobil keluarga dan
-                      suite bedroom luas.</p>
-                    <div class="product-features-row">
-                      <div class="feat-badge"><span>KT</span><strong>4</strong></div>
-                      <div class="feat-badge"><span>KM</span><strong>3</strong></div>
-                      <div class="feat-badge"><span>Garasi</span><strong>2+1 (3 Mobil)</strong></div>
-                      <div class="feat-badge"><span>Lantai</span><strong>2</strong></div>
-                    </div>
-                    <div class="product-pricing-box">
-                      <div class="price-row">
-                        <span class="price-label">Cash Keras (Nov 2026):</span>
-                        <strong class="price-val">Rp 895 Juta</strong>
-                      </div>
-                      <div class="price-sub-row">
-                        <span>Cash Tempo 24 bln: <strong>Rp 42,1 jt/bln</strong></span>
-                        <span>KPR: <strong>Rp 5,8 jt/bln</strong></span>
-                      </div>
-                    </div>
-                    <div class="product-card-actions" onclick="event.stopPropagation()">
-                      <button type="button" class="btn-card-denah"
-                        onclick="openDenahSpecModal('Tipe Royal Diamond (Osaka)', 'denah-tipe110.jpg')">
-                        <span>Lihat Denah</span>
-                      </button>
-                      <button type="button" class="btn-card-order"
-                        onclick="openOrderModal('Tipe Royal Diamond (Osaka)', 'C.01-C.06', 'Rp 895 Juta')">
-                        <span>Pesan Unit</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -2864,15 +2359,6 @@
                 <h2 class="section-card-title">Kata Mereka</h2>
                 <p class="section-card-sub">Kisah nyata para pembeli awal yang memilih pulang dan bertumbuh di The Park
                   Townhouse.</p>
-              </div>
-
-              <!-- Visual Vignette Banner: Kehangatan & Komunitas Resor -->
-              <div class="comfort-vignette-banner">
-                <img src="assets/drive/dalam-9.png" alt="Kehangatan Komunitas The Park Townhouse" class="comfort-banner-img" loading="lazy" />
-                <div class="comfort-banner-overlay">
-                  <span class="comfort-banner-badge">WARM LIVING EXPERIENCE</span>
-                  <p class="comfort-banner-caption">Kenyamanan interior elegan dan ruang keluarga lapang bernuansa alami yang mendamaikan.</p>
-                </div>
               </div>
 
               <div class="testimonial-cards-grid">
@@ -3318,112 +2804,136 @@
               </div>
             </div>
 
-            <!-- View B: Dedicated Unit Product Detail Subpage -->
+            <!-- View B: Dedicated Unit Product Detail Subpage (Matching Reference Style) -->
             <div class="unit-detail-page-container" id="unitDetailView" style="display: none;">
-              <!-- Back Header Navigation -->
-              <nav class="unit-detail-nav-bar">
-                <button type="button" class="btn-detail-back" onclick="closeUnitDetail()"
-                  aria-label="Kembali ke Katalog">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="15 18 9 12 15 6" />
-                  </svg>
-                </button>
-                <div class="unit-detail-nav-title-group">
-                  <span class="unit-detail-nav-tag" id="detailNavCluster">Klaster Osaka</span>
-                  <strong class="unit-detail-nav-id" id="detailNavId">Kavling A.9</strong>
+              <!-- Top Hero Stage -->
+              <div class="unit-detail-hero-stage">
+                <!-- Floating Top Navigation -->
+                <div class="unit-detail-floating-header">
+                  <button type="button" class="btn-detail-back-square" onclick="closeUnitDetail()"
+                    aria-label="Kembali ke Katalog">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                  </button>
+                  <div class="unit-detail-header-title" id="detailNavClusterTitle">Nagoya B.02</div>
                 </div>
-                <button type="button" class="btn-detail-share"
-                  onclick="openOrderModal('Unit', document.getElementById('detailNavId')?.textContent || 'Unit', document.getElementById('detailHeroPrice')?.textContent || '')">
-                  <span>Pesan</span>
-                </button>
-              </nav>
 
-              <!-- Hero Gallery & Key Specs -->
-              <div class="unit-detail-hero-card">
+                <!-- Main Hero Media -->
                 <div class="unit-detail-media-wrap" id="detailHeroMediaWrap" onclick="openUnitPhotoLightbox()"
-                  title="Klik untuk lihat foto ukuran penuh" style="cursor: pointer;">
+                  title="Klik untuk lihat foto ukuran penuh">
                   <img src="assets/drive/house.jpeg" alt="Detail Unit" class="unit-detail-hero-img" id="detailHeroImg">
+                  <div class="unit-detail-hero-scrim"></div>
                   <span class="unit-detail-status-pill" id="detailHeroStatus">Tersedia</span>
 
                   <button type="button" class="detail-gallery-arrow prev"
                     onclick="event.stopPropagation(); stepDetailGallery(-1);" aria-label="Foto Sebelumnya">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.5">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
                       <polyline points="15 18 9 12 15 6" />
                     </svg>
                   </button>
                   <button type="button" class="detail-gallery-arrow next"
                     onclick="event.stopPropagation(); stepDetailGallery(1);" aria-label="Foto Selanjutnya">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.5">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
                       <polyline points="9 18 15 12 9 6" />
                     </svg>
                   </button>
 
                   <div class="detail-gallery-badge-row">
                     <span class="gallery-counter-badge" id="detailGalleryCounter">📷 1 / 5</span>
-                    <span class="gallery-zoom-hint">
-                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor"
-                        stroke-width="2.2">
-                        <circle cx="11" cy="11" r="8" />
-                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                        <line x1="11" y1="8" x2="11" y2="14" />
-                        <line x1="8" y1="11" x2="14" y2="11" />
-                      </svg>
-                      Lihat Foto
-                    </span>
-                  </div>
-
-                  <div class="unit-detail-media-overlay">
-                    <span class="unit-detail-badge" id="detailHeroType">Tipe T80 · 2 Lantai</span>
-                    <h2 class="unit-detail-hero-title" id="detailHeroTitle">Nagoya B.02</h2>
                   </div>
                 </div>
 
-                <!-- Gallery Thumbnails Strip -->
-                <div class="unit-detail-gallery-strip" id="detailGalleryThumbStrip">
+                <!-- Floating Vertical Thumbnails on Left (Matching Reference Image) -->
+                <div class="unit-detail-gallery-strip vertical-strip" id="detailGalleryThumbStrip">
                   <!-- Dynamically populated thumbnails -->
                 </div>
-
-                <div class="unit-detail-quick-strip">
-                  <div class="detail-strip-col">
-                    <span class="lbl">Estimasi Harga</span>
-                    <strong class="val price-val" id="detailHeroPrice">Rp 498 Juta</strong>
-                  </div>
-                  <div class="detail-strip-col">
-                    <span class="lbl">Cicilan Mulai</span>
-                    <strong class="val" id="detailHeroCicilan">Rp 3,8 Jt/bln</strong>
-                  </div>
-                  <div class="detail-strip-col">
-                    <span class="lbl">Kepemilikan</span>
-                    <strong class="val gold-val">SHM Siap Balik Nama</strong>
-                  </div>
-                </div>
               </div>
 
-              <!-- 4 Architecture Metric Cards -->
-              <div class="unit-detail-metrics-grid">
-                <div class="detail-metric-card">
-                  <span class="dm-label">Kamar Tidur</span>
-                  <strong class="dm-val" id="detailBedsVal">3 KT</strong>
-                  <span class="dm-sub">Ruang utama &amp; anak</span>
+              <!-- Signature Arch Dome White Bottom Sheet -->
+              <div class="unit-detail-dome-sheet">
+                <!-- Dome Header: Centered Title & Location in the Dome -->
+                <div class="detail-dome-header">
+                  <h1 class="detail-dome-title" id="detailHeroTitle">Nagoya B.02</h1>
+                  <div class="detail-dome-location">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span id="detailNavCluster">Klaster Nagoya</span> · <strong id="detailNavId">Kavling B.02</strong> · <span>Sukoharjo, Solo Baru</span>
+                  </div>
+                  <span class="detail-type-pill" id="detailHeroType">Tipe T80 · 2 Lantai · Japandi Modern</span>
+                  <div class="detail-key-specs-tags">
+                    <span class="spec-tag-item"><strong id="detailLbVal">60</strong> m² LB</span>
+                    <span class="spec-tag-dot">•</span>
+                    <span class="spec-tag-item"><strong id="detailLtVal">63</strong> m² LT</span>
+                    <span class="spec-tag-dot">•</span>
+                    <span class="spec-tag-item" id="detailFloorsVal">2 Lantai</span>
+                    <span class="spec-tag-dot">•</span>
+                    <span class="spec-tag-item highlight-shm">SHM Siap Balik Nama</span>
+                  </div>
                 </div>
-                <div class="detail-metric-card">
-                  <span class="dm-label">Kamar Mandi</span>
-                  <strong class="dm-val" id="detailBathsVal">2 KM</strong>
-                  <span class="dm-sub">Sanitair Toto / setara</span>
+
+                <!-- Description Section -->
+                <div class="detail-desc-block">
+                  <h3 class="detail-block-title">Description</h3>
+                  <p class="detail-desc-paragraph" id="detailStoryDesc">
+                    Kavling B.02 di Klaster Nagoya menghadirkan hunian 2 lantai T80 (LT 63m² / LB 60m²) dengan sirkulasi udara alami dan pencahayaan matahari pagi berkonsep Japandi Modern.
+                  </p>
                 </div>
-                <div class="detail-metric-card">
-                  <span class="dm-label">Luas Bangunan</span>
-                  <strong class="dm-val" id="detailLbVal">60 m²</strong>
-                  <span class="dm-sub">Optimalisasi 2 lantai</span>
+
+                <!-- 4 Circular Spec Badges (Bedrooms, Bathrooms, Living, Kitchen) -->
+                <div class="detail-specs-circle-row">
+                  <div class="spec-circle-col">
+                    <div class="spec-circle-icon">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
+                        <path d="M2 9v11M22 9v11M2 14h20M4 14V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M6 8h4M14 8h4" />
+                      </svg>
+                      <span class="spec-badge-count" id="detailBedsVal">3</span>
+                    </div>
+                    <span class="spec-circle-label">Bedroom</span>
+                  </div>
+
+                  <div class="spec-circle-col">
+                    <div class="spec-circle-icon">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
+                        <path d="M9 6h6a3 3 0 0 1 3 3v2H6V9a3 3 0 0 1 3-3zM4 11h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM5 19v2M19 19v2" />
+                      </svg>
+                      <span class="spec-badge-count" id="detailBathsVal">2</span>
+                    </div>
+                    <span class="spec-circle-label">Bathroom</span>
+                  </div>
+
+                  <div class="spec-circle-col">
+                    <div class="spec-circle-icon">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
+                        <path d="M4 18v3M20 18v3M2 11a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7H2v-7zM6 9V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" />
+                      </svg>
+                      <span class="spec-badge-count" id="detailLivingVal">1</span>
+                    </div>
+                    <span class="spec-circle-label">Sitting Area</span>
+                  </div>
+
+                  <div class="spec-circle-col">
+                    <div class="spec-circle-icon">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
+                        <rect x="5" y="2" width="14" height="20" rx="2" />
+                        <line x1="5" y1="10" x2="19" y2="10" />
+                        <line x1="9" y1="5" x2="9" y2="8" />
+                        <line x1="9" y1="13" x2="9" y2="16" />
+                      </svg>
+                      <span class="spec-badge-count" id="detailKitchenVal">1</span>
+                    </div>
+                    <span class="spec-circle-label">Kitchen</span>
+                  </div>
                 </div>
-                <div class="detail-metric-card">
-                  <span class="dm-label">Luas Tanah</span>
-                  <strong class="dm-val" id="detailLtVal">63 m²</strong>
-                  <span class="dm-sub">Taman &amp; carport</span>
+
+                <!-- Hidden fallback for legacy price & code bindings -->
+                <div style="display: none;">
+                  <span id="detailHeroPrice"></span>
+                  <span id="detailHeroCicilan"></span>
+                  <span id="detailStickyCode"></span>
                 </div>
-              </div>
 
               <!-- Ruang Hidup & Keunggulan Kavling Ini -->
               <div class="unit-detail-section-card">
@@ -3756,23 +3266,27 @@
                 </p>
               </div>
 
-              <!-- Sticky Floating Action Bar for Unit Detail -->
+              <!-- Sticky Floating Action Bar for Unit Detail (Matching Reference Image) -->
               <div class="unit-detail-sticky-bar">
-                <div class="detail-sticky-info">
-                  <span class="ds-unit-code" id="detailStickyCode">Osaka A.9</span>
-                  <strong class="ds-unit-price" id="detailStickyPrice">Rp 906 Juta</strong>
+                <div class="detail-sticky-price-group">
+                  <span class="sticky-price-amount" id="detailStickyPrice">Rp 498 Juta</span>
+                  <span class="sticky-price-sub" id="detailStickyCicilan">Cicilan Rp 3,8 Jt/bln</span>
                 </div>
                 <div class="detail-sticky-actions">
-                  <button type="button" class="btn-detail-wa"
-                    onclick="window.open('https://wa.me/628174983251?text=Halo%20saya%20tertarik%20dengan%20unit%20The%20Park%20Townhouse%20kavling%20' + encodeURIComponent(document.getElementById('detailNavId')?.textContent || ''), '_blank')">
-                    <span>Tanya WA</span>
+                  <button type="button" class="btn-detail-wa-square"
+                    onclick="window.open('https://wa.me/628174983251?text=Halo%20saya%20tertarik%20dengan%20unit%20The%20Park%20Townhouse%20kavling%20' + encodeURIComponent(document.getElementById('detailNavId')?.textContent || ''), '_blank')"
+                    aria-label="Tanya WhatsApp">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
+                    </svg>
                   </button>
-                  <button type="button" class="btn-detail-order" id="detailStickyOrderBtn"
+                  <button type="button" class="btn-book-now" id="detailStickyOrderBtn"
                     onclick="orderCurrentDetailUnit()">
-                    <span>Pesan Kavling Ini</span>
+                    Book Now
                   </button>
                 </div>
               </div>
+            </div> <!-- /unit-detail-dome-sheet -->
             </div>
           </section>
 
@@ -3834,6 +3348,577 @@
                 </div>
               </div>
 
+
+            </div>
+          </section>
+
+          <!-- TAB 3: SITE PLAN -->
+          <section class="landing-tab-panel" id="panelSitePlan" style="display: none;">
+            <!-- Site Plan Navbar Header (Frameless Centered Title + Segmented Pills) -->
+            <div class="siteplan-navbar-header">
+              <h2 class="siteplan-nav-title">Site Plan</h2>
+              <div class="fasilitas-subpage-pills" id="siteplanClusterTabs">
+                <button type="button" class="f-sub-pill is-active" id="btnPageClusterNagoya"
+                  onclick="switchLandingSiteplan('nagoya', this)">Nagoya</button>
+                <button type="button" class="f-sub-pill" id="btnPageClusterOsaka"
+                  onclick="switchLandingSiteplan('osaka', this)">Osaka</button>
+                <button type="button" class="f-sub-pill" id="btnPageClusterTokyo"
+                  onclick="switchLandingSiteplan('tokyo', this)">Tokyo</button>
+              </div>
+            </div>
+
+            <!-- 4B. UNIT SHOWCASE PER CLUSTER (Preview Carousel & Link ke Halaman Unit) -->
+            <div class="landing-section-card" id="secBerandaUnitShowcase">
+              <div class="section-card-head">
+                <span class="section-tag-gold">PILIHAN UNIT PER CLUSTER</span>
+                <h2 class="section-card-title">Koleksi Hunian Japandi Modern</h2>
+                <p class="section-card-sub">30 unit hunian terkurasi dalam 3 karakter klaster: Nagoya, Tokyo, dan Osaka.
+                  Temukan yang paling selaras bagi keluarga.</p>
+              </div>
+
+              <!-- Cluster Selector Tabs -->
+              <div class="cluster-pill-tabs" id="berandaShowcaseClusterTabs">
+                <button type="button" class="cluster-pill-btn is-active" id="btnShowcaseNagoya"
+                  onclick="switchBerandaShowcaseCluster('nagoya', this)">
+                  <span>Nagoya (15 Unit)</span>
+                </button>
+                <button type="button" class="cluster-pill-btn" id="btnShowcaseTokyo"
+                  onclick="switchBerandaShowcaseCluster('tokyo', this)">
+                  <span>Tokyo (7 Unit)</span>
+                </button>
+                <button type="button" class="cluster-pill-btn" id="btnShowcaseOsaka"
+                  onclick="switchBerandaShowcaseCluster('osaka', this)">
+                  <span>Osaka (9 Unit)</span>
+                </button>
+              </div>
+
+              <!-- Cluster Showcase Box (Exact Match to User Reference Screenshot) -->
+              <div class="cluster-showcase-display" id="clusterShowcaseDisplay">
+                <!-- Left Tall Hero Card -->
+                <div class="cluster-castle-hero-card" id="showcaseHeroCard">
+                  <div class="castle-card-header">
+                    <div class="castle-title-row">
+                      <h3 class="castle-name" id="showcaseClusterName">Nagoya</h3>
+                      <span class="castle-gold-dot"></span>
+                    </div>
+                    <p class="castle-tagline" id="showcaseClusterTagline">Tipe compact dengan rooftop pribadi.</p>
+                  </div>
+
+                  <div class="castle-visual-banner" id="showcaseVisualBanner">
+                    <img src="assets/drive/gate.png" alt="Klaster Nagoya" class="castle-banner-img"
+                      id="showcaseBannerImg" />
+                    <div class="castle-banner-vignette"></div>
+                    <div class="castle-price-block">
+                      <span class="castle-price-lbl">HARGA MULAI</span>
+                      <strong class="castle-price-val" id="showcaseClusterPrice">Rp 498 Juta</strong>
+                    </div>
+                  </div>
+
+                  <button type="button" class="btn-castle-detail" onclick="switchLandingTab('Unit')">
+                    <span>Lihat Detail Klaster</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Right Side: Stats Summary Bar & Horizontal Carousel -->
+                <div class="cluster-showcase-right">
+                  <!-- Summary Stats Bar -->
+                  <div class="showcase-summary-bar">
+                    <div class="showcase-stats-grid">
+                      <div class="showcase-stat-item">
+                        <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                          </svg></span>
+                        <div class="stat-text-wrap">
+                          <strong id="showcaseStatAvail">14 Unit</strong>
+                          <span>TERSEDIA</span>
+                        </div>
+                      </div>
+                      <div class="showcase-stat-item">
+                        <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="12" y1="3" x2="12" y2="21"></line>
+                          </svg></span>
+                        <div class="stat-text-wrap">
+                          <strong id="showcaseStatLb">60 / 80 m²</strong>
+                          <span>LB MULAI</span>
+                        </div>
+                      </div>
+                      <div class="showcase-stat-item">
+                        <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polygon points="3 20 8 4 21 4 16 20 3 20"></polygon>
+                          </svg></span>
+                        <div class="stat-text-wrap">
+                          <strong id="showcaseStatLt">63–99 m²</strong>
+                          <span>LT MULAI</span>
+                        </div>
+                      </div>
+                      <div class="showcase-stat-item">
+                        <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="12" y1="3" x2="12" y2="21"></line>
+                          </svg></span>
+                        <div class="stat-text-wrap">
+                          <strong id="showcaseStatBeds">3-4 KT</strong>
+                          <span>K. TIDUR</span>
+                        </div>
+                      </div>
+                      <div class="showcase-stat-item">
+                        <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M2 12h20"></path>
+                            <path d="M7 12V7a3 3 0 0 1 6 0v5"></path>
+                          </svg></span>
+                        <div class="stat-text-wrap">
+                          <strong id="showcaseStatBaths">2-3 KM</strong>
+                          <span>K. MANDI</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="showcase-action-cell" onclick="switchLandingTab('Unit')"
+                      role="button" tabindex="0" title="Lihat Semua Unit">
+                      <span class="stat-icon stat-icon-action">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                          stroke-width="2.5">
+                          <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                      </span>
+                      <div class="stat-text-wrap">
+                        <strong id="showcaseSeeAllLabel">Semua Unit</strong>
+                        <span>KATALOG UNIT</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Carousel Track Container with Left/Right Arrows -->
+                  <div class="showcase-carousel-wrapper">
+                    <button type="button" class="carousel-arrow-btn prev" onclick="scrollBerandaUnitsCarousel(-1)"
+                      aria-label="Sebelumnya">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+                    <div class="showcase-units-carousel" id="berandaUnitsCarousel">
+                      <!-- Rendered dynamically by switchBerandaShowcaseCluster -->
+                    </div>
+                    <button type="button" class="carousel-arrow-btn next" onclick="scrollBerandaUnitsCarousel(1)"
+                      aria-label="Berikutnya">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- "Lihat Selengkapnya" Bottom CTA Linking to Halaman Unit -->
+              <div class="showcase-cta-bar">
+                <button type="button" class="btn-primary-forest btn-block" onclick="switchLandingTab('Unit')">
+                  <span>Lihat Selengkapnya Katalog 30 Unit</span>
+                </button>
+              </div>
+            </div>
+
+            
+<div class="landing-section-card sync-masterplan-card" id="pageMasterPlan">
+              <!-- Cluster Summary Header & Top Specs -->
+              <div class="siteplan-header">
+                <div class="siteplan-title-row">
+                  <h3 class="siteplan-cluster-title" id="pageSpClusterTitle">Nagoya</h3>
+                  <span class="siteplan-shm-badge" id="pageSpShmBadge">SHM sudah pecah sempurna (Nagoya)</span>
+                </div>
+                <div class="siteplan-top-specs-box">
+                  <div class="sp-spec-item"><span>Kavling</span> <strong id="pageTopStatKavling">15 unit</strong></div>
+                  <div class="sp-spec-item"><span>Prasarana</span> <strong id="pageTopStatPrasarana">832,30 m²</strong>
+                  </div>
+                  <div class="sp-spec-item"><span>Sarana &amp; Clubhouse</span> <strong id="pageTopStatSarana">254,25
+                      m²</strong></div>
+                  <div class="sp-spec-item"><span>RTH</span> <strong id="pageTopStatRth">119,60 m²</strong></div>
+                </div>
+              </div>
+
+              <!-- Visual Site Plan Map with Clickable Lots & Compass Badge -->
+              <div class="siteplan-map-container" id="pageSiteplanMapContainer" style="margin-top: 10px;">
+                <div class="siteplan-compass-badge">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+                    <path d="M12 2L16 11H8L12 2Z" fill="#b39255" />
+                    <path d="M12 22L8 13H16L12 22Z" fill="#718277" />
+                  </svg>
+                  <span>UTARA</span>
+                </div>
+                <img src="assets/drive/siteplan-nagoya.jpg" alt="Site Plan Kawasan" class="siteplan-img"
+                  id="pageSpImg" />
+                <div class="siteplan-lots-overlay" id="pageSpLotsOverlay">
+                  <!-- Dynamically rendered kavling interactive buttons -->
+                </div>
+              </div>
+
+              <!-- Kavling Quick Selector: Clean 4-Column Pill Grid -->
+              <div class="kavling-quick-selector" style="margin-top: 14px;">
+                <div class="kavling-pills-scroll" id="pageKavlingPillsRow">
+                  <!-- Dynamically rendered pills (A.01 · 84 m², etc.) -->
+                </div>
+              </div>
+
+              <!-- Selected Lot Inspector Card -->
+              <div class="kavling-detail-card clean-frosted-card" id="pageLotInspector" style="margin-top: 14px;">
+                <div class="kavling-detail-header">
+                  <div>
+                    <span class="kavling-label">KAVLING TERPILIH</span>
+                    <h4 class="kavling-id-title" id="pageInspLotTag">Kavling A.01</h4>
+                  </div>
+                  <span class="kavling-status-badge status-available" id="pageInspLotStatus">TERSEDIA</span>
+                </div>
+
+                <div class="kavling-specs-clean">
+                  <div class="kavling-clean-row">
+                    <span class="label">Luas Bangunan</span>
+                    <strong class="val" id="pageInspLotLb">75 m²</strong>
+                  </div>
+                  <div class="kavling-clean-row">
+                    <span class="label">Luas Tanah</span>
+                    <strong class="val" id="pageInspLotLt">84 m²</strong>
+                  </div>
+                  <div class="kavling-clean-row">
+                    <span class="label">Tipe Bangunan</span>
+                    <strong class="val" id="pageInspLotType">Nagoya Gold (LB 75)</strong>
+                  </div>
+                  <div class="kavling-clean-row price-row">
+                    <span class="label">Harga Cash Keras</span>
+                    <strong class="val price-val" id="pageInspLotPrice">Rp 720 Juta</strong>
+                  </div>
+                </div>
+
+                <button type="button" class="btn-order-kavling-champagne" onclick="orderInspectedLot()">
+                  <span>Pesan Kavling Ini</span>
+                </button>
+              </div>
+
+              <!-- Siteplan Bottom Stats Grid -->
+              <div class="siteplan-stats-grid" style="margin-top: 14px;">
+                <div class="siteplan-stat-cell">
+                  <span class="stat-name">Kavling</span>
+                  <strong class="stat-number" id="pageStatKavlingVal">15 unit</strong>
+                </div>
+                <div class="siteplan-stat-cell">
+                  <span class="stat-name">Prasarana</span>
+                  <strong class="stat-number" id="pageStatPrasaranaVal">832,30 m²</strong>
+                </div>
+                <div class="siteplan-stat-cell">
+                  <span class="stat-name">Fasilitas</span>
+                  <strong class="stat-number" id="pageStatSaranaVal">254,25 m²</strong>
+                </div>
+                <div class="siteplan-stat-cell">
+                  <span class="stat-name">RTH</span>
+                  <strong class="stat-number" id="pageStatRthVal">119,60 m²</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- 11. TIPE UNIT (DEDICATED LUXURY PRODUCT CARDS) -->
+            <div class="product-showcase-section" id="productShowcaseSection">
+              <div class="section-card-head">
+                <span class="section-tag-gold">KATALOG PRODUK UTAMA</span>
+                <h2 class="section-card-title">Pilihan Tipe Produk Hunian</h2>
+                <p class="section-card-sub">Arsitektur Japandi dua lantai, garasi terlindung, dan kepastian sertifikat
+                  SHM pecah sempurna.</p>
+              </div>
+
+              <div class="product-cards-grid">
+                <!-- PRODUCT CARD 1: TIPE GOLD (NAGOYA) -->
+                <div class="product-card-item" onclick="openProductTypeDetail('nagoya', 'B.02')"
+                  style="cursor: pointer;">
+                  <div class="product-card-badge-row">
+                    <span class="badge-ready">Ready &amp; Indent</span>
+                    <span class="badge-cluster">Klaster Nagoya</span>
+                  </div>
+                  <div class="product-card-img-wrap auto-slider-wrap" id="sliderGoldNagoya">
+                    <div class="auto-slider-track">
+                      <img src="assets/drive/house.jpeg" alt="Tipe Gold Nagoya - Tampak Depan"
+                        class="product-card-img slide-item" />
+                      <img src="assets/drive/dalam-9.png" alt="Tipe Gold Nagoya - Interior Ruang Keluarga"
+                        class="product-card-img slide-item" />
+                      <img src="assets/drive/dalam-6.png" alt="Tipe Gold Nagoya - Kamar Tidur &amp; Balkon"
+                        class="product-card-img slide-item" />
+                    </div>
+                    <div class="slider-dot-indicators">
+                      <span class="s-dot is-active"></span>
+                      <span class="s-dot"></span>
+                      <span class="s-dot"></span>
+                    </div>
+                    <span class="product-card-spec-tag">Tipe Gold Nagoya LB 75 m² · LT 60–63 m²</span>
+                  </div>
+                  <div class="product-card-body">
+                    <div class="product-title-row">
+                      <div>
+                        <h4 class="product-name">Tipe Gold (Nagoya)</h4>
+                        <span class="product-code">B.02 – B.04</span>
+                      </div>
+                    </div>
+                    <p class="product-tagline">Hunian Japandi terdepan dengan akses tercepat ke gerbang dan clubhouse.
+                    </p>
+                    <div class="product-features-row">
+                      <div class="feat-badge"><span>KT</span><strong>3</strong></div>
+                      <div class="feat-badge"><span>KM</span><strong>2</strong></div>
+                      <div class="feat-badge"><span>Garasi</span><strong>1+1</strong></div>
+                      <div class="feat-badge"><span>Lantai</span><strong>2</strong></div>
+                    </div>
+                    <div class="product-pricing-box">
+                      <div class="price-row">
+                        <span class="price-label">Cash Keras (Nov 2026):</span>
+                        <strong class="price-val">Rp 650 Juta</strong>
+                      </div>
+                      <div class="price-sub-row">
+                        <span>Cash Tempo 24 bln: <strong>Rp 30,5 jt/bln</strong></span>
+                        <span>KPR: <strong>Rp 4,2 jt/bln</strong></span>
+                      </div>
+                    </div>
+                    <div class="product-card-actions" onclick="event.stopPropagation()">
+                      <button type="button" class="btn-card-denah"
+                        onclick="openDenahSpecModal('Tipe Gold (Nagoya)', 'denah-tipe60.jpg')">
+                        <span>Lihat Denah</span>
+                      </button>
+                      <button type="button" class="btn-card-order"
+                        onclick="openOrderModal('Tipe Gold (Nagoya)', 'B.02-B.04', 'Rp 650 Juta')">
+                        <span>Pesan Unit</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PRODUCT CARD 2: TIPE DIAMOND (TOKYO) -->
+                <div class="product-card-item" onclick="openProductTypeDetail('tokyo', 'A.05')"
+                  style="cursor: pointer;">
+                  <div class="product-card-badge-row">
+                    <span class="badge-ready badge-exclusive">Eksklusif Intim</span>
+                    <span class="badge-cluster">Klaster Tokyo</span>
+                  </div>
+                  <div class="product-card-img-wrap auto-slider-wrap" id="sliderDiamondTokyo">
+                    <div class="auto-slider-track">
+                      <img src="assets/drive/dalam-6.png" alt="Tipe Diamond Tokyo - Kamar Utama"
+                        class="product-card-img slide-item" />
+                      <img src="assets/drive/house.jpeg" alt="Tipe Diamond Tokyo - Fasad Depan"
+                        class="product-card-img slide-item" />
+                      <img src="assets/drive/dalam-9.png" alt="Tipe Diamond Tokyo - Living Room"
+                        class="product-card-img slide-item" />
+                    </div>
+                    <div class="slider-dot-indicators">
+                      <span class="s-dot is-active"></span>
+                      <span class="s-dot"></span>
+                      <span class="s-dot"></span>
+                    </div>
+                    <span class="product-card-spec-tag">Tipe Diamond Tokyo LB 80 m² · LT 80 m²</span>
+                  </div>
+                  <div class="product-card-body">
+                    <div class="product-title-row">
+                      <div>
+                        <h4 class="product-name">Tipe Diamond (Tokyo)</h4>
+                        <span class="product-code">A.05 – A.08</span>
+                      </div>
+                    </div>
+                    <p class="product-tagline">Skala lingkungan lebih privat dengan taman belakang ekstra dan
+                      fleksibilitas ruang.</p>
+                    <div class="product-features-row">
+                      <div class="feat-badge"><span>KT</span><strong>3–4</strong></div>
+                      <div class="feat-badge"><span>KM</span><strong>2–3</strong></div>
+                      <div class="feat-badge"><span>Garasi</span><strong>1+1</strong></div>
+                      <div class="feat-badge"><span>Lantai</span><strong>2</strong></div>
+                    </div>
+                    <div class="product-pricing-box">
+                      <div class="price-row">
+                        <span class="price-label">Cash Keras (Nov 2026):</span>
+                        <strong class="price-val">Rp 679 Juta</strong>
+                      </div>
+                      <div class="price-sub-row">
+                        <span>Cash Tempo 24 bln: <strong>Rp 31,9 jt/bln</strong></span>
+                        <span>KPR: <strong>Rp 4,4 jt/bln</strong></span>
+                      </div>
+                    </div>
+                    <div class="product-card-actions" onclick="event.stopPropagation()">
+                      <button type="button" class="btn-card-denah"
+                        onclick="openDenahSpecModal('Tipe Diamond (Tokyo)', 'denah-tipe80.jpg')">
+                        <span>Lihat Denah</span>
+                      </button>
+                      <button type="button" class="btn-card-order"
+                        onclick="openOrderModal('Tipe Diamond (Tokyo)', 'A.05-A.08', 'Rp 679 Juta')">
+                        <span>Pesan Unit</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PRODUCT CARD 3: TIPE ROYAL DIAMOND (OSAKA) -->
+                <div class="product-card-item" onclick="openProductTypeDetail('osaka', 'C.01')"
+                  style="cursor: pointer;">
+                  <div class="product-card-badge-row">
+                    <span class="badge-ready badge-royal">Grand Luxury</span>
+                    <span class="badge-cluster">Klaster Osaka</span>
+                  </div>
+                  <div class="product-card-img-wrap auto-slider-wrap" id="sliderRoyalOsaka">
+                    <div class="auto-slider-track">
+                      <img src="assets/drive/housee.jpeg" alt="Tipe Royal Diamond Osaka - Tampak Fasad"
+                        class="product-card-img slide-item" />
+                      <img src="assets/drive/dalam-6.png" alt="Tipe Royal Diamond Osaka - Interior Suite"
+                        class="product-card-img slide-item" />
+                      <img src="assets/drive/dalam-9.png" alt="Tipe Royal Diamond Osaka - Ruang Keluarga Mewah"
+                        class="product-card-img slide-item" />
+                    </div>
+                    <div class="slider-dot-indicators">
+                      <span class="s-dot is-active"></span>
+                      <span class="s-dot"></span>
+                      <span class="s-dot"></span>
+                    </div>
+                    <span class="product-card-spec-tag">Tipe Royal Diamond Osaka LB 110 m² · LT 90–125 m²</span>
+                  </div>
+                  <div class="product-card-body">
+                    <div class="product-title-row">
+                      <div>
+                        <h4 class="product-name">Tipe Royal Diamond (Osaka)</h4>
+                        <span class="product-code">C.01 – C.06</span>
+                      </div>
+                    </div>
+                    <p class="product-tagline">Varian termewah dengan garasi dobel muat hingga 3 mobil keluarga dan
+                      suite bedroom luas.</p>
+                    <div class="product-features-row">
+                      <div class="feat-badge"><span>KT</span><strong>4</strong></div>
+                      <div class="feat-badge"><span>KM</span><strong>3</strong></div>
+                      <div class="feat-badge"><span>Garasi</span><strong>2+1 (3 Mobil)</strong></div>
+                      <div class="feat-badge"><span>Lantai</span><strong>2</strong></div>
+                    </div>
+                    <div class="product-pricing-box">
+                      <div class="price-row">
+                        <span class="price-label">Cash Keras (Nov 2026):</span>
+                        <strong class="price-val">Rp 895 Juta</strong>
+                      </div>
+                      <div class="price-sub-row">
+                        <span>Cash Tempo 24 bln: <strong>Rp 42,1 jt/bln</strong></span>
+                        <span>KPR: <strong>Rp 5,8 jt/bln</strong></span>
+                      </div>
+                    </div>
+                    <div class="product-card-actions" onclick="event.stopPropagation()">
+                      <button type="button" class="btn-card-denah"
+                        onclick="openDenahSpecModal('Tipe Royal Diamond (Osaka)', 'denah-tipe110.jpg')">
+                        <span>Lihat Denah</span>
+                      </button>
+                      <button type="button" class="btn-card-order"
+                        onclick="openOrderModal('Tipe Royal Diamond (Osaka)', 'C.01-C.06', 'Rp 895 Juta')">
+                        <span>Pesan Unit</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            
+<!-- 6. HIDUP LEBIH NYAMAN (FASILITAS & KEAMANAN KAWASAN) -->
+            <div class="landing-section-card">
+              <div class="section-card-head">
+                <span class="section-tag-gold">HIDUP LEBIH NYAMAN</span>
+                <h2 class="section-card-title">Fasilitas &amp; Keamanan Kawasan</h2>
+                <p class="section-card-sub">Kenyamanan bernuansa resor dengan privasi dan keamanan 24 jam untuk
+                  keluarga.</p>
+              </div>
+
+              <div class="comfort-features-grid">
+                <div class="comfort-feature-card">
+                  <div class="comfort-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="4" y1="21" x2="4" y2="14" />
+                      <line x1="4" y1="10" x2="4" y2="3" />
+                      <line x1="12" y1="21" x2="12" y2="12" />
+                      <line x1="12" y1="8" x2="12" y2="3" />
+                      <line x1="20" y1="21" x2="20" y2="16" />
+                      <line x1="20" y1="12" x2="20" y2="3" />
+                      <line x1="1" y1="14" x2="7" y2="14" />
+                      <line x1="9" y1="8" x2="15" y2="8" />
+                      <line x1="17" y1="16" x2="23" y2="16" />
+                    </svg>
+                  </div>
+                  <h3 class="comfort-title">ROW Jalan 7 Meter</h3>
+                  <p class="comfort-desc">Akses jalan lebar, dua mobil papasan leluasa dengan kanopi hijau teduh.</p>
+                </div>
+
+                <div class="comfort-feature-card">
+                  <div class="comfort-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                  </div>
+                  <h3 class="comfort-title">One Gate System</h3>
+                  <p class="comfort-desc">Akses tunggal dengan pos keamanan 24 jam dan barrier gate otomatis RFID.</p>
+                </div>
+
+                <div class="comfort-feature-card">
+                  <div class="comfort-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                  </div>
+                  <h3 class="comfort-title">CCTV 24 Jam Kawasan</h3>
+                  <p class="comfort-desc">Pemantauan menyeluruh di setiap sudut gerbang, clubhouse, dan area publik.</p>
+                </div>
+
+                <div class="comfort-feature-card">
+                  <div class="comfort-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 22v-6M12 16c-3 0-5-2-5-5a5 5 0 0 1 10 0c0 3-2 5-5 5z" />
+                    </svg>
+                  </div>
+                  <h3 class="comfort-title">Ruang Terbuka Hijau</h3>
+                  <p class="comfort-desc">Taman lanskap tematik sebagai paru-paru kawasan dan ruang rileks anak.</p>
+                </div>
+              </div>
+
+              <!-- Brochure Download Action -->
+              <div class="brochure-download-bar">
+                <a href="The%20Park%20Townhouse%20Brochure.pdf" download="The-Park-Townhouse-Brochure.pdf"
+                  class="btn-brochure-action">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Unduh E-Brochure Lengkap (PDF)</span>
+                </a>
+              </div>
+            </div>
+
+            
+<!-- GOLD VS DIAMOND ARCHITECTURAL SHOWCASE (Moved to Site Plan) -->
+            <div class="landing-section-card" style="margin-top: 12px;">
+              <div class="surat-section-header" style="text-align: center;">
+                <h3 class="section-title" style="margin: 0; text-align: center;">Tipe Gold &amp; Diamond</h3>
+              </div>
+
+              <div class="spec-toggle-bar">
+                <button type="button" class="spec-tab-btn is-active" id="btnSpecGold" onclick="switchSpecType('gold')">
+                  Tipe Gold (LB 60–75 m²)
+                </button>
+                <button type="button" class="spec-tab-btn" id="btnSpecDiamond" onclick="switchSpecType('diamond')">
+                  Tipe Diamond (LB 80–110 m²)
+                </button>
+              </div>
+
+              <div class="spec-detail-display" id="specDetailDisplay">
+                <!-- Injected by renderSpecDetail() -->
+              </div>
+            </div>
+          
+            <div class="surat-magazine-container" style="margin-top: 12px;">
               <!-- TRIPTYCH CLUSTERS PHILOSOPHY -->
               <div class="surat-section-header">
                 <span class="section-tag-gold">KARAKTER KAWASAN</span>
@@ -3908,24 +3993,6 @@
                     </button>
                   </div>
                 </div>
-              </div>
-
-              <!-- GOLD VS DIAMOND ARCHITECTURAL SHOWCASE -->
-              <div class="surat-section-header" style="text-align: center;">
-                <h3 class="section-title" style="margin: 0; text-align: center;">Tipe Gold &amp; Diamond</h3>
-              </div>
-
-              <div class="spec-toggle-bar">
-                <button type="button" class="spec-tab-btn is-active" id="btnSpecGold" onclick="switchSpecType('gold')">
-                  Tipe Gold (LB 60–75 m²)
-                </button>
-                <button type="button" class="spec-tab-btn" id="btnSpecDiamond" onclick="switchSpecType('diamond')">
-                  Tipe Diamond (LB 80–110 m²)
-                </button>
-              </div>
-
-              <div class="spec-detail-display" id="specDetailDisplay">
-                <!-- Injected by renderSpecDetail() -->
               </div>
 
               <!-- OFFICIAL PRICE MATRIX -->
@@ -4253,117 +4320,6 @@
                 </div>
               </div>
 
-            </div>
-          </section>
-
-          <!-- TAB 3: SITE PLAN -->
-          <section class="landing-tab-panel" id="panelSitePlan" style="display: none;">
-            <!-- Site Plan Navbar Header (Frameless Centered Title + Segmented Pills) -->
-            <div class="siteplan-navbar-header">
-              <h2 class="siteplan-nav-title">Side Plan</h2>
-              <div class="fasilitas-subpage-pills" id="siteplanClusterTabs">
-                <button type="button" class="f-sub-pill is-active" id="btnPageClusterNagoya"
-                  onclick="switchLandingSiteplan('nagoya', this)">Nagoya</button>
-                <button type="button" class="f-sub-pill" id="btnPageClusterOsaka"
-                  onclick="switchLandingSiteplan('osaka', this)">Osaka</button>
-                <button type="button" class="f-sub-pill" id="btnPageClusterTokyo"
-                  onclick="switchLandingSiteplan('tokyo', this)">Tokyo</button>
-              </div>
-            </div>
-
-            <div class="landing-section-card sync-masterplan-card" id="pageMasterPlan">
-              <!-- Cluster Summary Header & Top Specs -->
-              <div class="siteplan-header">
-                <div class="siteplan-title-row">
-                  <h3 class="siteplan-cluster-title" id="pageSpClusterTitle">Nagoya</h3>
-                  <span class="siteplan-shm-badge" id="pageSpShmBadge">SHM sudah pecah sempurna (Nagoya)</span>
-                </div>
-                <div class="siteplan-top-specs-box">
-                  <div class="sp-spec-item"><span>Kavling</span> <strong id="pageTopStatKavling">15 unit</strong></div>
-                  <div class="sp-spec-item"><span>Prasarana</span> <strong id="pageTopStatPrasarana">832,30 m²</strong>
-                  </div>
-                  <div class="sp-spec-item"><span>Sarana &amp; Clubhouse</span> <strong id="pageTopStatSarana">254,25
-                      m²</strong></div>
-                  <div class="sp-spec-item"><span>RTH</span> <strong id="pageTopStatRth">119,60 m²</strong></div>
-                </div>
-              </div>
-
-              <!-- Visual Site Plan Map with Clickable Lots & Compass Badge -->
-              <div class="siteplan-map-container" id="pageSiteplanMapContainer" style="margin-top: 10px;">
-                <div class="siteplan-compass-badge">
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-                    <path d="M12 2L16 11H8L12 2Z" fill="#b39255" />
-                    <path d="M12 22L8 13H16L12 22Z" fill="#718277" />
-                  </svg>
-                  <span>UTARA</span>
-                </div>
-                <img src="assets/drive/siteplan-nagoya.jpg" alt="Site Plan Kawasan" class="siteplan-img"
-                  id="pageSpImg" />
-                <div class="siteplan-lots-overlay" id="pageSpLotsOverlay">
-                  <!-- Dynamically rendered kavling interactive buttons -->
-                </div>
-              </div>
-
-              <!-- Kavling Quick Selector: Clean 4-Column Pill Grid -->
-              <div class="kavling-quick-selector" style="margin-top: 14px;">
-                <div class="kavling-pills-scroll" id="pageKavlingPillsRow">
-                  <!-- Dynamically rendered pills (A.01 · 84 m², etc.) -->
-                </div>
-              </div>
-
-              <!-- Selected Lot Inspector Card -->
-              <div class="kavling-detail-card clean-frosted-card" id="pageLotInspector" style="margin-top: 14px;">
-                <div class="kavling-detail-header">
-                  <div>
-                    <span class="kavling-label">KAVLING TERPILIH</span>
-                    <h4 class="kavling-id-title" id="pageInspLotTag">Kavling A.01</h4>
-                  </div>
-                  <span class="kavling-status-badge status-available" id="pageInspLotStatus">TERSEDIA</span>
-                </div>
-
-                <div class="kavling-specs-clean">
-                  <div class="kavling-clean-row">
-                    <span class="label">Luas Bangunan</span>
-                    <strong class="val" id="pageInspLotLb">75 m²</strong>
-                  </div>
-                  <div class="kavling-clean-row">
-                    <span class="label">Luas Tanah</span>
-                    <strong class="val" id="pageInspLotLt">84 m²</strong>
-                  </div>
-                  <div class="kavling-clean-row">
-                    <span class="label">Tipe Bangunan</span>
-                    <strong class="val" id="pageInspLotType">Nagoya Gold (LB 75)</strong>
-                  </div>
-                  <div class="kavling-clean-row price-row">
-                    <span class="label">Harga Cash Keras</span>
-                    <strong class="val price-val" id="pageInspLotPrice">Rp 720 Juta</strong>
-                  </div>
-                </div>
-
-                <button type="button" class="btn-order-kavling-champagne" onclick="orderInspectedLot()">
-                  <span>Pesan Kavling Ini</span>
-                </button>
-              </div>
-
-              <!-- Siteplan Bottom Stats Grid -->
-              <div class="siteplan-stats-grid" style="margin-top: 14px;">
-                <div class="siteplan-stat-cell">
-                  <span class="stat-name">Kavling</span>
-                  <strong class="stat-number" id="pageStatKavlingVal">15 unit</strong>
-                </div>
-                <div class="siteplan-stat-cell">
-                  <span class="stat-name">Prasarana</span>
-                  <strong class="stat-number" id="pageStatPrasaranaVal">832,30 m²</strong>
-                </div>
-                <div class="siteplan-stat-cell">
-                  <span class="stat-name">Fasilitas</span>
-                  <strong class="stat-number" id="pageStatSaranaVal">254,25 m²</strong>
-                </div>
-                <div class="siteplan-stat-cell">
-                  <span class="stat-name">RTH</span>
-                  <strong class="stat-number" id="pageStatRthVal">119,60 m²</strong>
-                </div>
-              </div>
             </div>
           </section>
 
@@ -5281,28 +5237,29 @@
         <!-- Mandatory Bottom Navigation Bar (Shown ONLY after saving configuration) -->
         <nav class="landing-bottom-bar" id="landingBottomBar" style="display: none;">
           <button class="bottom-nav-tab is-active" id="tabBtnBeranda" onclick="switchLandingTab('Beranda', this)"
-            type="button">
+            type="button" aria-label="Beranda">
             <span class="b-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M3 10l9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z" />
-                <path d="M9 22V12h6v10" />
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 20V10.5z" />
+                <path d="M9 21V12h6v9" />
               </svg>
             </span>
             <span class="b-text">Beranda</span>
           </button>
           <button class="bottom-nav-tab" id="tabBtnSuratCinta" onclick="switchLandingTab('SuratCinta', this)"
-            type="button">
+            type="button" aria-label="Surat Cinta">
             <span class="b-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                 <polyline points="22,6 12,13 2,6" />
               </svg>
             </span>
             <span class="b-text">Surat Cinta</span>
           </button>
-          <button class="bottom-nav-tab" id="tabBtnSitePlan" onclick="switchLandingTab('SitePlan', this)" type="button">
+          <button class="bottom-nav-tab" id="tabBtnSitePlan" onclick="switchLandingTab('SitePlan', this)" type="button"
+            aria-label="Site Plan">
             <span class="b-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
                 <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
                 <line x1="8" y1="2" x2="8" y2="18" />
                 <line x1="16" y1="6" x2="16" y2="22" />
@@ -5311,10 +5268,10 @@
             <span class="b-text">Site Plan</span>
           </button>
           <button class="bottom-nav-tab" id="tabBtnFasilitas" onclick="switchLandingTab('Fasilitas', this)"
-            type="button">
+            type="button" aria-label="Fasilitas">
             <span class="b-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M12 2l2.4 6.6L21 9.5l-5 4.5 1.5 6.8L12 17.2 6.5 20.8 8 14 3 9.5l6.6-.9L12 2z" />
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
             </span>
             <span class="b-text">Fasilitas</span>
