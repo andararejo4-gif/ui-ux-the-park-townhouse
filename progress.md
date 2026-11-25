@@ -5932,3 +5932,16 @@
     - **Front Arch Frame (Bottom-Right, Curved Bowl Arch)**: Houses secondary visual `assets/drive/clubhouse.png` (resort clubhouse & infinity pool) with inverted compound radius `border-radius: 22px 22px 110px 110px / 22px 22px 110px 110px`, 3.5px solid white border, and 0 18px 42px drop shadow overlapping the back frame.
     - Added subtle frosted glass micro-pills ("Nagoya · Japandi" and "Clubhouse 177 m²") for architectural context.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #183: Extended Standing Arched Mirror Frame for Room 02 (Ruang Cermin)
+- **Context & Objective**: Per user request ("perbesar gambarnya ke bawah, gambarnya berbentuk cermin" referencing `media_1795575254829_482850bd.jpg`), transformed the visual container of Room 02 (`#room-2 .mirror-frame`) from a generic rounded box into an elongated standing arch mirror silhouette.
+- **Key Changes Implemented**:
+  - **Standing Arch Mirror Silhouette (`styles.css`)**:
+    - Sculpted full-length arched mirror geometry with compound top dome radius (`border-radius: clamp(130px, 35vw, 190px) clamp(130px, 35vw, 190px) 24px 24px / clamp(130px, 35vw, 190px) clamp(130px, 35vw, 190px) 24px 24px !important`).
+    - Applied 3px luxury gold rim (`border: 3px solid #dfb96d !important`) with inner white reflection stroke (`inset 0 0 0 1px rgba(255, 255, 255, 0.25)`) and multi-layer deep glow drop shadow.
+    - Enforced elongated vertical height extending downwards (`min-height: clamp(380px, 56dvh, 520px) !important`).
+    - Polished `.mirror-sheen` reflection gradient and inner shadow bezel for realistic standing mirror depth.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
