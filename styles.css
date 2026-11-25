@@ -418,16 +418,18 @@ body {
    FLOATING RETURN WIDGET (RETURN TO WELCOME SCREEN / TOUR)
    ========================================================================== */
 .floating-return-widget {
-  position: absolute;
-  bottom: 20px;
+  position: fixed;
+  bottom: calc(88px + env(safe-area-inset-bottom, 16px));
   right: 14px;
-  z-index: 92;
+  z-index: 995;
   pointer-events: auto;
   transition: bottom 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
 }
 
-.floating-return-widget.has-bottom-bar {
-  bottom: 78px;
+.floating-return-widget.has-bottom-bar,
+#landingPageView .floating-return-widget {
+  bottom: calc(98px + env(safe-area-inset-bottom, 16px)) !important;
+  z-index: 995 !important;
 }
 
 .floating-return-btn {
@@ -16281,13 +16283,14 @@ body {
   /* 11. Floating Return Widget positioning */
   .floating-return-widget {
     position: fixed;
-    bottom: 26px;
+    bottom: calc(98px + env(safe-area-inset-bottom, 16px));
     right: 32px;
     z-index: 995;
   }
 
-  .floating-return-widget.has-bottom-bar {
-    bottom: 26px;
+  .floating-return-widget.has-bottom-bar,
+  #landingPageView .floating-return-widget {
+    bottom: calc(98px + env(safe-area-inset-bottom, 16px)) !important;
   }
 
   /* 12. Surat Cinta Editorial Magazine Mode */

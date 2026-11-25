@@ -6007,3 +6007,15 @@
   - **Synchronized Secondary Intro Headline (`#panelBeranda .beranda-hero-title`)**:
     - Applied matching left-aligned stacked hierarchy (`.b-title-line-1` at `clamp(20px, 4.5vw, 26px)` font-weight 400, `.b-title-line-2` at `clamp(30px, 7vw, 40px)` font-weight 700).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #178: Floating Quick Return Button ("Pintu Awal") Clearance Above Bottom Navigation Bar
+- **Context & Objective**: Per user request ("ini kenapa tertimbun gini, buat agar diberi jarak" referencing screenshot `media_1795574177895_b180d090.png`), resolved the visual overlap where the floating "Pintu Awal" pill button was buried beneath the rightmost tab ("Fasilitas") of the bottom navigation bar.
+- **Key Changes Implemented**:
+  - **Elevated Bottom Clearance (`styles.css`)**:
+    - Changed base bottom position of `.floating-return-widget` from `bottom: 20px` to `bottom: calc(88px + env(safe-area-inset-bottom, 16px))` with `position: fixed`.
+    - Raised active clearance when bottom bar is present (`.has-bottom-bar` and `#landingPageView .floating-return-widget`) from `bottom: 78px` to `bottom: calc(98px + env(safe-area-inset-bottom, 16px)) !important;`.
+    - Increased `z-index` from 92 to `995`, ensuring the button stays comfortably floating ~16–20px above the 64px bottom navigation bar with no risk of being buried or clipped.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
