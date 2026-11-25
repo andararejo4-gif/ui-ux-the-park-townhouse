@@ -5579,9 +5579,19 @@ body {
   border-radius: 14px;
   border-radius: 0;
   overflow: hidden;
-  background: #101a14;
+  background: #0a1c13;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
   box-shadow: none;
+}
+
+.video-viewport-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 45% 35%, rgba(46, 125, 78, 0.28) 0%, rgba(20, 80, 50, 0.12) 50%, transparent 75%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .video-viewport-media {
@@ -5590,13 +5600,26 @@ body {
   object-fit: cover;
   display: block;
   transition: opacity 0.4s ease, transform 0.6s ease;
+  filter: brightness(0.96) contrast(1.04) saturate(1.10);
 }
 
 .video-overlay-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.82) 100%);
+  background:
+    /* Emerald ambient light reflection */
+    radial-gradient(ellipse at 30% 70%, rgba(34, 118, 66, 0.35) 0%, transparent 60%),
+    /* Rich forest green vertical lighting gradient (green lighting, not black) */
+    linear-gradient(180deg, 
+      rgba(10, 36, 22, 0.22) 0%, 
+      rgba(12, 44, 28, 0.08) 35%, 
+      rgba(10, 38, 24, 0.52) 70%, 
+      rgba(7, 28, 18, 0.88) 100%
+    ),
+    /* Soft green horizon wash */
+    linear-gradient(90deg, rgba(14, 48, 30, 0.25) 0%, transparent 35%, rgba(14, 48, 30, 0.25) 100%);
   pointer-events: none;
+  z-index: 2;
 }
 
 .video-play-badge {

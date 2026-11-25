@@ -6134,3 +6134,21 @@
   - Verified caption text remains crisp and highly legible.
   - Validated CSS brace symmetry (`2172:2172`) and JS syntax clean (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #195: Forest Green Ambient Lighting on Atmosphere Showcase Video
+- **Context & Objective**: Per user request ("pada bagian gambar ini, atur cahayanya menjadi hijau, jangan hitam" referencing `#videoDisplayImg` / `assets/drive/gate.png`):
+  - In the previous styling, `.video-overlay-gradient` applied a raw pitch-black gradient (`rgba(0, 0, 0, 0.82)`) over the showcase media.
+  - Objective: Replace the harsh black shadow with lush, natural emerald forest green ambient lighting and reflection.
+- **Key Changes Implemented**:
+  - **`styles.css` Green Lighting Overlays**:
+    - Added ambient green light projection `.video-viewport-frame::before` with `mix-blend-mode: screen` (`radial-gradient(circle at 45% 35%, rgba(46, 125, 78, 0.28) 0%, rgba(20, 80, 50, 0.12) 50%, transparent 75%)`) casting warm green illumination onto the gate and landscape architecture.
+    - Updated `.video-overlay-gradient`: Replaced black stops with rich forest green vertical shading (`rgba(10, 36, 22, 0.22)` to `rgba(7, 28, 18, 0.88)`), emerald reflection (`rgba(34, 118, 66, 0.35)`), and soft side horizon wash.
+    - Added subtle color grade filter on `.video-viewport-media` (`brightness(0.96) contrast(1.04) saturate(1.10)`).
+  - **Cache Busting**: Bumped asset version to `20261125g` in `index.html`.
+- **Verification via Chrome DevTools MCP**:
+  - Captured viewport screenshot (`media_0.png`) showing `#videoDisplayImg` (`gate.png`): confirmed the entire lighting atmosphere is rich emerald and forest green with zero dead black tones.
+  - Validated CSS brace symmetry (`2173:2173`) and JS syntax clean (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
