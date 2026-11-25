@@ -6073,3 +6073,23 @@
   - Validated switching tabs: Tokyo and Osaka switch correctly and populate 6 specs with zero errors.
   - Checked JS syntax (`node -c app.js`) and CSS brace symmetry (`2176:2176`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #192: Seamless Organic Scrim for Top Hero Banner Typography
+- **Context & Objective**: Per user request ("buat agar background di tulisanya jangan terlalu jelas begitu, buat agar smooth" referencing `media_1795586859120_935d8360.png`):
+  - In the uploaded screenshot, `.top-photo-content` had an explicit rounded rectangle box (`border-radius: 16px`, `backdrop-filter: blur(4px)`, semi-opaque dark fill) that stamped over the architectural photo with jarring hard boundaries.
+  - Objective: Eliminate the artificial boxed sticker look and replace it with an organic, edge-to-edge cinematic gradient vignette where darkness fades smoothly from left to right across the photo.
+- **Key Changes Implemented**:
+  - **`styles.css` Hero Photography Scrim**:
+    - `.top-photo-content`: Removed `background`, `border-radius`, `border`, `box-shadow`, and `backdrop-filter` (`background: transparent !important; backdrop-filter: none !important; border-radius: 0 !important; padding: 0 !important;`).
+    - `.top-photo-overlay-green`: Upgraded to a continuous directional gradient covering the entire viewport (`linear-gradient(90deg, rgba(6, 18, 12, 0.82) 0%, rgba(6, 18, 12, 0.62) 32%, rgba(6, 18, 12, 0.28) 64%, rgba(6, 18, 12, 0.04) 88%, transparent 100%)`) combined with subtle vertical vignette (`linear-gradient(180deg, rgba(6, 18, 12, 0.40) 0%, transparent 28%, ..., rgba(6, 18, 12, 0.82) 100%)`).
+    - `.top-photo-glow-radial`: Replaced harsh localized circular blobs with ambient, wide-diffusion soft lighting (`filter: blur(40px); background: radial-gradient(circle, rgba(34, 118, 66, 0.14) 0%, transparent 68%)`).
+    - Preserved high-contrast drop shadows on Cormorant Garamond / Plus Jakarta typography for crystal-clear readability against the photograph without requiring any box boundary.
+  - **Cache Busting**: Bumped asset version to `20261125d` in `index.html`.
+- **Verification via Chrome DevTools MCP**:
+  - Took full-viewport screenshot (`media_0.png`).
+  - Verified computed styles on `.top-photo-content`: `contentBg: rgba(0, 0, 0, 0)`, `contentBackdrop: none`, `contentRadius: 0px`.
+  - Visual inspection confirmed: zero box borders or rectangle edges; text sits directly on photo with an ultra-smooth natural dark gradient fade.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
