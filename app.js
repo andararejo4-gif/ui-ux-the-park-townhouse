@@ -6150,3 +6150,8 @@ function skipFloatingKeyToRoom7() {
 
 
 
+
+// Global Gallery Step Functions
+window.stepDetailGallery = stepDetailGallery;
+window.setDetailGalleryIndex = setDetailGalleryIndex;
+

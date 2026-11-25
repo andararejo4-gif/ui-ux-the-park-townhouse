@@ -5983,3 +5983,14 @@
   - `index.html`: Cleaned emoji characters from puzzle pins/cards, added multi-kavling FAQ accordion item.
   - `app.js`: Cleaned emoji references from `PUZZLE_ROOM_DATA` and presets.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #188: Smooth Hero Scrim, Non-Card Beranda Products, Refined Cluster Layout & Gallery Navigation
+- **Context & Objective**: Addressed user requests:
+  1. Refined Layout (`media_1795577110069_1a23563c.jpg`): Harmonized cluster showcase hero card and stats summary bar into a responsive grid with unified padding and clear typography.
+  2. Smooth Background on Hero Text (`media_1795579060573_a82291ce.jpg`): Softened the text background box on `.top-photo-content` from a harsh dark box into a gentle, seamless radial gradient scrim.
+  3. Non-Card Mode on Beranda: Removed heavy card borders, drop shadows, and boxes for product sections on the beranda page (`#panelBeranda`).
+  4. Gallery Navigation Arrow Slider (`media_1795582714001_57f8f385.png`): Confirmed and connected `.detail-gallery-arrow` to cycle photos forward and backward (`stepDetailGallery(±1)`) with smooth preview synchronization.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
