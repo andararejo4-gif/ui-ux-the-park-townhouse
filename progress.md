@@ -5978,16 +5978,15 @@
 
 ---
 
-### [2026-11-25] Progress #175: Realistic Room Specifications & Inventory Data Synchronization
-- **Context & Objective**: Per user request ("sesuaikan dengan data realnya" referencing screenshot `media_1795573876150_1cfce653.png` showing `Bedroom: 4, Bathroom: 3, Sitting Area: 80, Kitchen: 80`), eliminated the improper binding of building/land area (80/80) into room counts and synchronized real room specifications across all catalog units.
+### [2026-11-25] Progress #176: Uncard Presale Hero Introduction on Beranda
+- **Context & Objective**: Per user request ("jangan menggunakan card" referencing screenshot `media_1795573939181_edd254a5.jpg`), converted the Presale Hero section (`.beranda-hero-box`) from an enclosed card container into an open, seamless editorial layout.
 - **Key Changes Implemented**:
-  - **Accurate Inventory Data Modeling (`CATALOG_INVENTORY` in `app.js`)**:
-    - Modeled real architectural specifications for all 31 units across Nagoya, Tokyo, and Osaka:
-      - **Tipe 60 (T60)**: `beds: 3` (3 Kamar Tidur), `baths: 2` (2 Kamar Mandi), `living: 1` (1 Ruang Tamu & Keluarga), `kitchen: 1` (1 Dapur & Pantry), `carport: 2` (Carport 2 Mobil).
-      - **Tipe 80 (T80)**: `beds: 4` (4 Kamar Tidur), `baths: 3` (3 Kamar Mandi), `living: 2` (Ruang Tamu Lt 1 + Family Lounge Lt 2), `kitchen: 1` (Dapur Bersih & Kitchen Island), `carport: 2` (Double Carport).
-  - **Synchronized Detail View Logic (`openUnitDetail` in `app.js`)**:
-    - Bound `detailLivingVal` to `unit.living` (1 for T60, 2 for T80).
-    - Bound `detailKitchenVal` to `unit.kitchen` (1 for all units).
-    - Updated `storyDesc` to dynamically describe real room configurations (`${unit.beds} Kamar Tidur, ${unit.baths} Kamar Mandi, ${unit.living} Ruang Keluarga, dan 1 Dapur terintegrasi`).
-    - Retained actual building & land dimensions in dedicated header spec tags (`detailLbVal` and `detailLtVal`).
+  - **Removed Card Enclosure (`styles.css`)**:
+    - Stripped `background: #ffffff`/`#fbfaf7`, borders, border-radius, and box-shadows from `.beranda-hero-box`.
+    - Allowed the headline ("Ada rumah. Ada rasa pulang.") and description to sit directly on the warm page background with open editorial breathing room.
+  - **Uncarded Metrics Grid (`styles.css`)**:
+    - Replaced the inner card box on `.beranda-metrics-grid` (`background: #ffffff`, border-radius 16px, shadow) with a minimal architectural hairline stats strip (`background: transparent`, `border-top: 1px solid rgba(17,51,42,0.12)`, `border-bottom: 1px solid rgba(17,51,42,0.12)`, `border-radius: 0`, `box-shadow: none`).
+    - Retained crisp hairline cell dividers for the 4 metrics (`Rp 400 Jt`, `30 Unit`, `177 m²`, `± 100 m`).
+  - **Seamless Flow to Media Frame & CTA**:
+    - Allowed the cinematic photo frame (`.landing-video-card`) and presale booking button to anchor naturally in the flow without nested card-in-card wrapping.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
