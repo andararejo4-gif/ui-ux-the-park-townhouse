@@ -5994,3 +5994,25 @@
   3. Non-Card Mode on Beranda: Removed heavy card borders, drop shadows, and boxes for product sections on the beranda page (`#panelBeranda`).
   4. Gallery Navigation Arrow Slider (`media_1795582714001_57f8f385.png`): Confirmed and connected `.detail-gallery-arrow` to cycle photos forward and backward (`stepDetailGallery(±1)`) with smooth preview synchronization.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #189: Zero-Margin Full-Bleed Layout for Landing Scroll Frame & Sub-Views
+- **Context & Objective**: Per user request ("buat layar frame ini tanpa margin <div class=\"landing-content-scroll\" id=\"landingScrollContent\">..." with 4 reference screenshots showing header pills, Nagoya cluster card, hero banner, and detail gallery slider):
+  - Removed all artificial side margins, gutters, and box paddings from `.landing-content-scroll` and child frames.
+  - Converted the entire landing viewport and sub-views into an edge-to-edge, full-bleed architectural presentation.
+  - Eliminated boxed card frames on the Beranda product showcase and unified navigation pills, hero banners, and gallery stages flush with screen boundaries.
+- **Key Changes Implemented**:
+  - **`styles.css` Frame Geometry & Margins**:
+    - Updated `.landing-content-scroll`: Set `padding: 0 0 calc(var(--bottom-bar-h, 72px) + 24px) 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; gap: 0;`.
+    - Updated `.landing-tab-panel`, `.surat-magazine-container`, `#panelSitePlan`, `.unit-catalog-page-container`, `.unit-detail-page-container`, `.fasilitas-main-hub`: Overrode `max-width: 480px` to `100% !important; margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important;`.
+    - Updated `.beranda-top-hero-unit`, `.beranda-top-video-banner`, `.top-photo-viewport`, `.top-video-viewport`, `.landing-video-card`: Removed negative margins (`margin-left: -12px`), set `margin: 0 !important; width: 100% !important; border-radius: 0 !important;`.
+    - Updated `.fasilitas-subpage-header`, `.siteplan-navbar-header`, `.unit-navbar-header`: Removed outer card borders and rounded corners, set `border-radius: 0 !important; margin: 0 !important; width: 100% !important; border-bottom: 1px solid rgba(17, 51, 42, 0.08) !important;`.
+    - Updated Product Showcase on Beranda (`#secBerandaUnitShowcase`, `.cluster-showcase-display`, `.cluster-castle-hero-card`, `.showcase-summary-bar`): Completely removed floating card wrappers, borders, and margins for an open editorial layout.
+    - Updated Unit Detail Gallery (`.unit-detail-hero-stage`, `.unit-detail-media-wrap`, `.unit-detail-hero-img`): Full-width flush display with zero margin gaps around slider navigation.
+    - Preserved comfortable internal content reading padding (`padding: 20px 16px`) for text headlines and descriptions without edge collisions.
+  - **Verification**:
+    - Validated CSS brace symmetry (`2157:2157`).
+    - Verified JS syntax clean (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

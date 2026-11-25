@@ -5383,35 +5383,39 @@ body {
   transform: translateY(-1px);
 }
 
-/* Landing Content Container with Bottom Bar Clearance */
+/* Landing Content Container with Bottom Bar Clearance (Zero-Margin Full-Bleed Frame) */
 .landing-content-scroll {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  padding: 0 12px 20px;
+  padding: 0 0 calc(var(--bottom-bar-h, 72px) + 24px) 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
   scrollbar-width: thin;
   scrollbar-color: rgba(22, 36, 28, 0.2) transparent;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
   background: #ffffff;
   transition: padding-bottom 0.3s ease;
 }
 
 .landing-page-view.has-saved-config .landing-content-scroll {
-  padding-bottom: calc(68px + env(safe-area-inset-bottom, 16px));
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 16px));
 }
 
 .landing-tab-panel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
   animation: fadeIn 0.35s ease forwards;
-  max-width: 480px;
-  margin: 0 auto;
-  width: 100%;
-  box-sizing: border-box;
+  max-width: 100% !important;
+  margin: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 /* Hero Section */
@@ -10179,15 +10183,15 @@ body {
 
 /* 0. Top Cinematic Video Banner & Running Marquee Full-Bleed Unit (Zero Gap, Edge-to-Edge) */
 .beranda-top-hero-unit {
-  margin-left: -12px;
-  margin-right: -12px;
+  margin-left: 0;
+  margin-right: 0;
   margin-top: 0;
-  width: calc(100% + 24px);
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0;
   overflow: hidden;
-  box-shadow: 0 6px 20px rgba(10, 24, 18, 0.14);
+  box-shadow: none;
 }
 
 .beranda-top-video-banner {
@@ -17518,39 +17522,78 @@ body {
   color: #5a5449 !important;
 }
 
-/* In-Content Fasilitas Header (Non-Navbar Placement) */
-.fasilitas-subpage-header {
+/* ==========================================================================
+   EDGE-TO-EDGE ZERO-MARGIN LANDING VIEWPORT & NON-CARD PRODUCT STYLING
+   (Exact Match to User Attachments: Header, Hero, Showcase, Gallery)
+   ========================================================================== */
+
+/* 1. Header & Navigation Frame (No Margins, Seamless Edge-to-Edge) */
+.fasilitas-subpage-header,
+.siteplan-navbar-header,
+.unit-navbar-header {
   position: static !important;
   top: auto !important;
   z-index: 1 !important;
   background: #ffffff !important;
-  border: 1px solid rgba(17, 51, 42, 0.08) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 2px 8px rgba(17, 51, 42, 0.04) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(17, 51, 42, 0.08) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   padding: 14px 16px !important;
-  margin: 10px 0 16px 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
 }
 
-.fasilitas-subpage-header .fasilitas-nav-title {
+.fasilitas-subpage-header .fasilitas-nav-title,
+.siteplan-navbar-header .siteplan-nav-title,
+.unit-navbar-header .unit-nav-title {
   color: #11332a !important;
 }
 
-.fasilitas-subpage-header .fasilitas-subpage-pills {
+.fasilitas-subpage-header .fasilitas-subpage-pills,
+.siteplan-navbar-header .fasilitas-subpage-pills,
+.unit-navbar-header .fasilitas-subpage-pills {
   background: #f1f5f3 !important;
   border: 1px solid #dce5e0 !important;
+  border-radius: 999px !important;
+  width: 100% !important;
+  max-width: 460px !important;
+  margin: 0 auto !important;
 }
 
-.fasilitas-subpage-header .fasilitas-subpage-pills .f-sub-pill {
+.fasilitas-subpage-header .fasilitas-subpage-pills .f-sub-pill,
+.siteplan-navbar-header .fasilitas-subpage-pills .f-sub-pill,
+.unit-navbar-header .fasilitas-subpage-pills .f-sub-pill {
   color: #3b4d44 !important;
 }
 
-.fasilitas-subpage-header .fasilitas-subpage-pills .f-sub-pill.is-active {
+.fasilitas-subpage-header .fasilitas-subpage-pills .f-sub-pill.is-active,
+.siteplan-navbar-header .fasilitas-subpage-pills .f-sub-pill.is-active,
+.unit-navbar-header .fasilitas-subpage-pills .f-sub-pill.is-active {
   background: #11332a !important;
   color: #ffffff !important;
+  border-radius: 999px !important;
 }
 
+/* 2. Top Photo & Video Hero Banners (Full-Width Flush, Zero Margins) */
+.beranda-top-hero-unit,
+.beranda-top-video-banner,
+.top-photo-viewport,
+.top-video-viewport,
+.landing-video-card,
+.video-viewport-frame {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  box-sizing: border-box !important;
+}
 
-/* Smooth Scrim for Top Photo Hero Text Overlay (media_1795579060573_a82291ce) */
 .top-photo-content {
   background: radial-gradient(ellipse at 25% 50%, rgba(7, 20, 14, 0.58) 0%, rgba(7, 20, 14, 0.32) 58%, transparent 88%) !important;
   backdrop-filter: blur(1.5px) !important;
@@ -17560,51 +17603,146 @@ body {
   padding: clamp(14px, 3.5vw, 22px) clamp(16px, 4vw, 24px) !important;
 }
 
-/* Cluster Showcase Modern Split Layout (media_1795577110069_1a23563c) */
+/* 3. Non-Card Mode for Products & Cluster Showcase on Beranda */
+#panelBeranda .landing-section-card,
+#panelBeranda .product-showcase-section,
+#panelBeranda .product-card-wrap,
+#secBerandaUnitShowcase {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 20px 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+#secBerandaUnitShowcase .section-card-head,
+#secBerandaUnitShowcase .cluster-pill-tabs {
+  padding: 0 16px !important;
+}
+
 .cluster-showcase-display {
   display: flex !important;
   flex-direction: column !important;
-  gap: 14px !important;
-  background: #ffffff !important;
-  border: 1px solid rgba(17, 51, 42, 0.08) !important;
-  border-radius: 18px !important;
-  padding: 14px !important;
-  box-shadow: 0 4px 16px rgba(17, 51, 42, 0.04) !important;
+  gap: 16px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  width: 100% !important;
 }
 
 @media (min-width: 768px) {
   .cluster-showcase-display {
     display: grid !important;
     grid-template-columns: 1.15fr 1fr !important;
-    gap: 18px !important;
-    padding: 18px !important;
+    gap: 20px !important;
+    padding: 0 16px !important;
   }
 }
 
 .cluster-castle-hero-card {
-  border: 1px solid rgba(17, 51, 42, 0.08) !important;
-  border-radius: 14px !important;
+  border: none !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 14px !important;
-  background: #ffffff !important;
+  padding: 0 16px !important;
+  background: transparent !important;
+}
+
+.castle-visual-banner {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  margin-top: 4px;
 }
 
 .showcase-summary-bar {
-  border: 1px solid rgba(17, 51, 42, 0.08) !important;
-  border-radius: 14px !important;
+  border: none !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
-  background: #fbfbfb !important;
-  padding: 12px 14px !important;
+  background: #f8faf8 !important;
+  padding: 14px 16px !important;
 }
 
-/* Non-Card Mode for Products on Beranda */
-#panelBeranda .landing-section-card,
-#panelBeranda .product-showcase-section,
-#panelBeranda .product-card-wrap {
-  border: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
+/* 4. Unit Detail Gallery Hero Stage (Full-Width, Zero Margins) */
+.unit-detail-page-container {
+  max-width: 100% !important;
+  margin: 0 !important;
+  width: 100% !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
 }
 
+.unit-detail-hero-stage,
+.unit-detail-media-wrap,
+.unit-detail-hero-img {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+.unit-detail-floating-header {
+  left: 12px !important;
+  right: 12px !important;
+}
+
+/* 5. Edge-to-Edge General Landing Sections & Viewport Constraint Overrides */
+.landing-section-card {
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: 1px solid rgba(22, 36, 28, 0.06) !important;
+  border-bottom: 1px solid rgba(22, 36, 28, 0.06) !important;
+  margin: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+  padding: 24px 16px !important;
+}
+
+.beranda-hero-box {
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  margin: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+  padding: 20px 16px !important;
+}
+
+.surat-magazine-container,
+#panelSitePlan,
+.unit-catalog-page-container,
+.fasilitas-main-hub {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 768px) {
+  .landing-content-scroll {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 110px 0 !important;
+    width: 100% !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing-content-scroll {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 110px 0 !important;
+    width: 100% !important;
+  }
+  .beranda-top-video-banner {
+    border-radius: 0 !important;
+  }
+}
