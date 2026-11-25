@@ -273,7 +273,7 @@
 
             <!-- Scroll Hint Pill -->
             <div class="map-scroll-hint-pill">
-              <span class="hint-bullet">●</span>
+              <span class="hint-bullet">•</span>
               <span>Klik peta untuk zoom dengan scroll</span>
             </div>
 
@@ -593,10 +593,10 @@
             <!-- Puzzle View Mode Switcher -->
             <div class="floorplan-view-modes">
               <button type="button" class="view-mode-btn is-active" id="btnModeDenah" onclick="switchFloorplanView('denah')">
-                <span class="mode-icon">🗺️</span> Denah + Pin Puzzle
+                <span class="mode-icon"></span> Denah + Pin Puzzle
               </button>
               <button type="button" class="view-mode-btn" id="btnModePuzzle" onclick="switchFloorplanView('puzzle')">
-                <span class="mode-icon">🧩</span> Papan Puzzle Modular
+                <span class="mode-icon"></span> Papan Puzzle Modular
               </button>
             </div>
 
@@ -612,39 +612,39 @@
               <!-- Interactive Floating Puzzle Pins -->
               <div class="floorplan-puzzle-pins" id="floorplanPuzzlePins">
                 <button type="button" class="puzzle-pin pin-garden" id="pinGarden" onclick="openPuzzleSlotEditor('garden')" style="top: 13%; left: 20%;" aria-label="Kustomisasi Taman Belakang">
-                  <span class="pin-icon">🌿</span>
+                  <span class="pin-icon"></span>
                   <span class="pin-text" id="pinTextGarden">Taman Zen</span>
-                  <span class="pin-puzzle-badge">🧩</span>
+                  <span class="pin-puzzle-badge"></span>
                 </button>
 
                 <button type="button" class="puzzle-pin pin-kamar1" id="pinKamar1" onclick="openPuzzleSlotEditor('kamar1')" style="top: 18%; left: 36%;" aria-label="Kustomisasi Ruangan 01">
-                  <span class="pin-icon">🛏️</span>
+                  <span class="pin-icon"></span>
                   <span class="pin-text" id="pinTextKamar1">Kamar Utama</span>
-                  <span class="pin-puzzle-badge">🧩</span>
+                  <span class="pin-puzzle-badge"></span>
                 </button>
 
                 <button type="button" class="puzzle-pin pin-living" id="pinLiving" onclick="openPuzzleSlotEditor('living')" style="top: 60%; left: 32%;" aria-label="Kustomisasi Ruang Tamu">
-                  <span class="pin-icon">🛋️</span>
+                  <span class="pin-icon"></span>
                   <span class="pin-text" id="pinTextLiving">Living Room</span>
-                  <span class="pin-puzzle-badge">🧩</span>
+                  <span class="pin-puzzle-badge"></span>
                 </button>
 
                 <button type="button" class="puzzle-pin pin-carport" id="pinCarport" onclick="openPuzzleSlotEditor('carport')" style="top: 76%; left: 21%;" aria-label="Kustomisasi Carport">
-                  <span class="pin-icon">🚗</span>
+                  <span class="pin-icon"></span>
                   <span class="pin-text" id="pinTextCarport">2 Mobil</span>
-                  <span class="pin-puzzle-badge">🧩</span>
+                  <span class="pin-puzzle-badge"></span>
                 </button>
 
                 <button type="button" class="puzzle-pin pin-kamar3" id="pinKamar3" onclick="openPuzzleSlotEditor('kamar3')" style="top: 36%; left: 72%;" aria-label="Kustomisasi Ruangan 03">
-                  <span class="pin-icon">🛏️</span>
+                  <span class="pin-icon"></span>
                   <span class="pin-text" id="pinTextKamar3">Kamar Tamu</span>
-                  <span class="pin-puzzle-badge">🧩</span>
+                  <span class="pin-puzzle-badge"></span>
                 </button>
 
                 <button type="button" class="puzzle-pin pin-kamar2" id="pinKamar2" onclick="openPuzzleSlotEditor('kamar2')" style="top: 62%; left: 71%;" aria-label="Kustomisasi Ruangan 02">
-                  <span class="pin-icon">🧸</span>
+                  <span class="pin-icon"></span>
                   <span class="pin-text" id="pinTextKamar2">Kamar Anak</span>
-                  <span class="pin-puzzle-badge">🧩</span>
+                  <span class="pin-puzzle-badge"></span>
                 </button>
               </div>
             </div>
@@ -666,10 +666,10 @@
                     <div class="puzzle-card is-interlocking" id="pCardGarden" onclick="openPuzzleSlotEditor('garden')">
                       <div class="puzzle-card-top">
                         <span class="puzzle-zone-tag">Area Terbuka · 3,5x1m</span>
-                        <span class="puzzle-notch">🧩</span>
+                        <span class="puzzle-notch"></span>
                       </div>
                       <div class="puzzle-card-body">
-                        <span class="puzzle-card-icon" id="pIconGarden">🌿</span>
+                        <span class="puzzle-card-icon" id="pIconGarden"></span>
                         <div class="puzzle-card-info">
                           <strong id="pNameGarden">Taman Kering Zen &amp; BBQ</strong>
                           <span id="pDescGarden">Batu koral putih &amp; sirkulasi udara</span>
@@ -681,10 +681,10 @@
                     <div class="puzzle-card is-interlocking" id="pCardKamar1" onclick="openPuzzleSlotEditor('kamar1')">
                       <div class="puzzle-card-top">
                         <span class="puzzle-zone-tag">Ruangan 01 · 2,5x2,6m</span>
-                        <span class="puzzle-notch">🧩</span>
+                        <span class="puzzle-notch"></span>
                       </div>
                       <div class="puzzle-card-body">
-                        <span class="puzzle-card-icon" id="pIconKamar1">🛏️</span>
+                        <span class="puzzle-card-icon" id="pIconKamar1"></span>
                         <div class="puzzle-card-info">
                           <strong id="pNameKamar1">Kamar Tidur Utama</strong>
                           <span id="pDescKamar1">Master bedroom lantai dasar</span>
@@ -696,10 +696,10 @@
                     <div class="puzzle-card is-interlocking" id="pCardLiving" onclick="openPuzzleSlotEditor('living')">
                       <div class="puzzle-card-top">
                         <span class="puzzle-zone-tag">Ruang Tengah · 3,5x3,6m</span>
-                        <span class="puzzle-notch">🧩</span>
+                        <span class="puzzle-notch"></span>
                       </div>
                       <div class="puzzle-card-body">
-                        <span class="puzzle-card-icon" id="pIconLiving">🛋️</span>
+                        <span class="puzzle-card-icon" id="pIconLiving"></span>
                         <div class="puzzle-card-info">
                           <strong id="pNameLiving">Living Room Lapang</strong>
                           <span id="pDescLiving">Sofa keluarga &amp; cross-ventilation</span>
@@ -711,10 +711,10 @@
                     <div class="puzzle-card is-interlocking" id="pCardCarport" onclick="openPuzzleSlotEditor('carport')">
                       <div class="puzzle-card-top">
                         <span class="puzzle-zone-tag">Carport Depan · 6x2,9m</span>
-                        <span class="puzzle-notch">🧩</span>
+                        <span class="puzzle-notch"></span>
                       </div>
                       <div class="puzzle-card-body">
-                        <span class="puzzle-card-icon" id="pIconCarport">🚗</span>
+                        <span class="puzzle-card-icon" id="pIconCarport"></span>
                         <div class="puzzle-card-info">
                           <strong id="pNameCarport">Carport 2 Mobil</strong>
                           <span id="pDescCarport">Kapasitas 2 kendaraan berkanopi</span>
@@ -735,10 +735,10 @@
                     <div class="puzzle-card is-interlocking" id="pCardKamar3" onclick="openPuzzleSlotEditor('kamar3')">
                       <div class="puzzle-card-top">
                         <span class="puzzle-zone-tag">Ruangan 03 · 3,5x2m</span>
-                        <span class="puzzle-notch">🧩</span>
+                        <span class="puzzle-notch"></span>
                       </div>
                       <div class="puzzle-card-body">
-                        <span class="puzzle-card-icon" id="pIconKamar3">🛏️</span>
+                        <span class="puzzle-card-icon" id="pIconKamar3"></span>
                         <div class="puzzle-card-info">
                           <strong id="pNameKamar3">Kamar Tidur Tamu</strong>
                           <span id="pDescKamar3">View taman belakang tenang</span>
@@ -750,10 +750,10 @@
                     <div class="puzzle-card is-interlocking" id="pCardKamar2" onclick="openPuzzleSlotEditor('kamar2')">
                       <div class="puzzle-card-top">
                         <span class="puzzle-zone-tag">Ruangan 02 · 3x2,6m</span>
-                        <span class="puzzle-notch">🧩</span>
+                        <span class="puzzle-notch"></span>
                       </div>
                       <div class="puzzle-card-body">
-                        <span class="puzzle-card-icon" id="pIconKamar2">🧸</span>
+                        <span class="puzzle-card-icon" id="pIconKamar2"></span>
                         <div class="puzzle-card-info">
                           <strong id="pNameKamar2">Kamar Anak Montessori</strong>
                           <span id="pDescKamar2">Area belajar &amp; tumbuh kembang</span>
@@ -770,10 +770,10 @@
             <div class="puzzle-presets-bar">
               <span class="puzzle-presets-label">PILIHAN TEMA PUZZLE:</span>
               <div class="puzzle-presets-chips">
-                <button type="button" class="puzzle-preset-btn is-active" id="btnPresetJapandi" onclick="applyPuzzlePreset('japandi')">🌟 Japandi Harmony</button>
-                <button type="button" class="puzzle-preset-btn" id="btnPresetWfh" onclick="applyPuzzlePreset('wfh')">💼 Executive WFH</button>
-                <button type="button" class="puzzle-preset-btn" id="btnPresetFamily" onclick="applyPuzzlePreset('family')">🧸 Keluarga Mandiri</button>
-                <button type="button" class="puzzle-preset-btn" id="btnPresetMulti" onclick="applyPuzzlePreset('multi')">👴 Multigenerasi</button>
+                <button type="button" class="puzzle-preset-btn is-active" id="btnPresetJapandi" onclick="applyPuzzlePreset('japandi')"> Japandi Harmony</button>
+                <button type="button" class="puzzle-preset-btn" id="btnPresetWfh" onclick="applyPuzzlePreset('wfh')"> Executive WFH</button>
+                <button type="button" class="puzzle-preset-btn" id="btnPresetFamily" onclick="applyPuzzlePreset('family')"> Keluarga Mandiri</button>
+                <button type="button" class="puzzle-preset-btn" id="btnPresetMulti" onclick="applyPuzzlePreset('multi')"> Multigenerasi</button>
               </div>
             </div>
 
@@ -810,7 +810,7 @@
                 <div class="room-quantity-row">
                   <div class="qty-info-col">
                     <div class="qty-title-row">
-                      <span class="qty-icon">🛏️</span>
+                      <span class="qty-icon"></span>
                       <span class="qty-title">Kamar Tidur</span>
                     </div>
                     <span class="qty-subtitle">Master bedroom &amp; kamar anak keluarga</span>
@@ -842,7 +842,7 @@
                 <div class="room-quantity-row">
                   <div class="qty-info-col">
                     <div class="qty-title-row">
-                      <span class="qty-icon">🛋️</span>
+                      <span class="qty-icon"></span>
                       <span class="qty-title">Ruang Tamu &amp; Keluarga</span>
                     </div>
                     <span class="qty-subtitle">Living room lapang dengan ventilasi silang</span>
@@ -858,7 +858,7 @@
                 <div class="room-quantity-row">
                   <div class="qty-info-col">
                     <div class="qty-title-row">
-                      <span class="qty-icon">🍳</span>
+                      <span class="qty-icon"></span>
                       <span class="qty-title">Dapur &amp; Pantry</span>
                     </div>
                     <span class="qty-subtitle">Area masak higienis siap instalasi island</span>
@@ -874,7 +874,7 @@
                 <div class="room-quantity-row">
                   <div class="qty-info-col">
                     <div class="qty-title-row">
-                      <span class="qty-icon">🚗</span>
+                      <span class="qty-icon"></span>
                       <span class="qty-title">Carport Mobil</span>
                     </div>
                     <span class="qty-subtitle">Kapasitas mobil dengan kanopi pelindung</span>
@@ -890,7 +890,7 @@
                 <div class="room-quantity-row">
                   <div class="qty-info-col">
                     <div class="qty-title-row">
-                      <span class="qty-icon">🌿</span>
+                      <span class="qty-icon"></span>
                       <span class="qty-title">Taman &amp; Ruang Terbuka</span>
                     </div>
                     <span class="qty-subtitle">Zen dry garden &amp; sirkulasi cahaya matahari</span>
@@ -950,7 +950,7 @@
                         </svg>
                       </span>
                     </div>
-                    <div class="addon-icon-badge">🍳</div>
+                    <div class="addon-icon-badge"></div>
                     <div class="addon-info">
                       <div class="addon-title-row">
                         <strong class="addon-name">Kitchen Island &amp; Granit Table</strong>
@@ -1733,7 +1733,7 @@
 
                 <!-- Scroll Hint Pill -->
                 <div class="map-scroll-hint-pill">
-                  <span class="hint-bullet">●</span>
+                  <span class="hint-bullet">•</span>
                   <span>Klik peta untuk zoom dengan scroll</span>
                 </div>
 
@@ -2088,7 +2088,7 @@
 
               <div class="testimonial-cards-grid">
                 <div class="testimonial-item">
-                  <div class="t-stars">★★★★★</div>
+                  <div class="t-stars">•••••</div>
                   <p class="t-quote">"Yang paling membuat kami tenang adalah udaranya yang segar dan lingkungan yang
                     dekat clubhouse. Anak-anak bisa berenang sore tanpa kami harus cemas akan lalu-lintas luar."</p>
                   <div class="t-author">
@@ -2098,7 +2098,7 @@
                 </div>
 
                 <div class="testimonial-item">
-                  <div class="t-stars">★★★★★</div>
+                  <div class="t-stars">•••••</div>
                   <p class="t-quote">"Kami menghargai skala lingkungannya yang hanya 30 unit. Tidak terlalu ramai,
                     hubungannya hangat, dan sertifikat SHM sudah pecah resmi per kavling sejak awal."</p>
                   <div class="t-author">
@@ -2108,7 +2108,7 @@
                 </div>
 
                 <div class="testimonial-item">
-                  <div class="t-stars">★★★★★</div>
+                  <div class="t-stars">•••••</div>
                   <p class="t-quote">"Tata ruangnya efisien dan pencahayaan alaminya luar biasa. Begitu pulang kerja dan
                     masuk ke ruang keluarga, rasa lelah seharian benar-benar luruh."</p>
                   <div class="t-author">
@@ -2194,9 +2194,17 @@
                     <span class="faq-arrow">▼</span>
                   </button>
                   <div class="faq-answer-pane" style="display: none;">
-                    <p>Ya, arsitektur interior The Park Townhouse bersifat fleksibel. Anda dapat mengkustomisasi sekat
-                      ruangan, fungsi kamar, dan tata letak lantai 2 selama tidak mengubah fasad eksterior dan struktur
-                      kolom utama.</p>
+                    <p>Ya, arsitektur interior The Park Townhouse bersifat fleksibel. Anda dapat mengkustomisasi sekat ruangan, fungsi kamar, dan tata letak lantai 2 selama tidak mengubah fasad eksterior dan struktur kolom utama.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item" data-cat="legalitas" style="display: block;">
+                  <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
+                    <span>Bisakah membeli dan menggabungkan lebih dari 1 kavling untuk dikustomisasi bersama?</span>
+                    <span class="faq-arrow">▼</span>
+                  </button>
+                  <div class="faq-answer-pane" style="display: none;">
+                    <p>Tentu bisa. Kami menyediakan opsi penggabungan 2 atau lebih kavling berdampingan (misal Kavling B.02 &amp; B.03) menjadi satu hunian megah (Double Lot). Anda dapat mendesain denah ruang terpadu dengan taman tengah luas, kolam renang privat, serta carport hingga 4 mobil dengan pendampingan tim arsitek internal kami.</p>
                   </div>
                 </div>
               </div>
@@ -4053,7 +4061,7 @@
                 <div class="superapp-phone-mockup">
                   <div class="mockup-header-bar">
                     <span>9:41</span>
-                    <span class="mockup-status-dot">● Online · Andara App</span>
+                    <span class="mockup-status-dot">• Online · Andara App</span>
                     <span>100% Bat</span>
                   </div>
                   <div class="mockup-greeting">

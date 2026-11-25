@@ -5968,3 +5968,18 @@
   - **Unslop Skill Installation**:
     - Installed `unslop` into `C:\Users\ASUS\.gemini\config\skills\unslop/` containing `SKILL.md`, `references/`, `scripts/`, and agents configuration.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #187: Multi-Kavling FAQ, Alternating Surat Cinta Colors, Emoji Cleanup, & Non-Navbar Subpage Header
+- **Context & Objective**: Addressed 4 user requests:
+  1. Multi-Kavling FAQ: Added comprehensive answer to FAQ center regarding combining 2 or more lots for joint customized luxury residence.
+  2. Alternating Surat Cinta Colors: Applied 4-phase alternating luxury color accents (`.theme-point-card:nth-child(4n + k)`) across the 99 keunggulan points to eliminate monotone look.
+  3. Non-Navbar Fasilitas Pills: Transformed `.fasilitas-subpage-header` from fixed dark navbar overlay into an in-page modern card module.
+  4. Complete Emoji Sanitization: Purged decorative emojis across `index.html` and `app.js` puzzle customizer per user instruction and Anti-Slop principles.
+- **Key Changes Implemented**:
+  - `styles.css`: Added alternating border-left accents (deep forest green, warm champagne gold, fresh sage, warm beige), updated `.fasilitas-subpage-header` to in-content surface card.
+  - `index.html`: Cleaned emoji characters from puzzle pins/cards, added multi-kavling FAQ accordion item.
+  - `app.js`: Cleaned emoji references from `PUZZLE_ROOM_DATA` and presets.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

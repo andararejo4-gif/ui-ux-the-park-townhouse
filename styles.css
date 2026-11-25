@@ -17474,3 +17474,78 @@ body {
   flex: 0 0 auto !important;
 }
 
+
+/* Alternating Colors for Surat Cinta Advantages */
+.theme-points-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.theme-point-card:nth-child(4n + 1) {
+  background: #ffffff !important;
+  border-left: 3.5px solid #11332a !important;
+}
+.theme-point-card:nth-child(4n + 1) .point-num {
+  background: rgba(17, 51, 42, 0.08) !important;
+  color: #11332a !important;
+}
+
+.theme-point-card:nth-child(4n + 2) {
+  background: #fbf9f4 !important;
+  border-left: 3.5px solid #dfb96d !important;
+}
+.theme-point-card:nth-child(4n + 2) .point-num {
+  background: rgba(223, 185, 109, 0.16) !important;
+  color: #9d7837 !important;
+}
+
+.theme-point-card:nth-child(4n + 3) {
+  background: #f4f8f5 !important;
+  border-left: 3.5px solid #2d6a4f !important;
+}
+.theme-point-card:nth-child(4n + 3) .point-num {
+  background: rgba(45, 106, 79, 0.12) !important;
+  color: #2d6a4f !important;
+}
+
+.theme-point-card:nth-child(4n + 4) {
+  background: #fcfbf9 !important;
+  border-left: 3.5px solid #c9bea9 !important;
+}
+.theme-point-card:nth-child(4n + 4) .point-num {
+  background: rgba(201, 190, 169, 0.22) !important;
+  color: #5a5449 !important;
+}
+
+/* In-Content Fasilitas Header (Non-Navbar Placement) */
+.fasilitas-subpage-header {
+  position: static !important;
+  top: auto !important;
+  z-index: 1 !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(17, 51, 42, 0.08) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 8px rgba(17, 51, 42, 0.04) !important;
+  padding: 14px 16px !important;
+  margin: 10px 0 16px 0 !important;
+}
+
+.fasilitas-subpage-header .fasilitas-nav-title {
+  color: #11332a !important;
+}
+
+.fasilitas-subpage-header .fasilitas-subpage-pills {
+  background: #f1f5f3 !important;
+  border: 1px solid #dce5e0 !important;
+}
+
+.fasilitas-subpage-header .fasilitas-subpage-pills .f-sub-pill {
+  color: #3b4d44 !important;
+}
+
+.fasilitas-subpage-header .fasilitas-subpage-pills .f-sub-pill.is-active {
+  background: #11332a !important;
+  color: #ffffff !important;
+}
+

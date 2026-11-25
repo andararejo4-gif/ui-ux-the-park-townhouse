@@ -1662,28 +1662,28 @@ const PUZZLE_ROOM_DATA = {
     slotName: 'Ruang Terbuka Belakang (Lt. 1)',
     dim: '3,5 x 1,0 m',
     options: [
-      { key: 'zen', name: 'Taman Kering Zen & BBQ', shortName: 'Taman Zen', icon: '🌿', desc: 'Batu koral putih, bambu air & area BBQ' },
-      { key: 'laundry', name: 'Laundry & Drying Area', shortName: 'Laundry Area', icon: '🧺', desc: 'Mesin cuci tersembunyi & jemuran kanopi' },
-      { key: 'koi', name: 'Kolam Koi & Dinding Air', shortName: 'Kolam Koi', icon: '🐟', desc: 'Gemericik air menyejukkan ruang tengah' },
-      { key: 'patio', name: 'Outdoor Coffee Patio', shortName: 'Patio Kopi', icon: '☕', desc: 'Sudut santai semi-outdoor ngopi sore' }
+      { key: 'zen', name: 'Taman Kering Zen & BBQ', shortName: 'Taman Zen', icon: '', desc: 'Batu koral putih, bambu air & area BBQ' },
+      { key: 'laundry', name: 'Laundry & Drying Area', shortName: 'Laundry Area', icon: '', desc: 'Mesin cuci tersembunyi & jemuran kanopi' },
+      { key: 'koi', name: 'Kolam Koi & Dinding Air', shortName: 'Kolam Koi', icon: '', desc: 'Gemericik air menyejukkan ruang tengah' },
+      { key: 'patio', name: 'Outdoor Coffee Patio', shortName: 'Patio Kopi', icon: '', desc: 'Sudut santai semi-outdoor ngopi sore' }
     ]
   },
   kamar1: {
     slotName: 'Ruangan 01 (Lt. 1)',
     dim: '2,5 x 2,6 m',
     options: [
-      { key: 'master', name: 'Kamar Tidur Utama', shortName: 'Kamar Utama', icon: '🛏️', desc: 'Master bedroom lantai dasar mudah diakses' },
-      { key: 'office', name: 'Studio Kerja / WFH', shortName: 'Studio WFH', icon: '💼', desc: 'Ruang kerja privat kedap suara & rak buku' },
-      { key: 'elder', name: 'Kamar Orang Tua / Lansia', shortName: 'Kamar Lansia', icon: '👴', desc: 'Akses datar tanpa tangga, dekat sanitair' },
-      { key: 'atelier', name: 'Atelier / Galeri Seni', shortName: 'Atelier Seni', icon: '🎨', desc: 'Studio hobi, melukis & workshop mandiri' }
+      { key: 'master', name: 'Kamar Tidur Utama', shortName: 'Kamar Utama', icon: '', desc: 'Master bedroom lantai dasar mudah diakses' },
+      { key: 'office', name: 'Studio Kerja / WFH', shortName: 'Studio WFH', icon: '', desc: 'Ruang kerja privat kedap suara & rak buku' },
+      { key: 'elder', name: 'Kamar Orang Tua / Lansia', shortName: 'Kamar Lansia', icon: '', desc: 'Akses datar tanpa tangga, dekat sanitair' },
+      { key: 'atelier', name: 'Atelier / Galeri Seni', shortName: 'Atelier Seni', icon: '', desc: 'Studio hobi, melukis & workshop mandiri' }
     ]
   },
   living: {
     slotName: 'Ruang Tamu & Keluarga (Lt. 1)',
     dim: '3,5 x 3,6 m',
     options: [
-      { key: 'openliving', name: 'Living Room Lapang', shortName: 'Living Room', icon: '🛋️', desc: 'Sofa 3-seater & backdrop kisi kayu Japandi' },
-      { key: 'kitchenisland', name: 'Kitchen Island & Bar', shortName: 'Island Kitchen', icon: '🍳', desc: 'Dapur terbuka terintegrasi meja makan' },
+      { key: 'openliving', name: 'Living Room Lapang', shortName: 'Living Room', icon: '', desc: 'Sofa 3-seater & backdrop kisi kayu Japandi' },
+      { key: 'kitchenisland', name: 'Kitchen Island & Bar', shortName: 'Island Kitchen', icon: '', desc: 'Dapur terbuka terintegrasi meja makan' },
       { key: 'tatami', name: 'Family Tatami Lounge', shortName: 'Tatami Lounge', icon: '🎌', desc: 'Ruang santai lesehan empuk khas Jepang' }
     ]
   },
@@ -1691,29 +1691,29 @@ const PUZZLE_ROOM_DATA = {
     slotName: 'Carport & Halaman Depan',
     dim: '6,0 x 2,9 m',
     options: [
-      { key: 'car2', name: 'Carport 2 Mobil', shortName: '2 Mobil', icon: '🚗', desc: 'Kapasitas 2 kendaraan keluarga berdampingan' },
-      { key: 'car1garden', name: 'Carport 1 Mobil + Taman', shortName: '1 Mobil + Taman', icon: '🌿', desc: 'Parkir 1 mobil dengan taman Tabebuya lebih luas' },
-      { key: 'carhobby', name: 'Carport + Workshop Sepeda', shortName: 'Workshop Hobi', icon: '🚲', desc: 'Parkir mobil ditambah rak display sepeda/hobi' }
+      { key: 'car2', name: 'Carport 2 Mobil', shortName: '2 Mobil', icon: '', desc: 'Kapasitas 2 kendaraan keluarga berdampingan' },
+      { key: 'car1garden', name: 'Carport 1 Mobil + Taman', shortName: '1 Mobil + Taman', icon: '', desc: 'Parkir 1 mobil dengan taman Tabebuya lebih luas' },
+      { key: 'carhobby', name: 'Carport + Workshop Sepeda', shortName: 'Workshop Hobi', icon: '', desc: 'Parkir mobil ditambah rak display sepeda/hobi' }
     ]
   },
   kamar3: {
     slotName: 'Ruangan 03 (Lt. 2 Belakang)',
     dim: '3,5 x 2,0 m',
     options: [
-      { key: 'guest', name: 'Kamar Tidur Tamu', shortName: 'Kamar Tamu', icon: '🛏️', desc: 'Kamar tidur tamu nyaman dengan view taman' },
-      { key: 'cinema', name: 'Home Cinema & Gaming', shortName: 'Home Cinema', icon: '🎬', desc: 'Akustik empuk & smart ambient lighting' },
-      { key: 'library', name: 'Perpustakaan Privat', shortName: 'Library', icon: '📚', desc: 'Rak buku penuh dinding & kursi baca santai' },
-      { key: 'prayer', name: 'Mushola & Kontemplasi', shortName: 'Mushola Doa', icon: '🕌', desc: 'Arah kiblat presisi & suasana hening teduh' }
+      { key: 'guest', name: 'Kamar Tidur Tamu', shortName: 'Kamar Tamu', icon: '', desc: 'Kamar tidur tamu nyaman dengan view taman' },
+      { key: 'cinema', name: 'Home Cinema & Gaming', shortName: 'Home Cinema', icon: '', desc: 'Akustik empuk & smart ambient lighting' },
+      { key: 'library', name: 'Perpustakaan Privat', shortName: 'Library', icon: '', desc: 'Rak buku penuh dinding & kursi baca santai' },
+      { key: 'prayer', name: 'Mushola & Kontemplasi', shortName: 'Mushola Doa', icon: '', desc: 'Arah kiblat presisi & suasana hening teduh' }
     ]
   },
   kamar2: {
     slotName: 'Ruangan 02 (Lt. 2 Depan)',
     dim: '3,0 x 2,6 m',
     options: [
-      { key: 'kids', name: 'Kamar Anak Montessori', shortName: 'Kamar Anak', icon: '🧸', desc: 'Area belajar kreatif & rak mainan rapi' },
-      { key: 'closet', name: 'Walk-in Closet & Vanity', shortName: 'Walk-in Closet', icon: '👗', desc: 'Wardrobe mewah dengan kaca rias terpadu' },
-      { key: 'gym', name: 'Yoga & Mini Gym', shortName: 'Yoga & Gym', icon: '🧘', desc: 'Lantai parket hangat untuk olahraga' },
-      { key: 'study', name: 'Co-Working & Study Hub', shortName: 'Study Hub', icon: '💻', desc: 'Meja ganda & pencahayaan fokus bekerja' }
+      { key: 'kids', name: 'Kamar Anak Montessori', shortName: 'Kamar Anak', icon: '', desc: 'Area belajar kreatif & rak mainan rapi' },
+      { key: 'closet', name: 'Walk-in Closet & Vanity', shortName: 'Walk-in Closet', icon: '', desc: 'Wardrobe mewah dengan kaca rias terpadu' },
+      { key: 'gym', name: 'Yoga & Mini Gym', shortName: 'Yoga & Gym', icon: '', desc: 'Lantai parket hangat untuk olahraga' },
+      { key: 'study', name: 'Co-Working & Study Hub', shortName: 'Study Hub', icon: '', desc: 'Meja ganda & pencahayaan fokus bekerja' }
     ]
   }
 };
@@ -1729,19 +1729,19 @@ const currentPuzzleSelection = {
 
 const PUZZLE_PRESETS = {
   japandi: {
-    title: '🌟 Japandi Harmony',
+    title: ' Japandi Harmony',
     config: { garden: 'zen', kamar1: 'master', living: 'openliving', carport: 'car2', kamar3: 'guest', kamar2: 'kids' }
   },
   wfh: {
-    title: '💼 Executive WFH',
+    title: ' Executive WFH',
     config: { garden: 'koi', kamar1: 'office', living: 'openliving', carport: 'car2', kamar3: 'cinema', kamar2: 'study' }
   },
   family: {
-    title: '🧸 Keluarga Mandiri',
+    title: ' Keluarga Mandiri',
     config: { garden: 'laundry', kamar1: 'master', living: 'tatami', carport: 'car2', kamar3: 'library', kamar2: 'kids' }
   },
   multi: {
-    title: '👴 Multigenerasi',
+    title: ' Multigenerasi',
     config: { garden: 'zen', kamar1: 'elder', living: 'kitchenisland', carport: 'car2', kamar3: 'guest', kamar2: 'closet' }
   }
 };
@@ -3556,7 +3556,7 @@ function openSalesLoginModal() {
     title.textContent = 'Portal Internal Sales & Admin';
     body.innerHTML = `
       <div style="padding: 12px 0; text-align: center;">
-        <div style="font-size: 28px; margin-bottom: 8px;">🔐</div>
+        <div style="font-size: 28px; margin-bottom: 8px;"></div>
         <p style="font-size: 13px; color: #2e3d36; line-height: 1.5; margin-bottom: 16px;">
           Akses khusus staf pemasaran PT Andara Rejo Makmur. Silakan hubungi koordinator marketing untuk otentikasi akun.
         </p>
