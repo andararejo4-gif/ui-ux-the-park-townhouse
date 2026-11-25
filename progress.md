@@ -5990,3 +5990,20 @@
   - **Seamless Flow to Media Frame & CTA**:
     - Allowed the cinematic photo frame (`.landing-video-card`) and presale booking button to anchor naturally in the flow without nested card-in-card wrapping.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #177: Left-Aligned Stacked Headline with Contrasting Typographic Hierarchy
+- **Context & Objective**: Per user request ("buat tulisannya berada di kiri, tulisannya Ada Rumah Ada Rasa Pulang jadi jangan di sampingnya, tetapi di bawahnya, dan ukurannya jangan di samakan" referencing screenshot `media_1795574101123_12be3a46.jpg`), aligned the hero header to the left, stacked the two phrases vertically, and established a distinct size/weight hierarchy between them.
+- **Key Changes Implemented**:
+  - **Left-Aligned Container (`styles.css` & `index.html`)**:
+    - Re-anchored `.top-photo-content` from centered (`left: 50%; transform: translate(-50%, -50%)`) to left-docked (`left: clamp(14px, 4vw, 24px); transform: translateY(-50%)`).
+    - Applied soft left-to-right reading gradient scrim (`background: linear-gradient(90deg, rgba(7, 20, 14, 0.88) 0%, rgba(7, 20, 14, 0.72) 65%, rgba(7, 20, 14, 0.15) 100%)`).
+    - Left-aligned eyebrow ("THE PARK TOWNHOUSE") and subtitle.
+  - **Stacked Two-Line Headline with Distinct Font Sizes**:
+    - Line 1 (`.title-line-1`): "Ada Rumah" rendered in elegant medium-light serif (`font-size: clamp(20px, 4.8vw, 26px); font-weight: 400; color: #fef3c7`).
+    - Line 2 (`.title-line-2`): "Ada Rasa Pulang" rendered in bold, larger golden gradient serif (`font-size: clamp(30px, 7.8vw, 42px); font-weight: 700; line-height: 1.05; -webkit-background-clip: text`).
+  - **Synchronized Secondary Intro Headline (`#panelBeranda .beranda-hero-title`)**:
+    - Applied matching left-aligned stacked hierarchy (`.b-title-line-1` at `clamp(20px, 4.5vw, 26px)` font-weight 400, `.b-title-line-2` at `clamp(30px, 7vw, 40px)` font-weight 700).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
