@@ -5951,3 +5951,20 @@
   - Removed `.beranda-radius-analysis-card` (`#berandaRadiusAnalysisCard`) containing category filters, search radius buttons, and cluster focus buttons.
   - Removed `.landing-section-card` containing `Semua Tentang The Park Townhouse` (5 tabs: Tentang Kami, Spesifikasi, Progres, Cara Pembelian, Jaminan Kenyamanan).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #186: Switch Background Color to Pure White & Install unslop Skill
+- **Context & Objective**: Per user request ("buat agar warna backgroundnya berwarna putih jangan cream" & "pasang skill https://github.com/heydamir/unslop.git"):
+  1. Updated background colors across the site from warm cream/off-white (`#f5f3ee`, `#fbfaf7`, `#e6e2d8`) to crisp modern pure white (`#ffffff`).
+  2. Cloned and integrated the official `unslop` skill ([heydamir/unslop](https://github.com/heydamir/unslop)) into global agent skills directory `~/.gemini/config/skills/unslop/`.
+- **Key Changes Implemented**:
+  - **CSS Background Standardization (`styles.css`)**:
+    - Replaced `--bg-cream` with `#ffffff` and `--bg-soft` with clean cool soft `#f8f9fa`.
+    - Updated `body` background-color to `#ffffff`.
+    - Standardized `.landing-page-view`, `.app-viewport`, and card base backgrounds from `#fbfaf7` to `#ffffff`.
+    - Verified 100% CSS brace symmetry (`2122:2122`).
+  - **Unslop Skill Installation**:
+    - Installed `unslop` into `C:\Users\ASUS\.gemini\config\skills\unslop/` containing `SKILL.md`, `references/`, `scripts/`, and agents configuration.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

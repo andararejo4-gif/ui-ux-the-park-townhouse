@@ -5,9 +5,9 @@
    ========================================================================== */
 
 :root {
-  --bg-cream: #f5f3ee;
+  --bg-cream: #ffffff;
   --bg-card: #ffffff;
-  --bg-soft: #ece9e0;
+  --bg-soft: #f8f9fa;
   --green-deep: #16241c;
   --green-primary: #22362b;
   --green-hover: #2d4739;
@@ -36,7 +36,7 @@
 html,
 body {
   height: 100%;
-  background-color: #e6e2d8;
+  background-color: #ffffff;
   color: var(--text-dark);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -69,7 +69,7 @@ body {
   .app-viewport {
     height: 100vh;
     padding: 0;
-    background: #fbfaf7;
+    background: #ffffff;
   }
 
   .phone-shell {
@@ -1474,7 +1474,7 @@ body {
 }
 
 .landing-section-card .dist-chip {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #dfd8cb;
   color: #556259;
   box-shadow: 0 2px 6px rgba(22, 36, 28, 0.05);
@@ -5270,7 +5270,7 @@ body {
   z-index: 75;
   display: flex;
   flex-direction: column;
-  background: #fbfaf7;
+  background: #ffffff;
   color: #1c2820;
   overflow: hidden;
   animation: fadeIn 0.6s ease forwards;
@@ -5395,7 +5395,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: #fbfaf7;
+  background: #ffffff;
   transition: padding-bottom 0.3s ease;
 }
 
@@ -5735,7 +5735,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #fbfaf7;
+  background: #ffffff;
   border-bottom: 1px solid #f0eae1;
 }
 
@@ -5901,7 +5901,7 @@ body {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ede8de;
   border-radius: 10px;
   padding: 8px 6px;
@@ -5929,7 +5929,7 @@ body {
 }
 
 .product-pricing-box {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1.5px solid #e0d8c7;
   border-radius: 12px;
   padding: 12px 14px;
@@ -6269,7 +6269,7 @@ body {
 }
 
 .unit-inventory-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
   padding: 9px 10px;
@@ -7181,7 +7181,7 @@ body {
 }
 
 .theme-point-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 8px;
   padding: 6px 8px;
@@ -7279,7 +7279,7 @@ body {
   text-align: center;
   white-space: nowrap;
   padding: 6px 12px;
-  background: #fbfaf7;
+  background: #ffffff;
   border-radius: 6px;
   border: 1px solid #eee7db;
   line-height: 1.2;
@@ -7316,7 +7316,7 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
   padding: 4px;
@@ -7412,7 +7412,7 @@ body {
 }
 
 .spec-stat-item {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 6px;
   padding: 6px 4px;
@@ -7582,7 +7582,7 @@ body {
 }
 
 .price-plan-cell {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 6px;
   padding: 6px 8px;
@@ -7898,7 +7898,7 @@ body {
   padding: 6px 32px 6px 10px;
   border-radius: 8px;
   border: 1.5px solid #dfd7c8;
-  background: #fbfaf7;
+  background: #ffffff;
   color: #16241c;
   font-family: var(--font-sans);
   font-size: 11.5px;
@@ -7933,7 +7933,7 @@ body {
   padding: 6px 8px;
   border-radius: 8px;
   border: 1.5px solid #dfd7c8;
-  background: #fbfaf7;
+  background: #ffffff;
   color: #2c3830;
   font-family: var(--font-sans);
   font-size: 11px;
@@ -7977,7 +7977,7 @@ body {
   padding: 6px 8px;
   border-radius: 6px;
   border: 1px solid #dfd7c8;
-  background: #fbfaf7;
+  background: #ffffff;
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -8157,7 +8157,7 @@ body {
 }
 
 .calc-breakdown-box {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
   padding: 10px 12px;
@@ -8233,7 +8233,7 @@ body {
 }
 
 .milestone-cell {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 8px;
   padding: 8px;
@@ -8351,7 +8351,7 @@ body {
 }
 
 .compare-row-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1.5px solid #e8e2d5;
   border-radius: 8px;
   padding: 8px 12px;
@@ -8492,7 +8492,7 @@ body {
 }
 
 .space-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 12px;
   padding: 10px 12px;
@@ -8721,7 +8721,7 @@ body {
 }
 
 .hosp-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
   padding: 10px 12px;
@@ -9044,7 +9044,7 @@ body {
   flex-wrap: wrap;
   gap: 10px;
   padding: 12px 14px;
-  background: #fbfaf7;
+  background: #ffffff;
   border-bottom: 1px solid #f0eae1;
 }
 
@@ -9143,7 +9143,7 @@ body {
 }
 
 .ch-area-tile {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
   overflow: hidden;
@@ -9210,7 +9210,7 @@ body {
 }
 
 .spacious-metric-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
   padding: 12px;
@@ -9245,7 +9245,7 @@ body {
 }
 
 .floor-spec-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
   padding: 12px;
@@ -9300,7 +9300,7 @@ body {
 }
 
 .comfort-pillar-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
   padding: 12px;
@@ -9408,7 +9408,7 @@ body {
 }
 
 .sa-metric-tile {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
   padding: 10px 8px;
@@ -9437,7 +9437,7 @@ body {
 }
 
 .sa-feature-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
   padding: 12px;
@@ -9533,7 +9533,7 @@ body {
 }
 
 .hosp-service-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
   overflow: hidden;
@@ -9602,7 +9602,7 @@ body {
 }
 
 .hosp-step-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
   padding: 12px;
@@ -9670,7 +9670,7 @@ body {
 .hosp-sim-pill {
   flex: 1;
   border: 1px solid #dcd4c3;
-  background: #fbfaf7;
+  background: #ffffff;
   border-radius: 8px;
   padding: 8px;
   font-family: var(--font-sans);
@@ -9689,7 +9689,7 @@ body {
 }
 
 .hosp-calc-display-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 12px;
   padding: 14px;
@@ -10039,7 +10039,7 @@ body {
 
 .saved-rooms-box,
 .saved-addons-box {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 12px;
   padding: 10px 12px;
@@ -10253,7 +10253,7 @@ body {
 }
 
 .b-metric-cell {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ede8de;
   border-radius: 10px;
   padding: 8px 4px;
@@ -10351,7 +10351,7 @@ body {
 }
 
 .invest-pillar-item {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ebe5d9;
   border-radius: 10px;
   overflow: hidden;
@@ -10436,7 +10436,7 @@ body {
   height: 34px;
   padding: 0 12px;
   border-radius: 8px;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #dfd8cb;
   color: #3b4941;
   font-size: 11px;
@@ -10561,7 +10561,7 @@ body {
   /* Strict Rule 5 mobile touch target */
   padding: 8px 12px;
   border-radius: 999px;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1.5px solid #dcd4c3;
   color: #16241c;
   font-size: 11px;
@@ -10669,7 +10669,7 @@ body {
   min-height: 32px;
   padding: 4px 9px;
   border-radius: 8px;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e2dacd;
   color: #425048;
   font-size: 10px;
@@ -10701,7 +10701,7 @@ body {
   justify-content: space-between;
   gap: 8px;
   padding: 9px 12px;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ebe5d9;
   border-radius: 10px;
   cursor: pointer;
@@ -10795,7 +10795,7 @@ body {
   min-height: 34px;
   padding: 4px;
   border-radius: 8px;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e0d8ca;
   font-size: 10px;
   font-weight: 500;
@@ -10819,7 +10819,7 @@ body {
 
 .masterplan-viewport-box {
   position: relative;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ebe4d6;
   border-radius: 14px;
   padding: 16px 12px;
@@ -10881,7 +10881,7 @@ body {
 }
 
 .lot-inspector-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ded6c7;
   border-radius: 12px;
   padding: 12px;
@@ -10938,7 +10938,7 @@ body {
 }
 
 .comfort-feature-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ebe5d9;
   border-radius: 12px;
   padding: 12px;
@@ -11240,7 +11240,7 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ede8de;
   border-radius: 12px;
   padding: 10px 12px;
@@ -11271,7 +11271,7 @@ body {
 
 /* Investment Calc Box */
 .invest-calc-box {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ded5c6;
   border-radius: 14px;
   padding: 14px;
@@ -11443,7 +11443,7 @@ body {
   font-size: 9px;
   font-weight: 700;
   color: #8a7b62;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   padding: 1px 5px;
   border-radius: 4px;
@@ -11472,7 +11472,7 @@ body {
   min-height: 36px;
   padding: 4px 10px;
   border-radius: 8px;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ded5c6;
   font-size: 10px;
   font-weight: 600;
@@ -11488,7 +11488,7 @@ body {
 }
 
 .about-tab-content-box {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ebe4d6;
   border-radius: 12px;
   padding: 14px;
@@ -11648,7 +11648,7 @@ body {
   min-height: 40px;
   border-radius: 8px;
   border: 1px solid #dcd4c4;
-  background: #fbfaf7;
+  background: #ffffff;
   padding: 6px 10px;
   font-family: var(--font-sans) !important;
   font-size: 11px;
@@ -11706,7 +11706,7 @@ body {
 }
 
 .testimonial-item {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ebe5d9;
   border-radius: 12px;
   padding: 12px;
@@ -11756,7 +11756,7 @@ body {
   min-height: 34px;
   padding: 4px 10px;
   border-radius: 8px;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ded5c6;
   font-size: 10px;
   font-weight: 600;
@@ -11778,7 +11778,7 @@ body {
 }
 
 .faq-item {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #ebe5d9;
   border-radius: 10px;
   overflow: hidden;
@@ -11947,7 +11947,7 @@ body {
   height: 34px;
   padding: 0 12px;
   border-radius: 999px;
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #dcd4c3;
   color: #16241c;
   font-size: 11px;
@@ -12280,7 +12280,7 @@ body {
 
 /* Harmonized Specs Breakdown Box */
 .sync-masterplan-card .kavling-specs-clean {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 8px;
   padding: 10px 12px;
@@ -13254,7 +13254,7 @@ body {
 }
 
 .carousel-arrow-btn:hover {
-  background: #fbfaf7;
+  background: #ffffff;
   transform: translateY(-50%) scale(1.05);
 }
 
@@ -13681,7 +13681,7 @@ body {
   padding: 0 11px;
   border-radius: 999px;
   border: 1px solid #dcd5c7;
-  background: #fbfaf7;
+  background: #ffffff;
   color: #42382a;
   font-size: 10.5px;
   font-weight: 600;
@@ -13731,7 +13731,7 @@ body {
   padding: 0 12px;
   border-radius: 8px;
   border: 1px solid #dcd5c7;
-  background: #fbfaf7;
+  background: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13772,7 +13772,7 @@ body {
 }
 
 .cb-stat-pill {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 999px;
   padding: 3px 9px;
@@ -13904,7 +13904,7 @@ body {
 .uic-type-pill {
   font-size: 8.5px;
   font-weight: 700;
-  background: #fbfaf7;
+  background: #ffffff;
   color: #9d7837;
   border: 1px solid #e8e2d5;
   border-radius: 999px;
@@ -14090,7 +14090,7 @@ body {
   animation: fadeIn 0.25s ease-out;
   padding-bottom: calc(76px + env(safe-area-inset-bottom, 16px));
   position: relative;
-  background: #fbfaf7;
+  background: #ffffff;
 }
 
 /* 1. Top Hero Stage */
@@ -14852,7 +14852,7 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   padding: 10px 14px;
-  background: #fbfaf7;
+  background: #ffffff;
   border-top: 1px solid #e8e2d5;
   gap: 8px;
 }
@@ -15021,7 +15021,7 @@ body {
 }
 
 .detail-scheme-card {
-  background: #fbfaf7;
+  background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 8px;
   padding: 10px 12px;
@@ -16291,7 +16291,7 @@ body {
   .landing-page-view {
     width: 100%;
     max-width: 100%;
-    background: #fbfaf7;
+    background: #ffffff;
   }
 
   .landing-navbar {
@@ -17101,7 +17101,7 @@ body {
 #panelBeranda .invest-pillar-item {
   border-radius: 16px;
   border: 1px solid rgba(17, 51, 42, 0.08);
-  background: #fbfaf7;
+  background: #ffffff;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -17113,7 +17113,7 @@ body {
 #panelBeranda .product-card-item {
   border-radius: 18px;
   border: 1px solid rgba(17, 51, 42, 0.1);
-  background: #fbfaf7;
+  background: #ffffff;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
