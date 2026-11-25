@@ -21,7 +21,8 @@
       <!-- ================================================================
            OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
            ================================================================ -->
-      <div class="opening-overlay" id="openingOverlay" data-stage="waiting" aria-hidden="false" role="button" tabindex="0" title="Klik di mana saja untuk membuka pintu">
+      <div class="opening-overlay" id="openingOverlay" data-stage="waiting" aria-hidden="false" role="button"
+        tabindex="0" title="Klik di mana saja untuk membuka pintu">
         <canvas id="sparkCanvas"></canvas>
         <div class="opening-ambient-glow"></div>
 
@@ -133,7 +134,8 @@
           <div class="hero-dual-arch-stage stagger-item" id="pintuDepanFrame" data-delay="180">
             <!-- Back Arch Frame (Top-Left: Cathedral Dome Arch) -->
             <div class="dual-arch-item arch-top-frame">
-              <img src="assets/drive/house.jpeg" alt="The Park Townhouse Tampak Depan" class="room-visual-img" id="heroArchImg" />
+              <img src="assets/drive/house.jpeg" alt="The Park Townhouse Tampak Depan" class="room-visual-img"
+                id="heroArchImg" />
               <div class="dual-arch-scrim"></div>
               <div class="mirror-sheen"></div>
               <canvas class="hero-spark-overlay" id="heroSparkCanvas"></canvas>
@@ -145,7 +147,8 @@
 
             <!-- Front Arch Frame (Bottom-Right: Curved Bowl Arch) -->
             <div class="dual-arch-item arch-bottom-frame">
-              <img src="assets/drive/clubhouse.png" alt="Clubhouse & Infinity Pool" class="room-visual-img" id="heroArchImgSecondary" />
+              <img src="assets/drive/clubhouse.png" alt="Clubhouse & Infinity Pool" class="room-visual-img"
+                id="heroArchImgSecondary" />
               <div class="dual-arch-scrim"></div>
               <div class="dual-arch-tag-pill bottom-pill">
                 <span class="da-dot green"></span>
@@ -547,8 +550,10 @@
                   type="button">
                   <span id="btnSaveSiteplanText">Konfirmasi &amp; Simpan Kavling</span>
                 </button>
-                <div class="custom-success-banner siteplan-success-banner" id="siteplanSuccessBanner" aria-live="polite">
-                  <span id="siteplanSuccessText">Pilihan kavling tersimpan! Gulir ke bawah untuk kustomisasi denah.</span>
+                <div class="custom-success-banner siteplan-success-banner" id="siteplanSuccessBanner"
+                  aria-live="polite">
+                  <span id="siteplanSuccessText">Pilihan kavling tersimpan! Gulir ke bawah untuk kustomisasi
+                    denah.</span>
                 </div>
               </div>
             </div>
@@ -592,7 +597,8 @@
 
             <!-- Puzzle View Mode Switcher -->
             <div class="floorplan-view-modes">
-              <button type="button" class="view-mode-btn is-active" id="btnModeDenah" onclick="switchFloorplanView('denah')">
+              <button type="button" class="view-mode-btn is-active" id="btnModeDenah"
+                onclick="switchFloorplanView('denah')">
                 <span class="mode-icon"></span> Denah + Pin Puzzle
               </button>
               <button type="button" class="view-mode-btn" id="btnModePuzzle" onclick="switchFloorplanView('puzzle')">
@@ -611,37 +617,49 @@
 
               <!-- Interactive Floating Puzzle Pins -->
               <div class="floorplan-puzzle-pins" id="floorplanPuzzlePins">
-                <button type="button" class="puzzle-pin pin-garden" id="pinGarden" onclick="openPuzzleSlotEditor('garden')" style="top: 13%; left: 20%;" aria-label="Kustomisasi Taman Belakang">
+                <button type="button" class="puzzle-pin pin-garden" id="pinGarden"
+                  onclick="openPuzzleSlotEditor('garden')" style="top: 13%; left: 20%;"
+                  aria-label="Kustomisasi Taman Belakang">
                   <span class="pin-icon"></span>
                   <span class="pin-text" id="pinTextGarden">Taman Zen</span>
                   <span class="pin-puzzle-badge"></span>
                 </button>
 
-                <button type="button" class="puzzle-pin pin-kamar1" id="pinKamar1" onclick="openPuzzleSlotEditor('kamar1')" style="top: 18%; left: 36%;" aria-label="Kustomisasi Ruangan 01">
+                <button type="button" class="puzzle-pin pin-kamar1" id="pinKamar1"
+                  onclick="openPuzzleSlotEditor('kamar1')" style="top: 18%; left: 36%;"
+                  aria-label="Kustomisasi Ruangan 01">
                   <span class="pin-icon"></span>
                   <span class="pin-text" id="pinTextKamar1">Kamar Utama</span>
                   <span class="pin-puzzle-badge"></span>
                 </button>
 
-                <button type="button" class="puzzle-pin pin-living" id="pinLiving" onclick="openPuzzleSlotEditor('living')" style="top: 60%; left: 32%;" aria-label="Kustomisasi Ruang Tamu">
+                <button type="button" class="puzzle-pin pin-living" id="pinLiving"
+                  onclick="openPuzzleSlotEditor('living')" style="top: 60%; left: 32%;"
+                  aria-label="Kustomisasi Ruang Tamu">
                   <span class="pin-icon"></span>
                   <span class="pin-text" id="pinTextLiving">Living Room</span>
                   <span class="pin-puzzle-badge"></span>
                 </button>
 
-                <button type="button" class="puzzle-pin pin-carport" id="pinCarport" onclick="openPuzzleSlotEditor('carport')" style="top: 76%; left: 21%;" aria-label="Kustomisasi Carport">
+                <button type="button" class="puzzle-pin pin-carport" id="pinCarport"
+                  onclick="openPuzzleSlotEditor('carport')" style="top: 76%; left: 21%;"
+                  aria-label="Kustomisasi Carport">
                   <span class="pin-icon"></span>
                   <span class="pin-text" id="pinTextCarport">2 Mobil</span>
                   <span class="pin-puzzle-badge"></span>
                 </button>
 
-                <button type="button" class="puzzle-pin pin-kamar3" id="pinKamar3" onclick="openPuzzleSlotEditor('kamar3')" style="top: 36%; left: 72%;" aria-label="Kustomisasi Ruangan 03">
+                <button type="button" class="puzzle-pin pin-kamar3" id="pinKamar3"
+                  onclick="openPuzzleSlotEditor('kamar3')" style="top: 36%; left: 72%;"
+                  aria-label="Kustomisasi Ruangan 03">
                   <span class="pin-icon"></span>
                   <span class="pin-text" id="pinTextKamar3">Kamar Tamu</span>
                   <span class="pin-puzzle-badge"></span>
                 </button>
 
-                <button type="button" class="puzzle-pin pin-kamar2" id="pinKamar2" onclick="openPuzzleSlotEditor('kamar2')" style="top: 62%; left: 71%;" aria-label="Kustomisasi Ruangan 02">
+                <button type="button" class="puzzle-pin pin-kamar2" id="pinKamar2"
+                  onclick="openPuzzleSlotEditor('kamar2')" style="top: 62%; left: 71%;"
+                  aria-label="Kustomisasi Ruangan 02">
                   <span class="pin-icon"></span>
                   <span class="pin-text" id="pinTextKamar2">Kamar Anak</span>
                   <span class="pin-puzzle-badge"></span>
@@ -708,7 +726,8 @@
                       <span class="puzzle-card-action">Ganti Kepingan ▾</span>
                     </div>
 
-                    <div class="puzzle-card is-interlocking" id="pCardCarport" onclick="openPuzzleSlotEditor('carport')">
+                    <div class="puzzle-card is-interlocking" id="pCardCarport"
+                      onclick="openPuzzleSlotEditor('carport')">
                       <div class="puzzle-card-top">
                         <span class="puzzle-zone-tag">Carport Depan · 6x2,9m</span>
                         <span class="puzzle-notch"></span>
@@ -770,10 +789,14 @@
             <div class="puzzle-presets-bar">
               <span class="puzzle-presets-label">PILIHAN TEMA PUZZLE:</span>
               <div class="puzzle-presets-chips">
-                <button type="button" class="puzzle-preset-btn is-active" id="btnPresetJapandi" onclick="applyPuzzlePreset('japandi')"> Japandi Harmony</button>
-                <button type="button" class="puzzle-preset-btn" id="btnPresetWfh" onclick="applyPuzzlePreset('wfh')"> Executive WFH</button>
-                <button type="button" class="puzzle-preset-btn" id="btnPresetFamily" onclick="applyPuzzlePreset('family')"> Keluarga Mandiri</button>
-                <button type="button" class="puzzle-preset-btn" id="btnPresetMulti" onclick="applyPuzzlePreset('multi')"> Multigenerasi</button>
+                <button type="button" class="puzzle-preset-btn is-active" id="btnPresetJapandi"
+                  onclick="applyPuzzlePreset('japandi')"> Japandi Harmony</button>
+                <button type="button" class="puzzle-preset-btn" id="btnPresetWfh" onclick="applyPuzzlePreset('wfh')">
+                  Executive WFH</button>
+                <button type="button" class="puzzle-preset-btn" id="btnPresetFamily"
+                  onclick="applyPuzzlePreset('family')"> Keluarga Mandiri</button>
+                <button type="button" class="puzzle-preset-btn" id="btnPresetMulti"
+                  onclick="applyPuzzlePreset('multi')"> Multigenerasi</button>
               </div>
             </div>
 
@@ -784,7 +807,8 @@
                   <span class="editor-eyebrow">PILIH KEPINGAN RUANGAN</span>
                   <h4 class="editor-title" id="puzzleEditorSlotTitle">Ruangan 01 (Lt. 1)</h4>
                 </div>
-                <button type="button" class="editor-close-btn" onclick="closePuzzleSlotEditor()" aria-label="Tutup Editor">✕</button>
+                <button type="button" class="editor-close-btn" onclick="closePuzzleSlotEditor()"
+                  aria-label="Tutup Editor">✕</button>
               </div>
               <div class="puzzle-options-grid" id="puzzleOptionsGrid">
                 <!-- Populated dynamically via JS -->
@@ -816,9 +840,11 @@
                     <span class="qty-subtitle">Master bedroom &amp; kamar anak keluarga</span>
                   </div>
                   <div class="qty-stepper-control">
-                    <button type="button" class="qty-step-btn" id="btnMinusBeds" onclick="adjustRoomQty('beds', -1)" aria-label="Kurangi Kamar Tidur">−</button>
+                    <button type="button" class="qty-step-btn" id="btnMinusBeds" onclick="adjustRoomQty('beds', -1)"
+                      aria-label="Kurangi Kamar Tidur">−</button>
                     <span class="qty-number" id="qtyBedsVal">3</span>
-                    <button type="button" class="qty-step-btn is-plus" id="btnPlusBeds" onclick="adjustRoomQty('beds', 1)" aria-label="Tambah Kamar Tidur">+</button>
+                    <button type="button" class="qty-step-btn is-plus" id="btnPlusBeds"
+                      onclick="adjustRoomQty('beds', 1)" aria-label="Tambah Kamar Tidur">+</button>
                   </div>
                 </div>
 
@@ -832,9 +858,11 @@
                     <span class="qty-subtitle">Sanitair Toto / setara &amp; shower ready</span>
                   </div>
                   <div class="qty-stepper-control">
-                    <button type="button" class="qty-step-btn" id="btnMinusBaths" onclick="adjustRoomQty('baths', -1)" aria-label="Kurangi Kamar Mandi">−</button>
+                    <button type="button" class="qty-step-btn" id="btnMinusBaths" onclick="adjustRoomQty('baths', -1)"
+                      aria-label="Kurangi Kamar Mandi">−</button>
                     <span class="qty-number" id="qtyBathsVal">2</span>
-                    <button type="button" class="qty-step-btn is-plus" id="btnPlusBaths" onclick="adjustRoomQty('baths', 1)" aria-label="Tambah Kamar Mandi">+</button>
+                    <button type="button" class="qty-step-btn is-plus" id="btnPlusBaths"
+                      onclick="adjustRoomQty('baths', 1)" aria-label="Tambah Kamar Mandi">+</button>
                   </div>
                 </div>
 
@@ -848,9 +876,11 @@
                     <span class="qty-subtitle">Living room lapang dengan ventilasi silang</span>
                   </div>
                   <div class="qty-stepper-control">
-                    <button type="button" class="qty-step-btn" id="btnMinusLiving" onclick="adjustRoomQty('living', -1)" aria-label="Kurangi Ruang Keluarga">−</button>
+                    <button type="button" class="qty-step-btn" id="btnMinusLiving" onclick="adjustRoomQty('living', -1)"
+                      aria-label="Kurangi Ruang Keluarga">−</button>
                     <span class="qty-number" id="qtyLivingVal">1</span>
-                    <button type="button" class="qty-step-btn is-plus" id="btnPlusLiving" onclick="adjustRoomQty('living', 1)" aria-label="Tambah Ruang Keluarga">+</button>
+                    <button type="button" class="qty-step-btn is-plus" id="btnPlusLiving"
+                      onclick="adjustRoomQty('living', 1)" aria-label="Tambah Ruang Keluarga">+</button>
                   </div>
                 </div>
 
@@ -864,9 +894,11 @@
                     <span class="qty-subtitle">Area masak higienis siap instalasi island</span>
                   </div>
                   <div class="qty-stepper-control">
-                    <button type="button" class="qty-step-btn" id="btnMinusKitchen" onclick="adjustRoomQty('kitchen', -1)" aria-label="Kurangi Dapur">−</button>
+                    <button type="button" class="qty-step-btn" id="btnMinusKitchen"
+                      onclick="adjustRoomQty('kitchen', -1)" aria-label="Kurangi Dapur">−</button>
                     <span class="qty-number" id="qtyKitchenVal">1</span>
-                    <button type="button" class="qty-step-btn is-plus" id="btnPlusKitchen" onclick="adjustRoomQty('kitchen', 1)" aria-label="Tambah Dapur">+</button>
+                    <button type="button" class="qty-step-btn is-plus" id="btnPlusKitchen"
+                      onclick="adjustRoomQty('kitchen', 1)" aria-label="Tambah Dapur">+</button>
                   </div>
                 </div>
 
@@ -880,9 +912,11 @@
                     <span class="qty-subtitle">Kapasitas mobil dengan kanopi pelindung</span>
                   </div>
                   <div class="qty-stepper-control">
-                    <button type="button" class="qty-step-btn" id="btnMinusCarport" onclick="adjustRoomQty('carport', -1)" aria-label="Kurangi Carport">−</button>
+                    <button type="button" class="qty-step-btn" id="btnMinusCarport"
+                      onclick="adjustRoomQty('carport', -1)" aria-label="Kurangi Carport">−</button>
                     <span class="qty-number" id="qtyCarportVal">1</span>
-                    <button type="button" class="qty-step-btn is-plus" id="btnPlusCarport" onclick="adjustRoomQty('carport', 1)" aria-label="Tambah Carport">+</button>
+                    <button type="button" class="qty-step-btn is-plus" id="btnPlusCarport"
+                      onclick="adjustRoomQty('carport', 1)" aria-label="Tambah Carport">+</button>
                   </div>
                 </div>
 
@@ -896,9 +930,11 @@
                     <span class="qty-subtitle">Zen dry garden &amp; sirkulasi cahaya matahari</span>
                   </div>
                   <div class="qty-stepper-control">
-                    <button type="button" class="qty-step-btn" id="btnMinusGarden" onclick="adjustRoomQty('garden', -1)" aria-label="Kurangi Taman">−</button>
+                    <button type="button" class="qty-step-btn" id="btnMinusGarden" onclick="adjustRoomQty('garden', -1)"
+                      aria-label="Kurangi Taman">−</button>
                     <span class="qty-number" id="qtyGardenVal">1</span>
-                    <button type="button" class="qty-step-btn is-plus" id="btnPlusGarden" onclick="adjustRoomQty('garden', 1)" aria-label="Tambah Taman">+</button>
+                    <button type="button" class="qty-step-btn is-plus" id="btnPlusGarden"
+                      onclick="adjustRoomQty('garden', 1)" aria-label="Tambah Taman">+</button>
                   </div>
                 </div>
               </div>
@@ -943,7 +979,8 @@
                 <label class="addon-card" for="addonIsland">
                   <div class="addon-card-left">
                     <div class="addon-checkbox-wrap">
-                      <input type="checkbox" id="addonIsland" onchange="updateCustomizerTotal()" class="addon-native-checkbox" />
+                      <input type="checkbox" id="addonIsland" onchange="updateCustomizerTotal()"
+                        class="addon-native-checkbox" />
                       <span class="addon-custom-checkbox">
                         <svg viewBox="0 0 12 10" class="addon-check-icon">
                           <polyline points="1.5 5 4.5 8 10.5 1.5"></polyline>
@@ -968,7 +1005,8 @@
                 <label class="addon-card" for="addonSmart">
                   <div class="addon-card-left">
                     <div class="addon-checkbox-wrap">
-                      <input type="checkbox" id="addonSmart" onchange="updateCustomizerTotal()" class="addon-native-checkbox" />
+                      <input type="checkbox" id="addonSmart" onchange="updateCustomizerTotal()"
+                        class="addon-native-checkbox" />
                       <span class="addon-custom-checkbox">
                         <svg viewBox="0 0 12 10" class="addon-check-icon">
                           <polyline points="1.5 5 4.5 8 10.5 1.5"></polyline>
@@ -993,7 +1031,8 @@
                 <label class="addon-card" for="addonBathtub">
                   <div class="addon-card-left">
                     <div class="addon-checkbox-wrap">
-                      <input type="checkbox" id="addonBathtub" onchange="updateCustomizerTotal()" class="addon-native-checkbox" />
+                      <input type="checkbox" id="addonBathtub" onchange="updateCustomizerTotal()"
+                        class="addon-native-checkbox" />
                       <span class="addon-custom-checkbox">
                         <svg viewBox="0 0 12 10" class="addon-check-icon">
                           <polyline points="1.5 5 4.5 8 10.5 1.5"></polyline>
@@ -1018,7 +1057,8 @@
                 <label class="addon-card" for="addonSolar">
                   <div class="addon-card-left">
                     <div class="addon-checkbox-wrap">
-                      <input type="checkbox" id="addonSolar" onchange="updateCustomizerTotal()" class="addon-native-checkbox" />
+                      <input type="checkbox" id="addonSolar" onchange="updateCustomizerTotal()"
+                        class="addon-native-checkbox" />
                       <span class="addon-custom-checkbox">
                         <svg viewBox="0 0 12 10" class="addon-check-icon">
                           <polyline points="1.5 5 4.5 8 10.5 1.5"></polyline>
@@ -1444,7 +1484,8 @@
         <div class="fkey-scene-stage">
           <!-- 3D Levitating Key Element with Luxury Gold Styling -->
           <div class="fkey-levitate-wrap" id="fkeyLevitateWrap">
-            <svg class="fkey-svg" viewBox="0 0 160 220" width="160" height="220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="fkey-svg" viewBox="0 0 160 220" width="160" height="220" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="goldKeyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#fff9e6" />
@@ -1476,12 +1517,14 @@
 
               <g filter="url(#keyDropShadow)">
                 <!-- Classical Japandi Arch Key Head / Bow -->
-                <path d="M80 14 C48 14 26 36 26 70 C26 94 44 114 68 119 L68 126 L64 128 L64 134 L96 134 L96 128 L92 126 L92 119 C116 114 134 94 134 70 C134 36 112 14 80 14 Z" 
-                      fill="url(#goldKeyGradient)" stroke="url(#goldKeyHighlight)" stroke-width="2" />
-                
+                <path
+                  d="M80 14 C48 14 26 36 26 70 C26 94 44 114 68 119 L68 126 L64 128 L64 134 L96 134 L96 128 L92 126 L92 119 C116 114 134 94 134 70 C134 36 112 14 80 14 Z"
+                  fill="url(#goldKeyGradient)" stroke="url(#goldKeyHighlight)" stroke-width="2" />
+
                 <!-- Inner Arch Cutout of Key Head -->
-                <path d="M80 28 C60 28 44 44 44 70 C44 88 58 103 76 106 L76 74 C76 71 84 71 84 74 L84 106 C102 103 116 88 116 70 C116 44 100 28 80 28 Z" 
-                      fill="#0d1f17" stroke="url(#goldKeyGradient)" stroke-width="1.5" />
+                <path
+                  d="M80 28 C60 28 44 44 44 70 C44 88 58 103 76 106 L76 74 C76 71 84 71 84 74 L84 106 C102 103 116 88 116 70 C116 44 100 28 80 28 Z"
+                  fill="#0d1f17" stroke="url(#goldKeyGradient)" stroke-width="1.5" />
 
                 <!-- Arch Silhouette House Motif Inside Bow -->
                 <path d="M80 38 L94 54 L66 54 Z" fill="url(#goldKeyGradient)" opacity="0.9" />
@@ -1489,18 +1532,21 @@
                 <path d="M76 78 L84 78 L84 66 C84 64 76 64 76 66 Z" fill="#0d1f17" />
 
                 <!-- Key Stem (Shaft) with Decorative Rings -->
-                <rect x="74" y="132" width="12" height="74" rx="2" fill="url(#goldKeyGradient)" stroke="url(#goldKeyDark)" stroke-width="0.8" />
+                <rect x="74" y="132" width="12" height="74" rx="2" fill="url(#goldKeyGradient)"
+                  stroke="url(#goldKeyDark)" stroke-width="0.8" />
                 <line x1="77" y1="134" x2="77" y2="204" stroke="#fff9e6" stroke-width="1.2" opacity="0.85" />
-                
+
                 <!-- Decorative Stem Rings / Ribs -->
-                <rect x="71" y="146" width="18" height="4" rx="2" fill="url(#goldKeyGradient)" stroke="url(#goldKeyDark)" stroke-width="0.6" />
-                <rect x="71" y="170" width="18" height="4" rx="2" fill="url(#goldKeyGradient)" stroke="url(#goldKeyDark)" stroke-width="0.6" />
+                <rect x="71" y="146" width="18" height="4" rx="2" fill="url(#goldKeyGradient)"
+                  stroke="url(#goldKeyDark)" stroke-width="0.6" />
+                <rect x="71" y="170" width="18" height="4" rx="2" fill="url(#goldKeyGradient)"
+                  stroke="url(#goldKeyDark)" stroke-width="0.6" />
 
                 <!-- Architectural Modern Teeth / Bit of the Key -->
-                <path d="M86 178 L114 178 L114 186 L102 186 L102 192 L112 192 L112 198 L98 198 L98 204 L86 204 Z" 
-                      fill="url(#goldKeyGradient)" stroke="url(#goldKeyDark)" stroke-width="0.8" />
+                <path d="M86 178 L114 178 L114 186 L102 186 L102 192 L112 192 L112 198 L98 198 L98 204 L86 204 Z"
+                  fill="url(#goldKeyGradient)" stroke="url(#goldKeyDark)" stroke-width="0.8" />
                 <line x1="88" y1="180" x2="112" y2="180" stroke="#fff9e6" stroke-width="1" opacity="0.9" />
-                
+
                 <!-- Bottom Tip -->
                 <path d="M74 206 C74 210 86 210 86 206 Z" fill="url(#goldKeyGradient)" />
               </g>
@@ -1508,7 +1554,8 @@
               <!-- Starburst Glint Spark on Key Bow -->
               <g class="fkey-sparkle" transform="translate(108, 38)">
                 <circle cx="0" cy="0" r="3" fill="#ffffff" filter="url(#goldKeyGlow)" />
-                <path d="M0 -12 L0 12 M-12 0 L12 0 M-6 -6 L6 6 M-6 6 L6 -6" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M0 -12 L0 12 M-12 0 L12 0 M-6 -6 L6 6 M-6 6 L6 -6" stroke="#ffffff" stroke-width="1.6"
+                  stroke-linecap="round" />
               </g>
             </svg>
           </div>
@@ -1517,7 +1564,8 @@
             <span class="fkey-badge-tag">SEBUAH RASA PULANG</span>
             <h3 class="fkey-main-title">Kunci Hunian Impian Anda</h3>
             <p class="fkey-sub-text">
-              "Kunci siap diserahterimakan. Menghubungkan kenyamanan, kehangatan keluarga, dan rasa tenang di The Park Townhouse Sukoharjo..."
+              "Kunci siap diserahterimakan. Menghubungkan kenyamanan, kehangatan keluarga, dan rasa tenang di The Park
+              Townhouse Sukoharjo..."
             </p>
             <button type="button" class="fkey-skip-btn" onclick="skipFloatingKeyToRoom7()">
               <span>Lanjut ke Ruang Kunci &rarr;</span>
@@ -1602,7 +1650,8 @@
                     <p class="top-photo-sub">Ruang teduh untuk meletakkan lelah &amp; merayakan tawa keluarga.</p>
                   </div>
                   <div class="top-video-info-bar">
-                    <p class="top-video-caption" id="topVideoCaption">Kawasan hunian eksklusif dua lantai diapit keteduhan alam dan kemudahan koridor Sukoharjo.</p>
+                    <p class="top-video-caption" id="topVideoCaption">Kawasan hunian eksklusif dua lantai diapit
+                      keteduhan alam dan kemudahan koridor Sukoharjo.</p>
                   </div>
                 </div>
               </div>
@@ -1611,17 +1660,9 @@
 
             <!-- 2. PRESALE EXCLUSIVE HERO HEADER -->
             <div class="beranda-hero-box">
-              <div class="hero-top-eyebrow">
-                <span class="eyebrow-pill">SEBUAH RITME PULANG · SUKOHARJO</span>
-              </div>
-              <h1 class="beranda-hero-title">
-                <span class="b-title-line-1">Ada Rumah</span>
-                <span class="b-title-line-2">Ada Rasa Pulang</span>
-              </h1>
-              <p class="beranda-hero-sub">
-                Ruang teduh untuk meletakkan lelah, merayakan tawa keluarga, dan menyambut hari dengan ritme yang lebih
-                selaras.
-              </p>
+
+
+
 
               <!-- 4 Stat Badges Grid with Dynamic Counter Animation -->
               <div class="beranda-metrics-grid" id="berandaMetricsGrid">
@@ -1841,433 +1882,444 @@
               </div>
 
               <!-- 8. MEDIA SOSIAL RESMI -->
-            <div class="landing-section-card">
-              <div class="section-card-head">
-                <span class="section-tag-gold">KONEKSI &amp; KOMUNITAS</span>
-                <h2 class="section-card-title">Media Sosial Resmi</h2>
-                <p class="section-card-sub">Ikuti kabar pembangunan, sudut kawasan, dan kehangatan komunitas The Park
-                  Townhouse.</p>
+              <div class="landing-section-card">
+                <div class="section-card-head">
+                  <span class="section-tag-gold">KONEKSI &amp; KOMUNITAS</span>
+                  <h2 class="section-card-title">Media Sosial Resmi</h2>
+                  <p class="section-card-sub">Ikuti kabar pembangunan, sudut kawasan, dan kehangatan komunitas The Park
+                    Townhouse.</p>
+                </div>
+
+                <div class="social-links-grid">
+                  <a href="https://instagram.com/theparktownhouse" target="_blank" rel="noopener noreferrer"
+                    class="social-link-pill">
+                    <div class="social-left">
+                      <span class="social-brand-icon icon-ig">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                          <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
+                      </span>
+                      <span class="social-name">Instagram</span>
+                    </div>
+                    <span class="social-handle">@theparktownhouse</span>
+                  </a>
+                  <a href="https://tiktok.com/@theparktownhouse" target="_blank" rel="noopener noreferrer"
+                    class="social-link-pill">
+                    <div class="social-left">
+                      <span class="social-brand-icon icon-tiktok">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                          <path
+                            d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+                        </svg>
+                      </span>
+                      <span class="social-name">TikTok</span>
+                    </div>
+                    <span class="social-handle">@theparktownhouse</span>
+                  </a>
+                  <a href="https://facebook.com/theparktownhouse" target="_blank" rel="noopener noreferrer"
+                    class="social-link-pill">
+                    <div class="social-left">
+                      <span class="social-brand-icon icon-fb">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                          <path
+                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                      </span>
+                      <span class="social-name">Facebook</span>
+                    </div>
+                    <span class="social-handle">The Park Townhouse</span>
+                  </a>
+                  <a href="https://youtube.com/@theparktownhouse" target="_blank" rel="noopener noreferrer"
+                    class="social-link-pill">
+                    <div class="social-left">
+                      <span class="social-brand-icon icon-yt">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                          <path
+                            d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                      </span>
+                      <span class="social-name">YouTube</span>
+                    </div>
+                    <span class="social-handle">@theparktownhouse</span>
+                  </a>
+                  <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+                    class="social-link-pill whatsapp-pill">
+                    <div class="social-left">
+                      <span class="social-brand-icon icon-wa">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                          <path
+                            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                        </svg>
+                      </span>
+                      <span class="social-name">WhatsApp Sales</span>
+                    </div>
+                    <span class="social-handle">+62 812-3456-7890</span>
+                  </a>
+                </div>
               </div>
 
-              <div class="social-links-grid">
-                <a href="https://instagram.com/theparktownhouse" target="_blank" rel="noopener noreferrer"
-                  class="social-link-pill">
-                  <div class="social-left">
-                    <span class="social-brand-icon icon-ig">
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                        <path
-                          d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                      </svg>
-                    </span>
-                    <span class="social-name">Instagram</span>
-                  </div>
-                  <span class="social-handle">@theparktownhouse</span>
-                </a>
-                <a href="https://tiktok.com/@theparktownhouse" target="_blank" rel="noopener noreferrer"
-                  class="social-link-pill">
-                  <div class="social-left">
-                    <span class="social-brand-icon icon-tiktok">
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                        <path
-                          d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
-                      </svg>
-                    </span>
-                    <span class="social-name">TikTok</span>
-                  </div>
-                  <span class="social-handle">@theparktownhouse</span>
-                </a>
-                <a href="https://facebook.com/theparktownhouse" target="_blank" rel="noopener noreferrer"
-                  class="social-link-pill">
-                  <div class="social-left">
-                    <span class="social-brand-icon icon-fb">
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                        <path
-                          d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                      </svg>
-                    </span>
-                    <span class="social-name">Facebook</span>
-                  </div>
-                  <span class="social-handle">The Park Townhouse</span>
-                </a>
-                <a href="https://youtube.com/@theparktownhouse" target="_blank" rel="noopener noreferrer"
-                  class="social-link-pill">
-                  <div class="social-left">
-                    <span class="social-brand-icon icon-yt">
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                        <path
-                          d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                      </svg>
-                    </span>
-                    <span class="social-name">YouTube</span>
-                  </div>
-                  <span class="social-handle">@theparktownhouse</span>
-                </a>
-                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
-                  class="social-link-pill whatsapp-pill">
-                  <div class="social-left">
-                    <span class="social-brand-icon icon-wa">
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                        <path
-                          d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-                      </svg>
-                    </span>
-                    <span class="social-name">WhatsApp Sales</span>
-                  </div>
-                  <span class="social-handle">+62 812-3456-7890</span>
-                </a>
-              </div>
-            </div>
+              <!-- 12. FASILITAS PREMIUM 6-GRID -->
+              <div class="landing-section-card" id="secFasilitasKawasan">
+                <div class="section-card-head">
+                  <span class="section-tag-gold">FASILITAS KAWASAN</span>
+                  <h2 class="section-card-title">Fasilitas Eksklusif Penghuni</h2>
+                  <p class="section-card-sub">Fasilitas lengkap bintang lima hanya beberapa langkah dari pintu rumah
+                    Anda.
+                  </p>
+                </div>
 
-            <!-- 12. FASILITAS PREMIUM 6-GRID -->
-            <div class="landing-section-card" id="secFasilitasKawasan">
-              <div class="section-card-head">
-                <span class="section-tag-gold">FASILITAS KAWASAN</span>
-                <h2 class="section-card-title">Fasilitas Eksklusif Penghuni</h2>
-                <p class="section-card-sub">Fasilitas lengkap bintang lima hanya beberapa langkah dari pintu rumah Anda.
+                <div class="facilities-six-grid">
+                  <div class="facility-six-card">
+                    <div class="f-six-img-box">
+                      <img src="assets/drive/clubhouse.png" alt="Clubhouse 2 Lantai" />
+                      <span class="f-six-tag">Clubhouse</span>
+                    </div>
+                    <div class="f-six-content">
+                      <div class="f-six-title-row">
+                        <h4>Clubhouse 2 Lantai</h4>
+                        <span class="f-six-num">01</span>
+                      </div>
+                      <p>Luas 177,25 m² dengan area lounge, meeting hall, dan sanitair mewah.</p>
+                    </div>
+                  </div>
+
+                  <div class="facility-six-card">
+                    <div class="f-six-img-box">
+                      <img src="assets/drive/clubhousee.png" alt="Infinity Swimming Pool" />
+                      <span class="f-six-tag">Infinity Pool</span>
+                    </div>
+                    <div class="f-six-content">
+                      <div class="f-six-title-row">
+                        <h4>Swimming Pool</h4>
+                        <span class="f-six-num">02</span>
+                      </div>
+                      <p>Kolam renang dewasa berstandar resor dengan kolam renang anak terpisah.</p>
+                    </div>
+                  </div>
+
+                  <div class="facility-six-card">
+                    <div class="f-six-img-box">
+                      <img src="assets/room-bersama.jpg" alt="Fitness Gym Center" />
+                      <span class="f-six-tag">Fitness Center</span>
+                    </div>
+                    <div class="f-six-content">
+                      <div class="f-six-title-row">
+                        <h4>Fitness Gym Center</h4>
+                        <span class="f-six-num">03</span>
+                      </div>
+                      <p>Peralatan kardio dan beban lengkap untuk menunjang gaya hidup sehat.</p>
+                    </div>
+                  </div>
+
+                  <div class="facility-six-card">
+                    <div class="f-six-img-box">
+                      <img src="assets/drive/housee.jpeg" alt="Mini Golf 9 Hole" />
+                      <span class="f-six-tag">Mini Golf</span>
+                    </div>
+                    <div class="f-six-content">
+                      <div class="f-six-title-row">
+                        <h4>Mini Golf 9-Hole</h4>
+                        <span class="f-six-num">04</span>
+                      </div>
+                      <p>Area putting green rekreasi santai bersama keluarga dan rekan.</p>
+                    </div>
+                  </div>
+
+                  <div class="facility-six-card">
+                    <div class="f-six-img-box">
+                      <img src="assets/drive/dalam-12.png" alt="Game Station 4K" />
+                      <span class="f-six-tag">Multimedia</span>
+                    </div>
+                    <div class="f-six-content">
+                      <div class="f-six-title-row">
+                        <h4>Game Station 4K</h4>
+                        <span class="f-six-num">05</span>
+                      </div>
+                      <p>Ruang multimedia interaktif untuk anak dan remaja berekreasi.</p>
+                    </div>
+                  </div>
+
+                  <div class="facility-six-card">
+                    <div class="f-six-img-box">
+                      <img src="assets/drive/gate.png" alt="Smart One Gate" />
+                      <span class="f-six-tag">One Gate RFID</span>
+                    </div>
+                    <div class="f-six-content">
+                      <div class="f-six-title-row">
+                        <h4>One-Gate Security</h4>
+                        <span class="f-six-num">06</span>
+                      </div>
+                      <p>Pos penjagaan 24 jam dengan barrier RFID dan kamera CCTV pengawas.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 14. KALKULATOR KPR INTERAKTIF -->
+              <div class="landing-section-card" id="secKalkulatorKpr">
+                <div class="section-card-head">
+                  <span class="section-tag-gold">SIMULASI ANGSURAN</span>
+                  <h2 class="section-card-title">Kalkulator KPR Interaktif</h2>
+                  <p class="section-card-sub">Simulasikan harga unit, uang muka, dan tenor untuk menemukan cicilan
+                    bulanan
+                    yang paling nyaman.</p>
+                </div>
+
+                <div class="kpr-calc-container">
+                  <!-- Sliders & Inputs -->
+                  <div class="kpr-input-group">
+                    <div class="kpr-input-row">
+                      <label>Harga Properti</label>
+                      <span class="kpr-live-val" id="kprDisplayPrice">Rp 650.000.000</span>
+                    </div>
+                    <input type="range" min="400000000" max="1500000000" step="25000000" value="650000000"
+                      class="kpr-range-slider" id="kprPriceSlider" oninput="updateKprFromSlider()" />
+                  </div>
+
+                  <div class="kpr-input-group">
+                    <div class="kpr-input-row">
+                      <label>Uang Muka (DP %)</label>
+                      <span class="kpr-live-val" id="kprDisplayDp">20% (Rp 130.000.000)</span>
+                    </div>
+                    <input type="range" min="10" max="50" step="5" value="20" class="kpr-range-slider" id="kprDpSlider"
+                      oninput="updateKprFromSlider()" />
+                  </div>
+
+                  <div class="kpr-input-row-duo">
+                    <div class="kpr-input-group">
+                      <label>Jangka Waktu (Tenor)</label>
+                      <select class="kpr-select-input" id="kprTenorSelect" onchange="updateKprFromSlider()">
+                        <option value="5">5 Tahun</option>
+                        <option value="10">10 Tahun</option>
+                        <option value="15" selected>15 Tahun</option>
+                        <option value="20">20 Tahun</option>
+                        <option value="25">25 Tahun</option>
+                      </select>
+                    </div>
+                    <div class="kpr-input-group">
+                      <label>Suku Bunga (% / Thn)</label>
+                      <select class="kpr-select-input" id="kprInterestSelect" onchange="updateKprFromSlider()">
+                        <option value="5.5">5.5% (Promo Fixed 3 Thn)</option>
+                        <option value="6.5">6.5% (Promo Fixed 5 Thn)</option>
+                        <option value="7.5" selected>7.5% (Estimasi Rata-rata)</option>
+                        <option value="8.5">8.5% (Standard Floating)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Live Results -->
+                  <div class="kpr-result-card">
+                    <span class="kpr-res-label">Perkiraan Angsuran / Bulan:</span>
+                    <h3 class="kpr-res-amount" id="kprMonthlyInstallment">Rp 4.821.200 / bln</h3>
+                    <div class="kpr-res-meta">
+                      <span>Plafon Kredit: <strong id="kprLoanPrincipal">Rp 520.000.000</strong></span>
+                      <span>Total Tenor: <strong id="kprTenorMonths">180 Bulan</strong></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 15. TESTIMONI "KATA MEREKA" -->
+              <div class="landing-section-card">
+                <div class="section-card-head">
+                  <span class="section-tag-gold">TESTIMONI PEMBELI</span>
+                  <h2 class="section-card-title">Kata Mereka</h2>
+                  <p class="section-card-sub">Kisah nyata para pembeli awal yang memilih pulang dan bertumbuh di The
+                    Park
+                    Townhouse.</p>
+                </div>
+
+                <div class="testimonial-cards-grid">
+                  <div class="testimonial-item">
+                    <div class="t-stars">•••••</div>
+                    <p class="t-quote">"Yang paling membuat kami tenang adalah udaranya yang segar dan lingkungan yang
+                      dekat clubhouse. Anak-anak bisa berenang sore tanpa kami harus cemas akan lalu-lintas luar."</p>
+                    <div class="t-author">
+                      <strong>dr. Arya Wicaksono</strong>
+                      <span>Pembeli Tipe Diamond (Tokyo) · Sukoharjo</span>
+                    </div>
+                  </div>
+
+                  <div class="testimonial-item">
+                    <div class="t-stars">•••••</div>
+                    <p class="t-quote">"Kami menghargai skala lingkungannya yang hanya 30 unit. Tidak terlalu ramai,
+                      hubungannya hangat, dan sertifikat SHM sudah pecah resmi per kavling sejak awal."</p>
+                    <div class="t-author">
+                      <strong>H. Bambang Sugiarto</strong>
+                      <span>Investor &amp; Pengusaha Tekstil · Solo</span>
+                    </div>
+                  </div>
+
+                  <div class="testimonial-item">
+                    <div class="t-stars">•••••</div>
+                    <p class="t-quote">"Tata ruangnya efisien dan pencahayaan alaminya luar biasa. Begitu pulang kerja
+                      dan
+                      masuk ke ruang keluarga, rasa lelah seharian benar-benar luruh."</p>
+                    <div class="t-author">
+                      <strong>Nadia Pramudita, S.T.</strong>
+                      <span>Pembeli Tipe Gold (Nagoya)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 16. PUSAT INFORMASI (FAQ ACCORDION) -->
+              <div class="landing-section-card">
+                <div class="section-card-head">
+                  <span class="section-tag-gold">TANYA JAWAB</span>
+                  <h2 class="section-card-title">Pusat Informasi (FAQ)</h2>
+                  <p class="section-card-sub">Jawaban transparan seputar legalitas SHM, fleksibilitas kustomisasi denah,
+                    dan kemudahan pembayaran.</p>
+                </div>
+
+                <!-- FAQ Category Tabs -->
+                <div class="faq-category-pills">
+                  <button type="button" class="faq-cat-btn is-active" onclick="filterFaqCategory('all', this)">Semua
+                    Pertanyaan</button>
+                  <button type="button" class="faq-cat-btn"
+                    onclick="filterFaqCategory('legalitas', this)">Legalitas</button>
+                  <button type="button" class="faq-cat-btn"
+                    onclick="filterFaqCategory('pembayaran', this)">Pembayaran</button>
+                  <button type="button" class="faq-cat-btn"
+                    onclick="filterFaqCategory('fasilitas', this)">Fasilitas</button>
+                </div>
+
+                <!-- Accordion List -->
+                <div class="faq-accordion-list">
+                  <div class="faq-item is-open" data-cat="legalitas">
+                    <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
+                      <span>Bagaimana status legalitas dan sertifikat The Park Townhouse?</span>
+                      <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer-pane">
+                      <p>Status legalitas The Park Townhouse 100% aman dan clean. Sertifikat Hak Milik (SHM) untuk
+                        Klaster
+                        Nagoya sudah pecah sempurna per kavling, Persetujuan Bangunan Gedung (PBG) lengkap, dan siap
+                        proses Akta Jual Beli (AJB) serta Balik Nama ke pembeli.</p>
+                    </div>
+                  </div>
+
+                  <div class="faq-item" data-cat="pembayaran">
+                    <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
+                      <span>Berapa nominal booking fee dan apakah bisa hangus?</span>
+                      <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer-pane" style="display: none;">
+                      <p>Booking fee sebesar Rp 5.000.000 untuk mengunci nomor kavling dan harga presale promo perdana.
+                        Booking fee sudah memotong harga jual rumah.</p>
+                    </div>
+                  </div>
+
+                  <div class="faq-item" data-cat="pembayaran">
+                    <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
+                      <span>Bank apa saja yang bekerjasama untuk fasilitas KPR?</span>
+                      <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer-pane" style="display: none;">
+                      <p>Kami telah bermitra resmi dengan Bank Mandiri, BCA, Bank BRI, BNI, BTN Syariah, serta BSI. Tim
+                        administrasi kami akan mendampingi pemberkasan dari awal hingga akad kredit tuntas.</p>
+                    </div>
+                  </div>
+
+                  <div class="faq-item" data-cat="fasilitas">
+                    <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
+                      <span>Apakah fasilitas clubhouse dikenakan biaya iuran tambahan?</span>
+                      <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer-pane" style="display: none;">
+                      <p>Tidak ada biaya membership terpisah. Seluruh penghuni berhak menikmati kolam renang, fitness
+                        center, lounge, mini golf, dan taman secara gratis sebagai bagian dari Iuran Pengelolaan
+                        Lingkungan (IPL) rutin.</p>
+                    </div>
+                  </div>
+
+                  <div class="faq-item" data-cat="legalitas">
+                    <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
+                      <span>Apakah denah tata ruang dalam rumah boleh dikustomisasi?</span>
+                      <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer-pane" style="display: none;">
+                      <p>Ya, arsitektur interior The Park Townhouse bersifat fleksibel. Anda dapat mengkustomisasi sekat
+                        ruangan, fungsi kamar, dan tata letak lantai 2 selama tidak mengubah fasad eksterior dan
+                        struktur kolom utama.</p>
+                    </div>
+                  </div>
+
+                  <div class="faq-item" data-cat="legalitas" style="display: block;">
+                    <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
+                      <span>Bisakah membeli dan menggabungkan lebih dari 1 kavling untuk dikustomisasi bersama?</span>
+                      <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer-pane" style="display: none;">
+                      <p>Tentu bisa. Kami menyediakan opsi penggabungan 2 atau lebih kavling berdampingan (misal Kavling
+                        B.02 &amp; B.03) menjadi satu hunian megah (Double Lot). Anda dapat mendesain denah ruang
+                        terpadu dengan taman tengah luas, kolam renang privat, serta carport hingga 4 mobil dengan
+                        pendampingan tim arsitek internal kami.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 17. FINAL CALL TO ACTION & BANK PARTNERS -->
+              <div class="landing-cta-banner">
+                <span class="cta-banner-pill">LANGKAH BERSAHAJA</span>
+                <h2 class="cta-banner-title">Menemukan Rumah yang Terasa Tepat untuk Dijalani</h2>
+                <p class="cta-banner-sub">Membeli rumah adalah keputusan besar keluarga. Luangkan waktu berbincang
+                  santai,
+                  rasakan keteduhan kawasannya, dan temukan tempat pulang yang tepat untuk dijalani.</p>
+                <div class="cta-banner-action">
+                  <button type="button" class="btn-primary-forest btn-lg"
+                    onclick="openOrderModal('Nagoya (Tipe Gold)', 'A.02', '650.000.000')">
+                    <span>Mulai Percakapan dengan Mr. Andara</span>
+                  </button>
+                </div>
+
+                <!-- Bank Partners Badges -->
+                <div class="bank-partners-row">
+                  <span class="bank-lead">Didukung Bank Rekanan KPR:</span>
+                  <div class="bank-badges-wrap">
+                    <span class="bank-chip">BANK MANDIRI</span>
+                    <span class="bank-chip">BANK BCA</span>
+                    <span class="bank-chip">BANK BRI</span>
+                    <span class="bank-chip">BANK BNI</span>
+                    <span class="bank-chip">BTN SYARIAH</span>
+                    <span class="bank-chip">BANK BSI</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ESTATE FOOTER -->
+              <footer class="estate-footer-card">
+                <div class="estate-footer-brand">
+                  <div>
+                    <h4 class="footer-title">THE PARK TOWNHOUSE</h4>
+                    <span class="footer-sub">Harmony of Modern Japandi &amp; Tropical Grandeur</span>
+                  </div>
+                </div>
+                <p class="estate-footer-desc">
+                  Hunian premium berarsitektur Japandi di Avenue Grand Gate, Sukoharjo. Dikembangkan dengan sepenuh hati
+                  oleh PT Andara Rejo Makmur.
                 </p>
-              </div>
-
-              <div class="facilities-six-grid">
-                <div class="facility-six-card">
-                  <div class="f-six-img-box">
-                    <img src="assets/drive/clubhouse.png" alt="Clubhouse 2 Lantai" />
-                    <span class="f-six-tag">Clubhouse</span>
-                  </div>
-                  <div class="f-six-content">
-                    <div class="f-six-title-row">
-                      <h4>Clubhouse 2 Lantai</h4>
-                      <span class="f-six-num">01</span>
-                    </div>
-                    <p>Luas 177,25 m² dengan area lounge, meeting hall, dan sanitair mewah.</p>
-                  </div>
+                <div class="estate-footer-meta">
+                  <span>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+                      style="display:inline-block; vertical-align:middle; margin-right:3px;">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    Kp. Duabelasan, Jombor, Bendosari, Sukoharjo
+                  </span>
+                  <span>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+                      style="display:inline-block; vertical-align:middle; margin-right:3px;">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    Senin – Sabtu · 09.00 – 17.00 WIB
+                  </span>
                 </div>
-
-                <div class="facility-six-card">
-                  <div class="f-six-img-box">
-                    <img src="assets/drive/clubhousee.png" alt="Infinity Swimming Pool" />
-                    <span class="f-six-tag">Infinity Pool</span>
-                  </div>
-                  <div class="f-six-content">
-                    <div class="f-six-title-row">
-                      <h4>Swimming Pool</h4>
-                      <span class="f-six-num">02</span>
-                    </div>
-                    <p>Kolam renang dewasa berstandar resor dengan kolam renang anak terpisah.</p>
-                  </div>
-                </div>
-
-                <div class="facility-six-card">
-                  <div class="f-six-img-box">
-                    <img src="assets/room-bersama.jpg" alt="Fitness Gym Center" />
-                    <span class="f-six-tag">Fitness Center</span>
-                  </div>
-                  <div class="f-six-content">
-                    <div class="f-six-title-row">
-                      <h4>Fitness Gym Center</h4>
-                      <span class="f-six-num">03</span>
-                    </div>
-                    <p>Peralatan kardio dan beban lengkap untuk menunjang gaya hidup sehat.</p>
-                  </div>
-                </div>
-
-                <div class="facility-six-card">
-                  <div class="f-six-img-box">
-                    <img src="assets/drive/housee.jpeg" alt="Mini Golf 9 Hole" />
-                    <span class="f-six-tag">Mini Golf</span>
-                  </div>
-                  <div class="f-six-content">
-                    <div class="f-six-title-row">
-                      <h4>Mini Golf 9-Hole</h4>
-                      <span class="f-six-num">04</span>
-                    </div>
-                    <p>Area putting green rekreasi santai bersama keluarga dan rekan.</p>
-                  </div>
-                </div>
-
-                <div class="facility-six-card">
-                  <div class="f-six-img-box">
-                    <img src="assets/drive/dalam-12.png" alt="Game Station 4K" />
-                    <span class="f-six-tag">Multimedia</span>
-                  </div>
-                  <div class="f-six-content">
-                    <div class="f-six-title-row">
-                      <h4>Game Station 4K</h4>
-                      <span class="f-six-num">05</span>
-                    </div>
-                    <p>Ruang multimedia interaktif untuk anak dan remaja berekreasi.</p>
-                  </div>
-                </div>
-
-                <div class="facility-six-card">
-                  <div class="f-six-img-box">
-                    <img src="assets/drive/gate.png" alt="Smart One Gate" />
-                    <span class="f-six-tag">One Gate RFID</span>
-                  </div>
-                  <div class="f-six-content">
-                    <div class="f-six-title-row">
-                      <h4>One-Gate Security</h4>
-                      <span class="f-six-num">06</span>
-                    </div>
-                    <p>Pos penjagaan 24 jam dengan barrier RFID dan kamera CCTV pengawas.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 14. KALKULATOR KPR INTERAKTIF -->
-            <div class="landing-section-card" id="secKalkulatorKpr">
-              <div class="section-card-head">
-                <span class="section-tag-gold">SIMULASI ANGSURAN</span>
-                <h2 class="section-card-title">Kalkulator KPR Interaktif</h2>
-                <p class="section-card-sub">Simulasikan harga unit, uang muka, dan tenor untuk menemukan cicilan bulanan
-                  yang paling nyaman.</p>
-              </div>
-
-              <div class="kpr-calc-container">
-                <!-- Sliders & Inputs -->
-                <div class="kpr-input-group">
-                  <div class="kpr-input-row">
-                    <label>Harga Properti</label>
-                    <span class="kpr-live-val" id="kprDisplayPrice">Rp 650.000.000</span>
-                  </div>
-                  <input type="range" min="400000000" max="1500000000" step="25000000" value="650000000"
-                    class="kpr-range-slider" id="kprPriceSlider" oninput="updateKprFromSlider()" />
-                </div>
-
-                <div class="kpr-input-group">
-                  <div class="kpr-input-row">
-                    <label>Uang Muka (DP %)</label>
-                    <span class="kpr-live-val" id="kprDisplayDp">20% (Rp 130.000.000)</span>
-                  </div>
-                  <input type="range" min="10" max="50" step="5" value="20" class="kpr-range-slider" id="kprDpSlider"
-                    oninput="updateKprFromSlider()" />
-                </div>
-
-                <div class="kpr-input-row-duo">
-                  <div class="kpr-input-group">
-                    <label>Jangka Waktu (Tenor)</label>
-                    <select class="kpr-select-input" id="kprTenorSelect" onchange="updateKprFromSlider()">
-                      <option value="5">5 Tahun</option>
-                      <option value="10">10 Tahun</option>
-                      <option value="15" selected>15 Tahun</option>
-                      <option value="20">20 Tahun</option>
-                      <option value="25">25 Tahun</option>
-                    </select>
-                  </div>
-                  <div class="kpr-input-group">
-                    <label>Suku Bunga (% / Thn)</label>
-                    <select class="kpr-select-input" id="kprInterestSelect" onchange="updateKprFromSlider()">
-                      <option value="5.5">5.5% (Promo Fixed 3 Thn)</option>
-                      <option value="6.5">6.5% (Promo Fixed 5 Thn)</option>
-                      <option value="7.5" selected>7.5% (Estimasi Rata-rata)</option>
-                      <option value="8.5">8.5% (Standard Floating)</option>
-                    </select>
-                  </div>
-                </div>
-
-                <!-- Live Results -->
-                <div class="kpr-result-card">
-                  <span class="kpr-res-label">Perkiraan Angsuran / Bulan:</span>
-                  <h3 class="kpr-res-amount" id="kprMonthlyInstallment">Rp 4.821.200 / bln</h3>
-                  <div class="kpr-res-meta">
-                    <span>Plafon Kredit: <strong id="kprLoanPrincipal">Rp 520.000.000</strong></span>
-                    <span>Total Tenor: <strong id="kprTenorMonths">180 Bulan</strong></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 15. TESTIMONI "KATA MEREKA" -->
-            <div class="landing-section-card">
-              <div class="section-card-head">
-                <span class="section-tag-gold">TESTIMONI PEMBELI</span>
-                <h2 class="section-card-title">Kata Mereka</h2>
-                <p class="section-card-sub">Kisah nyata para pembeli awal yang memilih pulang dan bertumbuh di The Park
-                  Townhouse.</p>
-              </div>
-
-              <div class="testimonial-cards-grid">
-                <div class="testimonial-item">
-                  <div class="t-stars">•••••</div>
-                  <p class="t-quote">"Yang paling membuat kami tenang adalah udaranya yang segar dan lingkungan yang
-                    dekat clubhouse. Anak-anak bisa berenang sore tanpa kami harus cemas akan lalu-lintas luar."</p>
-                  <div class="t-author">
-                    <strong>dr. Arya Wicaksono</strong>
-                    <span>Pembeli Tipe Diamond (Tokyo) · Sukoharjo</span>
-                  </div>
-                </div>
-
-                <div class="testimonial-item">
-                  <div class="t-stars">•••••</div>
-                  <p class="t-quote">"Kami menghargai skala lingkungannya yang hanya 30 unit. Tidak terlalu ramai,
-                    hubungannya hangat, dan sertifikat SHM sudah pecah resmi per kavling sejak awal."</p>
-                  <div class="t-author">
-                    <strong>H. Bambang Sugiarto</strong>
-                    <span>Investor &amp; Pengusaha Tekstil · Solo</span>
-                  </div>
-                </div>
-
-                <div class="testimonial-item">
-                  <div class="t-stars">•••••</div>
-                  <p class="t-quote">"Tata ruangnya efisien dan pencahayaan alaminya luar biasa. Begitu pulang kerja dan
-                    masuk ke ruang keluarga, rasa lelah seharian benar-benar luruh."</p>
-                  <div class="t-author">
-                    <strong>Nadia Pramudita, S.T.</strong>
-                    <span>Pembeli Tipe Gold (Nagoya)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 16. PUSAT INFORMASI (FAQ ACCORDION) -->
-            <div class="landing-section-card">
-              <div class="section-card-head">
-                <span class="section-tag-gold">TANYA JAWAB</span>
-                <h2 class="section-card-title">Pusat Informasi (FAQ)</h2>
-                <p class="section-card-sub">Jawaban transparan seputar legalitas SHM, fleksibilitas kustomisasi denah,
-                  dan kemudahan pembayaran.</p>
-              </div>
-
-              <!-- FAQ Category Tabs -->
-              <div class="faq-category-pills">
-                <button type="button" class="faq-cat-btn is-active" onclick="filterFaqCategory('all', this)">Semua
-                  Pertanyaan</button>
-                <button type="button" class="faq-cat-btn"
-                  onclick="filterFaqCategory('legalitas', this)">Legalitas</button>
-                <button type="button" class="faq-cat-btn"
-                  onclick="filterFaqCategory('pembayaran', this)">Pembayaran</button>
-                <button type="button" class="faq-cat-btn"
-                  onclick="filterFaqCategory('fasilitas', this)">Fasilitas</button>
-              </div>
-
-              <!-- Accordion List -->
-              <div class="faq-accordion-list">
-                <div class="faq-item is-open" data-cat="legalitas">
-                  <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
-                    <span>Bagaimana status legalitas dan sertifikat The Park Townhouse?</span>
-                    <span class="faq-arrow">▼</span>
-                  </button>
-                  <div class="faq-answer-pane">
-                    <p>Status legalitas The Park Townhouse 100% aman dan clean. Sertifikat Hak Milik (SHM) untuk Klaster
-                      Nagoya sudah pecah sempurna per kavling, Persetujuan Bangunan Gedung (PBG) lengkap, dan siap
-                      proses Akta Jual Beli (AJB) serta Balik Nama ke pembeli.</p>
-                  </div>
-                </div>
-
-                <div class="faq-item" data-cat="pembayaran">
-                  <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
-                    <span>Berapa nominal booking fee dan apakah bisa hangus?</span>
-                    <span class="faq-arrow">▼</span>
-                  </button>
-                  <div class="faq-answer-pane" style="display: none;">
-                    <p>Booking fee sebesar Rp 5.000.000 untuk mengunci nomor kavling dan harga presale promo perdana.
-                      Booking fee sudah memotong harga jual rumah.</p>
-                  </div>
-                </div>
-
-                <div class="faq-item" data-cat="pembayaran">
-                  <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
-                    <span>Bank apa saja yang bekerjasama untuk fasilitas KPR?</span>
-                    <span class="faq-arrow">▼</span>
-                  </button>
-                  <div class="faq-answer-pane" style="display: none;">
-                    <p>Kami telah bermitra resmi dengan Bank Mandiri, BCA, Bank BRI, BNI, BTN Syariah, serta BSI. Tim
-                      administrasi kami akan mendampingi pemberkasan dari awal hingga akad kredit tuntas.</p>
-                  </div>
-                </div>
-
-                <div class="faq-item" data-cat="fasilitas">
-                  <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
-                    <span>Apakah fasilitas clubhouse dikenakan biaya iuran tambahan?</span>
-                    <span class="faq-arrow">▼</span>
-                  </button>
-                  <div class="faq-answer-pane" style="display: none;">
-                    <p>Tidak ada biaya membership terpisah. Seluruh penghuni berhak menikmati kolam renang, fitness
-                      center, lounge, mini golf, dan taman secara gratis sebagai bagian dari Iuran Pengelolaan
-                      Lingkungan (IPL) rutin.</p>
-                  </div>
-                </div>
-
-                <div class="faq-item" data-cat="legalitas">
-                  <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
-                    <span>Apakah denah tata ruang dalam rumah boleh dikustomisasi?</span>
-                    <span class="faq-arrow">▼</span>
-                  </button>
-                  <div class="faq-answer-pane" style="display: none;">
-                    <p>Ya, arsitektur interior The Park Townhouse bersifat fleksibel. Anda dapat mengkustomisasi sekat ruangan, fungsi kamar, dan tata letak lantai 2 selama tidak mengubah fasad eksterior dan struktur kolom utama.</p>
-                  </div>
-                </div>
-
-                <div class="faq-item" data-cat="legalitas" style="display: block;">
-                  <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
-                    <span>Bisakah membeli dan menggabungkan lebih dari 1 kavling untuk dikustomisasi bersama?</span>
-                    <span class="faq-arrow">▼</span>
-                  </button>
-                  <div class="faq-answer-pane" style="display: none;">
-                    <p>Tentu bisa. Kami menyediakan opsi penggabungan 2 atau lebih kavling berdampingan (misal Kavling B.02 &amp; B.03) menjadi satu hunian megah (Double Lot). Anda dapat mendesain denah ruang terpadu dengan taman tengah luas, kolam renang privat, serta carport hingga 4 mobil dengan pendampingan tim arsitek internal kami.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 17. FINAL CALL TO ACTION & BANK PARTNERS -->
-            <div class="landing-cta-banner">
-              <span class="cta-banner-pill">LANGKAH BERSAHAJA</span>
-              <h2 class="cta-banner-title">Menemukan Rumah yang Terasa Tepat untuk Dijalani</h2>
-              <p class="cta-banner-sub">Membeli rumah adalah keputusan besar keluarga. Luangkan waktu berbincang santai,
-                rasakan keteduhan kawasannya, dan temukan tempat pulang yang tepat untuk dijalani.</p>
-              <div class="cta-banner-action">
-                <button type="button" class="btn-primary-forest btn-lg"
-                  onclick="openOrderModal('Nagoya (Tipe Gold)', 'A.02', '650.000.000')">
-                  <span>Mulai Percakapan dengan Mr. Andara</span>
-                </button>
-              </div>
-
-              <!-- Bank Partners Badges -->
-              <div class="bank-partners-row">
-                <span class="bank-lead">Didukung Bank Rekanan KPR:</span>
-                <div class="bank-badges-wrap">
-                  <span class="bank-chip">BANK MANDIRI</span>
-                  <span class="bank-chip">BANK BCA</span>
-                  <span class="bank-chip">BANK BRI</span>
-                  <span class="bank-chip">BANK BNI</span>
-                  <span class="bank-chip">BTN SYARIAH</span>
-                  <span class="bank-chip">BANK BSI</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- ESTATE FOOTER -->
-            <footer class="estate-footer-card">
-              <div class="estate-footer-brand">
-                <div>
-                  <h4 class="footer-title">THE PARK TOWNHOUSE</h4>
-                  <span class="footer-sub">Harmony of Modern Japandi &amp; Tropical Grandeur</span>
-                </div>
-              </div>
-              <p class="estate-footer-desc">
-                Hunian premium berarsitektur Japandi di Avenue Grand Gate, Sukoharjo. Dikembangkan dengan sepenuh hati
-                oleh PT Andara Rejo Makmur.
-              </p>
-              <div class="estate-footer-meta">
-                <span>
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
-                    style="display:inline-block; vertical-align:middle; margin-right:3px;">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                  Kp. Duabelasan, Jombor, Bendosari, Sukoharjo
-                </span>
-                <span>
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
-                    style="display:inline-block; vertical-align:middle; margin-right:3px;">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  Senin – Sabtu · 09.00 – 17.00 WIB
-                </span>
-              </div>
-            </footer>
+              </footer>
           </section>
 
           <!-- TAB 1B: UNIT (KATALOG HUNIAN · PILIHAN UNIT PER CLUSTER) -->
@@ -2546,7 +2598,8 @@
                   <div class="unit-detail-header-left">
                     <button type="button" class="btn-detail-back-square" onclick="closeUnitDetail()"
                       aria-label="Kembali ke Katalog">
-                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
                         <polyline points="15 18 9 12 15 6" />
                       </svg>
                     </button>
@@ -2566,13 +2619,15 @@
 
                   <button type="button" class="detail-gallery-arrow prev"
                     onclick="event.stopPropagation(); stepDetailGallery(-1);" aria-label="Foto Sebelumnya">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
                       <polyline points="15 18 9 12 15 6" />
                     </svg>
                   </button>
                   <button type="button" class="detail-gallery-arrow next"
                     onclick="event.stopPropagation(); stepDetailGallery(1);" aria-label="Foto Selanjutnya">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.5">
                       <polyline points="9 18 15 12 9 6" />
                     </svg>
                   </button>
@@ -2594,7 +2649,8 @@
                       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                       <circle cx="12" cy="10" r="3" />
                     </svg>
-                    <span id="detailNavCluster">Klaster Nagoya</span> · <strong id="detailNavId">Kavling B.02</strong> · <span>Sukoharjo, Solo Baru</span>
+                    <span id="detailNavCluster">Klaster Nagoya</span> · <strong id="detailNavId">Kavling B.02</strong> ·
+                    <span>Sukoharjo, Solo Baru</span>
                   </div>
                   <span class="detail-type-pill" id="detailHeroType">Tipe T80 · 2 Lantai · Japandi Modern</span>
                   <div class="detail-key-specs-tags">
@@ -2612,7 +2668,8 @@
                 <div class="detail-desc-block">
                   <h3 class="detail-block-title">Description</h3>
                   <p class="detail-desc-paragraph" id="detailStoryDesc">
-                    Kavling B.02 di Klaster Nagoya menghadirkan hunian 2 lantai T80 (LT 63m² / LB 60m²) dengan sirkulasi udara alami dan pencahayaan matahari pagi berkonsep Japandi Modern.
+                    Kavling B.02 di Klaster Nagoya menghadirkan hunian 2 lantai T80 (LT 63m² / LB 60m²) dengan sirkulasi
+                    udara alami dan pencahayaan matahari pagi berkonsep Japandi Modern.
                   </p>
                 </div>
 
@@ -2631,7 +2688,8 @@
                   <div class="spec-circle-col">
                     <div class="spec-circle-icon">
                       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
-                        <path d="M9 6h6a3 3 0 0 1 3 3v2H6V9a3 3 0 0 1 3-3zM4 11h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM5 19v2M19 19v2" />
+                        <path
+                          d="M9 6h6a3 3 0 0 1 3 3v2H6V9a3 3 0 0 1 3-3zM4 11h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM5 19v2M19 19v2" />
                       </svg>
                       <span class="spec-badge-count" id="detailBathsVal">2</span>
                     </div>
@@ -2641,7 +2699,8 @@
                   <div class="spec-circle-col">
                     <div class="spec-circle-icon">
                       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
-                        <path d="M4 18v3M20 18v3M2 11a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7H2v-7zM6 9V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" />
+                        <path
+                          d="M4 18v3M20 18v3M2 11a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7H2v-7zM6 9V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" />
                       </svg>
                       <span class="spec-badge-count" id="detailLivingVal">1</span>
                     </div>
@@ -2669,361 +2728,373 @@
                   <span id="detailStickyCode"></span>
                 </div>
 
-              <!-- Ruang Hidup & Keunggulan Kavling Ini -->
-              <div class="unit-detail-section-card">
-                <div class="detail-sec-head">
-                  <span class="detail-sec-tag">KARAKTER RUANG</span>
-                  <h3 class="detail-sec-title">Kenyamanan Hidup &amp; Spesifikasi</h3>
-                  <p class="detail-sec-desc" id="detailStoryDesc">Dirancang dengan filosofi Japandi Modern yang
-                    memaksimalkan sirkulasi udara alami dan pencahayaan matahari pagi.</p>
+                <!-- Ruang Hidup & Keunggulan Kavling Ini -->
+                <div class="unit-detail-section-card">
+                  <div class="detail-sec-head">
+                    <span class="detail-sec-tag">KARAKTER RUANG</span>
+                    <h3 class="detail-sec-title">Kenyamanan Hidup &amp; Spesifikasi</h3>
+                    <p class="detail-sec-desc" id="detailStoryDesc">Dirancang dengan filosofi Japandi Modern yang
+                      memaksimalkan sirkulasi udara alami dan pencahayaan matahari pagi.</p>
+                  </div>
+
+                  <div class="detail-features-list">
+                    <div class="detail-feature-row">
+                      <span class="df-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                        </svg>
+                      </span>
+                      <div class="df-text">
+                        <strong>Cross Ventilation &amp; Pencahayaan Alami</strong>
+                        <p>Jendela kaca lebar menghadirkan udara sejuk Sukoharjo tanpa ketergantungan pendingin ruangan
+                          sepanjang hari.</p>
+                      </div>
+                    </div>
+                    <div class="detail-feature-row">
+                      <span class="df-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="11" width="18" height="9" rx="2" />
+                          <path d="m5 11 2-5h10l2 5" />
+                          <circle cx="7.5" cy="15.5" r="1.5" />
+                          <circle cx="16.5" cy="15.5" r="1.5" />
+                        </svg>
+                      </span>
+                      <div class="df-text">
+                        <strong>Carport Teduh &amp; Row Jalan Lebar</strong>
+                        <p>Kapasitas mobil leluasa dengan jalan depan klaster 7–8 meter yang nyaman untuk papasan dua
+                          kendaraan.</p>
+                      </div>
+                    </div>
+                    <div class="detail-feature-row">
+                      <span class="df-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                          <path d="m9 12 2 2 4-4" />
+                        </svg>
+                      </span>
+                      <div class="df-text">
+                        <strong>One-Gate System &amp; Keamanan 24 Jam</strong>
+                        <p>Terhubung langsung dengan pos sekuriti terpadu dan akses Super App untuk kenyamanan keluarga.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="detail-feature-row">
+                      <span class="df-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                          <polyline points="14 2 14 8 20 8" />
+                          <line x1="16" y1="13" x2="8" y2="13" />
+                          <line x1="16" y1="17" x2="8" y2="17" />
+                          <polyline points="10 9 9 9 8 9" />
+                        </svg>
+                      </span>
+                      <div class="df-text">
+                        <strong>Legalitas SHM &amp; PBG Terbit</strong>
+                        <p>Sertifikat per kavling siap balik nama dengan izin resmi dari Pemkab Sukoharjo.</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="detail-features-list">
-                  <div class="detail-feature-row">
-                    <span class="df-icon">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-                      </svg>
-                    </span>
-                    <div class="df-text">
-                      <strong>Cross Ventilation &amp; Pencahayaan Alami</strong>
-                      <p>Jendela kaca lebar menghadirkan udara sejuk Sukoharjo tanpa ketergantungan pendingin ruangan
-                        sepanjang hari.</p>
+                <!-- Skema Pembayaran Fleksibel -->
+                <div class="unit-detail-section-card">
+                  <div class="detail-sec-head">
+                    <span class="detail-sec-tag">SKEMA KEPEMILIKAN</span>
+                    <h3 class="detail-sec-title">Pilihan Pembayaran Fleksibel</h3>
+                    <p class="detail-sec-desc">Pilih kemudahan pembayaran yang paling sesuai dengan perencanaan keuangan
+                      keluarga Anda.</p>
+                  </div>
+
+                  <div class="detail-schemes-grid">
+                    <div class="detail-scheme-card">
+                      <span class="ds-badge">Diskon Spesial</span>
+                      <h4 class="ds-title">Cash Keras</h4>
+                      <p class="ds-desc">Potongan harga perdana untuk pelunasan dalam 30 hari kalender.</p>
+                      <strong class="ds-highlight">Harga Net Terbaik</strong>
+                    </div>
+                    <div class="detail-scheme-card">
+                      <span class="ds-badge">Bunga 0%</span>
+                      <h4 class="ds-title">Cash Bertahap</h4>
+                      <p class="ds-desc">Cicilan langsung ke pengembang selama 12 hingga 24 bulan tanpa bunga.</p>
+                      <strong class="ds-highlight">DP Mulai 40%</strong>
+                    </div>
+                    <div class="detail-scheme-card">
+                      <span class="ds-badge">Bank Mitra</span>
+                      <h4 class="ds-title">KPR Express</h4>
+                      <p class="ds-desc">Didukung bank BUMN &amp; swasta ternama dengan proses berkas dibantu penuh.</p>
+                      <strong class="ds-highlight">Tenor Hingga 20 Tahun</strong>
                     </div>
                   </div>
-                  <div class="detail-feature-row">
-                    <span class="df-icon">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="11" width="18" height="9" rx="2" />
-                        <path d="m5 11 2-5h10l2 5" />
-                        <circle cx="7.5" cy="15.5" r="1.5" />
-                        <circle cx="16.5" cy="15.5" r="1.5" />
-                      </svg>
-                    </span>
-                    <div class="df-text">
-                      <strong>Carport Teduh &amp; Row Jalan Lebar</strong>
-                      <p>Kapasitas mobil leluasa dengan jalan depan klaster 7–8 meter yang nyaman untuk papasan dua
-                        kendaraan.</p>
+                </div>
+
+                <!-- 1. Rekomendasi Unit Pilihan Terkait -->
+                <div class="unit-detail-section-card" id="secDetailRecommendations">
+                  <div class="detail-sec-head">
+                    <span class="detail-sec-tag">REKOMENDASI TERKAIT</span>
+                    <h3 class="detail-sec-title">Kavling Pilihan Lainnya</h3>
+                    <p class="detail-sec-desc">Kavling favorit lainnya dengan spesifikasi ruang optimal dan legalitas
+                      SHM
+                      siap balik nama.</p>
+                  </div>
+                  <div class="detail-recom-grid" id="detailRecomGrid">
+                    <!-- Injected dynamically via JS -->
+                  </div>
+                </div>
+
+                <!-- 2. Kalkulator Hitung Investasi & Skema Pembayaran -->
+                <div class="unit-detail-section-card unit-detail-calc-wrapper" id="secDetailCalculator">
+                  <div class="detail-sec-head">
+                    <span class="detail-sec-tag">SIMULASI INVESTASI</span>
+                    <h3 class="detail-sec-title">Kalkulator Simulasi Pembayaran</h3>
+                    <p class="detail-sec-desc">Hitung estimasi skema tunai, cash bertahap in-house bunga 0%, simulasi
+                      KPR
+                      bank mitra, serta estimasi pajak &amp; biaya legalitas.</p>
+                  </div>
+
+                  <div class="calc">
+                    <div class="calc__inputs">
+                      <h3 class="calc__inputs-title">Parameter</h3>
+                      <label class="field">
+                        <span>Unit</span>
+                        <select id="detailCalcUnitSelect" onchange="recalculateDetailCalc()">
+                          <option value="B.02">B.02 — 63 m² (nagoya)</option>
+                          <option value="B.03">B.03 — 63 m² (nagoya)</option>
+                          <option value="B.04">B.04 — 63 m² (nagoya)</option>
+                          <option value="A.02">A.02 — 88 m² (nagoya)</option>
+                          <option value="A.03">A.03 — 88 m² (nagoya)</option>
+                          <option value="A.04">A.04 — 88 m² (nagoya)</option>
+                          <option value="A.05">A.05 — 88 m² (nagoya)</option>
+                          <option value="A.06">A.06 — 88 m² (nagoya)</option>
+                          <option value="A.07">A.07 — 88 m² (nagoya)</option>
+                          <option value="A.08">A.08 — 88 m² (nagoya)</option>
+                          <option value="A.09">A.09 — 88 m² (nagoya)</option>
+                          <option value="B.05">B.05 — 99 m² (nagoya)</option>
+                          <option value="B.06">B.06 — 99 m² (nagoya)</option>
+                          <option value="B.07">B.07 — 99 m² (nagoya)</option>
+                          <option value="A.2">A.2 — 90 m² (osaka)</option>
+                          <option value="A.3">A.3 — 90 m² (osaka)</option>
+                          <option value="A.1">A.1 — 90 m² (osaka)</option>
+                          <option value="A.4">A.4 — 90 m² (osaka)</option>
+                          <option value="A.5">A.5 — 90 m² (osaka)</option>
+                          <option value="A.6">A.6 — 100 m² (osaka)</option>
+                          <option value="A.7">A.7 — 100 m² (osaka)</option>
+                          <option value="A.8">A.8 — 110 m² (osaka)</option>
+                          <option value="A.9">A.9 — 110 m² (osaka)</option>
+                          <option value="B.3">B.3 — 93 m² (tokyo1)</option>
+                          <option value="B.5">B.5 — 90 m² (tokyo1)</option>
+                          <option value="B.6">B.6 — 90 m² (tokyo1)</option>
+                          <option value="B.1">B.1 — 90 m² (tokyo1)</option>
+                          <option value="B.2">B.2 — 90 m² (tokyo1)</option>
+                          <option value="B.4">B.4 — 90 m² (tokyo1)</option>
+                          <option value="B.7">B.7 — 125 m² (tokyo1)</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>Tahap Launching</span>
+                        <select id="detailCalcStageSelect" onchange="recalculateDetailCalc()">
+                          <option value="pra">Pra-Launch</option>
+                          <option value="soft">Soft-Launch</option>
+                          <option value="grand">Grand-Launch</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>Skema Pembayaran</span>
+                        <select id="detailCalcSchemeSelect" onchange="recalculateDetailCalc()">
+                          <option value="cash-keras">Cash Keras</option>
+                          <option value="cash-12">Cash Bertahap 12 Bulan</option>
+                          <option value="cash-24">Cash Bertahap 24 Bulan</option>
+                          <option value="kpr">KPR Bank Mitra</option>
+                        </select>
+                      </label>
+
+                      <!-- Conditional Slider for KPR -->
+                      <div class="calc-kpr-sliders-box is-hidden" id="detailCalcKprSliders">
+                        <div class="slider-field">
+                          <div class="slider-header-row">
+                            <span>Tenor KPR</span>
+                            <strong id="detailKprTenorDisplay">15 Tahun (180 Bln)</strong>
+                          </div>
+                          <input type="range" min="5" max="25" step="5" value="15" class="calc-range-slider"
+                            id="detailKprTenorSlider" oninput="onDetailKprSliderChange()" />
+                          <div class="slider-ticks">
+                            <span>5 Thn</span><span>10 Thn</span><span>15 Thn</span><span>20 Thn</span><span>25
+                              Thn</span>
+                          </div>
+                        </div>
+                        <div class="slider-field">
+                          <div class="slider-header-row">
+                            <span>Indikasi Bunga KPR</span>
+                            <strong id="detailKprRateDisplay">8.25% p.a</strong>
+                          </div>
+                          <input type="range" min="5.0" max="11.0" step="0.25" value="8.25" class="calc-range-slider"
+                            id="detailKprRateSlider" oninput="onDetailKprSliderChange()" />
+                          <div class="slider-ticks">
+                            <span>5.0%</span><span>7.5%</span><span>8.25%</span><span>10.0%</span><span>11.0%</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <p class="calc__hint">Skema in-house tanpa bunga (0% flat). Slider tenor &amp; bunga muncul saat
+                        memilih KPR.</p>
+                    </div>
+
+                    <div class="calc__result">
+                      <div class="calc__headline">
+                        <span class="calc__headline-label" id="detailHeadlineLabel">Pembayaran Tunai (maks 1 bln)</span>
+                        <span class="calc__headline-value" id="detailHeadlineValue">Rp 298.967.252</span>
+                        <span class="calc__headline-sub" id="detailHeadlineSub">B.02 · Cash Keras · Pra-Launch</span>
+                      </div>
+
+                      <dl class="calc__breakdown">
+                        <div>
+                          <dt>Harga Jual</dt>
+                          <dd id="detailBreakdownHarga">Rp 498.278.753</dd>
+                        </div>
+                        <div>
+                          <dt>Booking Fee (mengurangi DP)</dt>
+                          <dd id="detailBreakdownBooking">Rp 5.000.000</dd>
+                        </div>
+                        <div>
+                          <dt id="detailBreakdownDpLabel">DP 40% (H+7)</dt>
+                          <dd id="detailBreakdownDpAmount">Rp 199.311.501</dd>
+                        </div>
+                        <div>
+                          <dt>DP Netto Disetor</dt>
+                          <dd id="detailBreakdownDpNetto">Rp 194.311.501</dd>
+                        </div>
+                        <div>
+                          <dt id="detailBreakdownSisaLabel">Sisa Dibiayai</dt>
+                          <dd id="detailBreakdownSisaAmount">Rp 298.967.252</dd>
+                        </div>
+                        <div class="calc__total">
+                          <dt>Total Pembayaran Unit</dt>
+                          <dd id="detailBreakdownTotal">Rp 498.278.753</dd>
+                        </div>
+                      </dl>
+
+                      <div class="milestones">
+                        <div>
+                          <span>DP</span>
+                          <b id="detailMilestoneDp">40% · H+7</b>
+                        </div>
+                        <div>
+                          <span>Sisa Bayar</span>
+                          <b id="detailMilestoneSisa">Sisa 60% lunas penuh H+30</b>
+                        </div>
+                        <div>
+                          <span>Serah Terima</span>
+                          <b>Setelah lunas &amp; bangunan selesai (BAST)</b>
+                        </div>
+                      </div>
+
+                      <div class="calc__actions">
+                        <button type="button" class="btn btn--gold" onclick="orderCurrentDetailUnit()">Pesan Unit
+                          Ini</button>
+                        <button type="button" class="btn btn--outline" onclick="switchLandingTab('SitePlan')">Pilih
+                          Kavling</button>
+                      </div>
                     </div>
                   </div>
-                  <div class="detail-feature-row">
-                    <span class="df-icon">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                        <path d="m9 12 2 2 4-4" />
-                      </svg>
-                    </span>
-                    <div class="df-text">
-                      <strong>One-Gate System &amp; Keamanan 24 Jam</strong>
-                      <p>Terhubung langsung dengan pos sekuriti terpadu dan akses Super App untuk kenyamanan keluarga.
+
+                  <!-- Extra Fees Block -->
+                  <div class="extra">
+                    <div class="section-head" style="margin-bottom: 1.2rem;">
+                      <p class="eyebrow">Di Luar Harga Jual</p>
+                      <h2>Estimasi Biaya Tambahan</h2>
+                    </div>
+                    <div class="extra__grid">
+                      <div class="extra__item">
+                        <span>PPN (11%)</span>
+                        <b id="detailExtraPpn">Rp 54.810.663</b>
+                      </div>
+                      <div class="extra__item">
+                        <span>BPHTB (5%)</span>
+                        <b id="detailExtraBphtb">Rp 21.913.938</b>
+                      </div>
+                      <div class="extra__item">
+                        <span>Notaris PPAT &amp; Balik Nama</span>
+                        <b>Rp 15.000.000</b>
+                      </div>
+                      <div class="extra__item extra__item--total">
+                        <span>Total Tambahan</span>
+                        <b id="detailExtraTotal">Rp 91.724.601</b>
+                      </div>
+                    </div>
+                    <p class="extra__grand">Estimasi total (unit + biaya tambahan): <b id="detailExtraGrandTotal">Rp
+                        590.003.354</b></p>
+                  </div>
+
+                  <!-- Comparison Section (Modern Responsive Plan Cards) -->
+                  <div class="compare detail-compare-container">
+                    <div class="section-head compare-section-head">
+                      <span class="compare-eyebrow-badge">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor"
+                          stroke-width="2.4">
+                          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                          <line x1="3" y1="9" x2="21" y2="9"></line>
+                          <line x1="9" y1="21" x2="9" y2="9"></line>
+                        </svg>
+                        PERBANDINGAN PEMBAYARAN
+                      </span>
+                      <h2 class="compare-main-title" id="detailCompareHeading">4 Skema Pembayaran — B.02 (Pra-Launch)
+                      </h2>
+                      <p class="compare-lead-caption">Ketuk salah satu skema di bawah untuk memilih opsi pembiayaan.</p>
+                    </div>
+
+                    <div class="detail-compare-card-grid" id="detailCompareTableBody">
+                      <!-- Populated by recalculateDetailCalc() in app.js -->
+                    </div>
+
+                    <!-- Integrated Subtle Disclaimer -->
+                    <div class="detail-compare-disclaimer">
+                      <div class="disclaimer-title-row">
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#b39255" stroke-width="2.2">
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="12" y1="8" x2="12" y2="12"></line>
+                          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span>Ketentuan &amp; Estimasi Pembiayaan</span>
+                      </div>
+                      <p class="disclaimer-copy">
+                        Simulasi bersifat <b>estimasi</b> dan bukan penawaran resmi bank. Cicilan In-House 12×/24× tanpa
+                        bunga (0% flat, sisa + premium dibagi rata). KPR via bank mitra secara anuitas, tenor s.d 25
+                        tahun. Booking Fee <b>Rp 5.000.000</b> mengurangi DP. Harga <b>belum termasuk PPN 11%</b>,
+                        BPHTB, notaris &amp; biaya KPR. Bank mitra: BCA, Mandiri, BRI, BNI, BSI Syariah. <b>Promo
+                          bunga:</b> BNI 5,00% (fix 2th), BCA 5,15% (fix 3th), BRI 5,25% (fix 3th), Mandiri 5,50% (fix
+                        3th). <b>Instant Approval</b> khusus Cluster Nagoya (SHM pecah sempurna). Pembayaran resmi hanya
+                        melalui rekening perusahaan.
                       </p>
                     </div>
                   </div>
-                  <div class="detail-feature-row">
-                    <span class="df-icon">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                        <polyline points="14 2 14 8 20 8" />
-                        <line x1="16" y1="13" x2="8" y2="13" />
-                        <line x1="16" y1="17" x2="8" y2="17" />
-                        <polyline points="10 9 9 9 8 9" />
+                </div>
+
+                <!-- Sticky Floating Action Bar for Unit Detail (Matching Reference Image) -->
+                <div class="unit-detail-sticky-bar">
+                  <div class="detail-sticky-price-group">
+                    <span class="sticky-price-amount" id="detailStickyPrice">Rp 498 Juta</span>
+                    <span class="sticky-price-sub" id="detailStickyCicilan">Cicilan Rp 3,8 Jt/bln</span>
+                  </div>
+                  <div class="detail-sticky-actions">
+                    <button type="button" class="btn-detail-wa-square"
+                      onclick="window.open('https://wa.me/628174983251?text=Halo%20saya%20tertarik%20dengan%20unit%20The%20Park%20Townhouse%20kavling%20' + encodeURIComponent(document.getElementById('detailNavId')?.textContent || ''), '_blank')"
+                      aria-label="Tanya WhatsApp">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path
+                          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
                       </svg>
-                    </span>
-                    <div class="df-text">
-                      <strong>Legalitas SHM &amp; PBG Terbit</strong>
-                      <p>Sertifikat per kavling siap balik nama dengan izin resmi dari Pemkab Sukoharjo.</p>
-                    </div>
+                    </button>
+                    <button type="button" class="btn-book-now" id="detailStickyOrderBtn"
+                      onclick="orderCurrentDetailUnit()">
+                      Book Now
+                    </button>
                   </div>
                 </div>
-              </div>
-
-              <!-- Skema Pembayaran Fleksibel -->
-              <div class="unit-detail-section-card">
-                <div class="detail-sec-head">
-                  <span class="detail-sec-tag">SKEMA KEPEMILIKAN</span>
-                  <h3 class="detail-sec-title">Pilihan Pembayaran Fleksibel</h3>
-                  <p class="detail-sec-desc">Pilih kemudahan pembayaran yang paling sesuai dengan perencanaan keuangan
-                    keluarga Anda.</p>
-                </div>
-
-                <div class="detail-schemes-grid">
-                  <div class="detail-scheme-card">
-                    <span class="ds-badge">Diskon Spesial</span>
-                    <h4 class="ds-title">Cash Keras</h4>
-                    <p class="ds-desc">Potongan harga perdana untuk pelunasan dalam 30 hari kalender.</p>
-                    <strong class="ds-highlight">Harga Net Terbaik</strong>
-                  </div>
-                  <div class="detail-scheme-card">
-                    <span class="ds-badge">Bunga 0%</span>
-                    <h4 class="ds-title">Cash Bertahap</h4>
-                    <p class="ds-desc">Cicilan langsung ke pengembang selama 12 hingga 24 bulan tanpa bunga.</p>
-                    <strong class="ds-highlight">DP Mulai 40%</strong>
-                  </div>
-                  <div class="detail-scheme-card">
-                    <span class="ds-badge">Bank Mitra</span>
-                    <h4 class="ds-title">KPR Express</h4>
-                    <p class="ds-desc">Didukung bank BUMN &amp; swasta ternama dengan proses berkas dibantu penuh.</p>
-                    <strong class="ds-highlight">Tenor Hingga 20 Tahun</strong>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 1. Rekomendasi Unit Pilihan Terkait -->
-              <div class="unit-detail-section-card" id="secDetailRecommendations">
-                <div class="detail-sec-head">
-                  <span class="detail-sec-tag">REKOMENDASI TERKAIT</span>
-                  <h3 class="detail-sec-title">Kavling Pilihan Lainnya</h3>
-                  <p class="detail-sec-desc">Kavling favorit lainnya dengan spesifikasi ruang optimal dan legalitas SHM
-                    siap balik nama.</p>
-                </div>
-                <div class="detail-recom-grid" id="detailRecomGrid">
-                  <!-- Injected dynamically via JS -->
-                </div>
-              </div>
-
-              <!-- 2. Kalkulator Hitung Investasi & Skema Pembayaran -->
-              <div class="unit-detail-section-card unit-detail-calc-wrapper" id="secDetailCalculator">
-                <div class="detail-sec-head">
-                  <span class="detail-sec-tag">SIMULASI INVESTASI</span>
-                  <h3 class="detail-sec-title">Kalkulator Simulasi Pembayaran</h3>
-                  <p class="detail-sec-desc">Hitung estimasi skema tunai, cash bertahap in-house bunga 0%, simulasi KPR
-                    bank mitra, serta estimasi pajak &amp; biaya legalitas.</p>
-                </div>
-
-                <div class="calc">
-                  <div class="calc__inputs">
-                    <h3 class="calc__inputs-title">Parameter</h3>
-                    <label class="field">
-                      <span>Unit</span>
-                      <select id="detailCalcUnitSelect" onchange="recalculateDetailCalc()">
-                        <option value="B.02">B.02 — 63 m² (nagoya)</option>
-                        <option value="B.03">B.03 — 63 m² (nagoya)</option>
-                        <option value="B.04">B.04 — 63 m² (nagoya)</option>
-                        <option value="A.02">A.02 — 88 m² (nagoya)</option>
-                        <option value="A.03">A.03 — 88 m² (nagoya)</option>
-                        <option value="A.04">A.04 — 88 m² (nagoya)</option>
-                        <option value="A.05">A.05 — 88 m² (nagoya)</option>
-                        <option value="A.06">A.06 — 88 m² (nagoya)</option>
-                        <option value="A.07">A.07 — 88 m² (nagoya)</option>
-                        <option value="A.08">A.08 — 88 m² (nagoya)</option>
-                        <option value="A.09">A.09 — 88 m² (nagoya)</option>
-                        <option value="B.05">B.05 — 99 m² (nagoya)</option>
-                        <option value="B.06">B.06 — 99 m² (nagoya)</option>
-                        <option value="B.07">B.07 — 99 m² (nagoya)</option>
-                        <option value="A.2">A.2 — 90 m² (osaka)</option>
-                        <option value="A.3">A.3 — 90 m² (osaka)</option>
-                        <option value="A.1">A.1 — 90 m² (osaka)</option>
-                        <option value="A.4">A.4 — 90 m² (osaka)</option>
-                        <option value="A.5">A.5 — 90 m² (osaka)</option>
-                        <option value="A.6">A.6 — 100 m² (osaka)</option>
-                        <option value="A.7">A.7 — 100 m² (osaka)</option>
-                        <option value="A.8">A.8 — 110 m² (osaka)</option>
-                        <option value="A.9">A.9 — 110 m² (osaka)</option>
-                        <option value="B.3">B.3 — 93 m² (tokyo1)</option>
-                        <option value="B.5">B.5 — 90 m² (tokyo1)</option>
-                        <option value="B.6">B.6 — 90 m² (tokyo1)</option>
-                        <option value="B.1">B.1 — 90 m² (tokyo1)</option>
-                        <option value="B.2">B.2 — 90 m² (tokyo1)</option>
-                        <option value="B.4">B.4 — 90 m² (tokyo1)</option>
-                        <option value="B.7">B.7 — 125 m² (tokyo1)</option>
-                      </select>
-                    </label>
-                    <label class="field">
-                      <span>Tahap Launching</span>
-                      <select id="detailCalcStageSelect" onchange="recalculateDetailCalc()">
-                        <option value="pra">Pra-Launch</option>
-                        <option value="soft">Soft-Launch</option>
-                        <option value="grand">Grand-Launch</option>
-                      </select>
-                    </label>
-                    <label class="field">
-                      <span>Skema Pembayaran</span>
-                      <select id="detailCalcSchemeSelect" onchange="recalculateDetailCalc()">
-                        <option value="cash-keras">Cash Keras</option>
-                        <option value="cash-12">Cash Bertahap 12 Bulan</option>
-                        <option value="cash-24">Cash Bertahap 24 Bulan</option>
-                        <option value="kpr">KPR Bank Mitra</option>
-                      </select>
-                    </label>
-
-                    <!-- Conditional Slider for KPR -->
-                    <div class="calc-kpr-sliders-box is-hidden" id="detailCalcKprSliders">
-                      <div class="slider-field">
-                        <div class="slider-header-row">
-                          <span>Tenor KPR</span>
-                          <strong id="detailKprTenorDisplay">15 Tahun (180 Bln)</strong>
-                        </div>
-                        <input type="range" min="5" max="25" step="5" value="15" class="calc-range-slider"
-                          id="detailKprTenorSlider" oninput="onDetailKprSliderChange()" />
-                        <div class="slider-ticks">
-                          <span>5 Thn</span><span>10 Thn</span><span>15 Thn</span><span>20 Thn</span><span>25 Thn</span>
-                        </div>
-                      </div>
-                      <div class="slider-field">
-                        <div class="slider-header-row">
-                          <span>Indikasi Bunga KPR</span>
-                          <strong id="detailKprRateDisplay">8.25% p.a</strong>
-                        </div>
-                        <input type="range" min="5.0" max="11.0" step="0.25" value="8.25" class="calc-range-slider"
-                          id="detailKprRateSlider" oninput="onDetailKprSliderChange()" />
-                        <div class="slider-ticks">
-                          <span>5.0%</span><span>7.5%</span><span>8.25%</span><span>10.0%</span><span>11.0%</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <p class="calc__hint">Skema in-house tanpa bunga (0% flat). Slider tenor &amp; bunga muncul saat
-                      memilih KPR.</p>
-                  </div>
-
-                  <div class="calc__result">
-                    <div class="calc__headline">
-                      <span class="calc__headline-label" id="detailHeadlineLabel">Pembayaran Tunai (maks 1 bln)</span>
-                      <span class="calc__headline-value" id="detailHeadlineValue">Rp 298.967.252</span>
-                      <span class="calc__headline-sub" id="detailHeadlineSub">B.02 · Cash Keras · Pra-Launch</span>
-                    </div>
-
-                    <dl class="calc__breakdown">
-                      <div>
-                        <dt>Harga Jual</dt>
-                        <dd id="detailBreakdownHarga">Rp 498.278.753</dd>
-                      </div>
-                      <div>
-                        <dt>Booking Fee (mengurangi DP)</dt>
-                        <dd id="detailBreakdownBooking">Rp 5.000.000</dd>
-                      </div>
-                      <div>
-                        <dt id="detailBreakdownDpLabel">DP 40% (H+7)</dt>
-                        <dd id="detailBreakdownDpAmount">Rp 199.311.501</dd>
-                      </div>
-                      <div>
-                        <dt>DP Netto Disetor</dt>
-                        <dd id="detailBreakdownDpNetto">Rp 194.311.501</dd>
-                      </div>
-                      <div>
-                        <dt id="detailBreakdownSisaLabel">Sisa Dibiayai</dt>
-                        <dd id="detailBreakdownSisaAmount">Rp 298.967.252</dd>
-                      </div>
-                      <div class="calc__total">
-                        <dt>Total Pembayaran Unit</dt>
-                        <dd id="detailBreakdownTotal">Rp 498.278.753</dd>
-                      </div>
-                    </dl>
-
-                    <div class="milestones">
-                      <div>
-                        <span>DP</span>
-                        <b id="detailMilestoneDp">40% · H+7</b>
-                      </div>
-                      <div>
-                        <span>Sisa Bayar</span>
-                        <b id="detailMilestoneSisa">Sisa 60% lunas penuh H+30</b>
-                      </div>
-                      <div>
-                        <span>Serah Terima</span>
-                        <b>Setelah lunas &amp; bangunan selesai (BAST)</b>
-                      </div>
-                    </div>
-
-                    <div class="calc__actions">
-                      <button type="button" class="btn btn--gold" onclick="orderCurrentDetailUnit()">Pesan Unit
-                        Ini</button>
-                      <button type="button" class="btn btn--outline" onclick="switchLandingTab('SitePlan')">Pilih
-                        Kavling</button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Extra Fees Block -->
-                <div class="extra">
-                  <div class="section-head" style="margin-bottom: 1.2rem;">
-                    <p class="eyebrow">Di Luar Harga Jual</p>
-                    <h2>Estimasi Biaya Tambahan</h2>
-                  </div>
-                  <div class="extra__grid">
-                    <div class="extra__item">
-                      <span>PPN (11%)</span>
-                      <b id="detailExtraPpn">Rp 54.810.663</b>
-                    </div>
-                    <div class="extra__item">
-                      <span>BPHTB (5%)</span>
-                      <b id="detailExtraBphtb">Rp 21.913.938</b>
-                    </div>
-                    <div class="extra__item">
-                      <span>Notaris PPAT &amp; Balik Nama</span>
-                      <b>Rp 15.000.000</b>
-                    </div>
-                    <div class="extra__item extra__item--total">
-                      <span>Total Tambahan</span>
-                      <b id="detailExtraTotal">Rp 91.724.601</b>
-                    </div>
-                  </div>
-                  <p class="extra__grand">Estimasi total (unit + biaya tambahan): <b id="detailExtraGrandTotal">Rp
-                      590.003.354</b></p>
-                </div>
-
-                <!-- Comparison Section (Modern Responsive Plan Cards) -->
-                <div class="compare detail-compare-container">
-                  <div class="section-head compare-section-head">
-                    <span class="compare-eyebrow-badge">
-                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4">
-                        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                        <line x1="3" y1="9" x2="21" y2="9"></line>
-                        <line x1="9" y1="21" x2="9" y2="9"></line>
-                      </svg>
-                      PERBANDINGAN PEMBAYARAN
-                    </span>
-                    <h2 class="compare-main-title" id="detailCompareHeading">4 Skema Pembayaran — B.02 (Pra-Launch)</h2>
-                    <p class="compare-lead-caption">Ketuk salah satu skema di bawah untuk memilih opsi pembiayaan.</p>
-                  </div>
-
-                  <div class="detail-compare-card-grid" id="detailCompareTableBody">
-                    <!-- Populated by recalculateDetailCalc() in app.js -->
-                  </div>
-
-                  <!-- Integrated Subtle Disclaimer -->
-                  <div class="detail-compare-disclaimer">
-                    <div class="disclaimer-title-row">
-                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#b39255" stroke-width="2.2">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="8" x2="12" y2="12"></line>
-                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                      </svg>
-                      <span>Ketentuan &amp; Estimasi Pembiayaan</span>
-                    </div>
-                    <p class="disclaimer-copy">
-                      Simulasi bersifat <b>estimasi</b> dan bukan penawaran resmi bank. Cicilan In-House 12×/24× tanpa bunga (0% flat, sisa + premium dibagi rata). KPR via bank mitra secara anuitas, tenor s.d 25 tahun. Booking Fee <b>Rp 5.000.000</b> mengurangi DP. Harga <b>belum termasuk PPN 11%</b>, BPHTB, notaris &amp; biaya KPR. Bank mitra: BCA, Mandiri, BRI, BNI, BSI Syariah. <b>Promo bunga:</b> BNI 5,00% (fix 2th), BCA 5,15% (fix 3th), BRI 5,25% (fix 3th), Mandiri 5,50% (fix 3th). <b>Instant Approval</b> khusus Cluster Nagoya (SHM pecah sempurna). Pembayaran resmi hanya melalui rekening perusahaan.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Sticky Floating Action Bar for Unit Detail (Matching Reference Image) -->
-              <div class="unit-detail-sticky-bar">
-                <div class="detail-sticky-price-group">
-                  <span class="sticky-price-amount" id="detailStickyPrice">Rp 498 Juta</span>
-                  <span class="sticky-price-sub" id="detailStickyCicilan">Cicilan Rp 3,8 Jt/bln</span>
-                </div>
-                <div class="detail-sticky-actions">
-                  <button type="button" class="btn-detail-wa-square"
-                    onclick="window.open('https://wa.me/628174983251?text=Halo%20saya%20tertarik%20dengan%20unit%20The%20Park%20Townhouse%20kavling%20' + encodeURIComponent(document.getElementById('detailNavId')?.textContent || ''), '_blank')"
-                    aria-label="Tanya WhatsApp">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
-                    </svg>
-                  </button>
-                  <button type="button" class="btn-book-now" id="detailStickyOrderBtn"
-                    onclick="orderCurrentDetailUnit()">
-                    Book Now
-                  </button>
-                </div>
-              </div>
-            </div> <!-- /unit-detail-dome-sheet -->
+              </div> <!-- /unit-detail-dome-sheet -->
             </div>
           </section>
 
@@ -3222,8 +3293,8 @@
                         </div>
                       </div>
                     </div>
-                    <div class="showcase-action-cell" onclick="switchLandingTab('Unit')"
-                      role="button" tabindex="0" title="Lihat Semua Unit">
+                    <div class="showcase-action-cell" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                      title="Lihat Semua Unit">
                       <span class="stat-icon stat-icon-action">
                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
                           stroke-width="2.5">
@@ -3268,8 +3339,8 @@
               </div>
             </div>
 
-            
-<div class="landing-section-card sync-masterplan-card" id="pageMasterPlan">
+
+            <div class="landing-section-card sync-masterplan-card" id="pageMasterPlan">
               <!-- Cluster Summary Header & Top Specs -->
               <div class="siteplan-header">
                 <div class="siteplan-title-row">
@@ -3559,8 +3630,8 @@
               </div>
             </div>
 
-            
-<!-- GOLD VS DIAMOND ARCHITECTURAL SHOWCASE (Moved to Site Plan) -->
+
+            <!-- GOLD VS DIAMOND ARCHITECTURAL SHOWCASE (Moved to Site Plan) -->
             <div class="landing-section-card" style="margin-top: 12px;">
               <div class="surat-section-header" style="text-align: center;">
                 <h3 class="section-title" style="margin: 0; text-align: center;">Tipe Gold &amp; Diamond</h3>
@@ -3579,7 +3650,7 @@
                 <!-- Injected by renderSpecDetail() -->
               </div>
             </div>
-          
+
             <div class="surat-magazine-container" style="margin-top: 12px;">
               <!-- TRIPTYCH CLUSTERS PHILOSOPHY -->
               <div class="surat-section-header">
@@ -4395,7 +4466,8 @@
                     </button>
                     <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
                       <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z"/>
+                        <path
+                          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
                       </svg>
                       <span>Tanya Marketing</span>
                     </button>
@@ -4598,7 +4670,8 @@
                     </button>
                     <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
                       <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z"/>
+                        <path
+                          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
                       </svg>
                       <span>Tanya Marketing</span>
                     </button>
@@ -4647,7 +4720,8 @@
                       <span>Titipkan Unit Saya</span>
                     </button>
                     <button type="button" class="btn-secondary-link" onclick="scrollToHospCalc()">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                        stroke-width="2">
                         <rect x="4" y="2" width="16" height="20" rx="2" />
                         <line x1="8" y1="6" x2="16" y2="6" />
                         <line x1="16" y1="14" x2="16" y2="18" />
@@ -4885,7 +4959,8 @@
                     </button>
                     <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
                       <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z"/>
+                        <path
+                          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
                       </svg>
                       <span>Tanya Marketing</span>
                     </button>
@@ -4933,7 +5008,8 @@
             type="button" aria-label="Fasilitas">
             <span class="b-icon">
               <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
             </span>
             <span class="b-text">Fasilitas</span>
@@ -4995,7 +5071,8 @@
           </div>
 
           <!-- Floating Trigger Button (FAB) -->
-          <button class="floating-return-btn" id="floatingReturnBtn" type="button" title="Kembali ke Awal / Pintu Utama" aria-label="Kembali ke Awal">
+          <button class="floating-return-btn" id="floatingReturnBtn" type="button" title="Kembali ke Awal / Pintu Utama"
+            aria-label="Kembali ke Awal">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
               <path d="M3 3v5h5" />
@@ -5232,7 +5309,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261125b"></script>
 </body>
 
 </html>

@@ -91,6 +91,9 @@ function directToBerandaOnLoad() {
   if (appMain) appMain.style.display = 'none';
   if (topHeader) topHeader.style.display = 'none';
   if (landingPage) landingPage.style.display = 'flex';
+    const bgParallax = document.getElementById('parallaxBgStage'); if (bgParallax) bgParallax.style.display = 'none';
+    const bgShutter = document.getElementById('transitionShutter'); if (bgShutter) bgShutter.style.display = 'none';
+    const rootShell = document.getElementById('phoneShell'); if (rootShell) { rootShell.scrollLeft = 0; rootShell.classList.add('has-landing-active'); }
   if (bottomBar) {
     bottomBar.style.display = 'flex';
     bottomBar.classList.add('is-visible');
@@ -3001,6 +3004,102 @@ function setDetailGalleryIndex(idx) {
   syncLightboxContent();
 }
 
+
+// Touch & Pointer Swipe Engine for Unit Detail Photo Gallery (Zero Page Displacement)
+function initDetailGallerySwipe() {
+  const mediaWrap = document.getElementById('detailHeroMediaWrap') || document.querySelector('.unit-detail-hero-stage');
+  if (!mediaWrap || mediaWrap._hasSwipeEngine) return;
+  mediaWrap._hasSwipeEngine = true;
+
+  let startX = 0;
+  let startY = 0;
+  let isTracking = false;
+  let didSwipe = false;
+  let startTime = 0;
+
+  // Touch handlers
+  mediaWrap.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    startTime = Date.now();
+    isTracking = true;
+    didSwipe = false;
+  }, { passive: true });
+
+  mediaWrap.addEventListener('touchmove', (e) => {
+    if (!isTracking || e.touches.length !== 1) return;
+    const currentX = e.touches[0].clientX;
+    const currentY = e.touches[0].clientY;
+    const deltaX = currentX - startX;
+    const deltaY = currentY - startY;
+
+    // If moving horizontally, lock out default page horizontal/vertical shift
+    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 6) {
+      if (e.cancelable) e.preventDefault();
+    }
+  }, { passive: false });
+
+  mediaWrap.addEventListener('touchend', (e) => {
+    if (!isTracking) return;
+    isTracking = false;
+    const touch = e.changedTouches[0];
+    if (!touch) return;
+    const deltaX = touch.clientX - startX;
+    const deltaY = touch.clientY - startY;
+    const elapsed = Date.now() - startTime;
+
+    // Detect horizontal swipe (at least 28px or quick flick)
+    if (Math.abs(deltaX) >= 28 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      didSwipe = true;
+      if (deltaX < 0) {
+        stepDetailGallery(1); // Swipe left -> next photo
+      } else {
+        stepDetailGallery(-1); // Swipe right -> previous photo
+      }
+      setTimeout(() => { didSwipe = false; }, 300);
+    }
+
+    // Lock phone-shell and landing scroll to zero displacement
+    const ps = document.getElementById('phoneShell');
+    if (ps && ps.scrollLeft !== 0) ps.scrollLeft = 0;
+    const lcs = document.getElementById('landingScrollContent');
+    if (lcs && lcs.scrollLeft !== 0) lcs.scrollLeft = 0;
+  }, { passive: true });
+
+  // Suppress lightbox click if gesture was a horizontal swipe
+  mediaWrap.addEventListener('click', (e) => {
+    if (didSwipe) {
+      e.stopPropagation();
+      e.preventDefault();
+      didSwipe = false;
+    }
+  }, true);
+
+  // Mouse drag fallback for desktop inspection
+  let mouseStartX = 0;
+  let isMouseDown = false;
+  mediaWrap.addEventListener('mousedown', (e) => {
+    if (e.target.closest('.detail-gallery-arrow') || e.target.closest('.unit-detail-gallery-strip')) return;
+    mouseStartX = e.clientX;
+    isMouseDown = true;
+  });
+
+  window.addEventListener('mouseup', (e) => {
+    if (!isMouseDown) return;
+    isMouseDown = false;
+    const deltaX = e.clientX - mouseStartX;
+    if (Math.abs(deltaX) >= 35) {
+      didSwipe = true;
+      if (deltaX < 0) stepDetailGallery(1);
+      else stepDetailGallery(-1);
+      setTimeout(() => { didSwipe = false; }, 250);
+    }
+    const ps = document.getElementById('phoneShell');
+    if (ps && ps.scrollLeft !== 0) ps.scrollLeft = 0;
+  });
+}
+
 function stepDetailGallery(delta) {
   setDetailGalleryIndex(currentDetailGalleryIndex + delta);
 }
@@ -3073,6 +3172,13 @@ function stepLightboxPhoto(delta) {
 }
 
 function openUnitDetail(clusterKey, unitId) {
+  const bgParallax = document.getElementById('parallaxBgStage'); if (bgParallax) bgParallax.style.display = 'none';
+  const bgShutter = document.getElementById('transitionShutter'); if (bgShutter) bgShutter.style.display = 'none';
+  const rootShell = document.getElementById('phoneShell'); if (rootShell) { rootShell.scrollLeft = 0; rootShell.classList.add('has-landing-active'); }
+  const lcs = document.getElementById('landingScrollContent'); if (lcs) lcs.scrollLeft = 0;
+  setTimeout(initDetailGallerySwipe, 40);
+  setTimeout(initDetailGallerySwipe, 50);
+  const psRoot = document.getElementById("phoneShell"); if (psRoot) psRoot.scrollLeft = 0;
   const unit = CATALOG_INVENTORY.find(u => u.cluster === clusterKey && u.id === unitId) ||
     CATALOG_INVENTORY.find(u => u.id === unitId) || CATALOG_INVENTORY[0];
   currentDetailUnitObj = unit;
@@ -6154,4 +6260,5 @@ function skipFloatingKeyToRoom7() {
 // Global Gallery Step Functions
 window.stepDetailGallery = stepDetailGallery;
 window.setDetailGalleryIndex = setDetailGalleryIndex;
+window.initDetailGallerySwipe = initDetailGallerySwipe;
 

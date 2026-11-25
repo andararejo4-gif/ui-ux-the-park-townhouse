@@ -6016,3 +6016,30 @@
     - Validated CSS brace symmetry (`2157:2157`).
     - Verified JS syntax clean (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #190: Fix Horizontal Page Drift on Swipe & Enable Native Gallery Gesture Engine
+- **Context & Objective**: Per user issue ("perbaiki ini, mengapa ketika digeser halamannya ikut kegeser" referencing `media_1795586939539_1e649d82.jpg` where swiping the unit detail image shifted the entire page layout horizontally to the left by ~50px, cutting off headers/descriptions and revealing a blank right margin):
+  - Diagnosed root causes using Chrome DevTools MCP:
+    1. Phantom horizontal overflow (+518px): Background room tour stages (`#parallaxBgStage` with `inset: -6%` and `#transitionShutter` with `translateX(100%)`) remained active in `#phoneShell` behind `#landingPageView`, expanding `scrollWidth` from 482px to 1000px+.
+    2. Lack of horizontal scroll clipping on `#phoneShell` allowed touch gestures to alter `scrollLeft`.
+    3. Missing touch swipe gesture handler on the photo gallery: horizontal drags on `#detailHeroMediaWrap` propagated as browser page-panning gestures instead of cycling photos.
+- **Key Changes Implemented**:
+  - **`styles.css` Strict Horizontal Lock**:
+    - Applied `overflow-x: clip !important; max-width: 100vw !important; width: 100% !important;` to `html, body, .app-viewport, .phone-shell, .landing-page-view, .landing-content-scroll, .landing-tab-panel, .unit-detail-page-container`.
+    - Added display suppression for customizer stages when Landing Page is active:
+      `#phoneShell.has-landing-active #appMain, #parallaxBgStage, #transitionShutter, #openingOverlay { display: none !important; }`.
+    - Adjusted `.unit-detail-sticky-bar`: Replaced `left: 50%; transform: translateX(-50%)` with safe `left: 0 !important; right: 0 !important; margin: 0 auto !important; transform: none !important; width: 100% !important;`.
+    - Added `touch-action: pan-y !important; user-select: none !important;` to `.unit-detail-hero-stage, .unit-detail-media-wrap`.
+  - **`app.js` Native Touch & Pointer Swipe Engine**:
+    - Created `initDetailGallerySwipe()`: Listens to `touchstart`, `touchmove`, `touchend`, and mouse drags on `#detailHeroMediaWrap`.
+    - Cancels default page displacement on horizontal swipes (`e.preventDefault()`), and triggers `stepDetailGallery(1)` (swipe left) or `stepDetailGallery(-1)` (swipe right).
+    - Suppresses lightbox click modal if the gesture was a horizontal swipe drag.
+    - Explicitly resets `#phoneShell.scrollLeft = 0` and `#landingScrollContent.scrollLeft = 0` on navigation and unit detail opening.
+  - **Verification via Chrome DevTools MCP**:
+    - Verified `psScrollWidth` equals `psClientWidth` (482px === 482px, 0px overflow).
+    - Verified `psScrollLeft` strictly locked at 0.
+    - Verified programmatic touch events switch gallery photos forward and backward cleanly without shifting the page layout.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
