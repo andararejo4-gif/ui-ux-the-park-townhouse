@@ -129,13 +129,28 @@
             </div>
           </div>
 
-          <div class="room-visual-frame is-arch is-hero-tall mirror-frame stagger-item" id="pintuDepanFrame" data-delay="180">
-            <img src="assets/drive/house.jpeg" alt="The Park Townhouse Tampak Depan" class="room-visual-img" id="heroArchImg" />
-            <div class="mirror-sheen"></div>
-            <canvas class="hero-spark-overlay" id="heroSparkCanvas"></canvas>
-            <div class="room-visual-overlay">
-              <span class="room-visual-tag">Selangkah lebih dekat.</span>
-              <span class="room-visual-sub">Ilustrasi suasana</span>
+          <!-- Overlapping Dual-Arch Architectural Frame (Matching Reference Image) -->
+          <div class="hero-dual-arch-stage stagger-item" id="pintuDepanFrame" data-delay="180">
+            <!-- Back Arch Frame (Top-Left: Cathedral Dome Arch) -->
+            <div class="dual-arch-item arch-top-frame">
+              <img src="assets/drive/house.jpeg" alt="The Park Townhouse Tampak Depan" class="room-visual-img" id="heroArchImg" />
+              <div class="dual-arch-scrim"></div>
+              <div class="mirror-sheen"></div>
+              <canvas class="hero-spark-overlay" id="heroSparkCanvas"></canvas>
+              <div class="dual-arch-tag-pill top-pill">
+                <span class="da-dot gold"></span>
+                <span>Nagoya · Japandi</span>
+              </div>
+            </div>
+
+            <!-- Front Arch Frame (Bottom-Right: Curved Bowl Arch) -->
+            <div class="dual-arch-item arch-bottom-frame">
+              <img src="assets/drive/clubhouse.png" alt="Clubhouse & Infinity Pool" class="room-visual-img" id="heroArchImgSecondary" />
+              <div class="dual-arch-scrim"></div>
+              <div class="dual-arch-tag-pill bottom-pill">
+                <span class="da-dot green"></span>
+                <span>Clubhouse 177 m²</span>
+              </div>
             </div>
           </div>
 
