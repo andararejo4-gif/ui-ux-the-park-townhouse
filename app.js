@@ -2481,42 +2481,42 @@ function reopenStoryTour() {
    9. LANDING PAGE INVENTORY, FILTERS & INTERACTIVE FEATURES
    -------------------------------------------------------------------------- */
 const CATALOG_INVENTORY = [
-  // NAGOYA (15 Units)
-  { id: 'A.01', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 699, status: 'Terjual', pos: 'gate' },
-  { id: 'A.02', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 699, status: 'Tersedia', pos: 'gate' },
-  { id: 'A.03', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 782, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.04', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 699, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.05', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 782, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.06', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 699, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.07', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 787, status: 'Tersedia', pos: 'hook' },
-  { id: 'A.08', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 708, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.09', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 796, status: 'Tersedia', pos: 'hook' },
-  { id: 'B.02', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 498, status: 'Tersedia', pos: 'gate' },
-  { id: 'B.03', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 498, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.04', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 498, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.05', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 862, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.06', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 857, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.07', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 857, status: 'Tersedia', pos: 'hook' },
+  // NAGOYA (15 Units) - T60 & T80
+  { id: 'A.01', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 699, status: 'Terjual', pos: 'gate' },
+  { id: 'A.02', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 699, status: 'Tersedia', pos: 'gate' },
+  { id: 'A.03', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 782, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.04', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 699, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.05', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 782, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.06', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 699, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.07', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 787, status: 'Tersedia', pos: 'hook' },
+  { id: 'A.08', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 708, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.09', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 796, status: 'Tersedia', pos: 'hook' },
+  { id: 'B.02', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 498, status: 'Tersedia', pos: 'gate' },
+  { id: 'B.03', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 498, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.04', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 498, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.05', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 862, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.06', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 857, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.07', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 857, status: 'Tersedia', pos: 'hook' },
 
-  // TOKYO (7 Units)
-  { id: 'B.1', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 708, status: 'Tersedia', pos: 'gate' },
-  { id: 'B.2', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 787, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.3', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 679, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.4', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 791, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.5', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 685, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.6', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 685, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.7', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 899, status: 'Tersedia', pos: 'hook' },
+  // TOKYO (7 Units) - T60 & T80
+  { id: 'B.1', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 708, status: 'Tersedia', pos: 'gate' },
+  { id: 'B.2', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 787, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.3', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 679, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.4', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 791, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.5', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 685, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.6', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 685, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.7', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 899, status: 'Tersedia', pos: 'hook' },
 
-  // OSAKA (9 Units)
-  { id: 'A.1', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 791, status: 'Tersedia', pos: 'gate' },
-  { id: 'A.2', cluster: 'osaka', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 685, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.3', cluster: 'osaka', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 685, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.4', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 769, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.5', cluster: 'osaka', type: 'T60', beds: 3, baths: 2, lt: 60, lb: 60, priceMillion: 690, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.6', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 834, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.7', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 834, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.8', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 901, status: 'Tersedia', pos: 'hook' },
-  { id: 'A.9', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, lt: 80, lb: 80, priceMillion: 906, status: 'Tersedia', pos: 'hook' },
+  // OSAKA (9 Units) - T60 & T80
+  { id: 'A.1', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 791, status: 'Tersedia', pos: 'gate' },
+  { id: 'A.2', cluster: 'osaka', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 685, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.3', cluster: 'osaka', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 685, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.4', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 769, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.5', cluster: 'osaka', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 690, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.6', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 834, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.7', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 834, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.8', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 901, status: 'Tersedia', pos: 'hook' },
+  { id: 'A.9', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 906, status: 'Tersedia', pos: 'hook' },
 ];
 
 let catalogFilterState = {
@@ -3132,7 +3132,7 @@ function openUnitDetail(clusterKey, unitId) {
   if (ltVal) ltVal.textContent = unit.lt;
 
   if (storyDesc) {
-    storyDesc.textContent = `Kavling ${unit.id} di ${cName} menghadirkan hunian 2 lantai ${unit.type} (LT ${unit.lt}m² / LB ${unit.lb}m²) dengan posisi ${unit.pos === 'hook' ? 'Hook / Pojok yang lapang' : unit.pos === 'gate' ? 'Dekat Gerbang Utama' : 'Dalam kawasan yang tenang dan asri'}. Sirkulasi cahaya dan udara alami berpadu harmonis dalam kehangatan kayu Japandi.`;
+    storyDesc.textContent = `Kavling ${unit.id} di ${cName} menghadirkan hunian 2 lantai ${unit.type} (LT ${unit.lt}m² / LB ${unit.lb}m²) dengan ${unit.beds} Kamar Tidur, ${unit.baths} Kamar Mandi, ${unit.living || 1} Ruang Keluarga, dan 1 Dapur terintegrasi (${unit.pos === 'hook' ? 'Posisi Hook / Pojok lapang' : unit.pos === 'gate' ? 'Dekat Gerbang Utama' : 'Kawasan tenang dan asri'}). Sirkulasi cahaya dan udara alami berpadu harmonis dalam kehangatan kayu Japandi.`;
   }
 
   if (stickyCode) stickyCode.textContent = `${cName.replace('Klaster ', '')} · Kavling ${unit.id}`;
