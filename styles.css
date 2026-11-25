@@ -10199,11 +10199,11 @@ body {
   position: relative;
   border-radius: 0;
   overflow: hidden;
-  background: #07120d;
+  background: #ffffff !important;
   box-shadow: none;
   margin: 0;
   border: none;
-  border-bottom: 1px solid rgba(229, 211, 175, 0.16);
+  border-bottom: none !important;
 }
 
 .top-video-viewport {
@@ -10243,11 +10243,12 @@ body {
 }
 
 .top-video-caption {
-  font-size: 11px;
-  line-height: 1.35;
-  color: #f3efe6;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #123324 !important;
+  font-weight: 600 !important;
   margin: 0;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95) !important;
 }
 
 .beranda-metrics-grid {
@@ -16824,20 +16825,39 @@ body {
   }
 }
 
-/* Green light overlay — Organic smooth vignette across full photo (No box) */
+/* Hero Banner Smooth Fade to White at Bottom */
 .top-photo-overlay-green {
   position: absolute;
   inset: 0;
   background:
+    /* Downward smooth fade to pure white */
+    linear-gradient(180deg, transparent 0%, transparent 30%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.55) 70%, rgba(255, 255, 255, 0.90) 88%, #ffffff 100%),
     /* Directional soft fade from left (text side) into right (pure photo) */
-    linear-gradient(90deg, rgba(6, 18, 12, 0.82) 0%, rgba(6, 18, 12, 0.62) 32%, rgba(6, 18, 12, 0.28) 64%, rgba(6, 18, 12, 0.04) 88%, transparent 100%),
-    /* Top and bottom subtle vignette */
-    linear-gradient(180deg, rgba(6, 18, 12, 0.40) 0%, transparent 28%, rgba(6, 18, 12, 0.20) 65%, rgba(6, 18, 12, 0.82) 100%),
-    /* Soft ambient emerald tone */
-    radial-gradient(ellipse at 18% 45%, rgba(20, 60, 40, 0.25) 0%, transparent 60%);
+    linear-gradient(90deg, rgba(6, 18, 12, 0.80) 0%, rgba(6, 18, 12, 0.58) 32%, rgba(6, 18, 12, 0.22) 64%, transparent 100%),
+    /* Top subtle vignette */
+    linear-gradient(180deg, rgba(6, 18, 12, 0.45) 0%, transparent 26%);
   pointer-events: none;
   z-index: 1;
   transition: opacity 0.5s ease;
+}
+
+/* Dedicated bottom feathering overlay to guarantee 100% seamless dissolution into white page */
+.top-photo-viewport::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 52%;
+  background: linear-gradient(180deg, 
+    rgba(255, 255, 255, 0) 0%, 
+    rgba(255, 255, 255, 0.22) 35%, 
+    rgba(255, 255, 255, 0.68) 65%, 
+    rgba(255, 255, 255, 0.96) 90%, 
+    #ffffff 100%
+  );
+  pointer-events: none;
+  z-index: 2;
 }
 
 /* Gentle ambient glow without hard circles */

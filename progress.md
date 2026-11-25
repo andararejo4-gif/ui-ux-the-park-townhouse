@@ -6114,3 +6114,23 @@
   - Verified computed styles on `.cluster-castle-hero-card`: `cardBg: rgba(0, 0, 0, 0)`, `cardBorder: 0px none`, `cardShadow: none`.
   - Validated CSS brace symmetry (`2171:2171`) and JS syntax clean.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #194: Seamless Downward Fade-to-White on Top Hero Photo Banner
+- **Context & Objective**: Per user request ("pada bagian ini, buat agar semakin kebawah menjadi putih, agar smooth" referencing `media_1795587032128_4ada57eb.jpg`):
+  - In the uploaded screenshot, the top hero photo banner had dark lower asphalt that collided abruptly with the pure white background of the metrics section below it.
+  - Objective: Create an ultra-smooth downward gradient transition into pure white (`#ffffff`) at the bottom of the banner so the photograph dissolves seamlessly into the page content.
+- **Key Changes Implemented**:
+  - **`styles.css` Downward White Feathering**:
+    - Updated `.top-photo-overlay-green`: Added vertical linear gradient fading from transparent in the upper half to `rgba(255, 255, 255, 0.15) 50%`, `rgba(255, 255, 255, 0.55) 70%`, `rgba(255, 255, 255, 0.90) 88%`, and `#ffffff 100%` at the bottom edge.
+    - Added dedicated bottom feather pseudo-element `.top-photo-viewport::after`: Spans the lower 52% of the viewport with a multi-stop white scrim (`rgba(255, 255, 255, 0)` to `#ffffff 100%`) ensuring 100% seamless blending.
+    - Updated `.top-video-caption`: Adjusted text color to deep forest (`#123324 !important`) with crisp white text shadow (`text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95) !important`) for crystal-clear readability against the white gradient.
+    - Removed bottom border hairline and dark background on `.beranda-top-video-banner` (`background: #ffffff !important; border: none !important; border-bottom: none !important;`).
+  - **Cache Busting**: Bumped asset version to `20261125f` in `index.html`.
+- **Verification via Chrome DevTools MCP**:
+  - Captured full-viewport screenshot (`media_0.png`): confirmed the photo dissolves naturally and seamlessly into the pure white metrics section without any visible seam, line, or harsh boundary.
+  - Verified caption text remains crisp and highly legible.
+  - Validated CSS brace symmetry (`2172:2172`) and JS syntax clean (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
