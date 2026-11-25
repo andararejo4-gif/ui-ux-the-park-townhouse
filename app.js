@@ -2949,13 +2949,26 @@ const DETAIL_GALLERY_DATABASE = {
 function renderDetailGalleryThumbnails() {
   const strip = document.getElementById('detailGalleryThumbStrip');
   if (!strip) return;
-  strip.innerHTML = currentDetailGalleryImages.map((img, idx) => `
-    <button type="button" class="gallery-thumb-item ${idx === currentDetailGalleryIndex ? 'is-active' : ''}" 
-      onclick="setDetailGalleryIndex(${idx})" aria-label="Lihat ${img.title}">
-      <img src="${img.src}" alt="${img.title}" loading="lazy" />
-      <span class="thumb-tag">${img.tag}</span>
-    </button>
-  `).join('');
+  const total = currentDetailGalleryImages.length;
+  strip.innerHTML = currentDetailGalleryImages.map((img, idx) => {
+    const isLast = idx === total - 1 && total >= 5;
+    return `
+      <button type="button" class="gallery-thumb-item ${idx === currentDetailGalleryIndex ? 'is-active' : ''} ${isLast ? 'has-more-overlay' : ''}" 
+        onclick="onDetailThumbClick(${idx})" aria-label="Lihat ${img.title}">
+        <img src="${img.src}" alt="${img.title}" loading="lazy" />
+        ${isLast ? `<span class="thumb-more-tag">+${total}</span>` : ''}
+      </button>
+    `;
+  }).join('');
+}
+
+function onDetailThumbClick(idx) {
+  const total = currentDetailGalleryImages.length;
+  const isLast = idx === total - 1 && total >= 5;
+  setDetailGalleryIndex(idx);
+  if (isLast) {
+    openUnitPhotoLightbox(idx);
+  }
 }
 
 function setDetailGalleryIndex(idx) {

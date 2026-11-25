@@ -6019,3 +6019,23 @@
     - Raised active clearance when bottom bar is present (`.has-bottom-bar` and `#landingPageView .floating-return-widget`) from `bottom: 78px` to `bottom: calc(98px + env(safe-area-inset-bottom, 16px)) !important;`.
     - Increased `z-index` from 92 to `995`, ensuring the button stays comfortably floating ~16–20px above the 64px bottom navigation bar with no risk of being buried or clipped.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #179: Horizontal Floating Thumbnail Dock with +N Counter Badge in Hero Gallery
+- **Context & Objective**: Per user request ("buat menjadi seperti di gambar" referencing reference image `media_1795574258972_5e436c90.png` and HTML `#detailGalleryThumbStrip`), converted the unit gallery thumbnail strip from a vertical left-side column into a horizontal floating dock encased in a white rounded frame with a `+N` count overlay on the last item.
+- **Key Changes Implemented**:
+  - **Horizontal Floating White Dock (`styles.css` & `index.html`)**:
+    - Replaced vertical strip styles on `#detailGalleryThumbStrip` with a centered horizontal floating pill bar:
+      - `position: absolute; bottom: 56px; left: 50%; transform: translateX(-50%); z-index: 22;`
+      - `border: 2.5px solid #ffffff; border-radius: 12px; background: rgba(255, 255, 255, 0.95); padding: 3.5px 4px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);`
+      - `display: flex; flex-direction: row; gap: 5px; align-items: center; justify-content: center;`
+  - **Thumbnail Cards & +N Overlay (`styles.css` & `app.js`)**:
+    - Formatted thumbnails with `width: clamp(44px, 12vw, 54px); height: clamp(34px, 9.5vw, 40px); border-radius: 6px;` and active outline (`outline: 2px solid #2d6a4f`).
+    - Added `.thumb-more-tag` with dark translucent overlay (`rgba(0, 0, 0, 0.6)`) and bold white text (`+5`) on the final thumbnail.
+    - Updated `renderDetailGalleryThumbnails()` and `onDetailThumbClick()` in `app.js` so clicking the last thumbnail switches to the photo and immediately opens the full-screen photo lightbox.
+  - **Re-Aligned Arrows & Counter Badge (`styles.css`)**:
+    - Relocated `.detail-gallery-badge-row` to `top: 60px; right: 14px;`.
+    - Placed next and prev navigation circular arrows at `top: 48%; left: 12px` and `right: 12px` with `z-index: 21` so they don't collide with the bottom floating dock.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
