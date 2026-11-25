@@ -5936,12 +5936,18 @@
 
 ---
 
-### [2026-11-25] Progress #183: Extended Standing Arched Mirror Frame for Room 02 (Ruang Cermin)
-- **Context & Objective**: Per user request ("perbesar gambarnya ke bawah, gambarnya berbentuk cermin" referencing `media_1795575254829_482850bd.jpg`), transformed the visual container of Room 02 (`#room-2 .mirror-frame`) from a generic rounded box into an elongated standing arch mirror silhouette.
+### [2026-11-25] Progress #184: Remove Redundant "Fasilitas & Keamanan Kawasan" Landing Section
+- **Context & Objective**: Per user request ("hapus bagian ini" with snippet of `.landing-section-card` containing `Fasilitas & Keamanan Kawasan`), removed the redundant comfort features section from `index.html`.
 - **Key Changes Implemented**:
-  - **Standing Arch Mirror Silhouette (`styles.css`)**:
-    - Sculpted full-length arched mirror geometry with compound top dome radius (`border-radius: clamp(130px, 35vw, 190px) clamp(130px, 35vw, 190px) 24px 24px / clamp(130px, 35vw, 190px) clamp(130px, 35vw, 190px) 24px 24px !important`).
-    - Applied 3px luxury gold rim (`border: 3px solid #dfb96d !important`) with inner white reflection stroke (`inset 0 0 0 1px rgba(255, 255, 255, 0.25)`) and multi-layer deep glow drop shadow.
-    - Enforced elongated vertical height extending downwards (`min-height: clamp(380px, 56dvh, 520px) !important`).
-    - Polished `.mirror-sheen` reflection gradient and inner shadow bezel for realistic standing mirror depth.
+  - Removed `.landing-section-card` containing `Fasilitas & Keamanan Kawasan`, ROW Jalan 7 Meter, One Gate System, CCTV 24 Jam Kawasan, Ruang Terbuka Hijau, and E-Brochure download button (lines 3851–3924 in `index.html`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #185: Remove Redundant "Semua Tentang The Park Townhouse" & "Analisis Radius Aktif Card"
+- **Context & Objective**: Per user requests ("hapus bagian ini" for `Semua Tentang The Park Townhouse` and `beranda-radius-analysis-card`), removed the two redundant blocks from the beranda landing view in `index.html`.
+- **Key Changes Implemented**:
+  - Removed `.beranda-radius-analysis-card` (`#berandaRadiusAnalysisCard`) containing category filters, search radius buttons, and cluster focus buttons.
+  - Removed `.landing-section-card` containing `Semua Tentang The Park Townhouse` (5 tabs: Tentang Kami, Spesifikasi, Progres, Cara Pembelian, Jaminan Kenyamanan).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
