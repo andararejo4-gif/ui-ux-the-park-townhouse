@@ -2542,6 +2542,8 @@ const SHOWCASE_CLUSTER_DATA = {
     lt: '63–99 m²',
     beds: '3-4',
     baths: '2-3',
+    floors: '2 Lantai',
+    legal: 'SHM · AJB',
     units: [
       { id: 'A.02', beds: 3, baths: 2, lt: 60, price: 'Rp 699 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
       { id: 'A.03', beds: 4, baths: 3, lt: 80, price: 'Rp 782 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
@@ -2571,6 +2573,8 @@ const SHOWCASE_CLUSTER_DATA = {
     lt: '90–125 m²',
     beds: '3-4',
     baths: '2-3',
+    floors: '2 Lantai',
+    legal: 'SHM · AJB',
     units: [
       { id: 'B.1', beds: 3, baths: 2, lt: 60, price: 'Rp 708 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
       { id: 'B.2', beds: 4, baths: 3, lt: 80, price: 'Rp 787 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
@@ -2592,6 +2596,8 @@ const SHOWCASE_CLUSTER_DATA = {
     lt: '90–110 m²',
     beds: '3-4',
     baths: '2-3',
+    floors: '2 Lantai',
+    legal: 'SHM · AJB',
     units: [
       { id: 'A.1', beds: 4, baths: 3, lt: 80, price: 'Rp 791 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
       { id: 'A.2', beds: 3, baths: 2, lt: 60, price: 'Rp 685 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
@@ -2656,6 +2662,8 @@ function switchBerandaShowcaseCluster(clusterKey, btnEl) {
   const statLt = document.getElementById('showcaseStatLt');
   const statBeds = document.getElementById('showcaseStatBeds');
   const statBaths = document.getElementById('showcaseStatBaths');
+  const statFloors = document.getElementById('showcaseStatFloors');
+  const statLegal = document.getElementById('showcaseStatLegal');
   const seeAllLbl = document.getElementById('showcaseSeeAllLabel');
 
   if (statAvail) statAvail.textContent = `${data.avail} Unit`;
@@ -2663,6 +2671,8 @@ function switchBerandaShowcaseCluster(clusterKey, btnEl) {
   if (statLt) statLt.textContent = data.lt;
   if (statBeds) statBeds.textContent = `${data.beds} KT`;
   if (statBaths) statBaths.textContent = `${data.baths} KM`;
+  if (statFloors) statFloors.textContent = data.floors || '2 Lantai';
+  if (statLegal) statLegal.textContent = data.legal || 'SHM · AJB';
   if (seeAllLbl) seeAllLbl.textContent = 'Semua Unit';
 
   const carousel = document.getElementById('berandaUnitsCarousel');

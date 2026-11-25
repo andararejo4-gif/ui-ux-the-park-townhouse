@@ -17625,12 +17625,8 @@ body {
 .cluster-showcase-display {
   display: flex !important;
   flex-direction: column !important;
-  gap: 16px !important;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  box-shadow: none !important;
+  gap: 18px !important;
+  padding: 0 16px !important;
   margin: 0 !important;
   width: 100% !important;
 }
@@ -17638,32 +17634,131 @@ body {
 @media (min-width: 768px) {
   .cluster-showcase-display {
     display: grid !important;
-    grid-template-columns: 1.15fr 1fr !important;
-    gap: 20px !important;
+    grid-template-columns: 320px 1fr !important;
+    gap: 22px !important;
     padding: 0 16px !important;
+    align-items: start !important;
   }
 }
 
 .cluster-castle-hero-card {
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 0 16px !important;
-  background: transparent !important;
+  position: relative !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(17, 51, 42, 0.1) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(17, 51, 42, 0.06) !important;
+  padding: 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 .castle-visual-banner {
   border-radius: 12px !important;
   overflow: hidden !important;
-  margin-top: 4px;
+  margin-top: 2px !important;
 }
 
-.showcase-summary-bar {
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  background: #f8faf8 !important;
-  padding: 14px 16px !important;
+.cluster-castle-hero-card .showcase-stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px 6px !important;
+  background: #fbfbf9 !important;
+  border: 1px solid rgba(17, 51, 42, 0.06) !important;
+  border-radius: 12px !important;
+  padding: 10px 8px !important;
+}
+
+.cluster-castle-hero-card .showcase-stat-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+
+.cluster-castle-hero-card .showcase-stat-item .stat-icon {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  border-radius: 6px !important;
+  background: #edf4ef !important;
+  color: #1a4d36 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.cluster-castle-hero-card .showcase-stat-item .stat-icon svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+.cluster-castle-hero-card .showcase-stat-item strong {
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  color: #16241c !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+}
+
+.cluster-castle-hero-card .showcase-stat-item span {
+  font-size: 7.5px !important;
+  font-weight: 600 !important;
+  color: #7d7264 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+}
+
+.cluster-castle-hero-card .btn-castle-detail {
+  width: 100% !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  padding: 0 16px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
+  border: 1px solid rgba(17, 51, 42, 0.25) !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-shadow: 0 3px 10px rgba(17, 51, 42, 0.16) !important;
+  margin-top: 2px !important;
+  transition: all 0.2s ease !important;
+}
+
+.cluster-castle-hero-card .btn-castle-detail:hover {
+  background: linear-gradient(135deg, #0d2720 0%, #173d32 100%) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 5px 14px rgba(17, 51, 42, 0.24) !important;
+}
+
+.showcase-carousel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 8px 4px;
+}
+
+.carousel-cluster-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #11332a;
+  text-transform: uppercase;
+}
+
+.carousel-swipe-hint {
+  font-size: 11px;
+  color: #8c8275;
+  font-weight: 500;
 }
 
 /* 4. Unit Detail Gallery Hero Stage (Full-Width, Zero Margins) */

@@ -6043,3 +6043,33 @@
     - Verified `psScrollLeft` strictly locked at 0.
     - Verified programmatic touch events switch gallery photos forward and backward cleanly without shifting the page layout.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #191: Unify Cluster Showcase into Single Cohesive Card with Balanced 6-Stat Grid
+- **Context & Objective**: Per user request ("rapikan kayout ini" referencing `media_1795586845555_b5b3d30b.jpg`):
+  - In the uploaded screenshot, the cluster showcase was fractured into two disjointed cards:
+    1. Top card ended awkwardly after the photo with the CTA button "Lihat Detail Klaster →" in the middle before specs were even shown.
+    2. Bottom card had only 5 specs in a 3-column grid (`repeat(3, 1fr)`), leaving a glaring empty hole in position (row 2, col 3).
+    3. Below the specs was a redundant beige button "+ Semua Unit KATALOG UNIT".
+  - Objective: Neaten and unify into one cohesive, luxury Japandi showcase card with logical information hierarchy and zero empty slots.
+- **Key Changes Implemented**:
+  - **`index.html` Architecture**:
+    - Integrated specs grid directly into `.cluster-castle-hero-card` underneath `.castle-visual-banner`.
+    - Added the 6th specification item (`2 Lantai` · `SHM · AJB`) to create a perfectly balanced 3-column × 2-row grid with no empty void.
+    - Repositioned the primary action button (`.btn-castle-detail`: "Lihat Detail Klaster →") to the bottom of the master card as the natural culmination of reading the cluster details.
+    - Removed redundant `.showcase-summary-bar` wrapper and `.showcase-action-cell` ("Semua Unit KATALOG UNIT").
+    - Placed `.cluster-showcase-right` (unit carousel with title "PILIHAN KAVLING TERSEDIA" and swipe hint) beneath/alongside the card.
+  - **`styles.css` Craft & Geometry**:
+    - Unified `.cluster-castle-hero-card` with clean borders (`1px solid rgba(17, 51, 42, 0.1)`), smooth 16px radius, soft shadow (`0 4px 20px rgba(17, 51, 42, 0.06)`), and structured vertical rhythm (`gap: 12px`).
+    - Styled `.showcase-stats-grid`: Balanced 3×2 grid with soft muted tint (`#fbfbf9`), 12px radius, and subtle border.
+    - Styled `.btn-castle-detail`: Full-width 44px touch target with luxury forest green gradient (`linear-gradient(135deg, #11332a 0%, #1e4d40 100%)`).
+  - **`app.js` Dynamic Cluster Switching**:
+    - Updated `SHOWCASE_CLUSTER_DATA` for Nagoya, Tokyo, and Osaka with `floors` (`'2 Lantai'`) and `legal` (`'SHM · AJB'`).
+    - Updated `switchBerandaShowcaseCluster` to populate `#showcaseStatFloors` and `#showcaseStatLegal` dynamically when toggling cluster tabs.
+- **Verification**:
+  - Validated visually via Chrome DevTools screenshot (`media_0.png`): card renders as a single cohesive unit, specs grid fills all 6 slots uniformly, and button sits at the bottom.
+  - Validated switching tabs: Tokyo and Osaka switch correctly and populate 6 specs with zero errors.
+  - Checked JS syntax (`node -c app.js`) and CSS brace symmetry (`2176:2176`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
