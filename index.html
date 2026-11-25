@@ -2814,15 +2814,21 @@
             <div class="unit-detail-page-container" id="unitDetailView" style="display: none;">
               <!-- Top Hero Stage -->
               <div class="unit-detail-hero-stage">
-                <!-- Floating Top Navigation -->
+                <!-- Floating Top Navigation (Clean Unified Top Bar) -->
                 <div class="unit-detail-floating-header">
-                  <button type="button" class="btn-detail-back-square" onclick="closeUnitDetail()"
-                    aria-label="Kembali ke Katalog">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
-                      <polyline points="15 18 9 12 15 6" />
-                    </svg>
-                  </button>
-                  <div class="unit-detail-header-title" id="detailNavClusterTitle">Nagoya B.02</div>
+                  <div class="unit-detail-header-left">
+                    <button type="button" class="btn-detail-back-square" onclick="closeUnitDetail()"
+                      aria-label="Kembali ke Katalog">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+                    <div class="unit-detail-header-title" id="detailNavClusterTitle">Nagoya B.02</div>
+                  </div>
+                  <div class="unit-detail-header-actions">
+                    <span class="gallery-counter-badge" id="detailGalleryCounter">📷 1 / 5</span>
+                    <span class="unit-detail-status-pill status-avail" id="detailHeroStatus">Tersedia</span>
+                  </div>
                 </div>
 
                 <!-- Main Hero Media -->
@@ -2830,7 +2836,6 @@
                   title="Klik untuk lihat foto ukuran penuh">
                   <img src="assets/drive/house.jpeg" alt="Detail Unit" class="unit-detail-hero-img" id="detailHeroImg">
                   <div class="unit-detail-hero-scrim"></div>
-                  <span class="unit-detail-status-pill" id="detailHeroStatus">Tersedia</span>
 
                   <button type="button" class="detail-gallery-arrow prev"
                     onclick="event.stopPropagation(); stepDetailGallery(-1);" aria-label="Foto Sebelumnya">
@@ -2844,10 +2849,6 @@
                       <polyline points="9 18 15 12 9 6" />
                     </svg>
                   </button>
-
-                  <div class="detail-gallery-badge-row">
-                    <span class="gallery-counter-badge" id="detailGalleryCounter">📷 1 / 5</span>
-                  </div>
                 </div>
 
                 <!-- Floating Vertical Thumbnails on Left (Matching Reference Image) -->

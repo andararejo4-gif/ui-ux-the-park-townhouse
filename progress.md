@@ -6054,3 +6054,17 @@
   - **Integrated Disclaimer Footnote (`styles.css` & `index.html`)**:
     - Eliminated detached muddy yellow box; integrated disclaimer directly inside the `.compare` card container with clean info icon, warm tone styling, and structured typography.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+---
+
+### [2026-11-25] Progress #181: Unify Unit Detail Top Floating Navigation Bar & Eliminate Badge Overlap
+- **Context & Objective**: Per user request ("rapikan ini agar tidak tertimbun" referencing screenshot `media_1795574407191_e4d85463.png`), resolved the layout conflict where the photo counter badge (`📷 1 / 5`) was buried beneath the floating black square back button (`<`).
+- **Key Changes Implemented**:
+  - **Unified Floating App Bar (`index.html` & `styles.css`)**:
+    - Restructured `.unit-detail-floating-header` into a clean flexbox layout (`display: flex; justify-content: space-between; align-items: center; z-index: 30`).
+    - Left side (`.unit-detail-header-left`): houses `.btn-detail-back-square` (38x38px with backdrop blur) and `.unit-detail-header-title` (`text-overflow: ellipsis; white-space: nowrap`) with clean 10px spacing.
+    - Right side (`.unit-detail-header-actions`): houses the frosted glass photo counter badge (`.gallery-counter-badge`) and availability status pill (`.unit-detail-status-pill`) side-by-side.
+  - **Eliminated Collision & Orphan Overlays (`index.html`)**:
+    - Removed the detached `.detail-gallery-badge-row` and absolute status pill from inside `.unit-detail-media-wrap`.
+    - Zero elements overlap; all components adjust gracefully across various mobile viewports with `pointer-events: auto` for interactive buttons.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
