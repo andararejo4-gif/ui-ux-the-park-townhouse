@@ -6039,3 +6039,18 @@
     - Relocated `.detail-gallery-badge-row` to `top: 60px; right: 14px;`.
     - Placed next and prev navigation circular arrows at `top: 48%; left: 12px` and `right: 12px` with `z-index: 21` so they don't collide with the bottom floating dock.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+---
+
+### [2026-11-25] Progress #180: Modern Responsive Payment Schemes Comparison Cards & Integrated Disclaimer
+- **Context & Objective**: Per user request ("perbaiki tampilannya" referencing screenshot `media_1795574328137_c72585bd.png`), overhauled the cramped, dated 4-column payment comparison table and detached disclaimer into an interactive Japandi luxury comparison cards deck.
+- **Key Changes Implemented**:
+  - **Modern Interactive Plan Cards (`styles.css` & `app.js`)**:
+    - Replaced rigid `<table class="ctable">` with responsive card items (`.detail-compare-card`) eliminating awkward cell wrapping ("Rp" splitting and "x 12" wrapping onto next lines).
+    - Top row: scheme name with custom interactive radio indicator and gold/champagne DP badge (`DP 40%` / `DP 30%`).
+    - Bottom row: left column displays total sale price (`Harga Jual: Rp ...`); right column displays highlighted monthly installment (`Tunai (maks 1 bln)`, `Rp ... / bln × 12`, `Rp ... / bln × 24`, or `Rp ... / bln (15 thn)`).
+    - Active card styling with subtle emerald gradient, champagne vertical accent bar, and shadow elevation.
+    - Click-to-select capability via `selectDetailCompareScheme(scheme)` which synchronizes `#detailCalcSchemeSelect` and updates all downstream calculations and sticky bar pricing.
+  - **Integrated Disclaimer Footnote (`styles.css` & `index.html`)**:
+    - Eliminated detached muddy yellow box; integrated disclaimer directly inside the `.compare` card container with clean info icon, warm tone styling, and structured typography.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

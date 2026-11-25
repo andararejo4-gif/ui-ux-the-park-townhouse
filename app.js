@@ -3410,33 +3410,98 @@ function recalculateDetailCalc() {
     const s4Cicilan = `${formatRupiahCur(s4Pmt)} × ${n}`;
 
     tableBody.innerHTML = `
-      <tr class="${schemeVal === 'cash-keras' ? 'is-active' : ''}">
-        <td><strong>Cash Keras</strong></td>
-        <td>40%</td>
-        <td>${formatRupiahCur(s1Price)}</td>
-        <td class="ta-r">${s1Cicilan}</td>
-      </tr>
-      <tr class="${schemeVal === 'cash-12' ? 'is-active' : ''}">
-        <td><strong>Cash Bertahap 12 Bln</strong></td>
-        <td>40%</td>
-        <td>${formatRupiahCur(s2Price)}</td>
-        <td class="ta-r">${s2Cicilan}</td>
-      </tr>
-      <tr class="${schemeVal === 'cash-24' ? 'is-active' : ''}">
-        <td><strong>Cash Bertahap 24 Bln</strong></td>
-        <td>40%</td>
-        <td>${formatRupiahCur(s3Price)}</td>
-        <td class="ta-r">${s3Cicilan}</td>
-      </tr>
-      <tr class="${schemeVal === 'kpr' ? 'is-active' : ''}">
-        <td><strong>KPR Bank Mitra</strong></td>
-        <td>30%</td>
-        <td>${formatRupiahCur(s4Price)}</td>
-        <td class="ta-r">${s4Cicilan}</td>
-      </tr>
+      <div class="detail-compare-card ${schemeVal === 'cash-keras' ? 'is-active' : ''}" onclick="selectDetailCompareScheme('cash-keras')" role="button" tabindex="0">
+        <div class="dcc-top-row">
+          <div class="dcc-scheme-info">
+            <span class="dcc-radio-indicator"></span>
+            <strong class="dcc-scheme-name">Cash Keras</strong>
+          </div>
+          <span class="dcc-dp-badge">DP 40%</span>
+        </div>
+        <div class="dcc-bottom-row">
+          <div class="dcc-price-col">
+            <span class="dcc-lbl">Harga Jual</span>
+            <strong class="dcc-price-val">${formatRupiahCur(s1Price)}</strong>
+          </div>
+          <div class="dcc-cicilan-col">
+            <span class="dcc-lbl">Pelunasan</span>
+            <strong class="dcc-cicilan-val">${s1Cicilan}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-compare-card ${schemeVal === 'cash-12' ? 'is-active' : ''}" onclick="selectDetailCompareScheme('cash-12')" role="button" tabindex="0">
+        <div class="dcc-top-row">
+          <div class="dcc-scheme-info">
+            <span class="dcc-radio-indicator"></span>
+            <strong class="dcc-scheme-name">Cash Bertahap 12 Bln</strong>
+          </div>
+          <span class="dcc-dp-badge">DP 40%</span>
+        </div>
+        <div class="dcc-bottom-row">
+          <div class="dcc-price-col">
+            <span class="dcc-lbl">Harga Jual</span>
+            <strong class="dcc-price-val">${formatRupiahCur(s2Price)}</strong>
+          </div>
+          <div class="dcc-cicilan-col">
+            <span class="dcc-lbl">Cicilan In-House</span>
+            <strong class="dcc-cicilan-val">${formatRupiahCur(Math.round(s2Sisa / 12))} <span class="dcc-tenor">/ bln × 12</span></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-compare-card ${schemeVal === 'cash-24' ? 'is-active' : ''}" onclick="selectDetailCompareScheme('cash-24')" role="button" tabindex="0">
+        <div class="dcc-top-row">
+          <div class="dcc-scheme-info">
+            <span class="dcc-radio-indicator"></span>
+            <strong class="dcc-scheme-name">Cash Bertahap 24 Bln</strong>
+          </div>
+          <span class="dcc-dp-badge">DP 40%</span>
+        </div>
+        <div class="dcc-bottom-row">
+          <div class="dcc-price-col">
+            <span class="dcc-lbl">Harga Jual</span>
+            <strong class="dcc-price-val">${formatRupiahCur(s3Price)}</strong>
+          </div>
+          <div class="dcc-cicilan-col">
+            <span class="dcc-lbl">Cicilan In-House</span>
+            <strong class="dcc-cicilan-val">${formatRupiahCur(Math.round(s3Sisa / 24))} <span class="dcc-tenor">/ bln × 24</span></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-compare-card ${schemeVal === 'kpr' ? 'is-active' : ''}" onclick="selectDetailCompareScheme('kpr')" role="button" tabindex="0">
+        <div class="dcc-top-row">
+          <div class="dcc-scheme-info">
+            <span class="dcc-radio-indicator"></span>
+            <strong class="dcc-scheme-name">KPR Bank Mitra</strong>
+          </div>
+          <span class="dcc-dp-badge">DP 30%</span>
+        </div>
+        <div class="dcc-bottom-row">
+          <div class="dcc-price-col">
+            <span class="dcc-lbl">Harga Jual</span>
+            <strong class="dcc-price-val">${formatRupiahCur(s4Price)}</strong>
+          </div>
+          <div class="dcc-cicilan-col">
+            <span class="dcc-lbl">Angsuran KPR</span>
+            <strong class="dcc-cicilan-val">${formatRupiahCur(s4Pmt)} <span class="dcc-tenor">/ bln (${currentDetailKprTenor} thn)</span></strong>
+          </div>
+        </div>
+      </div>
     `;
   }
 }
+
+
+function selectDetailCompareScheme(scheme) {
+  const schemeSelect = document.getElementById('detailCalcSchemeSelect');
+  if (schemeSelect) {
+    schemeSelect.value = scheme;
+    recalculateDetailCalc();
+  }
+}
+window.selectDetailCompareScheme = selectDetailCompareScheme;
 
 function orderDetailCalculatedUnit() {
   const selectEl = document.getElementById('detailCalcUnitSelect');

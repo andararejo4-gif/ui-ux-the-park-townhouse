@@ -3239,37 +3239,40 @@
                       590.003.354</b></p>
                 </div>
 
-                <!-- Comparison Table -->
-                <div class="compare">
-                  <div class="section-head" style="margin-bottom: 1.4rem;">
-                    <p class="eyebrow">Perbandingan</p>
-                    <h2 id="detailCompareHeading">4 Skema Pembayaran — B.02 (Pra-Launch)</h2>
+                <!-- Comparison Section (Modern Responsive Plan Cards) -->
+                <div class="compare detail-compare-container">
+                  <div class="section-head compare-section-head">
+                    <span class="compare-eyebrow-badge">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                        <line x1="3" y1="9" x2="21" y2="9"></line>
+                        <line x1="9" y1="21" x2="9" y2="9"></line>
+                      </svg>
+                      PERBANDINGAN PEMBAYARAN
+                    </span>
+                    <h2 class="compare-main-title" id="detailCompareHeading">4 Skema Pembayaran — B.02 (Pra-Launch)</h2>
+                    <p class="compare-lead-caption">Ketuk salah satu skema di bawah untuk memilih opsi pembiayaan.</p>
                   </div>
-                  <div class="compare__scroll">
-                    <table class="ctable">
-                      <thead>
-                        <tr>
-                          <th>Skema</th>
-                          <th>DP</th>
-                          <th>Harga Jual</th>
-                          <th class="ta-r">Cicilan / Bln</th>
-                        </tr>
-                      </thead>
-                      <tbody id="detailCompareTableBody">
-                        <!-- Populated by JS -->
-                      </tbody>
-                    </table>
+
+                  <div class="detail-compare-card-grid" id="detailCompareTableBody">
+                    <!-- Populated by recalculateDetailCalc() in app.js -->
+                  </div>
+
+                  <!-- Integrated Subtle Disclaimer -->
+                  <div class="detail-compare-disclaimer">
+                    <div class="disclaimer-title-row">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#b39255" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                      </svg>
+                      <span>Ketentuan &amp; Estimasi Pembiayaan</span>
+                    </div>
+                    <p class="disclaimer-copy">
+                      Simulasi bersifat <b>estimasi</b> dan bukan penawaran resmi bank. Cicilan In-House 12×/24× tanpa bunga (0% flat, sisa + premium dibagi rata). KPR via bank mitra secara anuitas, tenor s.d 25 tahun. Booking Fee <b>Rp 5.000.000</b> mengurangi DP. Harga <b>belum termasuk PPN 11%</b>, BPHTB, notaris &amp; biaya KPR. Bank mitra: BCA, Mandiri, BRI, BNI, BSI Syariah. <b>Promo bunga:</b> BNI 5,00% (fix 2th), BCA 5,15% (fix 3th), BRI 5,25% (fix 3th), Mandiri 5,50% (fix 3th). <b>Instant Approval</b> khusus Cluster Nagoya (SHM pecah sempurna). Pembayaran resmi hanya melalui rekening perusahaan.
+                    </p>
                   </div>
                 </div>
-
-                <p class="disclaimer">
-                  ⚠ Simulasi ini bersifat <b>estimasi</b> dan bukan penawaran resmi bank. Cicilan In-House 12×/24× tanpa
-                  bunga (sisa + premium dibagi rata); KPR via bank mitra secara anuitas, tenor s.d 25 tahun. Booking Fee
-                  Rp 5.000.000 mengurangi DP. Harga <b>belum termasuk PPN 11%</b>, BPHTB, notaris &amp; biaya KPR. Bank
-                  mitra: BCA, Mandiri, BRI, BNI, BSI Syariah. <b>Promo bunga:</b> BNI 5,00% (fix 2th), BCA 5,15% (fix
-                  3th), BRI 5,25% (fix 3th), Mandiri 5,50% (fix 3th), BSI Syariah 5,50%. <b>Instant Approval</b> khusus
-                  Cluster Nagoya (SHM pecah sempurna). Pembayaran hanya via rekening resmi perusahaan.
-                </p>
               </div>
 
               <!-- Sticky Floating Action Bar for Unit Detail (Matching Reference Image) -->

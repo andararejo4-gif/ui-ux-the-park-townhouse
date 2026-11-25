@@ -15673,36 +15673,242 @@ body {
   font-weight: 700;
 }
 
-/* Compare Table */
+/* ==========================================================================
+   UNIT DETAIL: PAYMENT SCHEME COMPARISON & DISCLAIMER (MODERN LUXURY CARDS)
+   ========================================================================== */
+.compare.detail-compare-container,
 .compare {
-  background: #fbf9f5;
-  border: 1px solid #e8e2d5;
-  border-radius: 10px;
-  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid rgba(223, 185, 109, 0.35);
+  border-radius: 14px;
+  padding: 16px;
   margin-top: 14px;
+  box-shadow: 0 4px 18px rgba(17, 51, 42, 0.04);
+  box-sizing: border-box;
 }
 
-.compare .section-head {
-  margin-bottom: 10px;
+.compare-section-head {
+  margin-bottom: 12px;
 }
 
-.compare .eyebrow {
-  font-size: 8.5px;
+.compare-eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: #9d7837;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
-.compare h2 {
+.compare-main-title {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 15px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #11332a;
+  line-height: 1.35;
+  margin: 0 0 4px 0;
+}
+
+.compare-lead-caption {
+  font-size: 11px;
+  color: #718277;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.detail-compare-card-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 14px 0;
+}
+
+.detail-compare-card {
+  position: relative;
+  background: #fbfaf8;
+  border: 1.5px solid #ebe5d9;
+  border-radius: 10px;
+  padding: 11px 12px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.detail-compare-card:hover {
+  border-color: #d8cebd;
+  background: #ffffff;
+}
+
+.detail-compare-card.is-active {
+  background: linear-gradient(135deg, #ffffff 0%, #f6f9f7 100%);
+  border-color: #11332a;
+  box-shadow: 0 3px 12px rgba(17, 51, 42, 0.08);
+}
+
+.detail-compare-card.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3.5px;
+  background: #dfb96d;
+  border-radius: 0 2px 2px 0;
+}
+
+.dcc-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dcc-scheme-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dcc-radio-indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #c2b7a3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.detail-compare-card.is-active .dcc-radio-indicator {
+  border-color: #11332a;
+  background: #11332a;
+}
+
+.detail-compare-card.is-active .dcc-radio-indicator::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.dcc-scheme-name {
+  font-size: 12.5px;
   font-weight: 700;
   color: #16241c;
+  line-height: 1.2;
+}
+
+.detail-compare-card.is-active .dcc-scheme-name {
+  color: #11332a;
+}
+
+.dcc-dp-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2.5px 8px;
+  border-radius: 20px;
+  background: #eee8dc;
+  color: #5d5345;
+  white-space: nowrap;
+}
+
+.detail-compare-card.is-active .dcc-dp-badge {
+  background: #dfb96d;
+  color: #11332a;
+}
+
+.dcc-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-left: 21px;
+}
+
+.dcc-price-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.dcc-lbl {
+  font-size: 9px;
+  color: #8c8273;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.dcc-price-val {
+  font-size: 11px;
+  color: #4a4135;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dcc-cicilan-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.dcc-cicilan-val {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #11332a;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.detail-compare-card.is-active .dcc-cicilan-val {
+  color: #0b2e24;
+}
+
+.dcc-tenor {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  color: #718277;
+}
+
+.detail-compare-disclaimer {
+  background: rgba(247, 244, 237, 0.75);
+  border: 1px solid #e8e2d5;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.disclaimer-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #635338;
+}
+
+.disclaimer-copy {
+  font-size: 9.5px;
+  color: #6e6557;
+  line-height: 1.48;
   margin: 0;
 }
 
+.disclaimer-copy b {
+  color: #3b3327;
+}
+
+/* Fallback for table if rendered */
 .compare__scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -15712,30 +15918,32 @@ body {
 
 .ctable {
   width: 100%;
-  min-width: 320px;
-  border-collapse: collapse;
-  font-size: 10px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
 }
 
 .ctable th {
-  background: #eee8dc;
+  background: #f4ede0;
   color: #4a4135;
   font-weight: 700;
-  padding: 7px 8px;
+  padding: 8px 10px;
   text-align: left;
-  border-bottom: 1px solid #dcd4c3;
+  border-bottom: 1.5px solid #dfd7c8;
   white-space: nowrap;
 }
 
 .ctable td {
-  padding: 7px 8px;
+  padding: 9px 10px;
   border-bottom: 1px solid #eee8dc;
   color: #16241c;
   background: #ffffff;
+  white-space: nowrap;
 }
 
 .ctable tr.is-active td {
-  background: #f4ede0;
+  background: #fbf6ec;
   font-weight: 700;
   color: #11332a;
 }
@@ -15744,20 +15952,19 @@ body {
   text-align: right;
 }
 
-/* Disclaimer */
 .disclaimer {
-  font-size: 9px;
-  color: #8c8273;
+  font-size: 9.5px;
+  color: #6e6557;
   line-height: 1.45;
   margin-top: 12px;
-  padding: 8px 10px;
+  padding: 10px 12px;
   background: #f7f4ed;
-  border-radius: 6px;
-  border-left: 3px solid #d4c8b0;
+  border-radius: 8px;
+  border-left: 3px solid #dfb96d;
 }
 
 .disclaimer b {
-  color: #554d42;
+  color: #3b3327;
 }
 
 
