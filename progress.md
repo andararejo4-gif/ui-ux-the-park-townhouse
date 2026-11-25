@@ -6093,3 +6093,24 @@
   - Verified computed styles on `.top-photo-content`: `contentBg: rgba(0, 0, 0, 0)`, `contentBackdrop: none`, `contentRadius: 0px`.
   - Visual inspection confirmed: zero box borders or rectangle edges; text sits directly on photo with an ultra-smooth natural dark gradient fade.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-25] Progress #193: Non-Card Mode for All Products on Beranda & Section Relocation
+- **Context & Objective**: Per user request ("pada halaman beranda, untuk semua produk jangan menggunakna mode card"):
+  - Replaced floating boxed card wrappers on Beranda products with an open, seamless, frameless editorial layout.
+  - Relocated `#secBerandaUnitShowcase` (Pilihan Unit per Cluster) back to `#panelBeranda` directly following Section 3 (Nilai Lebih Investasi), restoring proper visitor browsing flow.
+- **Key Changes Implemented**:
+  - **`index.html` Architecture**:
+    - Moved `#secBerandaUnitShowcase` from `#panelSitePlan` to `#panelBeranda` (positioned logically between Section 3 and Section 4).
+    - Bumped cache bust versions to `20261125e`.
+  - **`styles.css` Non-Card Mode**:
+    - `.cluster-castle-hero-card`: Removed white card background, outer borders, rounded corners, and drop shadows (`background: transparent !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important;`).
+    - Parent showcase `#secBerandaUnitShowcase` and all `.landing-section-card` on `#panelBeranda`: Stripped card borders and floating card shadows for a clean edge-to-edge layout.
+    - Preserved 12px rounded corners on the visual photo banner (`.castle-visual-banner`) and subtle light tint (`#f8faf8`) on the 6-item specifications grid for clean legibility without any outer card box.
+- **Verification via Chrome DevTools MCP**:
+  - Took screenshot of Beranda viewport (`media_0.png`): confirmed active tab is Beranda, cluster showcase is prominently featured without card wrappers, and no outer box shadows/borders exist.
+  - Verified computed styles on `.cluster-castle-hero-card`: `cardBg: rgba(0, 0, 0, 0)`, `cardBorder: 0px none`, `cardShadow: none`.
+  - Validated CSS brace symmetry (`2171:2171`) and JS syntax clean.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

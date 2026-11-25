@@ -17620,17 +17620,28 @@ body {
   }
 }
 
+/* Non-Card Mode for Products & Cluster Showcase on Beranda */
 .cluster-castle-hero-card {
   position: relative !important;
-  background: #ffffff !important;
-  border: 1px solid rgba(17, 51, 42, 0.1) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 4px 20px rgba(17, 51, 42, 0.06) !important;
-  padding: 16px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
   display: flex !important;
   flex-direction: column !important;
   gap: 12px !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#panelBeranda .landing-section-card,
+#panelBeranda .product-showcase-section,
+#panelBeranda .product-card-wrap,
+#secBerandaUnitShowcase,
+.landing-tab-panel#panelBeranda .cluster-showcase-display {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
 }
 
 .castle-visual-banner {

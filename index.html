@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261125d" />
+  <link rel="stylesheet" href="styles.css?v=20261125e" />
 </head>
 
 <body>
@@ -1759,7 +1759,171 @@
               </div>
             </div>
 
-            <!-- 4. LOKASI & RADIUS (LEAFLET INTERAKTIF & 17 POI) -->
+                        <!-- 4B. UNIT SHOWCASE PER CLUSTER (Preview Carousel & Link ke Halaman Unit) -->
+            <div class="landing-section-card" id="secBerandaUnitShowcase">
+              <div class="section-card-head">
+                <span class="section-tag-gold">PILIHAN UNIT PER CLUSTER</span>
+                <h2 class="section-card-title">Koleksi Hunian Japandi Modern</h2>
+                <p class="section-card-sub">30 unit hunian terkurasi dalam 3 karakter klaster: Nagoya, Tokyo, dan Osaka.
+                  Temukan yang paling selaras bagi keluarga.</p>
+              </div>
+
+              <!-- Cluster Selector Tabs -->
+              <div class="cluster-pill-tabs" id="berandaShowcaseClusterTabs">
+                <button type="button" class="cluster-pill-btn is-active" id="btnShowcaseNagoya"
+                  onclick="switchBerandaShowcaseCluster('nagoya', this)">
+                  <span>Nagoya (15 Unit)</span>
+                </button>
+                <button type="button" class="cluster-pill-btn" id="btnShowcaseTokyo"
+                  onclick="switchBerandaShowcaseCluster('tokyo', this)">
+                  <span>Tokyo (7 Unit)</span>
+                </button>
+                <button type="button" class="cluster-pill-btn" id="btnShowcaseOsaka"
+                  onclick="switchBerandaShowcaseCluster('osaka', this)">
+                  <span>Osaka (9 Unit)</span>
+                </button>
+              </div>
+
+              <!-- Cluster Showcase Box (Unified Cohesive Japandi Master Card) -->
+              <div class="cluster-showcase-display" id="clusterShowcaseDisplay">
+                <!-- Unified Master Card -->
+                <div class="cluster-castle-hero-card" id="showcaseHeroCard">
+                  <div class="castle-card-header">
+                    <div class="castle-title-row">
+                      <h3 class="castle-name" id="showcaseClusterName">Nagoya</h3>
+                      <span class="castle-gold-dot"></span>
+                    </div>
+                    <p class="castle-tagline" id="showcaseClusterTagline">Tipe compact dengan rooftop pribadi.</p>
+                  </div>
+
+                  <div class="castle-visual-banner" id="showcaseVisualBanner">
+                    <img src="assets/drive/gate.png" alt="Klaster Nagoya" class="castle-banner-img"
+                      id="showcaseBannerImg" />
+                    <div class="castle-banner-vignette"></div>
+                    <div class="castle-price-block">
+                      <span class="castle-price-lbl">HARGA MULAI</span>
+                      <strong class="castle-price-val" id="showcaseClusterPrice">Rp 498 Juta</strong>
+                    </div>
+                  </div>
+
+                  <!-- Balanced 6-Item Specifications Grid (3 cols x 2 rows) -->
+                  <div class="showcase-stats-grid">
+                    <div class="showcase-stat-item">
+                      <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                          stroke="currentColor" stroke-width="2">
+                          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg></span>
+                      <div class="stat-text-wrap">
+                        <strong id="showcaseStatAvail">14 Unit</strong>
+                        <span>TERSEDIA</span>
+                      </div>
+                    </div>
+                    <div class="showcase-stat-item">
+                      <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                          stroke="currentColor" stroke-width="2">
+                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                          <line x1="12" y1="3" x2="12" y2="21"></line>
+                        </svg></span>
+                      <div class="stat-text-wrap">
+                        <strong id="showcaseStatLb">60 / 80 m²</strong>
+                        <span>LB MULAI</span>
+                      </div>
+                    </div>
+                    <div class="showcase-stat-item">
+                      <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                          stroke="currentColor" stroke-width="2">
+                          <polygon points="3 20 8 4 21 4 16 20 3 20"></polygon>
+                        </svg></span>
+                      <div class="stat-text-wrap">
+                        <strong id="showcaseStatLt">63–99 m²</strong>
+                        <span>LT MULAI</span>
+                      </div>
+                    </div>
+                    <div class="showcase-stat-item">
+                      <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                          stroke="currentColor" stroke-width="2">
+                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                          <line x1="3" y1="12" x2="21" y2="12"></line>
+                          <line x1="12" y1="3" x2="12" y2="21"></line>
+                        </svg></span>
+                      <div class="stat-text-wrap">
+                        <strong id="showcaseStatBeds">3-4 KT</strong>
+                        <span>K. TIDUR</span>
+                      </div>
+                    </div>
+                    <div class="showcase-stat-item">
+                      <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                          stroke="currentColor" stroke-width="2">
+                          <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path>
+                          <path d="M2 12h20"></path>
+                          <path d="M7 12V7a3 3 0 0 1 6 0v5"></path>
+                        </svg></span>
+                      <div class="stat-text-wrap">
+                        <strong id="showcaseStatBaths">2-3 KM</strong>
+                        <span>K. MANDI</span>
+                      </div>
+                    </div>
+                    <div class="showcase-stat-item">
+                      <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                          stroke="currentColor" stroke-width="2">
+                          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg></span>
+                      <div class="stat-text-wrap">
+                        <strong id="showcaseStatFloors">2 Lantai</strong>
+                        <span id="showcaseStatLegal">SHM · AJB</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Unified Primary Action Button at Bottom of Card -->
+                  <button type="button" class="btn-castle-detail" onclick="switchLandingTab('Unit')">
+                    <span>Lihat Detail Klaster</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Cluster Unit Lots Carousel -->
+                <div class="cluster-showcase-right">
+                  <div class="showcase-carousel-header">
+                    <span class="carousel-cluster-badge">PILIHAN KAVLING TERSEDIA</span>
+                    <span class="carousel-swipe-hint">Geser untuk memilih kavling &rarr;</span>
+                  </div>
+                  <!-- Carousel Track Container with Left/Right Arrows -->
+                  <div class="showcase-carousel-wrapper">
+                    <button type="button" class="carousel-arrow-btn prev" onclick="scrollBerandaUnitsCarousel(-1)"
+                      aria-label="Sebelumnya">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+                    <div class="showcase-units-carousel" id="berandaUnitsCarousel">
+                      <!-- Rendered dynamically by switchBerandaShowcaseCluster -->
+                    </div>
+                    <button type="button" class="carousel-arrow-btn next" onclick="scrollBerandaUnitsCarousel(1)"
+                      aria-label="Berikutnya">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- "Lihat Selengkapnya" Bottom CTA Linking to Halaman Unit -->
+              <div class="showcase-cta-bar">
+                <button type="button" class="btn-primary-forest btn-block" onclick="switchLandingTab('Unit')">
+                  <span>Lihat Selengkapnya Katalog 30 Unit</span>
+                </button>
+              </div>
+            </div>
+
+<!-- 4. LOKASI & RADIUS (LEAFLET INTERAKTIF & 17 POI) -->
             <div class="landing-section-card" id="secLokasiRadius">
               <div class="section-card-head">
                 <span class="section-tag-gold">03 · RUANG PETA</span>
@@ -3175,169 +3339,7 @@
               </div>
             </div>
 
-            <!-- 4B. UNIT SHOWCASE PER CLUSTER (Preview Carousel & Link ke Halaman Unit) -->
-            <div class="landing-section-card" id="secBerandaUnitShowcase">
-              <div class="section-card-head">
-                <span class="section-tag-gold">PILIHAN UNIT PER CLUSTER</span>
-                <h2 class="section-card-title">Koleksi Hunian Japandi Modern</h2>
-                <p class="section-card-sub">30 unit hunian terkurasi dalam 3 karakter klaster: Nagoya, Tokyo, dan Osaka.
-                  Temukan yang paling selaras bagi keluarga.</p>
-              </div>
-
-              <!-- Cluster Selector Tabs -->
-              <div class="cluster-pill-tabs" id="berandaShowcaseClusterTabs">
-                <button type="button" class="cluster-pill-btn is-active" id="btnShowcaseNagoya"
-                  onclick="switchBerandaShowcaseCluster('nagoya', this)">
-                  <span>Nagoya (15 Unit)</span>
-                </button>
-                <button type="button" class="cluster-pill-btn" id="btnShowcaseTokyo"
-                  onclick="switchBerandaShowcaseCluster('tokyo', this)">
-                  <span>Tokyo (7 Unit)</span>
-                </button>
-                <button type="button" class="cluster-pill-btn" id="btnShowcaseOsaka"
-                  onclick="switchBerandaShowcaseCluster('osaka', this)">
-                  <span>Osaka (9 Unit)</span>
-                </button>
-              </div>
-
-              <!-- Cluster Showcase Box (Unified Cohesive Japandi Master Card) -->
-              <div class="cluster-showcase-display" id="clusterShowcaseDisplay">
-                <!-- Unified Master Card -->
-                <div class="cluster-castle-hero-card" id="showcaseHeroCard">
-                  <div class="castle-card-header">
-                    <div class="castle-title-row">
-                      <h3 class="castle-name" id="showcaseClusterName">Nagoya</h3>
-                      <span class="castle-gold-dot"></span>
-                    </div>
-                    <p class="castle-tagline" id="showcaseClusterTagline">Tipe compact dengan rooftop pribadi.</p>
-                  </div>
-
-                  <div class="castle-visual-banner" id="showcaseVisualBanner">
-                    <img src="assets/drive/gate.png" alt="Klaster Nagoya" class="castle-banner-img"
-                      id="showcaseBannerImg" />
-                    <div class="castle-banner-vignette"></div>
-                    <div class="castle-price-block">
-                      <span class="castle-price-lbl">HARGA MULAI</span>
-                      <strong class="castle-price-val" id="showcaseClusterPrice">Rp 498 Juta</strong>
-                    </div>
-                  </div>
-
-                  <!-- Balanced 6-Item Specifications Grid (3 cols x 2 rows) -->
-                  <div class="showcase-stats-grid">
-                    <div class="showcase-stat-item">
-                      <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-                          stroke="currentColor" stroke-width="2">
-                          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                          <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                        </svg></span>
-                      <div class="stat-text-wrap">
-                        <strong id="showcaseStatAvail">14 Unit</strong>
-                        <span>TERSEDIA</span>
-                      </div>
-                    </div>
-                    <div class="showcase-stat-item">
-                      <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-                          stroke="currentColor" stroke-width="2">
-                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                          <line x1="12" y1="3" x2="12" y2="21"></line>
-                        </svg></span>
-                      <div class="stat-text-wrap">
-                        <strong id="showcaseStatLb">60 / 80 m²</strong>
-                        <span>LB MULAI</span>
-                      </div>
-                    </div>
-                    <div class="showcase-stat-item">
-                      <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-                          stroke="currentColor" stroke-width="2">
-                          <polygon points="3 20 8 4 21 4 16 20 3 20"></polygon>
-                        </svg></span>
-                      <div class="stat-text-wrap">
-                        <strong id="showcaseStatLt">63–99 m²</strong>
-                        <span>LT MULAI</span>
-                      </div>
-                    </div>
-                    <div class="showcase-stat-item">
-                      <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-                          stroke="currentColor" stroke-width="2">
-                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                          <line x1="3" y1="12" x2="21" y2="12"></line>
-                          <line x1="12" y1="3" x2="12" y2="21"></line>
-                        </svg></span>
-                      <div class="stat-text-wrap">
-                        <strong id="showcaseStatBeds">3-4 KT</strong>
-                        <span>K. TIDUR</span>
-                      </div>
-                    </div>
-                    <div class="showcase-stat-item">
-                      <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-                          stroke="currentColor" stroke-width="2">
-                          <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path>
-                          <path d="M2 12h20"></path>
-                          <path d="M7 12V7a3 3 0 0 1 6 0v5"></path>
-                        </svg></span>
-                      <div class="stat-text-wrap">
-                        <strong id="showcaseStatBaths">2-3 KM</strong>
-                        <span>K. MANDI</span>
-                      </div>
-                    </div>
-                    <div class="showcase-stat-item">
-                      <span class="stat-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-                          stroke="currentColor" stroke-width="2">
-                          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
-                        </svg></span>
-                      <div class="stat-text-wrap">
-                        <strong id="showcaseStatFloors">2 Lantai</strong>
-                        <span id="showcaseStatLegal">SHM · AJB</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Unified Primary Action Button at Bottom of Card -->
-                  <button type="button" class="btn-castle-detail" onclick="switchLandingTab('Unit')">
-                    <span>Lihat Detail Klaster</span>
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.2">
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                  </button>
-                </div>
-
-                <!-- Cluster Unit Lots Carousel -->
-                <div class="cluster-showcase-right">
-                  <div class="showcase-carousel-header">
-                    <span class="carousel-cluster-badge">PILIHAN KAVLING TERSEDIA</span>
-                    <span class="carousel-swipe-hint">Geser untuk memilih kavling &rarr;</span>
-                  </div>
-                  <!-- Carousel Track Container with Left/Right Arrows -->
-                  <div class="showcase-carousel-wrapper">
-                    <button type="button" class="carousel-arrow-btn prev" onclick="scrollBerandaUnitsCarousel(-1)"
-                      aria-label="Sebelumnya">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <polyline points="15 18 9 12 15 6" />
-                      </svg>
-                    </button>
-                    <div class="showcase-units-carousel" id="berandaUnitsCarousel">
-                      <!-- Rendered dynamically by switchBerandaShowcaseCluster -->
-                    </div>
-                    <button type="button" class="carousel-arrow-btn next" onclick="scrollBerandaUnitsCarousel(1)"
-                      aria-label="Berikutnya">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <polyline points="9 18 15 12 9 6" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- "Lihat Selengkapnya" Bottom CTA Linking to Halaman Unit -->
-              <div class="showcase-cta-bar">
-                <button type="button" class="btn-primary-forest btn-block" onclick="switchLandingTab('Unit')">
-                  <span>Lihat Selengkapnya Katalog 30 Unit</span>
-                </button>
-              </div>
-            </div>
+            
 
 
             <div class="landing-section-card sync-masterplan-card" id="pageMasterPlan">
@@ -5309,7 +5311,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261125d"></script>
+  <script src="app.js?v=20261125e"></script>
 </body>
 
 </html>
