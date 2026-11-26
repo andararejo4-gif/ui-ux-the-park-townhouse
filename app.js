@@ -3056,7 +3056,7 @@ function setDetailGalleryIndex(idx) {
     heroImgEl.alt = currentImg.title;
   }
   if (counterEl) {
-    counterEl.textContent = `📷 ${currentDetailGalleryIndex + 1} / ${currentDetailGalleryImages.length}`;
+    counterEl.textContent = `${currentDetailGalleryIndex + 1} / ${currentDetailGalleryImages.length}`;
   }
 
   const strip = document.getElementById('detailGalleryThumbStrip');
@@ -5769,14 +5769,14 @@ const SURAT_THEMES = [
    BUILDING CONCEPT CATEGORIES & CLASSIFICATION CONTROLLER
    -------------------------------------------------------------------------- */
 const BUILDING_CONCEPT_CATEGORIES = {
-  all: { label: "Semua (99)", icon: "✨", desc: "Seluruh 99 Keunggulan resmi The Park Townhouse" },
-  arsitektur: { label: "Arsitektur & Fasad", icon: "🏛️", desc: "Konsep Japandi Modern, Atap Asimetris, dan Tata Ruang 2 Lantai" },
-  struktur: { label: "Struktur & Mutu", icon: "🧱", desc: "Fondasi Footplat, Mutu Beton K-225, Bata Merah & Homogeneous 60x60" },
-  utilitas: { label: "Fisika & Sanitasi", icon: "🌿", desc: "Kaca 5mm Cahaya Alami, Sirkulasi Udara, dan KM Basah & Kering" },
-  fasilitas: { label: "Clubhouse & Fasilitas", icon: "🏊‍♂️", desc: "Private Clubhouse, Infinity Pool, Gym, Mini Golf 9 Hole & Game 4K" },
-  keamanan: { label: "Smart Home & Aman", icon: "🛡️", desc: "Smart Door Lock, One-Gate System, Smartgate RFID & CCTV 4K" },
-  lokasi: { label: "Lokasi & Klaster", icon: "📍", desc: "Orientasi 2 Koridor Sukoharjo, Gelora Merdeka & Karakter 3 Klaster" },
-  legalitas: { label: "Legalitas & Garansi", icon: "📜", desc: "SHM Siap Balik Nama, Rekening Resmi PT & Garansi 100 Hari BAST" }
+  all: { label: "Semua (99)", desc: "Seluruh 99 Keunggulan resmi The Park Townhouse" },
+  arsitektur: { label: "Arsitektur & Fasad", desc: "Konsep Japandi Modern, Atap Asimetris, dan Tata Ruang 2 Lantai" },
+  struktur: { label: "Struktur & Mutu", desc: "Fondasi Footplat, Mutu Beton K-225, Bata Merah & Homogeneous 60x60" },
+  utilitas: { label: "Fisika & Sanitasi", desc: "Kaca 5mm Cahaya Alami, Sirkulasi Udara, dan KM Basah & Kering" },
+  fasilitas: { label: "Clubhouse & Fasilitas", desc: "Private Clubhouse, Infinity Pool, Gym, Mini Golf 9 Hole & Game 4K" },
+  keamanan: { label: "Smart Home & Aman", desc: "Smart Door Lock, One-Gate System, Smartgate RFID & CCTV 4K" },
+  lokasi: { label: "Lokasi & Klaster", desc: "Orientasi 2 Koridor Sukoharjo, Gelora Merdeka & Karakter 3 Klaster" },
+  legalitas: { label: "Legalitas & Garansi", desc: "SHM Siap Balik Nama, Rekening Resmi PT & Garansi 100 Hari BAST" }
 };
 
 let currentSuratConceptFilter = 'all';
@@ -6016,11 +6016,11 @@ function getUnitNearbyRadiusData(unit) {
     };
   }
 
-  // POI List with distances tailored to cluster
+  // POI List with distances tailored to cluster (Clean line SVGs per /unslop)
   const poiList = [
     {
       cat: 'internal',
-      icon: '🏊‍♂️',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2.5-2 5-2 7.5 0s5 2 7.5 0 5-2 5 0M2 17c2.5-2 5-2 7.5 0s5 2 7.5 0 5-2 5 0M12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>',
       name: 'Private Clubhouse & Infinity Pool',
       dist: clusterKey === 'nagoya' ? '35 m' : '648 m',
       time: clusterKey === 'nagoya' ? '30 dtk jalan kaki' : '2 mnt berkendara',
@@ -6028,7 +6028,7 @@ function getUnitNearbyRadiusData(unit) {
     },
     {
       cat: 'internal',
-      icon: '⛳',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16M12 2v20M12 4l7 4-7 4"/></svg>',
       name: 'Mini Golf 9-Hole & Game Station 4K',
       dist: clusterKey === 'nagoya' ? '40 m' : '650 m',
       time: clusterKey === 'nagoya' ? '45 dtk jalan kaki' : '2 mnt berkendara',
@@ -6036,7 +6036,7 @@ function getUnitNearbyRadiusData(unit) {
     },
     {
       cat: 'internal',
-      icon: '🛡️',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
       name: 'Smartgate RFID & Pos Keamanan 24 Jam',
       dist: '25 m',
       time: '20 dtk jalan kaki',
@@ -6044,7 +6044,7 @@ function getUnitNearbyRadiusData(unit) {
     },
     {
       cat: 'olahraga',
-      icon: '🎾',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20M2 12a10 10 0 0 1 20 0"/></svg>',
       name: 'Kompleks Gelora Merdeka (Tennis & Jogging)',
       dist: '100 m',
       time: '1 mnt jalan kaki',
@@ -6052,7 +6052,7 @@ function getUnitNearbyRadiusData(unit) {
     },
     {
       cat: 'kota',
-      icon: '🛣️',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19L8 5M20 19l-4-14M12 5v3M12 11v3M12 17v3"/></svg>',
       name: 'Koridor Jalan Jenderal Sudirman',
       dist: clusterKey === 'osaka' ? '25 m' : clusterKey === 'tokyo' ? '40 m' : '600 m',
       time: clusterKey === 'nagoya' ? '1.5 mnt berkendara' : '20 dtk jalan kaki',
@@ -6060,7 +6060,7 @@ function getUnitNearbyRadiusData(unit) {
     },
     {
       cat: 'edukasi',
-      icon: '🎓',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
       name: 'SMK Negeri 1 & SMA Negeri 3 Sukoharjo',
       dist: '350 m',
       time: '2 mnt jalan kaki / 1 mnt kendaraan',
@@ -6068,7 +6068,7 @@ function getUnitNearbyRadiusData(unit) {
     },
     {
       cat: 'kuliner',
-      icon: '🍗',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>',
       name: 'Sentra Kuliner Ayam Goreng Mbah Karto',
       dist: '800 m',
       time: '3 mnt berkendara',
@@ -6076,7 +6076,7 @@ function getUnitNearbyRadiusData(unit) {
     },
     {
       cat: 'belanja',
-      icon: '🛒',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>',
       name: 'Pasar Ir. Soekarno & Pusat Swalayan',
       dist: '1,2 km',
       time: '4 mnt berkendara',
@@ -6084,7 +6084,7 @@ function getUnitNearbyRadiusData(unit) {
     },
     {
       cat: 'medis',
-      icon: '🏥',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>',
       name: 'RSUD Ir. Soekarno & RS Indriati',
       dist: '1,8 km',
       time: '5 mnt berkendara',
@@ -6092,7 +6092,7 @@ function getUnitNearbyRadiusData(unit) {
     },
     {
       cat: 'publik',
-      icon: '🌳',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M12 6a5 5 0 1 0-5 5c0 2 1.5 3.5 3 4M12 6a5 5 0 1 1 5 5c0 2-1.5 3.5-3 4M8 19h8"/></svg>',
       name: 'Alun-Alun Satya Negara & Pemerintahan',
       dist: '2,0 km',
       time: '6 mnt berkendara',
@@ -6182,7 +6182,7 @@ function renderUnitDetailFullExtensions(unit) {
         </div>
 
         <div class="comp-position-highlight">
-          <div class="cph-icon">📍</div>
+          <div class="cph-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
           <div class="cph-body">
             <strong class="cph-title">${compData.positionTitle}</strong>
             <p class="cph-text">${compData.positionAdvantage}</p>
@@ -7466,7 +7466,7 @@ function triggerAppFeature(featureKey) {
     booking: 'Reservasi Kolam Renang & Main Hall Clubhouse dikonfirmasi untuk Minggu Pagi',
     billing: 'Tagihan IPL & Air Bersih bulan berjalan: LUNAS (Auto-debit Terjadwal)',
     report: 'Laporan kendala ke Estate Management diterima: Petugas teknisi segera merapat',
-    panic: '🚨 Sinyal Darurat terkirim ke Pos Keamanan Utama! Security sedang meluncur ke unit'
+    panic: '[Darurat] Sinyal terkirim ke Pos Keamanan Utama! Security sedang meluncur ke unit'
   };
 
   toast.textContent = messages[featureKey] || 'Fitur aktif';

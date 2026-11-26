@@ -5953,3 +5953,33 @@
     - Captured visual screenshots confirming pristine UI presentation on both Surat Cinta and Unit Detail.
     - Node syntax check passed with 0 errors; CSS brace balance confirmed (2488 / 2488); HTML div balance confirmed (1185 / 1185).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #227: Comprehensive Emoji Elimination Across All Pages per /unslop & Luxury UI Standards
+- **Context & Objective**:
+  - Per user request ("hapus semua emoji yang ada pada semua halaman menggunakan /unslop"):
+  - Systematically eliminate all decorative AI-slop emojis across all views and interactive modules.
+  - Replace them with clean text typography or bespoke line SVG icons inside muted, brand-aligned badges.
+- **Key Changes Implemented**:
+  - **Surat Cinta Concept Filter Pills (`index.html`, `app.js`)**:
+    - Stripped all emojis (`✨`, `🏛️`, `🧱`, `🌿`, `🏊‍♂️`, `🛡️`, `📍`, `📜`) from the category filter pills in `#suratConceptFilterBar`.
+    - Rendered clean, dignified architectural typography: `Semua (99)`, `Arsitektur & Fasad`, `Struktur & Material`, `Fisika & Sanitasi`, `Clubhouse & Fasilitas`, `Smart Home & Keamanan`, `Lokasi & Kawasan`, `Legalitas & Garansi`.
+    - Removed emoji icon definitions from `BUILDING_CONCEPT_CATEGORIES` in `app.js`.
+  - **Clubhouse Comfort Pillar Cards (`index.html`)**:
+    - Replaced `✦` with sharp 4-point star SVG and `🛡️` with clean security shield line SVG.
+  - **Unit Detail View Extensions (`app.js`, `styles.css`)**:
+    - Removed `📷` emoji from photo gallery counter (`${idx + 1} / ${total}`).
+    - Replaced all 10 POI category emojis (`🏊‍♂️`, `⛳`, `🛡️`, `🎾`, `🛣️`, `🎓`, `🍗`, `🛒`, `🏥`, `🌳`) with bespoke 18x18 SVG line icons (Pool, Mini Golf flag, Shield, Stadium tennis, Highway road, Graduation cap, Dining cup, Cart, Hospital cross, Park tree).
+    - Styled `.prc-icon` with dedicated 32x32px rounded icon container in soft Forest Green (`rgba(45, 106, 79, 0.08)`).
+    - Replaced `📍` in Comparative Advantage position highlight card with clean map-pin SVG inside a dedicated badge.
+    - Cleaned `panic` mock alert toast text in `app.js` (replaced `🚨` with `[Darurat]`).
+  - **Cache Busting (`index.html`)**:
+    - Updated cache query tags to `styles.css?v=20261126ag` and `app.js?v=20261126q`.
+- **Verification**:
+  - Python regex unicode audit across `index.html`, `app.js`, and `styles.css` confirmed 0 decorative emojis remain.
+  - Node syntax check passed with 0 errors (`node -c app.js`).
+  - CSS braces balanced (2490 / 2490); HTML divs balanced (1185 / 1185).
+  - Chrome DevTools MCP live verification with screenshot confirmation on Surat Cinta filter pills and Unit Detail view.
+- **Status**: Completed & Verified locally.

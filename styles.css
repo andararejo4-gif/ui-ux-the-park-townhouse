@@ -20280,7 +20280,18 @@ body,
 }
 
 .cph-icon {
-  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: rgba(45, 106, 79, 0.12);
+  color: #2d6a4f;
+  flex-shrink: 0;
+}
+.cph-icon svg {
+  display: block;
 }
 
 .cph-title {
@@ -20548,9 +20559,19 @@ body,
 }
 
 .prc-icon {
-  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(45, 106, 79, 0.08);
+  color: #2d6a4f;
   flex-shrink: 0;
   margin-top: 2px;
+}
+.prc-icon svg {
+  display: block;
 }
 
 .prc-body {
