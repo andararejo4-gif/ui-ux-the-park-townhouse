@@ -6260,3 +6260,32 @@
   - Captured viewport screenshot (`media_0.png`): confirmed badges, headings, 4 investment cards, and cluster preview cards sit with clean, comfortable margins and zero edge clipping.
   - Validated CSS brace symmetry (`2179:2179`) and JS syntax clean (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #201: Equalized Margins Across secLokasiRadius & All Subsequent Beranda Sections
+- **Context & Objective**:
+  - Per user request ("samakan marginnya" referencing the HTML snippet for `<div class="landing-section-card" id="secLokasiRadius">...</div>`):
+  - In `#panelBeranda`, `#secLokasiRadius` was missing its closing `</div>` tag after `.map-actions-row`, accidentally swallowing all subsequent sections (Media Sosial Resmi, Fasilitas Kawasan 6-Grid, Kalkulator KPR, Testimoni, FAQ, Final CTA Banner, and Estate Footer).
+  - This DOM nesting error caused double-padding (16px + 16px = 32px lateral offset) on all subsequent cards, while Section 4's `.cluster-showcase-display` also had redundant inner padding (`padding: 0 16px !important`).
+  - Objective: Properly isolate `#secLokasiRadius` into a top-level sibling, eliminate nested padding, and harmonize uniform 16px lateral margins across all sections on Beranda.
+- **Key Changes Implemented**:
+  - **`index.html` Structural DOM Hierarchy Fix**:
+    - Added closing `</div>` to `#secLokasiRadius` immediately following `.map-actions-row` (line 2047).
+    - Unnested Media Sosial Resmi, `#secFasilitasKawasan`, `#secKalkulatorKpr`, Testimoni, FAQ, CTA Banner, and Estate Footer so each is an independent, direct child of `#panelBeranda`.
+    - Bumped cache buster to `v=20261126f`.
+  - **`styles.css` Lateral Spacing Equalization**:
+    - `.cluster-showcase-display`: Changed `padding: 0 16px !important;` to `padding: 0 !important;` so that the castle card and kavling carousel align flush with the section's 16px padding line.
+    - `#panelBeranda .landing-cta-banner`: Enforced `margin: 20px 16px !important; width: calc(100% - 32px) !important; max-width: calc(100% - 32px) !important; box-sizing: border-box !important;`.
+    - `#panelBeranda .estate-footer-card`: Enforced `margin: 20px 16px 24px !important; width: calc(100% - 32px) !important; max-width: calc(100% - 32px) !important; box-sizing: border-box !important;`.
+- **Verification via Chrome DevTools MCP**:
+  - Validated DOM balance: `#panelBeranda` div tags perfectly balanced (`opens: 164 == closes: 164`).
+  - Evaluated computed bounding boxes across all 10 Beranda section modules on 440px viewport:
+    - Section 3 (Nilai Lebih): `tagLeft === 16px`, `firstMainRect: left 16px, right 424px, width 408px`.
+    - Section 4 (Pilihan Unit): `tagLeft === 16px`, `firstMainRect: left 16px, right 424px, width 408px`.
+    - Section 5 (`#secLokasiRadius`): `tagLeft === 16px`, `mapCard: left 16px, right 424px, width 408px`.
+    - Media Sosial, Fasilitas, Kalkulator, Testimoni, FAQ, CTA Banner, Footer: all consistently seated at `left: 16px, right: 424px, width 408px` (exact 16px symmetrical margins).
+  - Captured viewport screenshots (`media_0.png` across sections): visually verified flawless typographic, map, and card lateral alignment.
+  - Validated CSS brace symmetry (`2181:2181`) and JS syntax clean (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

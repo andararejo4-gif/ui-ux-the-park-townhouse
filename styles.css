@@ -17720,7 +17720,7 @@ body {
   display: flex !important;
   flex-direction: column !important;
   gap: 18px !important;
-  padding: 0 16px !important;
+  padding: 0 !important;
   margin: 0 !important;
   width: 100% !important;
 }
@@ -17730,9 +17730,23 @@ body {
     display: grid !important;
     grid-template-columns: 320px 1fr !important;
     gap: 22px !important;
-    padding: 0 16px !important;
+    padding: 0 !important;
     align-items: start !important;
   }
+}
+
+#panelBeranda .landing-cta-banner {
+  margin: 20px 16px !important;
+  width: calc(100% - 32px) !important;
+  max-width: calc(100% - 32px) !important;
+  box-sizing: border-box !important;
+}
+
+#panelBeranda .estate-footer-card {
+  margin: 20px 16px 24px !important;
+  width: calc(100% - 32px) !important;
+  max-width: calc(100% - 32px) !important;
+  box-sizing: border-box !important;
 }
 
 /* Non-Card Mode for Products & Cluster Showcase on Beranda */
