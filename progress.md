@@ -6351,3 +6351,23 @@
   - Executed automated dual-track test script: verified seamless track switching between `referral` and `sales`, validated dynamic DOM manipulation, and confirmed customized WhatsApp template generation for both tracks.
   - Validated HTML Div balance (`opens: 1074 == closes: 1074`), CSS brace symmetry (`2231 == 2231`), and clean JS syntax (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #204: Clarified & Solidified 16px Responsive Margins on Section 3 (Nilai Lebih Investasi)
+- **Context & Objective**:
+  - The user asked "kenapa ini ga da margin" referencing the previous screenshot of Section 3 ("Nilai Lebih Investasi - Mengapa The Park Townhouse?").
+  - Root Cause Analysis:
+    - In an earlier turn (commit `c90181b` for non-card mode on products), `#panelBeranda .landing-section-card` had accidentally received `padding: 0 !important; margin: 0 !important;` to remove card borders.
+    - This caused the section header, badge, and 4 investment cards to touch the extreme left screen edge (0px margin).
+    - Although fixed in Progress #200 via `padding: 24px 16px !important`, Section 3 lacked an explicit ID selector and relied solely on generic `.landing-section-card` cascading.
+- **Key Changes Implemented**:
+  - **`index.html` Explicit Section Identifier**:
+    - Assigned dedicated identifier: `<div class="landing-section-card" id="secNilaiLebihInvestasi">` in `index.html`.
+    - Bumped asset version to `v=20261126i`.
+  - **`styles.css` Bulletproof Padding Enforcement**:
+    - Bound `#secNilaiLebihInvestasi` directly to the `padding: 24px 16px !important; margin: 0 auto !important; width: 100% !important; box-sizing: border-box !important;` rule block.
+- **Verification**:
+  - Confirmed CSS brace symmetry `2231:2231`, HTML div balance `1074:1074`, and clean JS syntax.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
