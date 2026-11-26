@@ -659,7 +659,24 @@ function prepareOpeningStandby() {
   if (landingPage) landingPage.style.display = 'none';
 
   const bottomBar = document.getElementById('landingBottomBar');
-  if (bottomBar) bottomBar.style.display = 'none';
+  if (bottomBar) {
+    bottomBar.classList.remove('is-visible');
+    bottomBar.style.display = 'none';
+  }
+
+  const roomBottomBar = document.getElementById('roomBottomBar');
+  if (roomBottomBar) {
+    roomBottomBar.classList.add('is-hidden');
+  }
+
+  const rootShell = document.getElementById('phoneShell') || phoneShell;
+  if (rootShell) {
+    rootShell.classList.remove('has-landing-active');
+    rootShell.classList.remove('app-entered');
+  }
+
+  const bgParallax = document.getElementById('parallaxBgStage');
+  if (bgParallax) bgParallax.style.display = 'block';
 
   const appMain = document.getElementById('appMain');
   if (appMain) appMain.style.display = 'flex';
@@ -667,7 +684,6 @@ function prepareOpeningStandby() {
   const topHeader = document.querySelector('.top-header');
   if (topHeader) topHeader.style.display = 'flex';
 
-  phoneShell.classList.remove('app-entered');
   document.querySelectorAll('#room-1 .stagger-item').forEach((el) => {
     el.classList.remove('is-visible');
   });
@@ -795,6 +811,20 @@ function returnToWelcomePage() {
     bottomBar.classList.remove('is-visible');
     bottomBar.style.display = 'none';
   }
+
+  const rootShell = document.getElementById('phoneShell');
+  if (rootShell) {
+    rootShell.classList.remove('has-landing-active');
+    rootShell.classList.remove('app-entered');
+  }
+
+  const roomBottomBar = document.getElementById('roomBottomBar');
+  if (roomBottomBar) {
+    roomBottomBar.classList.add('is-hidden');
+  }
+
+  const bgParallax = document.getElementById('parallaxBgStage');
+  if (bgParallax) bgParallax.style.display = 'block';
 
   const mainTour = document.getElementById('appMain');
   if (mainTour) mainTour.style.display = 'flex';
