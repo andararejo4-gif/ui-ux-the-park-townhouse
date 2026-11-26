@@ -6334,3 +6334,29 @@
     - **Code Health**: HTML `<div>` (1168/1168) and `<section>` (14/14) balanced, CSS braces (2331/2331) balanced, `node -c app.js` passed with 0 errors.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
 
+
+
+---
+
+### [2026-11-26] Progress #222: Enlarge Dual Arch Frames & Tighten Overlap for Pintu Depan to Match Reference Design
+- **Context & Objective**:
+  - Per user request with reference screenshot (`media_1795676744275_ed5f5600.jpg`):
+    - Enlarge the frames and photos inside `#pintuDepanFrame` (`.hero-dual-arch-stage`) while keeping them fully responsive.
+    - Reposition `<img id="heroArchImg">` (`assets/drive/house.jpeg`) and `<img id="heroArchImgSecondary">` (`assets/drive/clubhouse.png`) closer together with a deep, overlapping diagonal composition matching the reference image.
+- **Key Changes Implemented**:
+  - **`styles.css` Dual Arch Geometry & Overlap Refinement**:
+    - Enlarged stage `.hero-dual-arch-stage` from `380px` to `max-width: clamp(330px, 94vw, 470px) !important; min-height: clamp(350px, 49dvh, 440px) !important; height: clamp(350px, 49dvh, 440px) !important; display: block !important;`.
+    - Enlarged `.arch-top-frame` to `top: 0 !important; left: clamp(4px, 2.5vw, 16px) !important; width: clamp(210px, 64vw, 290px) !important; height: clamp(260px, 37dvh, 340px) !important; border-radius: 140px 140px 32px 32px / 140px 140px 32px 32px !important; border: 3.5px solid #ffffff !important; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32), 0 2px 10px rgba(0, 0, 0, 0.18) !important; z-index: 2 !important;`.
+    - Enlarged `.arch-bottom-frame` to `bottom: 0 !important; right: clamp(4px, 2.5vw, 16px) !important; width: clamp(215px, 65vw, 295px) !important; height: clamp(260px, 37dvh, 340px) !important; border-radius: 36px 36px 140px 140px / 36px 36px 140px 140px !important; border: 3.5px solid #ffffff !important; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42), 0 4px 14px rgba(0, 0, 0, 0.22) !important; z-index: 4 !important;`.
+    - Optimized focal centers: `#heroArchImg { object-position: center 25% !important; }` and `#heroArchImgSecondary { object-position: center 35% !important; }`.
+  - **`index.html` Cache Buster**:
+    - Bumped stylesheet to `styles.css?v=20261126ac`.
+- **Verification via Chrome DevTools MCP**:
+  - Live computed dimensions and overlap verified:
+    - Stage: `width: 470px, height: 413.8px`.
+    - Top Frame: `width: 290px, height: 269.95px`.
+    - Bottom Frame: `width: 295px, height: 269.95px`.
+    - Overlap: `overlapX: 147px, overlapY: 126px` (tight interlocking arch composition).
+    - Screenshot captured and visually validated against `media_1795676744275_ed5f5600.jpg`.
+  - Code health verification: CSS braces 2333/2333 balanced, HTML elements balanced, `node -c app.js` passed with 0 errors.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
