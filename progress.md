@@ -6219,3 +6219,23 @@
   - Captured viewport screenshot (`media_0.png`): confirmed seamless, flush transition with zero awkward blank void.
   - Validated CSS brace symmetry (`2180:2180`) and JS syntax clean (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+---
+
+### [2026-11-26] Progress #199: Natural Cubic-Eased Ambient Lighting & Smooth Dissolve
+- **Context & Objective**:
+  - Per user request ("buat cahayanya lebih smooth" referencing screenshot `media_1795602489185_ed7146cf.png`):
+  - In the screenshot, an abrupt milky fog band cut across the photo banner, caused by double-stacked linear white gradients competing with each other.
+  - Objective: Deliver an ultra-smooth, photographic light falloff curve with zero harsh cutoff boundaries.
+- **Key Changes Implemented**:
+  - **`styles.css` Natural Optical Lighting Falloff**:
+    - Decoupled white feathering from `.top-photo-overlay-green`: Kept only soft horizontal text-legibility scrim (`rgba(8, 22, 15, 0.60)` to transparent) and top vignette, eliminating the secondary white vertical gradient.
+    - Re-engineered `.top-photo-viewport::after`: Implemented 10-stop cubic-eased natural light dissolution across the lower 48% (starting at a subtle 1.5% at stop 15%, 5% at 30%, 11% at 45%, 34% at 70%, up to solid white at 100%), eliminating Mach banding and visible cutoff lines.
+    - Softened `.top-photo-glow-radial`: Warm ambient amber-emerald glow with `blur(50px)` for natural golden-hour illumination on the architecture.
+  - **`index.html` Cache Busting**:
+    - Bumped asset version to `20261126d`.
+- **Verification via Chrome DevTools MCP**:
+  - Captured viewport screenshot (`media_0.png`): confirmed the photo dissolves with optical smoothness into the page with zero visible band or fog cutoff.
+  - Verified caption and gold typography legibility remains pristine.
+  - Validated CSS brace symmetry (`2180:2180`) and JS syntax clean (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
