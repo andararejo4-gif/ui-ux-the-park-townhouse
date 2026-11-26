@@ -6045,3 +6045,37 @@
   - Visual screenshot confirmed seamless transition from concept pills directly to the active theme showcase and points grid.
   - Node syntax check passed (0 errors); CSS braces balanced (2551 / 2551); HTML divs balanced (1193 / 1193); 0 decorative emojis.
 - **Status**: Completed & Verified locally.
+
+
+---
+
+### [2026-11-26] Progress #230: Unit Detail Rich Extensions & Welcome/Tour Reset Bugfix
+- **Context & Objectives**:
+  - Implement 4 rich extensions in Unit Detail (`unitDetailView`) per consumer specifications:
+    1. *Isi dari Surat Cinta Resmi*: Official quote, cluster character, and verified material specifications tied directly to the unit.
+    2. *Keunggulan Komparatif Kavling*: Comparative matrix comparing LT vs cluster average, LB, Row 10m boulevard accessibility, and legal SHM status.
+    3. *Site Plan & Posisi Unit*: Cluster masterplan visual with glowing, pulsating pin marker at exact coordinates (`pinX`, `pinY`), road width, and solar orientation.
+    4. *Ruang Peta Unit dengan Leaflet Circle 1–3*: Interactive Leaflet map with 3 concentric distance rings (Circle 1: 1 km, Circle 2: 2.5 km, Circle 3: 4.5 km), glowing unit center pin, connecting polyline beam to nearest facility (Clubhouse 35m / Sudirman 25m), interactive circle filter pills, and 12 clickable POI cards with click-to-flyTo.
+  - Fix Welcome Screen ("Pintu Utama") blank white screen regression by properly restoring opening door portal overlay and synchronizing stagger reveal animations in Ruang 1.
+- **Key Changes Implemented**:
+  - **Unit Detail Leaflet & Data Extensions (`app.js` & `index.html`)**:
+    - Created `getUnitDetailMapPois(unit)` returning 12 POIs with circle radii, categories, distances, and walking/driving durations.
+    - Built `initDetailUnitLeafletMap(unit)` mounting Leaflet on `#detailUnitLeafletMap` with Circle 1 (gold `#b48a3c`), Circle 2 (green `#2e7d32`), Circle 3 (dark green `#1d5138`), dashed polyline connecting beam, and interactive filter pills.
+    - Added `focusDetailUnitPoiOnMap(poiIdx)` and `filterDetailUnitMapCircle(circleVal)` for interactive map exploration.
+    - Connected `#detailSuratCintaSec`, `#detailClusterComparisonSec`, `#detailSitePlanSec`, and `#detailNearbyRadiusSec` inside `renderUnitDetailFullExtensions(unit)`.
+  - **Tour & Welcome Standby Bugfix (`app.js`)**:
+    - Fixed `prepareOpeningStandby()` to explicitly set `openingOverlay` styles (`opacity: 1`, `visibility: visible`, `pointerEvents: auto`, stage `'waiting'`) and hide top header / bottom bar while on the welcome opening overlay.
+    - Updated `finishOpening()` to re-add `app-entered` to `#phoneShell`, re-display `.top-header`, un-hide `#roomBottomBar`, and invoke `revealRoomStagger(1)` with all items becoming visible.
+    - Enhanced `returnToTourRoom1()` to cleanly hide `openingOverlay` and transition immediately to Room 1 with active stagger.
+  - **Styling Suite (`styles.css`)**:
+    - Added CSS rules for `.unit-detail-map-frame`, `.detail-unit-circle-filter-bar`, `.circle-pill-btn`, `.detail-unit-map-legend`, `.unit-map-center-pin`, `.unit-poi-map-pin`, and `.prc-circle-badge`.
+  - **Cache Busting (`index.html`)**:
+    - Bumped to `styles.css?v=20261126aj` and `app.js?v=20261126u`.
+- **Verification via Chrome DevTools MCP**:
+  - Evaluated on live page: `hasScSec: true`, `hasCompSec: true`, `hasSpSec: true`, `hasRadSec: true`, `hasLeafletInstance: true`, `leafletTiles: 6`.
+  - Captured screenshots visually confirming:
+    1. Leaflet Circle 1–3 radius map, legend, and 12 POI cards.
+    2. Keunggulan Komparatif matrix & Site Plan unit marker.
+    3. Welcome door portal overlay and Ruang 1 dual-arch visual presentation.
+  - Syntax and integrity checks: `node -c app.js` passed (0 errors); HTML divs balanced (1193 / 1193); CSS braces balanced (2614 / 2614); 0 decorative emojis.
+- **Status**: Completed & Verified locally.

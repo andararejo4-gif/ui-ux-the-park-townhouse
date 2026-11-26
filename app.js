@@ -631,6 +631,19 @@ function finishOpening() {
     }, 700);
   }
 
+  const rootShell = document.getElementById('phoneShell') || phoneShell;
+  if (rootShell) {
+    rootShell.classList.add('app-entered');
+  }
+
+  const topHeader = document.querySelector('.top-header');
+  if (topHeader) topHeader.style.display = 'flex';
+
+  const roomBottomBar = document.getElementById('roomBottomBar');
+  if (roomBottomBar) {
+    roomBottomBar.classList.remove('is-hidden');
+  }
+
   revealRoomStagger(1);
   startHeroSparks();
   updateRoomBottomBarUI(1);
@@ -693,9 +706,9 @@ function prepareOpeningStandby() {
 
   if (openingOverlay) {
     openingOverlay.style.display = 'flex';
-    openingOverlay.style.opacity = '';
-    openingOverlay.style.visibility = '';
-    openingOverlay.style.pointerEvents = '';
+    openingOverlay.style.opacity = '1';
+    openingOverlay.style.visibility = 'visible';
+    openingOverlay.style.pointerEvents = 'auto';
     openingOverlay.classList.remove('is-entering-room');
     openingOverlay.setAttribute('aria-hidden', 'false');
     openingOverlay.setAttribute('data-stage', 'waiting');
@@ -877,6 +890,8 @@ function returnToTourRoom1() {
   if (openingOverlay) {
     openingOverlay.classList.add('is-entering-room');
     openingOverlay.setAttribute('aria-hidden', 'true');
+    openingOverlay.style.display = 'none';
+    openingOverlay.style.visibility = 'hidden';
   }
 
   goToRoomImmediate(1);
@@ -6365,6 +6380,333 @@ function getUnitSitePlanData(unit) {
   };
 }
 
+let detailUnitLeafletMapInstance = null;
+let detailUnitCircleLayers = [];
+let detailUnitPoiMarkers = [];
+let detailUnitCurrentCircleFilter = 'all';
+
+function getUnitDetailMapPois(unit) {
+  const clusterKey = (unit && unit.cluster) || 'nagoya';
+
+  return [
+    {
+      cat: 'internal',
+      circle: 1,
+      shortName: 'Clubhouse',
+      name: 'The Park Clubhouse & Infinity Pool',
+      coords: [-7.6738, 110.8436],
+      dist: clusterKey === 'nagoya' ? '35 m' : '648 m',
+      time: clusterKey === 'nagoya' ? '30 dtk jalan kaki' : '2 mnt berkendara',
+      desc: 'Pusat kebugaran gym, private lounge, cafe & kolam renang'
+    },
+    {
+      cat: 'internal',
+      circle: 1,
+      shortName: 'Mini Golf',
+      name: 'Mini Golf 9-Hole & Game Station 4K',
+      coords: [-7.6740, 110.8440],
+      dist: clusterKey === 'nagoya' ? '40 m' : '650 m',
+      time: clusterKey === 'nagoya' ? '45 dtk jalan kaki' : '2 mnt berkendara',
+      desc: 'Rekreasi keluarga berpadu PlayStation 5 & Nintendo'
+    },
+    {
+      cat: 'internal',
+      circle: 1,
+      shortName: 'Smartgate',
+      name: 'Smartgate RFID & Pos Keamanan 24 Jam',
+      coords: [-7.6736, 110.8434],
+      dist: '25 m',
+      time: '20 dtk jalan kaki',
+      desc: 'Satu gerbang akses terkontrol dengan kamera CCTV 4K'
+    },
+    {
+      cat: 'olahraga',
+      circle: 1,
+      shortName: 'Gelora Merdeka',
+      name: 'Kompleks Gelora Merdeka (Tennis & Jogging)',
+      coords: [-7.6745, 110.8445],
+      dist: '100 m',
+      time: '1 mnt jalan kaki',
+      desc: '6 lapangan tenis, stadion sepak bola & lintasan atletik'
+    },
+    {
+      cat: 'kota',
+      circle: 1,
+      shortName: 'Jl. Sudirman',
+      name: 'Koridor Utama Jalan Jenderal Sudirman',
+      coords: [-7.6705, 110.8392],
+      dist: clusterKey === 'osaka' ? '25 m' : clusterKey === 'tokyo' ? '40 m' : '600 m',
+      time: clusterKey === 'nagoya' ? '1.5 mnt berkendara' : '20 dtk jalan kaki',
+      desc: 'Akses arteri utama Sukoharjo menghubungkan Solo Baru'
+    },
+    {
+      cat: 'edukasi',
+      circle: 1,
+      shortName: 'SMKN 1 / SMAN 3',
+      name: 'SMK Negeri 1 & SMA Negeri 3 Sukoharjo',
+      coords: [-7.6790, 110.8475],
+      dist: '350 m',
+      time: '2 mnt jalan kaki / 1 mnt kendaraan',
+      desc: 'Pusat pendidikan negeri unggulan koridor kota'
+    },
+    {
+      cat: 'kuliner',
+      circle: 1,
+      shortName: 'Ayam Mbah Karto',
+      name: 'Sentra Kuliner Ayam Goreng Mbah Karto',
+      coords: [-7.6780, 110.8410],
+      dist: '800 m',
+      time: '3 mnt berkendara',
+      desc: 'Destinasi kuliner legendaris kebanggaan Sukoharjo'
+    },
+    {
+      cat: 'belanja',
+      circle: 2,
+      shortName: 'Pasar Soekarno',
+      name: 'Pasar Ir. Soekarno & Swalayan',
+      coords: [-7.6795, 110.8440],
+      dist: '1,2 km',
+      time: '4 mnt berkendara',
+      desc: 'Pusat belanja harian komprehensif kebutuhan rumah tangga'
+    },
+    {
+      cat: 'medis',
+      circle: 2,
+      shortName: 'RSUD Soekarno',
+      name: 'RSUD Ir. Soekarno & RS Indriati',
+      coords: [-7.6855, 110.8410],
+      dist: '1,8 km',
+      time: '5 mnt berkendara',
+      desc: 'Fasilitas rujukan kesehatan pemerintah & swasta modern'
+    },
+    {
+      cat: 'publik',
+      circle: 2,
+      shortName: 'Alun-Alun',
+      name: 'Alun-Alun Satya Negara & Pemkab',
+      coords: [-7.6865, 110.8355],
+      dist: '2,0 km',
+      time: '6 mnt berkendara',
+      desc: 'Pusat pemerintahan kabupaten, perbankan & taman kota'
+    },
+    {
+      cat: 'belanja',
+      circle: 3,
+      shortName: 'The Park Mall',
+      name: 'The Park Mall Solo Baru & Pakuwon',
+      coords: [-7.6520, 110.8250],
+      dist: '4,5 km',
+      time: '8 mnt berkendara',
+      desc: 'Pusat gaya hidup, bioskop XXI, dan ritel premium Solo Raya'
+    },
+    {
+      cat: 'kota',
+      circle: 3,
+      shortName: 'Gerbang Tol',
+      name: 'Akses Pintu Tol Trans Jawa',
+      coords: [-7.6550, 110.8550],
+      dist: '4,2 km',
+      time: '7 mnt berkendara',
+      desc: 'Konektivitas tol bebas hambatan menuju Semarang dan Surabaya'
+    }
+  ];
+}
+
+function initDetailUnitLeafletMap(unit) {
+  if (typeof L === 'undefined') return;
+  const container = document.getElementById('detailUnitLeafletMap');
+  if (!container) return;
+
+  if (detailUnitLeafletMapInstance) {
+    try {
+      detailUnitLeafletMapInstance.remove();
+    } catch (_) { }
+    detailUnitLeafletMapInstance = null;
+  }
+
+  const clusterCoords = {
+    nagoya: [-7.6738726546957565, 110.84397833605674],
+    osaka: [-7.670296745443235, 110.83933117795694],
+    tokyo: [-7.670599344181913, 110.83923919943206]
+  };
+
+  const centerCoords = clusterCoords[unit.cluster] || clusterCoords.nagoya;
+
+  const map = L.map('detailUnitLeafletMap', {
+    center: centerCoords,
+    zoom: 14.6,
+    scrollWheelZoom: false,
+    zoomControl: true,
+    attributionControl: false
+  });
+
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19
+  }).addTo(map);
+
+  // Concentric Group Circles (Circle 1 - 3 radiating from this unit)
+  const circle3 = L.circle(centerCoords, {
+    radius: 4500,
+    color: '#1d5138',
+    weight: 2,
+    dashArray: '8, 6',
+    fillColor: '#80cbc4',
+    fillOpacity: 0.08
+  }).addTo(map).bindTooltip(`<b>Circle 3 · Radius Regional (4.5 km)</b><br>Sentra Solo Baru & Tol`, { direction: 'top' });
+
+  const circle2 = L.circle(centerCoords, {
+    radius: 2500,
+    color: '#2e7d32',
+    weight: 2,
+    fillColor: '#a5d6a7',
+    fillOpacity: 0.12
+  }).addTo(map).bindTooltip(`<b>Circle 2 · Radius Urban (2.5 km)</b><br>RSUD, Pendidikan & Kota`, { direction: 'top' });
+
+  const circle1 = L.circle(centerCoords, {
+    radius: 1000,
+    color: '#b48a3c',
+    weight: 2.2,
+    dashArray: '5, 5',
+    fillColor: '#dfb96d',
+    fillOpacity: 0.18
+  }).addTo(map).bindTooltip(`<b>Circle 1 · Radius Inti (1.0 km)</b><br>Akses Jalan Kaki dari Kavling ${unit.id}`, { direction: 'top' });
+
+  detailUnitCircleLayers = [circle3, circle2, circle1];
+
+  // Custom Center Home Pin for this Unit
+  const unitHomeIcon = L.divIcon({
+    className: '',
+    html: `
+      <div class="unit-map-center-pin">
+        <div class="umcp-pulse"></div>
+        <div class="umcp-badge">
+          <span class="umcp-dot"></span>
+          <span>Kavling ${unit.id}</span>
+        </div>
+      </div>
+    `,
+    iconSize: [110, 36],
+    iconAnchor: [55, 18]
+  });
+
+  const centerMarker = L.marker(centerCoords, { icon: unitHomeIcon, zIndexOffset: 2000 }).addTo(map);
+  centerMarker.bindPopup(`
+    <div class="unit-map-popup-card">
+      <span class="umpc-tag">UNIT TERPILIH · KLASTER ${unit.cluster.toUpperCase()}</span>
+      <strong class="umpc-title">Kavling ${unit.id} (${unit.type})</strong>
+      <p class="umpc-meta">Luas Bangunan ${unit.lb} m² · Luas Tanah ${unit.lt} m²</p>
+      <div class="umpc-status-row">
+        <span class="umpc-status" style="color:${unit.status === 'Tersedia' ? '#2d6a4f' : '#b91c1c'};">${unit.status}</span>
+        <span class="umpc-price">Rp ${unit.priceMillion} Juta</span>
+      </div>
+    </div>
+  `);
+
+  // Nearest Target Facility Marker & Connecting Polyline Beam
+  const nearestTargetCoords = (unit.cluster === 'nagoya')
+    ? [-7.6738, 110.8436] // Clubhouse
+    : (unit.cluster === 'osaka')
+      ? [-7.6705, 110.8392] // Koridor Sudirman
+      : [-7.6706, 110.8393]; // Tokyo Gate
+
+  L.polyline([centerCoords, nearestTargetCoords], {
+    color: '#dfb96d',
+    weight: 3.5,
+    dashArray: '6, 6',
+    opacity: 0.95
+  }).addTo(map);
+
+  // Add All POI Markers
+  detailUnitPoiMarkers = [];
+  const pois = getUnitDetailMapPois(unit);
+
+  pois.forEach((poi, pIdx) => {
+    const isNearest = (pIdx === 0);
+    const poiIcon = L.divIcon({
+      className: '',
+      html: `
+        <div class="unit-poi-map-pin c-circle-${poi.circle} ${isNearest ? 'is-nearest-pin' : ''}">
+          <span class="upmp-dot"></span>
+          <span class="upmp-label">${poi.shortName}</span>
+        </div>
+      `,
+      iconSize: [90, 24],
+      iconAnchor: [45, 12]
+    });
+
+    const marker = L.marker(poi.coords, { icon: poiIcon, zIndexOffset: isNearest ? 1500 : 500 }).addTo(map);
+    marker.bindPopup(`
+      <div class="unit-poi-detail-popup">
+        <div class="updp-header">
+          <span class="updp-cat">${poi.cat.toUpperCase()}</span>
+          <span class="updp-circle">CIRCLE ${poi.circle}</span>
+        </div>
+        <strong class="updp-title">${poi.name}</strong>
+        <div class="updp-stats">
+          <span class="updp-dist">Jarak: ${poi.dist}</span>
+          <span class="updp-time">Waktu: ${poi.time}</span>
+        </div>
+        <p class="updp-desc">${poi.desc}</p>
+      </div>
+    `);
+
+    detailUnitPoiMarkers.push({ marker, poi, index: pIdx });
+  });
+
+  detailUnitLeafletMapInstance = map;
+
+  setTimeout(() => {
+    if (detailUnitLeafletMapInstance) detailUnitLeafletMapInstance.invalidateSize();
+  }, 200);
+  setTimeout(() => {
+    if (detailUnitLeafletMapInstance) detailUnitLeafletMapInstance.invalidateSize();
+  }, 500);
+}
+
+function filterDetailUnitMapCircle(circleVal) {
+  detailUnitCurrentCircleFilter = circleVal;
+
+  document.querySelectorAll('#detailUnitCircleFilterBar .circle-pill-btn').forEach(btn => {
+    btn.classList.toggle('is-active', btn.getAttribute('data-circle') == circleVal);
+  });
+
+  if (!detailUnitLeafletMapInstance) return;
+
+  const clusterCoords = {
+    nagoya: [-7.6738726546957565, 110.84397833605674],
+    osaka: [-7.670296745443235, 110.83933117795694],
+    tokyo: [-7.670599344181913, 110.83923919943206]
+  };
+  const unit = currentDetailUnitObj || { cluster: 'nagoya' };
+  const center = clusterCoords[unit.cluster] || clusterCoords.nagoya;
+
+  if (circleVal === 'all') {
+    detailUnitLeafletMapInstance.flyTo(center, 14.6, { animate: true, duration: 0.7 });
+  } else if (circleVal == 1) {
+    detailUnitLeafletMapInstance.flyTo(center, 15.8, { animate: true, duration: 0.7 });
+  } else if (circleVal == 2) {
+    detailUnitLeafletMapInstance.flyTo(center, 14.5, { animate: true, duration: 0.7 });
+  } else if (circleVal == 3) {
+    detailUnitLeafletMapInstance.flyTo(center, 13.2, { animate: true, duration: 0.7 });
+  }
+}
+
+function focusDetailUnitPoiOnMap(poiIdx) {
+  const pois = getUnitDetailMapPois(currentDetailUnitObj);
+  const p = pois[poiIdx];
+  if (p && detailUnitLeafletMapInstance) {
+    detailUnitLeafletMapInstance.flyTo(p.coords, 16.5, { animate: true, duration: 0.8 });
+    const targetMarker = detailUnitPoiMarkers.find(m => m.index === poiIdx);
+    if (targetMarker) {
+      setTimeout(() => targetMarker.marker.openPopup(), 850);
+    }
+  }
+}
+
+function focusNearestFacilityOnMap() {
+  focusDetailUnitPoiOnMap(0);
+}
+
 function getUnitNearbyRadiusData(unit) {
   const clusterKey = unit.cluster || 'nagoya';
 
@@ -6624,20 +6966,27 @@ function renderUnitDetailFullExtensions(unit) {
     `;
   }
 
-  // 4. Radius POI & Fasilitas Terdekat (Ruang Peta Unit)
+  // 4. Radius POI & Fasilitas Terdekat (Ruang Peta Unit dengan Leaflet Circle 1 - 3)
   const radData = getUnitNearbyRadiusData(unit);
+  const mapPois = getUnitDetailMapPois(unit);
   const radContainer = document.getElementById('detailNearbyRadiusSec');
   if (radContainer) {
     radContainer.innerHTML = `
       <div class="detail-sec-head">
-        <span class="detail-sec-tag">RUANG PETA & RADIUS TERDEKAT</span>
-        <h3 class="detail-sec-title">Aksesibilitas & Jarak Tempuh dari Kavling</h3>
-        <p class="detail-sec-desc">Estimasi waktu tempuh dari posisi unit menuju fasilitas internal dan ekosistem Sukoharjo.</p>
+        <span class="detail-sec-tag">RUANG PETA & RADIUS KONSENTRIS LEAFLET</span>
+        <h3 class="detail-sec-title">Aksesibilitas & Jarak Tempuh Kavling ${unit.id}</h3>
+        <p class="detail-sec-desc">Peta interaktif Leaflet konsentris Circle 1–3 mengukur jarak tempuh riil dari posisi kavling Anda menuju fasilitas internal klaster dan landmark Sukoharjo.</p>
       </div>
 
-      <!-- Hero Nearest Highlight -->
+      <!-- Hero Nearest Highlight Card with Direct Map Focus -->
       <div class="unit-nearest-hero-card">
-        <div class="unh-tag">${radData.nearestHighlight.tag}</div>
+        <div class="unh-header-strip">
+          <span class="unh-tag">${radData.nearestHighlight.tag}</span>
+          <button type="button" class="btn-unh-focus-map" onclick="focusNearestFacilityOnMap()">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Fokus di Peta</span>
+          </button>
+        </div>
         <div class="unh-row">
           <div class="unh-left">
             <span class="unh-sub">Paling Dekat Dengan:</span>
@@ -6650,11 +6999,55 @@ function renderUnitDetailFullExtensions(unit) {
         </div>
       </div>
 
-      <!-- POI Distance Matrix -->
+      <!-- Interactive Leaflet Map Circle 1 - 3 -->
+      <div class="unit-detail-map-frame">
+        <div class="udm-header-bar">
+          <div class="udm-title-block">
+            <span class="udm-badge">PETA RADIUS INTERAKTIF LEAFLET</span>
+            <span class="udm-subtitle">Circle 1 (1 km) · Circle 2 (2.5 km) · Circle 3 (4.5 km)</span>
+          </div>
+        </div>
+
+        <!-- Circle Filter Pills -->
+        <div class="detail-unit-circle-filter-bar" id="detailUnitCircleFilterBar">
+          <button type="button" class="circle-pill-btn is-active" data-circle="all" onclick="filterDetailUnitMapCircle('all')">
+            <span>Semua Circle</span>
+          </button>
+          <button type="button" class="circle-pill-btn" data-circle="1" onclick="filterDetailUnitMapCircle(1)">
+            <span class="cpb-indicator circle-1"></span>
+            <span>Circle 1 (≤ 1.0 km)</span>
+          </button>
+          <button type="button" class="circle-pill-btn" data-circle="2" onclick="filterDetailUnitMapCircle(2)">
+            <span class="cpb-indicator circle-2"></span>
+            <span>Circle 2 (2.5 km)</span>
+          </button>
+          <button type="button" class="circle-pill-btn" data-circle="3" onclick="filterDetailUnitMapCircle(3)">
+            <span class="cpb-indicator circle-3"></span>
+            <span>Circle 3 (4.5 km)</span>
+          </button>
+        </div>
+
+        <div class="detail-unit-map-wrapper">
+          <div id="detailUnitLeafletMap" class="detail-unit-leaflet-map"></div>
+          <div class="detail-unit-map-legend">
+            <div class="duml-item"><span class="duml-dot gold"></span><span>Circle 1: Inti (1 km)</span></div>
+            <div class="duml-item"><span class="duml-dot green"></span><span>Circle 2: Urban (2.5 km)</span></div>
+            <div class="duml-item"><span class="duml-dot dark"></span><span>Circle 3: Regional (4.5 km)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POI Distance Matrix Grid (Click to focus on Map) -->
+      <div class="udm-poi-section-head">
+        <span class="upsh-title">12 TITIK FASILITAS TERHUBUNG DENGAN KAVLING ${unit.id}:</span>
+        <span class="upsh-hint">Klik kartu untuk menyorot lokasi pada peta di atas</span>
+      </div>
       <div class="unit-poi-radius-grid">
-        ${radData.poiList.map(poi => `
-          <div class="poi-radius-card">
-            <div class="prc-icon">${poi.icon}</div>
+        ${mapPois.map((poi, idx) => `
+          <div class="poi-radius-card" onclick="focusDetailUnitPoiOnMap(${idx})" title="Klik untuk melihat lokasi ${poi.name} pada peta" style="cursor: pointer;">
+            <div class="prc-icon">
+              <span class="prc-circle-badge c-${poi.circle}">C${poi.circle}</span>
+            </div>
             <div class="prc-body">
               <div class="prc-title-row">
                 <strong class="prc-title">${poi.name}</strong>
@@ -6664,6 +7057,7 @@ function renderUnitDetailFullExtensions(unit) {
               <div class="prc-time-tag">
                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span>${poi.time}</span>
+                <span class="prc-cat-pill">${poi.cat.toUpperCase()}</span>
               </div>
             </div>
           </div>
@@ -6677,6 +7071,11 @@ function renderUnitDetailFullExtensions(unit) {
         </button>
       </div>
     `;
+
+    // Initialize the Leaflet Map specifically for this unit
+    setTimeout(() => {
+      initDetailUnitLeafletMap(unit);
+    }, 100);
   }
 }
 
