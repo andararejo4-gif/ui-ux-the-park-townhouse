@@ -6026,3 +6026,22 @@
   - Screenshots captured confirming visual presentation.
   - Node syntax check passed (0 errors); CSS braces balanced (2551 / 2551); HTML divs balanced (1194 / 1194); 0 decorative emojis.
 - **Status**: Completed & Verified locally.
+
+
+---
+
+### [2026-11-26] Progress #229: Removal of Redundant Theme Nav Scroller in Surat Cinta
+- **Context & Objective**:
+  - Per user request: Remove `#themeNavScroller` (the horizontal 11 theme button chips carousel) from `index.html`.
+- **Key Changes Implemented**:
+  - **Surat Cinta Layout Streamlining (`index.html`)**:
+    - Removed `#themeNavScroller` with buttons `01. Dekat Kehidupan` through `11. Memilih Tenang`.
+    - Retained the primary concept classification filter bar `#suratConceptFilterBar` (`Semua (99)`, `Arsitektur & Fasad`, `Struktur & Material`, dll.) and `themeShowcaseBox` with dedicated pagination buttons ("Tema Sebelumnya" / "Tema Berikutnya").
+    - Confirmed existing safeguards in `app.js` (`if (scroller)`) handle the DOM absence cleanly without errors.
+  - **Cache Busting (`index.html`)**:
+    - Bumped script tag to `app.js?v=20261126s`.
+- **Verification**:
+  - Chrome DevTools MCP verification: `scrollerExists: false`, `filterBarExists: true`, `showcaseExists: true`.
+  - Visual screenshot confirmed seamless transition from concept pills directly to the active theme showcase and points grid.
+  - Node syntax check passed (0 errors); CSS braces balanced (2551 / 2551); HTML divs balanced (1193 / 1193); 0 decorative emojis.
+- **Status**: Completed & Verified locally.
