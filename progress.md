@@ -6044,3 +6044,28 @@
   - Validated HTML div balance (1114 open, 1114 close, 100% matched) and CSS brace symmetry (2261 open, 2261 close, 100% matched).
   - Node syntax compilation check passed (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #212: Soften Metrics Grid Borders and Internal Dividers
+- **Context & Objective**:
+  - Per user request ("buat agar garisnya tidak terlalu kelihatan") with attachment `media_1795664956298_4e828715.png` highlighting the horizontal outer border and cross dividing lines of the 4-cell key metrics card on Beranda:
+  - Subdue and soften all border outlines and internal cell dividers so they are whisper-quiet, minimal, and discreet rather than prominent dark lines.
+- **Key Changes Implemented**:
+  - **`styles.css` Border & Divider Softening**:
+    - Reduced `.beranda-metrics-grid` outer border from `1px solid rgba(17, 51, 42, 0.1)` to whisper-soft hairline `1px solid rgba(17, 51, 42, 0.035) !important`.
+    - Softened outer box-shadow to `0 2px 8px rgba(15, 36, 28, 0.02) !important`.
+    - Reduced internal cross divider borders (`#panelBeranda .b-metric-cell:nth-child(odd)` and `nth-child(-n+2)`) from `1px solid rgba(17, 51, 42, 0.08)` down to `1px solid rgba(17, 51, 42, 0.035)`.
+    - Ensured desktop media query (`min-width: 520px`) also uses consistent soft `rgba(17, 51, 42, 0.035)`.
+  - **`index.html` Cache Buster**:
+    - Bumped asset version to `styles.css?v=20261126r`.
+- **Verification via Chrome DevTools MCP**:
+  - Live computed styles confirmed:
+    - `gridBorder`: `0.8px solid rgba(17, 51, 42, 0.035)`
+    - `cells.borderRight`: `0.8px solid rgba(17, 51, 42, 0.035)`
+    - `cells.borderBottom`: `0.8px solid rgba(17, 51, 42, 0.035)`
+  - Contrast reduction >60%, rendering subtle, elegant, low-contrast dividers.
+  - Validated HTML div balance (1114 open, 1114 close) and CSS brace symmetry (2264 open, 2264 close).
+  - Node syntax check passed (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
