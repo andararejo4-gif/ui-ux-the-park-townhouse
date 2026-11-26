@@ -6129,3 +6129,27 @@
     - 4 distinct cells confirmed side-by-side with individual `10px` border-radius and `#ffffff` background.
     - Verified HTML tag balance (1114/1114) and CSS brace balance (2275/2275).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #215: Fix Infinite Call Stack Recursion on Fasilitas Tab Navigation
+- **Context & Objective**:
+  - Per user report ("mengapa jika memencet tombo; bottom bar ke fasilitas menjadi errror") with attachment `media_1795673198987_44b4fc07.png`:
+  - Investigate and eliminate the runtime error occurring upon clicking the "Fasilitas" button in the bottom navigation bar.
+- **Root Cause Identified**:
+  - In `app.js`, `switchLandingTab('Fasilitas')` (line 3945) triggered `closeFasilitasDetail()`.
+  - Inside `closeFasilitasDetail()` (line 4101), it recursively invoked `switchLandingTab('Fasilitas')`.
+  - This created a circular infinite recursion leading to `RangeError: Maximum call stack size exceeded`, halting JavaScript execution and leaving the UI stuck.
+- **Key Changes Implemented**:
+  - **`app.js` Recursion Elimination**:
+    - Removed `switchLandingTab('Fasilitas')` from `closeFasilitasDetail()`.
+    - `closeFasilitasDetail()` now purely resets DOM views (hides all `.fasilitas-subpage` elements, restores `#fasilitasMainHub` to `display: block`, ensures `#panelFasilitas` is visible, and scrolls smoothly to top).
+  - **`index.html` Cache Buster**:
+    - Bumped script version to `app.js?v=20261126j`.
+- **Verification via Chrome DevTools MCP**:
+  - Executed automated tab transition matrix (`Beranda`, `SuratCinta`, `SitePlan`, `Fasilitas`):
+    - All 4 tabs confirmed returning `{ ok: true, display: "flex" }` with 0 console errors.
+    - Subpage drilldown & return (`openFasilitasDetail('clubhouse')` -> `closeFasilitasDetail()`) verified fully operational.
+    - Node syntax validation passed (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

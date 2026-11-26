@@ -4098,14 +4098,17 @@ function openFasilitasDetail(slug) {
 }
 
 function closeFasilitasDetail() {
-  if (typeof switchLandingTab === 'function') {
-    switchLandingTab('Fasilitas');
-  }
   const mainHub = document.getElementById('fasilitasMainHub');
   const allSubpages = document.querySelectorAll('.fasilitas-subpage');
 
   allSubpages.forEach(sub => sub.style.setProperty('display', 'none', 'important'));
   if (mainHub) mainHub.style.setProperty('display', 'block', 'important');
+
+  const panelFasilitas = document.getElementById('panelFasilitas');
+  if (panelFasilitas && panelFasilitas.style.display === 'none') {
+    panelFasilitas.style.setProperty('display', 'flex', 'important');
+    panelFasilitas.classList.add('is-active');
+  }
 
   const scrollContainer = document.getElementById('landingScrollContent');
   if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
