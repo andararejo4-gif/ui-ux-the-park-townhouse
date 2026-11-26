@@ -6199,3 +6199,23 @@
   - Verified computed styles: `cs.scrollbarWidth === "none"`, `scrollTop: 400`, `scrollHeight: 5336`, scroll fully functional.
   - Validated CSS brace symmetry (`2178:2178`) and JS syntax clean (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+---
+
+### [2026-11-26] Progress #198: Eliminated Gap Between Hero Banner Caption and Metrics Grid
+- **Context & Objective**:
+  - Per user request ("hapus jaraknya" referencing screenshot `media_1795602458873_3210f133.png`):
+  - In the screenshot, an awkward 40px blank space and duplicate boundary lines separated the top hero photo banner caption ("Kawasan hunian eksklusif dua lantai diapit keteduhan alam dan kemudahan koridor Sukoharjo.") from the 4-cell metrics grid (`#berandaMetricsGrid`).
+  - Objective: Remove the empty gap completely so the photo banner content transitions flush and seamlessly into the metrics grid.
+- **Key Changes Implemented**:
+  - **`styles.css` Layout & Spacing Tightening**:
+    - `.beranda-hero-box`: Removed top padding (`padding: 0 16px 20px !important;` and `#panelBeranda .beranda-hero-box { padding: 0 0 clamp(16px, 3.5vw, 24px) 0 !important; }`).
+    - `#panelBeranda .beranda-metrics-grid, #berandaMetricsGrid`: Removed top margin (`margin: 0 !important; margin-top: 0 !important;`).
+    - `.beranda-top-hero-unit, .beranda-top-video-banner, .top-photo-viewport`: Ensured zero bottom margin and zero bottom border (`margin-bottom: 0 !important; border-bottom: none !important;`).
+  - **`index.html` Cache Busting**:
+    - Bumped asset version to `20261126c`.
+- **Verification via Chrome DevTools MCP**:
+  - Measured exact bounding box distance: `gapBannerToMetrics === 0px`, with comfortable 12px natural typographic breathing room from caption text to metrics hairline.
+  - Captured viewport screenshot (`media_0.png`): confirmed seamless, flush transition with zero awkward blank void.
+  - Validated CSS brace symmetry (`2180:2180`) and JS syntax clean (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
