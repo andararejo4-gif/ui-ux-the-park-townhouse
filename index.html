@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261126ae" />
+  <link rel="stylesheet" href="styles.css?v=20261126af" />
 </head>
 
 <body>
@@ -1592,7 +1592,8 @@
             </div>
           </div>
           <div class="landing-nav-actions">
-            <button class="global-share-btn" onclick="openGlobalShareModal('beranda')" type="button" title="Bagikan & Dapatkan Kode Referral" aria-label="Bagikan Halaman">
+            <button class="global-share-btn" onclick="openGlobalShareModal('beranda')" type="button"
+              title="Bagikan & Dapatkan Kode Referral" aria-label="Bagikan Halaman">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="18" cy="5" r="3" />
                 <circle cx="6" cy="12" r="3" />
@@ -2849,6 +2850,34 @@
                   </div>
                 </div>
 
+                <!-- ============================================================
+                     1. ISI DARI SURAT CINTA TERKAIT UNIT TERSEBUT
+                     ============================================================ -->
+                <div class="unit-detail-section-card" id="detailSuratCintaSec">
+                  <!-- Populated via renderUnitDetailFullExtensions() -->
+                </div>
+
+                <!-- ============================================================
+                     2. KEUNGGULAN KOMPARATIF VS UNIT LAIN DALAM SATU KLASTER
+                     ============================================================ -->
+                <div class="unit-detail-section-card" id="detailClusterComparisonSec">
+                  <!-- Populated via renderUnitDetailFullExtensions() -->
+                </div>
+
+                <!-- ============================================================
+                     3. SITE PLAN KAVLING & POSISI UNIT BERDASARKAN MASTERPLAN
+                     ============================================================ -->
+                <div class="unit-detail-section-card" id="detailSitePlanSec">
+                  <!-- Populated via renderUnitDetailFullExtensions() -->
+                </div>
+
+                <!-- ============================================================
+                     4. RADIUS FASILITAS TERDEKAT & ESTIMASI WAKTU TEMPUH (RUANG PETA)
+                     ============================================================ -->
+                <div class="unit-detail-section-card" id="detailNearbyRadiusSec">
+                  <!-- Populated via renderUnitDetailFullExtensions() -->
+                </div>
+
                 <!-- Hidden fallback for legacy price & code bindings -->
                 <div style="display: none;">
                   <span id="detailHeroPrice"></span>
@@ -3191,6 +3220,37 @@
             </div>
 
             <div class="surat-magazine-container">
+
+              <!-- KLASIFIKASI KONSEP & KEUNGGULAN BANGUNAN FILTER BAR -->
+              <div class="surat-concept-filter-wrap">
+                <span class="concept-filter-title">KLASIFIKASI KEUNGGULAN BANGUNAN (SURAT CINTA):</span>
+                <div class="surat-concept-filter-bar" id="suratConceptFilterBar">
+                  <button type="button" class="concept-filter-pill is-active" data-cat="all" onclick="switchSuratConceptCategory('all')">
+                    <span>✨ Semua (99)</span>
+                  </button>
+                  <button type="button" class="concept-filter-pill" data-cat="arsitektur" onclick="switchSuratConceptCategory('arsitektur')">
+                    <span>🏛️ Arsitektur &amp; Fasad</span>
+                  </button>
+                  <button type="button" class="concept-filter-pill" data-cat="struktur" onclick="switchSuratConceptCategory('struktur')">
+                    <span>🧱 Struktur &amp; Material</span>
+                  </button>
+                  <button type="button" class="concept-filter-pill" data-cat="utilitas" onclick="switchSuratConceptCategory('utilitas')">
+                    <span>🌿 Fisika &amp; Sanitasi</span>
+                  </button>
+                  <button type="button" class="concept-filter-pill" data-cat="fasilitas" onclick="switchSuratConceptCategory('fasilitas')">
+                    <span>🏊‍♂️ Clubhouse &amp; Fasilitas</span>
+                  </button>
+                  <button type="button" class="concept-filter-pill" data-cat="keamanan" onclick="switchSuratConceptCategory('keamanan')">
+                    <span>🛡️ Smart Home &amp; Keamanan</span>
+                  </button>
+                  <button type="button" class="concept-filter-pill" data-cat="lokasi" onclick="switchSuratConceptCategory('lokasi')">
+                    <span>📍 Lokasi &amp; Kawasan</span>
+                  </button>
+                  <button type="button" class="concept-filter-pill" data-cat="legalitas" onclick="switchSuratConceptCategory('legalitas')">
+                    <span>📜 Legalitas &amp; Garansi</span>
+                  </button>
+                </div>
+              </div>
 
               <!-- THEME CHIPS CAROUSEL -->
               <div class="theme-nav-scroller" id="themeNavScroller">
@@ -6079,7 +6139,8 @@
       <!-- ================================================================
            HALAMAN / DRAWER UNIT TERSIMPAN (SAVED UNITS)
            ================================================================ -->
-      <div class="saved-units-modal-backdrop" id="savedUnitsModal" onclick="closeSavedUnitsModal(event)" style="display: none;">
+      <div class="saved-units-modal-backdrop" id="savedUnitsModal" onclick="closeSavedUnitsModal(event)"
+        style="display: none;">
         <div class="saved-units-drawer" onclick="event.stopPropagation()">
           <div class="saved-drawer-header">
             <div class="saved-drawer-title-wrap">
@@ -6091,7 +6152,8 @@
               </div>
               <h3 class="saved-drawer-title">Unit Tersimpan (<span id="savedUnitsHeaderCount">0</span>)</h3>
             </div>
-            <button class="saved-drawer-close" onclick="closeSavedUnitsModal()" type="button" aria-label="Tutup Halaman Simpan">✕</button>
+            <button class="saved-drawer-close" onclick="closeSavedUnitsModal()" type="button"
+              aria-label="Tutup Halaman Simpan">✕</button>
           </div>
           <div class="saved-drawer-body" id="savedUnitsListContainer">
             <!-- Populated dynamically via app.js -->
@@ -6102,14 +6164,16 @@
       <!-- ================================================================
            MODAL SHARE & KODE REFERRAL (GLOBAL ACROSS ALL PAGES)
            ================================================================ -->
-      <div class="global-share-modal-backdrop" id="globalShareModal" onclick="closeGlobalShareModal(event)" style="display: none;">
+      <div class="global-share-modal-backdrop" id="globalShareModal" onclick="closeGlobalShareModal(event)"
+        style="display: none;">
         <div class="global-share-sheet" onclick="event.stopPropagation()">
           <div class="share-sheet-header">
             <div class="share-header-left">
               <span class="share-eyebrow">PROGRAM REFERRAL RESMI</span>
               <h3 class="share-sheet-title">Bagikan &amp; Dapatkan Referral</h3>
             </div>
-            <button class="share-close-btn" onclick="closeGlobalShareModal()" type="button" aria-label="Tutup">✕</button>
+            <button class="share-close-btn" onclick="closeGlobalShareModal()" type="button"
+              aria-label="Tutup">✕</button>
           </div>
           <div class="share-sheet-body">
             <!-- Referral Code Box -->
@@ -6121,14 +6185,16 @@
                   Salin Kode
                 </button>
               </div>
-              <p class="share-ref-desc">Setiap rekomendasi yang bertransaksi berhak atas reward apresiasi referral resmi The Park Townhouse.</p>
+              <p class="share-ref-desc">Setiap rekomendasi yang bertransaksi berhak atas reward apresiasi referral resmi
+                The Park Townhouse.</p>
             </div>
 
             <!-- Share Link Box -->
             <div class="share-link-box">
               <span class="share-link-label">TAUTAN HALAMAN INI</span>
               <div class="share-link-row">
-                <input type="text" class="share-link-input" id="sharePageLinkInput" readonly value="https://theparktownhouse.com/?ref=TPT-REF-8821" />
+                <input type="text" class="share-link-input" id="sharePageLinkInput" readonly
+                  value="https://theparktownhouse.com/?ref=TPT-REF-8821" />
                 <button class="share-copy-link-btn" id="copyShareLinkBtn" onclick="copySharePageLink()" type="button">
                   Salin
                 </button>
@@ -6139,14 +6205,18 @@
             <div class="share-actions-grid">
               <button class="btn-share-wa" onclick="shareViaWhatsApp()" type="button">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/>
+                  <path
+                    d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
                 </svg>
                 <span>Bagikan ke WhatsApp</span>
               </button>
               <button class="btn-share-native" onclick="shareViaNativeAPI()" type="button">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
                 </svg>
                 <span>Bagikan Lainnya</span>
               </button>
@@ -6172,7 +6242,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261126o"></script>
+  <script src="app.js?v=20261126p"></script>
 </body>
 
 </html>

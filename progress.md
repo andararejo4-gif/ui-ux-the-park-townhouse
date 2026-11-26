@@ -5924,84 +5924,32 @@
 
 ---
 
-### [2026-11-26] Progress #223: Fix Pintu Utama (Welcome Door Opening) Blank Screen and State Synchronization
+### [2026-11-26] Progress #226: Implement Building Concept Classification for Surat Cinta 99 Keunggulan & Rich Unit Detail Extensions
 - **Context & Objective**:
-  - Per user question and screenshot (`media_1795676437011_0d6f2476.png`):
-    - Identify why clicking "Pintu Utama (Welcome)" caused a blank white screen with only the header and room 1 bottom bar ("Mulai perjalanan pulang"), whereas "Mulai Ulang Tour Rumah" rendered Ruang 1–7 properly without error.
-    - Resolve the state collision and synchronize the door opening sequence.
-- **Root Cause Identified**:
-  - **CSS Rule Overlap**: `#phoneShell` retained class `.has-landing-active` when navigating via `returnToWelcomePage()`. CSS rule `#phoneShell.has-landing-active #openingOverlay, #phoneShell.has-landing-active #appMain` forced both `#openingOverlay` and `#appMain` to `display: none !important`.
-  - **Incomplete Element Visibility Reset**: `prepareOpeningStandby()` set `#room-1 .stagger-item` to remove `.is-visible` (`opacity: 0`), while `updateRoomBottomBarUI(1)` from `goToRoomImmediate(1)` displayed `#roomBottomBar` because `isOpeningVisible` evaluated to `false`.
-  - **Result**: The middle area was completely blank white (all content hidden or `opacity: 0`), while `#roomBottomBar` rendered orphaned at the bottom.
-  - In contrast, `returnToTourRoom1()` removed `.has-landing-active`, added `.app-entered`, bypassed the overlay with `.is-entering-room`, and called `revealRoomStagger(1)`, which rendered Ruang 1 immediately.
+  - Per user request with official PDF reference (`d:\Andara\Surat_Cinta_99_Keunggulan_The_Park_Townhouse_Sukoharjo_Konsumen.pdf`):
+    1. Reclassify the 99 Keunggulan in Surat Cinta by Building Concepts / Architectural Merits and upgrade the Surat Cinta page.
+    2. Enhance the Unit Detail View (`unitDetailView`) with:
+       - Official excerpt from Surat Cinta tailored specifically to the unit.
+       - Sibling unit comparative advantage matrix (differentiating units within the same cluster).
+       - Interactive site plan card showing exact plot position with pulsating pin marker, facing direction, and road width.
+       - "Ruang Peta Unit" showing the nearest facility/landmark (highlighted with exact distance & walking time) plus comprehensive distance matrix for 10 key POIs.
 - **Key Changes Implemented**:
-  - **`app.js` (`prepareOpeningStandby` & `returnToWelcomePage`)**:
-    - Removed `has-landing-active` and `app-entered` from `#phoneShell`.
-    - Explicitly hid `#roomBottomBar` (`classList.add('is-hidden')`) while `#openingOverlay` is in standby/waiting mode.
-    - Restored `#parallaxBgStage` to `display: block` and `#appMain` to `display: flex`.
-    - Bumped script cache buster in `index.html` to `app.js?v=20261126m`.
+  - **Surat Cinta Verbatim Realignment & Concept Classification (`app.js`, `index.html`, `styles.css`)**:
+    - Realigned all 11 themes and 99 points in `SURAT_THEMES` with the exact official PDF text verbatim.
+    - Added `BUILDING_CONCEPT_CATEGORIES`: Arsitektur & Fasad, Struktur & Mutu Material, Fisika & Sanitasi, Clubhouse & Fasilitas, Smart Home & Keamanan, Lokasi & Koridor Kota, Legalitas & Garansi.
+    - Added interactive horizontal pill bar `#suratConceptFilterBar` in `panelSuratCinta`.
+    - Added `switchSuratConceptCategory(catKey)` allowing dynamic filtering or exploration of the 99 keunggulan by building concept.
+  - **Unit Detail 4 Luxury Extensions (`app.js`, `index.html`, `styles.css`)**:
+    - Added `#detailSuratCintaSec`: Displays official PDF quote, cluster character, Gold/Diamond tier specs, and official material tags (Beton K-225, Bata Merah, HT 60x60, Kaca 5mm, KM Basah & Kering, Smart Door Lock).
+    - Added `#detailClusterComparisonSec`: Intelligent comparison matrix evaluating Luas Tanah (+% vs cluster avg), Luas Bangunan, Posisi (Avenue Boulevard Row 10m vs Hook vs Inner), and specific differentiator checklist.
+    - Added `#detailSitePlanSec`: Cluster site plan viewer with glowing animated pin marker `📍 Kavling [ID]`, building orientation (Hadap Selatan/Utara), and front road width.
+    - Added `#detailNearbyRadiusSec`: Displays hero nearest facility highlight (e.g. Nagoya A.02 = Clubhouse & Pool 35m / 30 detik jalan kaki; Osaka = Koridor Sudirman 25m) and 10 detailed POI cards with category icons, meters, and walking/driving minutes.
+    - Updated `openUnitDetail` to invoke `renderUnitDetailFullExtensions(unit)`.
+  - **Asset Cache Busting (`index.html`)**:
+    - Bumped to `styles.css?v=20261126af` and `app.js?v=20261126p`.
 - **Verification via Chrome DevTools MCP**:
-  - Tested navigation to `Pintu Utama (Welcome)`:
-    - `shellClasses: "phone-shell"`, `openingDisplay: "flex"`, `openingStage: "waiting"`, `roomBottomBarDisplay: "none"`.
-    - Verified visual rendering of gold arched entrance door with floating embers.
-  - Tested opening trigger (`startDoorOpeningSequence`):
-    - Double doors swing open, transition to Ruang 1 executes cleanly.
-    - `appMainDisplay: "flex"`, `room1Active: true`, `roomBottomBarDisplay: "flex"`, `allStaggerVisible: true`.
-    - Screenshot captured and validated: zero white screens, flawless transition into Ruang 1.
-  - Node syntax check passed with 0 errors.
-- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
-
-
----
-
-### [2026-11-26] Progress #224: Implement Saved Units Drawer, Global Share with Referral Code, and Unit Boulevard/Bathroom Specifications
-- **Context & Objective**:
-  - Address 5 user requests:
-    1. Remove background container from hero photo caption on Beranda while keeping text sharply readable.
-    2. Completely delete legacy `<header class="top-header" style="display: none;">...</header>` from `index.html`.
-    3. Create dedicated "Halaman Simpan" (Saved Units Drawer `#savedUnitsModal`) displaying saved units connected to the navbar bookmark icon `#landingBookmarkBtn`.
-    4. Implement Global Share & Referral feature across every page header with referral code (`TPT-REF-8821`), 1-click code copying, WhatsApp share, and deep-link copying.
-    5. Add specifications for wet & dry bathrooms (`KM Basah & Kering`) and boulevard access (`Akses Boulevard Row 10m`) to all units.
-- **Key Changes Implemented**:
-  - **Hero Caption Styling (`styles.css`)**:
-    - Removed background capsule, border, box-shadow, and backdrop-filter from `.top-video-info-bar`.
-    - Styled `.top-video-caption` with `#ffffff` and triple-layered `text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 2px 8px rgba(0,0,0,0.8), 0 0 14px rgba(7,18,14,0.7) !important`, giving crisp, natural legibility without any artificial box background.
-  - **DOM Cleanup & Modals (`index.html`)**:
-    - Removed orphaned `<header class="top-header">` element.
-    - Added clean share buttons (`.global-share-btn`) across headers: Beranda (`#landingNavbar`), Surat Cinta (`#suratNavbarHeader`), Site Plan (`#siteplanNavbarHeader`), Fasilitas (`#fasilitasSubpageHeader`), Mitra (`#mitraSubpageHeader`), and Unit Detail (`#unitDetailFloatingHeader`).
-    - Added `#savedUnitsModal` (Saved Units Drawer) with counter badge, unit spec chips, price, and actions (Detail, WA, Hapus).
-    - Added `#globalShareModal` with referral card, code copy, WA share, and link copy.
-    - Updated unit detail specifications with "KM Basah & Kering" and "Akses Boulevard Row 10m".
-  - **Logic & Inventory Expansion (`app.js`)**:
-    - Added bookmarking system: `getSavedUnits()`, `isUnitSaved()`, `toggleSaveUnit()`, `updateSavedUnitsBadge()`, `openSavedUnitsModal()`, `closeSavedUnitsModal()`, and `renderSavedUnitsDrawer()`.
-    - Added referral & share system: `getUserReferralCode()`, `openGlobalShareModal()`, `closeGlobalShareModal()`, `copyReferralCode()`, `copySharePageLink()`, and `shareViaWhatsApp()`.
-    - Updated unit inventory card renderers (`renderCatalogGrid`) and unit detail to include `KM (Basah/Kering)` and `Boulevard` tags.
-- **Verification via Chrome DevTools MCP**:
-  - `shareDisplay: "flex"`, `savedDisplay: "flex"`, `savedCardsCount: 2`, `referralCode: "TPT-REF-8821"`.
-  - `hasBoulevard: true`, `hasKmBasahKering: true`.
-  - Captured visual screenshots confirming pristine UI presentation.
-  - Node syntax check passed with 0 errors.
-- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
-
-
----
-
-### [2026-11-26] Progress #225: Permanently Decommission Legacy Top Header (.top-header) Across All Pages After Simpan Konfigurasi
-- **Context & Objective**:
-  - Per user request ("hapus navbar ini untuk setiap page setekah simpan konfigurasi" referencing `media_1795682451236_4394a35b.png`), ensure the legacy story tour header (`.top-header`, containing `.brand-lockup`, `#replayOpeningBtn`, and `#openCardsModalBtn` / `cards-pill`) is permanently removed and cannot appear on any page after configuration is saved.
-- **Key Changes Implemented**:
-  - **CSS Decommissioning (`styles.css`)**:
-    - Replaced `.top-header` display rules with strict suppression: `display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; border: none !important;` covering `.top-header`, `#replayOpeningBtn`, `#openCardsModalBtn`, and `.cards-pill`.
-    - Removed `.top-header` from sticky navbar rules and flex rules.
-  - **JavaScript State Cleanup (`app.js`)**:
-    - Replaced all legacy display invocations (`topHeader.style.display = 'flex'`) across `prepareOpeningStandby`, `returnToWelcomePage`, `returnToTourRoom1`, and `reopenStoryTour` with explicit `display = 'none'` suppression.
-  - **Cache Busting (`index.html`)**:
-    - Bumped assets to `styles.css?v=20261126ae` and `app.js?v=20261126o`.
-- **Verification via Chrome DevTools MCP**:
-  - Evaluated every page after configuration save (`Beranda`, `SuratCinta`, `SitePlan`, `Fasilitas`, `Unit`, `Mitra`):
-    - `hasTopHeader: false` across all pages.
-    - `hasReplayBtn: false` across all pages.
-    - `hasCardsPill: false` across all pages.
-    - `visibleOldNavbarCount: 0` across all pages.
-  - Node syntax check passed with 0 errors; CSS brace balance confirmed (2405 / 2405); HTML div balance confirmed (1179 / 1179).
+    - `suratDisplay: "flex"`, `conceptPillsCount: 8`, `allThemesCount: 11`.
+    - `detailDisplay: "flex"`, `hasScExcerpt: true`, `hasSitePlanPin: true`, `hasNearbyRadius: true`.
+    - Captured visual screenshots confirming pristine UI presentation on both Surat Cinta and Unit Detail.
+    - Node syntax check passed with 0 errors; CSS brace balance confirmed (2488 / 2488); HTML div balance confirmed (1185 / 1185).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).

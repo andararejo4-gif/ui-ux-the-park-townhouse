@@ -3343,6 +3343,7 @@ function openUnitDetail(clusterKey, unitId) {
 
   // Populate Recommendations
   renderUnitDetailRecommendations(unit);
+  renderUnitDetailFullExtensions(unit);
 
   // Sync and Recalculate Payment Calculator
   const calcUnitSelect = document.getElementById('detailCalcUnitSelect');
@@ -5146,193 +5147,1163 @@ function handleRoom3Enter() {
    -------------------------------------------------------------------------- */
 const SURAT_THEMES = [
   {
-    range: '01–09',
-    title: 'Dekat dengan Kehidupan',
-    quote: 'Dari gerbang rumah, akses menuju pusat kota, ruang terbuka hijau, dan layanan penting hanya berjarak beberapa menit berkendara santai.',
-    img: 'assets/drive/alun-alun.jpg',
-    points: [
-      { num: '01', head: 'Jantung Kabupaten Sukoharjo', desc: 'Akses langsung ke pusat pemerintahan dan niaga tanpa kehilangan kedamaian hunian privat.' },
-      { num: '02', head: 'Menit dari Alun-Alun Satya Negara', desc: 'Ruang hijau terbuka, jogging track teduh, dan denyut aktivitas warga tepat di dekat rumah.' },
-      { num: '03', head: 'Koridor Jenderal Sudirman', desc: 'Akses jalan utama yang menghubungkan kawasan Sukoharjo dan Solo Baru secara langsung tanpa hambatan.' },
-      { num: '04', head: 'Kawasan Gelora Merdeka', desc: 'Sarana olahraga terbuka untuk akhir pekan yang aktif dan menyehatkan bersama keluarga tercinta.' },
-      { num: '05', head: 'Layanan Kesehatan RSUD Sukoharjo', desc: 'Ketenangan pikiran keluarga dengan jarak rumah sakit rujukan pemerintah terdekat.' },
-      { num: '06', head: 'RS Indriati Solo Baru', desc: 'Pilihan layanan medis lanjutan dan fasilitas spesialis bedah bertaraf modern.' },
-      { num: '07', head: 'Ragam Pilihan Sekolah Unggulan', desc: 'Dari tingkat dasar hingga menengah dalam radius aman dan nyaman bagi anak.' },
-      { num: '08', head: 'Sentra Kuliner Legendaris Sukoharjo', desc: 'Soto Sewu, Bebek Goreng H. Slamet, hingga Mbah Karto Tembel di sekitar kawasan.' },
-      { num: '09', head: 'Nilai Kawasan Terus Tumbuh', desc: 'Sukoharjo sebagai penyangga utama Solo Raya dengan akselerasi pertumbuhan ekonomi tinggi.' }
+    "id": "tema-01",
+    "range": "01–09",
+    "title": "Dekat dengan kehidupan",
+    "category": "lokasi",
+    "categoryLabel": "Lokasi & Koridor Kota",
+    "quote": "Waktu yang berharga sering ditemukan di antara perjalanan yang tidak perlu terlalu jauh.",
+    "img": "assets/drive/alun-alun.jpg",
+    "points": [
+      {
+        "num": "01",
+        "head": "Alamat di pusat aktivitas Sukoharjo",
+        "desc": "Berada di Jombor, Bendosari, The Park Townhouse menempatkan Anda dekat dengan lingkungan kota yang telah memiliki kegiatan sehari-harinya sendiri. Pendidikan, olahraga, perdagangan, dan layanan publik menjadi bagian dari konteks hunian—membantu Anda membayangkan kehidupan di luar batas rumah."
+      },
+      {
+        "num": "02",
+        "head": "Dua koridor untuk ritme yang berbeda",
+        "desc": "Nagoya berada di Jalan Tentara Pelajar, sementara Osaka dan Tokyo terhubung dengan koridor Jalan Jenderal Sudirman. Dua orientasi lokasi ini memberi Anda kesempatan memilih lingkungan yang sesuai dengan arah perjalanan, kebiasaan keluarga, dan kebutuhan mobilitas sehari-hari."
+      },
+      {
+        "num": "03",
+        "head": "Ruang untuk kebiasaan jogging",
+        "desc": "Lintasan atletik dan area jogging Gelora Merdeka menjadi pilihan bagi Anda yang menikmati awal hari dengan bergerak. Kedekatan dengan lingkungan olahraga dapat membantu menjadikan jalan pagi atau lari ringan sebagai kebiasaan, bukan kegiatan yang selalu memerlukan perjalanan khusus."
+      },
+      {
+        "num": "04",
+        "head": "Pilihan aktivitas bagi pencinta tenis",
+        "desc": "Enam lapangan tenis di kompleks Gelora Merdeka melengkapi ekosistem olahraga sekitar hunian. Bagi yang telah memiliki hobi ini, ada lingkungan untuk tetap aktif; bagi yang ingin mencoba, ada kesempatan mengenal kegiatan baru bersama pasangan, teman, atau komunitas."
+      },
+      {
+        "num": "05",
+        "head": "Stadion sebagai bagian suasana kota",
+        "desc": "Lapangan sepak bola dan tribun Gelora Merdeka menghadirkan sisi lain dari lingkungan Sukoharjo: ruang kegiatan, pertandingan, dan pertemuan warga. Anda berada dekat dengan tempat yang memberi kehidupan pada kawasan, sekaligus memperluas pilihan aktivitas di luar rumah."
+      },
+      {
+        "num": "06",
+        "head": "Pilihan sekolah di koridor kota",
+        "desc": "SMK Negeri 1 dan SMA Negeri 3 Sukoharjo menjadi bagian dari lingkungan pendidikan di koridor Jenderal Sudirman. Kehadiran pilihan sekolah di kawasan kota memudahkan keluarga menyusun pertimbangan pendidikan dan perjalanan harian sesuai kebutuhan serta ketentuan penerimaan yang berlaku."
+      },
+      {
+        "num": "07",
+        "head": "Belanja harian memiliki banyak pilihan",
+        "desc": "Pasar Ir. Soekarno dan swalayan di kawasan Sukoharjo memberi alternatif untuk kebutuhan dapur maupun rumah tangga. Kenyamanan sebuah hunian juga terasa dari urusan sederhana seperti memilih bahan makan malam, membeli kebutuhan mingguan, atau melengkapi keperluan rumah."
+      },
+      {
+        "num": "08",
+        "head": "Dekat dengan ekosistem layanan kota",
+        "desc": "Area pemerintahan dan layanan perbankan di pusat Sukoharjo menjadi bagian dari keseharian sekitar hunian. Bagi keluarga maupun pelaku usaha, konteks lokasi ini relevan untuk mengatur urusan administrasi, transaksi rutin, serta kegiatan yang berkaitan dengan layanan kota."
+      },
+      {
+        "num": "09",
+        "head": "Kuliner lokal yang menghidupkan pertemuan",
+        "desc": "Lingkungan Jombor–Sudirman memiliki pilihan kuliner, termasuk kawasan Ayam Goreng Mbah Karto. Ada kesempatan menikmati makan bersama tanpa harus selalu merencanakan acara besar—sekadar mengajak orang tua, menjamu kerabat, atau memberi jeda dari rutinitas memasak di rumah."
+      }
     ]
   },
   {
-    range: '10–18',
-    title: 'Pilihan yang Terasa Pribadi',
-    quote: 'Setiap keluarga memiliki ritme harian yang khas. Karena itu Nagoya, Osaka, dan Tokyo dihadirkan dengan karakter dan atmosfer lingkungan berbeda.',
-    img: 'assets/drive/siteplan-nagoya.jpg',
-    points: [
-      { num: '10', head: 'Tiga Karakter Klaster Berbeda', desc: 'Nagoya, Osaka, dan Tokyo dirancang dengan keunikan atmosfer dan skala lingkungan tersendiri.' },
-      { num: '11', head: 'Nagoya: Dekat Clubhouse', desc: 'Cocok untuk keluarga dinamis yang menyukai akses instan ke kolam renang dan ruang komunal.' },
-      { num: '12', head: 'Osaka: Karakter Koridor Aktif', desc: 'Konektivitas prima untuk Anda yang menyukai efisiensi waktu dan ritme mobilitas tinggi.' },
-      { num: '13', head: 'Tokyo: Enclave Privat 7 Unit', desc: 'Skala lingkungan mikro yang intim, tenang, dan minim lalu-lalang kendaraan.' },
-      { num: '14', head: 'Skala Kawasan yang Manusiawi', desc: 'Total 30 unit menjaga kehangatan hubungan bertetangga tanpa pernah terasa sesak.' },
-      { num: '15', head: 'Proporsi Kavling Lapang', desc: 'Lebar muka ideal dengan kedalaman tanah proporsional untuk sirkulasi udara dan cahaya alami.' },
-      { num: '16', head: 'Opsi Hook dan Standar', desc: 'Pilihan posisi sudut dengan dua muka pencahayaan alami optimal serta halaman samping.' },
-      { num: '17', head: 'Orientasi Bangunan Terhitung', desc: 'Tata letak dihitung cermat untuk meminimalkan radiasi terik matahari siang hari.' },
-      { num: '18', head: 'Ketersediaan Unit Terbatas', desc: 'Jumlah unit terukur menjamin privasi, ketenangan, dan eksklusivitas komunitas penghuni.' }
+    "id": "tema-02",
+    "range": "10–18",
+    "title": "Pilihan yang terasa pribadi",
+    "category": "lokasi",
+    "categoryLabel": "Karakter Klaster & Pilihan Unit",
+    "quote": "Rumah yang tepat tidak selalu sama bagi setiap orang.",
+    "img": "assets/drive/siteplan-nagoya.jpg",
+    "points": [
+      {
+        "num": "10",
+        "head": "Karakter hunian boutique",
+        "desc": "The Park Townhouse hadir dengan skala hunian boutique dalam tiga cluster: Nagoya, Osaka, dan Tokyo. Alih-alih menempatkan semua keluarga dalam satu suasana yang sama, pilihan ini memberi ruang bagi perbedaan prioritas—akses utama, kedekatan fasilitas, atau lingkungan berskala lebih kecil."
+      },
+      {
+        "num": "11",
+        "head": "Nagoya, dekat pusat fasilitas bersama",
+        "desc": "Nagoya menjadi lokasi clubhouse dan kolam renang, dengan empat belas unit pada daftar penawaran. Karakter ini menarik bagi Anda yang ingin menempatkan kegiatan bersama sebagai bagian penting dari pilihan rumah, dari olahraga hingga waktu bersantai setelah aktivitas harian."
+      },
+      {
+        "num": "12",
+        "head": "Osaka, mengikuti denyut koridor utama",
+        "desc": "Dengan sembilan unit pada daftar penawaran, Osaka menawarkan karakter hunian di koridor Jenderal Sudirman. Pilihan ini dapat dipertimbangkan oleh keluarga aktif maupun pelaku usaha yang menginginkan hubungan yang dekat dengan jalan utama dan kegiatan kota di sekitarnya."
+      },
+      {
+        "num": "13",
+        "head": "Tokyo, lingkungan yang lebih intim",
+        "desc": "Tujuh unit pada daftar penawaran memberi Tokyo karakter enclave berskala kecil. Bagi Anda yang menyukai lingkungan bertetangga yang lebih personal, cluster ini menawarkan pilihan berbeda: jumlah rumah yang lebih sedikit, dengan identitas hunian yang tetap menjadi bagian dari The Park Townhouse."
+      },
+      {
+        "num": "14",
+        "head": "Pilihan tanah 63 m² dengan bangunan 75 m²",
+        "desc": "Nagoya B.02, B.03, dan B.04 memadukan tanah 63 m² dengan luas bangunan 75 m². Kombinasi ini menjadi pilihan masuk untuk mengenal konsep The Park Townhouse melalui rumah dua lantai, tanpa harus langsung memilih kavling yang lebih besar."
+      },
+      {
+        "num": "15",
+        "head": "Tanah 88 m², dua pilihan luas bangunan",
+        "desc": "Pada deret Nagoya A.02–A.09, luas tanah 88 m² dipadukan dengan pilihan bangunan 70 atau 95 m². Anda dapat membandingkan kebutuhan ruang dan anggaran dalam kelompok ukuran tanah yang sama, kemudian memilih denah yang paling relevan."
+      },
+      {
+        "num": "16",
+        "head": "Big lot 110 m² di Osaka",
+        "desc": "Osaka A.08 dan A.09 sama-sama memiliki luas tanah 110 m², dengan bangunan masing-masing 80 dan 110 m². Dua kombinasi ini memungkinkan pertimbangan yang lebih pribadi antara kebutuhan bangunan, ruang luar pada denah, dan alokasi anggaran keluarga."
+      },
+      {
+        "num": "17",
+        "head": "Tanah 125 m² pada Tokyo B.07",
+        "desc": "Tokyo B.07 memadukan tanah 125 m² dengan bangunan 95 m², menjadi pilihan tanah terluas pada daftar penawaran. Bagi Anda yang memberi perhatian pada ukuran kavling, unit ini menghadirkan alternatif yang patut dikenali melalui denah dan kunjungan lokasi."
+      },
+      {
+        "num": "18",
+        "head": "Bangunan 110 m² di Nagoya",
+        "desc": "Nagoya B.06 dan B.07 memiliki luas bangunan 110 m² di atas tanah 99 m². Pilihan ini relevan bagi keluarga yang menempatkan kebutuhan ruang bangunan sebagai prioritas, sambil tetap mempertimbangkan susunan kamar, area kendaraan, dan fungsi harian rumah."
+      }
     ]
   },
   {
-    range: '19–27',
-    title: 'Ruang untuk Hidup Sepenuhnya',
-    quote: 'Rumah yang baik memberikan ruang bernapas bagi setiap anggota keluarga untuk berkumpul hangat sekaligus beristirahat tenang.',
-    img: 'assets/drive/dalam-6.png',
-    points: [
-      { num: '19', head: 'Desain Dua Lantai Efisien', desc: 'Pemisahan jelas antara area komunal keluarga di lantai bawah dan area istirahat privat di lantai atas.' },
-      { num: '20', head: 'Tipe Gold (LB 60–75 m²)', desc: '3 kamar tidur, 2 kamar mandi, garasi dalam tertutup, tata ruang efisien untuk keluarga muda.' },
-      { num: '21', head: 'Tipe Diamond (LB 80–110 m²)', desc: '4 kamar tidur, 3 kamar mandi, garasi ganda + carport ekstra lapang untuk keluarga berkembang.' },
-      { num: '22', head: 'Konsep Open-Plan Fleksibel', desc: 'Ruang tamu, ruang makan, dan dapur menyatu tanpa sekat kaku yang membatasi interaksi.' },
-      { num: '23', head: 'Kamar Mandi di Setiap Lantai', desc: 'Kepraktisan bagi seluruh penghuni dan tamu tanpa repot harus naik-turun tangga di malam hari.' },
-      { num: '24', head: 'Area Dapur Ergonomis', desc: 'Bukaan ventilasi langsung ke taman belakang, menjaga sirkulasi udara tetap segar bebas lembap.' },
-      { num: '25', head: 'Taman Belakang Privat', desc: 'Ruang terbuka hijau di dalam rumah untuk relaksasi sore hari dan area jemur terlindung.' },
-      { num: '26', head: 'Void Tangga & Skylight', desc: 'Bukaan vertikal menyalurkan cahaya alami ke pusat hunian hingga hemat pencahayaan siang.' },
-      { num: '27', head: 'Sudut Kerja / Belajar WFH', desc: 'Ruang khusus untuk produktivitas kerja jarak jauh dan konsentrasi belajar anak tanpa gangguan.' }
+    "id": "tema-03",
+    "range": "19–27",
+    "title": "Ruang untuk hidup sepenuhnya",
+    "category": "arsitektur",
+    "categoryLabel": "Tata Ruang & Konsep Hunian",
+    "quote": "Ada ruang untuk bersama, ada ruang untuk menjadi diri sendiri.",
+    "img": "assets/drive/dalam-6.png",
+    "points": [
+      {
+        "num": "19",
+        "head": "Pilihan luas bangunan 60–110 m²",
+        "desc": "Luas bangunan tersedia dalam pilihan 60, 70, 75, 80, 95, dan 110 m² menurut unit. Rentang ini membantu Anda mencari titik temu antara kebutuhan ruang, anggaran, dan cara merawat rumah—karena luas yang tepat adalah yang dapat Anda gunakan dengan baik."
+      },
+      {
+        "num": "20",
+        "head": "Dua lantai untuk membagi ritme",
+        "desc": "Rumah dua lantai memberi kesempatan membagi aktivitas dalam susunan yang lebih terarah. Kegiatan menerima tamu, beristirahat, dan menjalani rutinitas keluarga dapat menempati bagiannya masing-masing, sehingga rumah tidak harus terasa sebagai satu ruang dengan terlalu banyak peran."
+      },
+      {
+        "num": "21",
+        "head": "Gold dengan tiga kamar tidur",
+        "desc": "Tiga kamar tidur pada pilihan desain Gold memberi tempat bagi kebutuhan keluarga yang beragam. Kamar untuk orang tua, anak, atau penggunaan lain dapat ditentukan sesuai tahap kehidupan Anda, tanpa harus menjadikan seluruh kegiatan pribadi berpusat pada satu ruangan."
+      },
+      {
+        "num": "22",
+        "head": "Gold dengan dua kamar mandi",
+        "desc": "Dua kamar mandi pada pilihan Gold membantu membagi kebutuhan ketika anggota keluarga bersiap pada waktu yang hampir bersamaan. Ini adalah kelengkapan yang terasa dalam keseharian: saat pagi dimulai, ketika ada kerabat menginap, atau setelah pulang dari aktivitas di luar."
+      },
+      {
+        "num": "23",
+        "head": "Diamond dengan empat kamar tidur",
+        "desc": "Empat kamar tidur pada pilihan desain Diamond menyediakan lebih banyak kemungkinan. Anda dapat mempertimbangkan kamar keluarga, kamar tamu, atau ruang kerja sesuai kebutuhan, dengan pembagian fungsi yang membuat rumah lebih siap mengikuti perubahan komposisi dan kegiatan keluarga."
+      },
+      {
+        "num": "24",
+        "head": "Diamond dengan tiga kamar mandi",
+        "desc": "Tiga kamar mandi pada pilihan Diamond melengkapi kapasitas kamarnya. Kebutuhan bersama dan kebutuhan pribadi mendapat pembagian yang lebih leluasa, terutama ketika rumah dihuni keluarga besar atau digunakan untuk menerima kerabat yang tinggal beberapa hari."
+      },
+      {
+        "num": "25",
+        "head": "Ruang tamu untuk menyambut dengan hangat",
+        "desc": "Gold dan Diamond sama-sama memiliki fungsi ruang tamu. Ada tempat untuk menyambut orang lain, berbincang, dan menikmati kebersamaan, sambil menjaga agar ruang istirahat tetap memiliki perannya sendiri. Kehangatan rumah dimulai dari kesediaannya menerima, bukan dari banyaknya dekorasi."
+      },
+      {
+        "num": "26",
+        "head": "Dapur sebagai bagian hidup sehari-hari",
+        "desc": "Fungsi dapur hadir pada kedua pilihan desain, memberi tempat bagi kegiatan yang membuat rumah terasa akrab. Menyiapkan sarapan, meracik minuman, atau memasak hidangan sederhana dapat menjadi bagian dari rutinitas keluarga, dengan susunan peralatan mengikuti denah rumah pilihan Anda."
+      },
+      {
+        "num": "27",
+        "head": "Kesempatan menyesuaikan kebutuhan ruang",
+        "desc": "Kebutuhan setiap keluarga tidak selalu sama. Pilihan penyesuaian denah dapat dikonsultasikan agar fungsi ruang lebih dekat dengan cara Anda tinggal, dengan mempertimbangkan struktur, ketentuan kawasan, biaya, dan kesepakatan teknis sebelum menjadi bagian dari rumah yang dipesan."
+      }
     ]
   },
   {
-    range: '28–36',
-    title: 'Nyaman Sejak Tiba di Rumah',
-    quote: 'Dari pintu gerbang hingga ke dalam garasi tertutup, setiap detail jalan, taman, dan teras dirancang meluruhkan lelah.',
-    img: 'assets/drive/house.jpeg',
-    points: [
-      { num: '28', head: 'Garasi Dalam Terintegrasi', desc: 'Kendaraan terlindung dari cuaca tropis dengan akses langsung ke dalam ruang hunian utama.' },
-      { num: '29', head: 'Carport Berkanopi Modern', desc: 'Kapasitas parkir 1–2 mobil tambahan tanpa mengganggu kelancaran jalan kawasan.' },
-      { num: '30', head: 'Fasad Japandi Bersahaja', desc: 'Kombinasi kayu terawat, plester aci bertekstur, dan batu alam andesit berkarakter abadi.' },
-      { num: '31', head: 'Lebar Jalan ROW 7–8 Meter', desc: 'Akses dua mobil berpapasan leluasa dengan radius putar kendaraan yang lapang.' },
-      { num: '32', head: 'Paving Block Mutu K-300', desc: 'Permukaan jalan berpori rapi dengan daya serap air tinggi untuk mencegah genangan air hujan.' },
-      { num: '33', head: 'Pohon Peneduh Tabebuya', desc: 'Bunga bermekaran lembut menghiasi pedestrian dan memberi keteduhan alami di setiap sudut jalan.' },
-      { num: '34', head: 'Drainase Bawah Tanah Tertutup', desc: 'Saluran air tertutup rapi, higienis, bebas bau tak sedap dan tidak menjadi sarang nyamuk.' },
-      { num: '35', head: 'Penerangan Jalan LED Otomatis', desc: 'Sensor cahaya otomatis memastikan jalan klaster terang merata dan aman saat malam tiba.' },
-      { num: '36', head: 'Pedestrian Ramah Anak & Lansia', desc: 'Jalur pejalan kaki tanpa undakan curam, aman untuk kereta bayi maupun orang tua tercinta.' }
+    "id": "tema-04",
+    "range": "28–36",
+    "title": "Nyaman sejak tiba di rumah",
+    "category": "arsitektur",
+    "categoryLabel": "Arsitektur & Fasad Japandi",
+    "quote": "Ada perbedaan antara sampai di sebuah alamat dan merasa telah pulang.",
+    "img": "assets/drive/house.jpeg",
+    "points": [
+      {
+        "num": "28",
+        "head": "Garasi dalam yang menyatu dengan rumah",
+        "desc": "Kendaraan utama mendapat tempat di dalam bangunan, bukan seluruhnya berada di ruang terbuka. Garasi yang terintegrasi memberi perlindungan lebih dari paparan panas dan hujan, sekaligus membantu menempatkan kebutuhan kendaraan sebagai bagian dari fungsi rumah, bukan urusan tambahan di kemudian hari."
+      },
+      {
+        "num": "29",
+        "head": "Parkir Gold: satu garasi dan satu carport",
+        "desc": "Pilihan desain Gold menggabungkan satu tempat mobil di garasi dalam dan satu di carport. Susunan ini dapat mengakomodasi kebutuhan kendaraan utama serta kendaraan tambahan, dengan pembagian ruang yang tetap menjadi bagian dari denah dan tampilan depan rumah."
+      },
+      {
+        "num": "30",
+        "head": "Parkir Diamond: dua garasi dan satu carport",
+        "desc": "Pilihan desain Diamond menyediakan acuan dua tempat mobil di garasi dalam dan satu di carport. Bagi keluarga dengan lebih dari satu kendaraan, kombinasi ini memberi pertimbangan praktis sejak memilih rumah, dengan kapasitas akhir menyesuaikan ukuran kendaraan yang digunakan."
+      },
+      {
+        "num": "31",
+        "head": "Jalan lingkungan dengan ruang gerak",
+        "desc": "Acuan jalan lingkungan 6 meter memberi perhatian pada sirkulasi kendaraan di dalam cluster; ruas Nagoya pada siteplan memiliki penanda 7 meter. Jalan bukan sekadar jalur menuju pintu rumah, melainkan bagian dari pengalaman memasuki lingkungan setiap hari."
+      },
+      {
+        "num": "32",
+        "head": "Pedestrian di kedua sisi",
+        "desc": "Pedestrian dengan acuan lebar satu meter di masing-masing sisi memberi tempat bagi pergerakan pejalan kaki. Kehadirannya membantu membedakan ruang berjalan dan ruang kendaraan, sehingga kegiatan sederhana seperti menyapa tetangga atau berjalan menuju fasilitas memiliki tempat dalam tatanan lingkungan."
+      },
+      {
+        "num": "33",
+        "head": "Jalan paving yang menyatukan suasana",
+        "desc": "Permukaan paving memberi tekstur pada jalan lingkungan dan membangun hubungan visual dengan deret rumah. Detail ini mendukung kesan kawasan yang tertata, sehingga pengalaman tinggal tidak berhenti pada fasad pribadi, tetapi berlanjut pada ruang bersama yang dilalui setiap hari."
+      },
+      {
+        "num": "34",
+        "head": "Japandi Modern yang tenang dan hangat",
+        "desc": "Kesederhanaan Jepang bertemu pendekatan fungsional Skandinavia dalam bahasa desain Japandi Modern. Garis yang bersih, warna yang hangat, dan perhatian pada fungsi memberi rumah karakter yang tidak perlu ramai untuk terasa menarik—cukup menyediakan latar yang baik bagi kehidupan Anda."
+      },
+      {
+        "num": "35",
+        "head": "Atap asimetris sebagai identitas",
+        "desc": "Siluet atap asimetris memberi ciri pada deret hunian The Park Townhouse. Bentuk ini membangun karakter arsitektur yang mudah dikenali, sementara komposisi fasadnya menjaga keseimbangan antara bidang, bukaan, dan detail yang menyambut pandangan ketika Anda tiba di rumah."
+      },
+      {
+        "num": "36",
+        "head": "Tabebuya yang melembutkan lingkungan",
+        "desc": "Elemen tanaman tabebuya memberi sentuhan hijau pada lingkungan hunian. Kehadiran pohon membantu melembutkan tampilan bangunan dan jalan, menghadirkan lapisan visual yang berubah seiring pertumbuhan serta musim—sebuah pengingat sederhana bahwa lingkungan rumah juga memiliki ritmenya sendiri."
+      }
     ]
   },
   {
-    range: '37–45',
-    title: 'Waktu Bersama Punya Tempat',
-    quote: 'Kebersamaan antar penghuni bertumbuh alami di ruang-ruang komunal yang dirawat dengan standar perhotelan eksklusif.',
-    img: 'assets/drive/clubhouse.png',
-    points: [
-      { num: '37', head: 'The Park Clubhouse Eksklusif', desc: 'Fasilitas 177,25 m² sebagai pusat gaya hidup, olahraga, dan interaksi warga berstandar tinggi.' },
-      { num: '38', head: 'Kolam Renang Infinity & Anak', desc: 'Area renang bersih dengan dek santai bernuansa resor tropis yang menyegarkan tubuh dan pikiran.' },
-      { num: '39', head: 'Fitness Center & Gym Ber-AC', desc: 'Peralatan kardio dan beban lengkap berpendingin ruangan dengan pemandangan terbuka ke kolam.' },
-      { num: '40', head: 'Café & Resto Komunal', desc: 'Tempat ngopi pagi atau menikmati santapan ringan santai bersama keluarga tanpa keluar kawasan.' },
-      { num: '41', head: 'Co-Working & Meeting Room', desc: 'Koneksi internet berkecepatan tinggi untuk pertemuan bisnis atau fokus bekerja produktif.' },
-      { num: '42', head: 'Multi-Function Gathering Hall', desc: 'Ruang serbaguna untuk acara arisan, perayaan keluarga, atau silaturahmi tetangga.' },
-      { num: '43', head: 'Sunken Lounge & Gazebo', desc: 'Tempat duduk santai semi-outdoor dikelilingi gemericik air dan vegetasi hijau teduh.' },
-      { num: '44', head: 'Pantry Dapur Komunal', desc: 'Fasilitas penyiapan hidangan pendukung untuk kelancaran kegiatan komunitas warga.' },
-      { num: '45', head: 'Bebas Biaya Membership', desc: 'Seluruh fasilitas clubhouse dapat dinikmati cuma-cuma oleh seluruh penghuni terdaftar.' }
+    "id": "tema-05",
+    "range": "37–45",
+    "title": "Waktu bersama punya tempat",
+    "category": "fasilitas",
+    "categoryLabel": "Private Clubhouse & Rekreasi",
+    "quote": "Tidak semua momen berharga membutuhkan perjalanan panjang.",
+    "img": "assets/drive/clubhouse.png",
+    "points": [
+      {
+        "num": "37",
+        "head": "Private clubhouse sebagai ruang bersama",
+        "desc": "Clubhouse di Nagoya dirancang menjadi pusat fasilitas bersama penghuni The Park Townhouse. Di luar ruang privat rumah, ada tempat untuk bertemu, bergerak, dan beristirahat—memberi pilihan suasana tanpa membuat setiap anggota keluarga harus selalu mencari kegiatan di tempat yang berbeda."
+      },
+      {
+        "num": "38",
+        "head": "Kolam renang untuk menikmati jeda",
+        "desc": "Kolam renang memberi pilihan rekreasi dan aktivitas air dalam lingkungan fasilitas hunian. Sore yang tenang atau waktu luang keluarga dapat memperoleh kegiatan sederhana untuk dinikmati bersama. Untuk anak-anak, kebersamaan ini tetap disertai pendampingan orang dewasa dan aturan keselamatan."
+      },
+      {
+        "num": "39",
+        "head": "Gym yang mendekatkan rutinitas sehat",
+        "desc": "Ruang gym memberi tempat bagi Anda yang ingin menyediakan waktu untuk kebugaran. Kedekatan dengan fasilitas hunian membantu memasukkan olahraga ke dalam agenda pribadi—sebelum memulai aktivitas, di sela kesibukan, atau saat ingin kembali bergerak setelah hari yang panjang."
+      },
+      {
+        "num": "40",
+        "head": "Café dan resto untuk percakapan yang hangat",
+        "desc": "Area café dan resto menawarkan tempat untuk menikmati hidangan, minuman, atau percakapan yang tidak ingin segera diakhiri. Anda dapat memilih bertemu kerabat di suasana bersama, sambil membiarkan ruang rumah tetap menjadi tempat yang lebih pribadi bagi keluarga."
+      },
+      {
+        "num": "41",
+        "head": "Ruang meeting untuk pertemuan terarah",
+        "desc": "Ruang meeting menyediakan pilihan tempat berdiskusi atau melakukan presentasi kecil di fasilitas clubhouse. Kebutuhan bekerja memperoleh ruang di luar kamar dan ruang tamu, sehingga pertemuan dapat direncanakan tanpa selalu mengambil alih suasana pribadi di dalam rumah."
+      },
+      {
+        "num": "42",
+        "head": "Lounge untuk berhenti sejenak",
+        "desc": "Area bersantai di clubhouse memberi tempat bagi waktu yang tidak harus menghasilkan apa-apa. Duduk, membaca, menemani pasangan, atau menikmati percakapan singkat juga merupakan bagian dari hidup yang baik—terutama ketika sepanjang hari telah terisi berbagai tanggung jawab."
+      },
+      {
+        "num": "43",
+        "head": "Suasana lain untuk bekerja ringan",
+        "desc": "Area café dan lounge dapat menjadi pilihan ketika Anda ingin membaca dokumen, mencatat ide, atau berpindah suasana saat bekerja ringan. Ada kesempatan mengambil jarak sejenak dari meja kerja rumah, dengan penggunaan ruang dan konektivitas mengikuti layanan yang tersedia."
+      },
+      {
+        "num": "44",
+        "head": "Kesempatan mengenal tetangga",
+        "desc": "Ruang bersama membuka kesempatan bertemu orang-orang yang tinggal dalam lingkungan yang sama. Hubungan bertetangga tidak perlu dipaksakan; ia dapat bermula dari sapaan di clubhouse, percakapan setelah berolahraga, atau kebiasaan menemani keluarga pada waktu yang hampir bersamaan."
+      },
+      {
+        "num": "45",
+        "head": "Akses tanpa membership terpisah",
+        "desc": "Akses private clubhouse termasuk dalam penawaran hunian tanpa iuran keanggotaan terpisah. Dengan demikian, fasilitas bersama menjadi bagian yang dapat dipertimbangkan sejak memilih rumah, sementara IPL, konsumsi, serta penggunaan layanan tertentu tetap mengikuti ketentuan dan tarif pengelola."
+      }
     ]
   },
   {
-    range: '46–54',
-    title: 'Bermain, Tertawa, Mengingat',
-    quote: 'Masa kecil adalah kenangan yang tak terulang. Kami menyediakan ruang aman untuk anak-anak berlari, bermain, dan berteman seumur hidup.',
-    img: 'assets/drive/dalam-12.png',
-    points: [
-      { num: '46', head: 'Mini Golf 9-Hole Tematik', desc: 'Sarana rekreasi golf mini tematik pertama di townhouse Sukoharjo untuk semua generasi.' },
-      { num: '47', head: 'Game Station 4K Modern', desc: 'Ruang konsol game PlayStation 5 dan Nintendo Switch dengan tempat duduk empuk ergonomis.' },
-      { num: '48', head: 'Playground Anak Bersertifikasi', desc: 'Ayunan, perosotan, dan sensory play di atas hamparan rumput sintetis lembut anti cedera.' },
-      { num: '49', head: 'Tenis Meja Semi-Outdoor', desc: 'Meja pingpong berkualitas untuk pertandingan santai di sore hari bersama tetangga.' },
-      { num: '50', head: 'Mini Amphitheater Terbuka', desc: 'Ruang pertunjukan mini, membaca cerita, dan pentas bakat anak di alam terbuka.' },
-      { num: '51', head: 'Barbeque & Grill Corner', desc: 'Area pemanggang siap pakai untuk menghangatkan malam akhir pekan bersama keluarga dan sahabat.' },
-      { num: '52', head: 'Jalur Sepeda & Sepatu Roda', desc: 'Permukaan jalan halus tanpa polisi tidur kasar, memberi rasa aman saat anak bermain.' },
-      { num: '53', head: 'Pojok Baca & Mini Library', desc: 'Koleksi buku cerita dan majalah pilihan di samping area tunggu clubhouse.' },
-      { num: '54', head: 'Komunitas Bersahabat', desc: 'Lingkungan guyub dan positif tempat anak-anak saling mengenal dan saling menjaga.' }
+    "id": "tema-06",
+    "range": "46–54",
+    "title": "Bermain, tertawa, mengingat",
+    "category": "fasilitas",
+    "categoryLabel": "Mini Golf & Game Station",
+    "quote": "Kadang, kenangan keluarga dimulai dari satu permainan kecil.",
+    "img": "assets/drive/dalam-12.png",
+    "points": [
+      {
+        "num": "46",
+        "head": "Mini golf sembilan hole",
+        "desc": "Sembilan hole mini golf menghadirkan permainan santai yang dapat menjadi kegiatan bersama keluarga. Tidak harus mengejar skor terbaik; ada kesenangan saat bergiliran, mencoba kembali, atau saling menyemangati—sebuah cara sederhana untuk memberi isi pada waktu luang di sekitar rumah."
+      },
+      {
+        "num": "47",
+        "head": "Rumput sintetis untuk area bermain",
+        "desc": "Permukaan rumput sintetis melengkapi rancangan mini golf dan memberi identitas visual pada area permainan. Elemen ini membantu membentuk suasana bermain yang tertata, menghadirkan nuansa berbeda dari kegiatan dalam ruang tanpa mengharuskan keluarga merencanakan perjalanan rekreasi tersendiri."
+      },
+      {
+        "num": "48",
+        "head": "Area duduk di sekitar mini golf",
+        "desc": "Anggota keluarga yang tidak sedang bermain tetap dapat mengambil bagian dalam suasana. Area bersantai dan tampilan hijau di sekitar mini golf memberi tempat untuk menemani, berbincang, atau sekadar menikmati permainan orang lain—karena kebersamaan tidak selalu berarti melakukan hal yang sama."
+      },
+      {
+        "num": "49",
+        "head": "PlayStation untuk bermain bersama",
+        "desc": "Konsol PlayStation menjadi salah satu pilihan hiburan di game station. Ada kesempatan menikmati permainan bersama teman atau keluarga di ruang yang memang diperuntukkan bagi hiburan, sehingga kegiatan bermain memiliki tempatnya sendiri di luar ruang istirahat pribadi di rumah."
+      },
+      {
+        "num": "50",
+        "head": "Nintendo yang menambah variasi",
+        "desc": "Pilihan konsol Nintendo memperluas jenis hiburan di game station. Perbedaan perangkat memberi ruang bagi selera bermain yang beragam, dari tantangan ringan hingga permainan bersama, dengan pilihan judul dan batas usia yang mengikuti koleksi serta aturan pengelola."
+      },
+      {
+        "num": "51",
+        "head": "Layar besar 4K UHD",
+        "desc": "Televisi besar 4K UHD menjadi pusat visual game station. Layar bersama mengubah pengalaman yang biasanya dinikmati sendiri menjadi kesempatan berkumpul—bermain, menonton, atau memberi dukungan dari sofa—dalam suasana hiburan yang dirancang untuk dinikmati lebih dari satu orang."
+      },
+      {
+        "num": "52",
+        "head": "Surround sound yang melengkapi suasana",
+        "desc": "Sistem suara surround melengkapi pengalaman audiovisual di game station. Kehadirannya memberi dimensi pada permainan dan tontonan, sementara pengaturan suara mengikuti kenyamanan ruang bersama. Hiburan memperoleh suasana yang utuh tanpa harus menghadirkan seluruh perangkat serupa di ruang keluarga sendiri."
+      },
+      {
+        "num": "53",
+        "head": "Pencahayaan ambient yang hangat",
+        "desc": "Ambient lighting menjadi bagian dari suasana game station, melengkapi layar dan sistem suara. Pencahayaan tidak hanya memenuhi fungsi menerangi; ia membantu membangun karakter ruang, sehingga waktu bermain atau menonton memiliki nuansa yang berbeda dari aktivitas rutin di rumah."
+      },
+      {
+        "num": "54",
+        "head": "Sofa dan ruang ber-AC untuk bersantai",
+        "desc": "Sofa serta pendingin ruang melengkapi game station sebagai pilihan hiburan dalam ruang. Ketika ingin menikmati kegiatan yang lebih santai, Anda dapat memilih duduk bersama, menemani yang bermain, atau mengambil jeda tanpa harus selalu mengisi waktu luang dengan aktivitas fisik."
+      }
     ]
   },
   {
-    range: '55–63',
-    title: 'Tenang dalam Keseharian',
-    quote: 'Rasa aman sejati adalah saat Anda dapat beristirahat lelap di malam hari dan bepergian tanpa rasa cemas yang membebani.',
-    img: 'assets/drive/gate.png',
-    points: [
-      { num: '55', head: 'One-Gate Security System', desc: 'Akses masuk dan keluar tunggal terkontrol ketat oleh regu keamanan terlatih 24 jam.' },
-      { num: '56', head: 'Smartgate RFID Otomatis', desc: 'Palang gerbang mendeteksi kartu penghuni tanpa perlu menurunkan kaca jendela mobil.' },
-      { num: '57', head: 'Petugas Sekuriti 24/7', desc: 'Patroli berkala memastikan setiap sudut jalan lingkungan selalu aman dan kondusif.' },
-      { num: '58', head: 'Kamera CCTV 4K Ultra HD', desc: 'Pengawasan visual beresolusi tinggi dengan kemampuan night-vision di seluruh titik vital.' },
-      { num: '59', head: 'Manajemen Tamu Berbasis QR', desc: 'Verifikasi identitas tamu terpadu via aplikasi penghuni sebelum kendaraan memasuki gerbang.' },
-      { num: '60', head: 'Tembok Perimeter Kokoh', desc: 'Pagar keliling membatasi kawasan townhouse dari akses eksternal tanpa izin resmi.' },
-      { num: '61', head: 'Tombol Darurat (Panic Button)', desc: 'Integrasi alarm darurat langsung ke pos jaga sekuriti untuk respon cepat tanggap.' },
-      { num: '62', head: 'Proteksi Kebakaran Standar', desc: 'Penempatan tabung APAR dan titik hidran terkalibrasi di koridor klaster.' },
-      { num: '63', head: 'Pencahayaan Bebas Titik Buta', desc: 'Tata cahaya malam dirancang merata sehingga tidak ada sudut gelap yang rawan kejahatan.' }
+    "id": "tema-07",
+    "range": "55–63",
+    "title": "Tenang dalam keseharian",
+    "category": "keamanan",
+    "categoryLabel": "Sistem Keamanan & Proteksi",
+    "quote": "Ketenangan tumbuh dari banyak detail yang saling melengkapi.",
+    "img": "assets/drive/gate.png",
+    "points": [
+      {
+        "num": "55",
+        "head": "Akses kawasan melalui one-gate system",
+        "desc": "Pintu masuk terpusat membantu pengelola mengatur pergerakan keluar-masuk kawasan. Dengan titik kontrol yang lebih terarah, akses penghuni, kunjungan tamu, dan kegiatan layanan memiliki alur yang dapat dikelola sebagai bagian dari ketertiban lingkungan tempat Anda tinggal."
+      },
+      {
+        "num": "56",
+        "head": "Smartgate dengan akses RFID",
+        "desc": "Teknologi RFID pada smartgate melengkapi pengaturan akses penghuni. Sistem ini memberi cara pengenalan akses yang praktis dalam rutinitas datang dan pergi, sementara kebutuhan tamu, layanan, serta kondisi khusus tetap ditangani melalui prosedur operasional kawasan."
+      },
+      {
+        "num": "57",
+        "head": "Dukungan petugas keamanan 24 jam",
+        "desc": "Layanan petugas keamanan 24 jam melengkapi sistem akses dan perangkat pemantauan. Ada unsur manusia dalam pengelolaan lingkungan—untuk menjalankan prosedur, membantu pengaturan kunjungan, dan memperhatikan kondisi area bersama sesuai tugas serta kewenangan petugas di kawasan."
+      },
+      {
+        "num": "58",
+        "head": "CCTV 4K di area umum",
+        "desc": "CCTV beresolusi 4K menjadi bagian dari sarana pemantauan lingkungan. Perangkat ini membantu pengelola memperhatikan area umum dengan dukungan gambar yang lebih rinci, sebagai pelengkap pengawasan petugas dan penerapan tata tertib, bukan pengganti kewaspadaan pribadi."
+      },
+      {
+        "num": "59",
+        "head": "Rekaman hingga tiga puluh hari",
+        "desc": "Penyimpanan rekaman hingga 30 hari memberi dukungan untuk menelusuri kejadian yang membutuhkan pemeriksaan. Fungsi ini menambah lapisan informasi dalam pengelolaan kawasan, dengan penggunaan rekaman tetap memperhatikan kapasitas sistem, kewenangan akses, dan perlindungan privasi penghuni."
+      },
+      {
+        "num": "60",
+        "head": "Pemantauan secara langsung",
+        "desc": "Live monitoring melengkapi penyimpanan rekaman CCTV. Pengelola memiliki alat bantu untuk melihat kondisi area umum ketika berlangsung, sehingga pemantauan tidak hanya bergantung pada pemeriksaan setelah kejadian. Fungsinya berjalan bersama prosedur penanganan dan dukungan petugas di lapangan."
+      },
+      {
+        "num": "61",
+        "head": "Penerangan jalan pada malam hari",
+        "desc": "PJU dan pencahayaan kawasan membantu menghadirkan visibilitas pada jalur serta ruang bersama ketika hari mulai gelap. Detail yang sering terasa sederhana ini mendukung pengalaman pulang malam, berjalan menuju rumah, atau mengenali lingkungan pada waktu yang berbeda."
+      },
+      {
+        "num": "62",
+        "head": "APAR 3 kg sebagai kesiapan awal",
+        "desc": "APAR SNI 3 kg menjadi bagian perlengkapan unit untuk kesiapan menghadapi kebakaran kecil pada tahap awal. Kehadirannya melengkapi perhatian pada keselamatan rumah, disertai pentingnya penempatan yang sesuai, perawatan, dan pemahaman penghuni mengenai cara penggunaan alat."
+      },
+      {
+        "num": "63",
+        "head": "Drainase tertutup yang tertata",
+        "desc": "Saluran drainase tertutup membantu menempatkan sistem aliran air sebagai bagian dari infrastruktur kawasan. Lingkungan tidak hanya diperhatikan pada permukaan yang terlihat, tetapi juga pada jalur pembuangan air yang memerlukan penataan serta pemeliharaan agar tetap berfungsi sebagaimana dirancang."
+      }
     ]
   },
   {
-    range: '64–72',
-    title: 'Kemudahan yang Menyertai',
-    quote: 'Teknologi cerdas hadir bukan untuk membingungkan, melainkan merampingkan urusan sehari-hari agar Anda fokus pada kebahagiaan keluarga.',
-    img: 'assets/drive/dalam-9.png',
-    points: [
-      { num: '64', head: 'Smart Door Lock Multi-Akses', desc: 'Buka pintu utama dengan sidik jari, PIN kode, kartu pintar RFID, atau kunci manual darurat.' },
-      { num: '65', head: 'Aplikasi Super Andara Living', desc: 'Pusat layanan hunian di ponsel: bayar iuran, reservasi fasilitas, dan perizinan tamu.' },
-      { num: '66', head: 'Pembayaran IPL Digital', desc: 'Laporan dan rincian iuran pemeliharaan transparan dengan berbagai kanal transfer modern.' },
-      { num: '67', head: 'Layanan Concierge & Estate', desc: 'Bantuan pengurusan pemeliharaan umum, kebersihan jalan klaster, dan perawatan taman berkala.' },
-      { num: '68', head: 'Instalasi EV-Charger Ready', desc: 'Jalur kelistrikan disiapkan untuk pemasangan stasiun pengisian mobil listrik di carport.' },
-      { num: '69', head: 'Kabel Fiber Optic Bawah Tanah', desc: 'Jaringan internet pita lebar stabil tanpa tiang dan kabel menggantung di langit kawasan.' },
-      { num: '70', head: 'Pengelolaan Sampah Terjadwal', desc: 'Pengambilan sampah harian tertib dengan tempat sampah terpisah basah dan kering.' },
-      { num: '71', head: 'Drop-off Loker Paket Kurir', desc: 'Penyimpanan kiriman barang belanja daring yang aman saat penghuni sedang bepergian.' },
-      { num: '72', head: 'Layanan Teknisi Handyman Siaga', desc: 'Bantuan teknis cepat untuk perbaikan kelistrikan dan saluran pipa minor rumah tangga.' }
+    "id": "tema-08",
+    "range": "64–72",
+    "title": "Kemudahan yang menyertai",
+    "category": "keamanan",
+    "categoryLabel": "Smart Living & Ekosistem Aplikasi",
+    "quote": "Kemudahan yang baik memberi ruang bagi Anda untuk memikirkan hal yang lebih penting.",
+    "img": "assets/drive/dalam-9.png",
+    "points": [
+      {
+        "num": "64",
+        "head": "Smart door lock dengan pilihan akses",
+        "desc": "Smart door lock memberi pilihan membuka pintu melalui PIN, sidik jari, kartu RFID, atau smartphone sesuai perangkat unit. Akses rumah dapat disesuaikan dengan kebiasaan penghuni, menghadirkan cara masuk yang lebih praktis tanpa mengabaikan pengelolaan otorisasi dan cadangan akses."
+      },
+      {
+        "num": "65",
+        "head": "Reservasi fasilitas melalui Andara Living",
+        "desc": "Andara Living dirancang untuk memudahkan pemesanan fasilitas bersama. Anda dapat menempatkan jadwal olahraga, pertemuan, atau kegiatan keluarga dalam rencana yang lebih terarah, dengan penggunaan mengikuti kapasitas ruang dan ketentuan reservasi yang berlaku pada fasilitas pilihan."
+      },
+      {
+        "num": "66",
+        "head": "Administrasi IPL secara digital",
+        "desc": "Fitur pembayaran iuran pengelolaan lingkungan pada aplikasi memberi pilihan cara mengurus kewajiban rutin kawasan. Administrasi yang lebih terpusat membantu Anda menempatkan kebutuhan pengelolaan rumah dalam agenda keluarga, bersama informasi periode pembayaran dan layanan yang dicakup."
+      },
+      {
+        "num": "67",
+        "head": "Guest pass untuk menyambut tamu",
+        "desc": "Fitur guest pass dirancang membantu mengatur kedatangan tamu. Kerabat tetap dapat disambut dengan hangat, sementara kunjungan memiliki alur pengenalan akses yang mendukung ketertiban kawasan. Kehidupan bertetangga memberi ruang bagi keramahan sekaligus pengaturan lingkungan yang terarah."
+      },
+      {
+        "num": "68",
+        "head": "Panic button sebagai kanal bantuan",
+        "desc": "Panic button pada ekosistem aplikasi menyediakan saluran untuk menghubungi bantuan pengelola. Fitur ini melengkapi jalur komunikasi penghuni ketika membutuhkan perhatian, dengan penanganan mengikuti prosedur layanan; untuk keadaan darurat medis, kebakaran, atau tindak kejahatan, layanan darurat resmi tetap menjadi rujukan."
+      },
+      {
+        "num": "69",
+        "head": "Kendali perangkat dalam ekosistem smart home",
+        "desc": "Integrasi smart home membuka pilihan pengendalian perangkat yang kompatibel melalui aplikasi. Teknologi diarahkan untuk mendukung kebiasaan penghuni, bukan sekadar menambah jumlah perangkat, dengan fungsi yang mengikuti instalasi rumah, koneksi, dan sistem yang digunakan pada unit pilihan."
+      },
+      {
+        "num": "70",
+        "head": "Concierge dengan pendekatan hospitality",
+        "desc": "Layanan concierge 24/7 dari Andara Manajemen Hospitality menjadi bagian konsep pengelolaan kawasan. Penghuni memiliki titik komunikasi untuk kebutuhan layanan lingkungan, dengan pendekatan yang memperhatikan pengalaman tinggal dan ruang lingkup bantuan sesuai ketentuan operasional pengelola."
+      },
+      {
+        "num": "71",
+        "head": "Dukungan kebersihan dan teknis on-call",
+        "desc": "Kebersihan kawasan dan dukungan teknis on-call melengkapi layanan pengelolaan. Ketika ada kebutuhan yang berkaitan dengan lingkungan atau penanganan teknis, tersedia jalur untuk menghubungi pihak terkait, dengan jadwal, jenis pekerjaan, dan biaya mengikuti lingkup layanan yang disepakati."
+      },
+      {
+        "num": "72",
+        "head": "Persiapan bagi kendaraan listrik",
+        "desc": "Konsep EV-charging-ready memberi perhatian pada kebutuhan mobilitas yang dapat berkembang. Bagi keluarga yang mempertimbangkan kendaraan listrik, persiapan ini menjadi bahan perencanaan sejak memilih rumah, dengan kebutuhan charger, daya listrik, keselamatan, dan pekerjaan instalasi disesuaikan dengan perangkat yang digunakan."
+      }
     ]
   },
   {
-    range: '73–81',
-    title: 'Di Balik Keindahan Rumah',
-    quote: 'Kekuatan rumah berada pada fondasi dan material tak kasat mata. Kami membangun dengan ketelitian rekayasa untuk masa pakai puluhan tahun.',
-    img: 'assets/drive/denah-tipe60.jpg',
-    points: [
-      { num: '73', head: 'Fondasi Footplat Beton K-225', desc: 'Struktur cakar ayam bertulang SNI yang kokoh menopang dua lantai dengan aman dan stabil.' },
-      { num: '74', head: 'Dinding Bata Merah Berkualitas', desc: 'Plester aci halus, peredaman suara optimal, dan kemampuan menolak panas alami yang sejuk.' },
-      { num: '75', head: 'Rangka Atap Baja Zincalume', desc: 'Kekuatan rekayasa presisi anti rayap, tahan lendutan, dan bebas bahaya korosi karat.' },
-      { num: '76', head: 'Genteng Keramik Berglasur', desc: 'Meredam panas matahari tropis dan mempertahankan keindahan warna jangka panjang tanpa pudar.' },
-      { num: '77', head: 'Lantai Homogeneous Tile 60x60', desc: 'Granit poles berpori rapat yang mewah, elegan, sejuk dipijak kaki, dan mudah dibersihkan.' },
-      { num: '78', head: 'Kusen Aluminium Powder Coating', desc: 'Profil hitam matte elegan, anti rayap, anti susut, dan rapat menahan rembesan air hujan.' },
-      { num: '79', head: 'Plafon Gypsum Elevasi 3,4 Meter', desc: 'Ketinggian plafon lega menciptakan sirkulasi udara bebas dan kesan ruang luas bernapas.' },
-      { num: '80', head: 'Sanitair Standar TOTO / Setara', desc: 'Kloset duduk modern, shower mixer air panas-dingin, dan wastafel keramik berkualitas.' },
-      { num: '81', head: 'Cat Eksterior Weatherproof', desc: 'Formula pelindung dinding teruji anti lumut, anti jamur, dan tahan cuaca tropis basah.' }
+    "id": "tema-09",
+    "range": "73–81",
+    "title": "Di balik keindahan rumah",
+    "category": "struktur",
+    "categoryLabel": "Struktur, Material & Mutu Bangunan",
+    "quote": "Nilai sebuah rumah juga ada pada bagian yang tidak selalu menjadi pusat perhatian.",
+    "img": "assets/drive/housee.jpeg",
+    "points": [
+      {
+        "num": "73",
+        "head": "Fondasi footplat dan batu kali",
+        "desc": "Acuan fondasi menggabungkan footplat dan batu kali, menempatkan perhatian pada bagian bangunan yang berada di bawah permukaan. Detail teknis ini melengkapi pertimbangan memilih rumah: tidak hanya bagaimana ia terlihat, tetapi juga bagaimana perencanaan struktur dituangkan dalam pelaksanaan."
+      },
+      {
+        "num": "74",
+        "head": "Mutu beton K-225 yang dinyatakan",
+        "desc": "Beton K-225 menjadi salah satu acuan mutu material struktur. Spesifikasi yang dinyatakan dengan jelas membantu Anda memahami komponen bangunan secara lebih konkret, sehingga pembicaraan tentang rumah tidak berhenti pada warna dinding, bentuk atap, atau penataan furnitur."
+      },
+      {
+        "num": "75",
+        "head": "Kerangka kolom dan balok beton bertulang",
+        "desc": "Sistem kolom serta balok beton bertulang membentuk kerangka rumah dua lantai. Struktur dan pembagian ruang dipikirkan sebagai satu kesatuan, dengan detail pelaksanaan mengikuti gambar teknis—bagian penting dari rumah yang bekerja di belakang aktivitas harian keluarga."
+      },
+      {
+        "num": "76",
+        "head": "Rangka atap baja ringan galvanum",
+        "desc": "Rangka baja ringan galvanum menjadi bagian spesifikasi atap, dengan penutup genteng metal atau dak sesuai desain unit. Pilihan material ini melengkapi karakter bentuk atap yang terlihat dari luar, sehingga identitas arsitektur tetap memiliki dasar spesifikasi yang dapat dipahami."
+      },
+      {
+        "num": "77",
+        "head": "Dinding bata merah dengan plester dan aci",
+        "desc": "Dinding menggunakan acuan bata merah, dilengkapi pekerjaan plester dan aci sebagai dasar finishing. Lapisan-lapisan ini membentuk bidang yang nantinya menjadi latar kehidupan rumah: tempat menata furnitur, memasang karya kesayangan, atau menghadirkan warna yang terasa pribadi."
+      },
+      {
+        "num": "78",
+        "head": "Pelapis eksterior untuk paparan cuaca",
+        "desc": "Lapisan cat eksterior weathershield melengkapi finishing dinding luar. Permukaan bangunan yang berhadapan dengan panas dan hujan memperoleh perhatian tersendiri, sambil tetap menjadi bagian dari komposisi warna fasad yang menjaga suasana hangat dan bersih pada deret hunian."
+      },
+      {
+        "num": "79",
+        "head": "Homogeneous tile berukuran 60 × 60 cm",
+        "desc": "Ubin homogeneous 60 × 60 cm memberi bidang lantai dengan pola yang teratur. Ukuran ini mendukung kesan visual yang bersih dan mudah dipadukan dengan pilihan furnitur, sehingga dasar ruang dapat menemani selera interior Anda tanpa harus menjadi elemen yang berlebihan."
+      },
+      {
+        "num": "80",
+        "head": "Kusen aluminium hitam matte",
+        "desc": "Kusen aluminium dengan finishing powder coating hitam matte memberi garis tegas pada bukaan rumah. Kontrasnya terhadap bidang dinding yang lebih hangat membantu membentuk keseimbangan visual khas Japandi Modern, dari tampilan fasad hingga pengalaman melihat keluar dari dalam ruang."
+      },
+      {
+        "num": "81",
+        "head": "Pintu utama dengan panel kayu solid",
+        "desc": "Panel kayu solid pada pintu utama memberi sentuhan material yang hangat pada titik pertama memasuki rumah. Teksturnya menjadi bagian kecil dari pengalaman datang dan pulang—detail yang tidak perlu mencolok untuk memberi karakter pada rumah yang Anda kenali setiap hari."
+      }
     ]
   },
   {
-    range: '82–90',
-    title: 'Nyaman pada Hal-Hal Mendasar',
-    quote: 'Kenyamanan sejati tercipta dari hal-hal yang sering luput: hembusan angin sejuk, kejernihan air, dan stabilitas kelistrikan.',
-    img: 'assets/drive/housee.jpeg',
-    points: [
-      { num: '82', head: 'Kaca Bening 5mm Tempered', desc: 'Meredam deru suara luar dan mengalirkan kejernihan sinar matahari alami ke dalam rumah.' },
-      { num: '83', head: 'Cross Ventilation Alami', desc: 'Ventilasi silang memandu angin mengalir lancar, menghemat pemakaian pendingin ruangan.' },
-      { num: '84', head: 'Sumur Bor Dalam & Filter Ganda', desc: 'Pasokan air tanah jernih, higienis, tidak berbau, dan melimpah di setiap musim.' },
-      { num: '85', head: 'Toren Stainless & Pompa Otomatis', desc: 'Tekanan air shower dan kran stabil merata di lantai bawah maupun lantai atas.' },
-      { num: '86', head: 'Daya Listrik 2.200 VA Standar', desc: 'Kapasitas daya memadai untuk AC di seluruh kamar tidur dan peralatan elektronik modern.' },
-      { num: '87', head: 'Pipa AC Ditanam Tersembunyi', desc: 'Jalur instalasi rapi di dalam dinding tanpa perlu membobok semen saat pemasangan pendingin.' },
-      { num: '88', head: 'Grounding Kelistrikan Aman', desc: 'Perlindungan protektif dari risiko sengatan listrik dan lonjakan tegangan petir.' },
-      { num: '89', head: 'Resapan Air Hujan & Biopori', desc: 'Konservasi air tanah mandiri untuk menjaga keseimbangan ekologis lingkungan hidup.' },
-      { num: '90', head: 'Septic Tank Biofilter Ramah Alam', desc: 'Pengolahan limbah biologis modern tanpa kuras, higienis, dan tidak mencemari sumur.' }
+    "id": "tema-10",
+    "range": "82–90",
+    "title": "Nyaman pada hal-hal mendasar",
+    "category": "utilitas",
+    "categoryLabel": "Fisika Bangunan, Sanitasi & Utilitas",
+    "quote": "Kenyamanan sering hadir dalam hal-hal yang bekerja tanpa banyak menarik perhatian.",
+    "img": "assets/drive/dalam-6.png",
+    "points": [
+      {
+        "num": "82",
+        "head": "Bukaan berkaca 5 mm untuk cahaya alami",
+        "desc": "Jendela dengan acuan kaca 5 mm menjadi bagian dari rancangan bukaan rumah. Cahaya alami diajak masuk untuk memberi suasana yang berubah sepanjang hari, sehingga ruang tidak hanya dibentuk oleh dinding dan perabot, tetapi juga oleh terang yang menyertainya."
+      },
+      {
+        "num": "83",
+        "head": "Perhatian pada aliran udara alami",
+        "desc": "Penempatan bukaan dan gagasan ruang memperhatikan pergerakan udara alami. Bagi kehidupan sehari-hari, pendekatan ini memberi kesempatan menikmati hubungan dengan udara luar ketika kondisi memungkinkan, sambil tetap menyediakan ruang bagi pilihan penggunaan pendingin sesuai kebutuhan masing-masing keluarga."
+      },
+      {
+        "num": "84",
+        "head": "Sistem air dengan sumur bor dan pompa",
+        "desc": "Sumur bor dan pompa menjadi bagian dari sistem air bersih rumah. Infrastruktur ini menopang kebutuhan yang paling dekat dengan keseharian—mandi, membersihkan rumah, serta kegiatan dapur—dengan kapasitas dan pengelolaan yang disesuaikan dengan kondisi sumber serta penggunaan air."
+      },
+      {
+        "num": "85",
+        "head": "Toren untuk penyimpanan air",
+        "desc": "Toren melengkapi sistem air sebagai tempat penyimpanan sebelum digunakan. Detail utilitas ini membantu membagi fungsi pengambilan, penampungan, dan penyaluran air, sehingga kebutuhan dasar rumah memperoleh perhatian sebagai bagian dari kelengkapan hunian, bukan hanya sebagai instalasi yang tersembunyi."
+      },
+      {
+        "num": "86",
+        "head": "Sanitasi untuk rutinitas yang nyaman",
+        "desc": "Kloset duduk dan shower melengkapi fungsi kamar mandi (kamar mandi basah dan kering). Perhatian pada perlengkapan sanitasi terasa dalam rutinitas yang berulang setiap hari, dari bersiap berangkat hingga membersihkan diri setelah beraktivitas—bagian sederhana dari rumah yang berpengaruh pada pengalaman tinggal."
+      },
+      {
+        "num": "87",
+        "head": "Persiapan pemanas air dan meja wastafel",
+        "desc": "Persiapan instalasi water heater serta meja wastafel melengkapi rancangan kamar mandi. Anda memiliki dasar untuk menyesuaikan kebutuhan penggunaan air hangat dan perlengkapan pribadi, dengan unit pemanas serta penambahan perangkat dipilih sesuai kebutuhan dan cakupan spesifikasi rumah."
+      },
+      {
+        "num": "88",
+        "head": "Daya dasar PLN 2.200 VA",
+        "desc": "Sambungan listrik dasar 2.200 VA memberi titik awal yang jelas untuk merencanakan penggunaan peralatan rumah. Sejak memilih unit, Anda dapat menyusun prioritas perangkat, pola pemakaian, dan kebutuhan daya keluarga, agar keputusan mengenai kelistrikan tidak dilakukan tanpa gambaran."
+      },
+      {
+        "num": "89",
+        "head": "Pilihan menyesuaikan kebutuhan daya",
+        "desc": "Kebutuhan listrik dapat berbeda antara rumah yang digunakan pasangan, keluarga besar, atau untuk aktivitas bekerja dari rumah. Opsi peningkatan daya dapat dikonsultasikan sesuai ketentuan PLN dan kesiapan instalasi, sehingga pengembangan penggunaan perangkat tetap direncanakan dengan pertimbangan teknis yang sesuai."
+      },
+      {
+        "num": "90",
+        "head": "Resapan dan elevasi sebagai bagian pengelolaan air",
+        "desc": "Sumur resapan serta elevasi lahan melengkapi pendekatan pengelolaan air kawasan. Perhatian ini berada di balik tampilan lingkungan, bekerja bersama drainase dan pemeliharaan rutin untuk mengatur air sesuai rancangan teknis serta kondisi sekitar yang perlu dipahami dalam memilih rumah."
+      }
     ]
   },
   {
-    range: '91–99',
-    title: 'Memilih dengan Keyakinan',
-    quote: 'Membeli rumah adalah keputusan sakral keluarga. Kami memastikan setiap sertifikat, perizinan, dan garansi berada di posisi teraman.',
-    img: 'assets/drive/aerial-drone.jpeg',
-    points: [
-      { num: '91', head: 'Harga Perdana Mulai Rp 650 Juta', desc: 'Penawaran pra-launching paling kompetitif untuk townhouse 2 lantai berfasilitas terlengkap.' },
-      { num: '92', head: 'Empat Skema Pembayaran Fleksibel', desc: 'Pilihan Cash Keras diskon khusus, Cash Tempo 12/24 Bulan bunga 0%, serta KPR Bank.' },
-      { num: '93', head: 'Booking Fee Ringan Rp 5 Juta', desc: 'Tanda jadi yang langsung memotong nilai uang muka (DP) atau harga jual unit.' },
-      { num: '94', head: 'SHM Sudah Pecah per Kavling', desc: 'Kepastian hukum tertinggi, sertifikat per kavling siap balik nama tanpa proses berbelit.' },
-      { num: '95', head: 'PBG & Izin Bangunan Lengkap', desc: 'Persetujuan Bangunan Gedung telah diterbitkan resmi oleh Pemerintah Kabupaten Sukoharjo.' },
-      { num: '96', head: 'Kemitraan Bank Terkemuka', desc: 'Didukung bank BUMN dan swasta utama dengan proses pendampingan KPR in-house.' },
-      { num: '97', head: 'Garansi Bangunan (DLP) 100 Hari', desc: 'Layanan perbaikan gratis jika dijumpai cacat konstruksi setelah serah terima kunci.' },
-      { num: '98', head: 'Pengembang PT Andara Rejo Makmur', desc: 'Komitmen pembangunan tepat waktu dengan standar kontrol kualitas berjenjang.' },
-      { num: '99', head: 'Warisan Nilai Tinggi yang Abadi', desc: 'Bukan hanya tempat berteduh hari ini, melainkan aset masa depan bernilai luhur bagi generasi.' }
+    "id": "tema-11",
+    "range": "91–99",
+    "title": "Memilih dengan keyakinan",
+    "category": "legalitas",
+    "categoryLabel": "Legalitas, Skema Pembayaran & Garansi",
+    "quote": "Kami ingin Anda mengenal rumah ini dengan baik, lalu memilih dengan tenang.",
+    "img": "assets/drive/gate.png",
+    "points": [
+      {
+        "num": "91",
+        "head": "Pilihan November mulai Rp650 juta",
+        "desc": "Harga cash keras November 2026 dimulai dari Rp650 juta untuk Nagoya B.02, B.03, dan B.04, dengan tanah 63 m² serta bangunan 75 m². Ada titik awal yang konkret untuk menimbang kesesuaian konsep hunian dengan anggaran keluarga, di luar pajak dan biaya transaksi."
+      },
+      {
+        "num": "92",
+        "head": "Empat pilihan cara pembayaran",
+        "desc": "Cash keras, cash tempo 12 bulan, cash tempo 24 bulan, dan KPR memberi pilihan cara memiliki rumah. Perbedaannya dapat dibandingkan dari harga total, uang muka, serta ritme pembayaran, agar keputusan tidak hanya bertumpu pada nominal awal yang terlihat paling ringan."
+      },
+      {
+        "num": "93",
+        "head": "Booking Rp5 juta yang diperhitungkan dalam DP",
+        "desc": "Booking fee Rp5.000.000 diperhitungkan sebagai pengurang uang muka apabila transaksi berlanjut. Langkah pemesanan dapat dilakukan setelah Anda memahami unit pilihan dan ketentuannya, sehingga nominal awal tersebut memiliki fungsi yang jelas dalam susunan pembayaran rumah."
+      },
+      {
+        "num": "94",
+        "head": "Komponen biaya dijelaskan sejak awal",
+        "desc": "Harga rumah dan biaya yang menyertai pembelian perlu dibaca sebagai satu keputusan. PPN, BPHTB, notaris/PPAT, AJB dan balik nama, biaya KPR bila digunakan, serta IPL dijelaskan agar Anda dapat menyusun anggaran dengan gambaran yang lebih menyeluruh."
+      },
+      {
+        "num": "95",
+        "head": "Jalur pengikatan dan dokumen yang dapat ditinjau",
+        "desc": "Alur kepemilikan mencakup pemeriksaan dokumen tanah dan perizinan, pengikatan melalui PPJB, serta AJB dan balik nama sesuai tahap transaksi. Ruang untuk meninjau dokumen bersama notaris/PPAT menjadi bagian penting agar rumah dipilih melalui pertimbangan yang dapat dipahami, bukan sekadar kesan."
+      },
+      {
+        "num": "96",
+        "head": "Pembayaran melalui rekening perusahaan",
+        "desc": "Transaksi diarahkan melalui rekening resmi PT Andara Rejo Makmur. Nama perusahaan dan bukti pembayaran memberi jejak administrasi yang dapat dicocokkan dengan dokumen pemesanan, sehingga pembelian tidak bergantung pada komunikasi lisan atau permintaan transfer ke rekening pribadi."
+      },
+      {
+        "num": "97",
+        "head": "Masa pemeliharaan 100 hari setelah BAST",
+        "desc": "Masa pemeliharaan atau DLP selama 100 hari setelah Berita Acara Serah Terima memberi periode untuk penanganan cacat pekerjaan yang termasuk tanggung jawab pengembang. Cakupan dan tata cara pengaduan dituangkan dalam perjanjian, agar layanan setelah penerimaan rumah memiliki batas serta jalur yang jelas."
+      },
+      {
+        "num": "98",
+        "head": "Harga per periode dapat dibandingkan",
+        "desc": "Daftar harga November dan Desember disajikan per unit serta per skema pembayaran. Anda dapat melihat perbedaan harga yang ditawarkan pada masing-masing periode tanpa harus menebak dari satu angka promosi, lalu menghubungkannya dengan kesiapan dana dan waktu pembelian yang sesuai."
+      },
+      {
+        "num": "99",
+        "head": "Kesempatan melihat rumah lebih dekat",
+        "desc": "Kunjungan lokasi dan peninjauan progres pembangunan memberi kesempatan menghubungkan informasi dengan kondisi lapangan. Lihat arah datang, kenali lingkungan, bicarakan denah, dan pahami apa yang Anda pilih. Sebab di antara 99 keunggulan ini, yang paling penting adalah kesesuaiannya dengan kehidupan Anda."
+      }
     ]
   }
 ];
+
+
+/* --------------------------------------------------------------------------
+   BUILDING CONCEPT CATEGORIES & CLASSIFICATION CONTROLLER
+   -------------------------------------------------------------------------- */
+const BUILDING_CONCEPT_CATEGORIES = {
+  all: { label: "Semua (99)", icon: "✨", desc: "Seluruh 99 Keunggulan resmi The Park Townhouse" },
+  arsitektur: { label: "Arsitektur & Fasad", icon: "🏛️", desc: "Konsep Japandi Modern, Atap Asimetris, dan Tata Ruang 2 Lantai" },
+  struktur: { label: "Struktur & Mutu", icon: "🧱", desc: "Fondasi Footplat, Mutu Beton K-225, Bata Merah & Homogeneous 60x60" },
+  utilitas: { label: "Fisika & Sanitasi", icon: "🌿", desc: "Kaca 5mm Cahaya Alami, Sirkulasi Udara, dan KM Basah & Kering" },
+  fasilitas: { label: "Clubhouse & Fasilitas", icon: "🏊‍♂️", desc: "Private Clubhouse, Infinity Pool, Gym, Mini Golf 9 Hole & Game 4K" },
+  keamanan: { label: "Smart Home & Aman", icon: "🛡️", desc: "Smart Door Lock, One-Gate System, Smartgate RFID & CCTV 4K" },
+  lokasi: { label: "Lokasi & Klaster", icon: "📍", desc: "Orientasi 2 Koridor Sukoharjo, Gelora Merdeka & Karakter 3 Klaster" },
+  legalitas: { label: "Legalitas & Garansi", icon: "📜", desc: "SHM Siap Balik Nama, Rekening Resmi PT & Garansi 100 Hari BAST" }
+};
+
+let currentSuratConceptFilter = 'all';
+
+function switchSuratConceptCategory(catKey) {
+  currentSuratConceptFilter = catKey;
+  
+  // Update pills UI
+  const pills = document.querySelectorAll('.concept-filter-pill');
+  pills.forEach(p => {
+    if (p.getAttribute('data-cat') === catKey) {
+      p.classList.add('is-active');
+    } else {
+      p.classList.remove('is-active');
+    }
+  });
+
+  // Filter or highlight themes in themeNavScroller
+  const scroller = document.getElementById('themeNavScroller');
+  if (scroller) {
+    const chips = scroller.querySelectorAll('.theme-chip');
+    chips.forEach((chip, i) => {
+      const theme = SURAT_THEMES[i];
+      if (catKey === 'all' || theme.category === catKey) {
+        chip.style.display = 'inline-flex';
+        chip.classList.remove('is-dimmed');
+      } else {
+        chip.style.display = 'none';
+        chip.classList.add('is-dimmed');
+      }
+    });
+  }
+
+  // Jump to first matching theme
+  const firstMatchIdx = SURAT_THEMES.findIndex(t => catKey === 'all' || t.category === catKey);
+  if (firstMatchIdx !== -1) {
+    renderSuratTheme(firstMatchIdx);
+  }
+}
+
+function getSuratCintaExcerptForUnit(unit) {
+  const clusterKey = unit.cluster || 'nagoya';
+  const isDiamond = (unit.beds >= 4 || unit.lb >= 80);
+  const clusterNames = { nagoya: 'Klaster Nagoya', tokyo: 'Klaster Tokyo', osaka: 'Klaster Osaka' };
+  const cName = clusterNames[clusterKey] || 'Klaster Nagoya';
+
+  let clusterPoint = {
+    title: 'Nagoya: Dekat Pusat Fasilitas',
+    desc: 'Nagoya menjadi lokasi pusat clubhouse dan kolam renang bersama di Jalan Tentara Pelajar (Poin 11). Menempatkan aktivitas sehat dan waktu santai keluarga hanya beberapa langkah dari pintu rumah.'
+  };
+  if (clusterKey === 'osaka') {
+    clusterPoint = {
+      title: 'Osaka: Denyut Koridor Utama',
+      desc: 'Osaka menawarkan karakter dinamis di koridor Jalan Jenderal Sudirman (Poin 12). Konektivitas prima untuk keluarga aktif dan mobilitas tinggi menuju Solo Baru dan Sukoharjo kota.'
+    };
+  } else if (clusterKey === 'tokyo') {
+    clusterPoint = {
+      title: 'Tokyo: Enclave Privat 7 Unit',
+      desc: 'Tokyo menghadirkan karakter enclave berskala mikro 7 unit yang intim (Poin 13). Menjamin kehangatan bertetangga, ketenangan maksimal, dan privasi tanpa kebisingan lalu-lalang.'
+    };
+  }
+
+  const tierPoint = isDiamond ? {
+    tier: 'Diamond Suite (4 KT · 3 KM)',
+    desc: 'Empat kamar tidur dan tiga kamar mandi dengan garasi dalam ganda + carport (Poin 23, 24, 30). Dirancang leluasa untuk keluarga berkembang dengan pembagian zona privat di lantai atas.'
+  } : {
+    tier: 'Gold Signature (3 KT · 2 KM)',
+    desc: 'Tiga kamar tidur, dua kamar mandi (basah & kering), serta garasi dalam terintegrasi dan carport (Poin 21, 22, 29). Proporsi ruang efisien dengan kenyamanan penuh tanpa ruang mubazir.'
+  };
+
+  const materialPoints = [
+    { title: 'Mutu Beton K-225 & Footplat', desc: 'Struktur rangka kolom bertulang dengan fondasi footplat dan batu kali kokoh tahan gempa (Poin 73-75).' },
+    { title: 'Dinding Bata Merah & Plester Aci', desc: 'Bata merah alami berdaya redam suara tinggi, dilapisi cat eksterior weathershield tahan cuaca tropis (Poin 77-78).' },
+    { title: 'Lantai Homogeneous 60×60 cm', desc: 'Lantai granit HT bersih berpadu kusen aluminium powder coating matte dan pintu panel solid wood (Poin 79-81).' },
+    { title: 'Sirkulasi Alami & Kaca 5mm', desc: 'Cross ventilation dengan bukaan kaca lebar 5mm untuk pencahayaan matahari pagi yang menyehatkan (Poin 82-83).' },
+    { title: 'Kamar Mandi Basah & Kering', desc: 'Pemisahan area basah dan kering dengan sanitasi kloset duduk, shower, serta instalasi water heater ready (Poin 86-87).' },
+    { title: 'Smart Door Lock Multi-Akses', desc: 'Akses masuk digital menggunakan PIN, sidik jari, kartu RFID, dan smartphone aplikasi Andara Living (Poin 64).' }
+  ];
+
+  return {
+    clusterName: cName,
+    clusterPoint,
+    tierPoint,
+    materialPoints,
+    officialQuote: isDiamond 
+      ? 'Lebih banyak ruang bagi orang-orang yang berarti. Empat kamar tidur dan tiga kamar mandi memberi Diamond keleluasaan hidup yang tenang.' 
+      : 'Ruang untuk keluarga dan hari-hari yang terus berjalan. Tiga kamar tidur dan dua kamar mandi memberi Gold susunan yang dekat dengan kebutuhan keluarga.'
+  };
+}
+
+function getUnitClusterComparison(unit) {
+  const clusterKey = unit.cluster || 'nagoya';
+  const siblings = CATALOG_INVENTORY.filter(u => u.cluster === clusterKey);
+  const avgLt = Math.round(siblings.reduce((acc, u) => acc + (u.lt || 60), 0) / siblings.length);
+  const avgLb = Math.round(siblings.reduce((acc, u) => acc + (u.lb || 60), 0) / siblings.length);
+
+  const diffLt = unit.lt - avgLt;
+  const diffLb = unit.lb - avgLb;
+
+  let ltComparisonText = `${unit.lt} m² (Sesuai rata-rata klaster)`;
+  if (diffLt > 0) ltComparisonText = `${unit.lt} m² (+${diffLt} m² lebih lapang dari rata-rata ${avgLt} m²)`;
+  else if (diffLt < 0) ltComparisonText = `${unit.lt} m² (Desain kompak optimal, hemat perawatan)`;
+
+  let lbComparisonText = `${unit.lb} m² (Sesuai rata-rata klaster)`;
+  if (diffLb > 0) lbComparisonText = `${unit.lb} m² (+${diffLb} m² ruang ekstra berkonsep 2 lantai)`;
+  else if (diffLb < 0) lbComparisonText = `${unit.lb} m² (Efisiensi ruang cerdas)`;
+
+  let positionTitle = 'Posisi Inner Nyaman';
+  let positionAdvantage = 'Posisi di tengah barisan klaster, sangat tenang, jauh dari debu jalan, dan aman untuk anak bermain.';
+  if (unit.pos === 'hook') {
+    positionTitle = 'Posisi Hook 2 Muka Fasad';
+    positionAdvantage = 'Memiliki 2 sisi bukaan pencahayaan dan sirkulasi alami, pekarangan samping lebih asri, serta nilai investasi tertinggi.';
+  } else if (unit.pos === 'gate') {
+    positionTitle = 'Akses Boulevard Row 10m / Gate';
+    positionAdvantage = 'Berada tepat di jalur utama Avenue Boulevard dengan jalan terlebar (Row 10m), akses keluar-masuk paling cepat.';
+  }
+
+  // Differentiators based on specific unit
+  let uniquePoints = [];
+  if (clusterKey === 'nagoya') {
+    if (unit.id.startsWith('A')) {
+      uniquePoints = [
+        'Kavling deret A menghadap koridor boulevard utama klaster dengan jalan paving lebar 7-10 meter.',
+        'Pekarangan belakang privat ideal untuk taman tropis atau ruang makan terbuka semi-outdoor.',
+        'Hanya 30-45 meter dari gerbang utama The Park Clubhouse dan Infinity Pool.'
+      ];
+    } else {
+      uniquePoints = [
+        'Kavling deret B memiliki akses paling cepat menuju fasilitas Clubhouse dan Mini Golf (hanya 20-30 meter).',
+        'Pilihan harga masuk paling terjangkau (Best Value Perdana Rp 650 Juta) dengan spesifikasi 2 lantai utuh.',
+        'Sirkulasi udara pagi sangat sejuk terlindung dari paparan matahari terik sore hari.'
+      ];
+    }
+  } else if (clusterKey === 'osaka') {
+    if (unit.id === 'A.08' || unit.id === 'A.09') {
+      uniquePoints = [
+        'Unit Big Lot Istimewa (Tanah 110 m²) – kavling terluas di Klaster Osaka.',
+        'Kapasitas parkir hingga 3 kendaraan (Garasi dalam ganda + Carport kanopi).',
+        'Memiliki halaman belakang dan samping luas untuk ruang kumpul keluarga besar.'
+      ];
+    } else {
+      uniquePoints = [
+        'Akses instan hanya 20-30 meter menuju koridor utama Jalan Jenderal Sudirman.',
+        'Efisiensi mobilitas tertinggi bagi penghuni dengan ritme kerja dinamis di pusat Sukoharjo dan Solo.',
+        'Struktur 2 lantai Japandi Modern dengan carport lapang dan jalan depan paving lebar.'
+      ];
+    }
+  } else {
+    // Tokyo
+    if (unit.id === 'B.07') {
+      uniquePoints = [
+        'Kavling Terluas di Seluruh Kawasan The Park Townhouse (Tanah 125 m²).',
+        'Posisi sudut (Hook) eksklusif dengan area taman samping terluas.',
+        'Enclave ultra-privat hanya 7 keluarga dengan keamanan gerbang mandiri.'
+      ];
+    } else {
+      uniquePoints = [
+        'Bagian dari micro-enclave prestisius 7 unit dengan suasana kekeluargaan yang erat.',
+        'Lingkungan paling senyap, bebas polusi suara dan sirkulasi kendaraan luar.',
+        'Setiap unit dirancang dengan pencahayaan alami optimal dan void tangga elegan.'
+      ];
+    }
+  }
+
+  return {
+    avgLt,
+    avgLb,
+    ltComparisonText,
+    lbComparisonText,
+    positionTitle,
+    positionAdvantage,
+    uniquePoints
+  };
+}
+
+function getUnitSitePlanData(unit) {
+  const clusterKey = unit.cluster || 'nagoya';
+  const siteplanImgs = {
+    nagoya: 'assets/drive/siteplan-nagoya.webp',
+    osaka: 'assets/drive/siteplan_osaka_clean.webp',
+    tokyo: 'assets/drive/siteplan-tokyo.jpg'
+  };
+
+  // Coordinates percentages roughly mapped for pin placement
+  const pinCoordinates = {
+    // Nagoya
+    'A.01': { x: 22, y: 35 }, 'A.02': { x: 28, y: 36 }, 'A.03': { x: 34, y: 37 },
+    'A.04': { x: 40, y: 38 }, 'A.05': { x: 46, y: 39 }, 'A.06': { x: 52, y: 40 },
+    'A.07': { x: 58, y: 41 }, 'A.08': { x: 64, y: 42 }, 'A.09': { x: 72, y: 43 },
+    'B.02': { x: 30, y: 65 }, 'B.03': { x: 37, y: 66 }, 'B.04': { x: 44, y: 67 },
+    'B.05': { x: 54, y: 68 }, 'B.06': { x: 63, y: 69 }, 'B.07': { x: 72, y: 70 },
+    // Osaka
+    'A.1': { x: 25, y: 42 }, 'A.2': { x: 33, y: 43 }, 'A.3': { x: 41, y: 44 },
+    'A.4': { x: 49, y: 45 }, 'A.5': { x: 57, y: 46 }, 'A.6': { x: 65, y: 47 },
+    'A.7': { x: 73, y: 48 }, 'A.8': { x: 81, y: 50 }, 'A.9': { x: 89, y: 52 },
+    // Tokyo
+    'B.1': { x: 28, y: 50 }, 'B.2': { x: 38, y: 50 }, 'B.3': { x: 48, y: 50 },
+    'B.4': { x: 58, y: 50 }, 'B.5': { x: 68, y: 50 }, 'B.6': { x: 78, y: 50 },
+    'B.7': { x: 88, y: 50 }
+  };
+
+  const cleanId = unit.id;
+  const pin = pinCoordinates[cleanId] || { x: 50, y: 50 };
+
+  return {
+    img: siteplanImgs[clusterKey] || siteplanImgs.nagoya,
+    pinX: pin.x,
+    pinY: pin.y,
+    facing: (unit.id.startsWith('A') || unit.cluster === 'osaka') ? 'Hadap Selatan (Pencahayaan Teduh Sejuk)' : 'Hadap Utara (Pencahayaan Pagi Alami)',
+    roadRow: (unit.pos === 'gate' || unit.id === 'A.02') ? 'Row 10 Meter (Avenue Boulevard)' : 'Row 7-8 Meter (Jalan Lingkungan Paving K-300)'
+  };
+}
+
+function getUnitNearbyRadiusData(unit) {
+  const clusterKey = unit.cluster || 'nagoya';
+
+  let nearestHighlight = {
+    title: 'The Park Clubhouse & Infinity Pool',
+    distance: '35 Meter',
+    time: '30 Detik Jalan Kaki',
+    tag: 'FASILITAS INTERNAL UTAMA'
+  };
+
+  if (clusterKey === 'osaka') {
+    nearestHighlight = {
+      title: 'Koridor Utama Jl. Jenderal Sudirman',
+      distance: '25 Meter',
+      time: '20 Detik Jalan Kaki',
+      tag: 'AKSES KORIDOR KOTA'
+    };
+  } else if (clusterKey === 'tokyo') {
+    nearestHighlight = {
+      title: 'Gerbang Enclave Privat Tokyo',
+      distance: '15 Meter',
+      time: '15 Detik Jalan Kaki',
+      tag: 'AKSES ENCLAVE MANDIRI'
+    };
+  }
+
+  // POI List with distances tailored to cluster
+  const poiList = [
+    {
+      cat: 'internal',
+      icon: '🏊‍♂️',
+      name: 'Private Clubhouse & Infinity Pool',
+      dist: clusterKey === 'nagoya' ? '35 m' : '648 m',
+      time: clusterKey === 'nagoya' ? '30 dtk jalan kaki' : '2 mnt berkendara',
+      desc: 'Pusat kebugaran gym, lounge, cafe resto & kolam renang'
+    },
+    {
+      cat: 'internal',
+      icon: '⛳',
+      name: 'Mini Golf 9-Hole & Game Station 4K',
+      dist: clusterKey === 'nagoya' ? '40 m' : '650 m',
+      time: clusterKey === 'nagoya' ? '45 dtk jalan kaki' : '2 mnt berkendara',
+      desc: 'Rekreasi keluarga berpadu PlayStation 5 & Nintendo'
+    },
+    {
+      cat: 'internal',
+      icon: '🛡️',
+      name: 'Smartgate RFID & Pos Keamanan 24 Jam',
+      dist: '25 m',
+      time: '20 dtk jalan kaki',
+      desc: 'Satu gerbang akses terkontrol dengan kamera CCTV 4K'
+    },
+    {
+      cat: 'olahraga',
+      icon: '🎾',
+      name: 'Kompleks Gelora Merdeka (Tennis & Jogging)',
+      dist: '100 m',
+      time: '1 mnt jalan kaki',
+      desc: '6 lapangan tenis, stadion sepak bola, lintasan lari atletik'
+    },
+    {
+      cat: 'kota',
+      icon: '🛣️',
+      name: 'Koridor Jalan Jenderal Sudirman',
+      dist: clusterKey === 'osaka' ? '25 m' : clusterKey === 'tokyo' ? '40 m' : '600 m',
+      time: clusterKey === 'nagoya' ? '1.5 mnt berkendara' : '20 dtk jalan kaki',
+      desc: 'Akses arteri utama Sukoharjo menghubungkan Solo Baru'
+    },
+    {
+      cat: 'edukasi',
+      icon: '🎓',
+      name: 'SMK Negeri 1 & SMA Negeri 3 Sukoharjo',
+      dist: '350 m',
+      time: '2 mnt jalan kaki / 1 mnt kendaraan',
+      desc: 'Pusat pendidikan negeri unggulan koridor kota'
+    },
+    {
+      cat: 'kuliner',
+      icon: '🍗',
+      name: 'Sentra Kuliner Ayam Goreng Mbah Karto',
+      dist: '800 m',
+      time: '3 mnt berkendara',
+      desc: 'Destinasi kuliner legendaris kebanggaan Sukoharjo'
+    },
+    {
+      cat: 'belanja',
+      icon: '🛒',
+      name: 'Pasar Ir. Soekarno & Pusat Swalayan',
+      dist: '1,2 km',
+      time: '4 mnt berkendara',
+      desc: 'Pusat belanja harian komprehensif kebutuhan rumah tangga'
+    },
+    {
+      cat: 'medis',
+      icon: '🏥',
+      name: 'RSUD Ir. Soekarno & RS Indriati',
+      dist: '1,8 km',
+      time: '5 mnt berkendara',
+      desc: 'Fasilitas rujukan kesehatan pemerintah & swasta modern'
+    },
+    {
+      cat: 'publik',
+      icon: '🌳',
+      name: 'Alun-Alun Satya Negara & Pemerintahan',
+      dist: '2,0 km',
+      time: '6 mnt berkendara',
+      desc: 'Pusat pemerintahan kabupaten, perbankan & ruang hijau warga'
+    }
+  ];
+
+  return {
+    nearestHighlight,
+    poiList
+  };
+}
+
+function renderUnitDetailFullExtensions(unit) {
+  // 1. Surat Cinta Unit Excerpt
+  const scData = getSuratCintaExcerptForUnit(unit);
+  const scContainer = document.getElementById('detailSuratCintaSec');
+  if (scContainer) {
+    scContainer.innerHTML = `
+      <div class="detail-sec-head">
+        <span class="detail-sec-tag">SURAT CINTA · 99 KEUNGGULAN RESMI</span>
+        <h3 class="detail-sec-title">Kutipan Surat untuk Kavling ${unit.id}</h3>
+        <p class="detail-sec-desc">Karakter bangunan, filosofi ruang, dan jaminan mutu yang melingkupi hunian ini.</p>
+      </div>
+      <div class="unit-surat-excerpt-card">
+        <blockquote class="unit-surat-quote">
+          "${scData.officialQuote}"
+        </blockquote>
+        <div class="unit-surat-points-grid">
+          <div class="unit-surat-item">
+            <div class="usi-badge">KLASTER</div>
+            <strong class="usi-title">${scData.clusterPoint.title}</strong>
+            <p class="usi-text">${scData.clusterPoint.desc}</p>
+          </div>
+          <div class="unit-surat-item">
+            <div class="usi-badge">TIPE RUANG</div>
+            <strong class="usi-title">${scData.tierPoint.tier}</strong>
+            <p class="usi-text">${scData.tierPoint.desc}</p>
+          </div>
+        </div>
+        <div class="unit-surat-material-strip">
+          <span class="usm-label">Spesifikasi Material Resmi:</span>
+          <div class="usm-tags">
+            ${scData.materialPoints.map(m => `
+              <div class="usm-pill" title="${m.desc}">
+                <span class="usm-dot"></span>
+                <span>${m.title}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="unit-surat-action">
+          <button type="button" class="btn-read-full-surat" onclick="switchLandingTab('SuratCinta'); closeUnitDetail();">
+            <span>Baca 99 Keunggulan Lengkap di Surat Cinta</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  // 2. Unit Cluster Comparison Matrix
+  const compData = getUnitClusterComparison(unit);
+  const compContainer = document.getElementById('detailClusterComparisonSec');
+  if (compContainer) {
+    compContainer.innerHTML = `
+      <div class="detail-sec-head">
+        <span class="detail-sec-tag">KEUNGGULAN KOMPARATIF KAVLING</span>
+        <h3 class="detail-sec-title">Kelebihan Kavling ${unit.id} vs Unit Lain</h3>
+        <p class="detail-sec-desc">Bandingkan nilai istimewa kavling ini terhadap rata-rata unit di ${unit.cluster.toUpperCase()}.</p>
+      </div>
+      <div class="unit-comp-matrix-card">
+        <div class="comp-metric-row">
+          <div class="comp-metric-col">
+            <span class="cm-label">LUAS TANAH</span>
+            <strong class="cm-val">${unit.lt} m²</strong>
+            <span class="cm-sub">${compData.ltComparisonText}</span>
+          </div>
+          <div class="comp-metric-divider"></div>
+          <div class="comp-metric-col">
+            <span class="cm-label">LUAS BANGUNAN</span>
+            <strong class="cm-val">${unit.lb} m²</strong>
+            <span class="cm-sub">${compData.lbComparisonText}</span>
+          </div>
+        </div>
+
+        <div class="comp-position-highlight">
+          <div class="cph-icon">📍</div>
+          <div class="cph-body">
+            <strong class="cph-title">${compData.positionTitle}</strong>
+            <p class="cph-text">${compData.positionAdvantage}</p>
+          </div>
+        </div>
+
+        <div class="comp-differentiator-box">
+          <span class="cdb-header">Nilai Unik Kavling Ini:</span>
+          <ul class="cdb-list">
+            ${compData.uniquePoints.map(pt => `
+              <li>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2d6a4f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>${pt}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+
+  // 3. Site Plan & Pin Location
+  const spData = getUnitSitePlanData(unit);
+  const spContainer = document.getElementById('detailSitePlanSec');
+  if (spContainer) {
+    spContainer.innerHTML = `
+      <div class="detail-sec-head">
+        <span class="detail-sec-tag">SITE PLAN & TATA LETAK</span>
+        <h3 class="detail-sec-title">Posisi Kavling ${unit.id} pada Masterplan</h3>
+        <p class="detail-sec-desc">Orientasi kavling, lebar row jalan, dan zonasi lingkungan di sekitarnya.</p>
+      </div>
+      <div class="unit-siteplan-card">
+        <div class="siteplan-frame">
+          <img src="${spData.img}" alt="Site Plan Klaster ${unit.cluster}" class="siteplan-img" />
+          <div class="siteplan-pin-marker" style="left: ${spData.pinX}%; top: ${spData.pinY}%;">
+            <div class="pin-pulse"></div>
+            <div class="pin-badge">
+              <span class="pin-dot"></span>
+              <span>Kavling ${unit.id}</span>
+            </div>
+          </div>
+        </div>
+        <div class="siteplan-meta-strip">
+          <div class="sp-meta-item">
+            <span class="sp-lbl">Orientasi Bangunan:</span>
+            <strong class="sp-val">${spData.facing}</strong>
+          </div>
+          <div class="sp-meta-item">
+            <span class="sp-lbl">Lebar Jalan Depan:</span>
+            <strong class="sp-val">${spData.roadRow}</strong>
+          </div>
+          <div class="sp-meta-item">
+            <span class="sp-lbl">Status Unit:</span>
+            <strong class="sp-val" style="color: ${unit.status === 'Tersedia' ? '#2d6a4f' : '#b91c1c'};">${unit.status}</strong>
+          </div>
+        </div>
+        <div class="siteplan-action-row">
+          <button type="button" class="btn-open-siteplan-tab" onclick="switchLandingTab('SitePlan'); closeUnitDetail();">
+            <span>Buka Master Site Plan Interaktif Lengkap</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  // 4. Radius POI & Fasilitas Terdekat (Ruang Peta Unit)
+  const radData = getUnitNearbyRadiusData(unit);
+  const radContainer = document.getElementById('detailNearbyRadiusSec');
+  if (radContainer) {
+    radContainer.innerHTML = `
+      <div class="detail-sec-head">
+        <span class="detail-sec-tag">RUANG PETA & RADIUS TERDEKAT</span>
+        <h3 class="detail-sec-title">Aksesibilitas & Jarak Tempuh dari Kavling</h3>
+        <p class="detail-sec-desc">Estimasi waktu tempuh dari posisi unit menuju fasilitas internal dan ekosistem Sukoharjo.</p>
+      </div>
+
+      <!-- Hero Nearest Highlight -->
+      <div class="unit-nearest-hero-card">
+        <div class="unh-tag">${radData.nearestHighlight.tag}</div>
+        <div class="unh-row">
+          <div class="unh-left">
+            <span class="unh-sub">Paling Dekat Dengan:</span>
+            <h4 class="unh-title">${radData.nearestHighlight.title}</h4>
+          </div>
+          <div class="unh-right">
+            <span class="unh-dist">${radData.nearestHighlight.distance}</span>
+            <span class="unh-time">${radData.nearestHighlight.time}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- POI Distance Matrix -->
+      <div class="unit-poi-radius-grid">
+        ${radData.poiList.map(poi => `
+          <div class="poi-radius-card">
+            <div class="prc-icon">${poi.icon}</div>
+            <div class="prc-body">
+              <div class="prc-title-row">
+                <strong class="prc-title">${poi.name}</strong>
+                <span class="prc-dist-badge">${poi.dist}</span>
+              </div>
+              <p class="prc-desc">${poi.desc}</p>
+              <div class="prc-time-tag">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>${poi.time}</span>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="unit-radius-action-row">
+        <button type="button" class="btn-open-leaf-map" onclick="switchLandingTab('Beranda'); closeUnitDetail(); setTimeout(() => { const el = document.getElementById('secLokasiRadius'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 300);">
+          <span>Jelajahi Peta Interaktif Leaflet 17 Titik POI di Beranda</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    `;
+  }
+}
 
 let currentSuratThemeIdx = 0;
 let currentSpecType = 'gold';
