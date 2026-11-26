@@ -682,7 +682,7 @@ function prepareOpeningStandby() {
   if (appMain) appMain.style.display = 'flex';
 
   const topHeader = document.querySelector('.top-header');
-  if (topHeader) topHeader.style.display = 'flex';
+  if (topHeader) topHeader.style.display = 'none';
 
   document.querySelectorAll('#room-1 .stagger-item').forEach((el) => {
     el.classList.remove('is-visible');
@@ -830,7 +830,7 @@ function returnToWelcomePage() {
   if (mainTour) mainTour.style.display = 'flex';
 
   const topHeader = document.querySelector('.top-header');
-  if (topHeader) topHeader.style.display = 'flex';
+  if (topHeader) topHeader.style.display = 'none';
 
   if (typeof closeQuickModal === 'function') closeQuickModal();
   if (typeof closeSavedConfigModal === 'function') closeSavedConfigModal();
@@ -866,7 +866,7 @@ function returnToTourRoom1() {
   if (mainTour) mainTour.style.display = 'flex';
 
   const topHeader = document.querySelector('.top-header');
-  if (topHeader) topHeader.style.display = 'flex';
+  if (topHeader) topHeader.style.display = 'none';
 
   if (typeof closeQuickModal === 'function') closeQuickModal();
   if (typeof closeSavedConfigModal === 'function') closeSavedConfigModal();
@@ -2529,7 +2529,7 @@ function reopenStoryTour() {
   if (returnWidget) returnWidget.style.display = 'none';
   if (bgParallax) bgParallax.style.display = 'block';
   if (mainTour) mainTour.style.display = 'flex';
-  if (tourHeader) tourHeader.style.display = 'flex';
+  if (tourHeader) tourHeader.style.display = 'none';
   goToRoom(4); // Return directly to customizable room
   updateRoomBottomBarUI(4);
 }

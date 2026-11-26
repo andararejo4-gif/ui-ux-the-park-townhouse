@@ -5982,3 +5982,26 @@
   - Captured visual screenshots confirming pristine UI presentation.
   - Node syntax check passed with 0 errors.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #225: Permanently Decommission Legacy Top Header (.top-header) Across All Pages After Simpan Konfigurasi
+- **Context & Objective**:
+  - Per user request ("hapus navbar ini untuk setiap page setekah simpan konfigurasi" referencing `media_1795682451236_4394a35b.png`), ensure the legacy story tour header (`.top-header`, containing `.brand-lockup`, `#replayOpeningBtn`, and `#openCardsModalBtn` / `cards-pill`) is permanently removed and cannot appear on any page after configuration is saved.
+- **Key Changes Implemented**:
+  - **CSS Decommissioning (`styles.css`)**:
+    - Replaced `.top-header` display rules with strict suppression: `display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; border: none !important;` covering `.top-header`, `#replayOpeningBtn`, `#openCardsModalBtn`, and `.cards-pill`.
+    - Removed `.top-header` from sticky navbar rules and flex rules.
+  - **JavaScript State Cleanup (`app.js`)**:
+    - Replaced all legacy display invocations (`topHeader.style.display = 'flex'`) across `prepareOpeningStandby`, `returnToWelcomePage`, `returnToTourRoom1`, and `reopenStoryTour` with explicit `display = 'none'` suppression.
+  - **Cache Busting (`index.html`)**:
+    - Bumped assets to `styles.css?v=20261126ae` and `app.js?v=20261126o`.
+- **Verification via Chrome DevTools MCP**:
+  - Evaluated every page after configuration save (`Beranda`, `SuratCinta`, `SitePlan`, `Fasilitas`, `Unit`, `Mitra`):
+    - `hasTopHeader: false` across all pages.
+    - `hasReplayBtn: false` across all pages.
+    - `hasCardsPill: false` across all pages.
+    - `visibleOldNavbarCount: 0` across all pages.
+  - Node syntax check passed with 0 errors; CSS brace balance confirmed (2405 / 2405); HTML div balance confirmed (1179 / 1179).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

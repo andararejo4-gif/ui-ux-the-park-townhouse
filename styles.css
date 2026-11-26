@@ -840,14 +840,20 @@ body {
    HEADER & MAIN STAGE
    ========================================================================== */
 
-.top-header {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 20px 8px;
-  flex-shrink: 0;
+.top-header,
+#replayOpeningBtn,
+#openCardsModalBtn,
+.cards-pill {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
 }
 
 .brand-lockup {
@@ -18860,7 +18866,6 @@ body,
 }
 
 /* 3. NAVBAR PALETTE HARMONIZATION: Unify ALL navbars to Beranda luxury forest & gold palette */
-.top-header,
 .unit-navbar-header,
 .fasilitas-subpage-header,
 .siteplan-navbar-header,
@@ -18887,7 +18892,6 @@ body,
   justify-content: center !important;
 }
 
-.top-header,
 .mitra-subpage-header,
 .salesos-subpage-header {
   justify-content: space-between !important;
