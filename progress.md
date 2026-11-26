@@ -6079,3 +6079,27 @@
     3. Welcome door portal overlay and Ruang 1 dual-arch visual presentation.
   - Syntax and integrity checks: `node -c app.js` passed (0 errors); HTML divs balanced (1193 / 1193); CSS braces balanced (2614 / 2614); 0 decorative emojis.
 - **Status**: Completed & Verified locally.
+
+
+---
+
+### [2026-11-26] Progress #231: Ruang 1–7 Navbar Restoration & Official Daily Report Generation
+- **Context & Objectives**:
+  - Per user request: Restore `.top-header` navbar (Brand Lockup, Logo, Replay Opening button, Cards 3/99 counter pill) exclusively to Ruang 1–7 story tour while strictly preventing it from appearing on post-configuration pages (Beranda, Surat Cinta, Unit Detail, Site Plan, Fasilitas, Mitra).
+  - Generate comprehensive, audit-ready Daily Report (Laporan Harian Divisi IT) matching the exact structure and executive tone of sample document `IT-LH-23-NOV-2026`, including technical breakdowns, blueprint mappings, and 7 verified mobile snapshots.
+- **Key Changes Implemented**:
+  - **Ruang 1–7 Exclusive Top Header Restoration (`index.html`, `styles.css`, `app.js`)**:
+    - Restored `<header class="top-header">` inside `<main class="app-main" id="appMain">` with logo emblem, brand title, `#replayOpeningBtn`, and `#openCardsModalBtn`.
+    - Updated CSS `.top-header` layout and added isolation rule `.has-landing-active .top-header, #landingPageView .top-header, .landing-tab-panel .top-header { display: none !important; }`.
+    - Updated `app.js`: ensured `topHeader.style.display = 'flex'` inside `returnToTourRoom1()`, `finishOpening()`, and `reopenStoryTour()`, while enforcing `topHeader.style.display = 'none'` inside `switchLandingTab()` and `openUnitDetail()`.
+    - Bumped assets to `styles.css?v=20261126al` and `app.js?v=20261126w`.
+  - **Daily Report Generation (`laporan_harian_it_26_november_2026.md`)**:
+    - Compiled formal daily report artifact detailing all 10 work items completed on 26 November 2026 (DEV-27 through DEV-36).
+    - Embedded 7 high-resolution Chrome DevTools screenshots (Ruang 1 navbar, Ruang 2 persona engine, Surat Cinta clean layout, Leaflet Circle 1–3 map, Site Plan & comparison matrix, Saved Units drawer, and Kemitraan portal).
+- **Verification via Chrome DevTools MCP**:
+  - Live inspection confirmed:
+    - Ruang 1: `r1HeaderDisplay: "flex"`.
+    - Beranda: `berandaHeaderDisplay: "none"`.
+    - Unit Detail: `unitHeaderDisplay: "none"`.
+  - Code integrity verified: `node -c app.js` passed with 0 errors; HTML divs balanced (1198 / 1198); CSS braces balanced (2615 / 2615); 0 decorative emojis.
+- **Status**: Completed & Verified locally.

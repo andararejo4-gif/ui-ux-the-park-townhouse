@@ -846,7 +846,7 @@ function returnToWelcomePage() {
   if (mainTour) mainTour.style.display = 'flex';
 
   const topHeader = document.querySelector('.top-header');
-  if (topHeader) topHeader.style.display = 'none';
+  if (topHeader) topHeader.style.display = 'flex';
 
   if (typeof closeQuickModal === 'function') closeQuickModal();
   if (typeof closeSavedConfigModal === 'function') closeSavedConfigModal();
@@ -882,7 +882,7 @@ function returnToTourRoom1() {
   if (mainTour) mainTour.style.display = 'flex';
 
   const topHeader = document.querySelector('.top-header');
-  if (topHeader) topHeader.style.display = 'none';
+  if (topHeader) topHeader.style.display = 'flex';
 
   if (typeof closeQuickModal === 'function') closeQuickModal();
   if (typeof closeSavedConfigModal === 'function') closeSavedConfigModal();
@@ -2891,7 +2891,7 @@ function reopenStoryTour() {
   if (returnWidget) returnWidget.style.display = 'none';
   if (bgParallax) bgParallax.style.display = 'block';
   if (mainTour) mainTour.style.display = 'flex';
-  if (tourHeader) tourHeader.style.display = 'none';
+  if (tourHeader) tourHeader.style.display = 'flex';
   goToRoom(4); // Return directly to customizable room
   updateRoomBottomBarUI(4);
 }
@@ -3604,6 +3604,7 @@ function stepLightboxPhoto(delta) {
 }
 
 function openUnitDetail(clusterKey, unitId) {
+  const th = document.querySelector('.top-header'); if (th) th.style.display = 'none';
   const bgParallax = document.getElementById('parallaxBgStage'); if (bgParallax) bgParallax.style.display = 'none';
   const bgShutter = document.getElementById('transitionShutter'); if (bgShutter) bgShutter.style.display = 'none';
   const rootShell = document.getElementById('phoneShell'); if (rootShell) { rootShell.scrollLeft = 0; rootShell.classList.add('has-landing-active'); rootShell.classList.remove('app-entered'); }
@@ -4420,6 +4421,8 @@ function handleMitraSubmit(event) {
 }
 
 function switchLandingTab(tabName, btnEl) {
+  const th = document.querySelector('.top-header');
+  if (th) th.style.display = 'none';
   const norm = normalizeLandingTab(tabName);
   document.querySelectorAll('.landing-tab-panel').forEach(p => {
     p.style.setProperty('display', 'none', 'important');

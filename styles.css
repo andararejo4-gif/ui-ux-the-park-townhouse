@@ -840,20 +840,25 @@ body {
    HEADER & MAIN STAGE
    ========================================================================== */
 
-.top-header,
-#replayOpeningBtn,
-#openCardsModalBtn,
-.cards-pill {
+.top-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 8px;
+  flex-shrink: 0;
+}
+
+/* Strictly hide top-header when landing page / tab panels are active (Ruang 1-7 ONLY) */
+.has-landing-active .top-header,
+#landingPageView .top-header,
+.landing-tab-panel .top-header {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
   height: 0 !important;
-  min-height: 0 !important;
-  max-height: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: none !important;
 }
 
 .brand-lockup {
