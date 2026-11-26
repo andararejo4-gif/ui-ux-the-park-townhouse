@@ -6371,3 +6371,33 @@
 - **Verification**:
   - Confirmed CSS brace symmetry `2231:2231`, HTML div balance `1074:1074`, and clean JS syntax.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #205: Unified Container-Level Lateral Margins for Scrollable Beranda
+- **Context & Objective**:
+  - Per user request ("pada halaman scroll beranda, buat mergin kanan kiri") and visual review of Beranda sections:
+  - Eliminate inconsistent edge-bleeding and disparate margin/padding across `#panelBeranda` components.
+  - Architecturally establish clean, unified, responsive container-level lateral padding (`padding-left: clamp(14px, 3.8vw, 18px); padding-right: clamp(14px, 3.8vw, 18px);`) on `#panelBeranda`.
+- **Key Changes Implemented**:
+  - **`styles.css` Container-Level Margin Architecture**:
+    - Bound `#panelBeranda` to unified responsive lateral padding: `padding-left: clamp(14px, 3.8vw, 18px) !important; padding-right: clamp(14px, 3.8vw, 18px) !important;`.
+    - Added desktop container centering constraint: `@media (min-width: 768px) { #panelBeranda { max-width: 1200px !important; margin: 0 auto !important; padding-left: 24px !important; padding-right: 24px !important; } }`.
+    - Upgraded `.beranda-top-hero-unit` to matching rounded hero card aesthetic: `border-radius: 18px !important; margin-top: 12px !important; overflow: hidden !important; box-shadow: 0 8px 24px rgba(15, 36, 28, 0.08) !important;`.
+    - Upgraded `.beranda-metrics-grid` to unified luxury rounded cell block: `border: 1px solid rgba(17, 51, 42, 0.1) !important; border-radius: 14px !important; overflow: hidden !important; background: #ffffff !important; box-shadow: 0 4px 14px rgba(15, 36, 28, 0.04) !important; margin: 16px 0 !important;`.
+    - Streamlined all Beranda content sections (`.beranda-hero-box`, `.landing-section-card`, `#secNilaiLebihInvestasi`, `#secBerandaUnitShowcase`, `#secLokasiRadius`, `#secFasilitasKawasan`, `#secKalkulatorKpr`) to 100% width with `padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important;`.
+    - Aligned `.landing-cta-banner` and `.estate-footer-card` to span 100% width with 0 lateral margin to match identical padding boundaries.
+  - **`index.html` Cache Buster**:
+    - Bumped asset version to `styles.css?v=20261126j`.
+- **Verification via Chrome DevTools MCP**:
+    - Evaluated computed bounding rects on mobile viewport (502px):
+      - `heroUnit`: `{ left: 18px, right: 484.4px, width: 466.4px }`
+      - `metrics`: `{ left: 18px, right: 484.4px, width: 466.4px }`
+      - `sec3` (Nilai Lebih): `{ left: 18px, right: 484.4px, width: 466.4px }`
+      - `cta`: `{ left: 18px, right: 484.4px, width: 466.4px }`
+      - `footer`: `{ left: 18px, right: 484.4px, width: 466.4px }`
+    - 100% mathematical, symmetrical lateral margin equality across all sections verified.
+    - Captured high-resolution screenshots verifying visual balance across mobile and desktop.
+    - Verified CSS brace symmetry (`opens: 2239 == closes: 2239`), HTML div balance (`opens: 1074 == closes: 1074`), and clean JS syntax (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
