@@ -5969,3 +5969,25 @@
   - 100% mathematical equality: exact 18px symmetrical margins on both left and right edges.
   - Validated CSS brace symmetry (`opens: 2243 == closes: 2243`), HTML div balance (`opens: 1074 == closes: 1074`), and clean JS syntax (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #209: Removed Floating Photo Counter Badge (`📷 1 / 5`) from Unit Detail View
+- **Context & Objective**:
+  - Per user request ("hapus ini") with attachment `media_1795659939587_966ed504.png` showing the `📷 1 / 5` badge:
+  - Remove the floating gallery photo counter pill from the unit detail top navigation bar (`.unit-detail-floating-header`).
+- **Key Changes Implemented**:
+  - **`index.html` Markup Cleanup**:
+    - Removed `<span class="gallery-counter-badge" id="detailGalleryCounter">📷 1 / 5</span>` from `.unit-detail-header-actions`.
+    - Bumped asset version to `styles.css?v=20261126o`.
+  - **`styles.css` Rule Update**:
+    - Styled `.gallery-counter-badge { display: none !important; }` to prevent any unintended render.
+  - **`app.js` Compatibility**:
+    - Confirmed `setDetailGalleryIndex(idx)` already safely checks `if (counterEl)` before assigning text, preventing runtime errors.
+- **Verification via Chrome DevTools MCP**:
+  - Evaluated unit detail view via `openUnitDetail('A.02')`:
+    - `counterExists: false`.
+    - `headerActionsHtml`: contains only status pill (`<span class="unit-detail-status-pill status-sold" id="detailHeroStatus">Terjual</span>`).
+  - Validated CSS brace symmetry (`opens: 2243 == closes: 2243`), HTML div balance (`opens: 1074 == closes: 1074`), and clean JS syntax (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
