@@ -2813,10 +2813,10 @@ body {
   right: 0;
   z-index: 50;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(to top, rgba(20, 36, 28, 0.98), rgba(20, 36, 28, 0.90));
+  background: #091712 !important;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(229, 211, 175, 0.2);
+  border-top: 1px solid rgba(223, 185, 109, 0.25) !important;
   box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.35);
   display: flex;
   align-items: center;
@@ -2842,8 +2842,19 @@ body {
 
 .room-bar-pane .btn-back-outline {
   flex-shrink: 0;
-  min-width: 44px;
   min-height: 44px;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(223, 185, 109, 0.3) !important;
+  color: #f7ecd6 !important;
+  border-radius: 10px !important;
+  padding: 8px 14px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .room-bar-pane .nav-hint-locked {
@@ -18751,7 +18762,8 @@ body,
 .fasilitas-subpage,
 .unit-catalog-page-container,
 .mitra-page-container,
-.unit-detail-body {
+.unit-detail-body,
+.room-section {
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
@@ -18776,7 +18788,8 @@ body,
   .fasilitas-subpage,
   .unit-catalog-page-container,
   .mitra-page-container,
-  .unit-detail-body {
+  .unit-detail-body,
+  .room-section {
     max-width: 1200px !important;
     margin: 0 auto !important;
     padding-left: 24px !important;
@@ -18846,6 +18859,7 @@ body,
 }
 
 /* 3. NAVBAR PALETTE HARMONIZATION: Unify ALL navbars to Beranda luxury forest & gold palette */
+.top-header,
 .unit-navbar-header,
 .fasilitas-subpage-header,
 .siteplan-navbar-header,
@@ -18868,6 +18882,32 @@ body,
   flex-direction: row !important;
   align-items: center !important;
   justify-content: center !important;
+}
+
+.top-header {
+  justify-content: space-between !important;
+}
+
+.top-header .brand-title {
+  color: #f7ecd6 !important;
+}
+
+.top-header .brand-subtitle {
+  color: rgba(223, 185, 109, 0.85) !important;
+}
+
+.top-header .replay-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(223, 185, 109, 0.3) !important;
+  color: #f7ecd6 !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+}
+
+.top-header .cards-pill {
+  background: rgba(223, 185, 109, 0.15) !important;
+  border: 1px solid rgba(223, 185, 109, 0.4) !important;
+  color: #dfb96d !important;
 }
 
 .unit-navbar-header,

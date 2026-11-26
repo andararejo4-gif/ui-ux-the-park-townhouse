@@ -6230,3 +6230,37 @@
     - CSS brace symmetry (2280/2280) and HTML tag balance (6712/6712) verified.
     - Script syntax check `node -c app.js` passed with 0 errors.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+---
+
+### [2026-11-26] Progress #219: Fix Ruang 1–7 Virtual Tour Navigation, Eliminate Double Bottom Bar, and Align Layout Rules
+- **Context & Objective**:
+  - Per user question ("kenapa ruang 1-7 jadi begini"):
+  - Investigate and resolve visual inconsistencies, broken transitions, and layout conflicts occurring in the interactive 7-room virtual tour experience (`#appMain`, `#room-1` through `#room-7`).
+- **Root Cause Identified**:
+  - **Double Bottom Bar Collision**: When navigating to the virtual house tour (e.g. via `reopenStoryTour()` or `returnToTourRoom1()`), `#landingBottomBar` was never hidden and `#phoneShell` retained `has-landing-active`. This caused both bottom navigation bars to display simultaneously, overlapping and blocking the room action buttons.
+  - **Floating Return Widget Obstruction**: `#floatingReturnWidget` remained active and rendered on top of room tour content.
+  - **Arrow Characters Remaining**: All 6 back buttons (`.btn-back-outline`) in `#roomBottomBar` contained raw `<` (`&lt;`) arrow entities.
+  - **Navbar Inconsistency**: `.top-header` retained transparent styling instead of the unified luxury forest palette (`#091712` with champagne gold border) mandated across all pages in Progress #213.
+  - **Page Margins**: `.room-section` lacked unified lateral margins (`clamp(14px, 3.8vw, 18px)`).
+- **Key Changes Implemented**:
+  - **`app.js` Transition State Sanitization**:
+    - In `reopenStoryTour()` and `returnToTourRoom1()`: Removed `has-landing-active`, added `app-entered`, explicitly set `#landingBottomBar` to `display: none` / remove `is-visible`, hid `#floatingReturnWidget`, and restored `#parallaxBgStage` to `display: block`.
+    - In `directToBerandaOnLoad()`: Explicitly added `.is-hidden` to `#roomBottomBar`.
+  - **`index.html` Arrow Symbol Eradication**:
+    - Replaced all 6 instances of `<` (`&lt;`) in `#roomBottomBar` with clean semantic text `Kembali` on `.btn-back-outline`.
+    - Bumped script cache buster to `app.js?v=20261126k` and stylesheet to `styles.css?v=20261126z`.
+  - **`styles.css` Unified Navbar & Margin Integration**:
+    - Added `.top-header` to unified `#091712` luxury forest & gold border navbar palette with sticky positioning and 52px height.
+    - Added `.room-section` to unified page margin rules (`clamp(14px, 3.8vw, 18px)` mobile, `24px` desktop).
+    - Harmonized `#roomBottomBar` to `#091712` background and gold hairline border (`rgba(223, 185, 109, 0.25)`).
+    - Styled `.room-bar-pane .btn-back-outline` as a refined pill button for `Kembali` text.
+- **Verification via Chrome DevTools MCP**:
+  - Both view transitions tested and verified:
+    - `directToBerandaOnLoad()`: `landingBar = flex`, `roomBar = none`, `appMain = none`.
+    - `reopenStoryTour()`: `landingBar = none`, `roomBar = flex`, `appMain = flex`, `topHeaderBg = rgb(9, 23, 18)`.
+    - Step-by-step matrix check across all 7 rooms (`room-1` to `room-7`): each room has exactly 1 active section and 1 matching action pane; 0 arrow characters found.
+    - HTML tag balance (6712/6712) and CSS brace balance (2285/2285) verified.
+    - Node syntax compilation check `node -c app.js` passed with 0 errors.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+

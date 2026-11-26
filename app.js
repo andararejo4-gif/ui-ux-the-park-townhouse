@@ -82,6 +82,7 @@ function directToBerandaOnLoad() {
   const landingPage = document.getElementById('landingPageView');
   const returnWidget = document.getElementById('floatingReturnWidget');
   const bottomBar = document.getElementById('landingBottomBar');
+  const roomBottomBar = document.getElementById('roomBottomBar');
 
   if (openingOverlay) {
     openingOverlay.style.display = 'none';
@@ -91,6 +92,7 @@ function directToBerandaOnLoad() {
   if (appMain) appMain.style.display = 'none';
   if (topHeader) topHeader.style.display = 'none';
   if (landingPage) landingPage.style.display = 'flex';
+  if (roomBottomBar) roomBottomBar.classList.add('is-hidden');
   const bgParallax = document.getElementById('parallaxBgStage'); if (bgParallax) bgParallax.style.display = 'none';
   const bgShutter = document.getElementById('transitionShutter'); if (bgShutter) bgShutter.style.display = 'none';
   const rootShell = document.getElementById('phoneShell'); if (rootShell) { rootShell.scrollLeft = 0; rootShell.classList.add('has-landing-active'); }
@@ -821,6 +823,15 @@ function returnToTourRoom1() {
     bottomBar.style.display = 'none';
   }
 
+  const rootShell = document.getElementById('phoneShell');
+  if (rootShell) {
+    rootShell.classList.remove('has-landing-active');
+    rootShell.classList.add('app-entered');
+  }
+
+  const bgParallax = document.getElementById('parallaxBgStage');
+  if (bgParallax) bgParallax.style.display = 'block';
+
   const mainTour = document.getElementById('appMain');
   if (mainTour) mainTour.style.display = 'flex';
 
@@ -842,8 +853,7 @@ function returnToTourRoom1() {
 
   const widget = document.getElementById('floatingReturnWidget');
   if (widget) {
-    widget.style.display = 'block';
-    widget.classList.remove('has-bottom-bar');
+    widget.style.display = 'none';
   }
 }
 
@@ -2471,9 +2481,23 @@ function reopenStoryTour() {
   const mainTour = document.getElementById('appMain');
   const tourHeader = document.querySelector('.top-header');
   const savedModal = document.getElementById('savedConfigModal');
+  const rootShell = document.getElementById('phoneShell');
+  const landingBottomBar = document.getElementById('landingBottomBar');
+  const returnWidget = document.getElementById('floatingReturnWidget');
+  const bgParallax = document.getElementById('parallaxBgStage');
 
+  if (rootShell) {
+    rootShell.classList.remove('has-landing-active');
+    rootShell.classList.add('app-entered');
+  }
   if (savedModal) savedModal.style.display = 'none';
   if (landingPage) landingPage.style.display = 'none';
+  if (landingBottomBar) {
+    landingBottomBar.classList.remove('is-visible');
+    landingBottomBar.style.display = 'none';
+  }
+  if (returnWidget) returnWidget.style.display = 'none';
+  if (bgParallax) bgParallax.style.display = 'block';
   if (mainTour) mainTour.style.display = 'flex';
   if (tourHeader) tourHeader.style.display = 'flex';
   goToRoom(4); // Return directly to customizable room
