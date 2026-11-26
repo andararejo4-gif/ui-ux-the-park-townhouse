@@ -18763,7 +18763,8 @@ body,
 .unit-catalog-page-container,
 .mitra-page-container,
 .unit-detail-body,
-.room-section {
+.room-section,
+.salesos-page-container {
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
@@ -18789,7 +18790,8 @@ body,
   .unit-catalog-page-container,
   .mitra-page-container,
   .unit-detail-body,
-  .room-section {
+  .room-section,
+  .salesos-page-container {
     max-width: 1200px !important;
     margin: 0 auto !important;
     padding-left: 24px !important;
@@ -18815,7 +18817,8 @@ body,
 #panelSitePlan .landing-section-card,
 #panelFasilitas .landing-section-card,
 #panelUnit .landing-section-card,
-#panelMitra .landing-section-card {
+#panelMitra .landing-section-card,
+#panelSalesOS .landing-section-card {
   padding-left: 0 !important;
   padding-right: 0 !important;
   margin-left: 0 !important;
@@ -18864,7 +18867,9 @@ body,
 .fasilitas-subpage-header,
 .siteplan-navbar-header,
 .surat-navbar-header,
-.unit-detail-floating-header {
+.unit-detail-floating-header,
+.mitra-subpage-header,
+.salesos-subpage-header {
   position: sticky !important;
   top: 0 !important;
   z-index: 99999 !important;
@@ -18884,8 +18889,66 @@ body,
   justify-content: center !important;
 }
 
-.top-header {
+.top-header,
+.mitra-subpage-header,
+.salesos-subpage-header {
   justify-content: space-between !important;
+}
+
+.mitra-nav-spacer {
+  width: 56px;
+  flex-shrink: 0;
+}
+
+.btn-mitra-login {
+  background: rgba(223, 185, 109, 0.16) !important;
+  border: 1px solid rgba(223, 185, 109, 0.45) !important;
+  color: #f7ecd6 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 5px 14px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+  min-height: 32px !important;
+}
+
+.btn-mitra-login:hover {
+  background: rgba(223, 185, 109, 0.3) !important;
+  border-color: #dfb96d !important;
+  color: #ffffff !important;
+}
+
+.btn-salesos-nav-back {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(223, 185, 109, 0.3) !important;
+  color: #f7ecd6 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 5px 12px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 32px !important;
+}
+
+.salesos-role-badge {
+  background: rgba(223, 185, 109, 0.18);
+  border: 1px solid rgba(223, 185, 109, 0.45);
+  color: #dfb96d;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
 }
 
 .top-header .brand-title {
@@ -18913,7 +18976,8 @@ body,
 .unit-navbar-header,
 .fasilitas-subpage-header,
 .surat-navbar-header,
-.unit-detail-floating-header {
+.unit-detail-floating-header,
+.salesos-subpage-header {
   margin-left: calc(-1 * clamp(14px, 3.8vw, 18px)) !important;
   margin-right: calc(-1 * clamp(14px, 3.8vw, 18px)) !important;
   width: calc(100% + 2 * clamp(14px, 3.8vw, 18px)) !important;
@@ -18931,11 +18995,345 @@ body,
   .unit-navbar-header,
   .fasilitas-subpage-header,
   .surat-navbar-header,
-  .unit-detail-floating-header {
+  .unit-detail-floating-header,
+  .salesos-subpage-header {
     margin-left: -24px !important;
     margin-right: -24px !important;
     width: calc(100% + 48px) !important;
     max-width: calc(100% + 48px) !important;
+  }
+}
+
+/* ==========================================================================
+   DEVELOPER SALES OS (Enterprise Partner Portal v1.0)
+   ========================================================================== */
+.salesos-hero-card {
+  background: linear-gradient(135deg, #091712 0%, #122c22 100%);
+  border: 1px solid rgba(223, 185, 109, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  color: #f7ecd6;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.salesos-kicker {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #dfb96d;
+  text-transform: uppercase;
+}
+
+.salesos-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #f7ecd6;
+  margin: 2px 0;
+  line-height: 1.2;
+}
+
+.salesos-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.salesos-user-pill {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(223, 185, 109, 0.25);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.salesos-status-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+  flex-shrink: 0;
+}
+
+.salesos-user-pill strong {
+  display: block;
+  font-size: 12.5px;
+  color: #ffffff;
+}
+
+.salesos-user-pill small {
+  display: block;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.salesos-link-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 51, 42, 0.1);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(15, 36, 28, 0.04);
+}
+
+.salesos-link-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+
+.salesos-card-tag {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #93743e;
+  text-transform: uppercase;
+}
+
+.salesos-card-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #16241c;
+  margin: 2px 0 0;
+}
+
+.salesos-code-pill {
+  background: #091712;
+  border: 1px solid rgba(223, 185, 109, 0.4);
+  color: #dfb96d;
+  font-family: 'Plus Jakarta Sans', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.salesos-link-note {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  color: #556259;
+  line-height: 1.45;
+  margin: 0 0 10px;
+}
+
+.salesos-copy-box {
+  display: flex;
+  gap: 8px;
+}
+
+.salesos-input-link {
+  flex: 1;
+  background: #f8f6f0;
+  border: 1px solid #d9d2c4;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: 'Plus Jakarta Sans', monospace;
+  font-size: 11px;
+  color: #16241c;
+  outline: none;
+}
+
+.salesos-copy-box .btn-primary-forest {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font-size: 12px;
+  min-height: 38px;
+}
+
+.salesos-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.salesos-metric-box {
+  background: #ffffff;
+  border: 1px solid rgba(17, 51, 42, 0.08);
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(15, 36, 28, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.salesos-m-val {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #123324;
+}
+
+.salesos-m-lbl {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8.5px;
+  color: #6d7d73;
+  line-height: 1.2;
+}
+
+.salesos-section-head {
+  margin-bottom: 10px;
+}
+
+.salesos-section-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  color: #556259;
+  line-height: 1.45;
+  margin: 4px 0 0;
+}
+
+.salesos-pipeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.salesos-pipeline-item {
+  background: #ffffff;
+  border: 1px solid #ede8de;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pipeline-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pipeline-item-top strong {
+  display: block;
+  font-size: 12.5px;
+  color: #16241c;
+}
+
+.pipeline-item-top small {
+  display: block;
+  font-size: 10.5px;
+  color: #66786c;
+}
+
+.pipeline-status-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.pipeline-status-badge.is-progress {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.pipeline-status-badge.is-closing {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.pipeline-status-badge.is-survey {
+  background: #fefce8;
+  color: #a16207;
+  border: 1px solid #fef08a;
+}
+
+.pipeline-item-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #8c9b91;
+  border-top: 1px dashed #f0ece3;
+  padding-top: 5px;
+}
+
+.pipeline-lock-countdown {
+  font-weight: 600;
+  color: #123324;
+}
+
+.salesos-download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.salesos-download-item {
+  background: #ffffff;
+  border: 1px solid #ede8de;
+  border-radius: 10px;
+  padding: 10px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.salesos-download-item:hover {
+  border-color: #dfb96d;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.salesos-download-item.is-highlight {
+  background: #fbf8f2;
+  border-color: rgba(223, 185, 109, 0.5);
+}
+
+.salesos-dl-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #091712;
+  color: #dfb96d;
+  font-size: 9px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+}
+
+.salesos-dl-text strong {
+  display: block;
+  font-size: 11px;
+  color: #16241c;
+  line-height: 1.25;
+}
+
+.salesos-dl-text small {
+  display: block;
+  font-size: 9px;
+  color: #7b8c82;
+  line-height: 1.2;
+}
+
+@media (max-width: 480px) {
+  .salesos-download-grid {
+    grid-template-columns: 1fr;
   }
 }
 

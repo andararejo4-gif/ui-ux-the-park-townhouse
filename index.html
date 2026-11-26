@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261126z" />
+  <link rel="stylesheet" href="styles.css?v=20261126aa" />
 </head>
 
 <body>
@@ -4947,15 +4947,13 @@
           <!-- TAB 5: KEMITRAAN & PENDAFTARAN MITRA -->
           <section class="landing-tab-panel" id="panelMitra" style="display: none;">
             <div class="mitra-page-container">
-              <!-- Sticky Subpage Navbar Header -->
-              <div class="fasilitas-subpage-header">
-                <button type="button" class="f-back-nav-btn" onclick="switchLandingTab('Beranda')" aria-label="Kembali ke Beranda">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
+              <!-- Sticky Subpage Navbar Header (Tanpa Tombol Back, Dilengkapi Tombol Masuk) -->
+              <div class="fasilitas-subpage-header mitra-subpage-header">
+                <div class="mitra-nav-spacer"></div>
                 <h2 class="fasilitas-nav-title">Kemitraan</h2>
+                <button type="button" class="btn-mitra-login" onclick="openDeveloperSalesOS('login')" id="btnMitraHeaderLogin" title="Masuk ke Developer Sales OS">
+                  <span>Masuk</span>
+                </button>
               </div>
 
               <!-- Hero Showcase Card -->
@@ -5394,12 +5392,15 @@
                     <p class="mitra-success-desc" id="mitraSuccessDesc">
                       Terima kasih atas minat Anda bergabung sebagai mitra The Park Townhouse. Tim Kemitraan PT Andara Rejo Makmur akan memverifikasi data dan mengirimkan konfirmasi melalui WhatsApp.
                     </p>
-                    <div style="margin-top: 14px;">
-                      <a id="btnMitraWaDirect" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="btn-primary-forest btn-block" style="min-height: 44px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                    <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                      <button type="button" class="btn-primary-forest btn-block" onclick="openDeveloperSalesOS()" style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
+                        <span>Masuk ke Developer Sales OS</span>
+                      </button>
+                      <a id="btnMitraWaDirect" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="btn-back-outline btn-block" style="min-height: 44px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px;">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                           <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
                         </svg>
-                        <span>Konfirmasi Langsung via WhatsApp</span>
+                        <span>Konfirmasi via WhatsApp</span>
                       </a>
                     </div>
                   </div>
@@ -5481,6 +5482,188 @@
                 </a>
                 <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Beranda')" style="width: 100%; min-height: 44px; background: transparent; color: #16241c; border: 1px solid #c9c0b1;">
                   <span>Kembali ke Beranda</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 6: DEVELOPER SALES OS - PARTNER PORTAL -->
+          <section class="landing-tab-panel" id="panelSalesOS" style="display: none;">
+            <div class="salesos-page-container">
+              <!-- Sticky Subpage Navbar Header -->
+              <div class="fasilitas-subpage-header salesos-subpage-header">
+                <button type="button" class="btn-salesos-nav-back" onclick="switchLandingTab('Mitra')" aria-label="Kembali ke Kemitraan">
+                  <span>Kembali</span>
+                </button>
+                <h2 class="fasilitas-nav-title">Developer Sales OS</h2>
+                <span class="salesos-role-badge" id="salesOsActiveRoleBadge">Referral Partner</span>
+              </div>
+
+              <!-- Partner Workspace Welcome & Identification -->
+              <div class="landing-section-card" style="padding-top: 14px;">
+                <div class="salesos-hero-card">
+                  <div class="salesos-hero-brand">
+                    <span class="salesos-kicker">PT ANDARA REJO MAKMUR · ENTERPRISE PORTAL</span>
+                    <h2 class="salesos-title">Developer Sales OS</h2>
+                    <p class="salesos-sub">Portal Manajemen Mitra &amp; Single Source of Truth Terpadu</p>
+                  </div>
+                  <div class="salesos-user-pill">
+                    <div class="salesos-status-indicator"></div>
+                    <div>
+                      <strong id="salesOsPartnerName">Mitra Rekanan Resmi</strong>
+                      <small id="salesOsStatusLabel">Akun Terverifikasi · Atribusi Aktif</small>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Attribution & Referral Link Card -->
+                <div class="salesos-link-card">
+                  <div class="salesos-link-head">
+                    <div>
+                      <span class="salesos-card-tag">TAUTAN REFERRAL &amp; KODE KONTEN RESMI</span>
+                      <h3 class="salesos-card-title">Parameter Atribusi Terproteksi 90 Hari</h3>
+                    </div>
+                    <span class="salesos-code-pill" id="salesOsPartnerCode">ANDARA-REF-8821</span>
+                  </div>
+                  <p class="salesos-link-note">
+                    Bagikan tautan resmi ini kepada calon pembeli atau cantumkan pada materi konten promosi Anda. Setiap kunjungan terkunci otomatis atas nama Anda di Developer Sales OS tanpa risiko klaim ganda.
+                  </p>
+                  <div class="salesos-copy-box">
+                    <input type="text" id="salesOsPartnerLinkInput" readonly value="https://theparktownhouse.com/?ref=ANDARA-REF-8821" class="salesos-input-link" />
+                    <button type="button" class="btn-primary-forest" onclick="copySalesOsPartnerLink()" id="btnCopySalesOsLink">
+                      <span id="copyLinkBtnText">Salin Tautan</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 4 Real-time Metric Boxes (Single Row 4-Columns) -->
+                <div class="salesos-metrics-grid">
+                  <div class="salesos-metric-box">
+                    <span class="salesos-m-val" id="salesOsStatClicks">142</span>
+                    <span class="salesos-m-lbl">Kunjungan Tautan</span>
+                  </div>
+                  <div class="salesos-metric-box">
+                    <span class="salesos-m-val" id="salesOsStatLeads">8</span>
+                    <span class="salesos-m-lbl">Prospek Terkunci</span>
+                  </div>
+                  <div class="salesos-metric-box">
+                    <span class="salesos-m-val" id="salesOsStatClosings">2</span>
+                    <span class="salesos-m-lbl">Unit Ter-Booking</span>
+                  </div>
+                  <div class="salesos-metric-box">
+                    <span class="salesos-m-val" id="salesOsStatCommission" style="font-size: 11px;">Rp 15 Jt</span>
+                    <span class="salesos-m-lbl">Estimasi Komisi</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pipeline Prospek Terkunci (Single Source of Truth) -->
+              <div class="landing-section-card">
+                <div class="salesos-section-head">
+                  <span class="section-tag-gold">PIPELINE ATRIBUSI RESMI</span>
+                  <h3 class="salesos-card-title">Daftar Prospek Terkunci (90 Hari)</h3>
+                  <p class="salesos-section-desc">
+                    Data calon pembeli yang tercatat melalui tautan kemitraan Anda. Hak komisi dilindungi sistem secara transparan hingga serah terima unit.
+                  </p>
+                </div>
+
+                <div class="salesos-pipeline-list">
+                  <div class="salesos-pipeline-item">
+                    <div class="pipeline-item-top">
+                      <div>
+                        <strong>Bpk. Hendra S.</strong>
+                        <small>Minat: Nagoya B.03 (LB 80 m²)</small>
+                      </div>
+                      <span class="pipeline-status-badge is-progress">Proses KPR Bank</span>
+                    </div>
+                    <div class="pipeline-item-foot">
+                      <span>Terdaftar: 12 Nov 2026</span>
+                      <span class="pipeline-lock-countdown">Sisa Proteksi: 74 Hari</span>
+                    </div>
+                  </div>
+
+                  <div class="salesos-pipeline-item">
+                    <div class="pipeline-item-top">
+                      <div>
+                        <strong>Ibu Ratna Dewi</strong>
+                        <small>Minat: Tokyo B.02 (LB 60 m²)</small>
+                      </div>
+                      <span class="pipeline-status-badge is-closing">Booking Fee Sah</span>
+                    </div>
+                    <div class="pipeline-item-foot">
+                      <span>Terdaftar: 18 Nov 2026</span>
+                      <span class="pipeline-lock-countdown">Sisa Proteksi: 82 Hari</span>
+                    </div>
+                  </div>
+
+                  <div class="salesos-pipeline-item">
+                    <div class="pipeline-item-top">
+                      <div>
+                        <strong>dr. Aditya Kurniawan</strong>
+                        <small>Minat: Osaka Double Lot Hook</small>
+                      </div>
+                      <span class="pipeline-status-badge is-survey">Survei Lokasi</span>
+                    </div>
+                    <div class="pipeline-item-foot">
+                      <span>Terdaftar: 24 Nov 2026</span>
+                      <span class="pipeline-lock-countdown">Sisa Proteksi: 88 Hari</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pustaka Aset & Starter Kit Unduhan -->
+              <div class="landing-section-card">
+                <div class="salesos-section-head">
+                  <span class="section-tag-gold">CLOUD DRIVE ASSET LIBRARY</span>
+                  <h3 class="salesos-card-title">Pustaka Aset HD 4K &amp; Bank Fakta</h3>
+                  <p class="salesos-section-desc">
+                    Unduh materi promosi resmi, video render 4K, denah arsitektur lengkap, dan dokumen legalitas terverifikasi untuk materi publikasi Anda.
+                  </p>
+                </div>
+
+                <div class="salesos-download-grid">
+                  <a href="assets/drive/denah-tipe60.jpg" download class="salesos-download-item">
+                    <div class="salesos-dl-icon">PDF</div>
+                    <div class="salesos-dl-text">
+                      <strong>Brosur Digital &amp; Denah Arsitektur</strong>
+                      <small>Format PDF HD · Tipe 60 &amp; 80</small>
+                    </div>
+                  </a>
+
+                  <a href="assets/drive/aerial-drone.jpeg" download class="salesos-download-item">
+                    <div class="salesos-dl-icon">IMG</div>
+                    <div class="salesos-dl-text">
+                      <strong>Koleksi Foto &amp; Render Eksterior</strong>
+                      <small>Format Resolusi Tinggi · Fasad &amp; Gate</small>
+                    </div>
+                  </a>
+
+                  <a href="assets/drive/clubhouse.png" download class="salesos-download-item">
+                    <div class="salesos-dl-icon">4K</div>
+                    <div class="salesos-dl-text">
+                      <strong>Materi Fasilitas &amp; Clubhouse</strong>
+                      <small>Aset Promosi Siap Tayang Medsos</small>
+                    </div>
+                  </a>
+
+                  <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Sales%20OS%2C%20mohon%20akses%20Google%20Drive%20Pustaka%20Aset%20Lengkap%20Mitra." target="_blank" rel="noopener noreferrer" class="salesos-download-item is-highlight">
+                    <div class="salesos-dl-icon">DRIVE</div>
+                    <div class="salesos-dl-text">
+                      <strong>Akses Pustaka Cloud Drive Lengkap</strong>
+                      <small>Seluruh File Video 4K, Voiceover, &amp; SOP</small>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Bottom Actions -->
+              <div style="padding: 16px 0; display: flex; flex-direction: column; gap: 10px;">
+                <a href="https://wa.me/6281234567890?text=Halo%20Tim%20Developer%20Sales%20OS%2C%20saya%20ingin%20konsultasi%20mengenai%20status%20komisi%20dan%20pipeline%20prospek%20kemitraan." target="_blank" rel="noopener noreferrer" class="btn-primary-forest" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px;">
+                  <span>Konsultasi PIC Developer Sales OS (WhatsApp)</span>
+                </a>
+                <button type="button" class="btn-back-outline" onclick="switchLandingTab('Mitra')" style="width: 100%; min-height: 44px;">
+                  <span>Kembali ke Halaman Kemitraan</span>
                 </button>
               </div>
             </div>
@@ -5810,7 +5993,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261126k"></script>
+  <script src="app.js?v=20261126l"></script>
 </body>
 
 </html>

@@ -3724,7 +3724,81 @@ function normalizeLandingTab(tabName) {
   if (t === 'siteplan' || t === 'masterplan' || t === 'site_plan') return 'SitePlan';
   if (t === 'fasilitas') return 'Fasilitas';
   if (t === 'mitra' || t === 'kemitraan') return 'Mitra';
+  if (t === 'salesos' || t === 'sales_os' || t === 'developersalesos' || t === 'developer_sales_os') return 'SalesOS';
   return tabName.charAt(0).toUpperCase() + tabName.slice(1);
+}
+
+function openDeveloperSalesOS(roleOrAction, partnerName) {
+  if (partnerName) {
+    try { localStorage.setItem('theParkPartnerName', partnerName); } catch (_) { }
+  }
+  if (roleOrAction && roleOrAction !== 'login' && roleOrAction !== 'new') {
+    try { localStorage.setItem('theParkPartnerRole', roleOrAction); } catch (_) { }
+  }
+
+  let savedName = partnerName;
+  if (!savedName) {
+    try { savedName = localStorage.getItem('theParkPartnerName'); } catch (_) { }
+  }
+  if (!savedName) savedName = 'Mitra Rekanan Resmi';
+
+  let savedRole = (roleOrAction && roleOrAction !== 'login' && roleOrAction !== 'new') ? roleOrAction : '';
+  if (!savedRole) {
+    try { savedRole = localStorage.getItem('theParkPartnerRole'); } catch (_) { }
+  }
+  if (!savedRole) savedRole = 'Referral Partner';
+
+  const nameEl = document.getElementById('salesOsPartnerName');
+  if (nameEl) nameEl.textContent = savedName;
+
+  const roleBadge = document.getElementById('salesOsActiveRoleBadge');
+  if (roleBadge) roleBadge.textContent = savedRole;
+
+  const rolePrefix = savedRole.toLowerCase().includes('sales') ? 'SLS' : (savedRole.toLowerCase().includes('kreator') ? 'KTR' : 'REF');
+  const refCode = `ANDARA-${rolePrefix}-8821`;
+
+  const partnerCodeEl = document.getElementById('salesOsPartnerCode');
+  if (partnerCodeEl) partnerCodeEl.textContent = refCode;
+
+  const linkInput = document.getElementById('salesOsPartnerLinkInput');
+  if (linkInput) {
+    const loc = window.location;
+    const base = `${loc.protocol}//${loc.host}${loc.pathname}`;
+    linkInput.value = `${base}?ref=${refCode}`;
+  }
+
+  switchLandingTab('SalesOS');
+}
+
+function copySalesOsPartnerLink() {
+  const linkInput = document.getElementById('salesOsPartnerLinkInput');
+  const btnText = document.getElementById('copyLinkBtnText');
+  if (!linkInput) return;
+
+  linkInput.select();
+  linkInput.setSelectionRange(0, 99999);
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(linkInput.value).then(() => {
+      if (btnText) {
+        const orig = btnText.textContent;
+        btnText.textContent = 'Tautan Tersalin!';
+        setTimeout(() => { btnText.textContent = orig; }, 2200);
+      }
+    }).catch(() => {
+      document.execCommand('copy');
+      if (btnText) {
+        btnText.textContent = 'Tersalin!';
+        setTimeout(() => { btnText.textContent = 'Salin Tautan'; }, 2200);
+      }
+    });
+  } else {
+    document.execCommand('copy');
+    if (btnText) {
+      btnText.textContent = 'Tersalin!';
+      setTimeout(() => { btnText.textContent = 'Salin Tautan'; }, 2200);
+    }
+  }
 }
 
 function switchMitraTrack(track) {
@@ -3912,6 +3986,12 @@ function handleMitraSubmit(event) {
 
   form.reset();
   handleProgramChange(program);
+
+  // Otomatis navigasikan ke Developer Sales OS dengan profil mitra terdaftar
+  setTimeout(() => {
+    openDeveloperSalesOS(program, nama);
+  }, 1200);
+
   return false;
 }
 

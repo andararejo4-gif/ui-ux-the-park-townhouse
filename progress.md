@@ -6264,3 +6264,41 @@
     - Node syntax compilation check `node -c app.js` passed with 0 errors.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
 
+---
+
+### [2026-11-26] Progress #220: Halaman Mitra Header Login Button, Navbar Back Button Removal, and Developer Sales OS Integration
+- **Context & Objective**:
+  - Per user command:
+    1. On Halaman Mitra (`#panelMitra`), remove the back/close navbar button (`.f-back-nav-btn` with `switchLandingTab('Beranda')`).
+    2. Add a "Masuk" button in the header of Halaman Mitra.
+    3. Upon successful partner registration (or clicking "Masuk"), navigate to the "Developer Sales OS" portal.
+- **Key Changes Implemented**:
+  - **`index.html` Markup Updates**:
+    - **Halaman Mitra Header (`.mitra-subpage-header`)**: Removed `<button type="button" class="f-back-nav-btn" ...>` completely. Added balanced left spacer (`.mitra-nav-spacer`) and right login button `<button type="button" class="btn-mitra-login" onclick="openDeveloperSalesOS('login')" id="btnMitraHeaderLogin"><span>Masuk</span></button>`.
+    - **Registration Success Modal (`#mitraSuccessAlert`)**: Added direct button `<button type="button" class="btn-primary-forest btn-block" onclick="openDeveloperSalesOS()"><span>Masuk ke Developer Sales OS</span></button>`.
+    - **Developer Sales OS Section (`#panelSalesOS`)**: Added dedicated enterprise partner portal view featuring:
+      - Sticky header with back to Mitra button, title, and role badge (`Referral Partner` / `Sales Partner` / `Kreator Konten`).
+      - Partner workspace card with verified status badge and dynamic partner name.
+      - 90-day single-source-of-truth referral link generator with copy button (`copySalesOsPartnerLink()`) and unique code badge.
+      - 4 real-time stat boxes: `Kunjungan Tautan`, `Prospek Terkunci`, `Unit Ter-Booking`, `Estimasi Komisi`.
+      - 90-day pipeline lock card with customer status, property interest, and remaining lock countdown.
+      - Asset Cloud Library download grid (PDF brochures, 4K render photos, Clubhouse videos, Google Drive master library).
+      - Direct WhatsApp concierge consultation and return buttons.
+    - **Cache Busters**: Bumped to `styles.css?v=20261126aa` and `app.js?v=20261126l`.
+  - **`styles.css` Styling**:
+    - Included `#panelSalesOS`, `.salesos-page-container`, and `.mitra-subpage-header` in unified page layout, margin rules (`clamp(14px, 3.8vw, 18px)` mobile, `24px` desktop), and luxury forest header palette (`#091712`).
+    - Styled `.btn-mitra-login`, `.btn-salesos-nav-back`, `.salesos-role-badge`, `.salesos-hero-card`, `.salesos-link-card`, `.salesos-metrics-grid`, `.salesos-pipeline-item`, and `.salesos-download-grid`.
+  - **`app.js` Interactive Routing & Provisioning**:
+    - Updated `normalizeLandingTab(tabName)` to recognize `'salesos'`, `'developersalesos'`, and `'developer_sales_os'`.
+    - Implemented `openDeveloperSalesOS(roleOrAction, partnerName)` to initialize partner identity and switch tabs smoothly.
+    - Implemented `copySalesOsPartnerLink()` with clipboard API integration and dynamic button feedback.
+    - In `handleMitraSubmit(event)`: Configured automated 1.2s transition to Developer Sales OS workspace upon successful partner registration.
+- **Verification via Chrome DevTools MCP**:
+  - Live DOM geometry and routing checks:
+    - On `#panelMitra`: `backBtnExists: false`, `loginBtnText: "Masuk"`, `loginBtnDisplay: "flex"`.
+    - On clicking "Masuk": `#panelSalesOS` opens smoothly (`display: flex`, title: `Developer Sales OS`, partner code: `ANDARA-REF-8821`).
+    - Form submission test: Submitting registration provisions the workspace and automatically transitions to Developer Sales OS with registered partner name ("Budi Santoso, S.T.").
+    - CSS brace symmetry (2333/2333) and HTML tag balance (6933/6933) fully matched.
+    - Node syntax check `node -c app.js` passed with 0 errors.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
