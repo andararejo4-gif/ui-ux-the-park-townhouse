@@ -8885,24 +8885,22 @@ body {
   top: 0;
   z-index: 99999 !important;
   display: flex !important;
-  flex-direction: column !important;
+  flex-direction: row !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 10px !important;
-  padding: 12px 16px 14px !important;
-  height: auto !important;
-  min-height: 84px !important;
-  max-height: none !important;
-  margin: 0 0 12px 0 !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
   width: 100% !important;
   box-sizing: border-box;
-  background: rgba(12, 35, 24, 0.96) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border-radius: 0 0 18px 18px !important;
-  border: 1px solid rgba(229, 211, 175, 0.2) !important;
-  border-top: none !important;
-  box-shadow: 0 8px 24px rgba(12, 35, 24, 0.16) !important;
+  background: #ffffff !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(17, 51, 42, 0.08) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 2px 10px rgba(12, 35, 24, 0.04) !important;
+  position: relative !important;
 }
 
 .fasilitas-nav-title {
@@ -8973,20 +8971,19 @@ body {
   flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 4px !important;
+  gap: 6px !important;
   padding: 4px !important;
-  background: rgba(255, 255, 255, 0.10) !important;
-  border: 1px solid rgba(229, 211, 175, 0.22) !important;
+  background: #f1f5f3 !important;
+  border: 1px solid #dce5e0 !important;
   border-radius: 999px !important;
   width: 100% !important;
-  max-width: 520px !important;
+  max-width: 480px !important;
   align-self: center !important;
   height: auto !important;
-  min-height: 44px !important;
+  min-height: 42px !important;
   box-sizing: border-box !important;
   margin: 0 auto !important;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2) !important;
-  order: 2 !important;
+  box-shadow: none !important;
 }
 
 .fasilitas-subpage-pills .f-sub-pill,
@@ -8996,8 +8993,8 @@ body {
 #siteplanClusterTabs .f-sub-pill,
 #siteplanClusterTabs .fasilitas-sub-pill {
   flex: 1 1 0 !important;
-  padding: 6px 10px !important;
-  font-size: 11.5px !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
   font-weight: 600 !important;
   letter-spacing: -0.01em;
   min-width: 0 !important;
@@ -9008,7 +9005,7 @@ body {
   border: none !important;
   outline: none !important;
   background: transparent !important;
-  color: rgba(245, 242, 235, 0.85) !important;
+  color: #2d4036 !important;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex !important;
@@ -9024,7 +9021,7 @@ body {
 #unitClusterTabs .fasilitas-sub-pill:hover,
 #siteplanClusterTabs .f-sub-pill:hover,
 #siteplanClusterTabs .fasilitas-sub-pill:hover {
-  color: #ffffff !important;
+  color: #11332a !important;
 }
 
 .fasilitas-subpage-pills .f-sub-pill.is-active,
@@ -9033,10 +9030,10 @@ body {
 #unitClusterTabs .fasilitas-sub-pill.is-active,
 #siteplanClusterTabs .f-sub-pill.is-active,
 #siteplanClusterTabs .fasilitas-sub-pill.is-active {
-  background: #ffffff !important;
-  color: #11332a !important;
+  background: #11332a !important;
+  color: #ffffff !important;
   font-weight: 700 !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 2px 8px rgba(17, 51, 42, 0.22) !important;
 }
 
 /* Detail Hero Card */
@@ -17548,54 +17545,127 @@ body {
    (Exact Match to User Attachments: Header, Hero, Showcase, Gallery)
    ========================================================================== */
 
-/* 1. Header & Navigation Frame (No Margins, Seamless Edge-to-Edge) */
+/* 1. Header & Navigation Frame (Edge-to-Edge Pure Navbar & Detached Slidebars) */
 .fasilitas-subpage-header,
 .siteplan-navbar-header,
 .unit-navbar-header {
-  position: static !important;
-  top: auto !important;
-  z-index: 1 !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 99999 !important;
   background: #ffffff !important;
   border: none !important;
   border-bottom: 1px solid rgba(17, 51, 42, 0.08) !important;
   border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 14px 16px !important;
+  box-shadow: 0 2px 10px rgba(12, 35, 24, 0.04) !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  padding: 0 16px !important;
   margin: 0 !important;
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
 }
 
 .fasilitas-subpage-header .fasilitas-nav-title,
 .siteplan-navbar-header .siteplan-nav-title,
 .unit-navbar-header .unit-nav-title {
   color: #11332a !important;
+  font-family: var(--font-serif), serif !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+  line-height: 1.2 !important;
 }
 
-.fasilitas-subpage-header .fasilitas-subpage-pills,
-.siteplan-navbar-header .fasilitas-subpage-pills,
-.unit-navbar-header .fasilitas-subpage-pills {
+/* Subpage Clean Back Navigation Button */
+.f-back-nav-btn {
+  position: absolute !important;
+  left: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border-radius: 50% !important;
+  background: #f1f5f3 !important;
+  border: 1px solid rgba(17, 51, 42, 0.1) !important;
+  color: #11332a !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  padding: 0 !important;
+  z-index: 2 !important;
+}
+.f-back-nav-btn:hover {
+  background: #11332a !important;
+  color: #ffffff !important;
+}
+
+/* Detached Slidebar Container Placed Below Navbar */
+.siteplan-cluster-bar-wrap,
+.unit-cluster-bar-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 12px 16px 8px !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  box-sizing: border-box !important;
+}
+
+.siteplan-cluster-bar-wrap .fasilitas-subpage-pills,
+.unit-cluster-bar-wrap .fasilitas-subpage-pills {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  padding: 4px !important;
   background: #f1f5f3 !important;
   border: 1px solid #dce5e0 !important;
   border-radius: 999px !important;
   width: 100% !important;
   max-width: 460px !important;
   margin: 0 auto !important;
+  box-sizing: border-box !important;
 }
 
-.fasilitas-subpage-header .fasilitas-subpage-pills .f-sub-pill,
-.siteplan-navbar-header .fasilitas-subpage-pills .f-sub-pill,
-.unit-navbar-header .fasilitas-subpage-pills .f-sub-pill {
+.siteplan-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill,
+.unit-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill {
+  flex: 1 1 0 !important;
+  min-height: 38px !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
   color: #3b4d44 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 999px !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  transition: all 0.2s ease !important;
+  white-space: nowrap !important;
 }
 
-.fasilitas-subpage-header .fasilitas-subpage-pills .f-sub-pill.is-active,
-.siteplan-navbar-header .fasilitas-subpage-pills .f-sub-pill.is-active,
-.unit-navbar-header .fasilitas-subpage-pills .f-sub-pill.is-active {
+.siteplan-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill.is-active,
+.unit-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill.is-active {
   background: #11332a !important;
   color: #ffffff !important;
-  border-radius: 999px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(17, 51, 42, 0.22) !important;
 }
 
 /* 2. Top Photo & Video Hero Banners (Full-Width Flush, Zero Margins) */

@@ -6152,3 +6152,30 @@
   - Captured viewport screenshot (`media_0.png`) showing `#videoDisplayImg` (`gate.png`): confirmed the entire lighting atmosphere is rich emerald and forest green with zero dead black tones.
   - Validated CSS brace symmetry (`2173:2173`) and JS syntax clean (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+---
+
+### [2026-11-26] Progress #196: Pure Navbar Header for Fasilitas & Detached Segmented Slidebars
+- **Context & Objective**:
+  - Per user requests:
+    1. "buat slide bar nya bukan terdapat pada navbar" (referencing `media_1795587118209_e647fe6b.png` for Site Plan): Segmented slide bar cluster tabs (`Nagoya | Osaka | Tokyo`) were previously cramped inside the navbar header.
+    2. "buat fasilitas menjadi navbar, tanpa slidebar" (referencing `media_1795587188963_07a410e3.png` for Fasilitas): Clean white header displaying only the title `Fasilitas`, without any slide bar or tabs.
+- **Key Changes Implemented**:
+  - **`index.html` Architecture**:
+    - **Fasilitas Main Hub (`#fasilitasMainHub`)**: Completely removed `.fasilitas-subpage-pills`, converting `.fasilitas-subpage-header` into a pure, clean title bar matching reference screenshot `media_1795587188963_07a410e3.png`.
+    - **Fasilitas Subpages (`#fasilitasDetail_clubhouse`, `superapp`, `hospitality`)**: Replaced slidebar pills with an intuitive back navigation button (`.f-back-nav-btn`) triggering `closeFasilitasDetail()`.
+    - **Site Plan (`#panelSitePlan`)**: Detached `#siteplanClusterTabs` from `.siteplan-navbar-header` into a separate `.siteplan-cluster-bar-wrap` situated cleanly below the navbar.
+    - **Katalog Unit (`#panelUnit`)**: Detached `#unitClusterTabs` from `.unit-navbar-header` into a separate `.unit-cluster-bar-wrap` situated cleanly below the navbar.
+    - **Cache Busting**: Bumped asset versions to `20261126a`.
+  - **`styles.css` UI/UX Polish**:
+    - Unified `.unit-navbar-header, .fasilitas-subpage-header, .siteplan-navbar-header`: Fixed height `52px`, pure white background (`#ffffff`), subtle bottom border (`rgba(17, 51, 42, 0.08)`), centered dark green serif title (`#11332a`), and `position: sticky; top: 0; z-index: 99999;`.
+    - Styled `.f-back-nav-btn`: Centered 36x36px circular button with smooth hover state.
+    - Styled `.siteplan-cluster-bar-wrap, .unit-cluster-bar-wrap`: Centered Japandi capsule pill track with accessible high-contrast colors (`#2d4036` inactive, `#11332a` active with white text and soft elevation).
+  - **`app.js` Polish**:
+    - Enhanced `closeFasilitasDetail()` to ensure `switchLandingTab('Fasilitas')` keeps `#panelFasilitas` open and scrolls to top smoothly.
+- **Verification via Chrome DevTools MCP**:
+  - Captured viewport screenshots across Fasilitas hub, Site Plan, and Katalog Unit.
+  - Confirmed Fasilitas navbar is completely slidebar-free and matches user screenshot `media_1795587188963_07a410e3.png`.
+  - Confirmed Site Plan and Unit slide bars are detached below the navbar, interactive, and correctly toggle clusters without console errors.
+  - Validated CSS brace symmetry (`2175:2175`) and JS syntax clean (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

@@ -3910,11 +3910,14 @@ function openFasilitasDetail(slug) {
 }
 
 function closeFasilitasDetail() {
+  if (typeof switchLandingTab === 'function') {
+    switchLandingTab('Fasilitas');
+  }
   const mainHub = document.getElementById('fasilitasMainHub');
   const allSubpages = document.querySelectorAll('.fasilitas-subpage');
 
   allSubpages.forEach(sub => sub.style.setProperty('display', 'none', 'important'));
-  if (mainHub) mainHub.style.setProperty('display', 'flex', 'important');
+  if (mainHub) mainHub.style.setProperty('display', 'block', 'important');
 
   const scrollContainer = document.getElementById('landingScrollContent');
   if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });

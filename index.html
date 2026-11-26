@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261125g" />
+  <link rel="stylesheet" href="styles.css?v=20261126a" />
 </head>
 
 <body>
@@ -2492,9 +2492,13 @@
             <!-- View A: Main Catalog Hub -->
             <div class="unit-catalog-page-container" id="unitCatalogHub">
               <!-- Unit Navbar Header (Sticky Frameless Centered Title + Segmented Pills) -->
+              <!-- Unit Navbar Header (Pure Navbar, No Slidebar Inside) -->
               <div class="unit-navbar-header" id="unitNavbarHeader">
                 <h2 class="unit-nav-title">Katalog Unit</h2>
-                <!-- Segmented Capsule Pills (Exact match to Fasilitas, Site Plan & reference design) -->
+              </div>
+
+              <!-- Segmented Capsule Pills (Detached Below Navbar) -->
+              <div class="unit-cluster-bar-wrap">
                 <div class="fasilitas-subpage-pills" id="unitClusterTabs">
                   <button type="button" class="f-sub-pill is-active" id="unitTabAll"
                     onclick="filterUnitByCluster('all', this)">Semua (30)</button>
@@ -3327,8 +3331,13 @@
           <!-- TAB 3: SITE PLAN -->
           <section class="landing-tab-panel" id="panelSitePlan" style="display: none;">
             <!-- Site Plan Navbar Header (Frameless Centered Title + Segmented Pills) -->
+            <!-- Site Plan Navbar Header (Pure Navbar, No Slidebar Inside) -->
             <div class="siteplan-navbar-header">
               <h2 class="siteplan-nav-title">Site Plan</h2>
+            </div>
+
+            <!-- Segmented Slide Bar (Detached Below Navbar) -->
+            <div class="siteplan-cluster-bar-wrap">
               <div class="fasilitas-subpage-pills" id="siteplanClusterTabs">
                 <button type="button" class="f-sub-pill is-active" id="btnPageClusterNagoya"
                   onclick="switchLandingSiteplan('nagoya', this)">Nagoya</button>
@@ -4063,15 +4072,9 @@
             <!-- MAIN FASILITAS HUB (Overview) -->
             <div class="fasilitas-main-hub" id="fasilitasMainHub">
               <!-- Navigation Header -->
+              <!-- Navigation Header (Clean Navbar Without Slidebar) -->
               <div class="fasilitas-subpage-header">
                 <h2 class="fasilitas-nav-title">Fasilitas</h2>
-                <div class="fasilitas-subpage-pills">
-                  <button type="button" class="f-sub-pill is-active"
-                    onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
-                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super App</button>
-                  <button type="button" class="f-sub-pill"
-                    onclick="openFasilitasDetail('hospitality')">Hospitality</button>
-                </div>
               </div>
 
               <!-- SUB-SECTION 1: THE PARK CLUBHOUSE -->
@@ -4289,14 +4292,12 @@
             <div class="fasilitas-subpage" id="fasilitasDetail_clubhouse" style="display: none;">
               <!-- Navigation Header -->
               <div class="fasilitas-subpage-header">
+                <button type="button" class="f-back-nav-btn" onclick="closeFasilitasDetail()" aria-label="Kembali ke Fasilitas">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
                 <h2 class="fasilitas-nav-title">Fasilitas</h2>
-                <div class="fasilitas-subpage-pills">
-                  <button type="button" class="f-sub-pill is-active"
-                    onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
-                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super App</button>
-                  <button type="button" class="f-sub-pill"
-                    onclick="openFasilitasDetail('hospitality')">Hospitality</button>
-                </div>
               </div>
 
               <!-- Hero Card -->
@@ -4482,14 +4483,12 @@
             <div class="fasilitas-subpage" id="fasilitasDetail_superapp" style="display: none;">
               <!-- Navigation Header -->
               <div class="fasilitas-subpage-header">
+                <button type="button" class="f-back-nav-btn" onclick="closeFasilitasDetail()" aria-label="Kembali ke Fasilitas">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
                 <h2 class="fasilitas-nav-title">Fasilitas</h2>
-                <div class="fasilitas-subpage-pills">
-                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
-                  <button type="button" class="f-sub-pill is-active" onclick="openFasilitasDetail('superapp')">Super
-                    App</button>
-                  <button type="button" class="f-sub-pill"
-                    onclick="openFasilitasDetail('hospitality')">Hospitality</button>
-                </div>
               </div>
 
               <!-- Hero Card with Visual Image -->
@@ -4686,13 +4685,12 @@
             <div class="fasilitas-subpage" id="fasilitasDetail_hospitality" style="display: none;">
               <!-- Navigation Header -->
               <div class="fasilitas-subpage-header">
+                <button type="button" class="f-back-nav-btn" onclick="closeFasilitasDetail()" aria-label="Kembali ke Fasilitas">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
                 <h2 class="fasilitas-nav-title">Fasilitas</h2>
-                <div class="fasilitas-subpage-pills">
-                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
-                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super App</button>
-                  <button type="button" class="f-sub-pill is-active"
-                    onclick="openFasilitasDetail('hospitality')">Hospitality</button>
-                </div>
               </div>
 
               <!-- Hero Card with Visual Header & Streamlined Content -->
@@ -5311,7 +5309,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261125e"></script>
+  <script src="app.js?v=20261126a"></script>
 </body>
 
 </html>
