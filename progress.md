@@ -5950,3 +5950,35 @@
     - Screenshot captured and validated: zero white screens, flawless transition into Ruang 1.
   - Node syntax check passed with 0 errors.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #224: Implement Saved Units Drawer, Global Share with Referral Code, and Unit Boulevard/Bathroom Specifications
+- **Context & Objective**:
+  - Address 5 user requests:
+    1. Remove background container from hero photo caption on Beranda while keeping text sharply readable.
+    2. Completely delete legacy `<header class="top-header" style="display: none;">...</header>` from `index.html`.
+    3. Create dedicated "Halaman Simpan" (Saved Units Drawer `#savedUnitsModal`) displaying saved units connected to the navbar bookmark icon `#landingBookmarkBtn`.
+    4. Implement Global Share & Referral feature across every page header with referral code (`TPT-REF-8821`), 1-click code copying, WhatsApp share, and deep-link copying.
+    5. Add specifications for wet & dry bathrooms (`KM Basah & Kering`) and boulevard access (`Akses Boulevard Row 10m`) to all units.
+- **Key Changes Implemented**:
+  - **Hero Caption Styling (`styles.css`)**:
+    - Removed background capsule, border, box-shadow, and backdrop-filter from `.top-video-info-bar`.
+    - Styled `.top-video-caption` with `#ffffff` and triple-layered `text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 2px 8px rgba(0,0,0,0.8), 0 0 14px rgba(7,18,14,0.7) !important`, giving crisp, natural legibility without any artificial box background.
+  - **DOM Cleanup & Modals (`index.html`)**:
+    - Removed orphaned `<header class="top-header">` element.
+    - Added clean share buttons (`.global-share-btn`) across headers: Beranda (`#landingNavbar`), Surat Cinta (`#suratNavbarHeader`), Site Plan (`#siteplanNavbarHeader`), Fasilitas (`#fasilitasSubpageHeader`), Mitra (`#mitraSubpageHeader`), and Unit Detail (`#unitDetailFloatingHeader`).
+    - Added `#savedUnitsModal` (Saved Units Drawer) with counter badge, unit spec chips, price, and actions (Detail, WA, Hapus).
+    - Added `#globalShareModal` with referral card, code copy, WA share, and link copy.
+    - Updated unit detail specifications with "KM Basah & Kering" and "Akses Boulevard Row 10m".
+  - **Logic & Inventory Expansion (`app.js`)**:
+    - Added bookmarking system: `getSavedUnits()`, `isUnitSaved()`, `toggleSaveUnit()`, `updateSavedUnitsBadge()`, `openSavedUnitsModal()`, `closeSavedUnitsModal()`, and `renderSavedUnitsDrawer()`.
+    - Added referral & share system: `getUserReferralCode()`, `openGlobalShareModal()`, `closeGlobalShareModal()`, `copyReferralCode()`, `copySharePageLink()`, and `shareViaWhatsApp()`.
+    - Updated unit inventory card renderers (`renderCatalogGrid`) and unit detail to include `KM (Basah/Kering)` and `Boulevard` tags.
+- **Verification via Chrome DevTools MCP**:
+  - `shareDisplay: "flex"`, `savedDisplay: "flex"`, `savedCardsCount: 2`, `referralCode: "TPT-REF-8821"`.
+  - `hasBoulevard: true`, `hasKmBasahKering: true`.
+  - Captured visual screenshots confirming pristine UI presentation.
+  - Node syntax check passed with 0 errors.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

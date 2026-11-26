@@ -2947,11 +2947,17 @@ function renderLandingUnits() {
     gridEl.innerHTML = units.map((u, idx) => {
       const img = imgs[idx % imgs.length];
       const isAvail = u.status === 'Tersedia';
+      const saved = isUnitSaved(u.id);
       return `
         <div class="unit-inventory-card ${!isAvail ? 'is-sold-out' : ''}" onclick="openUnitDetail('${clusterKey}', '${u.id}')" style="cursor: pointer;">
           <div class="uic-media">
             <img src="${img}" alt="Kavling ${u.id}" loading="lazy" />
             <span class="uic-badge ${isAvail ? 'status-avail' : 'status-sold'}">${u.status}</span>
+            <button class="uic-bookmark-btn ${saved ? 'is-saved' : ''}" onclick="event.stopPropagation(); toggleSaveUnit('${u.id}', '${clusterKey}')" type="button" title="${saved ? 'Hapus dari Simpan' : 'Simpan Unit'}" aria-label="Simpan Unit ${u.id}">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="${saved ? '#dfb96d' : 'none'}" stroke="currentColor" stroke-width="2">
+                <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+              </svg>
+            </button>
           </div>
           <div class="uic-body">
             <div class="uic-header">
@@ -2961,9 +2967,9 @@ function renderLandingUnits() {
             <div class="uic-specs">
               <span>${u.beds} KT</span>
               <span class="uic-sep">·</span>
-              <span>${u.baths} KM</span>
+              <span>${u.baths} KM (Basah/Kering)</span>
               <span class="uic-sep">·</span>
-              <span>${u.lt} m² LT</span>
+              <span class="uic-spec-pill highlight-boulevard">Boulevard</span>
             </div>
             <div class="uic-price-box">
               <span class="uic-price-lbl">${isAvail ? 'Mulai' : 'Status'}</span>
@@ -3315,8 +3321,10 @@ function openUnitDetail(clusterKey, unitId) {
   if (ltVal) ltVal.textContent = unit.lt;
 
   if (storyDesc) {
-    storyDesc.textContent = `Kavling ${unit.id} di ${cName} menghadirkan hunian 2 lantai ${unit.type} (LT ${unit.lt}m² / LB ${unit.lb}m²) dengan ${unit.beds} Kamar Tidur, ${unit.baths} Kamar Mandi, ${unit.living || 1} Ruang Keluarga, dan 1 Dapur terintegrasi (${unit.pos === 'hook' ? 'Posisi Hook / Pojok lapang' : unit.pos === 'gate' ? 'Dekat Gerbang Utama' : 'Kawasan tenang dan asri'}). Sirkulasi cahaya dan udara alami berpadu harmonis dalam kehangatan kayu Japandi.`;
+    storyDesc.textContent = `Kavling ${unit.id} di ${cName} menghadirkan hunian 2 lantai ${unit.type} (LT ${unit.lt}m² / LB ${unit.lb}m²) dengan ${unit.beds} Kamar Tidur, ${unit.baths} Kamar Mandi (Basah & Kering), Akses Boulevard Utama, ${unit.living || 1} Ruang Keluarga, dan 1 Dapur terintegrasi (${unit.pos === 'hook' ? 'Posisi Hook / Pojok lapang' : unit.pos === 'gate' ? 'Dekat Gerbang Utama' : 'Kawasan tenang dan asri'}). Sirkulasi cahaya dan udara alami berpadu harmonis dalam kehangatan kayu Japandi.`;
   }
+
+  updateDetailBookmarkBtnUI();
 
   if (stickyCode) stickyCode.textContent = `${cName.replace('Klaster ', '')} · Kavling ${unit.id}`;
   if (stickyPrice) stickyPrice.textContent = priceFormatted;
@@ -4169,6 +4177,302 @@ function closeSavedConfigModal(e) {
   if (e && e.target !== e.currentTarget) return;
   const modal = document.getElementById('savedConfigModal');
   if (modal) modal.style.display = 'none';
+}
+
+/* --------------------------------------------------------------------------
+   SAVED UNITS MANAGEMENT (HALAMAN SIMPAN)
+   -------------------------------------------------------------------------- */
+function getSavedUnits() {
+  try {
+    const raw = localStorage.getItem('theParkSavedUnits');
+    if (raw) return JSON.parse(raw);
+  } catch (_) { }
+  const initial = ['A.02', 'B.04'];
+  try { localStorage.setItem('theParkSavedUnits', JSON.stringify(initial)); } catch (_) { }
+  return initial;
+}
+
+function isUnitSaved(unitId) {
+  const list = getSavedUnits();
+  return list.includes(unitId);
+}
+
+function toggleSaveUnit(unitId, clusterKey) {
+  let list = getSavedUnits();
+  if (list.includes(unitId)) {
+    list = list.filter(id => id !== unitId);
+  } else {
+    list.push(unitId);
+  }
+  try { localStorage.setItem('theParkSavedUnits', JSON.stringify(list)); } catch (_) { }
+
+  updateSavedUnitsBadge();
+  if (typeof renderCatalogGrid === 'function') renderCatalogGrid();
+  updateDetailBookmarkBtnUI();
+
+  const modal = document.getElementById('savedUnitsModal');
+  if (modal && modal.style.display !== 'none') {
+    renderSavedUnitsDrawer();
+  }
+}
+
+function toggleCurrentDetailUnitSaved() {
+  if (!currentDetailUnitObj) return;
+  toggleSaveUnit(currentDetailUnitObj.id, currentDetailUnitObj.cluster);
+}
+
+function updateDetailBookmarkBtnUI() {
+  const btn = document.getElementById('detailSaveUnitBtn');
+  if (!btn || !currentDetailUnitObj) return;
+  const saved = isUnitSaved(currentDetailUnitObj.id);
+  btn.classList.toggle('has-saved', saved);
+  const svg = btn.querySelector('svg');
+  if (svg) svg.setAttribute('fill', saved ? '#dfb96d' : 'none');
+}
+
+function updateSavedUnitsBadge() {
+  const list = getSavedUnits();
+  const badge = document.getElementById('savedUnitsCountBadge');
+  const btn = document.getElementById('landingBookmarkBtn');
+  if (badge) {
+    badge.textContent = list.length;
+    badge.style.display = list.length > 0 ? 'flex' : 'none';
+  }
+  if (btn) {
+    btn.classList.toggle('has-saved', list.length > 0);
+  }
+  const headerCount = document.getElementById('savedUnitsHeaderCount');
+  if (headerCount) {
+    headerCount.textContent = list.length;
+  }
+}
+
+function openSavedUnitsModal() {
+  renderSavedUnitsDrawer();
+  const modal = document.getElementById('savedUnitsModal');
+  if (modal) modal.style.display = 'flex';
+}
+
+function closeSavedUnitsModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  const modal = document.getElementById('savedUnitsModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function renderSavedUnitsDrawer() {
+  const container = document.getElementById('savedUnitsListContainer');
+  if (!container) return;
+
+  const savedIds = getSavedUnits();
+  updateSavedUnitsBadge();
+
+  if (savedIds.length === 0) {
+    container.innerHTML = `
+      <div class="saved-empty-state">
+        <div class="saved-empty-icon">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+          </svg>
+        </div>
+        <h4 class="saved-empty-title">Belum Ada Unit Tersimpan</h4>
+        <p class="saved-empty-desc">Tekan ikon bookmark pada unit mana pun di katalog untuk membandingkan spesifikasi dan harga kavling impian Anda.</p>
+        <button class="btn-suc-detail" type="button" onclick="closeSavedUnitsModal(); switchLandingTab('Beranda');" style="margin-top:8px; padding: 10px 18px; font-size: 13px;">
+          Jelajahi Katalog Unit
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  const clusterThumbs = {
+    nagoya: 'assets/drive/house.jpeg',
+    tokyo: 'assets/drive/housee.jpeg',
+    osaka: 'assets/drive/dalam-9.png'
+  };
+
+  const clusterNames = {
+    nagoya: 'Nagoya',
+    tokyo: 'Tokyo',
+    osaka: 'Osaka'
+  };
+
+  const refCode = getUserReferralCode();
+
+  container.innerHTML = savedIds.map(unitId => {
+    const unit = (typeof CATALOG_INVENTORY !== 'undefined' ? CATALOG_INVENTORY.find(u => u.id === unitId) : null) || {
+      id: unitId,
+      cluster: 'nagoya',
+      type: 'T60',
+      beds: 3,
+      baths: 2,
+      lt: 60,
+      lb: 60,
+      priceMillion: 699,
+      status: 'Tersedia'
+    };
+
+    const thumb = clusterThumbs[unit.cluster] || clusterThumbs.nagoya;
+    const cName = clusterNames[unit.cluster] || 'Nagoya';
+    const waText = encodeURIComponent(`Halo Tim The Park Townhouse, saya tertarik dengan unit yang saya simpan: Klaster ${cName} Kavling ${unit.id} (Tipe ${unit.type}, Rp ${unit.priceMillion} Juta). Ref: ${refCode}. Mohon info ketersediaan & jadwal survei.`);
+
+    return `
+      <div class="saved-unit-card">
+        <div class="suc-thumb-wrap">
+          <img src="${thumb}" alt="Kavling ${unit.id}" />
+        </div>
+        <div class="suc-info">
+          <div class="suc-head">
+            <span class="suc-title">Klaster ${cName} · ${unit.id}</span>
+            <span class="suc-cluster-pill">${unit.type}</span>
+          </div>
+          <div class="suc-specs">
+            <span class="suc-spec-tag">${unit.beds} KT</span>
+            <span class="suc-spec-tag">${unit.baths} KM (Basah/Kering)</span>
+            <span class="suc-spec-tag boulevard">Boulevard</span>
+            <span class="suc-spec-tag">${unit.lt} m² LT</span>
+          </div>
+          <div class="suc-bottom">
+            <span class="suc-price">Rp ${unit.priceMillion} Jt</span>
+            <div class="suc-actions">
+              <button class="btn-suc-detail" type="button" onclick="closeSavedUnitsModal(); openUnitDetail('${unit.cluster}', '${unit.id}')">
+                Detail
+              </button>
+              <a href="https://api.whatsapp.com/send?phone=6281234567890&text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-suc-detail" style="background:#25D366; color:#07120e; text-decoration:none;">
+                WhatsApp
+              </a>
+              <button class="btn-suc-remove" type="button" onclick="toggleSaveUnit('${unit.id}', '${unit.cluster}')" title="Hapus dari Simpan" aria-label="Hapus Unit ${unit.id}">
+                ✕
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* --------------------------------------------------------------------------
+   GLOBAL SHARE & KODE REFERRAL
+   -------------------------------------------------------------------------- */
+let currentSharePageContext = 'beranda';
+
+function getUserReferralCode() {
+  try {
+    const saved = localStorage.getItem('theParkReferralCode') || localStorage.getItem('theParkPartnerCode');
+    if (saved) return saved;
+  } catch (_) { }
+  const defaultRef = 'TPT-REF-8821';
+  try { localStorage.setItem('theParkReferralCode', defaultRef); } catch (_) { }
+  return defaultRef;
+}
+
+function openGlobalShareModal(pageName = 'beranda') {
+  currentSharePageContext = pageName;
+  const refCode = getUserReferralCode();
+
+  const codeEl = document.getElementById('globalReferralCode');
+  if (codeEl) codeEl.textContent = refCode;
+
+  const linkInput = document.getElementById('sharePageLinkInput');
+  if (linkInput) {
+    const origin = window.location.origin || 'https://theparktownhouse.com';
+    const path = window.location.pathname || '/';
+    linkInput.value = `${origin}${path}?page=${pageName}&ref=${refCode}`;
+  }
+
+  const modal = document.getElementById('globalShareModal');
+  if (modal) modal.style.display = 'flex';
+}
+
+function closeGlobalShareModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  const modal = document.getElementById('globalShareModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function copyReferralCode() {
+  const refCode = getUserReferralCode();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(refCode).then(() => {
+      const btn = document.getElementById('copyRefCodeBtn');
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = 'Tersalin!';
+        btn.style.background = '#25D366';
+        btn.style.color = '#07120e';
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 2000);
+      }
+    }).catch(() => {
+      alert(`Kode Referral Anda: ${refCode}`);
+    });
+  } else {
+    alert(`Kode Referral Anda: ${refCode}`);
+  }
+}
+
+function copySharePageLink() {
+  const linkInput = document.getElementById('sharePageLinkInput');
+  const link = linkInput ? linkInput.value : window.location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(() => {
+      const btn = document.getElementById('copyShareLinkBtn');
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = 'Tersalin!';
+        btn.style.background = '#25D366';
+        btn.style.color = '#07120e';
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 2000);
+      }
+    }).catch(() => {
+      alert(`Tautan Referral Anda: ${link}`);
+    });
+  } else {
+    alert(`Tautan Referral Anda: ${link}`);
+  }
+}
+
+function shareViaWhatsApp() {
+  const refCode = getUserReferralCode();
+  const linkInput = document.getElementById('sharePageLinkInput');
+  const link = linkInput ? linkInput.value : window.location.href;
+  const pageTitles = {
+    'beranda': 'The Park Townhouse Sukoharjo - Hunian Eksklusif 2 Lantai',
+    'surat-cinta': '11 Nilai Kehidupan di The Park Townhouse',
+    'site-plan': 'Site Plan & Kavling Pilihan The Park Townhouse',
+    'fasilitas': 'Fasilitas Eksklusif & Clubhouse The Park Townhouse',
+    'unit-detail': 'Detail Unit & Spesifikasi The Park Townhouse',
+    'kemitraan': 'Program Kemitraan Developer Sales OS The Park Townhouse'
+  };
+  const title = pageTitles[currentSharePageContext] || 'The Park Townhouse Sukoharjo';
+  const msg = encodeURIComponent(`Halo, lihat hunian istimewa *${title}*!
+Setiap unit dilengkapi Kamar Mandi Basah & Kering dan Akses Boulevard Utama.
+
+Gunakan kode referal resmi saya *${refCode}* untuk mendapatkan penawaran perdana:
+${link}`);
+  window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
+}
+
+function shareViaNativeAPI() {
+  const refCode = getUserReferralCode();
+  const linkInput = document.getElementById('sharePageLinkInput');
+  const link = linkInput ? linkInput.value : window.location.href;
+  if (navigator.share) {
+    navigator.share({
+      title: 'The Park Townhouse Sukoharjo',
+      text: `Jelajahi The Park Townhouse Sukoharjo dengan kode referral: ${refCode}`,
+      url: link
+    }).catch(() => {});
+  } else {
+    copySharePageLink();
+  }
 }
 
 function sendSavedConfigToWA() {
@@ -5667,6 +5971,7 @@ window.addEventListener('DOMContentLoaded', () => {
   setup360Viewer();
   renderSitePlan('nagoya');
   initSuratCintaMagazine();
+  updateSavedUnitsBadge();
   if (cardsCountLabel) cardsCountLabel.textContent = `${unlockedKeunggulanCount}/99`;
   initLandingNavbarScrollTrigger();
   initMetricsCounterAnimation();
