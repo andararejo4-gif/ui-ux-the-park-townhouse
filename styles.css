@@ -18422,11 +18422,11 @@ body {
       margin: 0;
     }
 
-    /* Dual Track Switcher Segmented Tabs */
+    /* Multi-Track Switcher Segmented Tabs (3 Tracks: Referral, Sales, Creator) */
     .mitra-track-switcher {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       background: #091712;
       padding: 6px;
       border-radius: 14px;
@@ -18437,8 +18437,8 @@ body {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 12px;
+      gap: 6px;
+      padding: 9px 8px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
@@ -18447,6 +18447,26 @@ body {
       transition: all 0.25s ease;
       min-height: 48px;
       text-align: left;
+    }
+
+    @media (max-width: 480px) {
+      .mitra-track-switcher {
+        gap: 4px;
+        padding: 4px;
+      }
+      .mitra-track-tab {
+        padding: 8px 4px;
+        flex-direction: column;
+        text-align: center;
+        gap: 3px;
+        min-height: 52px;
+      }
+      .track-tab-text strong {
+        font-size: 11px;
+      }
+      .track-tab-text small {
+        font-size: 8.5px;
+      }
     }
 
     .mitra-track-tab.is-active {
@@ -18535,15 +18555,31 @@ body {
       margin: 0;
     }
 
-    /* Role Pills Inside Form */
+    /* Role Pills Inside Form (3 Roles) */
     .mitra-form-role-pills {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       margin-bottom: 16px;
       background: #f4efe6;
       padding: 5px;
       border-radius: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .mitra-form-role-pills {
+        gap: 4px;
+        padding: 4px;
+      }
+      .mitra-role-pill {
+        padding: 6px 3px !important;
+      }
+      .role-pill-title {
+        font-size: 10.5px !important;
+      }
+      .role-pill-desc {
+        font-size: 8px !important;
+      }
     }
 
     .mitra-role-pill {
@@ -18585,4 +18621,60 @@ body {
 
     .mitra-role-pill.is-active .role-pill-title {
       color: #11332a;
+    }
+
+    /* Kode Etik & Tata Kelola Card */
+    .mitra-rules-card {
+      background: #ffffff;
+      border: 1px solid #e8e2d5;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(22, 36, 28, 0.04);
+      margin-top: 14px;
+    }
+
+    .mitra-rules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .mitra-rules-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+
+    .mitra-rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px;
+      background: #faf8f5;
+      border-radius: 10px;
+      border: 1px solid #ece6dc;
+    }
+
+    .mitra-rule-icon {
+      flex-shrink: 0;
+      color: #b48a3c;
+      margin-top: 2px;
+    }
+
+    .mitra-rule-content h5 {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+      color: #16241c;
+      margin: 0 0 2px;
+    }
+
+    .mitra-rule-content p {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: #556259;
+      line-height: 1.45;
+      margin: 0;
     }

@@ -6013,3 +6013,34 @@
   - Validated CSS brace symmetry (2243 open, 2243 close, 100% matched).
   - Node syntax compilation check passed (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #211: Alignment of Halaman Kemitraan with Master Blueprint Adendum v1.0
+- **Context & Objective**:
+  - Per user command (`@[d:\Andara\2.1.1. CROSS_CHECK_REKOMENDASI_OPTIMALISASI_CLIPPER_LIVE_KOL_WEBSITE_THE_PARK_TOWNHOUSE_v1.0.docx] buat agar pada halaman kemitraan sesuai dengan dokumen ini`):
+  - Extracted and analyzed document `CROSS_CHECK_REKOMENDASI_OPTIMALISASI_CLIPPER_LIVE_KOL_WEBSITE_THE_PARK_TOWNHOUSE_v1.0.docx` (specifically Bab 6, Bab 7, Bab 10, Bab 12, Tabel 18, Tabel 21, and Rekomendasi C3).
+  - Implemented the blueprint mandate: **Satu Program Mitra Terpadu dengan 3 Jalur Utama (5 Peran)**: Referral Partner (Pemberi Rekomendasi), Sales Partner (Agen & Broker Properti), and Kreator Konten (Afiliator Clipper, Afiliator Live Streaming, & KOL).
+- **Key Changes Implemented**:
+  - **`index.html` Markup Expansion**:
+    - **3-Track Switcher Segmented Tabs**: Updated `.mitra-track-switcher` to 3 tabs (`btnTrackReferral`, `btnTrackSales`, `btnTrackCreator`).
+    - **Track 1 (Referral Partner)**: Refined metrics to 4 key cards: `Rp 5–10 Jt` (Komisi Referral/Unit), `0 Beban` (Closing oleh Tim In-House), `90 Hari` (Atribusi Terproteksi), `≤7 Hari` (Cair dari Kas Sah).
+    - **Track 2 (Sales Partner)**: Updated to 4 metrics: `s.d 2.5%` (Komisi Penjualan + Bonus), `30 Unit` (Nagoya, Tokyo, Osaka), `100% SHM` (Legalitas Aman & Terjamin), `6 Bank KPR` (BCA, Mandiri, BRI, BNI, BTN Syariah, BSI).
+    - **Track 3 (Kreator Konten: Clipper, Live Streaming, KOL)**: Added full view with 4 metrics (`2 Kantong`, `HD 4K Asset`, `90 Hari`, `Cut-Off 15`), 3 Creator Role Cards (Clipper, Live Streaming, KOL), 4 Privilege Cards (Pustaka Aset & Bank Fakta, Atribusi Parameter k= & c=, Model Dua Kantong, Kode Etik Bersama), and direct CTA.
+    - **Formulir Pendaftaran Terintegrasi**: Updated `.mitra-form-role-pills` to 3 options. Added dynamic fields for Kreator: `groupFieldCreatorSub` (Peminatan Peran: Clipper, Live Host, KOL) and `groupFieldCreatorSosmed` (Tautan Akun Media Sosial). Added formal consent checkbox for Kode Etik & UU PDP.
+    - **Kode Etik & Tata Kelola Card (`.mitra-rules-card`)**: Added 4 compliance pillars: Model Finansial Dua Kantong (Kantong A: Biaya Konten, Kantong B: Fee Hasil), Siklus Pembayaran Terjadwal (Cut-off 15 & akhir bulan, bayar ≤7 hari kerja, masa sanggah 14 hari), Jendela Atribusi 90 Hari, dan Bank Fakta & Kepatuhan Data (UU PDP).
+    - **Cache Buster**: Bumped to `styles.css?v=20261126q`.
+  - **`styles.css` Styling**:
+    - Converted `.mitra-track-switcher` and `.mitra-form-role-pills` to responsive 3-column grid layouts with mobile compact typography.
+    - Added styling for `.mitra-rules-card`, `.mitra-rules-grid`, `.mitra-rule-item`, and `.mitra-rule-icon`.
+  - **`app.js` Interactive Logic**:
+    - Enhanced `switchMitraTrack(track)` to support `'referral'`, `'sales'`, and `'creator'`.
+    - Enhanced `handleProgramChange(program)` to toggle all 3 roles, synchronizing tabs, views, form titles, dynamic field displays, and CTA labels.
+    - Enhanced `handleMitraSubmit(event)` to validate and build dedicated WhatsApp confirmation payloads for all 3 tracks including creator sub-role and social media handles.
+- **Verification via Chrome DevTools MCP**:
+  - Evaluated live script on target page: confirmed `tabCount: 3`, `viewCount: 3`, `rolePillsCount: 3`, `hasRulesCard: true`.
+  - Tested programmatic track switching to `'creator'`, `'sales'`, and `'referral'`: all DOM displays and titles toggle dynamically as expected.
+  - Validated HTML div balance (1114 open, 1114 close, 100% matched) and CSS brace symmetry (2261 open, 2261 close, 100% matched).
+  - Node syntax compilation check passed (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
