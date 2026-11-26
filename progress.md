@@ -5983,3 +5983,46 @@
   - CSS braces balanced (2490 / 2490); HTML divs balanced (1185 / 1185).
   - Chrome DevTools MCP live verification with screenshot confirmation on Surat Cinta filter pills and Unit Detail view.
 - **Status**: Completed & Verified locally.
+
+
+---
+
+### [2026-11-26] Progress #228: Direct Unit Connection from Saved Units & Ruang Cermin Persona Profiling Analyzer
+- **Context & Objective**:
+  - Per user request:
+    1. Direct connection from Saved Units: Clicking on a saved unit card now directly connects and opens that unit's detail view.
+    2. Ruang Cermin User Persona Analyzer: Enable users to select buyer persona profiles (P1 to P6 from reference table) and custom home criteria (Usia, Range Harga, Range Luas, Tipe Bangunan), computing real-time match diagnosis, best matching unit, and relevant Surat Cinta points.
+- **Key Changes Implemented**:
+  - **Saved Units Direct Navigation (`app.js`, `styles.css`)**:
+    - Updated `openUnitDetail(clusterKey, unitId)` to ensure `landingPageView` and `panelUnit` are activated and displayed regardless of which tab or tour mode the user was on.
+    - Added `openUnitDetailFromSaved(clusterKey, unitId)` which closes the saved drawer and opens unit detail directly.
+    - Bound `onclick="openUnitDetailFromSaved('${unit.cluster}', '${unit.id}')"` and `cursor: pointer` to the whole `.saved-unit-card`, while isolating child action buttons with `event.stopPropagation()`.
+  - **Ruang Cermin Buyer Persona Analyzer (`index.html`, `app.js`, `styles.css`)**:
+    - Replaced static quiz options in `#room-2` with interactive Buyer Persona Analyzer:
+      - **Golongan Profil Buyer (P1 - P6)**:
+        - P1: Keluarga muda profesional
+        - P2: Pengusaha lokal
+        - P3: Nakes & akademisi
+        - P4: Perantau / pekerja migran
+        - P5: Upgrader & pra-pensiun
+        - P6: Orang tua untuk anak
+      - **Kriteria Bangunan Pilihan**:
+        - Rentang Usia: 21–30 Thn, 31–40 Thn, 41–50 Thn, > 50 Thn.
+        - Range Harga: Rp 400–650 Jt, Rp 650–850 Jt, > Rp 850 Jt – 1,15 M.
+        - Range Luas: LB 60–75 m², LB 75–90 m², LB 100–110+ m².
+        - Tipe Bangunan / Klaster: Nagoya Japandi, Tokyo Enclave, Osaka Diamond.
+      - **Live Persona Analysis Card (`#personaAnalysisCard`)**:
+        - Match score calculation (e.g. 98% SANGAT SELARAS).
+        - Lifestyle diagnosis and key needs checklist tailored to the persona.
+        - Recommended unit card with thumbnail, pricing, and monthly installment estimate.
+        - Action buttons: "Lihat Detail Unit", "Simpan Kavling", and "Terapkan ke Kustomisasi Tur" (which sets Room 4 presets and advances to Room 3).
+        - Relevant excerpts from Surat Cinta 99 Keunggulan matching the persona.
+    - Updated Ruang 2 visual arch frame to dynamically reflect the selected cluster.
+  - **Cache Busting (`index.html`)**:
+    - Bumped to `styles.css?v=20261126ah` and `app.js?v=20261126r`.
+- **Verification via Chrome DevTools MCP**:
+  - Tested clicking `.saved-unit-card`: verified `unitDetailView` and `panelUnit` active (`display: flex`) with unit `A.02` loaded and modal closed.
+  - Tested Ruang Cermin Persona selection (P1 through P6): verified `98% SANGAT SELARAS`, dynamic unit recommendation, and opening detail from the analysis card.
+  - Screenshots captured confirming visual presentation.
+  - Node syntax check passed (0 errors); CSS braces balanced (2551 / 2551); HTML divs balanced (1194 / 1194); 0 decorative emojis.
+- **Status**: Completed & Verified locally.

@@ -613,6 +613,9 @@ function revealRoomStagger(roomNum = 1) {
     }, delay);
     openingTimers.push(t);
   });
+  if (roomNum === 2 && typeof renderPersonaAnalysis === 'function') {
+    renderPersonaAnalysis();
+  }
 }
 
 function finishOpening() {
@@ -1210,29 +1213,373 @@ function highlightRoute(routeId) {
 }
 
 /* --------------------------------------------------------------------------
-   5. RUANG CERMIN & RUANG RUMAH INTERACTIONS
+   5. RUANG CERMIN & USER PERSONA ANALYSIS ENGINE
    -------------------------------------------------------------------------- */
+const PERSONA_DATABASE = {
+  P1: {
+    code: 'P1',
+    title: 'Keluarga Muda Profesional',
+    badge: 'P1 · KELUARGA MUDA',
+    tagline: 'Keseimbangan karier dinamis & ruang tumbuh kembang keluarga baru',
+    lifestyleDesc: 'Sebagai pasangan profesional muda, waktu dan kepraktisan adalah prioritas. Anda membutuhkan hunian 2 lantai yang hemat energi, lingkungan aman bersahabat anak, dan kemudahan rekreasi akhir pekan di Clubhouse & Pool tanpa kemacetan kota.',
+    keyNeeds: [
+      'Akses jalan kaki 30 detik ke Clubhouse & Infinity Pool untuk rekreasi anak',
+      'Desain Japandi Modern 2 lantai dengan ventilasi silang & pencahayaan alami',
+      'Smart Door Lock & keamanan 24 jam untuk ketenangan saat dinas kantor'
+    ],
+    recommendedCluster: 'nagoya',
+    recommendedUnitId: 'A.02',
+    recommendedUnitTitle: 'Nagoya A.02 · Tipe 60 / LB 60 m²',
+    recommendedPrice: 'Rp 699 Juta (Cicilan Rp 5,3 Jt/bln)',
+    relevantSuratKeunggulan: [
+      { num: '01', title: 'Alamat di pusat aktivitas Sukoharjo', desc: 'Dekat dengan sarana pendidikan, olahraga, dan layanan publik.' },
+      { num: '33', title: 'Clubhouse eksklusif 2 lantai seluas 177,25 m²', desc: 'Fasilitas infinity pool anak & dewasa selangkah dari teras rumah.' },
+      { num: '77', title: 'Smart Door Lock multi-akses modern', desc: 'Kemudahan kontrol akses via PIN & Bluetooth demi fleksibilitas keluarga.' }
+    ]
+  },
+  P2: {
+    code: 'P2',
+    title: 'Pengusaha Lokal',
+    badge: 'P2 · PENGUSAHA LOKAL',
+    tagline: 'Prestise kawasan, akses arteri bisnis Sukoharjo-Solo, & ruang lapang',
+    lifestyleDesc: 'Sebagai pelaku bisnis aktif, hunian Anda adalah simbol kredibilitas sekaligus tempat pemulihan energi. Anda membutuhkan akses jalan boulevard lebar, kapasitas parkir leluasa menyambut relasi, dan tata ruang lapang untuk ruang kerja privat.',
+    keyNeeds: [
+      'Posisi terdepan di jalur Avenue Boulevard dengan Row jalan 10 meter',
+      'Kapasitas carport & garasi dalam untuk 2 kendaraan operasional',
+      'Tipe Diamond 4 Kamar Tidur untuk ruang kerja privat & keluarga besar'
+    ],
+    recommendedCluster: 'osaka',
+    recommendedUnitId: 'A.09',
+    recommendedUnitTitle: 'Osaka A.09 · Diamond Hook / LB 110 m²',
+    recommendedPrice: 'Rp 1,15 Milyar (Cicilan Rp 8,7 Jt/bln)',
+    relevantSuratKeunggulan: [
+      { num: '02', title: 'Dua koridor untuk ritme berbeda', desc: 'Akses kilat ke koridor Jl. Jend. Sudirman menuju Solo Baru.' },
+      { num: '14', title: 'Lebar jalan utama hingga 10 meter', desc: 'Manuver kendaraan leluasa dan parkir tamu yang representatif.' },
+      { num: '27', title: 'Lantai Homogeneous Tile 60x60 cm mewah', desc: 'Kemewahan visual standar hotel berbintang menyambut tamu bisnis.' }
+    ]
+  },
+  P3: {
+    code: 'P3',
+    title: 'Nakes & Akademisi',
+    badge: 'P3 · NAKES & AKADEMISI',
+    tagline: 'Ketenangan pemulihan pasca-jaga & kedekatan RSUD/sentra pendidikan',
+    lifestyleDesc: 'Jadwal kerja Anda menuntut konsentrasi tinggi dan istirahat berkualitas. Anda memerlukan hunian asri dengan pemisahan tegas Kamar Mandi Basah & Kering demi higienitas medis, serta jarak tempuh cepat ke rumah sakit rujukan utama.',
+    keyNeeds: [
+      'Hanya 5 menit berkendara ke RSUD Ir. Soekarno & RS Indriati',
+      'Pemisahan tegas Kamar Mandi Basah & Kering untuk standar higienitas keluarga',
+      'Pencahayaan alami kaca 5mm & sirkulasi udara segar pegunungan'
+    ],
+    recommendedCluster: 'nagoya',
+    recommendedUnitId: 'B.04',
+    recommendedUnitTitle: 'Nagoya B.04 · Gold / LB 75 m²',
+    recommendedPrice: 'Rp 650 Juta (Cicilan Rp 4,9 Jt/bln)',
+    relevantSuratKeunggulan: [
+      { num: '10', title: 'Kawasan bebas polusi industri', desc: 'Udara bersih lingkungan pemukiman asri untuk pernapasan sehat.' },
+      { num: '55', title: 'Kamar mandi basah dan kering terpisah', desc: 'Mencegah kelembapan berlebih dan menjaga higienitas keluarga.' },
+      { num: '68', title: 'Sistem one-gate dengan keamanan 24 jam', desc: 'Ketenteraman tidur nyenyak setelah dinas malam rumah sakit.' }
+    ]
+  },
+  P4: {
+    code: 'P4',
+    title: 'Perantau / Pekerja Migran',
+    badge: 'P4 · PERANTAU & MIGRAN',
+    tagline: 'Jangkar pulang kampung halaman & aset investasi SHM bernilai tinggi',
+    lifestyleDesc: 'Keringat Anda di perantauan layak diwujudkan dalam aset tanah dan bangunan yang legalitasnya 100% aman, dikelola profesional, dan memiliki nilai capital gain tinggi saat Anda kembali ke Sukoharjo.',
+    keyNeeds: [
+      'Sertifikat SHM siap balik nama & rekening escrow resmi pengembang',
+      'Garansi pemeliharaan 100 hari BAST untuk rasa tenang dari jarak jauh',
+      'Pengelolaan estate teratur dengan nilai sewa & apresiasi tanah stabil'
+    ],
+    recommendedCluster: 'tokyo',
+    recommendedUnitId: 'B.03',
+    recommendedUnitTitle: 'Tokyo B.03 · Gold / LB 80 m²',
+    recommendedPrice: 'Rp 775 Juta (Cicilan Rp 5,8 Jt/bln)',
+    relevantSuratKeunggulan: [
+      { num: '89', title: 'SHM siap balik nama atas nama pembeli', desc: 'Kepastian hukum tertinggi tanpa resiko sengketa tanah waris.' },
+      { num: '95', title: 'Garansi pemeliharaan 100 hari pasca serah terima', desc: 'Jaminan perbaikan pengembang meski Anda sedang di perantauan.' },
+      { num: '99', title: 'Pengembang PT Andara Rejo Makmur terpercaya', desc: 'Rekam jejak komitmen pembangunan tepat mutu dan waktu.' }
+    ]
+  },
+  P5: {
+    code: 'P5',
+    title: 'Upgrader & Pra-Pensiun',
+    badge: 'P5 · UPGRADER & PRA-PENSIUN',
+    tagline: 'Kenyamanan hidup matang, lingkungan ramah lansia, & bebas banjir',
+    lifestyleDesc: 'Masa purna tugas adalah waktu menikmati hasil jerih payah dalam lingkungan yang tenang, datar, dan mudah dirawat. Anda membutuhkan kamar tidur lantai 1 ramah mobilitas, tetangga berkualitas, dan udara pagi yang sejuk.',
+    keyNeeds: [
+      'Kamar tidur utama di lantai 1 memudahkan akses tanpa tangga berlebih',
+      'Jalan lingkungan paving datar aman untuk jalan santai & senam pagi',
+      'One gate system dengan tetangga berstrata sosial seimbang'
+    ],
+    recommendedCluster: 'nagoya',
+    recommendedUnitId: 'A.05',
+    recommendedUnitTitle: 'Nagoya A.05 · Gold Hook / LB 75 m²',
+    recommendedPrice: 'Rp 720 Juta (Cicilan Rp 5,4 Jt/bln)',
+    relevantSuratKeunggulan: [
+      { num: '03', title: 'Ruang untuk kebiasaan jogging pagi', desc: 'Kompleks Gelora Merdeka & jalan lingkungan asri ramah lansia.' },
+      { num: '19', title: 'Struktur pondasi footplat beton bertulang K-225', desc: 'Kekokohan bangunan seumur hidup bebas retak struktural.' },
+      { num: '63', title: 'Saluran drainase tertutup bebas genangan', desc: 'Kawasan bersih, tidak becek, dan bebas genangan air hujan.' }
+    ]
+  },
+  P6: {
+    code: 'P6',
+    title: 'Orang Tua untuk Anak',
+    badge: 'P6 · UNTUK GENERASI ANAK',
+    tagline: 'Fondasi awal mandiri anak tersayang di kawasan strategis kota',
+    lifestyleDesc: 'Hadiah terbaik untuk pernikahan atau kelulusan anak adalah kemandirian tempat tinggal. Hunian 2 lantai Japandi yang estetik dan siap huni memberikan kebanggaan awal membangun masa depan di Sukoharjo.',
+    keyNeeds: [
+      'Tipe 60 Japandi Modern yang mudah dirawat keluarga baru',
+      'Dekat SMA/SMK Negeri koridor kota & fasilitas olahraga pemuda',
+      'Harga presale perdana mulai Rp 400–600 Jutaan dengan potensi apresiasi tinggi'
+    ],
+    recommendedCluster: 'nagoya',
+    recommendedUnitId: 'B.06',
+    recommendedUnitTitle: 'Nagoya B.06 · Tipe Kompak / LB 60 m²',
+    recommendedPrice: 'Rp 498 Juta (Cicilan Rp 3,7 Jt/bln)',
+    relevantSuratKeunggulan: [
+      { num: '06', title: 'Pilihan sekolah unggulan di koridor kota', desc: 'Sangat dekat dengan SMKN 1 dan SMAN 3 Sukoharjo.' },
+      { num: '22', title: 'Dinding bata merah plester aci finishing rapi', desc: 'Peredam suhu dan suara optimal untuk istirahat keluarga muda.' },
+      { num: '92', title: 'Investasi properti dengan capital gain menjanjikan', desc: 'Pertumbuhan harga tanah strategis koridor Sukoharjo-Solo.' }
+    ]
+  }
+};
+
+let currentPersona = 'P1';
+let currentPersonaAge = '21-30';
+let currentPersonaPrice = '400-650';
+let currentPersonaArea = '60-75';
+let currentPersonaCluster = 'nagoya';
+
+function selectPersonaProfile(code) {
+  if (!PERSONA_DATABASE[code]) return;
+  currentPersona = code;
+
+  // Highlight selected card
+  document.querySelectorAll('#personaCardsGrid .persona-card-item').forEach(card => {
+    card.classList.toggle('is-active', card.getAttribute('data-persona') === code);
+  });
+
+  // Pre-adjust recommended cluster if user hasn't explicitly diverged
+  const recCluster = PERSONA_DATABASE[code].recommendedCluster;
+  currentPersonaCluster = recCluster;
+  document.querySelectorAll('#personaClusterPills .crit-pill').forEach(pill => {
+    pill.classList.toggle('is-active', pill.getAttribute('data-val') === recCluster);
+  });
+
+  // Update Visual Image in Ruang 2
+  updateRoom2VisualStage(recCluster);
+
+  // Render Analysis
+  renderPersonaAnalysis();
+}
+
+function setPersonaCriterion(type, val) {
+  if (type === 'age') {
+    currentPersonaAge = val;
+    document.querySelectorAll('#personaAgePills .crit-pill').forEach(b => {
+      b.classList.toggle('is-active', b.getAttribute('data-val') === val);
+    });
+  } else if (type === 'price') {
+    currentPersonaPrice = val;
+    document.querySelectorAll('#personaPricePills .crit-pill').forEach(b => {
+      b.classList.toggle('is-active', b.getAttribute('data-val') === val);
+    });
+  } else if (type === 'area') {
+    currentPersonaArea = val;
+    document.querySelectorAll('#personaAreaPills .crit-pill').forEach(b => {
+      b.classList.toggle('is-active', b.getAttribute('data-val') === val);
+    });
+  } else if (type === 'cluster') {
+    currentPersonaCluster = val;
+    document.querySelectorAll('#personaClusterPills .crit-pill').forEach(b => {
+      b.classList.toggle('is-active', b.getAttribute('data-val') === val);
+    });
+    updateRoom2VisualStage(val);
+  }
+
+  renderPersonaAnalysis();
+}
+
+function updateRoom2VisualStage(clusterKey) {
+  const img = document.getElementById('room2VisualImg');
+  const tag = document.getElementById('room2VisualTag');
+  const sub = document.getElementById('room2VisualSub');
+
+  const visuals = {
+    nagoya: {
+      src: 'assets/drive/dalam-9.png',
+      tag: 'Klaster Nagoya · Japandi Modern',
+      sub: 'Selangkah ke Clubhouse & Infinity Pool'
+    },
+    tokyo: {
+      src: 'assets/drive/housee.jpeg',
+      tag: 'Klaster Tokyo · Enclave Privat',
+      sub: 'Koridor Sudirman & Akses Mandiri'
+    },
+    osaka: {
+      src: 'assets/drive/house.jpeg',
+      tag: 'Klaster Osaka · Diamond Boulevard',
+      sub: 'Avenue Row 10m & Kemewahan 4KT'
+    }
+  };
+
+  const v = visuals[clusterKey] || visuals.nagoya;
+  if (img) {
+    img.style.opacity = '0.5';
+    setTimeout(() => {
+      img.src = v.src;
+      img.style.opacity = '1';
+    }, 120);
+  }
+  if (tag) tag.textContent = v.tag;
+  if (sub) sub.textContent = v.sub;
+}
+
+function renderPersonaAnalysis() {
+  const container = document.getElementById('personaAnalysisCard');
+  if (!container) return;
+
+  const pData = PERSONA_DATABASE[currentPersona] || PERSONA_DATABASE.P1;
+
+  // Compute Match Score (92% - 99%)
+  let matchScore = 92;
+  if (currentPersonaCluster === pData.recommendedCluster) matchScore += 3;
+  if (currentPersonaPrice === '400-650' && (currentPersona === 'P1' || currentPersona === 'P6')) matchScore += 2;
+  if (currentPersonaPrice === '850+' && currentPersona === 'P2') matchScore += 3;
+  if (currentPersonaArea === '75-90' && (currentPersona === 'P3' || currentPersona === 'P5')) matchScore += 2;
+  matchScore = Math.min(matchScore, 99);
+
+  // Find Best Matching Unit from Inventory
+  let bestUnit = null;
+  if (typeof CATALOG_INVENTORY !== 'undefined' && CATALOG_INVENTORY.length > 0) {
+    bestUnit = CATALOG_INVENTORY.find(u => u.cluster === currentPersonaCluster && u.id === pData.recommendedUnitId) ||
+      CATALOG_INVENTORY.find(u => u.cluster === currentPersonaCluster) ||
+      CATALOG_INVENTORY[0];
+  }
+
+  const unitId = bestUnit ? bestUnit.id : pData.recommendedUnitId;
+  const unitCluster = bestUnit ? bestUnit.cluster : pData.recommendedCluster;
+  const unitLt = bestUnit ? bestUnit.lt : 72;
+  const unitLb = bestUnit ? bestUnit.lb : 60;
+  const unitPrice = bestUnit ? bestUnit.priceMillion : 699;
+  const unitType = bestUnit ? bestUnit.type : 'T60';
+
+  const clusterThumbs = {
+    nagoya: 'assets/drive/house.jpeg',
+    tokyo: 'assets/drive/housee.jpeg',
+    osaka: 'assets/drive/dalam-9.png'
+  };
+  const unitThumb = clusterThumbs[unitCluster] || clusterThumbs.nagoya;
+
+  container.innerHTML = `
+    <div class="pac-match-strip">
+      <span class="pac-match-badge">${matchScore}% SANGAT SELARAS</span>
+      <span class="pac-persona-code">${pData.badge}</span>
+    </div>
+
+    <h4 class="pac-headline">${pData.title}</h4>
+    <p class="pac-lifestyle-desc">${pData.lifestyleDesc}</p>
+
+    <div class="pac-needs-box">
+      <span class="pac-needs-title">Kebutuhan Kunci Profil Anda:</span>
+      <ul class="pac-needs-list">
+        ${pData.keyNeeds.map(need => `
+          <li>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2d6a4f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>${need}</span>
+          </li>
+        `).join('')}
+      </ul>
+    </div>
+
+    <div class="pac-unit-recommendation">
+      <span class="pac-ur-badge">REKOMENDASI KAVLING UTAMA</span>
+      <div class="pac-unit-card">
+        <div class="puc-thumb">
+          <img src="${unitThumb}" alt="Kavling ${unitId}" />
+        </div>
+        <div class="puc-info">
+          <div class="puc-head">
+            <strong class="puc-title">Klaster ${unitCluster.toUpperCase()} · Kavling ${unitId}</strong>
+            <span class="puc-type-pill">${unitType}</span>
+          </div>
+          <div class="puc-specs">
+            <span>LB ${unitLb} m² / LT ${unitLt} m²</span> · <span>3 KT · 2 KM (Basah/Kering)</span>
+          </div>
+          <div class="puc-price-row">
+            <span class="puc-price">Rp ${unitPrice} Juta</span>
+            <span class="puc-cicilan">Cicilan mulai Rp ${(unitPrice * 0.0076).toFixed(1).replace('.', ',')} Jt/bln</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pac-btn-row">
+        <button type="button" class="btn-pac-primary" onclick="openUnitDetail('${unitCluster}', '${unitId}')">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Lihat Detail Unit ${unitId}</span>
+        </button>
+        <button type="button" class="btn-pac-secondary" onclick="toggleSaveUnit('${unitId}', '${unitCluster}')">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>Simpan Kavling</span>
+        </button>
+        <button type="button" class="btn-pac-tour" onclick="applyPersonaToHouseTour('${unitCluster}', '${unitId}')">
+          <span>Terapkan ke Kustomisasi Tur</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="pac-surat-excerpt">
+      <span class="pac-se-label">Surat Cinta 99 Keunggulan yang Relevan:</span>
+      <div class="pac-se-items">
+        ${pData.relevantSuratKeunggulan.map(s => `
+          <div class="pac-se-item">
+            <span class="pse-num">#${s.num}</span>
+            <div class="pse-text">
+              <strong>${s.title}</strong>
+              <p>${s.desc}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function applyPersonaToHouseTour(clusterKey, unitId) {
+  const cluster = clusterKey || currentPersonaCluster;
+  const unit = unitId || PERSONA_DATABASE[currentPersona]?.recommendedUnitId || 'A.02';
+
+  // Apply to Room 4
+  if (typeof selectHouseUnit === 'function') {
+    selectHouseUnit(cluster);
+  }
+
+  // Unlock Card in Discovery Drawer
+  if (typeof unlockCard === 'function') {
+    unlockCard({ id: 12, title: `Profil Persona: ${PERSONA_DATABASE[currentPersona]?.title || 'Persona'}`, room: 'Ruang Cermin' });
+  }
+
+  // Show Toast
+  const toast = document.getElementById('saveToast');
+  if (toast) {
+    toast.textContent = `Profil ${currentPersona} diterapkan! Menuju Ruang Peta...`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 2000);
+  }
+
+  // Advance to Room 3 (Ruang Peta)
+  setTimeout(() => {
+    if (typeof goToRoom === 'function') {
+      goToRoom(3);
+    }
+  }, 400);
+}
+
+// Backward-compatibility wrapper for selectRhythm
 function selectRhythm(btn, unitKey, unitLabel) {
-  document.querySelectorAll('#quizOptions .quiz-option-btn').forEach((b) => {
-    b.classList.remove('is-selected');
-  });
-  document.querySelectorAll('#quizOptions .quiz-item').forEach((item) => {
-    item.classList.remove('is-open');
-  });
-
-  btn.classList.add('is-selected');
-  const parentItem = btn.closest('.quiz-item');
-  if (parentItem) {
-    parentItem.classList.add('is-open');
-  }
-
-  selectedRhythm = unitLabel;
-  unlockCard({ id: 12, title: `Rekomendasi Ritme: ${unitLabel}`, room: 'Ruang Cermin' });
-
-  const matchingTab = document.querySelector(`.unit-tab-btn[onclick*="${unitKey}"]`);
-  if (matchingTab) {
-    selectHouseUnit(unitKey, matchingTab);
-  }
+  setPersonaCriterion('cluster', unitKey);
+  applyPersonaToHouseTour(unitKey);
 }
 
 function selectHouseUnit(unitKey, btn) {
@@ -3244,8 +3591,31 @@ function stepLightboxPhoto(delta) {
 function openUnitDetail(clusterKey, unitId) {
   const bgParallax = document.getElementById('parallaxBgStage'); if (bgParallax) bgParallax.style.display = 'none';
   const bgShutter = document.getElementById('transitionShutter'); if (bgShutter) bgShutter.style.display = 'none';
-  const rootShell = document.getElementById('phoneShell'); if (rootShell) { rootShell.scrollLeft = 0; rootShell.classList.add('has-landing-active'); }
+  const rootShell = document.getElementById('phoneShell'); if (rootShell) { rootShell.scrollLeft = 0; rootShell.classList.add('has-landing-active'); rootShell.classList.remove('app-entered'); }
   const lcs = document.getElementById('landingScrollContent'); if (lcs) lcs.scrollLeft = 0;
+
+  // Ensure landingPageView is visible and appMain is hidden
+  const landingPage = document.getElementById('landingPageView');
+  if (landingPage) landingPage.style.display = 'block';
+  const mainTour = document.getElementById('appMain');
+  if (mainTour) mainTour.style.display = 'none';
+
+  // Ensure panelUnit is displayed and all other panels hidden
+  document.querySelectorAll('.landing-tab-panel').forEach(p => {
+    p.style.setProperty('display', 'none', 'important');
+    p.classList.remove('is-active');
+  });
+  const panelUnit = document.getElementById('panelUnit');
+  if (panelUnit) {
+    panelUnit.style.setProperty('display', 'flex', 'important');
+    panelUnit.classList.add('is-active');
+  }
+
+  // Update bottom nav tab active state
+  document.querySelectorAll('.bottom-nav-tab').forEach(b => b.classList.remove('is-active'));
+  const tabBtnUnit = document.getElementById('tabBtnUnit');
+  if (tabBtnUnit) tabBtnUnit.classList.add('is-active');
+
   setTimeout(initDetailGallerySwipe, 40);
   setTimeout(initDetailGallerySwipe, 50);
   const psRoot = document.getElementById("phoneShell"); if (psRoot) psRoot.scrollLeft = 0;
@@ -4248,6 +4618,11 @@ function updateSavedUnitsBadge() {
   }
 }
 
+function openUnitDetailFromSaved(clusterKey, unitId) {
+  closeSavedUnitsModal();
+  openUnitDetail(clusterKey, unitId);
+}
+
 function openSavedUnitsModal() {
   renderSavedUnitsDrawer();
   const modal = document.getElementById('savedUnitsModal');
@@ -4317,7 +4692,7 @@ function renderSavedUnitsDrawer() {
     const waText = encodeURIComponent(`Halo Tim The Park Townhouse, saya tertarik dengan unit yang saya simpan: Klaster ${cName} Kavling ${unit.id} (Tipe ${unit.type}, Rp ${unit.priceMillion} Juta). Ref: ${refCode}. Mohon info ketersediaan & jadwal survei.`);
 
     return `
-      <div class="saved-unit-card">
+      <div class="saved-unit-card" onclick="openUnitDetailFromSaved('${unit.cluster}', '${unit.id}')" style="cursor: pointer;" title="Klik untuk melihat detail Kavling ${unit.id}">
         <div class="suc-thumb-wrap">
           <img src="${thumb}" alt="Kavling ${unit.id}" />
         </div>
@@ -4334,8 +4709,8 @@ function renderSavedUnitsDrawer() {
           </div>
           <div class="suc-bottom">
             <span class="suc-price">Rp ${unit.priceMillion} Jt</span>
-            <div class="suc-actions">
-              <button class="btn-suc-detail" type="button" onclick="closeSavedUnitsModal(); openUnitDetail('${unit.cluster}', '${unit.id}')">
+            <div class="suc-actions" onclick="event.stopPropagation()">
+              <button class="btn-suc-detail" type="button" onclick="openUnitDetailFromSaved('${unit.cluster}', '${unit.id}')">
                 Detail
               </button>
               <a href="https://api.whatsapp.com/send?phone=6281234567890&text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-suc-detail" style="background:#25D366; color:#07120e; text-decoration:none;">

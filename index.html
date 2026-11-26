@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261126ag" />
+  <link rel="stylesheet" href="styles.css?v=20261126ah" />
 </head>
 
 <body>
@@ -163,68 +163,126 @@
           </div>
 
           <div class="room-visual-frame is-arch is-hero-tall mirror-frame stagger-item" data-delay="180">
-            <img src="assets/drive/dalam-9.png" alt="Suasana kamar hangat The Park Townhouse" class="room-visual-img" />
+            <img src="assets/drive/dalam-9.png" alt="Suasana hunian The Park Townhouse" class="room-visual-img" id="room2VisualImg" />
             <div class="mirror-sheen"></div>
             <div class="room-visual-overlay">
-              <span class="room-visual-tag">Ritme Pagi Anda</span>
-              <span class="room-visual-sub">60 detik</span>
+              <span class="room-visual-tag" id="room2VisualTag">Refleksi Persona Hunian</span>
+              <span class="room-visual-sub" id="room2VisualSub">Analisis Profil Buyer</span>
             </div>
           </div>
 
           <div class="room-card compact-card stagger-item" data-delay="300">
-            <h2 class="room-title">Pagi seperti apa yang ingin Anda bangun?</h2>
+            <div class="persona-section-header">
+              <span class="persona-mini-badge">ANALISIS PROFIL BUYER · RUANG CERMIN</span>
+              <h2 class="room-title" style="margin-bottom: 4px;">Cermin Persona &amp; Kebutuhan Hunian</h2>
+              <p class="room-desc" style="font-size: 12px; color: #a3b899; margin-bottom: 14px; line-height: 1.45;">
+                Pilih golongan profil dan parameter rumah idaman Anda untuk menganalisis kecocokan unit hunian secara presisi.
+              </p>
+            </div>
 
-            <div class="quiz-options" id="quizOptions">
-              <div class="quiz-item">
-                <button class="quiz-option-btn" onclick="selectRhythm(this, 'nagoya', 'Nagoya Gold · LB 75 m²')"
-                  type="button">
-                  <span class="opt-left">
-                    <span class="opt-index">01</span>
-                    <span>Pagi tenang selangkah ke taman &amp; clubhouse</span>
-                  </span>
-                </button>
-                <div class="quiz-inline-desc">
-                  <div class="quiz-inline-inner">
-                    Jodoh Anda ada di <strong>Nagoya B.02–B.04 (LB 75 m²)</strong> mulai <strong>Rp 650 jt</strong> — 3
-                    kamar hangat, garasi dalam, dan akses kolam renang tanpa batas.
+            <!-- 1. GOLONGAN PERSONA SELECTOR (P1 - P6) -->
+            <div class="persona-filter-group">
+              <label class="persona-group-label">PILIH GOLONGAN PROFIL PEMBELI:</label>
+              <div class="persona-cards-grid" id="personaCardsGrid">
+                <!-- P1 -->
+                <button type="button" class="persona-card-item is-active" data-persona="P1" onclick="selectPersonaProfile('P1')">
+                  <span class="pci-code">P1</span>
+                  <div class="pci-body">
+                    <strong class="pci-title">Keluarga muda profesional</strong>
+                    <span class="pci-desc">Karier dinamis, butuh sarana tumbuh kembang anak &amp; clubhouse</span>
                   </div>
+                </button>
+                <!-- P2 -->
+                <button type="button" class="persona-card-item" data-persona="P2" onclick="selectPersonaProfile('P2')">
+                  <span class="pci-code">P2</span>
+                  <div class="pci-body">
+                    <strong class="pci-title">Pengusaha lokal</strong>
+                    <span class="pci-desc">Mobilitas bisnis tinggi, akses boulevard Row 10m &amp; parkir 2 mobil</span>
+                  </div>
+                </button>
+                <!-- P3 -->
+                <button type="button" class="persona-card-item" data-persona="P3" onclick="selectPersonaProfile('P3')">
+                  <span class="pci-code">P3</span>
+                  <div class="pci-body">
+                    <strong class="pci-title">Nakes &amp; akademisi</strong>
+                    <span class="pci-desc">Dekat RSUD/kampus, ketenangan istirahat &amp; sanitasi higienis</span>
+                  </div>
+                </button>
+                <!-- P4 -->
+                <button type="button" class="persona-card-item" data-persona="P4" onclick="selectPersonaProfile('P4')">
+                  <span class="pci-code">P4</span>
+                  <div class="pci-body">
+                    <strong class="pci-title">Perantau / pekerja migran</strong>
+                    <span class="pci-desc">Aset pulang kampung aman, SHM pasti &amp; garansi BAST 100 hari</span>
+                  </div>
+                </button>
+                <!-- P5 -->
+                <button type="button" class="persona-card-item" data-persona="P5" onclick="selectPersonaProfile('P5')">
+                  <span class="pci-code">P5</span>
+                  <div class="pci-body">
+                    <strong class="pci-title">Upgrader &amp; pra-pensiun</strong>
+                    <span class="pci-desc">Lingkungan asri 1-gate, jalan paving datar, ramah mobilitas</span>
+                  </div>
+                </button>
+                <!-- P6 -->
+                <button type="button" class="persona-card-item" data-persona="P6" onclick="selectPersonaProfile('P6')">
+                  <span class="pci-code">P6</span>
+                  <div class="pci-body">
+                    <strong class="pci-title">Orang tua untuk anak</strong>
+                    <span class="pci-desc">Bekal awal mandiri anak dekat sekolah &amp; koridor utama kota</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. PARAMETER BANGUNAN YANG DIINGINKAN -->
+            <div class="persona-criteria-box">
+              <!-- Usia -->
+              <div class="criteria-row">
+                <span class="criteria-label">Rentang Usia:</span>
+                <div class="criteria-pills" id="personaAgePills">
+                  <button type="button" class="crit-pill is-active" data-val="21-30" onclick="setPersonaCriterion('age', '21-30')">21–30 Thn</button>
+                  <button type="button" class="crit-pill" data-val="31-40" onclick="setPersonaCriterion('age', '31-40')">31–40 Thn</button>
+                  <button type="button" class="crit-pill" data-val="41-50" onclick="setPersonaCriterion('age', '41-50')">41–50 Thn</button>
+                  <button type="button" class="crit-pill" data-val="50+" onclick="setPersonaCriterion('age', '50+')">&gt; 50 Thn</button>
                 </div>
               </div>
 
-              <div class="quiz-item">
-                <button class="quiz-option-btn" onclick="selectRhythm(this, 'tokyo', 'Tokyo Gold · LB 80 m²')"
-                  type="button">
-                  <span class="opt-left">
-                    <span class="opt-index">02</span>
-                    <span>Ritme keluarga hangat di jantung kota</span>
-                  </span>
-                </button>
-                <div class="quiz-inline-desc">
-                  <div class="quiz-inline-inner">
-                    Jodoh Anda ada di <strong>Tokyo B.03 (LB 80 m²)</strong> <strong>Rp 775 jt</strong> — ruang tumbuh 2
-                    lantai bergaya Japandi di koridor Jl. Jendral Sudirman.
-                  </div>
+              <!-- Range Harga -->
+              <div class="criteria-row">
+                <span class="criteria-label">Range Harga:</span>
+                <div class="criteria-pills" id="personaPricePills">
+                  <button type="button" class="crit-pill is-active" data-val="400-650" onclick="setPersonaCriterion('price', '400-650')">Rp 400–650 Jt</button>
+                  <button type="button" class="crit-pill" data-val="650-850" onclick="setPersonaCriterion('price', '650-850')">Rp 650–850 Jt</button>
+                  <button type="button" class="crit-pill" data-val="850+" onclick="setPersonaCriterion('price', '850+')">&gt; Rp 850 Jt – 1,15 M</button>
                 </div>
               </div>
 
-              <div class="quiz-item">
-                <button class="quiz-option-btn" onclick="selectRhythm(this, 'osaka', 'Osaka Diamond · LB 110 m²')"
-                  type="button">
-                  <span class="opt-left">
-                    <span class="opt-index">03</span>
-                    <span>Ruang lapang untuk berkarya &amp; pulang</span>
-                  </span>
-                </button>
-                <div class="quiz-inline-desc">
-                  <div class="quiz-inline-inner">
-                    Jodoh Anda ada di <strong>Osaka A.09 (LB 110 m²)</strong> <strong>Rp 1,15 M</strong> — 4 kamar
-                    tidur, 2 garasi dalam, kemewahan yang tenang untuk keluarga besar.
-                  </div>
+              <!-- Range Luas -->
+              <div class="criteria-row">
+                <span class="criteria-label">Range Luas Bangunan:</span>
+                <div class="criteria-pills" id="personaAreaPills">
+                  <button type="button" class="crit-pill is-active" data-val="60-75" onclick="setPersonaCriterion('area', '60-75')">LB 60–75 m²</button>
+                  <button type="button" class="crit-pill" data-val="75-90" onclick="setPersonaCriterion('area', '75-90')">LB 75–90 m²</button>
+                  <button type="button" class="crit-pill" data-val="90+" onclick="setPersonaCriterion('area', '90+')">LB 100–110+ m²</button>
+                </div>
+              </div>
+
+              <!-- Tipe Bangunan / Klaster -->
+              <div class="criteria-row">
+                <span class="criteria-label">Tipe Bangunan / Klaster:</span>
+                <div class="criteria-pills" id="personaClusterPills">
+                  <button type="button" class="crit-pill is-active" data-val="nagoya" onclick="setPersonaCriterion('cluster', 'nagoya')">Nagoya Japandi</button>
+                  <button type="button" class="crit-pill" data-val="tokyo" onclick="setPersonaCriterion('cluster', 'tokyo')">Tokyo Enclave</button>
+                  <button type="button" class="crit-pill" data-val="osaka" onclick="setPersonaCriterion('cluster', 'osaka')">Osaka Diamond</button>
                 </div>
               </div>
             </div>
 
-            <!-- Navigasi dipindahkan ke .room-bottom-bar -->
+            <!-- 3. HASIL ANALISIS PERSONA & REKOMENDASI UNIT -->
+            <div class="persona-analysis-card" id="personaAnalysisCard">
+              <!-- Rendered dynamically via renderPersonaAnalysis() -->
+            </div>
           </div>
         </section>
 
@@ -3227,35 +3285,35 @@
                 <div class="surat-concept-filter-bar" id="suratConceptFilterBar">
                   <button type="button" class="concept-filter-pill is-active" data-cat="all"
                     onclick="switchSuratConceptCategory('all')">
-                    <span>✨ Semua (99)</span>
+                    <span>Semua (99)</span>
                   </button>
                   <button type="button" class="concept-filter-pill" data-cat="arsitektur"
                     onclick="switchSuratConceptCategory('arsitektur')">
-                    <span>🏛️ Arsitektur &amp; Fasad</span>
+                    <span>Arsitektur &amp; Fasad</span>
                   </button>
                   <button type="button" class="concept-filter-pill" data-cat="struktur"
                     onclick="switchSuratConceptCategory('struktur')">
-                    <span>🧱 Struktur &amp; Material</span>
+                    <span>Struktur &amp; Material</span>
                   </button>
                   <button type="button" class="concept-filter-pill" data-cat="utilitas"
                     onclick="switchSuratConceptCategory('utilitas')">
-                    <span>🌿 Fisika &amp; Sanitasi</span>
+                    <span>Fisika &amp; Sanitasi</span>
                   </button>
                   <button type="button" class="concept-filter-pill" data-cat="fasilitas"
                     onclick="switchSuratConceptCategory('fasilitas')">
-                    <span>🏊‍♂️ Clubhouse &amp; Fasilitas</span>
+                    <span>Clubhouse &amp; Fasilitas</span>
                   </button>
                   <button type="button" class="concept-filter-pill" data-cat="keamanan"
                     onclick="switchSuratConceptCategory('keamanan')">
-                    <span>🛡️ Smart Home &amp; Keamanan</span>
+                    <span>Smart Home &amp; Keamanan</span>
                   </button>
                   <button type="button" class="concept-filter-pill" data-cat="lokasi"
                     onclick="switchSuratConceptCategory('lokasi')">
-                    <span>📍 Lokasi &amp; Kawasan</span>
+                    <span>Lokasi &amp; Kawasan</span>
                   </button>
                   <button type="button" class="concept-filter-pill" data-cat="legalitas"
                     onclick="switchSuratConceptCategory('legalitas')">
-                    <span>📜 Legalitas &amp; Garansi</span>
+                    <span>Legalitas &amp; Garansi</span>
                   </button>
                 </div>
               </div>
@@ -6257,7 +6315,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261126q"></script>
+  <script src="app.js?v=20261126r"></script>
 </body>
 
 </html>

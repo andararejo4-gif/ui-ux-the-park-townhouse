@@ -20646,3 +20646,493 @@ body,
   background: linear-gradient(135deg, #0d2720 0%, #173d32 100%);
   border-color: #dfb96d;
 }
+
+
+/* ==========================================================================
+   RUANG CERMIN · USER PERSONA ANALYSIS & BUYER PROFILING SYSTEM
+   ========================================================================== */
+.persona-section-header {
+  margin-bottom: 12px;
+}
+
+.persona-mini-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #dfb96d;
+  background: rgba(223, 185, 109, 0.12);
+  border: 1px solid rgba(223, 185, 109, 0.3);
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.persona-filter-group {
+  margin-bottom: 14px;
+}
+
+.persona-group-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #dfb96d;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.persona-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 360px) {
+  .persona-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.persona-card-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  min-height: 48px;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #f1f5f9;
+}
+
+.persona-card-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(223, 185, 109, 0.4);
+  transform: translateY(-1px);
+}
+
+.persona-card-item.is-active {
+  background: linear-gradient(135deg, rgba(17, 51, 42, 0.95) 0%, rgba(30, 77, 64, 0.95) 100%);
+  border-color: #dfb96d;
+  box-shadow: 0 4px 14px rgba(17, 51, 42, 0.4), inset 0 0 0 1px rgba(223, 185, 109, 0.25);
+}
+
+.pci-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(223, 185, 109, 0.15);
+  color: #dfb96d;
+  font-weight: 800;
+  font-size: 13px;
+  flex-shrink: 0;
+  border: 1px solid rgba(223, 185, 109, 0.35);
+}
+
+.persona-card-item.is-active .pci-code {
+  background: #dfb96d;
+  color: #0b1a15;
+  border-color: #dfb96d;
+}
+
+.pci-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.pci-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.pci-desc {
+  font-size: 11px;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+.persona-card-item.is-active .pci-desc {
+  color: #e2e8f0;
+}
+
+/* Parameters Criteria Box */
+.persona-criteria-box {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.criteria-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.criteria-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #dfb96d;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.criteria-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.crit-pill {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  border-radius: 8px;
+  font-size: 11px;
+  padding: 7px 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.crit-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #dfb96d;
+}
+
+.crit-pill.is-active {
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
+  color: #ffffff;
+  border-color: #dfb96d;
+  box-shadow: 0 2px 8px rgba(17, 51, 42, 0.35);
+  font-weight: 700;
+}
+
+/* Persona Analysis Result Card */
+.persona-analysis-card {
+  background: linear-gradient(135deg, rgba(17, 51, 42, 0.9) 0%, rgba(11, 29, 24, 0.98) 100%);
+  border: 1px solid rgba(223, 185, 109, 0.4);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.pac-match-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pac-match-badge {
+  background: rgba(223, 185, 109, 0.2);
+  color: #dfb96d;
+  border: 1px solid rgba(223, 185, 109, 0.5);
+  font-size: 10.5px;
+  font-weight: 800;
+  border-radius: 6px;
+  padding: 3px 8px;
+  letter-spacing: 0.05em;
+}
+
+.pac-persona-code {
+  font-size: 10px;
+  color: #a3b899;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pac-headline {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.pac-lifestyle-desc {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.pac-needs-box {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pac-needs-title {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #dfb96d;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.pac-needs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pac-needs-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #e2e8f0;
+  line-height: 1.35;
+}
+
+.pac-needs-list li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  stroke: #48bb78;
+}
+
+/* Recommended Unit Card Inside Analysis */
+.pac-unit-recommendation {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(223, 185, 109, 0.3);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.pac-ur-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #dfb96d;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.pac-unit-card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.puc-thumb {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.puc-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.puc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.puc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.puc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.puc-type-pill {
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(223, 185, 109, 0.2);
+  color: #dfb96d;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.puc-specs {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.puc-price-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.puc-price {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #48bb78;
+}
+
+.puc-cicilan {
+  font-size: 10.5px;
+  color: #cbd5e1;
+}
+
+.pac-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-pac-primary {
+  flex: 1;
+  min-width: 120px;
+  min-height: 44px;
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
+  color: #ffffff;
+  border: 1px solid rgba(223, 185, 109, 0.5);
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 8px 12px;
+}
+
+.btn-pac-primary:hover {
+  background: linear-gradient(135deg, #0b241d 0%, #163d33 100%);
+  transform: translateY(-1px);
+}
+
+.btn-pac-secondary {
+  min-height: 44px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  font-size: 11.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 8px 12px;
+  transition: all 0.2s ease;
+}
+
+.btn-pac-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #dfb96d;
+}
+
+.btn-pac-tour {
+  width: 100%;
+  min-height: 44px;
+  background: rgba(223, 185, 109, 0.15);
+  color: #dfb96d;
+  border: 1px solid rgba(223, 185, 109, 0.4);
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 8px 12px;
+  transition: all 0.2s ease;
+}
+
+.btn-pac-tour:hover {
+  background: rgba(223, 185, 109, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Surat Cinta Excerpt in Analysis */
+.pac-surat-excerpt {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 10px;
+}
+
+.pac-se-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #dfb96d;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.pac-se-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pac-se-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.pse-num {
+  background: rgba(223, 185, 109, 0.18);
+  color: #dfb96d;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pse-text strong {
+  display: block;
+  color: #ffffff;
+  font-size: 11.5px;
+}
+
+.pse-text p {
+  color: #94a3b8;
+  margin: 0;
+}
