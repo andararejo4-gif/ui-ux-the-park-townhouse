@@ -3700,7 +3700,41 @@ function normalizeLandingTab(tabName) {
   if (t === 'suratcinta' || t === 'surat' || t === 'surat_cinta') return 'SuratCinta';
   if (t === 'siteplan' || t === 'masterplan' || t === 'site_plan') return 'SitePlan';
   if (t === 'fasilitas') return 'Fasilitas';
+  if (t === 'mitra' || t === 'kemitraan') return 'Mitra';
   return tabName.charAt(0).toUpperCase() + tabName.slice(1);
+}
+
+function handleMitraSubmit(event) {
+  event.preventDefault();
+  const form = event.target;
+  const nama = form.namaMitra?.value?.trim() || '';
+  const wa = form.waMitra?.value?.trim() || '';
+  const email = form.emailMitra?.value?.trim() || '';
+  const kota = form.kotaMitra?.value?.trim() || '';
+  const tipe = form.tipeMitra?.value || 'Agen Properti Independen';
+  const kantor = form.kantorMitra?.value?.trim() || '-';
+  const pesan = form.pesanMitra?.value?.trim() || '-';
+
+  if (!nama || !wa) {
+    alert('Mohon lengkapi Nama Lengkap dan Nomor WhatsApp Anda.');
+    return false;
+  }
+
+  const successBox = document.getElementById('mitraSuccessAlert');
+  if (successBox) {
+    successBox.style.display = 'block';
+    successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  const waText = `Halo Tim Kemitraan The Park Townhouse, saya ingin mendaftar sebagai Rekanan/Mitra Penjualan:%0A%0A• Nama: ${encodeURIComponent(nama)}%0A• WhatsApp: ${encodeURIComponent(wa)}%0A• Email: ${encodeURIComponent(email)}%0A• Domisili: ${encodeURIComponent(kota)}%0A• Kategori: ${encodeURIComponent(tipe)}%0A• Kantor: ${encodeURIComponent(kantor)}%0A• Catatan: ${encodeURIComponent(pesan)}%0A%0AMohon konfirmasi dan pengiriman starter kit materi promosi. Terima kasih.`;
+
+  const waDirectBtn = document.getElementById('btnMitraWaDirect');
+  if (waDirectBtn) {
+    waDirectBtn.href = `https://wa.me/6281234567890?text=${waText}`;
+  }
+
+  form.reset();
+  return false;
 }
 
 function switchLandingTab(tabName, btnEl) {

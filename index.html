@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261126f" />
+  <link rel="stylesheet" href="styles.css?v=20261126g" />
 </head>
 
 <body>
@@ -2483,6 +2483,22 @@
                     </svg>
                     Senin – Sabtu · 09.00 – 17.00 WIB
                   </span>
+                </div>
+
+                <!-- Tombol Menuju Halaman Kemitraan / Daftar Sebagai Mitra -->
+                <div class="estate-footer-actions">
+                  <button type="button" class="btn-footer-mitra" onclick="switchLandingTab('Mitra')">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span>Daftar Sebagai Rekanan / Mitra Penjualan</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
                 </div>
               </footer>
           </section>
@@ -4970,6 +4986,219 @@
               </div>
             </div>
           </section>
+
+          <!-- TAB 5: KEMITRAAN & PENDAFTARAN MITRA -->
+          <section class="landing-tab-panel" id="panelMitra" style="display: none;">
+            <div class="mitra-page-container">
+              <!-- Sticky Subpage Navbar Header -->
+              <div class="fasilitas-subpage-header">
+                <button type="button" class="f-back-nav-btn" onclick="switchLandingTab('Beranda')" aria-label="Kembali ke Beranda">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <h2 class="fasilitas-nav-title">Kemitraan Penjualan</h2>
+              </div>
+
+              <!-- Hero Showcase Card -->
+              <div class="landing-section-card" style="padding-top: 12px;">
+                <div class="f-detail-hero-wrap">
+                  <img src="assets/drive/gate.png" alt="Kemitraan The Park Townhouse" class="f-detail-hero-img" />
+                  <div class="f-detail-hero-overlay">
+                    <span class="section-tag-gold">PROGRAM KEMITRAAN &amp; AGEN PROPERTY</span>
+                    <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">Tumbuh &amp; Sukses Bersama The Park Townhouse</h2>
+                    <p class="section-card-sub" style="color: rgba(255, 255, 255, 0.88);">
+                      Program kemitraan resmi untuk agen properti independen, kantor broker, dan profesional pemasaran. Dapatkan komisi kompetitif, materi promosi beresolusi tinggi, dan pendampingan closing langsung dari tim developer PT Andara Rejo Makmur.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 4 Metrics Highlight Grid -->
+                <div class="beranda-metrics-grid" style="margin-top: 14px;">
+                  <div class="b-metric-cell">
+                    <strong class="count-up-stat">s.d 2.5%</strong>
+                    <span>Komisi Progresif + Bonus</span>
+                  </div>
+                  <div class="b-metric-cell">
+                    <strong class="count-up-stat">30 Unit</strong>
+                    <span>3 Klaster Eksklusif</span>
+                  </div>
+                  <div class="b-metric-cell">
+                    <strong class="count-up-stat">100% SHM</strong>
+                    <span>Didukung 6 Bank KPR</span>
+                  </div>
+                  <div class="b-metric-cell">
+                    <strong class="count-up-stat">Akad Cepat</strong>
+                    <span>Pencairan Tepat Waktu</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Keuntungan Bergabung Sebagai Mitra -->
+              <div class="landing-section-card">
+                <div class="section-card-head">
+                  <span class="section-tag-gold">BENEFIT KEMITRAAN</span>
+                  <h2 class="section-card-title">Mengapa Bergabung Sebagai Mitra Kami?</h2>
+                  <p class="section-card-sub">Kami memberikan ekosistem pemasaran terbaik untuk memastikan setiap langkah penjualan Anda berjalan mulus.</p>
+                </div>
+
+                <div class="mitra-benefits-grid">
+                  <div class="mitra-card-benefit">
+                    <div class="mitra-icon-box">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                      </svg>
+                    </div>
+                    <div class="mitra-benefit-text">
+                      <h4>Materi Marketing Digital HD</h4>
+                      <p>Akses paket promosi lengkap: render 3D resolusi tinggi, video sinematik gate &amp; clubhouse 4K, e-brochure interaktif, dan template copywriting media sosial.</p>
+                    </div>
+                  </div>
+
+                  <div class="mitra-card-benefit">
+                    <div class="mitra-icon-box">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                      </svg>
+                    </div>
+                    <div class="mitra-benefit-text">
+                      <h4>Pendampingan Show Unit &amp; Closing</h4>
+                      <p>Tim in-house developer siap mendampingi Anda saat membawa calon pembeli ke lokasi, mempresentasikan fitur unit, hingga membantu perhitungan simulasi KPR.</p>
+                    </div>
+                  </div>
+
+                  <div class="mitra-card-benefit">
+                    <div class="mitra-icon-box">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                        <line x1="3" y1="9" x2="21" y2="9"></line>
+                        <line x1="9" y1="21" x2="9" y2="9"></line>
+                      </svg>
+                    </div>
+                    <div class="mitra-benefit-text">
+                      <h4>Transparansi Kavling Real-Time</h4>
+                      <p>Ketahui status unit dan kavling yang masih tersedia secara transparan melalui denah interaktif, mempermudah Anda mengunci unit idaman klien.</p>
+                    </div>
+                  </div>
+
+                  <div class="mitra-card-benefit">
+                    <div class="mitra-icon-box">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      </svg>
+                    </div>
+                    <div class="mitra-benefit-text">
+                      <h4>Amanah &amp; Pembayaran Tepat Waktu</h4>
+                      <p>Perjanjian kemitraan legal dan transparan di bawah naungan PT Andara Rejo Makmur dengan skema pencairan komisi yang tepat waktu setelah akad/DP lunas.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Formulir Pendaftaran Mitra -->
+              <div class="landing-section-card" id="secFormDaftarMitra">
+                <div class="section-card-head">
+                  <span class="section-tag-gold">FORMULIR PENDAFTARAN</span>
+                  <h2 class="section-card-title">Daftar Sebagai Rekanan Resmi</h2>
+                  <p class="section-card-sub">Lengkapi data diri Anda di bawah ini untuk memulai kemitraan dan menerima starter kit materi pemasaran.</p>
+                </div>
+
+                <div class="mitra-form-box">
+                  <form id="formPendaftaranMitra" onsubmit="return handleMitraSubmit(event)">
+                    <div class="mitra-form-grid">
+                      <div class="mitra-form-group">
+                        <label class="mitra-form-label" for="mitraNama">Nama Lengkap <span style="color:#d9534f;">*</span></label>
+                        <input type="text" id="mitraNama" name="namaMitra" class="mitra-input" placeholder="Contoh: Budi Santoso" required />
+                      </div>
+
+                      <div class="mitra-form-group">
+                        <label class="mitra-form-label" for="mitraWa">Nomor WhatsApp Aktif <span style="color:#d9534f;">*</span></label>
+                        <input type="tel" id="mitraWa" name="waMitra" class="mitra-input" placeholder="Contoh: 081234567890" required />
+                      </div>
+
+                      <div class="mitra-form-group">
+                        <label class="mitra-form-label" for="mitraEmail">Alamat Email <span style="color:#d9534f;">*</span></label>
+                        <input type="email" id="mitraEmail" name="emailMitra" class="mitra-input" placeholder="Contoh: budi@gmail.com" required />
+                      </div>
+
+                      <div class="mitra-form-group">
+                        <label class="mitra-form-label" for="mitraKota">Domisili / Kota Aktivitas <span style="color:#d9534f;">*</span></label>
+                        <input type="text" id="mitraKota" name="kotaMitra" class="mitra-input" placeholder="Contoh: Solo / Sukoharjo / Surakarta" required />
+                      </div>
+
+                      <div class="mitra-form-group">
+                        <label class="mitra-form-label" for="mitraTipe">Kategori Kemitraan <span style="color:#d9534f;">*</span></label>
+                        <select id="mitraTipe" name="tipeMitra" class="mitra-input mitra-select" required>
+                          <option value="Agen Properti Independen">Agen Properti Independen</option>
+                          <option value="Kantor Broker / Agency">Kantor Broker / Agency Property</option>
+                          <option value="Freelancer Marketing">Freelancer Marketing</option>
+                          <option value="Rekomendasi Personal / Kerabat">Rekomendasi Personal / Kerabat</option>
+                        </select>
+                      </div>
+
+                      <div class="mitra-form-group">
+                        <label class="mitra-form-label" for="mitraKantor">Nama Kantor Broker / Agency (Opsional)</label>
+                        <input type="text" id="mitraKantor" name="kantorMitra" class="mitra-input" placeholder="Kosongkan jika agen independen" />
+                      </div>
+
+                      <div class="mitra-form-group mitra-col-full">
+                        <label class="mitra-form-label" for="mitraPesan">Catatan Tambahan / Portofolio (Opsional)</label>
+                        <textarea id="mitraPesan" name="pesanMitra" class="mitra-input mitra-textarea" rows="3" placeholder="Tuliskan pengalaman pemasaran atau pertanyaan seputar kemitraan..."></textarea>
+                      </div>
+                    </div>
+
+                    <div style="margin-top: 16px;">
+                      <button type="submit" class="btn-primary-forest btn-block" style="min-height: 48px; font-size: 13.5px;">
+                        <span>Kirim Pendaftaran &amp; Dapatkan Starter Kit</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                          <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                      </button>
+                    </div>
+                  </form>
+
+                  <!-- Success Alert Box (Hidden Initially) -->
+                  <div class="mitra-success-card" id="mitraSuccessAlert" style="display: none;">
+                    <div class="mitra-success-icon">
+                      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1d5138" stroke-width="2.5">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </div>
+                    <h3 class="mitra-success-title">Pendaftaran Berhasil Dikirim!</h3>
+                    <p class="mitra-success-desc">
+                      Terima kasih atas minat Anda bergabung bersama keluarga besar The Park Townhouse. Tim Kemitraan PT Andara Rejo Makmur akan memverifikasi data dan mengirimkan materi starter kit melalui WhatsApp.
+                    </p>
+                    <div style="margin-top: 14px;">
+                      <a id="btnMitraWaDirect" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="btn-primary-forest btn-block" style="min-height: 44px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
+                        </svg>
+                        <span>Konfirmasi Langsung via WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hubungi Kami & Kembali ke Beranda -->
+              <div style="padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px;">
+                <a href="https://wa.me/6281234567890?text=Halo%20The%20Park%20Townhouse%2C%20saya%20ingin%20bertanya%20seputar%20kerjasama%20kemitraan%20agen%20property." target="_blank" rel="noopener noreferrer" class="btn-secondary-link" style="width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
+                  </svg>
+                  <span>Chat Tim Kemitraan (WhatsApp)</span>
+                </a>
+                <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Beranda')" style="width: 100%; min-height: 44px; background: transparent; color: #16241c; border: 1px solid #c9c0b1;">
+                  <span>&larr; Kembali ke Beranda</span>
+                </button>
+              </div>
+            </div>
+          </section>
         </div>
 
         <!-- Mandatory Bottom Navigation Bar (Shown ONLY after saving configuration) -->
@@ -5310,7 +5539,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261126f"></script>
+  <script src="app.js?v=20261126g"></script>
 </body>
 
 </html>
