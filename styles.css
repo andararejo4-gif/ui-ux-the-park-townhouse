@@ -17048,13 +17048,13 @@ body {
 #panelBeranda .beranda-metrics-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px;
   background: transparent;
   border: none;
   border-radius: 0;
   padding: 0;
   box-shadow: none;
-  margin: 10px 0 !important;
+  margin: 16px 0 !important;
 }
 
 #panelBeranda .b-metric-cell {
@@ -17743,13 +17743,13 @@ body {
 .beranda-metrics-grid {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 6px !important;
+  gap: 8px !important;
   border: none !important;
   border-radius: 0 !important;
   overflow: visible !important;
   background: transparent !important;
   box-shadow: none !important;
-  margin: 10px 0 !important;
+  margin: 16px 0 !important;
   padding: 0 !important;
 }
 
@@ -18045,7 +18045,8 @@ body {
 
 #panelBeranda .beranda-metrics-grid,
 #berandaMetricsGrid {
-  margin-top: 0 !important;
+  margin-top: 14px !important;
+  margin-bottom: 16px !important;
 }
 
 .surat-magazine-container,

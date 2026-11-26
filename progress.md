@@ -6180,3 +6180,27 @@
     - Header is 100% flush edge-to-edge with 0 white gaps on sides.
     - Inner cards maintain clean `18px` page margins.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #217: Add Spacing Separation around 4 Metric Boxes on Beranda
+- **Context & Objective**:
+  - Per user command ("buat ini terdapat jaraknya") with attachment `media_1795673789114_844e7724.png`:
+  - Add proper vertical breathing space between the top hero unit banner and the 4 key metric boxes (`#berandaMetricsGrid`), as well as between the individual boxes.
+- **Root Cause Identified**:
+  - An override rule (`#panelBeranda .beranda-metrics-grid, #berandaMetricsGrid { margin-top: 0 !important; }`) forced the top margin to `0px`, gluing the 4 metric boxes directly against the bottom edge of `.beranda-top-hero-unit`.
+- **Key Changes Implemented**:
+  - **`styles.css` Spacing Refinement**:
+    - Removed `margin-top: 0 !important;` from `#berandaMetricsGrid`.
+    - Applied balanced vertical spacing: `margin: 14px 0 16px 0 !important;`.
+    - Enhanced lateral spacing between individual boxes: `gap: 8px !important;`.
+  - **`index.html` Cache Buster**:
+    - Bumped stylesheet link to `styles.css?v=20261126x`.
+- **Verification via Chrome DevTools MCP**:
+  - Computed DOM layout inspection confirmed:
+    - `distAbove`: exactly `14px` separating the top hero photo banner and the 4 metric boxes.
+    - `gridGap`: `8px` between each of the 4 boxes.
+    - `distBelow`: `32px` to the video card below.
+    - CSS brace symmetry (2280/2280) and HTML tag balance (1114/1114) fully matched.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
