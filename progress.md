@@ -5942,3 +5942,30 @@
   - Captured high-resolution mobile screenshot verifying visual harmony between hero, metrics card, and video banner.
   - Validated CSS brace symmetry (`opens: 2242 == closes: 2242`), HTML div balance (`opens: 1074 == closes: 1074`), and clean JS syntax (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #208: Restored Symmetrical Lateral Margins on Katalog Unit Page
+- **Context & Objective**:
+  - Per user request ("buat agar terdaoat margin nya") with attachment `media_1795659881025_0dcc33a9.jpg` showing the Katalog Unit page:
+  - Fix edge-touching layout on `.unit-catalog-page-container` where an earlier zero-margin override had stripped horizontal padding (`padding-left: 0 !important; padding-right: 0 !important;`).
+- **Key Changes Implemented**:
+  - **`styles.css` Symmetrical Margin Architecture**:
+    - Removed `.unit-catalog-page-container` and `.fasilitas-main-hub` from zero-padding override block.
+    - Bound `.unit-catalog-page-container` and `.fasilitas-main-hub` to unified responsive lateral padding: `padding-left: clamp(14px, 3.8vw, 18px) !important; padding-right: clamp(14px, 3.8vw, 18px) !important; padding-top: 12px !important;`.
+    - Added desktop centering constraint: `@media (min-width: 768px) { .unit-catalog-page-container, .fasilitas-main-hub { max-width: 1200px !important; margin: 0 auto !important; padding-left: 24px !important; padding-right: 24px !important; } }`.
+    - Set parent containers (`#panelUnit`, `#panelFasilitas`) to `padding: 0 !important; margin: 0 !important; width: 100% !important;` to prevent double-padding stacking.
+    - Cleaned up nested selector artifact around `#secBerandaUnitShowcase` in `styles.css`.
+  - **`index.html` Cache Buster**:
+    - Bumped asset version to `styles.css?v=20261126n`.
+- **Verification via Chrome DevTools MCP**:
+  - Evaluated live bounding rects on mobile viewport (502px):
+    - `container`: `{ padL: "18px", padR: "18px", left: 0, width: 502.4px }`
+    - `metrics`: `{ left: 18px, right: 484.4px, width: 466.4px }`
+    - `filterCard`: `{ left: 18px, right: 484.4px, width: 466.4px }`
+    - `firstCard`: `{ left: 18px, width: 229.2px }`
+    - `secondCard`: `{ left: 255.2px, right: 484.4px, width: 229.2px }`
+  - 100% mathematical equality: exact 18px symmetrical margins on both left and right edges.
+  - Validated CSS brace symmetry (`opens: 2243 == closes: 2243`), HTML div balance (`opens: 1074 == closes: 1074`), and clean JS syntax (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
