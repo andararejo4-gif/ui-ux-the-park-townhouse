@@ -5991,3 +5991,25 @@
     - `headerActionsHtml`: contains only status pill (`<span class="unit-detail-status-pill status-sold" id="detailHeroStatus">Terjual</span>`).
   - Validated CSS brace symmetry (`opens: 2243 == closes: 2243`), HTML div balance (`opens: 1074 == closes: 1074`), and clean JS syntax (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #210: Unslop & Decorative Emoji Removal across Virtual House Rooms 4–7
+- **Context & Objective**:
+  - Per user command (`/unslop hapus emot untuk halaman 4-7 ruang rumah`):
+  - Eliminate all AI-slop decorative emojis across Room 4 to Room 7 of the interactive 7-room virtual house experience (`#room-4` through `#room-7`), conforming strictly to Clean Architecture, `/unslop`, and `/antislop-code` guidelines.
+- **Key Changes Implemented**:
+  - **`index.html` Cleanup**:
+    - **Room 5 (`#room-5`, line 855)**: Removed `🚿` from `<span class="qty-icon">🚿</span>` leaving `<span class="qty-icon"></span>`, matching clean format of bedroom, living room, kitchen, and carport stepper rows.
+    - **Room 6 (`#room-6`, lines 987–1068)**: Removed `.addon-icon-badge` containing emojis (`📱`, `🛁`, `☀️`) from all 4 upgrade addon cards (`addonIsland`, `addonSmart`, `addonBathtub`, `addonSolar`), allowing `.addon-checkbox-wrap` to align flush and cleanly next to `.addon-info`.
+    - **Room 7 (`#room-7`, lines 1293 & 1330)**: Removed `ℹ️ ` emoji prefixes from Cash Tempo and KPR Bank footnote disclosures (`.scheme-footnote`).
+    - **Cache Buster**: Bumped asset version to `styles.css?v=20261126p`.
+  - **`app.js` Cleanup**:
+    - **Room 4 (`#room-4`, line 1690)**: Removed `🎌` from Tatami Lounge puzzle option (`icon: '🎌'` -> `icon: ''`).
+- **Verification**:
+  - Full codebase emoji scan confirms 0 decorative emojis remaining across Rooms 1 to 7 (`#room-1` to `#room-7`).
+  - Validated HTML div tag balance (1070 open, 1070 close, 100% matched).
+  - Validated CSS brace symmetry (2243 open, 2243 close, 100% matched).
+  - Node syntax compilation check passed (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

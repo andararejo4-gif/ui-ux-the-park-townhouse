@@ -1687,7 +1687,7 @@ const PUZZLE_ROOM_DATA = {
     options: [
       { key: 'openliving', name: 'Living Room Lapang', shortName: 'Living Room', icon: '', desc: 'Sofa 3-seater & backdrop kisi kayu Japandi' },
       { key: 'kitchenisland', name: 'Kitchen Island & Bar', shortName: 'Island Kitchen', icon: '', desc: 'Dapur terbuka terintegrasi meja makan' },
-      { key: 'tatami', name: 'Family Tatami Lounge', shortName: 'Tatami Lounge', icon: '🎌', desc: 'Ruang santai lesehan empuk khas Jepang' }
+      { key: 'tatami', name: 'Family Tatami Lounge', shortName: 'Tatami Lounge', icon: '', desc: 'Ruang santai lesehan empuk khas Jepang' }
     ]
   },
   carport: {
