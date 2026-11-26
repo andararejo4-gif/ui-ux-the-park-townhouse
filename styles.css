@@ -3014,8 +3014,8 @@ body {
   justify-content: flex-start;
   gap: 18px;
   padding: 4px 16px 56px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(229, 211, 175, 0.4) transparent;
+  scrollbar-width: none !important;
+  /* scrollbar-color suppressed */
 }
 
 .room-section.room-rumah-section::-webkit-scrollbar {
@@ -4744,8 +4744,8 @@ body {
   justify-content: flex-start;
   gap: 16px;
   padding: 4px 16px 54px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(229, 211, 175, 0.4) transparent;
+  scrollbar-width: none !important;
+  /* scrollbar-color suppressed */
 }
 
 .facility-carousel-frame {
@@ -4924,8 +4924,8 @@ body {
   justify-content: flex-start;
   gap: 16px;
   padding: 4px 16px 54px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(229, 211, 175, 0.4) transparent;
+  scrollbar-width: none !important;
+  /* scrollbar-color suppressed */
 }
 
 .calc-card {
@@ -5394,8 +5394,8 @@ body {
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(22, 36, 28, 0.2) transparent;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -10717,7 +10717,7 @@ body {
   max-height: 260px;
   overflow-y: auto;
   padding-right: 4px;
-  scrollbar-width: thin;
+  scrollbar-width: none !important;
 }
 
 .poi-interactive-card {
@@ -18021,3 +18021,45 @@ body,
   -webkit-touch-callout: none !important;
   overflow: hidden !important;
 }
+
+/* ==========================================================================
+   GLOBAL ZERO-SCROLLBAR ENGINE (100% Invisible Scrollbars Across All Browsers)
+   Eliminates Scrollbar Track, Thumb, and Up/Down Arrows while Retaining Smooth Scrolling
+   ========================================================================== */
+html,
+body,
+*,
+*::before,
+*::after {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  background: transparent !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track,
+::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-button,
+*::-webkit-scrollbar-button,
+::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+

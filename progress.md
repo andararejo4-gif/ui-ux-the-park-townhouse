@@ -6179,3 +6179,23 @@
   - Confirmed Site Plan and Unit slide bars are detached below the navbar, interactive, and correctly toggle clusters without console errors.
   - Validated CSS brace symmetry (`2175:2175`) and JS syntax clean (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+---
+
+### [2026-11-26] Progress #197: Global Invisible Zero-Scrollbar Engine
+- **Context & Objective**:
+  - Per user request ("buat menjadi agar tidak kelihatan" referencing screenshot `media_1795587361606_fa5abd73.png`):
+  - In the screenshot, the browser's native vertical scrollbar displayed visible top/bottom arrow buttons (`▲`/`▼`) and a grey scroll thumb, disrupting the seamless luxury mobile app aesthetic.
+  - Objective: Completely hide all scrollbars across the entire application while preserving 100% fluid touch, trackpad, and mousewheel scrolling functionality.
+- **Key Changes Implemented**:
+  - **`styles.css` Universal Zero-Scrollbar Engine**:
+    - Applied universal standard scrollbar suppression on `html, body, *, *::before, *::after`: `scrollbar-width: none !important; -ms-overflow-style: none !important;`.
+    - Added comprehensive WebKit pseudo-element suppression rules targeting `*::-webkit-scrollbar, *::-webkit-scrollbar-track, *::-webkit-scrollbar-thumb, *::-webkit-scrollbar-button, *::-webkit-scrollbar-corner`: `display: none !important; width: 0 !important; height: 0 !important; background: transparent !important; opacity: 0 !important; visibility: hidden !important;`.
+    - Removed legacy `scrollbar-width: thin;` and `scrollbar-color` rules from `.landing-content-scroll` and subpage containers.
+  - **`index.html` Cache Busting**:
+    - Bumped asset version to `20261126b`.
+- **Verification via Chrome DevTools MCP**:
+  - Captured viewport screenshot (`media_0.png`) after programmatic scroll: confirmed right edge is completely clean with zero scrollbar, zero arrow buttons, and zero scroll thumb.
+  - Verified computed styles: `cs.scrollbarWidth === "none"`, `scrollTop: 400`, `scrollHeight: 5336`, scroll fully functional.
+  - Validated CSS brace symmetry (`2178:2178`) and JS syntax clean (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
