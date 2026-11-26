@@ -16900,21 +16900,18 @@ body {
 .top-photo-viewport::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 48%;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  height: 52%;
   background: linear-gradient(180deg,
       rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.015) 15%,
-      rgba(255, 255, 255, 0.05) 30%,
-      rgba(255, 255, 255, 0.11) 45%,
-      rgba(255, 255, 255, 0.20) 58%,
-      rgba(255, 255, 255, 0.34) 70%,
-      rgba(255, 255, 255, 0.52) 80%,
-      rgba(255, 255, 255, 0.72) 89%,
-      rgba(255, 255, 255, 0.88) 95%,
-      #ffffff 100%);
+      rgba(255, 255, 255, 0.08) 25%,
+      rgba(255, 255, 255, 0.30) 50%,
+      rgba(255, 255, 255, 0.65) 75%,
+      rgba(255, 255, 255, 0.92) 90%,
+      #ffffff 98%,
+      #ffffff 100%) !important;
   pointer-events: none;
   z-index: 2;
 }
@@ -17647,7 +17644,8 @@ body {
 
 /* Detached Slidebar Container Placed Below Navbar */
 .siteplan-cluster-bar-wrap,
-.unit-cluster-bar-wrap {
+.unit-cluster-bar-wrap,
+.fasilitas-cluster-bar-wrap {
   width: 100% !important;
   max-width: 100% !important;
   display: flex !important;
@@ -17660,7 +17658,8 @@ body {
 }
 
 .siteplan-cluster-bar-wrap .fasilitas-subpage-pills,
-.unit-cluster-bar-wrap .fasilitas-subpage-pills {
+.unit-cluster-bar-wrap .fasilitas-subpage-pills,
+.fasilitas-cluster-bar-wrap .fasilitas-subpage-pills {
   display: flex !important;
   flex-wrap: nowrap !important;
   align-items: center !important;
@@ -17677,7 +17676,8 @@ body {
 }
 
 .siteplan-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill,
-.unit-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill {
+.unit-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill,
+.fasilitas-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill {
   flex: 1 1 0 !important;
   min-height: 38px !important;
   padding: 6px 12px !important;
@@ -17694,7 +17694,8 @@ body {
 }
 
 .siteplan-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill.is-active,
-.unit-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill.is-active {
+.unit-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill.is-active,
+.fasilitas-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill.is-active {
   background: #11332a !important;
   color: #ffffff !important;
   font-weight: 700 !important;
@@ -17750,14 +17751,21 @@ body {
 
 #panelBeranda .beranda-top-hero-unit {
   margin-top: 12px !important;
-  margin-bottom: 0 !important;
-  border-radius: 18px !important;
+  margin-bottom: 22px !important;
+  border-radius: 18px 18px 0 0 !important;
   overflow: hidden !important;
-  box-shadow: 0 8px 24px rgba(15, 36, 28, 0.08) !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-bottom: none !important;
+  background: #ffffff !important;
 }
 
 #panelBeranda .top-photo-viewport {
-  border-radius: 18px !important;
+  border-radius: 18px 18px 0 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-bottom: none !important;
+  background: #ffffff !important;
 }
 
 #panelBeranda .beranda-metrics-grid,
@@ -18060,14 +18068,16 @@ body {
 .beranda-top-hero-unit,
 .beranda-top-video-banner,
 .top-photo-viewport {
-  margin-bottom: 0 !important;
+  margin-bottom: 22px !important;
   border-bottom: none !important;
+  box-shadow: none !important;
+  border: none !important;
 }
 
 #panelBeranda .beranda-metrics-grid,
 #berandaMetricsGrid {
-  margin-top: 14px !important;
-  margin-bottom: 16px !important;
+  margin-top: 18px !important;
+  margin-bottom: 24px !important;
 }
 
 .surat-magazine-container,
@@ -18758,6 +18768,7 @@ body,
 /* 1. MARGIN HALAMAN: Consistent margin (padding) across ALL pages on main containers */
 #panelBeranda,
 .surat-magazine-container,
+.siteplan-page-container,
 .fasilitas-main-hub,
 .fasilitas-subpage,
 .unit-catalog-page-container,
@@ -18773,18 +18784,10 @@ body,
   padding-bottom: calc(var(--bottom-bar-height, 72px) + env(safe-area-inset-bottom, 16px) + 32px) !important;
 }
 
-#panelSitePlan .siteplan-cluster-bar-wrap,
-#panelSitePlan .landing-section-card,
-#panelSitePlan .estate-footer-card,
-#panelSitePlan .siteplan-compass-box {
-  padding-left: clamp(14px, 3.8vw, 18px) !important;
-  padding-right: clamp(14px, 3.8vw, 18px) !important;
-  box-sizing: border-box !important;
-}
-
 @media (min-width: 768px) {
   #panelBeranda,
   .surat-magazine-container,
+  .siteplan-page-container,
   .fasilitas-main-hub,
   .fasilitas-subpage,
   .unit-catalog-page-container,
@@ -18794,17 +18797,6 @@ body,
   .salesos-page-container {
     max-width: 1200px !important;
     margin: 0 auto !important;
-    padding-left: 24px !important;
-    padding-right: 24px !important;
-  }
-
-  #panelSitePlan .siteplan-cluster-bar-wrap,
-  #panelSitePlan .landing-section-card,
-  #panelSitePlan .estate-footer-card,
-  #panelSitePlan .siteplan-compass-box {
-    max-width: 1200px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
     padding-left: 24px !important;
     padding-right: 24px !important;
   }

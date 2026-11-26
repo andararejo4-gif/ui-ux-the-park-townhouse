@@ -6302,3 +6302,35 @@
     - Node syntax check `node -c app.js` passed with 0 errors.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
 
+---
+
+### [2026-11-26] Progress #221: Restore Fasilitas Slidebar, Apply Unified Page Margins to Site Plan Frames, and Eliminate Hero Photo Dividing Line with Bottom Spacing
+- **Context & Objective**:
+  - Per user instructions and uploaded screenshots (`media_1795676437011_0d6f2476.png`, `media_1795674543444_ff5b87f2.png`):
+    1. **Fasilitas Slidebar**: Restore the segmented capsule slidebar (`Clubhouse | Super App | Hospitality`) that was missing below the Fasilitas header.
+    2. **Site Plan Frame Margin**: Fix Halaman Site Plan where `#pageMasterPlan` and other card frames had no lateral margin and touched viewport edges.
+    3. **Beranda Hero Photo**: Eliminate the visible dividing border line at the bottom of `<img class="top-photo-img">`, and provide generous vertical distance to the metric boxes below it.
+- **Root Cause Identified**:
+  - **Fasilitas Slidebar Missing**: In commit `72fe213`, when segmented slidebars were detached from headers, `.unit-cluster-bar-wrap` and `.siteplan-cluster-bar-wrap` were added below their headers, but the Fasilitas wrapper was omitted from `#fasilitasMainHub` and its subpages.
+  - **Site Plan Missing Frame Margin**: `#panelSitePlan` lacked an inner `.siteplan-page-container` wrapping content below its sticky navbar header. Since `.landing-tab-panel` has `padding: 0` for full-bleed headers, its card frames stretched to 100% viewport width without margins.
+  - **Hero Photo Dividing Line**: `.beranda-top-hero-unit` had `box-shadow: 0 8px 24px rgba(15, 36, 28, 0.08) !important;` and bottom border-radius, which clipped the white fade overlay into a curved dark border contour, and sat directly against the metrics grid with inadequate breathing space.
+- **Key Changes Implemented**:
+  - **`index.html`**:
+    - **Fasilitas Slidebar**: Added `.fasilitas-cluster-bar-wrap` containing `.fasilitas-subpage-pills` (`Clubhouse`, `Super App`, `Hospitality`) directly below the header in `#fasilitasMainHub`, and mirrored across all 3 detail subpages (`fasilitasDetail_clubhouse`, `fasilitasDetail_superapp`, `fasilitasDetail_hospitality`).
+    - **Site Plan Container**: Wrapped all content below `.siteplan-navbar-header` in `<div class="siteplan-page-container" id="siteplanPageContainer">`.
+    - **Cache Buster**: Bumped stylesheet to `styles.css?v=20261126ab`.
+  - **`styles.css`**:
+    - **Slidebar Styling**: Unified `.fasilitas-cluster-bar-wrap` with `.siteplan-cluster-bar-wrap` and `.unit-cluster-bar-wrap` for 44px touch targets, rounded 999px soft oat capsule, and dark green active pill.
+    - **Site Plan Page Margin**: Integrated `.siteplan-page-container` into Rule 1 (`padding-left: clamp(14px, 3.8vw, 18px); padding-right: clamp(14px, 3.8vw, 18px);` mobile, `24px` desktop). Card frames (`#pageMasterPlan`, etc.) now sit with standard page margin while inner map content remains full bleed.
+    - **Hero Photo Dissolution & Spacing**:
+      - Removed `box-shadow` and bottom border radius from `.beranda-top-hero-unit` and `.top-photo-viewport` (`border-radius: 18px 18px 0 0 !important; box-shadow: none !important; background: #ffffff !important; border: none !important;`).
+      - Refined `.top-photo-viewport::after` gradient to dissolve seamlessly into pure `#ffffff` at the bottom (`height: 52%; bottom: -2px; left: -2px; right: -2px;`).
+      - Increased vertical clearance to the 4 metric boxes (`margin-bottom: 22px !important;` on hero unit; `margin-top: 18px !important; margin-bottom: 24px !important;` on `#berandaMetricsGrid`).
+- **Verification via Chrome DevTools MCP**:
+  - Live inspection on `http://localhost:8085/?t=20261126ab`:
+    - **Beranda**: `heroShadow: "none"`, `heroBorder: "0px none"`, `heroRadius: "18px 18px 0px 0px"`, `distanceToMetrics: 84px`. Screenshot verified 0 visible dividing lines; photo bottom melts invisibly into page background.
+    - **Site Plan**: `containerExists: true`, `containerPaddingLeft: "16.72px"`, `cardWidth: 406.58px`, `cardInsetLeft: 16.71px`, `cardInsetRight: 16.71px`. Frame has proper page margin.
+    - **Fasilitas**: `barExists: true`, `barDisplay: "flex"`, 3 pills (`Clubhouse`, `Super App`, `Hospitality`). Subpage routing and active state toggling tested and verified.
+    - **Code Health**: HTML `<div>` (1168/1168) and `<section>` (14/14) balanced, CSS braces (2331/2331) balanced, `node -c app.js` passed with 0 errors.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+

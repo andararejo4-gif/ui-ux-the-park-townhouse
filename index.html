@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261126aa" />
+  <link rel="stylesheet" href="styles.css?v=20261126ab" />
 </head>
 
 <body>
@@ -3307,17 +3307,18 @@
               <h2 class="siteplan-nav-title">Site Plan</h2>
             </div>
 
-            <!-- Segmented Slide Bar (Detached Below Navbar) -->
-            <div class="siteplan-cluster-bar-wrap">
-              <div class="fasilitas-subpage-pills" id="siteplanClusterTabs">
-                <button type="button" class="f-sub-pill is-active" id="btnPageClusterNagoya"
-                  onclick="switchLandingSiteplan('nagoya', this)">Nagoya</button>
-                <button type="button" class="f-sub-pill" id="btnPageClusterOsaka"
-                  onclick="switchLandingSiteplan('osaka', this)">Osaka</button>
-                <button type="button" class="f-sub-pill" id="btnPageClusterTokyo"
-                  onclick="switchLandingSiteplan('tokyo', this)">Tokyo</button>
+            <div class="siteplan-page-container" id="siteplanPageContainer">
+              <!-- Segmented Slide Bar (Detached Below Navbar) -->
+              <div class="siteplan-cluster-bar-wrap">
+                <div class="fasilitas-subpage-pills" id="siteplanClusterTabs">
+                  <button type="button" class="f-sub-pill is-active" id="btnPageClusterNagoya"
+                    onclick="switchLandingSiteplan('nagoya', this)">Nagoya</button>
+                  <button type="button" class="f-sub-pill" id="btnPageClusterOsaka"
+                    onclick="switchLandingSiteplan('osaka', this)">Osaka</button>
+                  <button type="button" class="f-sub-pill" id="btnPageClusterTokyo"
+                    onclick="switchLandingSiteplan('tokyo', this)">Tokyo</button>
+                </div>
               </div>
-            </div>
 
             
 
@@ -4036,6 +4037,8 @@
               </div>
 
             </div>
+            <!-- /siteplan-page-container -->
+            </div>
           </section>
 
           <!-- TAB 4: FASILITAS -->
@@ -4046,6 +4049,17 @@
               <!-- Navigation Header (Clean Navbar Without Slidebar) -->
               <div class="fasilitas-subpage-header">
                 <h2 class="fasilitas-nav-title">Fasilitas</h2>
+              </div>
+
+              <!-- Segmented Slide Bar (Detached Below Navbar) -->
+              <div class="fasilitas-cluster-bar-wrap">
+                <div class="fasilitas-subpage-pills" id="fasilitasSlidebarTabs">
+                  <button type="button" class="f-sub-pill is-active"
+                    onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
+                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super App</button>
+                  <button type="button" class="f-sub-pill"
+                    onclick="openFasilitasDetail('hospitality')">Hospitality</button>
+                </div>
               </div>
 
               <!-- SUB-SECTION 1: THE PARK CLUBHOUSE -->
@@ -4272,6 +4286,17 @@
                 <h2 class="fasilitas-nav-title">Fasilitas</h2>
               </div>
 
+              <!-- Segmented Slide Bar (Detached Below Navbar) -->
+              <div class="fasilitas-cluster-bar-wrap">
+                <div class="fasilitas-subpage-pills">
+                  <button type="button" class="f-sub-pill is-active"
+                    onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
+                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super App</button>
+                  <button type="button" class="f-sub-pill"
+                    onclick="openFasilitasDetail('hospitality')">Hospitality</button>
+                </div>
+              </div>
+
               <!-- Hero Card -->
               <div class="landing-section-card">
                 <div class="f-detail-hero-wrap">
@@ -4462,6 +4487,17 @@
                   </svg>
                 </button>
                 <h2 class="fasilitas-nav-title">Fasilitas</h2>
+              </div>
+
+              <!-- Segmented Slide Bar (Detached Below Navbar) -->
+              <div class="fasilitas-cluster-bar-wrap">
+                <div class="fasilitas-subpage-pills">
+                  <button type="button" class="f-sub-pill is-active"
+                    onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
+                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super App</button>
+                  <button type="button" class="f-sub-pill"
+                    onclick="openFasilitasDetail('hospitality')">Hospitality</button>
+                </div>
               </div>
 
               <!-- Hero Card with Visual Image -->
@@ -4665,6 +4701,17 @@
                   </svg>
                 </button>
                 <h2 class="fasilitas-nav-title">Fasilitas</h2>
+              </div>
+
+              <!-- Segmented Slide Bar (Detached Below Navbar) -->
+              <div class="fasilitas-cluster-bar-wrap">
+                <div class="fasilitas-subpage-pills">
+                  <button type="button" class="f-sub-pill is-active"
+                    onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
+                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super App</button>
+                  <button type="button" class="f-sub-pill"
+                    onclick="openFasilitasDetail('hospitality')">Hospitality</button>
+                </div>
               </div>
 
               <!-- Hero Card with Visual Header & Streamlined Content -->
