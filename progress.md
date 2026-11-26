@@ -6401,3 +6401,23 @@
     - Captured high-resolution screenshots verifying visual balance across mobile and desktop.
     - Verified CSS brace symmetry (`opens: 2239 == closes: 2239`), HTML div balance (`opens: 1074 == closes: 1074`), and clean JS syntax (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #206: Smooth & Slow Cinematic Zoom In / Zoom Out for Hero Photo
+- **Context & Objective**:
+  - Per user request ("pada bagian ini buat agar gambarnya ke zoom in dan zoom out, tetapi perlahan-lahan dan smooth"):
+  - Upgrade the top hero image animation (`.top-photo-img` inside `.top-photo-viewport`) to a perceptible, buttery-smooth, slow cinematic breathing loop (zoom-in & zoom-out).
+- **Key Changes Implemented**:
+  - **`styles.css` Animation Optimization**:
+    - Replaced micro-movement (`scale(1.02)` to `scale(1.08)`) with centered cinematic range (`scale(1.0)` to `scale(1.15)`).
+    - Set luxury timing curve: `12s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate`.
+    - Added hardware acceleration flags: `transform-origin: center center; will-change: transform; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: translateZ(0);` for jitter-free 60fps rendering.
+  - **`index.html` Cache Buster**:
+    - Bumped asset version to `styles.css?v=20261126k`.
+- **Verification via Chrome DevTools MCP**:
+  - Inspected computed animation on live page: `animationName: "heroSmoothZoomInOut"`, `animationDuration: "12s"`, `animationTimingFunction: "cubic-bezier(0.42, 0, 0.58, 1)"`, `transformOrigin: "233.2px 131.175px"`, `willChange: "transform"`.
+  - Confirmed smooth live scaling matrix interpolation (`scale(1.0)` to `scale(1.15)`).
+  - Validated CSS brace symmetry (`opens: 2239 == closes: 2239`), HTML div balance (`opens: 1074 == closes: 1074`), and clean JS syntax (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

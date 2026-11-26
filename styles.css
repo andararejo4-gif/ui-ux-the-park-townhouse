@@ -16831,17 +16831,20 @@ body {
   height: 100%;
   object-fit: cover;
   filter: brightness(0.88) contrast(1.08) saturate(1.06);
-  transform: scale(1.02);
-  animation: slowKenBurns 14s ease-in-out infinite alternate;
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  animation: heroSmoothZoomInOut 12s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
 }
 
-@keyframes slowKenBurns {
+@keyframes heroSmoothZoomInOut {
   0% {
-    transform: scale(1.02) translate(0, 0);
+    transform: scale(1.0) translateZ(0);
   }
 
   100% {
-    transform: scale(1.08) translate(-1.5%, -1%);
+    transform: scale(1.15) translateZ(0);
   }
 }
 
