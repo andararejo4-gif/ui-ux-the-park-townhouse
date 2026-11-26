@@ -18718,19 +18718,28 @@ body,
    UNIFIED PAGE LAYOUT, FULL-BLEED CARD FRAMES, AND NAVBAR PALETTE CONSISTENCY
    ========================================================================== */
 
+/* Outer Tab Panels must not add lateral padding, so top headers touch screen edges */
+.landing-tab-panel,
+#panelUnit,
+#panelFasilitas,
+#panelSitePlan,
+#panelSurat,
+#panelMitra {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
 /* 1. MARGIN HALAMAN: Consistent margin (padding) across ALL pages on main containers */
 #panelBeranda,
 .surat-magazine-container,
-#panelSurat,
-.siteplan-hub-wrap,
-#panelSitePlan,
 .fasilitas-main-hub,
 .fasilitas-subpage,
-#panelFasilitas,
 .unit-catalog-page-container,
-#panelUnit,
 .mitra-page-container,
-#panelMitra,
 .unit-detail-body {
   width: 100% !important;
   max-width: 100% !important;
@@ -18740,23 +18749,36 @@ body,
   padding-bottom: calc(var(--bottom-bar-height, 72px) + env(safe-area-inset-bottom, 16px) + 32px) !important;
 }
 
-@media (min-width: 768px) {
+#panelSitePlan .siteplan-cluster-bar-wrap,
+#panelSitePlan .landing-section-card,
+#panelSitePlan .estate-footer-card,
+#panelSitePlan .siteplan-compass-box {
+  padding-left: clamp(14px, 3.8vw, 18px) !important;
+  padding-right: clamp(14px, 3.8vw, 18px) !important;
+  box-sizing: border-box !important;
+}
 
+@media (min-width: 768px) {
   #panelBeranda,
   .surat-magazine-container,
-  #panelSurat,
-  .siteplan-hub-wrap,
-  #panelSitePlan,
   .fasilitas-main-hub,
   .fasilitas-subpage,
-  #panelFasilitas,
   .unit-catalog-page-container,
-  #panelUnit,
   .mitra-page-container,
-  #panelMitra,
   .unit-detail-body {
     max-width: 1200px !important;
     margin: 0 auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  #panelSitePlan .siteplan-cluster-bar-wrap,
+  #panelSitePlan .landing-section-card,
+  #panelSitePlan .estate-footer-card,
+  #panelSitePlan .siteplan-compass-box {
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
     padding-left: 24px !important;
     padding-right: 24px !important;
   }
@@ -18830,10 +18852,6 @@ body,
   min-height: 52px !important;
   max-height: 52px !important;
   padding: 0 16px !important;
-  margin-left: calc(-1 * clamp(14px, 3.8vw, 18px)) !important;
-  margin-right: calc(-1 * clamp(14px, 3.8vw, 18px)) !important;
-  width: calc(100% + 2 * clamp(14px, 3.8vw, 18px)) !important;
-  max-width: calc(100% + 2 * clamp(14px, 3.8vw, 18px)) !important;
   box-sizing: border-box !important;
   display: flex !important;
   flex-direction: row !important;
@@ -18841,11 +18859,26 @@ body,
   justify-content: center !important;
 }
 
-@media (min-width: 768px) {
+.unit-navbar-header,
+.fasilitas-subpage-header,
+.surat-navbar-header,
+.unit-detail-floating-header {
+  margin-left: calc(-1 * clamp(14px, 3.8vw, 18px)) !important;
+  margin-right: calc(-1 * clamp(14px, 3.8vw, 18px)) !important;
+  width: calc(100% + 2 * clamp(14px, 3.8vw, 18px)) !important;
+  max-width: calc(100% + 2 * clamp(14px, 3.8vw, 18px)) !important;
+}
 
+.siteplan-navbar-header {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+@media (min-width: 768px) {
   .unit-navbar-header,
   .fasilitas-subpage-header,
-  .siteplan-navbar-header,
   .surat-navbar-header,
   .unit-detail-floating-header {
     margin-left: -24px !important;

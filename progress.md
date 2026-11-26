@@ -6153,3 +6153,30 @@
     - Subpage drilldown & return (`openFasilitasDetail('clubhouse')` -> `closeFasilitasDetail()`) verified fully operational.
     - Node syntax validation passed (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #216: Fix Double Lateral Padding & Header Flush Alignment on Kemitraan
+- **Context & Objective**:
+  - Per user question ("kenapa gini untuk halaman kemitraan") with attachment `media_1795673578979_ecce1641.png`:
+  - Resolve the recessed white lateral gap on both sides of the sticky black header on Halaman Kemitraan (`#panelMitra`).
+- **Root Cause Identified**:
+  - Both `#panelMitra` (outer `<section>`) and `.mitra-page-container` (inner wrapper `<div>`) were assigned `padding-left: clamp(14px, 3.8vw, 18px); padding-right: clamp(14px, 3.8vw, 18px);`.
+  - This created a double lateral padding (36px total).
+  - The sticky header's negative margin (`calc(-1 * clamp(14px, 3.8vw, 18px))` = -18px) only canceled one layer of padding, leaving a noticeable 18px white margin on the left and right sides of the header.
+- **Key Changes Implemented**:
+  - **`styles.css` Container Scope Refinement**:
+    - Removed parent `<section class="landing-tab-panel">` tags (`#panelUnit, #panelFasilitas, #panelSitePlan, #panelSurat, #panelMitra`) from lateral padding rules, setting their `padding-left: 0 !important; padding-right: 0 !important;`.
+    - Maintained page margins solely on the primary content containers (`.mitra-page-container, .unit-catalog-page-container, .fasilitas-main-hub, .surat-magazine-container, #panelBeranda, .unit-detail-body`).
+    - Configured `.siteplan-navbar-header` to span full width naturally (`margin: 0 !important; width: 100% !important;`).
+    - Fixed duplicate media query block and ensured exact CSS brace symmetry (2280 opens, 2280 closes).
+  - **`index.html` Cache Buster**:
+    - Bumped stylesheet link to `styles.css?v=20261126u`.
+- **Verification via Chrome DevTools MCP**:
+  - Live DOM geometry inspection on `#panelMitra`:
+    - `panelBoundingRect.left = 0`, `panelBoundingRect.width = 502.4px`.
+    - `headerBoundingRect.left = 0`, `headerBoundingRect.width = 502.4px`.
+    - Header is 100% flush edge-to-edge with 0 white gaps on sides.
+    - Inner cards maintain clean `18px` page margins.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
