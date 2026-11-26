@@ -3704,14 +3704,97 @@ function normalizeLandingTab(tabName) {
   return tabName.charAt(0).toUpperCase() + tabName.slice(1);
 }
 
+function switchMitraTrack(track) {
+  const isRef = track === 'referral';
+  const tabRef = document.getElementById('btnTrackReferral');
+  const tabSales = document.getElementById('btnTrackSales');
+  const contentRef = document.getElementById('trackContentReferral');
+  const contentSales = document.getElementById('trackContentSales');
+
+  if (tabRef) tabRef.classList.toggle('is-active', isRef);
+  if (tabSales) tabSales.classList.toggle('is-active', !isRef);
+
+  if (contentRef) contentRef.style.display = isRef ? 'block' : 'none';
+  if (contentSales) contentSales.style.display = !isRef ? 'block' : 'none';
+
+  handleProgramChange(isRef ? 'Referral Partner' : 'Sales Partner');
+}
+
+function handleProgramChange(program) {
+  const isRef = program === 'Referral Partner';
+  const pillRef = document.getElementById('rolePillReferral');
+  const pillSales = document.getElementById('rolePillSales');
+
+  if (pillRef) pillRef.classList.toggle('is-active', isRef);
+  if (pillSales) pillSales.classList.toggle('is-active', !isRef);
+
+  const radioRef = document.querySelector('input[name="programKemitraan"][value="Referral Partner"]');
+  const radioSales = document.querySelector('input[name="programKemitraan"][value="Sales Partner"]');
+  if (radioRef && isRef) radioRef.checked = true;
+  if (radioSales && !isRef) radioSales.checked = true;
+
+  const tabRef = document.getElementById('btnTrackReferral');
+  const tabSales = document.getElementById('btnTrackSales');
+  const contentRef = document.getElementById('trackContentReferral');
+  const contentSales = document.getElementById('trackContentSales');
+
+  if (tabRef) tabRef.classList.toggle('is-active', isRef);
+  if (tabSales) tabSales.classList.toggle('is-active', !isRef);
+  if (contentRef) contentRef.style.display = isRef ? 'block' : 'none';
+  if (contentSales) contentSales.style.display = !isRef ? 'block' : 'none';
+
+  const groupDynamic = document.getElementById('groupFieldDynamic');
+  const labelDynamic = document.getElementById('labelFieldDynamic');
+  const inputDynamic = document.getElementById('mitraFieldDynamic');
+  const groupKantor = document.getElementById('groupFieldKantor');
+  const labelPesan = document.getElementById('labelFieldPesan');
+  const inputPesan = document.getElementById('mitraPesan');
+  const btnSubmit = document.getElementById('btnSubmitMitra');
+  const formTitle = document.getElementById('formSectionTitle');
+
+  if (isRef) {
+    if (formTitle) formTitle.textContent = 'Formulir Pendaftaran Referral Partner';
+    if (labelDynamic) labelDynamic.textContent = 'Profesi / Latar Belakang Anda';
+    if (inputDynamic) inputDynamic.placeholder = 'Contoh: Karyawan swasta / wiraswasta / warga sekitar';
+    if (groupKantor) groupKantor.style.display = 'none';
+    if (labelPesan) labelPesan.textContent = 'Nama Rekan yang Direferensikan / Catatan Tambahan (Opsional)';
+    if (inputPesan) inputPesan.placeholder = 'Tuliskan nama/kontak rekan yang mencari rumah atau pertanyaan Anda...';
+    if (btnSubmit) {
+      btnSubmit.innerHTML = '<span>Kirim Pendaftaran Referral Partner</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+    }
+  } else {
+    if (formTitle) formTitle.textContent = 'Formulir Pendaftaran Sales Partner';
+    if (labelDynamic) labelDynamic.textContent = 'Tahun Pengalaman di Bidang Properti';
+    if (inputDynamic) inputDynamic.placeholder = 'Contoh: 3 tahun / Pemula aktif';
+    if (groupKantor) groupKantor.style.display = 'flex';
+    if (labelPesan) labelPesan.textContent = 'Portofolio Pemasaran / Catatan Kemitraan (Opsional)';
+    if (inputPesan) inputPesan.placeholder = 'Tuliskan kantor agency Anda atau area fokus pemasaran di Solo Raya...';
+    if (btnSubmit) {
+      btnSubmit.innerHTML = '<span>Kirim Pendaftaran Sales Partner</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+    }
+  }
+}
+
+function scrollToMitraForm(program) {
+  handleProgramChange(program);
+  const formEl = document.getElementById('secFormDaftarMitra');
+  if (formEl) {
+    formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
 function handleMitraSubmit(event) {
   event.preventDefault();
   const form = event.target;
+  const programRadio = form.querySelector('input[name="programKemitraan"]:checked');
+  const program = programRadio ? programRadio.value : 'Referral Partner';
+  const isRef = program === 'Referral Partner';
+
   const nama = form.namaMitra?.value?.trim() || '';
   const wa = form.waMitra?.value?.trim() || '';
   const email = form.emailMitra?.value?.trim() || '';
   const kota = form.kotaMitra?.value?.trim() || '';
-  const tipe = form.tipeMitra?.value || 'Agen Properti Independen';
+  const dynamicVal = form.fieldDynamic?.value?.trim() || '-';
   const kantor = form.kantorMitra?.value?.trim() || '-';
   const pesan = form.pesanMitra?.value?.trim() || '-';
 
@@ -3721,12 +3804,27 @@ function handleMitraSubmit(event) {
   }
 
   const successBox = document.getElementById('mitraSuccessAlert');
+  const successTitle = document.getElementById('mitraSuccessTitle');
+  const successDesc = document.getElementById('mitraSuccessDesc');
+
+  if (successTitle) {
+    successTitle.textContent = isRef 
+      ? 'Pendaftaran Referral Partner Berhasil!' 
+      : 'Pendaftaran Sales Partner Berhasil!';
+  }
+  if (successDesc) {
+    successDesc.textContent = isRef
+      ? 'Terima kasih telah mendaftar sebagai Referral Partner The Park Townhouse. Tim kami siap menindaklanjuti rekomendasi Anda dan memproses komisi Rp 5–10 Jt saat transaksi closing.'
+      : 'Terima kasih telah mendaftar sebagai Sales Partner The Park Townhouse. Tim Kemitraan PT Andara Rejo Makmur akan mengirimkan materi promosi HD dan perjanjian kemitraan resmi.';
+  }
   if (successBox) {
     successBox.style.display = 'block';
     successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  const waText = `Halo Tim Kemitraan The Park Townhouse, saya ingin mendaftar sebagai Rekanan/Mitra Penjualan:%0A%0A• Nama: ${encodeURIComponent(nama)}%0A• WhatsApp: ${encodeURIComponent(wa)}%0A• Email: ${encodeURIComponent(email)}%0A• Domisili: ${encodeURIComponent(kota)}%0A• Kategori: ${encodeURIComponent(tipe)}%0A• Kantor: ${encodeURIComponent(kantor)}%0A• Catatan: ${encodeURIComponent(pesan)}%0A%0AMohon konfirmasi dan pengiriman starter kit materi promosi. Terima kasih.`;
+  const waText = isRef
+    ? `Halo Tim Kemitraan The Park Townhouse, saya mendaftar sebagai *REFERRAL PARTNER*:%0A%0A• Nama: ${encodeURIComponent(nama)}%0A• WhatsApp: ${encodeURIComponent(wa)}%0A• Email: ${encodeURIComponent(email)}%0A• Domisili: ${encodeURIComponent(kota)}%0A• Latar Belakang: ${encodeURIComponent(dynamicVal)}%0A• Rekomendasi/Catatan: ${encodeURIComponent(pesan)}%0A%0AMohon konfirmasi pendaftaran referral saya. Terima kasih!`
+    : `Halo Tim Kemitraan The Park Townhouse, saya mendaftar sebagai *SALES PARTNER (AGEN/BROKER)*:%0A%0A• Nama: ${encodeURIComponent(nama)}%0A• WhatsApp: ${encodeURIComponent(wa)}%0A• Email: ${encodeURIComponent(email)}%0A• Domisili: ${encodeURIComponent(kota)}%0A• Pengalaman: ${encodeURIComponent(dynamicVal)}%0A• Kantor/Agency: ${encodeURIComponent(kantor)}%0A• Portofolio/Catatan: ${encodeURIComponent(pesan)}%0A%0AMohon kirimkan starter kit materi promosi HD dan perjanjian keagenan. Terima kasih!`;
 
   const waDirectBtn = document.getElementById('btnMitraWaDirect');
   if (waDirectBtn) {
@@ -3734,6 +3832,7 @@ function handleMitraSubmit(event) {
   }
 
   form.reset();
+  handleProgramChange(program);
   return false;
 }
 

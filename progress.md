@@ -6320,3 +6320,34 @@
   - Automated verification confirmed footer button routing, DOM integrity (`Total HTML Divs: opens 1057 == closes 1057`), CSS brace symmetry (`2209 == 2209`), and JS syntax (`node -c app.js`).
   - Unit test confirmed `handleMitraSubmit` formats registration payload and WhatsApp URL accurately.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #203: Built Dual-Track Mitra Page (Referral Partner & Sales Partner)
+- **Context & Objective**:
+  - Per user request ("buatkan halaman mitra untuk daftar sebagai Referral Partner atau menjadi Sales Partner"):
+  - Implement a dedicated dual-track partnership hub on `#panelMitra` providing clear differentiation and interactive onboarding for:
+    1. **Referral Partner** (Pemberi Rekomendasi): Cukup kenalkan calon pembeli/rekan, tim in-house developer yang menangani survei dan closing, komisi referral Rp 5–10 Jt cair setelah akad/DP lunas.
+    2. **Sales Partner** (Agen Properti & Brokerage): Kemitraan resmi agen independen dan kantor broker, komisi progresif s.d 2.5% + bonus, akses materi promosi 4K, proteksi listing/klien, dan dukungan KPR 6 bank.
+- **Key Changes Implemented**:
+  - **`index.html` Dual-Track Architecture**:
+    - Updated footer button label in `.estate-footer-card`: `Daftar Referral Partner / Sales Partner`.
+    - Integrated `.mitra-track-switcher` segmented tabs (`btnTrackReferral` vs `btnTrackSales`).
+    - Added `#trackContentReferral`: highlights Rp 5–10 Jt commission, 0-burden selling, 3-step workflow (Daftarkan Kontak &rarr; Pendampingan Tim In-House &rarr; Terima Komisi), and direct form scroll button.
+    - Added `#trackContentSales`: highlights 2.5% progressive commission, 4 executive privilege cards (Materi Promosi 4K, Proteksi Listing, Denah Kavling Real-Time, Koneksi 6 Bank KPR).
+    - Upgraded `#formPendaftaranMitra` with segmented role radio pills (`rolePillReferral` vs `rolePillSales`), dynamic label & input placeholders, and responsive field visibility (e.g. Kantor Broker / Agency only shown for Sales Partner).
+    - Bumped cache buster to `v=20261126h`.
+  - **`styles.css` Segmented Tabs & Step Card Styling**:
+    - Added `.mitra-track-switcher`, `.mitra-track-tab`, `.track-tab-icon`, `.track-tab-text`.
+    - Added `.mitra-steps-grid`, `.mitra-step-card`, `.mitra-step-num`.
+    - Added `.mitra-form-role-pills`, `.mitra-role-pill`, `.role-pill-title`, `.role-pill-desc`.
+  - **`app.js` Interactive Dual-Track Controller**:
+    - Added `switchMitraTrack(track)`: switches track tabs, toggles content visibility, and syncs form role selector.
+    - Added `handleProgramChange(program)`: dynamically switches form labels, placeholders, kantor field visibility, and submit button CTA.
+    - Added `scrollToMitraForm(program)`: automatically activates track and smoothly scrolls to form.
+    - Upgraded `handleMitraSubmit(event)`: creates track-specific payload, generates customized WhatsApp dispatch URL with `*REFERRAL PARTNER*` or `*SALES PARTNER (AGEN/BROKER)*` template, and triggers tailored success alert.
+- **Verification**:
+  - Executed automated dual-track test script: verified seamless track switching between `referral` and `sales`, validated dynamic DOM manipulation, and confirmed customized WhatsApp template generation for both tracks.
+  - Validated HTML Div balance (`opens: 1074 == closes: 1074`), CSS brace symmetry (`2231 == 2231`), and clean JS syntax (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
