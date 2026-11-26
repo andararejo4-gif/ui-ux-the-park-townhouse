@@ -6204,3 +6204,29 @@
     - `distBelow`: `32px` to the video card below.
     - CSS brace symmetry (2280/2280) and HTML tag balance (1114/1114) fully matched.
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+---
+
+### [2026-11-26] Progress #218: Enhance Contrast & Legibility of Top Hero Photo Caption on Beranda
+- **Context & Objective**:
+  - Per user question ("krnapa tulisnanya ga kelihatan") with attachments `media_1795673899733_5a23fe96.png` and `media_1795674543444_ff5b87f2.png`:
+  - Fix illegibility of the hero photo caption ("Kawasan hunian eksklusif dua lantai diapit keteduhan alam dan kemudahan koridor Sukoharjo.").
+- **Root Cause Identified**:
+  - `.top-video-caption` was explicitly forced to dark green (`color: #123324 !important;`) with a blurry white drop shadow (`text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95)`).
+  - The photo underneath (`assets/drive/house.jpeg`) contains dark garage shadows, dark SUVs, and asphalt. Dark text over dark photo elements failed WCAG contrast thresholds completely.
+  - Furthermore, `.top-video-info-bar` had no background container, and `.top-photo-content` sat too close vertically on mobile viewports.
+- **Key Changes Implemented**:
+  - **`styles.css` Contrast & Luxury Capsule Backdrop**:
+    - Wrapped `.top-video-info-bar` in a deep quiet-luxury frosted glass capsule (`background: rgba(7, 18, 14, 0.82) !important; backdrop-filter: blur(10px); border: 1px solid rgba(223, 185, 109, 0.35); border-radius: 8px; padding: 7px 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);`).
+    - Styled `.top-video-caption` in warm champagne cream (`color: #f7ecd6 !important; font-weight: 500; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); font-size: clamp(10.5px, 2.6vw, 12px);`).
+    - Adjusted `.top-photo-content` from `top: 50%` to `top: 44%` to guarantee an 18px clearance between subtitle and caption capsule on mobile.
+  - **`index.html` Cache Buster**:
+    - Bumped stylesheet link to `styles.css?v=20261126y`.
+- **Verification via Chrome DevTools MCP**:
+  - Inspected live DOM geometry on `http://localhost:8085/?t=20261126y2`:
+    - `captionColor`: `rgb(247, 236, 214)` (contrast ratio > 9:1, WCAG AAA compliant).
+    - `clearance`: `18.04px` vertical separation between subtitle and caption box.
+    - `infoBarBorder`: `0.8px solid rgba(223, 185, 109, 0.35)`.
+    - CSS brace symmetry (2280/2280) and HTML tag balance (6712/6712) verified.
+    - Script syntax check `node -c app.js` passed with 0 errors.
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

@@ -10276,23 +10276,33 @@ body {
 
 .top-video-info-bar {
   position: absolute;
-  left: 14px;
+  left: clamp(14px, 3.8vw, 20px);
   bottom: 12px;
-  right: 14px;
+  right: clamp(14px, 3.8vw, 20px);
   z-index: 10;
   display: flex;
   flex-direction: column;
   gap: 3px;
-  pointer-events: none;
+  background: rgba(7, 18, 14, 0.82) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(223, 185, 109, 0.35) !important;
+  border-radius: 8px !important;
+  padding: 7px 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+  pointer-events: auto;
 }
 
 .top-video-caption {
-  font-size: 11.5px;
-  line-height: 1.4;
-  color: #123324 !important;
-  font-weight: 600 !important;
-  margin: 0;
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(10.5px, 2.6vw, 12px) !important;
+  line-height: 1.4 !important;
+  color: #f7ecd6 !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9) !important;
+  letter-spacing: 0.015em;
 }
 
 .beranda-metrics-grid {
@@ -16916,7 +16926,7 @@ body {
 .top-photo-content {
   position: absolute;
   left: clamp(16px, 4vw, 28px);
-  top: 50%;
+  top: 44%;
   transform: translateY(-50%);
   width: auto;
   max-width: 480px;
