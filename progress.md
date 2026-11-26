@@ -6107,3 +6107,25 @@
     - HTML div balance (1114 open, 1114 close) and CSS brace symmetry (2278 open, 2278 close) 100% matched.
     - Node syntax check passed (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #214: Refactor Key Metrics into 4 Small Side-by-Side Boxes
+- **Context & Objective**:
+  - Per user command ("buat ini menjadi kotak kecil 4 menyamping aja") with attachment `media_1795673144644_03616aed.png`:
+  - Convert the 4 key metrics on Beranda (`#berandaMetricsGrid`) from a stacked 2x2 grid with cross dividers into 4 compact individual box cards aligned side-by-side in a single horizontal row (`repeat(4, minmax(0, 1fr))`).
+- **Key Changes Implemented**:
+  - **`styles.css` Grid & Cell Architecture**:
+    - Replaced the 2-column mobile grid with a single-row 4-column layout (`grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important;`).
+    - Styled `.b-metric-cell` as standalone small rounded boxes (`border: 1px solid rgba(17, 51, 42, 0.08) !important; border-radius: 10px !important; background: #ffffff !important; box-shadow: 0 1px 3px rgba(15, 36, 28, 0.02) !important; padding: 8px 3px !important;`).
+    - Removed connected cross dividers (`border-right`/`border-bottom` on alternating cells).
+    - Tuned typography for 4-column mobile view: numbers use `clamp(12px, 2.9vw, 15px)` and labels use `clamp(8px, 2vw, 9.5px)`.
+  - **`index.html` Cache Buster**:
+    - Bumped asset version to `styles.css?v=20261126t`.
+- **Verification via Chrome DevTools MCP**:
+  - Computed layout inspection on live page:
+    - `gridColumns: "112.1px 112.1px 112.1px 112.1px"`, `gap: "6px"`.
+    - 4 distinct cells confirmed side-by-side with individual `10px` border-radius and `#ffffff` background.
+    - Verified HTML tag balance (1114/1114) and CSS brace balance (2275/2275).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

@@ -91,9 +91,9 @@ function directToBerandaOnLoad() {
   if (appMain) appMain.style.display = 'none';
   if (topHeader) topHeader.style.display = 'none';
   if (landingPage) landingPage.style.display = 'flex';
-    const bgParallax = document.getElementById('parallaxBgStage'); if (bgParallax) bgParallax.style.display = 'none';
-    const bgShutter = document.getElementById('transitionShutter'); if (bgShutter) bgShutter.style.display = 'none';
-    const rootShell = document.getElementById('phoneShell'); if (rootShell) { rootShell.scrollLeft = 0; rootShell.classList.add('has-landing-active'); }
+  const bgParallax = document.getElementById('parallaxBgStage'); if (bgParallax) bgParallax.style.display = 'none';
+  const bgShutter = document.getElementById('transitionShutter'); if (bgShutter) bgShutter.style.display = 'none';
+  const rootShell = document.getElementById('phoneShell'); if (rootShell) { rootShell.scrollLeft = 0; rootShell.classList.add('has-landing-active'); }
   if (bottomBar) {
     bottomBar.style.display = 'flex';
     bottomBar.classList.add('is-visible');
