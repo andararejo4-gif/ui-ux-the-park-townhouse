@@ -17015,9 +17015,10 @@ body {
   background: transparent;
   border: none;
   border-radius: 0;
-  padding: 0 0 clamp(16px, 3.5vw, 24px) 0 !important;
+  padding: 0 16px clamp(16px, 3.5vw, 24px) 16px !important;
   box-shadow: none;
   margin: 0;
+  box-sizing: border-box !important;
 }
 
 #panelBeranda .beranda-hero-title {
@@ -17699,7 +17700,7 @@ body {
   padding: 0 !important;
 }
 
-/* 3. Non-Card Mode for Products & Cluster Showcase on Beranda */
+/* 3. Non-Card Mode for Products & Cluster Showcase on Beranda with Standard 16px Margins */
 #panelBeranda .landing-section-card,
 #panelBeranda .product-showcase-section,
 #panelBeranda .product-card-wrap,
@@ -17708,14 +17709,11 @@ body {
   box-shadow: none !important;
   background: transparent !important;
   border-radius: 0 !important;
-  padding: 20px 0 !important;
-  margin: 0 !important;
+  padding: 24px 16px !important;
+  margin: 0 auto !important;
   width: 100% !important;
-}
-
-#secBerandaUnitShowcase .section-card-head,
-#secBerandaUnitShowcase .cluster-pill-tabs {
-  padding: 0 16px !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 .cluster-showcase-display {

@@ -6239,3 +6239,24 @@
   - Verified caption and gold typography legibility remains pristine.
   - Validated CSS brace symmetry (`2180:2180`) and JS syntax clean (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #200: Restored Standard 16px Responsive Margins on Beranda Sections
+- **Context & Objective**:
+  - Per user request ("buat agar terdapat margin" referencing screenshot `media_1795602592148_b4c96a2e.jpg`):
+  - In the screenshot, Section 3 ("Nilai Lebih Investasi" & 4-card investment grid) and Section 4 ("Pilihan Unit per Cluster") had zero horizontal padding/margins, causing badges, titles, and card items to touch and clip against the extreme left viewport edge.
+  - Objective: Restore standard, comfortable 16px lateral margins across all editorial content sections on Beranda.
+- **Key Changes Implemented**:
+  - **`styles.css` Lateral Spacing Standardization**:
+    - Updated `#panelBeranda .landing-section-card, #panelBeranda .product-showcase-section, #panelBeranda .product-card-wrap, #secBerandaUnitShowcase`: Set `padding: 24px 16px !important; margin: 0 auto !important; box-sizing: border-box !important;`.
+    - Updated `#panelBeranda .beranda-hero-box`: Added standard 16px horizontal breathing room (`padding: 0 16px clamp(16px, 3.5vw, 24px) 16px !important; box-sizing: border-box !important;`).
+    - Removed redundant child padding on `.section-card-head` and `.cluster-pill-tabs` to prevent nested padding conflicts.
+  - **`index.html` Cache Busting**:
+    - Bumped asset version to `20261126e`.
+- **Verification via Chrome DevTools MCP**:
+  - Measured bounding box coordinates: `badgeLeft === 16px`, `gridLeft === 16px`, `gridRight === 424px` on 440px mobile viewport (exact 16px symmetrical margins).
+  - Captured viewport screenshot (`media_0.png`): confirmed badges, headings, 4 investment cards, and cluster preview cards sit with clean, comfortable margins and zero edge clipping.
+  - Validated CSS brace symmetry (`2179:2179`) and JS syntax clean (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).
