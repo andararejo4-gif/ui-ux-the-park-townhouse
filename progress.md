@@ -5937,3 +5937,22 @@
 - **Verification**:
   - Confirmed PDF existence, file size (1.498.611 bytes), 8-page layout integrity, and visual fidelity of embedded snapshots.
 - **Status**: Completed & Verified locally.
+
+
+---
+
+### [2026-11-26] Progress #233: Clubhouse Direct-Open Configuration & Mitra Portal Inclusion in Daily Report
+- **Context & Objectives**:
+  - Configure `#fasilitasDetail_clubhouse` to immediately appear in active state (`display: flex !important`) whenever the Fasilitas section is opened, hiding the main hub.
+  - Update official Daily IT Report (`Laporan_Harian_Divisi_IT_26_November_2026.pdf` and markdown artifact) to prominently feature Halaman Kemitraan Digital (Mitra Portal — DEV-37) and Halaman Clubhouse (DEV-38) alongside 8 embedded high-resolution snapshots.
+- **Key Changes Implemented**:
+  - **Clubhouse Direct Open (`index.html` & `app.js`)**:
+    - `index.html`: Set `#fasilitasMainHub` to `style="display: none !important;"` and `#fasilitasDetail_clubhouse` to `style="display: flex !important;"`.
+    - `app.js`: In `switchLandingTab('Fasilitas')`, replaced `closeFasilitasDetail()` with `openFasilitasDetail('clubhouse')`. Guarded against recursive re-renders.
+  - **Daily Report Rebuild (`Laporan_Harian_Divisi_IT_26_November_2026.pdf`)**:
+    - Rebuilt 8-page publication PDF with 8 mobile snapshots including `snap_halaman_mitra.png` (Mitra Portal) and `snap_clubhouse.png` (Clubhouse Facilities).
+    - Fully detailed 12 development tasks with DEV-37 (Program Kemitraan Digital) and DEV-38 (The Park Clubhouse).
+- **Verification**:
+  - DevTools evaluation confirmed `#panelFasilitas` opens Clubhouse directly on tab selection.
+  - Regenerated PDF verified at 1.829.288 bytes across workspace and artifact storage.
+- **Status**: Completed & Verified locally.

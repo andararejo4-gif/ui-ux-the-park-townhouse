@@ -4438,6 +4438,18 @@ function switchLandingTab(tabName, btnEl) {
     activePanel.classList.add('is-active');
   }
 
+  if (norm === 'Fasilitas') {
+    const mainHub = document.getElementById('fasilitasMainHub');
+    const allSubpages = document.querySelectorAll('.fasilitas-subpage');
+    if (mainHub) mainHub.style.setProperty('display', 'none', 'important');
+    allSubpages.forEach(sub => sub.style.setProperty('display', 'none', 'important'));
+    const ch = document.getElementById('fasilitasDetail_clubhouse');
+    if (ch) ch.style.setProperty('display', 'flex', 'important');
+    document.querySelectorAll('.f-sub-pill').forEach(btn => {
+      btn.classList.toggle('is-active', !!(btn.getAttribute('onclick') && btn.getAttribute('onclick').includes('clubhouse')));
+    });
+  }
+
   const bottomBtn = btnEl || document.getElementById(`tabBtn${norm}`);
   if (bottomBtn) {
     bottomBtn.classList.add('is-active', 'tab-pop');
@@ -4473,7 +4485,7 @@ function switchLandingTab(tabName, btnEl) {
   } else if (norm === 'Unit') {
     renderLandingUnits();
   } else if (norm === 'Fasilitas') {
-    closeFasilitasDetail();
+    openFasilitasDetail('clubhouse');
   }
 }
 
@@ -4908,7 +4920,10 @@ function setLightingMood(mood, btnEl) {
 }
 
 function openFasilitasDetail(slug) {
-  switchLandingTab('Fasilitas');
+  const panelFasilitas = document.getElementById('panelFasilitas');
+  if (!panelFasilitas || panelFasilitas.style.display === 'none') {
+    switchLandingTab('Fasilitas');
+  }
 
   const mainHub = document.getElementById('fasilitasMainHub');
   const allSubpages = document.querySelectorAll('.fasilitas-subpage');
