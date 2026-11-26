@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261126r" />
+  <link rel="stylesheet" href="styles.css?v=20261126s" />
 </head>
 
 <body>
@@ -1564,7 +1564,7 @@
               Townhouse Sukoharjo..."
             </p>
             <button type="button" class="fkey-skip-btn" onclick="skipFloatingKeyToRoom7()">
-              <span>Lanjut ke Ruang Kunci &rarr;</span>
+              <span>Lanjut ke Ruang Kunci</span>
             </button>
           </div>
         </div>
@@ -1875,10 +1875,6 @@
                   <!-- Unified Primary Action Button at Bottom of Card -->
                   <button type="button" class="btn-castle-detail" onclick="switchLandingTab('Unit')">
                     <span>Lihat Detail Klaster</span>
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.2">
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
                   </button>
                 </div>
 
@@ -1886,27 +1882,13 @@
                 <div class="cluster-showcase-right">
                   <div class="showcase-carousel-header">
                     <span class="carousel-cluster-badge">PILIHAN KAVLING TERSEDIA</span>
-                    <span class="carousel-swipe-hint">Geser untuk memilih kavling &rarr;</span>
+                    <span class="carousel-swipe-hint">Geser untuk memilih kavling</span>
                   </div>
-                  <!-- Carousel Track Container with Left/Right Arrows -->
+                  <!-- Carousel Track Container -->
                   <div class="showcase-carousel-wrapper">
-                    <button type="button" class="carousel-arrow-btn prev" onclick="scrollBerandaUnitsCarousel(-1)"
-                      aria-label="Sebelumnya">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <polyline points="15 18 9 12 15 6" />
-                      </svg>
-                    </button>
                     <div class="showcase-units-carousel" id="berandaUnitsCarousel">
                       <!-- Rendered dynamically by switchBerandaShowcaseCluster -->
                     </div>
-                    <button type="button" class="carousel-arrow-btn next" onclick="scrollBerandaUnitsCarousel(1)"
-                      aria-label="Berikutnya">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <polyline points="9 18 15 12 9 6" />
-                      </svg>
-                    </button>
                   </div>
                 </div>
               </div>
@@ -2351,7 +2333,7 @@
                   <div class="faq-item is-open" data-cat="legalitas">
                     <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
                       <span>Bagaimana status legalitas dan sertifikat The Park Townhouse?</span>
-                      <span class="faq-arrow">▼</span>
+                      <span class="faq-toggle-icon">+</span>
                     </button>
                     <div class="faq-answer-pane">
                       <p>Status legalitas The Park Townhouse 100% aman dan clean. Sertifikat Hak Milik (SHM) untuk
@@ -2364,7 +2346,7 @@
                   <div class="faq-item" data-cat="pembayaran">
                     <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
                       <span>Berapa nominal booking fee dan apakah bisa hangus?</span>
-                      <span class="faq-arrow">▼</span>
+                      <span class="faq-toggle-icon">+</span>
                     </button>
                     <div class="faq-answer-pane" style="display: none;">
                       <p>Booking fee sebesar Rp 5.000.000 untuk mengunci nomor kavling dan harga presale promo perdana.
@@ -2375,7 +2357,7 @@
                   <div class="faq-item" data-cat="pembayaran">
                     <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
                       <span>Bank apa saja yang bekerjasama untuk fasilitas KPR?</span>
-                      <span class="faq-arrow">▼</span>
+                      <span class="faq-toggle-icon">+</span>
                     </button>
                     <div class="faq-answer-pane" style="display: none;">
                       <p>Kami telah bermitra resmi dengan Bank Mandiri, BCA, Bank BRI, BNI, BTN Syariah, serta BSI. Tim
@@ -2386,7 +2368,7 @@
                   <div class="faq-item" data-cat="fasilitas">
                     <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
                       <span>Apakah fasilitas clubhouse dikenakan biaya iuran tambahan?</span>
-                      <span class="faq-arrow">▼</span>
+                      <span class="faq-toggle-icon">+</span>
                     </button>
                     <div class="faq-answer-pane" style="display: none;">
                       <p>Tidak ada biaya membership terpisah. Seluruh penghuni berhak menikmati kolam renang, fitness
@@ -2398,7 +2380,7 @@
                   <div class="faq-item" data-cat="legalitas">
                     <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
                       <span>Apakah denah tata ruang dalam rumah boleh dikustomisasi?</span>
-                      <span class="faq-arrow">▼</span>
+                      <span class="faq-toggle-icon">+</span>
                     </button>
                     <div class="faq-answer-pane" style="display: none;">
                       <p>Ya, arsitektur interior The Park Townhouse bersifat fleksibel. Anda dapat mengkustomisasi sekat
@@ -2410,7 +2392,7 @@
                   <div class="faq-item" data-cat="legalitas" style="display: block;">
                     <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
                       <span>Bisakah membeli dan menggabungkan lebih dari 1 kavling untuk dikustomisasi bersama?</span>
-                      <span class="faq-arrow">▼</span>
+                      <span class="faq-toggle-icon">+</span>
                     </button>
                     <div class="faq-answer-pane" style="display: none;">
                       <p>Tentu bisa. Kami menyediakan opsi penggabungan 2 atau lebih kavling berdampingan (misal Kavling
@@ -2491,9 +2473,6 @@
                       <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                     </svg>
                     <span>Daftar Referral Partner / Sales Partner</span>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
                   </button>
                 </div>
               </footer>
@@ -2563,12 +2542,6 @@
                   </div>
                   <div class="filter-toggle-right">
                     <span class="filter-badge-count" id="filterActiveCount" style="display: none;">0</span>
-                    <span class="filter-chevron-icon" id="filterChevronIcon">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <polyline points="6 9 12 15 18 9" />
-                      </svg>
-                    </span>
                   </div>
                 </button>
 
@@ -2780,8 +2753,9 @@
                     <button type="button" class="btn-detail-back-square" onclick="closeUnitDetail()"
                       aria-label="Kembali ke Katalog">
                       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <polyline points="15 18 9 12 15 6" />
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
                       </svg>
                     </button>
                     <div class="unit-detail-header-title" id="detailNavClusterTitle">Nagoya B.02</div>
@@ -2796,21 +2770,6 @@
                   title="Klik untuk lihat foto ukuran penuh">
                   <img src="assets/drive/house.jpeg" alt="Detail Unit" class="unit-detail-hero-img" id="detailHeroImg">
                   <div class="unit-detail-hero-scrim"></div>
-
-                  <button type="button" class="detail-gallery-arrow prev"
-                    onclick="event.stopPropagation(); stepDetailGallery(-1);" aria-label="Foto Sebelumnya">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.5">
-                      <polyline points="15 18 9 12 15 6" />
-                    </svg>
-                  </button>
-                  <button type="button" class="detail-gallery-arrow next"
-                    onclick="event.stopPropagation(); stepDetailGallery(1);" aria-label="Foto Selanjutnya">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      stroke-width="2.5">
-                      <polyline points="9 18 15 12 9 6" />
-                    </svg>
-                  </button>
                 </div>
 
                 <!-- Floating Vertical Thumbnails on Left (Matching Reference Image) -->
@@ -4306,7 +4265,8 @@
               <div class="fasilitas-subpage-header">
                 <button type="button" class="f-back-nav-btn" onclick="closeFasilitasDetail()" aria-label="Kembali ke Fasilitas">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
                 </button>
                 <h2 class="fasilitas-nav-title">Fasilitas</h2>
@@ -4497,7 +4457,8 @@
               <div class="fasilitas-subpage-header">
                 <button type="button" class="f-back-nav-btn" onclick="closeFasilitasDetail()" aria-label="Kembali ke Fasilitas">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
                 </button>
                 <h2 class="fasilitas-nav-title">Fasilitas</h2>
@@ -4699,7 +4660,8 @@
               <div class="fasilitas-subpage-header">
                 <button type="button" class="f-back-nav-btn" onclick="closeFasilitasDetail()" aria-label="Kembali ke Fasilitas">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
                 </button>
                 <h2 class="fasilitas-nav-title">Fasilitas</h2>
@@ -4989,7 +4951,8 @@
               <div class="fasilitas-subpage-header">
                 <button type="button" class="f-back-nav-btn" onclick="switchLandingTab('Beranda')" aria-label="Kembali ke Beranda">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
                 </button>
                 <h2 class="fasilitas-nav-title">Kemitraan</h2>
@@ -5105,7 +5068,7 @@
 
                   <div style="margin-top: 14px; text-align: center;">
                     <button type="button" class="btn-primary-forest" onclick="scrollToMitraForm('Referral Partner')" style="min-height: 44px; width: 100%;">
-                      <span>Daftar Sebagai Referral Partner Sekarang &darr;</span>
+                      <span>Daftar Sebagai Referral Partner Sekarang</span>
                     </button>
                   </div>
                 </div>
@@ -5202,7 +5165,7 @@
 
                   <div style="margin-top: 14px; text-align: center;">
                     <button type="button" class="btn-primary-forest" onclick="scrollToMitraForm('Sales Partner')" style="min-height: 44px; width: 100%;">
-                      <span>Daftar Sebagai Sales Partner Sekarang &darr;</span>
+                      <span>Daftar Sebagai Sales Partner Sekarang</span>
                     </button>
                   </div>
                 </div>
@@ -5315,7 +5278,7 @@
 
                   <div style="margin-top: 14px; text-align: center;">
                     <button type="button" class="btn-primary-forest" onclick="scrollToMitraForm('Kreator Konten')" style="min-height: 44px; width: 100%;">
-                      <span>Daftar Sebagai Kreator Konten Sekarang &darr;</span>
+                      <span>Daftar Sebagai Kreator Konten Sekarang</span>
                     </button>
                   </div>
                 </div>
@@ -5416,9 +5379,6 @@
                     <div style="margin-top: 16px;">
                       <button type="submit" id="btnSubmitMitra" class="btn-primary-forest btn-block" style="min-height: 48px; font-size: 13.5px;">
                         <span>Kirim Pendaftaran Referral Partner</span>
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
-                          <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
                       </button>
                     </div>
                   </form>
@@ -5520,7 +5480,7 @@
                   <span>Chat Tim Kemitraan (WhatsApp)</span>
                 </a>
                 <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Beranda')" style="width: 100%; min-height: 44px; background: transparent; color: #16241c; border: 1px solid #c9c0b1;">
-                  <span>&larr; Kembali ke Beranda</span>
+                  <span>Kembali ke Beranda</span>
                 </button>
               </div>
             </div>
@@ -5691,9 +5651,6 @@
 
           <button type="button" class="btn-surat-modal-proceed" onclick="closeSuratPrologueModal()">
             <span>Lanjut Eksplorasi Kawasan &amp; Keunggulan</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
           </button>
         </div>
       </div>
@@ -5824,21 +5781,9 @@
           </div>
 
           <div class="photo-lightbox-stage">
-            <button type="button" class="lightbox-nav-btn prev" onclick="stepLightboxPhoto(-1)"
-              aria-label="Foto Sebelumnya">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
             <div class="photo-lightbox-img-wrap">
               <img id="lightboxMainImg" src="assets/drive/house.jpeg" alt="Foto Unit" class="lightbox-main-img" />
             </div>
-            <button type="button" class="lightbox-nav-btn next" onclick="stepLightboxPhoto(1)"
-              aria-label="Foto Selanjutnya">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
           </div>
 
           <!-- Bottom Thumbnails Navigation Strip in Lightbox -->

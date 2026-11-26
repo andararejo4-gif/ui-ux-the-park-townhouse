@@ -18695,3 +18695,185 @@ body {
       line-height: 1.45;
       margin: 0;
     }
+
+/* ==========================================================================
+   UNIFIED PAGE LAYOUT, FULL-BLEED CARD FRAMES, AND NAVBAR PALETTE CONSISTENCY
+   ========================================================================== */
+
+/* 1. MARGIN HALAMAN: Consistent margin (padding) across ALL pages on main containers */
+#panelBeranda,
+.surat-magazine-container,
+#panelSurat,
+.siteplan-hub-wrap,
+#panelSitePlan,
+.fasilitas-main-hub,
+.fasilitas-subpage,
+#panelFasilitas,
+.unit-catalog-page-container,
+#panelUnit,
+.mitra-page-container,
+#panelMitra,
+.unit-detail-body {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding-left: clamp(14px, 3.8vw, 18px) !important;
+  padding-right: clamp(14px, 3.8vw, 18px) !important;
+  padding-bottom: calc(var(--bottom-bar-height, 72px) + env(safe-area-inset-bottom, 16px) + 32px) !important;
+}
+
+@media (min-width: 768px) {
+  #panelBeranda,
+  .surat-magazine-container,
+  #panelSurat,
+  .siteplan-hub-wrap,
+  #panelSitePlan,
+  .fasilitas-main-hub,
+  .fasilitas-subpage,
+  #panelFasilitas,
+  .unit-catalog-page-container,
+  #panelUnit,
+  .mitra-page-container,
+  #panelMitra,
+  .unit-detail-body {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+/* 2. FRAME / CARD / KONTEN DI DALAM: No nested lateral margins/paddings inside frames; content fills frame edge-to-edge */
+.landing-section-card,
+#panelBeranda .landing-section-card,
+#panelSurat .landing-section-card,
+#panelSitePlan .landing-section-card,
+#panelFasilitas .landing-section-card,
+#panelUnit .landing-section-card,
+#panelMitra .landing-section-card {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Inner media, maps, banners, hero wraps flush to card edges */
+.map-visual-card,
+.f-detail-hero-wrap,
+.top-photo-viewport,
+.facility-hero-img-wrap,
+.facility-showcase-box,
+.castle-visual-banner,
+.landing-video-card,
+.beranda-hero-box,
+.cluster-showcase-display,
+.unit-filter-card,
+.siteplan-map-container,
+.sync-masterplan-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Eliminate double margin inside grid items */
+.invest-pillar-item img,
+.product-card-thumb img,
+.b-card-img,
+.castle-card img,
+.facility-showcase-img,
+.f-detail-hero-img,
+.unit-card-img {
+  width: 100% !important;
+  display: block !important;
+  margin: 0 !important;
+}
+
+/* 3. NAVBAR PALETTE HARMONIZATION: Unify ALL navbars to Beranda luxury forest & gold palette */
+.unit-navbar-header,
+.fasilitas-subpage-header,
+.siteplan-navbar-header,
+.surat-navbar-header,
+.unit-detail-floating-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 99999 !important;
+  background: #091712 !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(223, 185, 109, 0.25) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important;
+  color: #f7ecd6 !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  padding: 0 16px !important;
+  margin-left: calc(-1 * clamp(14px, 3.8vw, 18px)) !important;
+  margin-right: calc(-1 * clamp(14px, 3.8vw, 18px)) !important;
+  width: calc(100% + 2 * clamp(14px, 3.8vw, 18px)) !important;
+  max-width: calc(100% + 2 * clamp(14px, 3.8vw, 18px)) !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+@media (min-width: 768px) {
+  .unit-navbar-header,
+  .fasilitas-subpage-header,
+  .siteplan-navbar-header,
+  .surat-navbar-header,
+  .unit-detail-floating-header {
+    margin-left: -24px !important;
+    margin-right: -24px !important;
+    width: calc(100% + 48px) !important;
+    max-width: calc(100% + 48px) !important;
+  }
+}
+
+.unit-navbar-header .unit-nav-title,
+.fasilitas-subpage-header .fasilitas-nav-title,
+.siteplan-navbar-header .siteplan-nav-title,
+.surat-navbar-header .surat-nav-title,
+.unit-detail-floating-header .unit-detail-header-title {
+  color: #f7ecd6 !important;
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+  line-height: 1.2 !important;
+}
+
+.f-back-nav-btn,
+.btn-detail-back-square {
+  background: rgba(223, 185, 109, 0.12) !important;
+  border: 1px solid rgba(223, 185, 109, 0.3) !important;
+  color: #dfb96d !important;
+  border-radius: 10px !important;
+  transition: all 0.2s ease !important;
+}
+
+.f-back-nav-btn:hover,
+.btn-detail-back-square:hover {
+  background: rgba(223, 185, 109, 0.25) !important;
+  border-color: #dfb96d !important;
+}
+
+.f-back-nav-btn svg,
+.btn-detail-back-square svg {
+  stroke: #dfb96d !important;
+}
+
+/* Ensure no arrow buttons remain visible */
+.detail-gallery-arrow,
+.carousel-arrow-btn,
+.filter-chevron-icon,
+.lightbox-nav-btn {
+  display: none !important;
+}

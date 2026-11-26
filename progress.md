@@ -6069,3 +6069,41 @@
   - Validated HTML div balance (1114 open, 1114 close) and CSS brace symmetry (2264 open, 2264 close).
   - Node syntax check passed (`node -c app.js`).
 - **Status**: Completed & Verified locally (auto-push disabled per user instruction).
+
+
+---
+
+### [2026-11-26] Progress #213: Complete Layout Overhaul, Full-Bleed Card Framing, Unified Navbar Palette, and Arrow Symbol Eradication
+- **Context & Objective**:
+  - Per user command (5 specific architectural layout rules):
+    1. **MARGIN HALAMAN**: Consistent margin (`clamp(14px, 3.8vw, 18px)` on mobile, `24px` on desktop) on all page main containers (`#panelBeranda`, `.surat-magazine-container`, `#panelSitePlan`, `.siteplan-hub-wrap`, `.fasilitas-main-hub`, `.fasilitas-subpage`, `.unit-catalog-page-container`, `.mitra-page-container`, `#panelMitra`, `.unit-detail-body`).
+    2. **FRAME / CARD / KONTEN DI DALAM**: Zero internal/nested margins inside cards/frames (`padding-left: 0 !important; padding-right: 0 !important; margin: 0 !important;`). Content fills frame edge-to-edge flush.
+    3. **NAVBAR**: All navbars across all pages (bottom dock bar and top sticky headers `.unit-navbar-header`, `.fasilitas-subpage-header`, `.siteplan-navbar-header`, `.surat-navbar-header`, `.unit-detail-floating-header`) unified to Beranda's luxury forest palette (`background: #091712 !important; border-bottom: 1px solid rgba(223, 185, 109, 0.25) !important; color: #f7ecd6 !important;`).
+    4. **HAPUS SIMBOL PANAH**: Complete eradication of all arrow symbols (`←`, `→`, `↑`, `↓`, `&larr;`, `&rarr;`, `&uarr;`, `&darr;`, `▲`, `▼`, chevron polylines, arrow SVGs) from buttons, links, breadcrumbs, icons, or text.
+    5. **KONSISTENSI**: Applied across 100% of website pages with zero exceptions.
+- **Key Changes Implemented**:
+  - **`styles.css` Layout & Palette Updates**:
+    - Unified container margins across all 6 main views and subpage modals: `#panelBeranda, .surat-magazine-container, #panelSurat, .siteplan-hub-wrap, #panelSitePlan, .fasilitas-main-hub, .fasilitas-subpage, #panelFasilitas, .unit-catalog-page-container, #panelUnit, .mitra-page-container, #panelMitra, .unit-detail-body`.
+    - Applied full-bleed card rules: `.landing-section-card` lateral paddings set to 0, ensuring inner media/content fills 100% frame width with no double margins.
+    - Harmonized all sticky subpage headers to `#091712` dark forest background, champagne gold hairline border (`rgba(223, 185, 109, 0.25)`), champagne cream title (`#f7ecd6`), and gold action buttons (`#dfb96d`).
+    - Hid all arrow buttons (`.detail-gallery-arrow, .carousel-arrow-btn, .filter-chevron-icon, .lightbox-nav-btn`).
+  - **`index.html` Markup Cleanup**:
+    - Replaced FAQ accordion arrows (`▼`) with clean toggle icon (`+`).
+    - Replaced back arrow chevrons on `.f-back-nav-btn` across all Fasilitas subpages and Kemitraan with clean Close `✕` icon.
+    - Replaced back arrow chevron in `.btn-detail-back-square` with clean Close `✕` icon.
+    - Removed swipe hint and skip button arrows (`&rarr;`).
+    - Removed arrow symbols (`&darr;` and `&larr;`) from CTA buttons and return buttons.
+    - Removed chevron SVGs from `.btn-footer-mitra`, `.filter-chevron-icon`, `.btn-castle-detail`, `#btnSubmitMitra`, and `.btn-surat-modal-proceed`.
+    - Removed carousel arrow buttons (`.carousel-arrow-btn prev/next`) and lightbox arrow buttons (`.lightbox-nav-btn prev/next`).
+    - Bumped asset version to `styles.css?v=20261126s`.
+  - **`app.js` Cleanup**:
+    - Removed dynamic chevron SVGs from `handleProgramChange(program)` submit button templates across Referral, Sales, and Creator tracks.
+    - Removed dynamic chevron SVG from `btn-recom-view` lot recommendation card template.
+- **Verification via Chrome DevTools MCP**:
+    - Arrow character scan: `arrowMatch: null` (0 arrow entities or characters in DOM).
+    - Navbar palette check: All 5 headers confirmed computed `background: "rgb(9, 23, 18)"`, `borderBottom: "0.8px solid rgba(223, 185, 109, 0.25)"`, and `color: "rgb(247, 236, 214)"`.
+    - Container margins check: `#panelBeranda`, `.surat-magazine-container`, `#panelSitePlan`, `.fasilitas-main-hub`, `.unit-catalog-page-container`, `.mitra-page-container` all share consistent `paddingLeft: "18px"`, `paddingRight: "18px"`.
+    - Card flush layout check: `.landing-section-card` confirmed `paddingLeft: "0px"`, `paddingRight: "0px"`, `marginLeft: "0px"`, `marginRight: "0px"`.
+    - HTML div balance (1114 open, 1114 close) and CSS brace symmetry (2278 open, 2278 close) 100% matched.
+    - Node syntax check passed (`node -c app.js`).
+- **Status**: Completed & Verified locally (auto-push disabled per user instruction).

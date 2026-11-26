@@ -3340,7 +3340,6 @@ function renderUnitDetailRecommendations(currentUnit) {
             </div>
             <button type="button" class="btn-recom-view" aria-label="Lihat Kavling ${item.id}">
               <span>Lihat</span>
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
         </div>
@@ -3785,7 +3784,7 @@ function handleProgramChange(program) {
     if (labelPesan) labelPesan.textContent = 'Nama Rekan yang Direferensikan / Catatan Tambahan (Opsional)';
     if (inputPesan) inputPesan.placeholder = 'Tuliskan nama/kontak rekan yang mencari rumah atau pertanyaan Anda...';
     if (btnSubmit) {
-      btnSubmit.innerHTML = '<span>Kirim Pendaftaran Referral Partner</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+      btnSubmit.innerHTML = '<span>Kirim Pendaftaran Referral Partner</span>';
     }
   } else if (isSales) {
     if (formTitle) formTitle.textContent = 'Formulir Pendaftaran Sales Partner';
@@ -3797,7 +3796,7 @@ function handleProgramChange(program) {
     if (labelPesan) labelPesan.textContent = 'Portofolio Pemasaran / Catatan Kemitraan (Opsional)';
     if (inputPesan) inputPesan.placeholder = 'Tuliskan kantor agency Anda atau area fokus pemasaran di Solo Raya...';
     if (btnSubmit) {
-      btnSubmit.innerHTML = '<span>Kirim Pendaftaran Sales Partner</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+      btnSubmit.innerHTML = '<span>Kirim Pendaftaran Sales Partner</span>';
     }
   } else {
     if (formTitle) formTitle.textContent = 'Formulir Pendaftaran Kreator Konten (Clipper, Live & KOL)';
@@ -3809,7 +3808,7 @@ function handleProgramChange(program) {
     if (labelPesan) labelPesan.textContent = 'Konsep Kreatif / Pengalaman Konten (Opsional)';
     if (inputPesan) inputPesan.placeholder = 'Ceritakan ide klip atau tema siaran yang ingin Anda buat...';
     if (btnSubmit) {
-      btnSubmit.innerHTML = '<span>Kirim Pendaftaran Kreator Konten</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+      btnSubmit.innerHTML = '<span>Kirim Pendaftaran Kreator Konten</span>';
     }
   }
 }
