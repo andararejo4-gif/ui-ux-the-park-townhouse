@@ -5950,3 +5950,16 @@
     - Clicking any cluster pin calls `selectClusterFromMapAndGoToPackages(clusterKey)`, returning user to Katalog Unit and highlighting the corresponding package tier card with animated pulse.
   - **Cache Buster Update**: Bumped to `v=20261127m` on `styles.css` and `app.js` in `index.html`.
 - **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
+
+---
+
+### [2026-11-27] Progress #130: Remove Capital Gain / Tahun Pillar
+- **Context & Objective**: Per user request ("hapus bagian <div class=\"invest-pillar-item\">... capital gain/tahun"), remove the speculative Capital Gain investment pillar from the Beranda section.
+- **Key Changes Implemented**:
+  - **Remove Pillar Item (`index.html`)**:
+    - Completely removed the `invest-pillar-item` containing `Capital Gain/Tahun`, badge `18%/Thn`, and asset `assets/drive/gate.png`.
+    - Retained 3 authentic pillars: Unit Terbatas (30 Unit), Keunggulan Kawasan (99 Nilai), Booking Perdana (Rp 5 Jt).
+  - **Grid Column Alignment (`styles.css`)**:
+    - Updated desktop grid `.invest-pillars-grid` from `repeat(4, 1fr)` to `repeat(3, 1fr)` for clean, proportional 3-column symmetry.
+  - **Cache Buster Update**: Bumped to `v=20261127n` on `styles.css` and `app.js` in `index.html`.
+- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
