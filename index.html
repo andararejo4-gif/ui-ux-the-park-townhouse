@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261127r" />
+  <link rel="stylesheet" href="styles.css?v=20261127s" />
 </head>
 
 <body>
@@ -5274,629 +5274,461 @@
           <!-- TAB 5: KEMITRAAN & PENDAFTARAN MITRA -->
           <section class="landing-tab-panel" id="panelMitra" style="display: none;">
             <div class="mitra-page-container">
-              <!-- Sticky Subpage Navbar Header (Tanpa Tombol Back, Dilengkapi Tombol Masuk) -->
-              <div class="fasilitas-subpage-header mitra-subpage-header">
-                <div class="mitra-nav-spacer"></div>
-                <h2 class="fasilitas-nav-title">Kemitraan</h2>
-                <button type="button" class="btn-mitra-login" onclick="openDeveloperSalesOS('login')"
-                  id="btnMitraHeaderLogin" title="Masuk ke Developer Sales OS">
-                  <span>Masuk</span>
-                </button>
-              </div>
-
-              <!-- Hero Showcase Card -->
-              <div class="landing-section-card" style="padding-top: 12px;">
-                <div class="f-detail-hero-wrap">
-                  <img src="assets/drive/gate.png" alt="Kemitraan The Park Townhouse" class="f-detail-hero-img" />
-                  <div class="f-detail-hero-overlay">
-                    <span class="section-tag-gold">PROGRAM KEMITRAAN RESMI</span>
-                    <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">Tumbuh &amp; Sukses
-                      Bersama The Park Townhouse</h2>
-                    <p class="section-card-sub" style="color: rgba(255, 255, 255, 0.88);">
-                      Pilih peran kemitraan yang paling sesuai untuk Anda: rekomendasikan kenalan sebagai
-                      <strong>Referral Partner</strong>, raih komisi penjualan transaksi sebagai <strong>Sales
-                        Partner</strong>, atau monetisasi karya digital Anda sebagai <strong>Kreator Konten</strong>
-                      (Clipper, Live Streaming, KOL).
-                    </p>
-                  </div>
-                </div>
-
-                <!-- 3-Track Switcher Segmented Pills (Sesuai Blueprint Kemitraan) -->
-                <div class="mitra-track-switcher" role="tablist" aria-label="Pilih Jalur Kemitraan">
-                  <button type="button" class="mitra-track-tab is-active" id="btnTrackReferral"
-                    onclick="switchMitraTrack('referral')">
-                    <span class="track-tab-icon">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="9" cy="7" r="4"></circle>
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                      </svg>
-                    </span>
-                    <span class="track-tab-text">
-                      <strong>Referral Partner</strong>
-                      <small>Pemberi Rekomendasi</small>
-                    </span>
-                  </button>
-
-                  <button type="button" class="mitra-track-tab" id="btnTrackSales" onclick="switchMitraTrack('sales')">
-                    <span class="track-tab-icon">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                      </svg>
-                    </span>
-                    <span class="track-tab-text">
-                      <strong>Sales Partner</strong>
-                      <small>Agen &amp; Broker</small>
-                    </span>
-                  </button>
-
-                  <button type="button" class="mitra-track-tab" id="btnTrackCreator"
-                    onclick="switchMitraTrack('creator')">
-                    <span class="track-tab-icon">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <polygon points="23 7 16 12 23 17 23 7"></polygon>
-                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-                      </svg>
-                    </span>
-                    <span class="track-tab-text">
-                      <strong>Kreator Konten</strong>
-                      <small>Clipper, Live &amp; KOL</small>
-                    </span>
+              
+              <!-- ========================================== -->
+              <!-- SUBVIEW 1: MITRA INFO HUB (#mitraHubView)  -->
+              <!-- ========================================== -->
+              <div class="mitra-subview-hub" id="mitraHubView">
+                <!-- Sticky Subpage Navbar Header -->
+                <div class="fasilitas-subpage-header mitra-subpage-header">
+                  <div class="mitra-nav-spacer"></div>
+                  <h2 class="fasilitas-nav-title">Kemitraan</h2>
+                  <button type="button" class="btn-mitra-login" onclick="openDeveloperSalesOS('login')"
+                    id="btnMitraHeaderLogin" title="Masuk ke Developer Sales OS">
+                    <span>Masuk</span>
                   </button>
                 </div>
-              </div>
 
-              <!-- TRACK 1: REFERRAL PARTNER EXPLANATION (Default Active) -->
-              <div class="mitra-track-view is-active" id="trackContentReferral">
-                <div class="landing-section-card">
-                  <div class="section-card-head">
-                    <span class="section-tag-gold">JALUR 01 · REFERRAL PARTNER</span>
-                    <h2 class="section-card-title">Cukup Kenalkan Calon Pembeli, Tim Kami yang Closing.</h2>
-                    <p class="section-card-sub">
-                      Tanpa repot presentasi teknis atau mendampingi survei lokasi. Anda hanya perlu menghubungkan
-                      kenalan, keluarga, atau relasi bisnis yang sedang mencari hunian premium di koridor Sukoharjo –
-                      Solo Baru.
-                    </p>
-                  </div>
-
-                  <!-- 4 Metrics Referral -->
-                  <div class="beranda-metrics-grid" style="margin-top: 4px; margin-bottom: 16px;">
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">Rp 5–10 Jt</strong>
-                      <span>Komisi Referral / Unit</span>
-                    </div>
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">0 Beban</strong>
-                      <span>Closing oleh In-House</span>
-                    </div>
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">90 Hari</strong>
-                      <span>Atribusi Terproteksi</span>
-                    </div>
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">&le;7 Hari</strong>
-                      <span>Cair dari Kas Sah</span>
-                    </div>
-                  </div>
-
-                  <!-- 3 Langkah Sederhana Referral -->
-                  <div class="mitra-steps-grid">
-                    <div class="mitra-step-card">
-                      <span class="mitra-step-num">01</span>
-                      <h4>Daftarkan Rekomendasi</h4>
-                      <p>Kirimkan nama &amp; nomor kontak rekan Anda melalui form pendaftaran atau WhatsApp kemitraan.
+                <!-- Hero Showcase Card -->
+                <div class="landing-section-card" style="padding-top: 12px;">
+                  <div class="f-detail-hero-wrap">
+                    <img src="assets/drive/gate.png" alt="Kemitraan The Park Townhouse" class="f-detail-hero-img" />
+                    <div class="f-detail-hero-overlay">
+                      <span class="section-tag-gold">PROGRAM KEMITRAAN RESMI</span>
+                      <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">Tumbuh &amp; Sukses Bersama The Park Townhouse</h2>
+                      <p class="section-card-sub" style="color: rgba(255, 255, 255, 0.88);">
+                        Satu ekosistem kemitraan terpadu PT Andara Rejo Makmur di koridor emas Jl. Sudirman Sukoharjo. Didukung Developer Sales OS v1.5 dengan jendela atribusi 90 hari, transparansi pembagian komisi, dan materi promosi resmi.
                       </p>
                     </div>
-                    <div class="mitra-step-card">
-                      <span class="mitra-step-num">02</span>
-                      <h4>Pendampingan Tim In-House</h4>
-                      <p>Tim konsultan properti kami mengundang dan memandu calon pembeli secara profesional hingga
-                        akad.</p>
-                    </div>
-                    <div class="mitra-step-card">
-                      <span class="mitra-step-num">03</span>
-                      <h4>Terima Komisi Referral</h4>
-                      <p>Begitu unit resmi dibooking dan akad/DP selesai, komisi referral langsung ditransfer ke
-                        rekening Anda.</p>
-                    </div>
                   </div>
 
-                  <div style="margin-top: 14px; text-align: center;">
-                    <button type="button" class="btn-primary-forest" onclick="scrollToMitraForm('Referral Partner')"
-                      style="min-height: 44px; width: 100%;">
-                      <span>Daftar Sebagai Referral Partner Sekarang</span>
-                    </button>
+                  <!-- 4 Ekosistem Pilar / Metrik Kemitraan -->
+                  <div class="beranda-metrics-grid" style="margin-top: 14px;">
+                    <div class="metric-card">
+                      <div class="metric-val" style="color: #11332a; font-size: 16px;">3 Jalur Resmi</div>
+                      <div class="metric-lbl">Referral, Sales &amp; Kreator</div>
+                    </div>
+                    <div class="metric-card">
+                      <div class="metric-val" style="color: #11332a; font-size: 16px;">90 Hari</div>
+                      <div class="metric-lbl">Jendela Atribusi Terkunci</div>
+                    </div>
+                    <div class="metric-card">
+                      <div class="metric-val" style="color: #11332a; font-size: 16px;">2 Kantong</div>
+                      <div class="metric-lbl">Honor Konten &amp; Fee Transaksi</div>
+                    </div>
+                    <div class="metric-card">
+                      <div class="metric-val" style="color: #11332a; font-size: 16px;">1 Portal OS</div>
+                      <div class="metric-lbl">Ledger Transparan Real-Time</div>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- TRACK 2: SALES PARTNER EXPLANATION (Hidden by default, shown when tab switched) -->
-              <div class="mitra-track-view" id="trackContentSales" style="display: none;">
-                <div class="landing-section-card">
+                <!-- 3 KONTEN / KARTU JALUR KEMITRAAN (MENUJU HALAMAN DAFTAR) -->
+                <div class="landing-section-card" style="margin-top: 14px;">
                   <div class="section-card-head">
-                    <span class="section-tag-gold">JALUR 02 · SALES PARTNER</span>
-                    <h2 class="section-card-title">Kemitraan Profesional Agen &amp; Kantor Broker Properti</h2>
-                    <p class="section-card-sub">
-                      Didedikasikan untuk agen properti independen, freelance marketer, dan kantor broker (agency).
-                      Nikmati komisi progresif penjualan, proteksi listing nasabah, dan materi promosi siap tayang.
+                    <span class="section-tag-gold">PILIHAN PERAN REKANAN</span>
+                    <h2 class="section-card-title">Pilih Jalur Kemitraan Anda</h2>
+                    <p class="section-card-sub">Setiap jalur memiliki alur kerja, hak imbalan, dan starter kit materi yang dirancang khusus sesuai potensi Anda.</p>
+                  </div>
+
+                  <div class="mitra-hub-cards-list">
+                    <!-- KARTU 1: REFERRAL PARTNER -->
+                    <div class="mitra-hub-card">
+                      <div class="mhc-top-banner">
+                        <span class="mhc-track-number">JALUR 01 · REFERRAL PARTNER</span>
+                        <span class="mhc-badge">Komisi Rp 5–10 Jt / Unit</span>
+                      </div>
+                      <div class="mhc-body">
+                        <div class="mhc-title-row">
+                          <div class="mhc-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                              <circle cx="9" cy="7" r="4"></circle>
+                              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                          </div>
+                          <div class="mhc-title-wrap">
+                            <h3>Referral Partner</h3>
+                            <p>Pemberi Rekomendasi Tanpa Beban Closing</p>
+                          </div>
+                        </div>
+                        <p class="mhc-desc">
+                          Cocok bagi karyawan swasta, ASN, profesional, atau warga sekitar yang memiliki kerabat/rekanan yang membutuhkan rumah. Anda cukup mengenalkan nama dan nomor kontak, seluruh proses edukasi, survei, hingga akad ditangani oleh in-house property advisor kami.
+                        </p>
+                        <div class="mhc-highlights-grid">
+                          <div class="mhc-hl-item">
+                            <span class="mhc-hl-label">Beban Kerja</span>
+                            <span class="mhc-hl-val">0% Beban Closing</span>
+                          </div>
+                          <div class="mhc-hl-item">
+                            <span class="mhc-hl-label">Hak Imbalan</span>
+                            <span class="mhc-hl-val">Rp 5 Jt – Rp 10 Jt / unit</span>
+                          </div>
+                          <div class="mhc-hl-item">
+                            <span class="mhc-hl-label">Atribusi Prospek</span>
+                            <span class="mhc-hl-val">90 Hari Terkunci Aman</span>
+                          </div>
+                          <div class="mhc-hl-item">
+                            <span class="mhc-hl-label">Pembaruan Status</span>
+                            <span class="mhc-hl-val">Notifikasi WA Otomatis</span>
+                          </div>
+                        </div>
+                        <button type="button" class="btn-primary-forest btn-open-reg-page" onclick="openMitraRegisterSubpage('referral')">
+                          <span>Buka Pendaftaran Referral Partner →</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- KARTU 2: SALES PARTNER -->
+                    <div class="mitra-hub-card">
+                      <div class="mhc-top-banner">
+                        <span class="mhc-track-number">JALUR 02 · SALES PARTNER</span>
+                        <span class="mhc-badge">Komisi s.d 2,5% + Bonus</span>
+                      </div>
+                      <div class="mhc-body">
+                        <div class="mhc-title-row">
+                          <div class="mhc-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                          </div>
+                          <div class="mhc-title-wrap">
+                            <h3>Sales Partner</h3>
+                            <p>Kantor Broker Berizin &amp; Agen Properti Profesional</p>
+                          </div>
+                        </div>
+                        <p class="mhc-desc">
+                          Dikhususkan bagi broker AREBI, kantor agency properti, atau agen independen berpengalaman. Dapatkan akses penuh ke Developer Sales OS, proteksi listing nasabah, ketersediaan unit real-time, serta dukungan pengajuan KPR ke 6 bank rekanan utama.
+                        </p>
+                        <div class="mhc-highlights-grid">
+                          <div class="mhc-hl-item">
+                            <span class="mhc-hl-label">Struktur Komisi</span>
+                            <span class="mhc-hl-val">Hingga 2,5% dari Kas Sah</span>
+                          </div>
+                          <div class="mhc-hl-item">
+                            <span class="mhc-hl-label">Bonus Tambahan</span>
+                            <span class="mhc-hl-val">Reward Volume Penjualan</span>
+                          </div>
+                          <div class="mhc-hl-item">
+                            <span class="mhc-hl-label">Kemitraan Bank</span>
+                            <span class="mhc-hl-val">6 Bank KPR Terpercaya</span>
+                          </div>
+                          <div class="mhc-hl-item">
+                            <span class="mhc-hl-label">Fasilitas Penjualan</span>
+                            <span class="mhc-hl-val">Marketing Gallery Eksklusif</span>
+                          </div>
+                        </div>
+                        <button type="button" class="btn-primary-forest btn-open-reg-page" onclick="openMitraRegisterSubpage('sales')">
+                          <span>Buka Pendaftaran Sales Partner →</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- KARTU 3: KONTEN KREATOR -->
+                    <div class="mitra-hub-card">
+                      <div class="mhc-top-banner">
+                        <span class="mhc-track-number">JALUR 03 · KONTEN KREATOR</span>
+                        <span class="mhc-badge">Model 2 Kantong Finansial</span>
+                      </div>
+                      <div class="mhc-body">
+                        <div class="mhc-title-row">
+                          <div class="mhc-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                            </svg>
+                          </div>
+                          <div class="mhc-title-wrap">
+                            <h3>Konten Kreator</h3>
+                            <p>Afiliator Clipper, Host Live Streaming &amp; KOL Properti</p>
+                          </div>
+                        </div>
+                        <p class="mhc-desc">
+                          Sesuai Adendum Resmi ARM-DSOS-CLK-TPTH-2026-02 (26 Nov 2026), monetisasi konten video pendek (Reels/TikTok), siaran langsung virtual tour, atau liputan endorsement dengan raw footage 4K resmi, tautan tracking ber-tag, dan sistem pembayaran dua kantong.
+                        </p>
+                        <div class="mhc-highlights-grid">
+                          <div class="mhc-hl-item">
+                            <span class="mhc-hl-label">Kantong A (Konten)</span>
+                            <span class="mhc-hl-val">Pagu Views &amp; Jam Siar</span>
+                          </div>
+                          <div class="mhc-hl-item">
+                            <span class="mhc-hl-label">Kantong B (Closing)</span>
+                            <span class="mhc-hl-val">Fee Transaksi Sah</span>
+                          </div>
+                          <div class="mhc-hl-item">
+                            <span class="mhc-hl-label">Bank Aset Media</span>
+                            <span class="mhc-hl-val">B-Roll 4K &amp; Render 3D</span>
+                          </div>
+                          <div class="mhc-hl-item">
+                            <span class="mhc-hl-label">Siklus Pembayaran</span>
+                            <span class="mhc-hl-val">Cut-Off 15 &amp; Akhir Bulan</span>
+                          </div>
+                        </div>
+                        <button type="button" class="btn-primary-forest btn-open-reg-page" onclick="openMitraRegisterSubpage('creator')">
+                          <span>Buka Pendaftaran Konten Kreator →</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TATA KELOLA & SATU KODE ETIK KEMITRAAN TERPADU -->
+                <div class="mitra-rules-card" style="margin-top: 14px;">
+                  <div class="section-card-head" style="margin-bottom: 8px;">
+                    <span class="section-tag-gold">TATA KELOLA &amp; KEPATUHAN</span>
+                    <h3 style="font-family: var(--font-serif); font-size: 16px; color: #16241c; margin: 2px 0 4px; font-weight: 600;">
+                      Satu Kode Etik Kemitraan Terpadu
+                    </h3>
+                    <p style="font-family: var(--font-sans); font-size: 11.5px; color: #556259; margin: 0; line-height: 1.5;">
+                      Seluruh kemitraan The Park Townhouse berada di bawah naungan PT Andara Rejo Makmur dengan prinsip transparansi, perlindungan konsumen, dan keadilan bagi rekanan.
                     </p>
                   </div>
 
-                  <!-- 4 Metrics Sales Partner -->
-                  <div class="beranda-metrics-grid" style="margin-top: 4px; margin-bottom: 16px;">
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">s.d 2.5%</strong>
-                      <span>Komisi Penjualan + Bonus</span>
-                    </div>
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">30 Unit</strong>
-                      <span>Nagoya, Tokyo, Osaka</span>
-                    </div>
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">100% SHM</strong>
-                      <span>Aman &amp; Legalitas Terjamin</span>
-                    </div>
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">6 Bank KPR</strong>
-                      <span>Approval Cepat &amp; Mudah</span>
-                    </div>
-                  </div>
-
-                  <!-- 4 Privilege Cards Sales Partner -->
-                  <div class="mitra-benefits-grid">
-                    <div class="mitra-card-benefit">
-                      <div class="mitra-icon-box">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                          <polyline points="2 17 12 22 22 17"></polyline>
-                          <polyline points="2 12 12 17 22 12"></polyline>
+                  <div class="mitra-rules-grid">
+                    <div class="mitra-rule-item">
+                      <div class="mitra-rule-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
                         </svg>
                       </div>
-                      <div class="mitra-benefit-text">
-                        <h4>Materi Promosi Digital HD 4K</h4>
-                        <p>Dapatkan akses Google Drive materi promosi resmi: render 3D, video sinematik gerbang &amp;
-                          clubhouse, e-katalog, dan copywriting sosial media.</p>
+                      <div class="mitra-rule-content">
+                        <h5>Model Finansial Dua Kantong</h5>
+                        <p>Pemisahan biaya produksi konten (Kantong A) dan fee komisi hasil transaksi penjualan sah (Kantong B).</p>
                       </div>
                     </div>
 
-                    <div class="mitra-card-benefit">
-                      <div class="mitra-icon-box">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                          <circle cx="9" cy="7" r="4"></circle>
-                          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    <div class="mitra-rule-item">
+                      <div class="mitra-rule-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                          <line x1="16" y1="2" x2="16" y2="6"></line>
+                          <line x1="8" y1="2" x2="8" y2="6"></line>
+                          <line x1="3" y1="10" x2="21" y2="10"></line>
                         </svg>
                       </div>
-                      <div class="mitra-benefit-text">
-                        <h4>Proteksi Listing &amp; Klien Aman</h4>
-                        <p>Pendaftaran calon pembeli dicatat secara transparan dengan jaminan hak listing agen Anda di
-                          bawah naungan PT Andara Rejo Makmur.</p>
+                      <div class="mitra-rule-content">
+                        <h5>Siklus Pembayaran Terjadwal</h5>
+                        <p>Cut-off tanggal 15 dan akhir bulan. Pembayaran ditransfer via rekening resmi maksimal 7 hari kerja dengan masa sanggah 14 hari.</p>
                       </div>
                     </div>
 
-                    <div class="mitra-card-benefit">
-                      <div class="mitra-icon-box">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                          <line x1="3" y1="9" x2="21" y2="9"></line>
-                          <line x1="9" y1="21" x2="9" y2="9"></line>
+                    <div class="mitra-rule-item">
+                      <div class="mitra-rule-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <polyline points="12 6 12 12 16 14"></polyline>
                         </svg>
                       </div>
-                      <div class="mitra-benefit-text">
-                        <h4>Denah Kavling Real-Time</h4>
-                        <p>Akses denah kavling masterplan untuk mengetahui kavling yang siap dibooking tanpa menunggu
-                          informasi manual.</p>
+                      <div class="mitra-rule-content">
+                        <h5>Jendela Atribusi 90 Hari</h5>
+                        <p>Prospek yang masuk melalui tautan/rekomendasi terkunci 90 hari di Developer Sales OS tanpa risiko tumpang tindih.</p>
                       </div>
                     </div>
 
-                    <div class="mitra-card-benefit">
-                      <div class="mitra-icon-box">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-                          stroke-width="2">
+                    <div class="mitra-rule-item">
+                      <div class="mitra-rule-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                         </svg>
                       </div>
-                      <div class="mitra-benefit-text">
-                        <h4>Dukungan KPR &amp; Legalitas Lengkap</h4>
-                        <p>Koneksi langsung dengan PIC 6 bank rekanan (BCA, Mandiri, BRI, BNI, BTN Syariah, BSI)
-                          mempermudah persetujuan kredit pembeli Anda.</p>
+                      <div class="mitra-rule-content">
+                        <h5>Bank Fakta &amp; UU PDP</h5>
+                        <p>Wajib merujuk Bank Fakta resmi (larangan klaim fiktif) dan kepatuhan privasi data sesuai UU Perlindungan Data Pribadi.</p>
                       </div>
                     </div>
                   </div>
+                </div>
 
-                  <div style="margin-top: 14px; text-align: center;">
-                    <button type="button" class="btn-primary-forest" onclick="scrollToMitraForm('Sales Partner')"
-                      style="min-height: 44px; width: 100%;">
-                      <span>Daftar Sebagai Sales Partner Sekarang</span>
-                    </button>
-                  </div>
+                <!-- Footer Hubungi Kami & Kembali ke Beranda -->
+                <div style="padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px;">
+                  <a href="https://wa.me/6281234567890?text=Halo%20The%20Park%20Townhouse%2C%20saya%20ingin%20bertanya%20seputar%20Program%20Kemitraan%20(Referral%2C%20Sales%2C%20dan%20Kreator%20Konten)."
+                    target="_blank" rel="noopener noreferrer" class="btn-secondary-link"
+                    style="width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
+                    </svg>
+                    <span>Chat Tim Kemitraan (WhatsApp)</span>
+                  </a>
+                  <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Beranda')"
+                    style="width: 100%; min-height: 44px; background: transparent; color: #16241c; border: 1px solid #c9c0b1;">
+                    <span>Kembali ke Beranda</span>
+                  </button>
                 </div>
               </div>
 
-              <!-- TRACK 3: KREATOR KONTEN (CLIPPER, LIVE STREAMING & KOL) -->
-              <div class="mitra-track-view" id="trackContentCreator" style="display: none;">
-                <div class="landing-section-card">
-                  <div class="section-card-head">
-                    <span class="section-tag-gold">JALUR 03 · KREATOR KONTEN</span>
-                    <h2 class="section-card-title">Monetisasi Karya Digital Bersama The Park Townhouse</h2>
-                    <p class="section-card-sub">
-                      Program resmi bagi video editor (Clipper), host live streaming, dan KOL properti/lifestyle.
-                      Didukung pustaka aset resmi HD 4K, parameter atribusi transparan, dan model imbalan dua kantong
-                      pembayaran.
-                    </p>
-                  </div>
-
-                  <!-- 4 Metrics Kreator -->
-                  <div class="beranda-metrics-grid" style="margin-top: 4px; margin-bottom: 16px;">
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">2 Kantong</strong>
-                      <span>Biaya Konten + Fee Hasil</span>
-                    </div>
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">HD 4K Asset</strong>
-                      <span>B-Roll, Render 3D Resmi</span>
-                    </div>
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">90 Hari</strong>
-                      <span>Atribusi Terproteksi</span>
-                    </div>
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">Cut-Off 15</strong>
-                      <span>Siklus Bayar Terjadwal</span>
-                    </div>
-                  </div>
-
-                  <!-- 3 Creator Roles Cards -->
-                  <div class="mitra-steps-grid" style="margin-bottom: 16px;">
-                    <div class="mitra-step-card">
-                      <span class="mitra-step-num">01</span>
-                      <h4>Afiliator Clipper</h4>
-                      <p>Kreasikan video pendek (Reels, TikTok, Shorts) dari arsip resmi B-roll &amp; 3D. Imbalan
-                        Kantong A (tayangan sah berpagu) plus Kantong B bila klip Anda mengantarkan pembeli.</p>
-                    </div>
-                    <div class="mitra-step-card">
-                      <span class="mitra-step-num">02</span>
-                      <h4>Afiliator Live Streaming</h4>
-                      <p>Pandu siaran interaktif virtual tour kawasan &amp; bedah denah sesuai run-down resmi. Imbalan
-                        Kantong A (honor jam sesi sah) plus Kantong B fee hasil transaksi.</p>
-                    </div>
-                    <div class="mitra-step-card">
-                      <span class="mitra-step-num">03</span>
-                      <h4>KOL &amp; Influencer</h4>
-                      <p>Kolaborasi ulasan arsitektur, home tour, dan gaya hidup bernilai tambah. Imbalan Kantong A (fee
-                        paket karya resmi) plus potensi bonus transaksi Kantong B.</p>
-                    </div>
-                  </div>
-
-                  <!-- 4 Privilege Cards Kreator -->
-                  <div class="mitra-benefits-grid">
-                    <div class="mitra-card-benefit">
-                      <div class="mitra-icon-box">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <polygon points="23 7 16 12 23 17 23 7"></polygon>
-                          <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-                        </svg>
-                      </div>
-                      <div class="mitra-benefit-text">
-                        <h4>Pustaka Aset HD 4K &amp; Bank Fakta</h4>
-                        <p>Akses arsip video sinematik gerbang, clubhouse, interior Japandi, render 3D, dan fakta teknis
-                          arsitektur terverifikasi tanpa klaim fiktif.</p>
-                      </div>
-                    </div>
-
-                    <div class="mitra-card-benefit">
-                      <div class="mitra-icon-box">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                        </svg>
-                      </div>
-                      <div class="mitra-benefit-text">
-                        <h4>Atribusi Tautan Parameter k= &amp; c=</h4>
-                        <p>Setiap konten dibekali kode mitra (k) dan kode konten (c) yang mendaratkan penonton ke ruang
-                          unit/kalkulator tanpa kehilangan jejak sumber.</p>
-                      </div>
-                    </div>
-
-                    <div class="mitra-card-benefit">
-                      <div class="mitra-icon-box">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                          <line x1="12" y1="8" x2="12" y2="16"></line>
-                          <line x1="8" y1="12" x2="16" y2="12"></line>
-                        </svg>
-                      </div>
-                      <div class="mitra-benefit-text">
-                        <h4>Model Dua Kantong Transparan</h4>
-                        <p>Pembedaan tegas: Kantong A (insentif tayangan/sesi) dan Kantong B (fee hasil transaksi dari
-                          kas terverifikasi) dalam satu sistem terintegrasi.</p>
-                      </div>
-                    </div>
-
-                    <div class="mitra-card-benefit">
-                      <div class="mitra-icon-box">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        </svg>
-                      </div>
-                      <div class="mitra-benefit-text">
-                        <h4>Kode Etik &amp; Kepatuhan Bersama</h4>
-                        <p>Pedoman resmi yang melindungi kreator dan konsumen: larangan klaim palsu, kepatuhan UU
-                          Perlindungan Data Pribadi (UU PDP), dan seleksi berbasis mutu karya.</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div style="margin-top: 14px; text-align: center;">
-                    <button type="button" class="btn-primary-forest" onclick="scrollToMitraForm('Kreator Konten')"
-                      style="min-height: 44px; width: 100%;">
-                      <span>Daftar Sebagai Kreator Konten Sekarang</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Formulir Pendaftaran Terintegrasi (Satu Formulir Tiga Jalur) -->
-              <div class="landing-section-card" id="secFormDaftarMitra">
-                <div class="section-card-head">
-                  <span class="section-tag-gold">REGISTRASI REKANAN RESMI</span>
-                  <h2 class="section-card-title" id="formSectionTitle">Formulir Pendaftaran Referral Partner</h2>
-                  <p class="section-card-sub" id="formSectionSub">Lengkapi data diri Anda di bawah ini untuk memulai
-                    kemitraan dan menerima starter kit materi promosi.</p>
+              <!-- ============================================== -->
+              <!-- SUBVIEW 2: REGISTRATION SUBPAGE (#mitraRegisterView) -->
+              <!-- ============================================== -->
+              <div class="mitra-subview-register" id="mitraRegisterView" style="display: none;">
+                <!-- Sticky Subpage Navbar Header with Back Button -->
+                <div class="fasilitas-subpage-header mitra-subpage-header">
+                  <button type="button" class="btn-mitra-nav-back" onclick="backToMitraHub()" title="Kembali ke Info Kemitraan">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    <span>Kembali</span>
+                  </button>
+                  <h2 class="fasilitas-nav-title" id="regPageHeaderTitle" style="font-size: 15px;">Pendaftaran Mitra</h2>
+                  <span class="reg-role-badge-header" id="regPageHeaderBadge">REFERRAL</span>
                 </div>
 
-                <div class="mitra-form-box">
-                  <!-- Segmented Radio Pills Inside Form (3 Roles) -->
-                  <div class="mitra-form-role-pills" role="radiogroup" aria-label="Pilih Jalur Pendaftaran">
-                    <label class="mitra-role-pill is-active" id="rolePillReferral">
-                      <input type="radio" name="programKemitraan" value="Referral Partner" checked
-                        onchange="handleProgramChange('Referral Partner')" />
-                      <span class="role-pill-title">Referral</span>
-                      <span class="role-pill-desc">Komisi Rekomendasi</span>
-                    </label>
-
-                    <label class="mitra-role-pill" id="rolePillSales">
-                      <input type="radio" name="programKemitraan" value="Sales Partner"
-                        onchange="handleProgramChange('Sales Partner')" />
-                      <span class="role-pill-title">Sales Partner</span>
-                      <span class="role-pill-desc">Komisi Penjualan</span>
-                    </label>
-
-                    <label class="mitra-role-pill" id="rolePillCreator">
-                      <input type="radio" name="programKemitraan" value="Kreator Konten"
-                        onchange="handleProgramChange('Kreator Konten')" />
-                      <span class="role-pill-title">Kreator</span>
-                      <span class="role-pill-desc">Clipper, Live &amp; KOL</span>
-                    </label>
-                  </div>
-
-                  <form id="formPendaftaranMitra" onsubmit="return handleMitraSubmit(event)">
-                    <div class="mitra-form-grid">
-                      <div class="mitra-form-group">
-                        <label class="mitra-form-label" for="mitraNama">Nama Lengkap <span
-                            style="color:#d9534f;">*</span></label>
-                        <input type="text" id="mitraNama" name="namaMitra" class="mitra-input"
-                          placeholder="Contoh: Budi Santoso" required />
-                      </div>
-
-                      <div class="mitra-form-group">
-                        <label class="mitra-form-label" for="mitraWa">Nomor WhatsApp Aktif <span
-                            style="color:#d9534f;">*</span></label>
-                        <input type="tel" id="mitraWa" name="waMitra" class="mitra-input"
-                          placeholder="Contoh: 081234567890" required />
-                      </div>
-
-                      <div class="mitra-form-group">
-                        <label class="mitra-form-label" for="mitraEmail">Alamat Email <span
-                            style="color:#d9534f;">*</span></label>
-                        <input type="email" id="mitraEmail" name="emailMitra" class="mitra-input"
-                          placeholder="Contoh: budi@gmail.com" required />
-                      </div>
-
-                      <div class="mitra-form-group">
-                        <label class="mitra-form-label" for="mitraKota">Domisili / Kota Aktivitas <span
-                            style="color:#d9534f;">*</span></label>
-                        <input type="text" id="mitraKota" name="kotaMitra" class="mitra-input"
-                          placeholder="Contoh: Solo / Sukoharjo / Surakarta" required />
-                      </div>
-
-                      <!-- Dynamic Field for Referral vs Sales vs Creator -->
-                      <div class="mitra-form-group" id="groupFieldDynamic">
-                        <label class="mitra-form-label" for="mitraFieldDynamic" id="labelFieldDynamic">Profesi / Latar
-                          Belakang Anda</label>
-                        <input type="text" id="mitraFieldDynamic" name="fieldDynamic" class="mitra-input"
-                          placeholder="Contoh: Karyawan swasta / wiraswasta / warga sekitar" />
-                      </div>
-
-                      <div class="mitra-form-group" id="groupFieldKantor" style="display: none;">
-                        <label class="mitra-form-label" for="mitraKantor">Nama Kantor Broker / Agency (Opsional)</label>
-                        <input type="text" id="mitraKantor" name="kantorMitra" class="mitra-input"
-                          placeholder="Kosongkan jika agen independen" />
-                      </div>
-
-                      <!-- Sub-Role and Social Media link for Creator -->
-                      <div class="mitra-form-group" id="groupFieldCreatorSub" style="display: none;">
-                        <label class="mitra-form-label" for="mitraSubRole">Peminatan Peran Kreator</label>
-                        <select id="mitraSubRole" name="subRoleMitra" class="mitra-input"
-                          style="background:#ffffff; color:#16241c;">
-                          <option value="Afiliator Clipper (Video Pendek / Reels / TikTok)">Afiliator Clipper (Video
-                            Pendek / Reels / TikTok)</option>
-                          <option value="Afiliator Live Streaming (Host Siaran)">Afiliator Live Streaming (Host Siaran
-                            Virtual Tour)</option>
-                          <option value="KOL / Influencer Properti">KOL / Influencer Properti &amp; Lifestyle</option>
-                        </select>
-                      </div>
-
-                      <div class="mitra-form-group" id="groupFieldCreatorSosmed" style="display: none;">
-                        <label class="mitra-form-label" for="mitraSosmed">Tautan Akun Media Sosial Utama</label>
-                        <input type="text" id="mitraSosmed" name="sosmedMitra" class="mitra-input"
-                          placeholder="Contoh: tiktok.com/@username atau instagram.com/akun" />
-                      </div>
-
-                      <div class="mitra-form-group mitra-col-full">
-                        <label class="mitra-form-label" for="mitraPesan" id="labelFieldPesan">Nama Rekan yang
-                          Direferensikan / Catatan Tambahan (Opsional)</label>
-                        <textarea id="mitraPesan" name="pesanMitra" class="mitra-input mitra-textarea" rows="3"
-                          placeholder="Tuliskan nama/kontak rekan yang mencari rumah atau pertanyaan Anda..."></textarea>
-                      </div>
-
-                      <!-- Persetujuan Kode Etik & Regulasi Data -->
-                      <div class="mitra-form-group mitra-col-full" style="margin-top: 4px;">
-                        <label
-                          style="display: flex; align-items: flex-start; gap: 8px; font-size: 11px; color: #4e5d54; cursor: pointer; line-height: 1.45;">
-                          <input type="checkbox" id="mitraConsent" name="consentMitra" required
-                            style="margin-top: 2px; accent-color: #1d5138;" checked />
-                          <span>Saya menyetujui Kode Etik Kemitraan resmi PT Andara Rejo Makmur, bersedia merujuk pada
-                            Bank Fakta resmi, dan mengizinkan data kontak digunakan untuk koordinasi kemitraan.</span>
-                        </label>
-                      </div>
-                    </div>
-
-                    <div style="margin-top: 16px;">
-                      <button type="submit" id="btnSubmitMitra" class="btn-primary-forest btn-block"
-                        style="min-height: 48px; font-size: 13.5px;">
-                        <span>Kirim Pendaftaran Referral Partner</span>
-                      </button>
-                    </div>
-                  </form>
-
-                  <!-- Success Alert Box (Hidden Initially) -->
-                  <div class="mitra-success-card" id="mitraSuccessAlert" style="display: none;">
-                    <div class="mitra-success-icon">
-                      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1d5138" stroke-width="2.5">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                      </svg>
-                    </div>
-                    <h3 class="mitra-success-title" id="mitraSuccessTitle">Pendaftaran Berhasil Dikirim!</h3>
-                    <p class="mitra-success-desc" id="mitraSuccessDesc">
-                      Terima kasih atas minat Anda bergabung sebagai mitra The Park Townhouse. Tim Kemitraan PT Andara
-                      Rejo Makmur akan memverifikasi data dan mengirimkan konfirmasi melalui WhatsApp.
-                    </p>
-                    <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
-                      <button type="button" class="btn-primary-forest btn-block" onclick="openDeveloperSalesOS()"
-                        style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
-                        <span>Masuk ke Developer Sales OS</span>
-                      </button>
-                      <a id="btnMitraWaDirect" href="https://wa.me/6281234567890" target="_blank"
-                        rel="noopener noreferrer" class="btn-back-outline btn-block"
-                        style="min-height: 44px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px;">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                          <path
-                            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
-                        </svg>
-                        <span>Konfirmasi via WhatsApp</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- KODE ETIK & TATA KELOLA KEMITRAAN (Sesuai Bab 10 & Bab 12 Dokumen Resmi) -->
-              <div class="mitra-rules-card">
-                <div class="section-card-head" style="margin-bottom: 8px;">
-                  <span class="section-tag-gold">TATA KELOLA &amp; KEPATUHAN</span>
-                  <h3
-                    style="font-family: var(--font-serif); font-size: 16px; color: #16241c; margin: 2px 0 4px; font-weight: 600;">
-                    Satu Kode Etik Kemitraan Terpadu</h3>
-                  <p
-                    style="font-family: var(--font-sans); font-size: 11.5px; color: #556259; margin: 0; line-height: 1.5;">
-                    Seluruh aktivitas kemitraan The Park Townhouse diatur dalam standar kepatuhan resmi PT Andara Rejo
-                    Makmur untuk menjamin transparansi, perlindungan konsumen, dan keadilan bagi semua mitra.
+                <!-- Dynamic Guidance Card based on selected role -->
+                <div class="reg-guidance-card" id="regRoleGuidanceCard">
+                  <h4 class="rgc-role-title" id="rgcRoleTitle">Pendaftaran Referral Partner</h4>
+                  <p class="rgc-role-desc" id="rgcRoleDesc">
+                    Daftar sebagai pemberi rekomendasi resmi The Park Townhouse. Cukup rekomendasikan relasi, dapatkan komisi Rp 5–10 Juta per unit yang closing.
                   </p>
+                  <ul class="rgc-benefits-list" id="rgcBenefitsList">
+                    <li>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span>Tanpa target dan tanpa beban closing (ditangani tim in-house).</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span>Hak komisi tunai resmi ditransfer langsung ke rekening Anda.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span>Perlindungan prospek 90 hari di Developer Sales OS.</span>
+                    </li>
+                  </ul>
                 </div>
 
-                <div class="mitra-rules-grid">
-                  <div class="mitra-rule-item">
-                    <div class="mitra-rule-icon">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                      </svg>
-                    </div>
-                    <div class="mitra-rule-content">
-                      <h5>Model Finansial Dua Kantong</h5>
-                      <p>Pemisahan tegas biaya konten (Kantong A: pagu tayangan &amp; jam sesi) dan fee hasil transaksi
-                        (Kantong B: komisi penjualan dari kas terverifikasi).</p>
-                    </div>
+                <!-- Formulir Pendaftaran Terintegrasi -->
+                <div class="landing-section-card" id="secFormDaftarMitra" style="padding-top: 10px;">
+                  <div class="section-card-head">
+                    <span class="section-tag-gold">REGISTRASI REKANAN RESMI</span>
+                    <h2 class="section-card-title" id="formSectionTitle">Lengkapi Formulir Pendaftaran</h2>
+                    <p class="section-card-sub" id="formSectionSub">Data akan diverifikasi oleh Tim Kemitraan PT Andara Rejo Makmur.</p>
                   </div>
 
-                  <div class="mitra-rule-item">
-                    <div class="mitra-rule-icon">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                      </svg>
-                    </div>
-                    <div class="mitra-rule-content">
-                      <h5>Siklus Pembayaran Terjadwal</h5>
-                      <p>Cut-off tanggal 15 dan akhir bulan. Pembayaran ditransfer maksimal 7 hari kerja setelah
-                        verifikasi kas sah, dengan masa sanggah 14 hari.</p>
-                    </div>
-                  </div>
+                  <div class="mitra-form-box">
+                    <!-- Segmented Radio Pills (Role Switcher in Form) -->
+                    <div class="mitra-form-role-pills" role="radiogroup" aria-label="Pilih Jalur Pendaftaran">
+                      <label class="mitra-role-pill is-active" id="rolePillReferral">
+                        <input type="radio" name="programKemitraan" value="Referral Partner" checked
+                          onchange="handleProgramChange('Referral Partner')" />
+                        <span class="role-pill-title">Referral</span>
+                        <span class="role-pill-desc">Rekomendasi</span>
+                      </label>
 
-                  <div class="mitra-rule-item">
-                    <div class="mitra-rule-icon">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <polyline points="12 6 12 12 16 14"></polyline>
-                      </svg>
-                    </div>
-                    <div class="mitra-rule-content">
-                      <h5>Jendela Atribusi 90 Hari</h5>
-                      <p>Calon pembeli yang masuk melalui tautan atau formulir rekomendasi mitra terkunci otomatis
-                        selama 90 hari di Developer Sales OS tanpa risiko tergeser.</p>
-                    </div>
-                  </div>
+                      <label class="mitra-role-pill" id="rolePillSales">
+                        <input type="radio" name="programKemitraan" value="Sales Partner"
+                          onchange="handleProgramChange('Sales Partner')" />
+                        <span class="role-pill-title">Sales</span>
+                        <span class="role-pill-desc">Broker &amp; Agen</span>
+                      </label>
 
-                  <div class="mitra-rule-item">
-                    <div class="mitra-rule-icon">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                      </svg>
+                      <label class="mitra-role-pill" id="rolePillCreator">
+                        <input type="radio" name="programKemitraan" value="Kreator Konten"
+                          onchange="handleProgramChange('Kreator Konten')" />
+                        <span class="role-pill-title">Kreator</span>
+                        <span class="role-pill-desc">Clipper, Live &amp; KOL</span>
+                      </label>
                     </div>
-                    <div class="mitra-rule-content">
-                      <h5>Bank Fakta &amp; Kepatuhan Data</h5>
-                      <p>Semua informasi unit wajib merujuk Bank Fakta resmi (dilarang spekulasi/klaim palsu) dan
-                        menjamin privasi data sesuai UU Perlindungan Data Pribadi (UU PDP).</p>
+
+                    <form id="formPendaftaranMitra" onsubmit="return handleMitraSubmit(event)">
+                      <div class="mitra-form-grid">
+                        <div class="mitra-form-group">
+                          <label class="mitra-form-label" for="mitraNama">Nama Lengkap <span style="color:#d9534f;">*</span></label>
+                          <input type="text" id="mitraNama" name="namaMitra" class="mitra-input" placeholder="Contoh: Budi Santoso" required />
+                        </div>
+
+                        <div class="mitra-form-group">
+                          <label class="mitra-form-label" for="mitraWa">Nomor WhatsApp Aktif <span style="color:#d9534f;">*</span></label>
+                          <input type="tel" id="mitraWa" name="waMitra" class="mitra-input" placeholder="Contoh: 081234567890" required />
+                        </div>
+
+                        <div class="mitra-form-group">
+                          <label class="mitra-form-label" for="mitraEmail">Alamat Email <span style="color:#d9534f;">*</span></label>
+                          <input type="email" id="mitraEmail" name="emailMitra" class="mitra-input" placeholder="Contoh: budi@gmail.com" required />
+                        </div>
+
+                        <div class="mitra-form-group">
+                          <label class="mitra-form-label" for="mitraKota">Domisili / Kota Aktivitas <span style="color:#d9534f;">*</span></label>
+                          <input type="text" id="mitraKota" name="kotaMitra" class="mitra-input" placeholder="Contoh: Solo / Sukoharjo / Surakarta" required />
+                        </div>
+
+                        <!-- Dynamic Field for Referral vs Sales vs Creator -->
+                        <div class="mitra-form-group" id="groupFieldDynamic">
+                          <label class="mitra-form-label" for="mitraFieldDynamic" id="labelFieldDynamic">Profesi / Latar Belakang Anda</label>
+                          <input type="text" id="mitraFieldDynamic" name="fieldDynamic" class="mitra-input" placeholder="Contoh: Karyawan swasta / wiraswasta / warga sekitar" />
+                        </div>
+
+                        <div class="mitra-form-group" id="groupFieldKantor" style="display: none;">
+                          <label class="mitra-form-label" for="mitraKantor">Nama Kantor Broker / Agency (Opsional)</label>
+                          <input type="text" id="mitraKantor" name="kantorMitra" class="mitra-input" placeholder="Kosongkan jika agen independen" />
+                        </div>
+
+                        <!-- Sub-Role and Social Media link for Creator -->
+                        <div class="mitra-form-group" id="groupFieldCreatorSub" style="display: none;">
+                          <label class="mitra-form-label" for="mitraSubRole">Peminatan Peran Kreator</label>
+                          <select id="mitraSubRole" name="subRoleMitra" class="mitra-input" style="background:#ffffff; color:#16241c;">
+                            <option value="Afiliator Clipper (Video Pendek / Reels / TikTok)">Afiliator Clipper (Video Pendek / Reels / TikTok)</option>
+                            <option value="Afiliator Live Streaming (Host Siaran)">Afiliator Live Streaming (Host Siaran Virtual Tour)</option>
+                            <option value="KOL / Influencer Properti">KOL / Influencer Properti &amp; Lifestyle</option>
+                          </select>
+                        </div>
+
+                        <div class="mitra-form-group" id="groupFieldCreatorSosmed" style="display: none;">
+                          <label class="mitra-form-label" for="mitraSosmed">Tautan Akun Media Sosial Utama</label>
+                          <input type="text" id="mitraSosmed" name="sosmedMitra" class="mitra-input" placeholder="Contoh: tiktok.com/@username atau instagram.com/akun" />
+                        </div>
+
+                        <div class="mitra-form-group mitra-col-full">
+                          <label class="mitra-form-label" for="mitraPesan" id="labelFieldPesan">Nama Rekan yang Direferensikan / Catatan Tambahan (Opsional)</label>
+                          <textarea id="mitraPesan" name="pesanMitra" class="mitra-input mitra-textarea" rows="3" placeholder="Tuliskan nama/kontak rekan yang mencari rumah atau pertanyaan Anda..."></textarea>
+                        </div>
+
+                        <!-- Persetujuan Kode Etik & Regulasi Data -->
+                        <div class="mitra-form-group mitra-col-full" style="margin-top: 4px;">
+                          <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 11px; color: #4e5d54; cursor: pointer; line-height: 1.45;">
+                            <input type="checkbox" id="mitraConsent" name="consentMitra" required style="margin-top: 2px; accent-color: #1d5138;" checked />
+                            <span>Saya menyetujui Kode Etik Kemitraan resmi PT Andara Rejo Makmur, bersedia merujuk pada Bank Fakta resmi, dan mengizinkan data kontak digunakan untuk koordinasi kemitraan.</span>
+                          </label>
+                        </div>
+                      </div>
+
+                      <div style="margin-top: 16px;">
+                        <button type="submit" id="btnSubmitMitra" class="btn-primary-forest btn-block" style="min-height: 48px; font-size: 13.5px;">
+                          <span>Kirim Pendaftaran Referral Partner</span>
+                        </button>
+                      </div>
+                    </form>
+
+                    <!-- Success Alert Box (Hidden Initially) -->
+                    <div class="mitra-success-card" id="mitraSuccessAlert" style="display: none;">
+                      <div class="mitra-success-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1d5138" stroke-width="2.5">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </div>
+                      <h3 class="mitra-success-title" id="mitraSuccessTitle">Pendaftaran Berhasil Dikirim!</h3>
+                      <p class="mitra-success-desc" id="mitraSuccessDesc">
+                        Terima kasih atas minat Anda bergabung sebagai mitra The Park Townhouse. Tim Kemitraan PT Andara Rejo Makmur akan memverifikasi data dan mengirimkan konfirmasi melalui WhatsApp.
+                      </p>
+                      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                        <button type="button" class="btn-primary-forest btn-block" onclick="openDeveloperSalesOS()"
+                          style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
+                          <span>Masuk ke Developer Sales OS</span>
+                        </button>
+                        <a id="btnMitraWaDirect" href="https://wa.me/6281234567890" target="_blank"
+                          rel="noopener noreferrer" class="btn-back-outline btn-block"
+                          style="min-height: 44px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px;">
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
+                          </svg>
+                          <span>Konfirmasi via WhatsApp</span>
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>
+
               </div>
 
-              <!-- Hubungi Kami & Kembali ke Beranda -->
-              <div style="padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px;">
-                <a href="https://wa.me/6281234567890?text=Halo%20The%20Park%20Townhouse%2C%20saya%20ingin%20bertanya%20seputar%20Program%20Kemitraan%20(Referral%2C%20Sales%2C%20dan%20Kreator%20Konten)."
-                  target="_blank" rel="noopener noreferrer" class="btn-secondary-link"
-                  style="width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                    <path
-                      d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
-                  </svg>
-                  <span>Chat Tim Kemitraan (WhatsApp)</span>
-                </a>
-                <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Beranda')"
-                  style="width: 100%; min-height: 44px; background: transparent; color: #16241c; border: 1px solid #c9c0b1;">
-                  <span>Kembali ke Beranda</span>
-                </button>
-              </div>
             </div>
           </section>
 
@@ -6505,7 +6337,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261127r"></script>
+  <script src="app.js?v=20261127s"></script>
 </body>
 
 </html>

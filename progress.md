@@ -6000,3 +6000,26 @@
     - Added `cursor: pointer;` to `.ch-area-tile`.
   - **Cache Buster Update**: Bumped to `v=20261127r` on `styles.css` and `app.js` in `index.html`.
 - **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
+
+---
+
+### [2026-11-27] Progress #135: Restructure Mitra Hub & Subpages, Fix Surat Pill Contrast, and Complete Persona Card Highlighting
+- **Context & Objective**: 
+  1. Restructure the Mitra page into a 2-stage experience: an Information Hub (`#mitraHubView`) with 3 dedicated gateway cards leading into a customized Registration Subpage (`#mitraRegisterView`) based on the official Developer Sales OS Blueprint (`ARM-DSOS-CLK-TPTH-2026-02 v1.0`).
+  2. Fix contrast and colors on `.concept-filter-pill` matching design mockup Image 1.
+  3. Wire the 6 persona initial cards (`kartuAwal`) from Image 2 & 3 into Surat Cinta with automatic theme navigation and highlight badges.
+- **Key Changes Implemented**:
+  - **Mitra Information Hub & Dedicated Registration Flow (`index.html`, `styles.css`, `app.js`)**:
+    - Separated `#panelMitra` into `#mitraHubView` and `#mitraRegisterView`.
+    - `#mitraHubView`: Contains Kemitraan header with "Masuk" to Developer Sales OS, 4 ecosystem metric pills (3 Jalur, 90 Hari Atribusi, 2 Kantong, 1 Portal OS), 3 dedicated gateway cards (Referral, Sales, Kreator) with action buttons calling `openMitraRegisterSubpage(role)`, and Satu Kode Etik Kemitraan Terpadu.
+    - `#mitraRegisterView`: Contains sticky subpage header with `← Kembali` (`backToMitraHub()`), dynamic title, role badge (`#regPageHeaderBadge`), dynamic guidance card (`#regRoleGuidanceCard`), customized form fields, and success alert with WhatsApp link.
+    - Added helper functions `openMitraRegisterSubpage(role)`, `backToMitraHub()`, and `setupMitraRegisterView(role)` in `app.js`.
+  - **Surat Cinta Concept Filter Pill Color Fix (`styles.css`)**:
+    - Active pill (`.concept-filter-pill.is-active`): signature `#11332a` deep forest green background, `#dfb96d` gold border, `#dfb96d` gold text, and gold inset shadow.
+    - Inactive pill (`.concept-filter-pill`): `#f5f2eb` warm cream background, `#dfd7c5` border, and `#16241c` high-contrast dark forest charcoal text.
+  - **Persona Initial Cards Highlighting (`app.js`, `styles.css`)**:
+    - Updated `applySuratInitialCards(cardsArray)` to jump directly to the theme containing the persona's first recommended card.
+    - Enhanced `renderSuratTheme(idx)` to tag recommended cards with `.is-persona-highlighted` and a gold `★ Rekomendasi Persona` badge.
+  - **Cache Buster Update**: Bumped to `v=20261127s` on `styles.css` and `app.js` in `index.html`.
+- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
+

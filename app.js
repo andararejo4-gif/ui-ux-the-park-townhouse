@@ -2021,7 +2021,17 @@ function navigatePersonaStep(personaKey, stepName) {
 
 function applySuratInitialCards(cardsArray) {
   if (!cardsArray || !Array.isArray(cardsArray)) return;
-  window.currentPersonaInitialCards = cardsArray;
+  const normalizedNums = cardsArray.map(c => c.replace('#', '').trim().padStart(2, '0'));
+  window.currentPersonaInitialCards = normalizedNums;
+
+  // Jump to the theme containing the first recommended card
+  if (typeof SURAT_THEMES !== 'undefined' && SURAT_THEMES.length > 0) {
+    const firstNum = normalizedNums[0];
+    const targetIdx = SURAT_THEMES.findIndex(t => t.points && t.points.some(p => p.num.padStart(2, '0') === firstNum));
+    if (targetIdx !== -1) {
+      currentSuratThemeIdx = targetIdx;
+    }
+  }
 }
 
 function checkUrlPersonaParam() {
@@ -4710,6 +4720,117 @@ function switchMitraTrack(track) {
   handleProgramChange(programName);
 }
 
+function openMitraRegisterSubpage(roleKey) {
+  const hub = document.getElementById('mitraHubView');
+  const reg = document.getElementById('mitraRegisterView');
+  if (hub) hub.style.display = 'none';
+  if (reg) reg.style.display = 'block';
+
+  setupMitraRegisterView(roleKey);
+
+  const scrollContainer = document.getElementById('landingScrollContent') || window;
+  if (typeof scrollContainer.scrollTo === 'function') {
+    scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function backToMitraHub() {
+  const hub = document.getElementById('mitraHubView');
+  const reg = document.getElementById('mitraRegisterView');
+  if (reg) reg.style.display = 'none';
+  if (hub) hub.style.display = 'block';
+
+  const scrollContainer = document.getElementById('landingScrollContent') || window;
+  if (typeof scrollContainer.scrollTo === 'function') {
+    scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function setupMitraRegisterView(roleKey) {
+  let progName = 'Referral Partner';
+  let badgeText = 'REFERRAL';
+  let titleText = 'Pendaftaran Referral Partner';
+  let rgcTitle = 'Pendaftaran Referral Partner (Pemberi Rekomendasi)';
+  let rgcDesc = 'Daftar sebagai pemberi rekomendasi resmi The Park Townhouse. Cukup kenalkan relasi yang sedang mencari rumah, dapatkan komisi Rp 5–10 Juta per unit tanpa beban proses closing.';
+  let rgcListHtml = `
+    <li>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      <span>0% beban closing: Edukasi, survei & negosiasi ditangani tim in-house resmi.</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      <span>Hak komisi tunai Rp 5 Jt – Rp 10 Jt per unit akad ditransfer langsung ke rekening Anda.</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      <span>Perlindungan prospek terkunci 90 hari di Developer Sales OS dengan notifikasi WhatsApp real-time.</span>
+    </li>
+  `;
+
+  if (roleKey === 'sales' || roleKey === 'Sales Partner') {
+    progName = 'Sales Partner';
+    badgeText = 'SALES';
+    titleText = 'Pendaftaran Sales Partner';
+    rgcTitle = 'Pendaftaran Sales Partner (Broker & Agen Properti)';
+    rgcDesc = 'Daftar sebagai kantor broker berizin (AREBI) atau agen properti profesional. Dapatkan akses komisi hingga 2,5% dari kas sah dan dukungan penuh 6 bank rekanan.';
+    rgcListHtml = `
+      <li>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>Struktur komisi menarik hingga 2,5% dari kas sah terverifikasi + reward volume penjualan.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>Proteksi listing nasabah 90 hari, transparansi ketersediaan unit real-time via Developer Sales OS.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>Dukungan marketing gallery premium, mock-up tour, dan pengajuan berkas KPR ke 6 bank mitra.</span>
+      </li>
+    `;
+  } else if (roleKey === 'creator' || roleKey === 'Kreator Konten') {
+    progName = 'Kreator Konten';
+    badgeText = 'KREATOR';
+    titleText = 'Pendaftaran Konten Kreator';
+    rgcTitle = 'Pendaftaran Konten Kreator (Clipper, Live & KOL)';
+    rgcDesc = 'Sesuai Adendum Resmi ARM-DSOS-CLK-TPTH-2026-02 (26 Nov 2026). Monetisasi karya video dan siaran langsung properti dengan sistem pembayaran dua kantong.';
+    rgcListHtml = `
+      <li>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>Model 2 Kantong: honor tayangan sah/jam sesi siaran (Kantong A) + fee transaksi closing (Kantong B).</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>Akses Google Drive Bank Media Resmi: B-Roll 4K, Render 3D, materi visual terverifikasi & panduan konten.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>Tautan afiliasi unik dengan pelacakan performa otomatis & siklus pembayaran cut-off 15 dan akhir bulan.</span>
+      </li>
+    `;
+  }
+
+  const headerTitle = document.getElementById('regPageHeaderTitle');
+  if (headerTitle) headerTitle.textContent = titleText;
+
+  const headerBadge = document.getElementById('regPageHeaderBadge');
+  if (headerBadge) headerBadge.textContent = badgeText;
+
+  const titleEl = document.getElementById('rgcRoleTitle');
+  if (titleEl) titleEl.textContent = rgcTitle;
+
+  const descEl = document.getElementById('rgcRoleDesc');
+  if (descEl) descEl.textContent = rgcDesc;
+
+  const listEl = document.getElementById('rgcBenefitsList');
+  if (listEl) listEl.innerHTML = rgcListHtml;
+
+  handleProgramChange(progName);
+}
+
 function handleProgramChange(program) {
   const isRef = program === 'Referral Partner';
   const isSales = program === 'Sales Partner';
@@ -4895,6 +5016,13 @@ function switchLandingTab(tabName, btnEl) {
   if (activePanel) {
     activePanel.style.setProperty('display', 'flex', 'important');
     activePanel.classList.add('is-active');
+  }
+
+  if (norm === 'Mitra') {
+    const hub = document.getElementById('mitraHubView');
+    const reg = document.getElementById('mitraRegisterView');
+    if (hub) hub.style.display = 'block';
+    if (reg) reg.style.display = 'none';
   }
 
   if (norm === 'Fasilitas') {
@@ -7885,15 +8013,22 @@ function renderSuratTheme(idx) {
   const box = document.getElementById('themeShowcaseBox');
   if (!box) return;
 
-  const pointsHtml = data.points.map(p => `
-    <div class="theme-point-card">
-      <span class="point-num">${p.num}</span>
-      <div class="point-content">
-        <strong class="point-head">${p.head}</strong>
-        <p class="point-text">${p.desc}</p>
+  const pointsHtml = data.points.map(p => {
+    const isPersonaRec = window.currentPersonaInitialCards && 
+      window.currentPersonaInitialCards.includes(p.num.padStart(2, '0'));
+    return `
+      <div class="theme-point-card ${isPersonaRec ? 'is-persona-highlighted' : ''}">
+        <span class="point-num">${p.num}</span>
+        <div class="point-content">
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <strong class="point-head">${p.head}</strong>
+            ${isPersonaRec ? '<span class="persona-point-badge">★ Rekomendasi Persona</span>' : ''}
+          </div>
+          <p class="point-text">${p.desc}</p>
+        </div>
       </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   box.innerHTML = `
     <div class="theme-banner-wrap">

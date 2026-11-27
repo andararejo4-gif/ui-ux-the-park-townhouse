@@ -20149,7 +20149,7 @@ body,
 }
 
 .concept-filter-pill span {
-  color: inherit !important;
+  color: #16241c !important;
 }
 
 .concept-filter-pill:hover {
@@ -20159,22 +20159,30 @@ body,
   transform: translateY(-1px);
 }
 
+.concept-filter-pill:hover span {
+  color: #11332a !important;
+}
+
 .concept-filter-pill.is-active {
-  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
-  border: 1px solid #11332a !important;
-  color: #ffffff !important;
-  box-shadow: 0 3px 12px rgba(17, 51, 42, 0.25), inset 0 0 0 1px rgba(223, 185, 109, 0.35) !important;
+  background: #11332a !important;
+  border: 1px solid #dfb96d !important;
+  color: #dfb96d !important;
+  box-shadow: 0 3px 12px rgba(17, 51, 42, 0.25), inset 0 0 0 1px rgba(223, 185, 109, 0.45) !important;
   font-weight: 700;
   transform: translateY(-1px);
 }
 
 .concept-filter-pill.is-active span {
-  color: #ffffff !important;
+  color: #dfb96d !important;
 }
 
 .concept-filter-pill.is-active:hover {
-  background: linear-gradient(135deg, #0d2720 0%, #173d32 100%) !important;
-  color: #ffffff !important;
+  background: #0d2720 !important;
+  color: #dfb96d !important;
+}
+
+.concept-filter-pill.is-active:hover span {
+  color: #dfb96d !important;
 }
 
 .theme-chip.is-dimmed {
@@ -23326,4 +23334,242 @@ body,
   font-weight: 700;
   border-radius: 8px;
   cursor: pointer;
+}
+
+/* ==========================================================================
+   MITRA HUB & REGISTRATION SUBPAGE FLOW (PT ANDARA REJO MAKMUR)
+   ========================================================================== */
+.mitra-subview-hub,
+.mitra-subview-register {
+  width: 100%;
+}
+
+.mitra-hub-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 16px 0 20px;
+}
+
+.mitra-hub-card {
+  background: #ffffff;
+  border: 1px solid #dfd7c5;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(17, 51, 42, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mitra-hub-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(17, 51, 42, 0.12);
+}
+
+.mhc-top-banner {
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mhc-track-number {
+  font-size: 11px;
+  font-weight: 800;
+  color: #dfb96d;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mhc-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(223, 185, 109, 0.25);
+  color: #f7eedb;
+  border: 1px solid rgba(223, 185, 109, 0.4);
+}
+
+.mhc-body {
+  padding: 14px;
+}
+
+.mhc-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.mhc-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(17, 51, 42, 0.08);
+  color: #11332a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mhc-title-wrap h3 {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: #16241c;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.mhc-title-wrap p {
+  font-size: 11.5px;
+  color: #607268;
+  margin: 2px 0 0;
+}
+
+.mhc-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #2c3830;
+  margin-bottom: 12px;
+}
+
+.mhc-highlights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #fbf9f5;
+  border: 1px solid #ebd9c5;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 14px;
+}
+
+.mhc-hl-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.mhc-hl-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #7a6e5d;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mhc-hl-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: #11332a;
+  margin-top: 1px;
+}
+
+.btn-open-reg-page {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.btn-mitra-nav-back {
+  background: transparent;
+  border: none;
+  color: #11332a;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.btn-mitra-nav-back:hover {
+  background: rgba(17, 51, 42, 0.08);
+}
+
+.reg-role-badge-header {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #11332a;
+  color: #dfb96d;
+}
+
+.reg-guidance-card {
+  background: #ffffff;
+  border: 1px solid #dfd7c5;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.rgc-role-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: #11332a;
+  margin: 0 0 6px;
+}
+
+.rgc-role-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #4a5c51;
+  margin: 0 0 10px;
+}
+
+.rgc-benefits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rgc-benefits-list li {
+  font-size: 11.5px;
+  color: #16241c;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.4;
+}
+
+.rgc-benefits-list li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #11332a;
+}
+
+.theme-point-card.is-persona-highlighted {
+  border: 1.5px solid #dfb96d !important;
+  background: #fbf8f0 !important;
+  box-shadow: 0 4px 16px rgba(223, 185, 109, 0.22) !important;
+}
+
+.persona-point-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #11332a;
+  background: #dfb96d;
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
