@@ -5919,107 +5919,14 @@
 
 ---
 
----
-
----
-
-... [truncated for diff preview]
-
-
----
-
-### [2026-11-27] Progress #131: 6 Adaptive Persona Hooks Engine, URL Parameter Router, and Journey Cards
-- **Context & Objective**: Implement 6 persona hooks and custom user journeys per user specification tables:
-  - Table 1: P1–P6 (Pintu Masuk, Hook Pertama di Layar, Jalur Favorit, Momen "Aha", Keberatan Utama → Jawaban di Website).
-  - Table 2: URL Parameters (`?p=keluarga`, `?p=usaha`, `?p=profesional`, `?p=perantau`, `?p=upgrade`, `?p=hadiah`), personalized Hero titles, first rooms, and initial card subsets.
+### [2026-11-27] Progress #121: Enlarge Leaflet Interactive Map Viewport and Container Height
+- **Context & Objective**: Per user request ("perbesar petanya" referencing `#berandaLeafletMap`), expand the cramped 192px Leaflet map container on Beranda into an expansive, immersive high-resolution map display.
 - **Key Changes Implemented**:
-  - **Persona Hooks Database & Router (`app.js`)**:
-    - Created `PERSONA_HOOKS_CONFIG` storing complete metadata for all 6 personas:
-      1. `keluarga` (P1): Hero *"Mulai mencicil rumah sendiri, sebelum si kecil masuk SD."* · Hook *"Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?"* · Jalur: Kuis → Hitung → Rumah (Gold) → Bersama.
-      2. `usaha` (P2): Hero *"Koridor Sudirman, dua garasi dalam, big lot hingga 125 m²."* · Hook *"Koridor Jenderal Sudirman. Dua garasi dalam. Big lot sampai 125 m²."* · Jalur: Peta → Rumah (Diamond, big lot) → Di balik dinding → Hitung cash.
-      3. `profesional` (P3): Hero *"Dekat tempat kerja, pulang malam tetap tenang."* · Hook *"Pulang shift malam tetap tenang. One-gate RFID, CCTV 4K, satpam 24 jam."* · Jalur: Peta (waktu tempuh ke RSUD/Univet) → Keamanan → Rumah (kamar kerja).
-      4. `perantau` (P4): Hero *"Rumah di kampung halaman, bisa dilihat dari mana saja."* · Hook *"Lihat rumah di kampung halaman dari mana saja, hari ini juga."* · Jalur: Mode Perantau → tur 360° → Legal → Video call.
-      5. `upgrade` (P5): Hero *"Lebih ringan dirawat, lebih banyak waktu untuk keluarga."* · Hook *"Rumah yang lebih ringan dirawat, dengan kolam dan gym di lingkungan sendiri."* · Jalur: Bersama → Keamanan → Rumah → Layanan jual rumah lama.
-      6. `hadiah` (P6): Hero *"Rumah pertama untuk putra-putri Anda."* · Hook *"Hadiah rumah pertama untuk putra-putri, dekat pusat kota."* · Jalur: Rumah (entry 63/75) → Smart living → Hitung cash.
-    - Added `applyPersonaHook(key, autoScroll)` to update Hero titles, subtitle hook, active switcher, journey steps, and Surat Cinta initial cards.
-    - Added `checkUrlPersonaParam()` to automatically read `?p=` on page load.
-    - Added `launchPersonaJourney()` and `navigatePersonaStep()` for interactive navigation.
-  - **Persona Showcase Component & Switcher Bar (`index.html`, `styles.css`)**:
-    - Added `#berandaPersonaHookSection` with horizontal scrollable pill bar `#berandaPersonaSwitcher` and active card `#personaActiveCard`.
-    - Styled with luxury Japandi aesthetic, Cormorant Garamond serif italic quotes, and interactive step pills.
-  - **Cache Buster Update**: Bumped to `v=20261127o` on `styles.css` and `app.js` in `index.html`.
+  - **Expansive Map Container Height (`styles.css`)**:
+    - Replaced the restrictive `min-height: 240px; max-height: 365px;` constraint on `.map-visual-card.is-hero-tall` and `#berandaMapVisualCard` with `min-height: clamp(480px, 60dvh, 640px) !important; height: clamp(480px, 60dvh, 640px) !important; max-height: none !important;`.
+    - Set `#berandaLeafletMap` to full flex-fill height `100% !important; flex: 1 1 auto !important;`, expanding the active canvas from 192px to 525px–574px.
+    - Added desktop responsive rule `@media (min-width: 768px)` setting `min-height: 580px; height: 600px;`.
+  - **Zoom & Detail Calibration (`app.js`)**:
+    - Calibrated initial zoom level for Beranda map to `14.5` (closer from `14.2`), ensuring street names, Nagoya/Osaka/Tokyo cluster indicators, and all facility markers render crisply without crowding.
+  - **Cache Buster Update**: Bumped to `v=20261127t` on `styles.css` and `app.js` in `index.html`.
 - **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
-
----
-
-### [2026-11-27] Progress #132: Remove Obsolete Inventory & Filter Elements from Catalog Page
-- **Context & Objective**: Clean up `#panelUnit` (Katalog Unit) per user instruction: remove all legacy inventory, filter, and cluster blocks after `#pkgCardPlatinum` up to `.landing-bottom-brand-stamp`.
-- **Key Changes Implemented**:
-  - **Removed Legacy Elements in `#panelUnit` (`index.html`)**:
-    - Deleted detached cluster pills bar (`#unitClusterTabs`, `.unit-cluster-bar-wrap`).
-    - Deleted 4-cell metrics grid (`.beranda-metrics-grid`).
-    - Deleted collapsible unit filter drawer card (`#unitFilterCard`, `#filterControlsWrapper`).
-    - Deleted 3 legacy cluster blocks (`#clusterSectionNagoya`, `#clusterSectionTokyo`, `#clusterSectionOsaka`).
-    - Retained 3 main package cards (`pkgCardGold`, `pkgCardDiamond`, `pkgCardPlatinum`) followed directly by `.landing-bottom-brand-stamp`.
-  - **Defensive Guard Verification (`app.js`)**:
-    - Verified filter and cluster utility functions (`renderLandingUnits`, `filterUnitByCluster`, `toggleUnitFilterCard`) operate safely with null checks.
-  - **Cache Buster Update**: Bumped to `v=20261127p` on `styles.css` and `app.js` in `index.html`.
-- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
-
----
-
-### [2026-11-27] Progress #133: Clean Default Beranda Restoration & URL-Driven Persona Hook Router
-- **Context & Objective**: Restore the original clean Beranda by default (without any hook elements) and trigger personalized persona hooks exclusively via URL parameters (e.g. `?keluarga`, `?usaha`, `?profesional`, `?perantau`, `?upgrade`, `?hadiah`), with each persona directing to a distinct landing experience.
-- **Key Changes Implemented**:
-  - **Clean Default View (`index.html`, `app.js`)**:
-    - Set `#berandaPersonaHookSection` to `display: none;` by default.
-    - When visiting root without persona query params (`/` or `/?v=...`), Beranda retains its original editorial look (*"Ada Rumah Ada Rasa Pulang"*, original subtitle, caption, and 4 metric cards).
-  - **Direct URL Persona Detector (`app.js`)**:
-    - Added `detectPersonaFromUrl()` to parse both direct key queries (`?keluarga`, `?usaha`, `?profesional`, `?perantau`, `?upgrade`, `?hadiah`) and key-value params (`?p=keluarga`, `?persona=keluarga`).
-    - Added `resetToDefaultBeranda()` to restore original text and hide hook container when params are absent or cleared.
-    - Added `switchPersonaUrl(key)` and `exitPersonaMode()` utilizing `history.pushState` with `popstate` support.
-  - **Distinct Journey Destinations for Each Persona**:
-    - `?keluarga`: Hero *"Mulai mencicil rumah sendiri..."* · Action opens **Site Plan Paket Gold & KPR Simulator**.
-    - `?usaha`: Hero *"Koridor Sudirman, dua garasi dalam..."* · Action opens **Site Plan Paket Diamond (Big Lot 125m²)**.
-    - `?profesional`: Hero *"Dekat tempat kerja, pulang malam tetap tenang..."* · Action opens **Peta Radius Waktu Tempuh & Keamanan RFID**.
-    - `?perantau`: Hero *"Rumah di kampung halaman, bisa dilihat dari mana saja..."* · Action opens **Interactive 360° Virtual Tour**.
-    - `?upgrade`: Hero *"Lebih ringan dirawat, lebih banyak waktu untuk keluarga..."* · Action opens **Fasilitas Bersama (Clubhouse/Pool/Gym)**.
-    - `?hadiah`: Hero *"Rumah pertama untuk putra-putri Anda..."* · Action opens **Unit Detail Nagoya B.06 (Entry LB 60/LT 63-75) & Cash**.
-  - **Cache Buster Update**: Bumped to `v=20261127q` on `styles.css` and `app.js` in `index.html`.
-- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
-
----
-
-### [2026-11-27] Progress #134: Connect Clubhouse Areas Grid Tiles to Katalog Unit
-- **Context & Objective**: Enable direct navigation to the Unit Catalog page (`#panelUnit`) whenever any tile inside `.clubhouse-areas-grid` (Marketing Gallery, Gym & Fitness, Meeting & Lounge, Resort Pool) is clicked/opened.
-- **Key Changes Implemented**:
-  - **Click Event Wiring (`index.html`)**:
-    - Added `onclick="switchLandingTab('Unit')"` to each `.ch-area-tile` inside `.clubhouse-areas-grid`.
-    - Added accessibility attributes `role="button"`, `tabindex="0"`, and `title="Buka Katalog Unit"`.
-  - **Affordance & Pointer Styling (`styles.css`)**:
-    - Added `cursor: pointer;` to `.ch-area-tile`.
-  - **Cache Buster Update**: Bumped to `v=20261127r` on `styles.css` and `app.js` in `index.html`.
-- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
-
----
-
-### [2026-11-27] Progress #135: Restructure Mitra Hub & Subpages, Fix Surat Pill Contrast, and Complete Persona Card Highlighting
-- **Context & Objective**: 
-  1. Restructure the Mitra page into a 2-stage experience: an Information Hub (`#mitraHubView`) with 3 dedicated gateway cards leading into a customized Registration Subpage (`#mitraRegisterView`) based on the official Developer Sales OS Blueprint (`ARM-DSOS-CLK-TPTH-2026-02 v1.0`).
-  2. Fix contrast and colors on `.concept-filter-pill` matching design mockup Image 1.
-  3. Wire the 6 persona initial cards (`kartuAwal`) from Image 2 & 3 into Surat Cinta with automatic theme navigation and highlight badges.
-- **Key Changes Implemented**:
-  - **Mitra Information Hub & Dedicated Registration Flow (`index.html`, `styles.css`, `app.js`)**:
-    - Separated `#panelMitra` into `#mitraHubView` and `#mitraRegisterView`.
-    - `#mitraHubView`: Contains Kemitraan header with "Masuk" to Developer Sales OS, 4 ecosystem metric pills (3 Jalur, 90 Hari Atribusi, 2 Kantong, 1 Portal OS), 3 dedicated gateway cards (Referral, Sales, Kreator) with action buttons calling `openMitraRegisterSubpage(role)`, and Satu Kode Etik Kemitraan Terpadu.
-    - `#mitraRegisterView`: Contains sticky subpage header with `← Kembali` (`backToMitraHub()`), dynamic title, role badge (`#regPageHeaderBadge`), dynamic guidance card (`#regRoleGuidanceCard`), customized form fields, and success alert with WhatsApp link.
-    - Added helper functions `openMitraRegisterSubpage(role)`, `backToMitraHub()`, and `setupMitraRegisterView(role)` in `app.js`.
-  - **Surat Cinta Concept Filter Pill Color Fix (`styles.css`)**:
-    - Active pill (`.concept-filter-pill.is-active`): signature `#11332a` deep forest green background, `#dfb96d` gold border, `#dfb96d` gold text, and gold inset shadow.
-    - Inactive pill (`.concept-filter-pill`): `#f5f2eb` warm cream background, `#dfd7c5` border, and `#16241c` high-contrast dark forest charcoal text.
-  - **Persona Initial Cards Highlighting (`app.js`, `styles.css`)**:
-    - Updated `applySuratInitialCards(cardsArray)` to jump directly to the theme containing the persona's first recommended card.
-    - Enhanced `renderSuratTheme(idx)` to tag recommended cards with `.is-persona-highlighted` and a gold `★ Rekomendasi Persona` badge.
-  - **Cache Buster Update**: Bumped to `v=20261127s` on `styles.css` and `app.js` in `index.html`.
-- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
-

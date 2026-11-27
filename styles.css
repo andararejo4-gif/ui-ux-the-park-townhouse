@@ -1416,8 +1416,8 @@ body {
 .room-visual-frame.is-hero-tall,
 .map-visual-card.is-hero-tall {
   flex: 1;
-  min-height: 240px;
-  max-height: 365px;
+  min-height: clamp(480px, 60dvh, 620px);
+  max-height: none;
   height: auto;
 }
 
@@ -1666,8 +1666,8 @@ body {
 .map-visual-card {
   position: relative;
   width: 100%;
-  height: 330px;
-  min-height: 330px;
+  height: clamp(480px, 60dvh, 640px);
+  min-height: clamp(480px, 60dvh, 640px);
   flex-shrink: 0;
   border-radius: 20px;
   overflow: hidden;
@@ -1676,6 +1676,26 @@ body {
   box-shadow: 0 10px 28px rgba(29, 43, 35, 0.08);
   display: flex;
   flex-direction: column;
+}
+
+#secLokasiRadius .map-visual-card,
+#berandaMapVisualCard {
+  width: 100% !important;
+  min-height: clamp(480px, 60dvh, 640px) !important;
+  height: clamp(480px, 60dvh, 640px) !important;
+  max-height: none !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#secLokasiRadius .park-leaflet-map,
+#berandaLeafletMap {
+  width: 100% !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: 100% !important;
 }
 
 /* Luxury Map Filter Dropdown Bar (Radius & Fasilitas) */
@@ -16557,12 +16577,17 @@ body {
   }
 
   /* 8. Map & Radius Analyzer */
-  #secLokasiRadius .map-visual-card {
-    height: 440px;
+  #secLokasiRadius .map-visual-card,
+  #berandaMapVisualCard {
+    min-height: 580px !important;
+    height: 600px !important;
+    max-height: none !important;
   }
 
-  #secLokasiRadius .park-leaflet-map {
-    height: 440px;
+  #secLokasiRadius .park-leaflet-map,
+  #berandaLeafletMap {
+    height: 100% !important;
+    min-height: 100% !important;
   }
 
   /* 9. Landing Section Cards */

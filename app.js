@@ -5783,7 +5783,7 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
 
   const map = L.map(containerId, {
     center: SUKOHARJO_CENTER,
-    zoom: 14.2,
+    zoom: isBeranda ? 14.5 : 14.2,
     scrollWheelZoom: true,
     zoomControl: true,
     attributionControl: true
