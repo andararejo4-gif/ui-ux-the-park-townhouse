@@ -5982,3 +5982,15 @@
     - Verified consistent navbar visibility and pristine layout across all 8 rooms (Ruang 00 hingga Ruang 07).
   - **Cache Buster Update**: Updated to `v=20261127g` in `index.html`.
 - **Status**: Completed & Verified via Chrome DevTools MCP.
+
+
+---
+
+### [2026-11-27] Progress #124: Remove Close Cross (Tanda Silang) Button from Fasilitas Subpage Navbars
+- **Context & Objective**: Per user request ("hapus tanpa silangnya" with attachment `media_1795750448425_ead35e8b.png`), remove the gold 'X' cross close button (`.f-back-nav-btn`) from the Fasilitas header.
+- **Key Changes Implemented**:
+  - **Button Removal (`index.html`)**:
+    - Removed `<button type="button" class="f-back-nav-btn" ...>` from `#fasilitasDetail_clubhouse`, `#fasilitasDetail_superapp`, and `#fasilitasDetail_hospitality`.
+    - Standardized `.fasilitas-subpage-header` across all subpages to feature a clean, centered title `<h2 class="fasilitas-nav-title">Fasilitas</h2>` matching the main Fasilitas hub and other navbar headers (`Katalog Unit`, `Site Plan`).
+  - **Cache Buster Update**: Updated to `v=20261127h` in `index.html`.
+- **Status**: Completed & Verified via Chrome DevTools MCP.
