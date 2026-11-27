@@ -21653,3 +21653,939 @@ body,
   border-radius: 3px;
   margin-left: auto;
 }
+
+/* ==========================================================================
+   USER FLOW & PACKAGES SYSTEM (DIAMOND, GOLD, PLATINUM)
+   ========================================================================== */
+
+.unit-packages-hero-container {
+  padding: 12px 14px 18px;
+  background: linear-gradient(180deg, rgba(17, 51, 42, 0.06) 0%, rgba(243, 239, 230, 0.4) 100%);
+  border-bottom: 1px solid rgba(223, 185, 109, 0.25);
+  margin-bottom: 14px;
+}
+
+.packages-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.packages-mini-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #11332a;
+  background: rgba(223, 185, 109, 0.22);
+  border: 1px solid rgba(179, 146, 85, 0.4);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.packages-title {
+  font-family: var(--font-serif, "Cinzel", Georgia, serif);
+  font-size: clamp(17px, 4.5vw, 21px);
+  font-weight: 700;
+  color: #11332a;
+  margin: 0 0 4px;
+}
+
+.packages-subtitle {
+  font-size: 11.5px;
+  color: #4a5d52;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.packages-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.package-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid rgba(17, 51, 42, 0.12);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(17, 51, 42, 0.06);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  overflow: hidden;
+}
+
+.package-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(17, 51, 42, 0.12);
+  border-color: #dfb96d;
+}
+
+.package-card.is-recommended {
+  border-color: #dfb96d;
+  box-shadow: 0 6px 20px rgba(179, 146, 85, 0.18);
+  background: linear-gradient(180deg, #ffffff 0%, #faf8f5 100%);
+}
+
+.pkg-ribbon {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f0f4f1;
+  color: #2d6a4f;
+  border: 1px solid rgba(45, 106, 79, 0.25);
+  text-transform: uppercase;
+}
+
+.pkg-ribbon.recommended-ribbon {
+  background: linear-gradient(135deg, #dfb96d 0%, #b39255 100%);
+  color: #0c1a14;
+  border: none;
+  font-weight: 900;
+}
+
+.pkg-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pkg-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pkg-icon-wrap.diamond-icon {
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
+  color: #dfb96d;
+}
+
+.pkg-icon-wrap.gold-icon {
+  background: linear-gradient(135deg, #b39255 0%, #dfb96d 100%);
+  color: #0f261e;
+}
+
+.pkg-icon-wrap.platinum-icon {
+  background: linear-gradient(135deg, #2b3a33 0%, #4a5d52 100%);
+  color: #e5d3af;
+}
+
+.pkg-header-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.pkg-cluster-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8b6e36;
+  text-transform: uppercase;
+}
+
+.pkg-name {
+  font-family: var(--font-serif, "Cinzel", Georgia, serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: #11332a;
+  margin: 1px 0;
+}
+
+.pkg-type-label {
+  font-size: 11px;
+  color: #556b5f;
+}
+
+.pkg-pricing {
+  background: #f7faf8;
+  border: 1px solid rgba(17, 51, 42, 0.08);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.pkg-price-label {
+  display: block;
+  font-size: 10px;
+  color: #6c8074;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pkg-price-val {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: #11332a;
+  margin: 2px 0 1px;
+}
+
+.pkg-cicilan-val {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #2d6a4f;
+}
+
+.pkg-specs-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.pkg-spec-pill {
+  background: #f2f6f4;
+  border-radius: 8px;
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.pkg-spec-pill strong {
+  display: block;
+  font-size: 11px;
+  color: #11332a;
+  font-weight: 700;
+}
+
+.pkg-spec-pill span {
+  display: block;
+  font-size: 9.5px;
+  color: #6a7e72;
+}
+
+.pkg-facilities-box {
+  margin-bottom: 14px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(17, 51, 42, 0.12);
+}
+
+.pkg-fac-title {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #11332a;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pkg-fac-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pkg-fac-list li {
+  font-size: 11px;
+  color: #3b4d43;
+  line-height: 1.35;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.pkg-fac-list li::before {
+  content: '✓';
+  color: #2d6a4f;
+  font-weight: 900;
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.btn-pkg-action {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 8px;
+}
+
+.packages-divider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pdr-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(17, 51, 42, 0.15);
+}
+
+.btn-toggle-raw-inventory {
+  background: #ffffff;
+  border: 1px solid rgba(17, 51, 42, 0.2);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #11332a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   SITEPLAN PACKAGE BANNER & HOUSE VISUAL INSPECTOR
+   ========================================================================== */
+
+.siteplan-package-banner {
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 0 14px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 10px rgba(17, 51, 42, 0.18);
+}
+
+.spb-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.spb-tag {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #dfb96d;
+  text-transform: uppercase;
+}
+
+.spb-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.spb-change-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(223, 185, 109, 0.4);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+/* House Visual on Lot Click in Siteplan Inspector */
+.kavling-house-visual-box {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  background: #11221b;
+  border: 1px solid rgba(223, 185, 109, 0.3);
+}
+
+.kavling-house-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kavling-house-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 25, 20, 0.9) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kavling-house-model-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.kavling-house-cluster-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #dfb96d;
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   DRAG AND DROP ROOM CUSTOMIZER STUDIO
+   ========================================================================== */
+
+.denah-mode-tabs {
+  display: flex;
+  background: #e9efe9;
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 14px;
+}
+
+.denah-mode-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #52665a;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 40px;
+}
+
+.denah-mode-btn.is-active {
+  background: #ffffff;
+  color: #11332a;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Fixed Land Boundary Canvas */
+.custom-land-canvas-container {
+  position: relative;
+  background: #fafaf7;
+  border: 2px dashed #b39255;
+  border-radius: 12px;
+  padding: 14px 10px 18px;
+  margin-bottom: 14px;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.04);
+}
+
+.land-boundary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(179, 146, 85, 0.25);
+}
+
+.land-boundary-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #b39255;
+  text-transform: uppercase;
+}
+
+.land-boundary-lock {
+  font-size: 10px;
+  font-weight: 600;
+  color: #6a7c71;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.custom-land-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  background-color: #ffffff;
+  background-image: 
+    linear-gradient(rgba(45, 106, 79, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 106, 79, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 2px solid #2d6a4f;
+  border-radius: 8px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.canvas-dimension-tag {
+  position: absolute;
+  font-size: 9px;
+  font-weight: 700;
+  color: #2d6a4f;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(45, 106, 79, 0.2);
+  z-index: 10;
+}
+
+.canvas-dimension-tag.top {
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.canvas-dimension-tag.left {
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+}
+
+.canvas-road-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: #e2e8e4;
+  border-top: 1px dashed #7a9485;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #496355;
+  letter-spacing: 0.06em;
+  z-index: 5;
+}
+
+/* Placed Room Card on Canvas */
+.canvas-room-item {
+  position: absolute;
+  background: #ffffff;
+  border: 1.5px solid #2d6a4f;
+  border-radius: 6px;
+  padding: 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  z-index: 20;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.canvas-room-item:active {
+  cursor: grabbing;
+}
+
+.canvas-room-item.is-selected {
+  border-color: #dfb96d;
+  box-shadow: 0 0 0 2px #dfb96d, 0 6px 14px rgba(0, 0, 0, 0.15);
+  z-index: 30;
+}
+
+.cri-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.cri-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #11332a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cri-dim-badge {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #2d6a4f;
+  background: #eaf3ed;
+  padding: 1px 4px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.cri-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #3f6e56;
+  opacity: 0.85;
+}
+
+.cri-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cri-area-tag {
+  font-size: 9px;
+  font-weight: 700;
+  color: #556b5f;
+}
+
+.cri-del-btn {
+  background: transparent;
+  border: none;
+  color: #b91c1c;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Palette of Draggable Room Assets */
+.room-palette-section {
+  margin-top: 14px;
+  background: #f8faf8;
+  border: 1px solid rgba(17, 51, 42, 0.1);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.palette-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.palette-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #11332a;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.palette-hint {
+  font-size: 10px;
+  color: #6a7c71;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.palette-room-card {
+  background: #ffffff;
+  border: 1px solid rgba(45, 106, 79, 0.2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 44px;
+}
+
+.palette-room-card:hover {
+  border-color: #2d6a4f;
+  background: #f3f8f5;
+  transform: translateY(-1px);
+}
+
+.prc-icon-wrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #eaf3ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2d6a4f;
+  flex-shrink: 0;
+}
+
+.prc-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.prc-name {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #11332a;
+  line-height: 1.2;
+}
+
+.prc-default-dim {
+  font-size: 9px;
+  color: #6a7c71;
+}
+
+/* Room Inspector & Resize Controls */
+.room-inspector-box {
+  background: #ffffff;
+  border: 1.5px solid #dfb96d;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.rib-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.rib-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: #11332a;
+  text-transform: uppercase;
+}
+
+.rib-rename-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rib-rename-input {
+  flex: 1;
+  background: #f7faf8;
+  border: 1px solid rgba(17, 51, 42, 0.2);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #11332a;
+  min-height: 38px;
+}
+
+.rib-rename-input:focus {
+  border-color: #2d6a4f;
+  outline: none;
+  background: #ffffff;
+}
+
+.rib-steppers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.rib-stepper-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rib-stepper-label {
+  font-size: 10px;
+  color: #556b5f;
+  font-weight: 600;
+}
+
+.rib-stepper-ctrls {
+  display: flex;
+  align-items: center;
+  background: #f2f6f4;
+  border-radius: 6px;
+  border: 1px solid rgba(17, 51, 42, 0.15);
+  overflow: hidden;
+}
+
+.rib-step-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 700;
+  color: #11332a;
+  cursor: pointer;
+}
+
+.rib-step-btn:hover {
+  background: #e2ede6;
+}
+
+.rib-step-val {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #11332a;
+}
+
+.rib-suggestions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.rib-sug-pill {
+  font-size: 9.5px;
+  color: #2d6a4f;
+  background: #eaf3ed;
+  border: 1px solid rgba(45, 106, 79, 0.2);
+  border-radius: 4px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+
+.rib-sug-pill:hover {
+  background: #d8ebd0;
+}
+
+/* Total Stats & Action Row */
+.custom-denah-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #11332a;
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-top: 14px;
+}
+
+.cdsb-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.cdsb-lbl {
+  font-size: 9.5px;
+  color: #a3b899;
+  text-transform: uppercase;
+}
+
+.cdsb-val {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #dfb96d;
+}
+
+.btn-save-custom-layout {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   LEAFLET MAP CONTROLS & ALL CLUSTERS MARKERS
+   ========================================================================== */
+
+.detail-map-filter-controls-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.dmf-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dmf-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #11332a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dmf-select {
+  width: 100%;
+  height: 38px;
+  background: #ffffff;
+  border: 1.5px solid rgba(17, 51, 42, 0.2);
+  border-radius: 6px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #11332a;
+  outline: none;
+  cursor: pointer;
+}
+
+.dmf-select:focus {
+  border-color: #2d6a4f;
+  box-shadow: 0 0 0 2px rgba(45, 106, 79, 0.15);
+}
+
+/* Cluster Pin on Leaflet Map */
+.cluster-map-pin {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid #dfb96d;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+
+.cluster-map-pin:hover {
+  transform: scale(1.06);
+}
+
+.cmp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #dfb96d;
+}
+
+.cmp-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cmp-tier {
+  font-size: 9px;
+  font-weight: 800;
+  color: #dfb96d;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1px 5px;
+  border-radius: 4px;
+}

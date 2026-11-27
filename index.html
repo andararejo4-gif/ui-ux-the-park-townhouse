@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261127d" />
+  <link rel="stylesheet" href="styles.css?v=20261127e" />
 </head>
 
 <body>
@@ -2718,6 +2718,152 @@
                 <h2 class="unit-nav-title">Katalog Unit</h2>
               </div>
 
+              <!-- ============================================================
+                   3 PILIHAN KATEGORI PAKET HUNIAN (DIAMOND, GOLD, PLATINUM)
+                   ============================================================ -->
+              <div class="unit-packages-hero-container" id="unitPackagesHeroContainer">
+                <div class="packages-header">
+                  <span class="packages-mini-badge">PILIHAN KATEGORI PAKET HUNIAN</span>
+                  <h3 class="packages-title">Pilih Paket Hunian The Park</h3>
+                  <p class="packages-subtitle">Pilih paket hunian impian Anda sesuai kebutuhan keluarga. Setiap paket menghadirkan standar kemewahan Japandi, fasilitas terlengkap, dan legalitas SHM murni.</p>
+                </div>
+
+                <div class="packages-cards-grid">
+                  <!-- 1. DIAMOND -->
+                  <div class="package-card package-diamond" onclick="selectPackageAndGoToSiteplan('diamond')">
+                    <div class="pkg-ribbon">VIP PRESTISIUS</div>
+                    <div class="pkg-top">
+                      <div class="pkg-icon-wrap diamond-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M6 3h12l4 7-10 11L2 10l4-7z"/>
+                          <path d="M2 10h20"/>
+                          <path d="M12 21L8 10l4-7 4 7-4 11z"/>
+                        </svg>
+                      </div>
+                      <div class="pkg-header-info">
+                        <span class="pkg-cluster-badge">KLASTER OSAKA</span>
+                        <h4 class="pkg-name">Paket Diamond</h4>
+                        <span class="pkg-type-label">Tipe 110 · 2 Lantai Prestisius</span>
+                      </div>
+                    </div>
+                    <div class="pkg-pricing">
+                      <span class="pkg-price-label">Kisaran Harga Paket:</span>
+                      <strong class="pkg-price-val">Rp 895 Jt – Rp 1,15 M</strong>
+                      <span class="pkg-cicilan-val">Cicilan KPR mulai Rp 6,2 Jt/bln</span>
+                    </div>
+                    <div class="pkg-specs-row">
+                      <div class="pkg-spec-pill"><strong>LB 110 m²</strong><span>Bangunan</span></div>
+                      <div class="pkg-spec-pill"><strong>LT 90–125 m²</strong><span>Kavling</span></div>
+                      <div class="pkg-spec-pill"><strong>4 KT · 3 KM</strong><span>Kamar</span></div>
+                    </div>
+                    <div class="pkg-facilities-box">
+                      <span class="pkg-fac-title">Fasilitas Paket Diamond:</span>
+                      <ul class="pkg-fac-list">
+                        <li>Double Carport Kanopi Mewah (Kapasitas 2 Mobil)</li>
+                        <li>Posisi Prime di Boulevard Utama Kawasan (Row Jalan 10 Meter)</li>
+                        <li>Grand Master Suite + Ruang Wardrobe Privat</li>
+                        <li>Smart Home Suite Penuh & Akses VIP Clubhouse & Pool</li>
+                        <li>Sanitasi Hotel Bintang 5 & Jaminan BAST 100 Hari</li>
+                      </ul>
+                    </div>
+                    <button type="button" class="btn-primary-forest btn-pkg-action" onclick="event.stopPropagation(); selectPackageAndGoToSiteplan('diamond');">
+                      <span>Pilih Paket Diamond &amp; Buka Site Plan →</span>
+                    </button>
+                  </div>
+
+                  <!-- 2. GOLD (PALING DIMINATI) -->
+                  <div class="package-card package-gold is-recommended" onclick="selectPackageAndGoToSiteplan('gold')">
+                    <div class="pkg-ribbon recommended-ribbon">PALING DIMINATI</div>
+                    <div class="pkg-top">
+                      <div class="pkg-icon-wrap gold-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+                          <circle cx="12" cy="8" r="6"/>
+                          <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                        </svg>
+                      </div>
+                      <div class="pkg-header-info">
+                        <span class="pkg-cluster-badge">KLASTER NAGOYA</span>
+                        <h4 class="pkg-name">Paket Gold</h4>
+                        <span class="pkg-type-label">Tipe 60 / 75 · 2 Lantai Japandi</span>
+                      </div>
+                    </div>
+                    <div class="pkg-pricing">
+                      <span class="pkg-price-label">Kisaran Harga Paket:</span>
+                      <strong class="pkg-price-val">Rp 650 Jt – Rp 796 Jt</strong>
+                      <span class="pkg-cicilan-val">Cicilan KPR mulai Rp 4,5 Jt/bln</span>
+                    </div>
+                    <div class="pkg-specs-row">
+                      <div class="pkg-spec-pill"><strong>LB 60–75 m²</strong><span>Bangunan</span></div>
+                      <div class="pkg-spec-pill"><strong>LT 60–88 m²</strong><span>Kavling</span></div>
+                      <div class="pkg-spec-pill"><strong>3 KT · 2 KM</strong><span>Kamar</span></div>
+                    </div>
+                    <div class="pkg-facilities-box">
+                      <span class="pkg-fac-title">Fasilitas Paket Gold:</span>
+                      <ul class="pkg-fac-list">
+                        <li>Akses Jalan Kaki 30 Detik ke Clubhouse & Infinity Resort Pool</li>
+                        <li>Sirkulasi Udara Alami (Cross Ventilation) & Hemat Energi</li>
+                        <li>Carport Berkanopi + Taman Tropis Asri Depan Rumah</li>
+                        <li>Smart Door Lock Digital + Keamanan One-Gate System 24 Jam</li>
+                        <li>Jalan Lingkungan Paving Datar Row 7–8 Meter Ramah Anak</li>
+                      </ul>
+                    </div>
+                    <button type="button" class="btn-primary-forest btn-pkg-action" onclick="event.stopPropagation(); selectPackageAndGoToSiteplan('gold');">
+                      <span>Pilih Paket Gold &amp; Buka Site Plan →</span>
+                    </button>
+                  </div>
+
+                  <!-- 3. PLATINUM -->
+                  <div class="package-card package-platinum" onclick="selectPackageAndGoToSiteplan('platinum')">
+                    <div class="pkg-ribbon">MODERN & STRATEGIS</div>
+                    <div class="pkg-top">
+                      <div class="pkg-icon-wrap platinum-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                      </div>
+                      <div class="pkg-header-info">
+                        <span class="pkg-cluster-badge">KLASTER TOKYO</span>
+                        <h4 class="pkg-name">Paket Platinum</h4>
+                        <span class="pkg-type-label">Tipe 80 · 2 Lantai Modern Enclave</span>
+                      </div>
+                    </div>
+                    <div class="pkg-pricing">
+                      <span class="pkg-price-label">Kisaran Harga Paket:</span>
+                      <strong class="pkg-price-val">Rp 780 Jt – Rp 895 Jt</strong>
+                      <span class="pkg-cicilan-val">Cicilan KPR mulai Rp 5,4 Jt/bln</span>
+                    </div>
+                    <div class="pkg-specs-row">
+                      <div class="pkg-spec-pill"><strong>LB 80–90 m²</strong><span>Bangunan</span></div>
+                      <div class="pkg-spec-pill"><strong>LT 80–99 m²</strong><span>Kavling</span></div>
+                      <div class="pkg-spec-pill"><strong>3–4 KT · 2–3 KM</strong><span>Kamar</span></div>
+                    </div>
+                    <div class="pkg-facilities-box">
+                      <span class="pkg-fac-title">Fasilitas Paket Platinum:</span>
+                      <ul class="pkg-fac-list">
+                        <li>Akses Arteri Cepat Menuju Koridor Jl. Jenderal Sudirman Solo Baru</li>
+                        <li>Balkon Sudut Lantai 2 dengan Pemandangan Tropis</li>
+                        <li>Carport Leluasa 2 Mobil + Pintu Gerbang Privat</li>
+                        <li>Integrasi Super App Hunian & CCTV Keamanan Personal</li>
+                        <li>Enclave Eksklusif Sangat Privat (Hanya 7 Unit)</li>
+                      </ul>
+                    </div>
+                    <button type="button" class="btn-primary-forest btn-pkg-action" onclick="event.stopPropagation(); selectPackageAndGoToSiteplan('platinum');">
+                      <span>Pilih Paket Platinum &amp; Buka Site Plan →</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Toggle Divider to Raw Catalog Inventory -->
+                <div class="packages-divider-row">
+                  <span class="pdr-line"></span>
+                  <button type="button" class="btn-toggle-raw-inventory" onclick="toggleRawInventoryVisibility()">
+                    <span id="rawInvToggleText">Lihat Semua 30 Kavling &amp; Filter Detail</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                  </button>
+                  <span class="pdr-line"></span>
+                </div>
+              </div>
+
               <!-- Segmented Capsule Pills (Detached Below Navbar) -->
               <div class="unit-cluster-bar-wrap">
                 <div class="fasilitas-subpage-pills" id="unitClusterTabs">
@@ -3096,6 +3242,13 @@
                 <!-- ============================================================
                      1. ISI DARI SURAT CINTA TERKAIT UNIT TERSEBUT
                      ============================================================ -->
+                                <!-- ============================================================
+                     0. TATA RUANG & KUSTOMISASI DENAH UNIT (DRAG & DROP STUDIO)
+                     ============================================================ -->
+                <div class="unit-detail-section-card" id="detailCustomDenahSec">
+                  <!-- Populated via renderUnitDetailFloorplanAndCustomizer(unit) -->
+                </div>
+
                 <div class="unit-detail-section-card" id="detailSuratCintaSec">
                   <!-- Populated via renderUnitDetailFullExtensions() -->
                 </div>
@@ -3549,6 +3702,16 @@
             </div>
 
             <div class="siteplan-page-container" id="siteplanPageContainer">
+              <!-- Active Package Filter Banner -->
+              <div class="siteplan-package-banner" id="siteplanPackageBanner" style="display: none;">
+                <div class="spb-left">
+                  <span class="spb-tag" id="spbTag">PAKET TERPILIH</span>
+                  <strong class="spb-title" id="spbTitle">Paket Gold · Klaster Nagoya</strong>
+                </div>
+                <button type="button" class="spb-change-btn" onclick="switchLandingTab('Unit')">
+                  <span>Ganti Paket</span>
+                </button>
+              </div>
               <!-- Segmented Slide Bar (Detached Below Navbar) -->
               <div class="siteplan-cluster-bar-wrap">
                 <div class="fasilitas-subpage-pills" id="siteplanClusterTabs">
@@ -3608,7 +3771,16 @@
 
                 <!-- Selected Lot Inspector Card -->
                 <div class="kavling-detail-card clean-frosted-card" id="pageLotInspector" style="margin-top: 14px;">
-                  <div class="kavling-detail-header">
+                  <!-- House Visual Representation on Lot Click -->
+                  <div class="kavling-house-visual-box" id="pageInspHouseVisualBox">
+                    <img src="assets/drive/house.jpeg" alt="Tampak Rumah Kavling" class="kavling-house-img" id="pageInspHouseImg">
+                    <div class="kavling-house-overlay">
+                      <span class="kavling-house-model-tag" id="pageInspHouseTag">Nagoya Gold · Tipe 75</span>
+                      <span class="kavling-house-cluster-tag" id="pageInspHouseCluster">Klaster Nagoya</span>
+                    </div>
+                  </div>
+
+                  <div class="kavling-detail-header" style="margin-top: 10px;">
                     <div>
                       <span class="kavling-label">KAVLING TERPILIH</span>
                       <h4 class="kavling-id-title" id="pageInspLotTag">Kavling A.01</h4>
@@ -3635,8 +3807,9 @@
                     </div>
                   </div>
 
-                  <button type="button" class="btn-order-kavling-champagne" onclick="orderInspectedLot()">
-                    <span>Pesan Kavling Ini</span>
+                  <!-- Save Lot & Proceed to Detail Unit Button -->
+                  <button type="button" class="btn-primary-forest btn-save-lot-action" id="btnSaveLotAndGoToDetail" onclick="saveLotAndGoToDetail()" style="width: 100%; min-height: 44px; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span>Simpan &amp; Lanjut ke Detail Unit →</span>
                   </button>
                 </div>
 
@@ -6487,7 +6660,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261127d"></script>
+  <script src="app.js?v=20261127e"></script>
 </body>
 
 </html>

@@ -5936,3 +5936,28 @@
     - Added back button in `#roomBarPane1` to return to Room 00.
     - Updated step-dot progression indicator to support dot 0.
 - **Status**: Completed & Verified via Chrome DevTools MCP.
+
+---
+
+### [2026-11-27] Progress #122: Complete Integrated User Flow: Package Tier Selection -> Site Plan with House Visuals -> Detail Unit Drag-and-Drop Room Customizer & All-Clusters Leaflet Map
+- **Context & Objective**: Per user request, build an end-to-end user flow:
+  1. **Katalog Unit**: User is presented with 3 package choices (Diamond, Gold, Platinum) with complete details: price range, facilities, and building/lot area.
+  2. **Site Plan**: Selecting a package navigates to Site Plan filtered to that package. Clicking lots reveals house visual rendering and a button to save and proceed to Detail Unit.
+  3. **Detail Unit & Drag-and-Drop Room Customizer**: User can view default floor plans or customize rooms using an interactive Drag-and-Drop Studio inside a fixed land boundary (lot size cannot be altered), with room resizing, inline renaming, and saving.
+  4. **Leaflet Radius Map with All Clusters & Filters**: Enhanced Leaflet map in Detail Unit displaying pin markers for all clusters (Nagoya, Tokyo, Osaka) with Radius and Facility dropdown filters. Clicking any cluster pin navigates back to the Package Selection screen.
+- **Key Changes Implemented**:
+  - **3 Package Tier System (`index.html`, `styles.css`, `app.js`)**:
+    - Created `#unitPackagesHeroContainer` on `#panelUnit` with 3 bespoke cards: Diamond (Osaka · LB 110 m² · Rp 895 Jt–1,15 M), Gold (Nagoya · LB 60–75 m² · Rp 650–796 Jt), Platinum (Tokyo · LB 80–90 m² · Rp 780–895 Jt).
+    - Implemented `selectPackageAndGoToSiteplan(pkgKey)` directing user to `#panelSitePlan` with active banner `#siteplanPackageBanner`.
+  - **Site Plan House Visuals & Save Flow (`index.html`, `styles.css`, `app.js`)**:
+    - Enhanced `#pageLotInspector` with `#pageInspHouseVisualBox` rendering matching house exterior render on lot click.
+    - Added `#btnSaveLotAndGoToDetail` with `saveLotAndGoToDetail()` navigating directly to `#unitDetailView`.
+  - **Interactive Drag-and-Drop Room Customizer (`index.html`, `styles.css`, `app.js`)**:
+    - Implemented `#detailCustomDenahSec` in `#unitDetailView` supporting default 2D architectural blueprint view and interactive Drag-and-Drop Studio.
+    - Implemented fixed land canvas (`.custom-land-canvas`) bounding rooms strictly within lot perimeter (`LT 63/80/110 m²`), room assets palette (Master Bed, Kid Bed, Living, Kitchen, Bath, Carport, Zen Garden, Studio Office), room resizing steppers (`stepRoomDimension`), inline renaming (`updateRoomName`, `setRoomQuickName`), and local storage persistence (`saveCustomRoomLayout`).
+  - **Enhanced Leaflet Map with All Clusters & Dual Dropdown Filters (`app.js`, `styles.css`)**:
+    - Added cluster markers for Nagoya (Gold), Tokyo (Platinum), and Osaka (Diamond) on `#detailUnitLeafletMap`.
+    - Added Radius filter dropdown (`detailMapRadiusSelect`) and Facility filter dropdown (`detailMapFacilitySelect`) with live dynamic marker filtering (`applyDetailMapFilters()`).
+    - Implemented `selectClusterFromMapAndGoToPackages(clusterKey)` returning user to the Package Selection screen on `panelUnit`.
+- **Status**: Completed & Verified via Chrome DevTools MCP.
+

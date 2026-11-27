@@ -1,4 +1,11 @@
 
+let currentSelectedPackage = 'gold';
+let activeCustomRoomsList = [];
+let selectedCustomRoomId = null;
+let currentDetailMapRadiusFilter = 'all';
+let currentDetailMapFacilityFilter = 'all';
+
+
 /* --------------------------------------------------------------------------
    BOTTOM BAR VISIBILITY CONTROLLER (DISPLAY ONLY AFTER SAVING CONFIG)
    -------------------------------------------------------------------------- */
@@ -6718,6 +6725,43 @@ function initDetailUnitLeafletMap(unit) {
     </div>
   `);
 
+  // Add All 3 Cluster Markers (Nagoya, Tokyo, Osaka)
+  const allClusters = [
+    { key: 'nagoya', name: 'Nagoya Townhouse', tier: 'Paket Gold', coords: [-7.6738726546957565, 110.84397833605674] },
+    { key: 'tokyo', name: 'Tokyo Enclave', tier: 'Paket Platinum', coords: [-7.670599344181913, 110.83923919943206] },
+    { key: 'osaka', name: 'Osaka Boulevard', tier: 'Paket Diamond', coords: [-7.670296745443235, 110.83933117795694] }
+  ];
+
+  allClusters.forEach(c => {
+    const isCurrent = (c.key === unit.cluster);
+    const cPinIcon = L.divIcon({
+      className: '',
+      html: `
+        <div class="cluster-map-pin" title="Klik untuk lihat paket ${c.tier}">
+          <span class="cmp-dot"></span>
+          <span class="cmp-name">${c.name}</span>
+          <span class="cmp-tier">${c.tier}</span>
+        </div>
+      `,
+      iconSize: [140, 28],
+      iconAnchor: [70, 14]
+    });
+
+    const cMarker = L.marker(c.coords, { icon: cPinIcon, zIndexOffset: 2500 }).addTo(map);
+    cMarker.bindPopup(`
+      <div style="padding:6px 8px; font-family:sans-serif; text-align:center;">
+        <strong style="color:#11332a; font-size:12px; display:block;">Klaster ${c.name}</strong>
+        <span style="font-size:10px; color:#b39255; font-weight:700; display:block; margin:2px 0 6px;">${c.tier}</span>
+        <button type="button" class="btn-primary-forest" onclick="selectClusterFromMapAndGoToPackages('${c.key}')" style="padding:4px 10px; font-size:10.5px; border-radius:4px; cursor:pointer;">
+          Lihat Pilihan Paket →
+        </button>
+      </div>
+    `);
+    cMarker.on('click', () => {
+      // Optional direct click navigation
+    });
+  });
+
   // Nearest Target Facility Marker & Connecting Polyline Beam
   const nearestTargetCoords = (unit.cluster === 'nagoya')
     ? [-7.6738, 110.8436] // Clubhouse
@@ -6751,6 +6795,7 @@ function initDetailUnitLeafletMap(unit) {
     });
 
     const marker = L.marker(poi.coords, { icon: poiIcon, zIndexOffset: isNearest ? 1500 : 500 }).addTo(map);
+    detailUnitPoiMarkers.push({ poi: poi, marker: marker });
     marker.bindPopup(`
       <div class="unit-poi-detail-popup">
         <div class="updp-header">
@@ -6940,6 +6985,7 @@ function getUnitNearbyRadiusData(unit) {
 }
 
 function renderUnitDetailFullExtensions(unit) {
+  renderUnitDetailFloorplanAndCustomizer(unit);
   // 1. Surat Cinta Unit Excerpt
   const scData = getSuratCintaExcerptForUnit(unit);
   const scContainer = document.getElementById('detailSuratCintaSec');
@@ -7121,6 +7167,31 @@ function renderUnitDetailFullExtensions(unit) {
           <div class="udm-title-block">
             <span class="udm-badge">PETA RADIUS INTERAKTIF LEAFLET</span>
             <span class="udm-subtitle">Circle 1 (1 km) · Circle 2 (2.5 km) · Circle 3 (4.5 km)</span>
+          </div>
+        </div>
+
+        <!-- Dropdown Filter Controls Bar -->
+        <div class="detail-map-filter-controls-wrap">
+          <div class="dmf-group">
+            <label class="dmf-label" for="detailMapRadiusSelect">Filter Radius:</label>
+            <select class="dmf-select" id="detailMapRadiusSelect" onchange="applyDetailMapFilters()">
+              <option value="all">Semua Radius Jarak</option>
+              <option value="1">Circle 1 (≤ 1.0 km · Inti)</option>
+              <option value="2">Circle 2 (≤ 2.5 km · Urban)</option>
+              <option value="3">Circle 3 (≤ 4.5 km · Regional)</option>
+            </select>
+          </div>
+          <div class="dmf-group">
+            <label class="dmf-label" for="detailMapFacilitySelect">Filter Fasilitas:</label>
+            <select class="dmf-select" id="detailMapFacilitySelect" onchange="applyDetailMapFilters()">
+              <option value="all">Semua Fasilitas</option>
+              <option value="internal">Clubhouse & Internal</option>
+              <option value="edukasi">Pendidikan & Sekolah</option>
+              <option value="kesehatan">Kesehatan & RSUD</option>
+              <option value="belanja">Belanja & Koridor Kota</option>
+              <option value="transportasi">Transportasi & Akses</option>
+              <option value="olahraga">Olahraga & Rekreasi</option>
+            </select>
           </div>
         </div>
 
@@ -8233,6 +8304,19 @@ function selectBerandaLot(lotId, clusterKey) {
     if (el) el.textContent = lot.type;
   });
 
+  // Update House Visual in Inspector
+  const houseImgs = {
+    nagoya: 'assets/drive/house.jpeg',
+    tokyo: 'assets/drive/housee.jpeg',
+    osaka: 'assets/drive/dalam-9.png'
+  };
+  const houseImgEl = document.getElementById('pageInspHouseImg');
+  const houseTagEl = document.getElementById('pageInspHouseTag');
+  const houseClusterEl = document.getElementById('pageInspHouseCluster');
+  if (houseImgEl) houseImgEl.src = houseImgs[cluster] || houseImgs.nagoya;
+  if (houseTagEl) houseTagEl.textContent = lot.type;
+  if (houseClusterEl) houseClusterEl.textContent = `Klaster ${cluster.toUpperCase()}`;
+
   ['inspLotPrice', 'pageInspLotPrice'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.textContent = lot.price;
@@ -8766,3 +8850,650 @@ window.stepDetailGallery = stepDetailGallery;
 window.setDetailGalleryIndex = setDetailGalleryIndex;
 window.initDetailGallerySwipe = initDetailGallerySwipe;
 
+
+
+/* ==========================================================================
+   USER FLOW: 3 PACKAGE CHOICES & SITEPLAN ORCHESTRATION
+   ========================================================================== */
+
+function selectPackageAndGoToSiteplan(pkgKey) {
+  currentSelectedPackage = pkgKey || 'gold';
+  
+  const clusterMap = {
+    gold: 'nagoya',
+    platinum: 'tokyo',
+    diamond: 'osaka'
+  };
+  
+  const cluster = clusterMap[pkgKey] || 'nagoya';
+  
+  // 1. Switch to Site Plan Tab
+  switchLandingTab('SitePlan');
+  switchLandingSiteplan(cluster);
+  
+  // 2. Update Site Plan Package Banner
+  const banner = document.getElementById('siteplanPackageBanner');
+  const tagEl = document.getElementById('spbTag');
+  const titleEl = document.getElementById('spbTitle');
+  
+  if (banner) {
+    banner.style.display = 'flex';
+  }
+  if (tagEl) {
+    tagEl.textContent = `PAKET ${pkgKey.toUpperCase()}`;
+  }
+  if (titleEl) {
+    const pkgTitles = {
+      gold: 'Paket Gold · Klaster Nagoya (Tipe 60 / 75)',
+      platinum: 'Paket Platinum · Klaster Tokyo (Tipe 80)',
+      diamond: 'Paket Diamond · Klaster Osaka (Tipe 110)'
+    };
+    titleEl.textContent = pkgTitles[pkgKey] || `Paket ${pkgKey.toUpperCase()}`;
+  }
+  
+  // 3. Toast confirmation
+  const toast = document.getElementById('appToast');
+  if (toast) {
+    toast.textContent = `Paket ${pkgKey.toUpperCase()} dipilih! Menampilkan kavling Klaster ${cluster.toUpperCase()}`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 2400);
+  }
+}
+
+function toggleRawInventoryVisibility() {
+  const filterCard = document.getElementById('unitFilterCard');
+  const clusterTabs = document.getElementById('unitClusterTabs');
+  const rawToggleText = document.getElementById('rawInvToggleText');
+  
+  if (!filterCard) return;
+  
+  const isHidden = window.getComputedStyle(filterCard).display === 'none';
+  if (isHidden) {
+    filterCard.style.display = 'block';
+    if (clusterTabs && clusterTabs.parentElement) clusterTabs.parentElement.style.display = 'block';
+    if (rawToggleText) rawToggleText.textContent = 'Sembunyikan Katalog Lengkap';
+    filterCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    filterCard.style.display = 'none';
+    if (rawToggleText) rawToggleText.textContent = 'Lihat Semua 30 Kavling & Filter Detail';
+  }
+}
+
+function saveLotAndGoToDetail() {
+  saveSiteplanChoice();
+  const cluster = currentBerandaLotCluster || 'nagoya';
+  const lotId = inspectedLotNumber || selectedLotId || (SITEPLAN_DATA[cluster]?.lots[0]?.id) || 'A.01';
+  
+  const toast = document.getElementById('appToast');
+  if (toast) {
+    toast.textContent = `Kavling ${lotId} tersimpan! Menuju detail model unit...`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 2000);
+  }
+  
+  setTimeout(() => {
+    openUnitDetail(cluster, lotId);
+  }, 300);
+}
+
+
+/* ==========================================================================
+   INTERACTIVE ROOM CUSTOMIZER STUDIO (DRAG & DROP, RESIZE, RENAME)
+   ========================================================================== */
+
+let isCustomDenahStudioActive = false;
+
+const ROOM_CATALOG_PALETTE = [
+  { type: 'master_bed', name: 'Kamar Tidur Utama', w: 4.0, l: 3.5, icon: 'bed', color: '#2d6a4f', bg: '#f2f8f5' },
+  { type: 'kid_bed', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, icon: 'bed', color: '#2b5f75', bg: '#f0f6f8' },
+  { type: 'living', name: 'Ruang Keluarga & Tamu', w: 4.5, l: 3.5, icon: 'sofa', color: '#7a5a22', bg: '#fcf8f2' },
+  { type: 'kitchen', name: 'Dapur & Ruang Makan', w: 3.5, l: 3.0, icon: 'kitchen', color: '#556b2f', bg: '#f6f9f2' },
+  { type: 'bathroom', name: 'Kamar Mandi Utama', w: 2.5, l: 2.0, icon: 'bath', color: '#206371', bg: '#f0f8fa' },
+  { type: 'powder_room', name: 'Kamar Mandi Tamu', w: 2.0, l: 1.5, icon: 'bath', color: '#4a6b5d', bg: '#f2f6f4' },
+  { type: 'carport', name: 'Carport Teduh', w: 5.0, l: 3.0, icon: 'car', color: '#3d4f45', bg: '#f2f4f3' },
+  { type: 'garden', name: 'Taman Zen Belakang', w: 3.0, l: 2.5, icon: 'tree', color: '#2e7d32', bg: '#f1f8f3' },
+  { type: 'office', name: 'Ruang Kerja / Studio', w: 3.0, l: 2.5, icon: 'desk', color: '#4a4063', bg: '#f5f3f9' }
+];
+
+function getRoomSvgIcon(iconType) {
+  if (iconType === 'bed') {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>`;
+  } else if (iconType === 'sofa') {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0zM4 18v2M20 18v2"/></svg>`;
+  } else if (iconType === 'kitchen') {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/></svg>`;
+  } else if (iconType === 'bath') {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM6 12V5a2 2 0 0 1 2-2h1M4 21l1-2M20 21l-1-2"/></svg>`;
+  } else if (iconType === 'car') {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="m5 11 2-5h10l2 5"/><circle cx="7.5" cy="15.5" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/></svg>`;
+  } else if (iconType === 'tree') {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7M8 17l4-4 4 4"/></svg>`;
+  } else {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>`;
+  }
+}
+
+function initDefaultRoomsForUnit(unit) {
+  const cluster = (unit && unit.cluster) || 'nagoya';
+  if (cluster === 'osaka') {
+    activeCustomRoomsList = [
+      { id: 'r1', name: 'Grand Master Bedroom Suite', w: 4.5, l: 4.0, x: 20, y: 20, type: 'master_bed', color: '#2d6a4f' },
+      { id: 'r2', name: 'Kamar Tidur Anak 1', w: 3.5, l: 3.0, x: 190, y: 20, type: 'kid_bed', color: '#2b5f75' },
+      { id: 'r3', name: 'Ruang Tamu & Keluarga Luas', w: 5.0, l: 4.0, x: 20, y: 140, type: 'living', color: '#7a5a22' },
+      { id: 'r4', name: 'Dapur Island & Ruang Makan', w: 4.0, l: 3.0, x: 190, y: 140, type: 'kitchen', color: '#556b2f' },
+      { id: 'r5', name: 'Double Carport Kanopi', w: 5.5, l: 3.5, x: 20, y: 260, type: 'carport', color: '#3d4f45' }
+    ];
+  } else if (cluster === 'tokyo') {
+    activeCustomRoomsList = [
+      { id: 'r1', name: 'Kamar Tidur Utama + Balkon', w: 4.0, l: 3.5, x: 20, y: 20, type: 'master_bed', color: '#2d6a4f' },
+      { id: 'r2', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, x: 180, y: 20, type: 'kid_bed', color: '#2b5f75' },
+      { id: 'r3', name: 'Ruang Keluarga Japandi', w: 4.0, l: 3.5, x: 20, y: 130, type: 'living', color: '#7a5a22' },
+      { id: 'r4', name: 'Dapur & Meja Bar', w: 3.5, l: 2.5, x: 180, y: 130, type: 'kitchen', color: '#556b2f' },
+      { id: 'r5', name: 'Carport 2 Mobil', w: 5.0, l: 3.0, x: 20, y: 250, type: 'carport', color: '#3d4f45' }
+    ];
+  } else {
+    activeCustomRoomsList = [
+      { id: 'r1', name: 'Kamar Tidur Utama', w: 3.5, l: 3.5, x: 20, y: 20, type: 'master_bed', color: '#2d6a4f' },
+      { id: 'r2', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, x: 170, y: 20, type: 'kid_bed', color: '#2b5f75' },
+      { id: 'r3', name: 'Ruang Tamu Terbuka', w: 4.0, l: 3.0, x: 20, y: 130, type: 'living', color: '#7a5a22' },
+      { id: 'r4', name: 'Dapur Sehat & Ruang Makan', w: 3.0, l: 2.5, x: 170, y: 130, type: 'kitchen', color: '#556b2f' },
+      { id: 'r5', name: 'Carport & Taman Depan', w: 4.5, l: 3.0, x: 20, y: 250, type: 'carport', color: '#3d4f45' }
+    ];
+  }
+  selectedCustomRoomId = activeCustomRoomsList[0].id;
+}
+
+function renderUnitDetailFloorplanAndCustomizer(unit) {
+  const container = document.getElementById('detailCustomDenahSec');
+  if (!container) return;
+  
+  if (activeCustomRoomsList.length === 0) {
+    initDefaultRoomsForUnit(unit);
+  }
+
+  const ltVal = unit.lt || 63;
+  const lbVal = unit.lb || 60;
+  
+  // Calculate total room m²
+  const totalRoomArea = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
+  
+  const denahImg = (unit.cluster === 'osaka') ? 'assets/drive/denah-tipe110.jpg' : 'assets/drive/denah-tipe60.jpg';
+
+  container.innerHTML = `
+    <div class="detail-sec-head">
+      <span class="detail-sec-tag">ARSITEKTUR & TATA RUANG INTERAKTIF</span>
+      <h3 class="detail-sec-title">Denah &amp; Kustomisasi Ruangan Kavling ${unit.id}</h3>
+      <p class="detail-sec-desc">Tinjau denah arsitek 2 lantai resmi atau kustomisasi tata letak ruangan Anda secara langsung menggunakan studio drag &amp; drop.</p>
+    </div>
+
+    <!-- Mode Tabs: Default vs Studio Customizer -->
+    <div class="denah-mode-tabs">
+      <button type="button" class="denah-mode-btn ${!isCustomDenahStudioActive ? 'is-active' : ''}" onclick="toggleDenahStudioMode(false)">
+        <span>Denah Arsitek Standar</span>
+      </button>
+      <button type="button" class="denah-mode-btn ${isCustomDenahStudioActive ? 'is-active' : ''}" onclick="toggleDenahStudioMode(true)">
+        <span>Studio Kustomisasi (Drag &amp; Drop)</span>
+      </button>
+    </div>
+
+    <!-- View 1: Standard Blueprint Render -->
+    <div id="denahStandardView" style="display: ${!isCustomDenahStudioActive ? 'block' : 'none'};">
+      <div class="standard-denah-img-wrap" style="position:relative; border-radius:10px; overflow:hidden; border:1px solid rgba(17,51,42,0.15); background:#15221b; text-align:center;">
+        <img src="${denahImg}" alt="Denah Resmi ${unit.id}" style="width:100%; max-height:420px; object-fit:contain; display:block; margin:0 auto;" />
+        <div style="position:absolute; bottom:10px; right:12px; background:rgba(17,51,42,0.85); color:#dfb96d; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:700;">
+          Denah Resmi ${unit.type} · 2 Lantai
+        </div>
+      </div>
+
+      <div class="denah-room-breakdown-list" style="margin-top:12px; display:grid; grid-template-columns:repeat(2, 1fr); gap:6px;">
+        <div class="spec-pill" style="background:#f2f6f4; padding:8px 10px; border-radius:6px; font-size:11px;">
+          <strong style="display:block; color:#11332a;">Kamar Tidur Utama</strong>
+          <span style="color:#6a7c71;">Lt 2 · 4.0m × 3.5m (14 m²)</span>
+        </div>
+        <div class="spec-pill" style="background:#f2f6f4; padding:8px 10px; border-radius:6px; font-size:11px;">
+          <strong style="display:block; color:#11332a;">Kamar Anak / Tamu</strong>
+          <span style="color:#6a7c71;">Lt 2 · 3.0m × 3.0m (9 m²)</span>
+        </div>
+        <div class="spec-pill" style="background:#f2f6f4; padding:8px 10px; border-radius:6px; font-size:11px;">
+          <strong style="display:block; color:#11332a;">Ruang Keluarga & Tamu</strong>
+          <span style="color:#6a7c71;">Lt 1 · 4.5m × 3.5m (15.7 m²)</span>
+        </div>
+        <div class="spec-pill" style="background:#f2f6f4; padding:8px 10px; border-radius:6px; font-size:11px;">
+          <strong style="display:block; color:#11332a;">Dapur & Ruang Makan</strong>
+          <span style="color:#6a7c71;">Lt 1 · 3.5m × 3.0m (10.5 m²)</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary-forest" onclick="toggleDenahStudioMode(true)" style="width:100%; min-height:44px; margin-top:14px; display:flex; align-items:center; justify-content:center; gap:8px;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>Kustomisasi Tata Ruang (Drag &amp; Drop) →</span>
+      </button>
+    </div>
+
+    <!-- View 2: Drag & Drop Interactive Canvas -->
+    <div id="denahStudioView" style="display: ${isCustomDenahStudioActive ? 'block' : 'none'};">
+      <div class="custom-land-canvas-container">
+        <div class="land-boundary-header">
+          <span class="land-boundary-badge">BATAS LAHAN KAVLING: ${ltVal} m²</span>
+          <span class="land-boundary-lock">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Ukuran Lahan Tetap</span>
+          </span>
+        </div>
+
+        <div class="custom-land-canvas" id="customLandCanvas">
+          <span class="canvas-dimension-tag top">LEBAR LAHAN: 6.0 METER</span>
+          <span class="canvas-dimension-tag left">PANJANG: 10.5 METER</span>
+
+          <!-- Placed Room Items Rendered Dynamically -->
+          <div id="placedRoomsWrapper">
+            ${renderPlacedRoomsHtml()}
+          </div>
+
+          <div class="canvas-road-indicator">
+            <span>ROW JALAN KAWASAN KLASTER</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Room Inspector & Resize Controls -->
+      <div class="room-inspector-box" id="roomInspectorBox">
+        ${renderRoomInspectorHtml()}
+      </div>
+
+      <!-- Room Assets Palette -->
+      <div class="room-palette-section">
+        <div class="palette-title-row">
+          <span class="palette-title">PILIHAN ASSET RUANGAN:</span>
+          <span class="palette-hint">Klik untuk menambahkan ke lahan</span>
+        </div>
+        <div class="palette-grid">
+          ${ROOM_CATALOG_PALETTE.map(item => `
+            <div class="palette-room-card" onclick="addRoomFromPalette('${item.type}')">
+              <div class="prc-icon-wrap" style="color:${item.color};">
+                ${getRoomSvgIcon(item.icon)}
+              </div>
+              <div class="prc-info">
+                <strong class="prc-name">${item.name}</strong>
+                <span class="prc-default-dim">${item.w}m × ${item.l}m (${(item.w * item.l).toFixed(1)} m²)</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Total Summary Bar & Save CTA -->
+      <div class="custom-denah-summary-bar">
+        <div class="cdsb-col">
+          <span class="cdsb-lbl">Total Luas Ruangan Terpasang:</span>
+          <strong class="cdsb-val" id="customTotalAreaVal">${totalRoomArea.toFixed(1)} m² / LB ${lbVal} m²</strong>
+        </div>
+        <div class="cdsb-col" style="text-align:right;">
+          <span class="cdsb-lbl">Status Tata Ruang:</span>
+          <strong class="cdsb-val" style="color:#a3e635; font-size:12px;">Dalam Batas Lahan</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary-forest btn-save-custom-layout" onclick="saveCustomRoomLayout()">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span>Simpan Desain Ruangan Ini</span>
+      </button>
+    </div>
+  `;
+
+  initCanvasDragHandlers();
+}
+
+function renderPlacedRoomsHtml() {
+  return activeCustomRoomsList.map((room) => {
+    const isSelected = (room.id === selectedCustomRoomId);
+    const pixelW = Math.max(90, Math.min(240, Math.round(room.w * 32)));
+    const pixelH = Math.max(65, Math.min(180, Math.round(room.l * 28)));
+    const area = (room.w * room.l).toFixed(1);
+    
+    return `
+      <div class="canvas-room-item ${isSelected ? 'is-selected' : ''}" 
+           id="canvasRoom_${room.id}"
+           data-room-id="${room.id}"
+           style="left: ${room.x}px; top: ${room.y}px; width: ${pixelW}px; height: ${pixelH}px;"
+           onclick="selectCustomRoom('${room.id}', event)">
+        <div class="cri-header">
+          <span class="cri-title" title="${room.name}">${room.name}</span>
+          <span class="cri-dim-badge">${room.w} × ${room.l}m</span>
+        </div>
+        <div class="cri-icon-box">
+          ${getRoomSvgIcon(room.icon || 'bed')}
+        </div>
+        <div class="cri-footer">
+          <span class="cri-area-tag">${area} m²</span>
+          <button type="button" class="cri-del-btn" onclick="deleteCustomRoom('${room.id}', event)" title="Hapus Ruangan">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderRoomInspectorHtml() {
+  const room = activeCustomRoomsList.find(r => r.id === selectedCustomRoomId) || activeCustomRoomsList[0];
+  if (!room) {
+    return `<p style="font-size:11px; color:#6a7c71; margin:0;">Pilih ruangan pada kanvas di atas untuk mengubah ukuran atau mengganti nama.</p>`;
+  }
+
+  return `
+    <div class="rib-header">
+      <span class="rib-title">PENGATURAN RUANGAN TERPILIH:</span>
+      <span style="font-size:10px; color:#2d6a4f; font-weight:700;">${(room.w * room.l).toFixed(1)} m²</span>
+    </div>
+
+    <!-- Rename Field -->
+    <div class="rib-rename-row">
+      <input type="text" class="rib-rename-input" id="inputRoomName" value="${room.name}" oninput="updateRoomName('${room.id}', this.value)" placeholder="Nama Ruangan..." />
+    </div>
+
+    <!-- Quick Name Suggestions -->
+    <div class="rib-suggestions-row">
+      <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Studio Podcast & Musik')">+ Studio Podcast</span>
+      <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Kamar Anak Montessori')">+ Kamar Montessori</span>
+      <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Ruang Meditasi / Musholla')">+ Musholla Privat</span>
+      <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Walk-in Closet Mewah')">+ Walk-in Closet</span>
+    </div>
+
+    <!-- Stepper Controls for Width and Length -->
+    <div class="rib-steppers-grid">
+      <div class="rib-stepper-item">
+        <span class="rib-stepper-label">Lebar Ruangan:</span>
+        <div class="rib-stepper-ctrls">
+          <button type="button" class="rib-step-btn" onclick="stepRoomDimension('${room.id}', 'w', -0.5)">-</button>
+          <span class="rib-step-val">${room.w.toFixed(1)} m</span>
+          <button type="button" class="rib-step-btn" onclick="stepRoomDimension('${room.id}', 'w', 0.5)">+</button>
+        </div>
+      </div>
+      <div class="rib-stepper-item">
+        <span class="rib-stepper-label">Panjang Ruangan:</span>
+        <div class="rib-stepper-ctrls">
+          <button type="button" class="rib-step-btn" onclick="stepRoomDimension('${room.id}', 'l', -0.5)">-</button>
+          <span class="rib-step-val">${room.l.toFixed(1)} m</span>
+          <button type="button" class="rib-step-btn" onclick="stepRoomDimension('${room.id}', 'l', 0.5)">+</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleDenahStudioMode(enableStudio) {
+  isCustomDenahStudioActive = enableStudio;
+  const stdView = document.getElementById('denahStandardView');
+  const stdStudio = document.getElementById('denahStudioView');
+  if (stdView) stdView.style.display = enableStudio ? 'none' : 'block';
+  if (stdStudio) stdStudio.style.display = enableStudio ? 'block' : 'none';
+  
+  document.querySelectorAll('.denah-mode-btn').forEach((btn, idx) => {
+    btn.classList.toggle('is-active', (idx === 1 && enableStudio) || (idx === 0 && !enableStudio));
+  });
+}
+
+function selectCustomRoom(roomId, event) {
+  if (event) event.stopPropagation();
+  selectedCustomRoomId = roomId;
+  
+  document.querySelectorAll('.canvas-room-item').forEach(el => {
+    el.classList.toggle('is-selected', el.getAttribute('data-room-id') === roomId);
+  });
+  
+  const insp = document.getElementById('roomInspectorBox');
+  if (insp) insp.innerHTML = renderRoomInspectorHtml();
+}
+
+function updateRoomName(roomId, newName) {
+  const room = activeCustomRoomsList.find(r => r.id === roomId);
+  if (room) {
+    room.name = newName || 'Ruangan';
+    const itemEl = document.getElementById(`canvasRoom_${roomId}`);
+    if (itemEl) {
+      const titleEl = itemEl.querySelector('.cri-title');
+      if (titleEl) titleEl.textContent = room.name;
+    }
+  }
+}
+
+function setRoomQuickName(roomId, newName) {
+  const room = activeCustomRoomsList.find(r => r.id === roomId);
+  if (room) {
+    room.name = newName;
+    const input = document.getElementById('inputRoomName');
+    if (input) input.value = newName;
+    const itemEl = document.getElementById(`canvasRoom_${roomId}`);
+    if (itemEl) {
+      const titleEl = itemEl.querySelector('.cri-title');
+      if (titleEl) titleEl.textContent = room.name;
+    }
+  }
+}
+
+function stepRoomDimension(roomId, dim, delta) {
+  const room = activeCustomRoomsList.find(r => r.id === roomId);
+  if (!room) return;
+  
+  if (dim === 'w') {
+    room.w = Math.max(2.0, Math.min(5.5, room.w + delta));
+  } else if (dim === 'l') {
+    room.l = Math.max(1.5, Math.min(5.5, room.l + delta));
+  }
+  
+  // Re-render canvas items & inspector
+  const wrapper = document.getElementById('placedRoomsWrapper');
+  if (wrapper) wrapper.innerHTML = renderPlacedRoomsHtml();
+  const insp = document.getElementById('roomInspectorBox');
+  if (insp) insp.innerHTML = renderRoomInspectorHtml();
+  
+  // Update total area
+  const total = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
+  const totalAreaEl = document.getElementById('customTotalAreaVal');
+  if (totalAreaEl) {
+    const lb = currentDetailUnitObj?.lb || 60;
+    totalAreaEl.textContent = `${total.toFixed(1)} m² / LB ${lb} m²`;
+  }
+}
+
+function addRoomFromPalette(typeKey) {
+  const sample = ROOM_CATALOG_PALETTE.find(p => p.type === typeKey);
+  if (!sample) return;
+  
+  const newId = 'r_' + Date.now().toString().slice(-4);
+  const newRoom = {
+    id: newId,
+    name: sample.name,
+    w: sample.w,
+    l: sample.l,
+    x: 30 + (activeCustomRoomsList.length * 15) % 120,
+    y: 30 + (activeCustomRoomsList.length * 20) % 140,
+    type: sample.type,
+    color: sample.color
+  };
+  
+  activeCustomRoomsList.push(newRoom);
+  selectedCustomRoomId = newId;
+  
+  const wrapper = document.getElementById('placedRoomsWrapper');
+  if (wrapper) wrapper.innerHTML = renderPlacedRoomsHtml();
+  const insp = document.getElementById('roomInspectorBox');
+  if (insp) insp.innerHTML = renderRoomInspectorHtml();
+  
+  const total = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
+  const totalAreaEl = document.getElementById('customTotalAreaVal');
+  if (totalAreaEl) {
+    const lb = currentDetailUnitObj?.lb || 60;
+    totalAreaEl.textContent = `${total.toFixed(1)} m² / LB ${lb} m²`;
+  }
+}
+
+function deleteCustomRoom(roomId, event) {
+  if (event) event.stopPropagation();
+  activeCustomRoomsList = activeCustomRoomsList.filter(r => r.id !== roomId);
+  if (selectedCustomRoomId === roomId) {
+    selectedCustomRoomId = activeCustomRoomsList.length > 0 ? activeCustomRoomsList[0].id : null;
+  }
+  
+  const wrapper = document.getElementById('placedRoomsWrapper');
+  if (wrapper) wrapper.innerHTML = renderPlacedRoomsHtml();
+  const insp = document.getElementById('roomInspectorBox');
+  if (insp) insp.innerHTML = renderRoomInspectorHtml();
+  
+  const total = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
+  const totalAreaEl = document.getElementById('customTotalAreaVal');
+  if (totalAreaEl) {
+    const lb = currentDetailUnitObj?.lb || 60;
+    totalAreaEl.textContent = `${total.toFixed(1)} m² / LB ${lb} m²`;
+  }
+}
+
+function initCanvasDragHandlers() {
+  const canvas = document.getElementById('customLandCanvas');
+  if (!canvas) return;
+  
+  let draggedEl = null;
+  let offsetX = 0;
+  let offsetY = 0;
+  
+  canvas.addEventListener('pointerdown', (e) => {
+    const target = e.target.closest('.canvas-room-item');
+    if (!target) return;
+    
+    draggedEl = target;
+    const roomId = target.getAttribute('data-room-id');
+    selectCustomRoom(roomId);
+    
+    const rect = target.getBoundingClientRect();
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    
+    target.setPointerCapture(e.pointerId);
+  });
+  
+  canvas.addEventListener('pointermove', (e) => {
+    if (!draggedEl) return;
+    
+    const canvasRect = canvas.getBoundingClientRect();
+    let newX = e.clientX - canvasRect.left - offsetX;
+    let newY = e.clientY - canvasRect.top - offsetY;
+    
+    // Constraint strictly within lot boundary
+    const maxW = canvasRect.width - draggedEl.offsetWidth - 4;
+    const maxH = canvasRect.height - draggedEl.offsetHeight - 32;
+    
+    newX = Math.max(4, Math.min(maxW, newX));
+    newY = Math.max(4, Math.min(maxH, newY));
+    
+    draggedEl.style.left = `${newX}px`;
+    draggedEl.style.top = `${newY}px`;
+    
+    const roomId = draggedEl.getAttribute('data-room-id');
+    const roomObj = activeCustomRoomsList.find(r => r.id === roomId);
+    if (roomObj) {
+      roomObj.x = Math.round(newX);
+      roomObj.y = Math.round(newY);
+    }
+  });
+  
+  const stopDrag = (e) => {
+    if (draggedEl) {
+      try { draggedEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      draggedEl = null;
+    }
+  };
+  
+  canvas.addEventListener('pointerup', stopDrag);
+  canvas.addEventListener('pointercancel', stopDrag);
+}
+
+function saveCustomRoomLayout() {
+  const total = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
+  const config = {
+    unitId: currentDetailUnitObj?.id || 'A.01',
+    cluster: currentDetailUnitObj?.cluster || 'nagoya',
+    customRooms: activeCustomRoomsList,
+    totalArea: total
+  };
+  
+  try {
+    localStorage.setItem('theParkCustomDenah', JSON.stringify(config));
+  } catch (_) {}
+  
+  const toast = document.getElementById('appToast');
+  if (toast) {
+    toast.textContent = `Desain ruangan kustom tersimpan! (${total.toFixed(1)} m²)`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 2200);
+  }
+}
+
+/* ==========================================================================
+   LEAFLET MAP: ALL CLUSTERS MARKERS & RADIUS + FACILITY FILTERING
+   ========================================================================== */
+
+function selectClusterFromMapAndGoToPackages(clusterKey) {
+  closeUnitDetail();
+  switchLandingTab('Unit');
+  
+  // Highlight the matching package card
+  const pkgMap = { nagoya: 'gold', tokyo: 'platinum', osaka: 'diamond' };
+  const targetPkg = pkgMap[clusterKey] || 'gold';
+  
+  const pkgCard = document.querySelector(`.package-${targetPkg}`);
+  if (pkgCard) {
+    pkgCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    pkgCard.style.outline = '3px solid #dfb96d';
+    setTimeout(() => { pkgCard.style.outline = ''; }, 2000);
+  }
+  
+  const toast = document.getElementById('appToast');
+  if (toast) {
+    toast.textContent = `Menampilkan pilihan paket untuk Klaster ${clusterKey.toUpperCase()}!`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 2400);
+  }
+}
+
+function applyDetailMapFilters() {
+  const radSel = document.getElementById('detailMapRadiusSelect');
+  const facSel = document.getElementById('detailMapFacilitySelect');
+  
+  currentDetailMapRadiusFilter = radSel ? radSel.value : 'all';
+  currentDetailMapFacilityFilter = facSel ? facSel.value : 'all';
+  
+  if (!detailUnitLeafletMapInstance || !detailUnitPoiMarkers) return;
+  
+  detailUnitPoiMarkers.forEach(item => {
+    const poi = item.poi;
+    const marker = item.marker;
+    
+    // Check radius filter
+    const matchesRadius = (currentDetailMapRadiusFilter === 'all') || (String(poi.circle) === String(currentDetailMapRadiusFilter));
+    
+    // Check facility filter
+    let matchesFacility = (currentDetailMapFacilityFilter === 'all');
+    if (!matchesFacility) {
+      if (currentDetailMapFacilityFilter === 'internal') {
+        matchesFacility = (poi.cat === 'internal' || poi.shortName.toLowerCase().includes('clubhouse') || poi.shortName.toLowerCase().includes('pool'));
+      } else if (currentDetailMapFacilityFilter === 'edukasi') {
+        matchesFacility = (poi.cat === 'edukasi');
+      } else if (currentDetailMapFacilityFilter === 'kesehatan') {
+        matchesFacility = (poi.cat === 'kesehatan');
+      } else if (currentDetailMapFacilityFilter === 'belanja') {
+        matchesFacility = (poi.cat === 'belanja' || poi.cat === 'kota');
+      } else if (currentDetailMapFacilityFilter === 'transportasi') {
+        matchesFacility = (poi.cat === 'transportasi');
+      } else if (currentDetailMapFacilityFilter === 'olahraga') {
+        matchesFacility = (poi.cat === 'olahraga');
+      }
+    }
+    
+    if (matchesRadius && matchesFacility) {
+      marker.addTo(detailUnitLeafletMapInstance);
+    } else {
+      detailUnitLeafletMapInstance.removeLayer(marker);
+    }
+  });
+}
