@@ -5949,3 +5949,19 @@
     - Styled with luxury Japandi aesthetic, Cormorant Garamond serif italic quotes, and interactive step pills.
   - **Cache Buster Update**: Bumped to `v=20261127o` on `styles.css` and `app.js` in `index.html`.
 - **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
+
+---
+
+### [2026-11-27] Progress #132: Remove Obsolete Inventory & Filter Elements from Catalog Page
+- **Context & Objective**: Clean up `#panelUnit` (Katalog Unit) per user instruction: remove all legacy inventory, filter, and cluster blocks after `#pkgCardPlatinum` up to `.landing-bottom-brand-stamp`.
+- **Key Changes Implemented**:
+  - **Removed Legacy Elements in `#panelUnit` (`index.html`)**:
+    - Deleted detached cluster pills bar (`#unitClusterTabs`, `.unit-cluster-bar-wrap`).
+    - Deleted 4-cell metrics grid (`.beranda-metrics-grid`).
+    - Deleted collapsible unit filter drawer card (`#unitFilterCard`, `#filterControlsWrapper`).
+    - Deleted 3 legacy cluster blocks (`#clusterSectionNagoya`, `#clusterSectionTokyo`, `#clusterSectionOsaka`).
+    - Retained 3 main package cards (`pkgCardGold`, `pkgCardDiamond`, `pkgCardPlatinum`) followed directly by `.landing-bottom-brand-stamp`.
+  - **Defensive Guard Verification (`app.js`)**:
+    - Verified filter and cluster utility functions (`renderLandingUnits`, `filterUnitByCluster`, `toggleUnitFilterCard`) operate safely with null checks.
+  - **Cache Buster Update**: Bumped to `v=20261127p` on `styles.css` and `app.js` in `index.html`.
+- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
