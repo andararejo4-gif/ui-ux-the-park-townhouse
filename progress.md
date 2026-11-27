@@ -6124,3 +6124,16 @@
   - **Pristine State Isolation**:
     - Clean URLs execute `resetToDefaultBeranda()` and `resetRoom2ToDefault()`, completely hiding persona cards and retaining original copy.
 - **Status**: Completed, Verified via Chrome DevTools MCP & Auto-Committed via RTK.
+
+
+---
+
+### [2026-11-27] Progress #129: Reverted Super App Feature Cards and Hospitality Services Grid to Original State
+- **Context & Objective**:
+  - Revert the Super App features grid and Hospitality services cards back to their clean original implementation as requested by user.
+- **Key Changes Implemented**:
+  - **Super App Grid (`index.html`)**:
+    - Replaced custom photo frames (`.sa-card-img-box`) in `.sa-features-grid` with clean original header elements (`.sa-card-top` with SVG icon & status badge).
+  - **Hospitality Services Grid (`index.html`)**:
+    - Removed injected `.is-clickable` wrapper, `onclick="switchLandingTab('Unit')"`, and `<span class="hosp-cta-link">Pilih Unit →</span>` from `.hosp-service-card` elements, restoring the original informative layout.
+- **Status**: Completed, Verified via Chrome DevTools MCP & Committed via RTK.
