@@ -114,6 +114,13 @@ function directToBerandaOnLoad() {
   }
 
   initLandingPage();
+
+  const personaParam = detectPersonaFromUrl();
+  if (personaParam) {
+    openPersonaDedicatedPage(personaParam);
+  } else {
+    resetToDefaultBeranda();
+  }
 }
 
 function saveCurrentConfigToStorage() {
@@ -1784,23 +1791,23 @@ function resolvePersonaKey(input) {
 }
 
 function detectPersonaFromUrl() {
-  const search = window.location.search.toLowerCase();
-  if (!search || search === '?') return null;
+  const rawSearch = (window.location.search || '').toLowerCase();
+  if (!rawSearch || rawSearch === '?') return null;
 
-  const urlParams = new URLSearchParams(window.location.search);
   const validKeys = ['keluarga', 'usaha', 'profesional', 'perantau', 'upgrade', 'hadiah'];
 
-  // 1. Check direct query flag like ?keluarga or ?usaha
+  // 1. Check direct query flag like ?keluarga, ?usaha, ?profesional, ?perantau, ?upgrade, ?hadiah
   for (const k of validKeys) {
-    if (urlParams.has(k) || search === `?${k}` || search.startsWith(`?${k}&`) || search.includes(`&${k}`) || search.includes(`?${k}`)) {
+    if (rawSearch === '?' + k || rawSearch.startsWith('?' + k + '&') || rawSearch.includes('&' + k + '&') || rawSearch.endsWith('&' + k) || rawSearch.includes('?' + k + '=') || rawSearch.includes('&' + k + '=')) {
       return k;
     }
   }
 
   // 2. Check standard parameters like ?p=keluarga or ?persona=keluarga
+  const urlParams = new URLSearchParams(window.location.search);
   const pParam = urlParams.get('p') || urlParams.get('persona');
   if (pParam) {
-    const resolved = resolvePersonaKey(pParam);
+    const resolved = typeof resolvePersonaKey === 'function' ? resolvePersonaKey(pParam) : pParam.toLowerCase();
     if (resolved && validKeys.includes(resolved)) return resolved;
   }
 
@@ -1811,7 +1818,11 @@ function resetToDefaultBeranda() {
   activePersonaHookKey = null;
   const hookSection = document.getElementById('berandaPersonaHookSection');
   if (hookSection) {
-    hookSection.style.display = 'none';
+    hookSection.style.setProperty('display', 'none', 'important');
+  }
+  const hookCard = document.getElementById('berandaPersonaHookCard');
+  if (hookCard) {
+    hookCard.style.setProperty('display', 'none', 'important');
   }
 
   // Restore original Hero Title
@@ -1951,10 +1962,8 @@ function applyPersonaHook(keyInput, autoScroll = false) {
 }
 
 function launchPersonaJourney() {
-  const cfg = PERSONA_HOOKS_CONFIG[activePersonaHookKey];
-  if (cfg && typeof cfg.action === 'function') {
-    cfg.action();
-  }
+  const key = activePersonaHookKey || 'keluarga';
+  openPersonaDedicatedPage(key);
 }
 
 function navigatePersonaStep(personaKey, stepName) {
@@ -2037,8 +2046,10 @@ function applySuratInitialCards(cardsArray) {
 function checkUrlPersonaParam() {
   const detectedKey = detectPersonaFromUrl();
   if (detectedKey) {
-    applyPersonaHook(detectedKey, false);
+    // Persona URL detected -> set active key
+    activePersonaHookKey = detectedKey;
   } else {
+    // Clean URL -> strictly pristine Beranda
     resetToDefaultBeranda();
   }
 }
@@ -4612,6 +4623,7 @@ function selectUnitFromLanding(clusterKey, unitId, priceM) {
 function normalizeLandingTab(tabName) {
   if (!tabName) return 'Beranda';
   const t = tabName.toLowerCase();
+  if (t === 'persona' || t === 'jalurpersona' || t === 'p') return 'Persona';
   if (t === 'beranda') return 'Beranda';
   if (t === 'unit') return 'Unit';
   if (t === 'suratcinta' || t === 'surat' || t === 'surat_cinta') return 'SuratCinta';
@@ -5000,6 +5012,407 @@ function handleMitraSubmit(event) {
   return false;
 }
 
+
+/* ==========================================================================
+   DEDICATED PERSONA LANDING PAGES ENGINE (Blueprint Bab 3 & Bab 8.2)
+   ========================================================================== */
+const PERSONA_PAGE_DATA = {
+  keluarga: {
+    code: 'P1',
+    badge: 'KELUARGA MUDA',
+    name: 'Keluarga Muda Profesional',
+    heroTitle: 'Mulai mencicil rumah sendiri, sebelum si kecil masuk SD.',
+    hookQuote: 'Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?',
+    pintuMasuk: 'Reels / TikTok "Cicilan vs Kontrak", WhatsApp Status',
+    jalurFavorit: ['Kuis Kebutuhan', 'Hitung Cicilan KPR', 'Unit Nagoya Gold', 'Fasilitas Kolam & Mini Golf'],
+    momenAha: 'Cicilan unit Nagoya B.03 setara dengan biaya sewa/kontrak tahunan, namun menghasilkan aset hak milik (SHM).',
+    keberatanTitle: 'Keberatan Utama: DP & KPR Ditolak',
+    keberatanDesc: 'The Park Townhouse menyediakan pra-cek SLIK/KPR online gratis bersama 6 bank mitra resmi (BTN, BCA, BSI, Mandiri, BRI, BNI) serta program DP bertahap yang fleksibel.',
+    featuredUnit: {
+      name: 'Nagoya B.03 — Tipe Gold',
+      cluster: 'nagoya',
+      unitId: 'B.03',
+      lb: 75,
+      lt: 88,
+      beds: 3,
+      baths: 2,
+      price: 'Rp 650 Jt – Rp 750 Jt',
+      cicilan: 'Mulai Rp 4,8 Jt/bln',
+      image: 'assets/drive/dalam-7.png',
+      desc: 'Desain 2 lantai optimal dengan void ventilasi silang, 3 kamar tidur, balkon santai, dan carport luas untuk 2 mobil.'
+    },
+    metrics: [
+      { label: 'Cicilan KPR', val: 'Mulai Rp 4,8 Jt/bln' },
+      { label: 'DP Fleksibel', val: '5% Dicicil' },
+      { label: 'Sekolah Favorit', val: '7 Menit' }
+    ],
+    curatedCards: ['#21', '#22', '#28', '#38', '#46', '#91', '#93'],
+    waGreeting: 'Halo admin The Park Townhouse, saya ingin konsultasi simulasi cicilan KPR Nagoya B.03 untuk keluarga muda.'
+  },
+  usaha: {
+    code: 'P2',
+    badge: 'PENGUSAHA LOKAL',
+    name: 'Pengusaha Lokal & Pebisnis',
+    heroTitle: 'Koridor Sudirman, dua garasi dalam, big lot hingga 125 m².',
+    hookQuote: 'Koridor Jenderal Sudirman. Dua garasi dalam. Big lot sampai 125 m².',
+    pintuMasuk: 'Facebook, Google Search "rumah Jl. Sudirman Sukoharjo", Rekomendasi Asosiasi',
+    jalurFavorit: ['Peta Koridor Emas', 'Unit Diamond Big Lot', 'Spesifikasi Fondasi', 'Hitung Cash Keras / Tempo'],
+    momenAha: 'Diskon cash keras hingga Rp 80 Juta atau skema tempo 24 bulan flat tanpa bunga, ditambah kekuatan fondasi cakar ayam & instalasi underground.',
+    keberatanTitle: 'Keberatan Utama: Kredibilitas & Legalitas Pengembang',
+    keberatanDesc: 'Legal vault terbuka transparan dengan sertifikat SHM pecah per kavling, rekening giro resmi PT di Bank Mandiri, dan progress fisik bertanggal.',
+    featuredUnit: {
+      name: 'Tokyo A.01 — Tipe Diamond Big Lot',
+      cluster: 'tokyo',
+      unitId: 'A.01',
+      lb: 110,
+      lt: 125,
+      beds: 4,
+      baths: 3,
+      price: 'Rp 895 Jt – Rp 1,2 Milyar',
+      cicilan: 'Cash Keras Diskon s.d 80 Jt',
+      image: 'assets/drive/dalam-9.png',
+      desc: 'Unit prestisius 2 lantai grand dengan 2 garasi dalam tertutup + carport luar, master suite luas, serta akses 0 meter Jl. Sudirman.'
+    },
+    metrics: [
+      { label: 'Diskon Cash Keras', val: 's.d Rp 80 Jt' },
+      { label: 'Tempo Developer', val: '24 Bulan Flat' },
+      { label: 'Luas Tanah', val: 'Hingga 125 m²' }
+    ],
+    curatedCards: ['#12', '#16', '#17', '#30', '#41', '#73', '#74', '#75', '#96'],
+    waGreeting: 'Halo admin The Park Townhouse, saya tertarik dengan unit Diamond Big Lot 125m² dan skema cash bertahap 24 bulan.'
+  },
+  profesional: {
+    code: 'P3',
+    badge: 'NAKES & AKADEMISI',
+    name: 'Nakes & Profesional Akademisi',
+    heroTitle: 'Dekat tempat kerja, pulang malam tetap tenang.',
+    hookQuote: 'Pulang shift malam tetap tenang. One-gate RFID, CCTV 4K, satpam 24 jam.',
+    pintuMasuk: 'Instagram, LinkedIn, Presentasi RSUD Ir. Soekarno & Kampus Univet',
+    jalurFavorit: ['Peta Waktu Tempuh RSUD', 'Sistem Keamanan 24 Jam', 'Unit Kamar Kerja Privat', 'Jadwal Survei Malam'],
+    momenAha: 'Waktu tempuh hanya 5–10 menit ke RSUD Ir. Soekarno / Univet tanpa macet, lingkungan hening untuk istirahat setelah shift panjang.',
+    keberatanTitle: 'Keberatan Utama: Jadwal Padat & Waktu Survei Terbatas',
+    keberatanDesc: 'Layanan Video Call Tour 20 menit live dari lokasi, plus tim sales siaga untuk reservasi jadwal kunjungan khusus malam atau akhir pekan.',
+    featuredUnit: {
+      name: 'Nagoya B.04 — Tipe Gold (Worksuite)',
+      cluster: 'nagoya',
+      unitId: 'B.04',
+      lb: 75,
+      lt: 80,
+      beds: 3,
+      baths: 2,
+      price: 'Rp 650 Jt – Rp 720 Jt',
+      cicilan: 'Mulai Rp 4,6 Jt/bln',
+      image: 'assets/drive/dalam-8.png',
+      desc: 'Dilengkapi ruang kerja akustik hening di lantai 2, pencahayaan alami optimal, dan sistem smart lock untuk kepraktisan mobilitas harian.'
+    },
+    metrics: [
+      { label: 'Ke RSUD Soekarno', val: '5 Menit' },
+      { label: 'Ke Univet', val: '7 Menit' },
+      { label: 'Keamanan', val: 'RFID & CCTV 4K' }
+    ],
+    curatedCards: ['#23', '#43', '#55', '#56', '#57', '#58', '#61', '#64', '#70'],
+    waGreeting: 'Halo admin The Park Townhouse, saya nakes/dosen ingin info unit dekat RSUD/Univet dan jadwal video call tour.'
+  },
+  perantau: {
+    code: 'P4',
+    badge: 'PERANTAU / MIGRAN',
+    name: 'Perantau & Pekerja Luar Kota/Negeri',
+    heroTitle: 'Rumah di kampung halaman, bisa dilihat dari mana saja.',
+    hookQuote: 'Lihat rumah di kampung halaman dari mana saja, hari ini juga.',
+    pintuMasuk: 'Iklan Meta/TikTok Luar Kota & Luar Negeri (Jabodetabek, Kalimantan, LN), YouTube Tour',
+    jalurFavorit: ['Mode Perantau 360°', 'Tur Virtual Kawasan', 'Verifikasi Legalitas', 'Video Call Reservasi'],
+    momenAha: 'Keluarga di kampung bisa langsung diajak video call dari lokasi kavling, progres pembangunan diupdate berkala via foto/video 4K cloud.',
+    keberatanTitle: 'Keberatan Utama: Takut Penipuan Jarak Jauh',
+    keberatanDesc: 'Seluruh transaksi wajib via rekening giro resmi PT Bank Mandiri yang terdaftar resmi Kemenkumham, sertifikat SHM sudah pecah, dan proses akad didampingi notaris rekanan terpercaya.',
+    featuredUnit: {
+      name: 'Nagoya B.05 — Tipe Gold Perantau',
+      cluster: 'nagoya',
+      unitId: 'B.05',
+      lb: 75,
+      lt: 84,
+      beds: 3,
+      baths: 2,
+      price: 'Rp 650 Jt – Rp 735 Jt',
+      cicilan: 'Mulai Rp 4,7 Jt/bln',
+      image: 'assets/drive/dalam-6.png',
+      desc: 'Pilihan favorit investasi aset kampung halaman. Lingkungan terawat estate management dengan opsi sewa amanah saat ditinggal dinas.'
+    },
+    metrics: [
+      { label: 'Tur Virtual', val: '360° Interaktif' },
+      { label: 'Laporan Progres', val: 'Per 2 Minggu' },
+      { label: 'Status Tanah', val: 'SHM Pecah' }
+    ],
+    curatedCards: ['#34', '#55', '#56', '#57', '#58', '#59', '#60', '#65', '#70', '#95', '#96', '#99'],
+    waGreeting: 'Halo admin The Park Townhouse, saya sedang di perantauan ingin jadwal video call langsung dari lokasi kavling kampung halaman.'
+  },
+  upgrade: {
+    code: 'P5',
+    badge: 'UPGRADER & PRA-PENSIUN',
+    name: 'Upgrader & Pra-Pensiun',
+    heroTitle: 'Lebih ringan dirawat, lebih banyak waktu untuk keluarga.',
+    hookQuote: 'Rumah yang lebih ringan dirawat, dengan kolam dan gym di lingkungan sendiri.',
+    pintuMasuk: 'Facebook, Referral Kerabat, QR Stand CFD / Gelora Merdeka Sukoharjo',
+    jalurFavorit: ['Clubhouse & Fasilitas', 'Keamanan 24 Jam', 'Denah Ramah Lansia', 'Layanan Jual Rumah Lama'],
+    momenAha: 'Kamar tidur utama di lantai 1 tanpa tangga curam, concierge dan teknisi on-call 24 jam, kolam renang air bersih, hanya 3 menit dari Gelora Merdeka.',
+    keberatanTitle: 'Keberatan Utama: Khawatir Tangga Curam & Repot Menjual Rumah Lama',
+    keberatanDesc: 'Desain layout memiliki Master Bedroom lapang di lantai dasar (zero-step living), plus didukung jaringan 10 agen mitra terdaftar untuk membantu proses titip jual rumah lama hingga tuntas.',
+    featuredUnit: {
+      name: 'Osaka C.02 — Tipe Gold Plus (Elderly Friendly)',
+      cluster: 'osaka',
+      unitId: 'C.02',
+      lb: 80,
+      lt: 90,
+      beds: 3,
+      baths: 2,
+      price: 'Rp 715 Jt – Rp 820 Jt',
+      cicilan: 'Cash / Tempo / KPR',
+      image: 'assets/drive/dalam-7.png',
+      desc: 'Memiliki Kamar Tidur Utama luas di lantai 1 dengan kamar mandi en-suite yang ramah lansia, taman samping terbuka, dan suasana asri.'
+    },
+    metrics: [
+      { label: 'Master Bedroom', val: 'Lantai 1 (Zero-Step)' },
+      { label: 'Fasilitas Kawasan', val: 'Kolam, Gym, Lounge' },
+      { label: 'Ke Gelora Merdeka', val: '3 Menit' }
+    ],
+    curatedCards: ['#03', '#37', '#38', '#39', '#57', '#70', '#71', '#97'],
+    waGreeting: 'Halo admin The Park Townhouse, saya tertarik info rumah dengan kamar utama lantai 1 dan fasilitas titip jual rumah lama.'
+  },
+  hadiah: {
+    code: 'P6',
+    badge: 'HADIAH UNTUK ANAK',
+    name: 'Orang Tua untuk Anak',
+    heroTitle: 'Rumah pertama untuk putra-putri Anda, hadiah masa depan tak ternilai.',
+    hookQuote: 'Hadiah rumah pertama untuk putra-putri, dekat pusat kota.',
+    pintuMasuk: 'WhatsApp Broadcast Personal, Facebook, Jaringan Prioritas Bank',
+    jalurFavorit: ['Unit Entry 63/75', 'Smart Living Mandiri', 'Simulasi Cash Keras / Bertahap', 'Legalitas Balik Nama'],
+    momenAha: 'Unit Nagoya B.06 mulai Rp 650 Juta dengan fasilitas clubhouse eksklusif tanpa iuran membership mahal, lingkungan islami & berpendidikan.',
+    keberatanTitle: 'Keberatan Utama: Atas Nama Sertifikat & Kejelasan Pajak/Biaya',
+    keberatanDesc: 'Sertifikat hak milik (SHM) dapat langsung dibaliknamakan atas nama putra-putri Anda sejak penandatanganan AJB tanpa biaya balik nama tersembunyi, legalitas murni dan transparan tanpa janji imbal hasil fiktif.',
+    featuredUnit: {
+      name: 'Nagoya B.06 — Starter Compact Tipe 60/72',
+      cluster: 'nagoya',
+      unitId: 'B.06',
+      lb: 60,
+      lt: 72,
+      beds: 2,
+      baths: 1,
+      price: 'Rp 650 Juta (Spesial Entry)',
+      cicilan: 'Mulai Rp 4,2 Jt/bln',
+      image: 'assets/drive/dalam-6.png',
+      desc: 'Hadiah sempurna untuk pasangan baru menikah atau putra-putri mandiri. Dilengkapi sistem pencahayaan alami, smart lock, dan resapan ramah lingkungan.'
+    },
+    metrics: [
+      { label: 'Harga Spesial', val: 'Rp 650 Juta' },
+      { label: 'Sertifikat SHM', val: 'Atas Nama Anak' },
+      { label: 'Clubhouse', val: 'Free Membership' }
+    ],
+    curatedCards: ['#10', '#14', '#45', '#64', '#65', '#66', '#67', '#68', '#69', '#91', '#98'],
+    waGreeting: 'Halo admin The Park Townhouse, saya orang tua ingin info unit Nagoya B.06 Rp 650 Jt untuk hadiah tempat tinggal anak.'
+  }
+};
+
+function openPersonaDedicatedPage(personaKey) {
+  const normKey = (personaKey || 'keluarga').toLowerCase().replace('p=', '').trim();
+  activePersonaHookKey = PERSONA_PAGE_DATA[normKey] ? normKey : 'keluarga';
+
+  // Update browser URL query parameter without reload
+  if (window.history && window.history.pushState) {
+    const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?p=' + activePersonaHookKey;
+    window.history.pushState({ persona: activePersonaHookKey }, '', newUrl);
+  }
+
+  // Switch to Persona tab
+  switchLandingTab('Persona');
+
+  // Render content
+  renderPersonaDedicatedPage(activePersonaHookKey);
+
+  // Scroll to top
+  const sc = document.getElementById('landingScrollContent');
+  if (sc) sc.scrollTop = 0;
+}
+
+function renderPersonaDedicatedPage(key) {
+  const data = PERSONA_PAGE_DATA[key] || PERSONA_PAGE_DATA.keluarga;
+  const container = document.getElementById('personaPageContentWrap');
+  if (!container) return;
+
+  // Header Nav updates
+  const navTitle = document.getElementById('personaPageNavTitle');
+  if (navTitle) navTitle.textContent = data.name;
+  const navBadge = document.getElementById('personaPageNavBadge');
+  if (navBadge) navBadge.textContent = `${data.code} · ${data.badge}`;
+
+  // Find Surat Cinta point cards details from SURAT_THEMES
+  let cardsHtml = '';
+  if (typeof SURAT_THEMES !== 'undefined') {
+    const targetNums = data.curatedCards.map(c => c.replace('#', '').trim().padStart(2, '0'));
+    const matchedPoints = [];
+    SURAT_THEMES.forEach((theme, tIdx) => {
+      if (theme.points) {
+        theme.points.forEach((pt, pIdx) => {
+          if (targetNums.includes(pt.num.padStart(2, '0'))) {
+            matchedPoints.push({ ...pt, themeTitle: theme.title, themeIdx: tIdx });
+          }
+        });
+      }
+    });
+
+    cardsHtml = matchedPoints.map(p => `
+      <div class="persona-surat-item">
+        <div class="persona-surat-header">
+          <span class="persona-surat-num">#${p.num.padStart(2, '0')}</span>
+          <strong class="persona-surat-title">${p.title}</strong>
+        </div>
+        <p class="persona-surat-desc">${p.desc}</p>
+        <div class="persona-surat-footer">
+          <span class="persona-surat-theme">${p.themeTitle}</span>
+          <button type="button" class="btn-persona-surat-view" onclick="switchLandingTab('Surat'); setTimeout(() => renderSuratTheme(${p.themeIdx}), 150);">
+            Buka di Surat Cinta →
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Build full content HTML
+  const html = `
+    <!-- 1. Hero Card -->
+    <div class="persona-hero-card">
+      <div class="persona-hero-header">
+        <span class="persona-eyebrow-pill">${data.code} · ${data.badge}</span>
+        <span class="persona-pintu-tag">Pintu Masuk: ${data.pintuMasuk}</span>
+      </div>
+      <h2 class="persona-hero-heading">${data.heroTitle}</h2>
+      <div class="persona-hero-quote-box">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="persona-quote-icon">
+          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+        <p class="persona-quote-text">${data.hookQuote}</p>
+      </div>
+    </div>
+
+    <!-- 2. Metrics Highlights -->
+    <div class="persona-metrics-bar">
+      ${data.metrics.map(m => `
+        <div class="persona-metric-item">
+          <span class="persona-metric-label">${m.label}</span>
+          <strong class="persona-metric-val">${m.val}</strong>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- 3. Jalur Favorit Steps Navigation -->
+    <div class="persona-section-box">
+      <div class="persona-sec-header">
+        <h3 class="persona-sec-title">Jalur Favorit Persona Ini</h3>
+        <span class="persona-sec-sub">Urutan navigasi yang dirancang khusus untuk Anda</span>
+      </div>
+      <div class="persona-steps-track">
+        ${data.jalurFavorit.map((step, idx) => `
+          <div class="persona-step-node" onclick="navigatePersonaStep('${key}', '${step}')" title="Klik untuk jelajahi step ini">
+            <span class="persona-step-circle">${idx + 1}</span>
+            <div class="persona-step-info">
+              <strong class="persona-step-title">${step}</strong>
+              <small class="persona-step-action">Jelajahi →</small>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- 4. Value Pillars (Momen Aha & Jawaban Keberatan) -->
+    <div class="persona-pillars-grid">
+      <div class="persona-pillar-card aha-pillar">
+        <div class="persona-pillar-badge">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          MOMEN "AHA"
+        </div>
+        <p class="persona-pillar-text">${data.momenAha}</p>
+      </div>
+
+      <div class="persona-pillar-card objection-pillar">
+        <div class="persona-pillar-badge objection-badge">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          ${data.keberatanTitle}
+        </div>
+        <p class="persona-pillar-text">${data.keberatanDesc}</p>
+      </div>
+    </div>
+
+    <!-- 5. Featured Recommended Unit -->
+    <div class="persona-unit-card">
+      <div class="persona-unit-badge-row">
+        <span class="persona-unit-rec-pill">UNIT REKOMENDASI UTAMA</span>
+        <span class="persona-unit-tier-pill">${data.featuredUnit.cluster.toUpperCase()}</span>
+      </div>
+      <div class="persona-unit-body">
+        <div class="persona-unit-img-wrap">
+          <img src="${data.featuredUnit.image}" alt="${data.featuredUnit.name}" class="persona-unit-img" onerror="this.src='assets/drive/dalam-7.png'">
+          <span class="persona-unit-price-float">${data.featuredUnit.price}</span>
+        </div>
+        <div class="persona-unit-info">
+          <h4 class="persona-unit-name">${data.featuredUnit.name}</h4>
+          <p class="persona-unit-desc">${data.featuredUnit.desc}</p>
+          <div class="persona-unit-specs-row">
+            <span><strong>LB ${data.featuredUnit.lb} m²</strong> · LT ${data.featuredUnit.lt} m²</span>
+            <span><strong>${data.featuredUnit.beds}</strong> KT · <strong>${data.featuredUnit.baths}</strong> KM</span>
+            <span class="persona-unit-cicilan-tag">${data.featuredUnit.cicilan}</span>
+          </div>
+          <div class="persona-unit-actions">
+            <button type="button" class="btn-persona-unit-detail" onclick="openUnitDetail('${data.featuredUnit.cluster}', '${data.featuredUnit.unitId}')">
+              Lihat Detail & Denah Unit Ini
+            </button>
+            <button type="button" class="btn-persona-unit-custom" onclick="openUnitDetail('${data.featuredUnit.cluster}', '${data.featuredUnit.unitId}'); setTimeout(() => { const b = document.getElementById('btnStartCustomDenah'); if(b) b.scrollIntoView({behavior:'smooth'}); }, 300);">
+              Kustomisasi Ruangan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Curated Surat Cinta Cards -->
+    <div class="persona-curated-section">
+      <div class="persona-sec-header">
+        <h3 class="persona-sec-title">Kartu Keunggulan Pilihan (${data.curatedCards.length} Poin)</h3>
+        <span class="persona-sec-sub">Dipilih langsung dari 99 Keunggulan Bangunan sesuai kebutuhan Anda</span>
+      </div>
+      <div class="persona-surat-grid">
+        ${cardsHtml}
+      </div>
+    </div>
+
+    <!-- 7. Persona Quick Switcher Bar -->
+    <div class="persona-switcher-box">
+      <span class="persona-switcher-title">Jelajahi Persona Lainnya:</span>
+      <div class="persona-switcher-pills">
+        <button type="button" class="persona-switch-btn ${key === 'keluarga' ? 'is-active' : ''}" onclick="openPersonaDedicatedPage('keluarga')">P1 · Keluarga Muda</button>
+        <button type="button" class="persona-switch-btn ${key === 'usaha' ? 'is-active' : ''}" onclick="openPersonaDedicatedPage('usaha')">P2 · Pengusaha Lokal</button>
+        <button type="button" class="persona-switch-btn ${key === 'profesional' ? 'is-active' : ''}" onclick="openPersonaDedicatedPage('profesional')">P3 · Nakes & Dosen</button>
+        <button type="button" class="persona-switch-btn ${key === 'perantau' ? 'is-active' : ''}" onclick="openPersonaDedicatedPage('perantau')">P4 · Perantau Migran</button>
+        <button type="button" class="persona-switch-btn ${key === 'upgrade' ? 'is-active' : ''}" onclick="openPersonaDedicatedPage('upgrade')">P5 · Upgrader Pensiun</button>
+        <button type="button" class="persona-switch-btn ${key === 'hadiah' ? 'is-active' : ''}" onclick="openPersonaDedicatedPage('hadiah')">P6 · Hadiah Anak</button>
+      </div>
+    </div>
+
+    <!-- 8. WhatsApp & Floating Action Bar -->
+    <div class="persona-action-footer">
+      <a href="https://wa.me/6281234567890?text=${encodeURIComponent(data.waGreeting)}" target="_blank" rel="noopener noreferrer" class="btn-persona-wa-consult">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span>Konsultasi Jalur ${data.badge} via WhatsApp</span>
+      </a>
+      <button type="button" class="btn-persona-siteplan" onclick="switchLandingTab('SitePlan')">
+        Lihat Ketersediaan di Site Plan Kawasan →
+      </button>
+    </div>
+  `;
+
+  container.innerHTML = html;
+}
+
+
 function switchLandingTab(tabName, btnEl) {
   const th = document.querySelector('.top-header');
   if (th) th.style.display = 'none';
@@ -5023,6 +5436,11 @@ function switchLandingTab(tabName, btnEl) {
     const reg = document.getElementById('mitraRegisterView');
     if (hub) hub.style.display = 'block';
     if (reg) reg.style.display = 'none';
+  }
+
+  if (norm === 'Persona') {
+    const sc = document.getElementById('landingScrollContent');
+    if (sc) sc.scrollTop = 0;
   }
 
   if (norm === 'Fasilitas') {

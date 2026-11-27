@@ -5930,3 +5930,34 @@
     - Calibrated initial zoom level for Beranda map to `14.5` (closer from `14.2`), ensuring street names, Nagoya/Osaka/Tokyo cluster indicators, and all facility markers render crisply without crowding.
   - **Cache Buster Update**: Bumped to `v=20261127t` on `styles.css` and `app.js` in `index.html`.
 - **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
+---
+
+### [2026-11-27] Progress #122: Map Filter Repositioning Under Map & Persona Door-Opening Dynamic Routing
+- **Context & Objective**:
+  1. Reposition Leaflet radius and facility filter dropdowns (`#mapFilterDropdownBar` & `#berandaMapFilterDropdownBar`) to be located under the map container.
+  2. Restore pristine default Beranda without hook cards ("kembalikan halaman tanpa hook seperti semula").
+  3. Wire dynamic persona landing page routing triggered from persona URL parameters (e.g. `/?keluarga`, `/?usaha`, `/?profesional`, `/?perantau`, `/?upgrade`, `/?hadiah`) immediately upon opening the door overlay, matching Blueprint specifications (Chapter 3, 3.1 & 8.2).
+  4. Fix WCAG contrast defects on `.concept-filter-pill` buttons in Surat Cinta 99 Keunggulan classification bar.
+- **Key Changes Implemented**:
+  - **Map Dropdown Repositioning (`index.html`, `styles.css`)**:
+    - Relocated `#mapFilterDropdownBar` in Ruang 3 and `#berandaMapFilterDropdownBar` in Beranda directly underneath their respective Leaflet map canvases (`#parkLeafletMap` and `#berandaLeafletMap`).
+    - Styled `.map-filter-dropdown-bar` with `border-top: 1.5px solid rgba(223, 185, 109, 0.35);`, `box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.4);`, and `border-radius: 0 0 18px 18px;` for seamless visual docking under the map canvas.
+  - **Pristine Default Beranda (`index.html`, `app.js`)**:
+    - Completely removed `#berandaPersonaHookSection` from the Beranda layout; opening the door from a clean URL (`/`) directs strictly to the pristine Beranda experience ("Ada Rumah Ada Rasa Pulang") without any persona hook cards.
+  - **Dedicated Persona Routing Post-Door Opening (`app.js`, `index.html`, `styles.css`)**:
+    - Enhanced `detectPersonaFromUrl()` to support bare query flags (`?keluarga`, `?usaha`, `?profesional`, `?perantau`, `?upgrade`, `?hadiah`) and parameter queries (`?p=...`).
+    - Updated `finishOpening()`: upon door swing completion, if a persona parameter is present in the URL, the user is navigated directly to their dedicated persona landing page (`#panelPersona`).
+    - Built comprehensive `PERSONA_PAGE_DATA` and rendering engine (`renderPersonaDedicatedPage`):
+      - **P1 (`keluarga`)**: "Mulai mencicil rumah sendiri...", Nagoya B.03 Gold, KPR vs sewa, pra-cek KPR online 6 bank rekanan, Surat Cinta cards #21, #22, #28, #38, #46, #91, #93.
+      - **P2 (`usaha`)**: "Koridor Sudirman, dua garasi dalam...", Tokyo A.01 Diamond Big Lot (125 m²), diskon cash keras s.d 80 Jt vs tempo 24 bln, Surat Cinta cards #12, #16, #17, #30, #41, #73-75, #96.
+      - **P3 (`profesional`)**: "Dekat tempat kerja, pulang malam tetap tenang...", Nagoya B.04 Worksuite, 5-10 mnt ke RSUD/Univet, one-gate RFID 4K, video call tour 20 mnt, Surat Cinta cards #23, #43, #55-58, #61, #64, #70.
+      - **P4 (`perantau`)**: "Rumah di kampung halaman...", Nagoya B.05, tur 360°, rekening resmi PT Mandiri, Surat Cinta cards #34, #55-60, #65, #70, #95, #96, #99.
+      - **P5 (`upgrade`)**: "Lebih ringan dirawat...", Osaka C.02 Elderly Friendly (kamar tidur utama lantai 1), concierge & teknisi on-call, bantuan agen mitra jual rumah lama, Surat Cinta cards #03, #37-39, #57, #70, #71, #97.
+      - **P6 (`hadiah`)**: "Hadiah rumah pertama...", Nagoya B.06 (Rp 650 Jt), free membership clubhouse, SHM langsung atas nama anak, Surat Cinta cards #10, #14, #45, #64-69, #91, #98.
+    - Added return navigation (`btn-mitra-nav-back`) allowing instant return to pristine Beranda.
+  - **Surat Cinta Concept Filter Contrast Fix (`styles.css`)**:
+    - Upgraded `.concept-filter-pill` with high-contrast `#16241c` bold text on `#f7f4ec` warm cream background with `#dcd4c3` border.
+    - Standardized active pill `.concept-filter-pill.is-active` with Forest Green gradient and gold `#dfb96d` typography.
+  - **Eliminated Duplicate Script Tags (`index.html`)**:
+    - Removed duplicate `<script src="app.js..."></script>` tag preventing syntax identifier collision errors.
+- **Status**: Completed, Verified via Chrome DevTools MCP & Auto-Committed via RTK.

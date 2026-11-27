@@ -11,7 +11,8 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261127t" />
+  <link rel="stylesheet" href="styles.css?v=20261127y" />
+  <link rel="stylesheet" href="styles.css?v=20261127y" />
 </head>
 
 <body>
@@ -444,7 +445,10 @@
 
           <!-- Interactive Leaflet Map Visual Card -->
           <div class="map-visual-card is-hero-tall stagger-item" data-delay="160" id="mapVisualCard">
-            <!-- Filter Dropdown Bar: Radius & Fasilitas -->
+
+            <div id="parkLeafletMap" class="park-leaflet-map"></div>
+
+            <!-- Filter Dropdown Bar: Radius & Fasilitas (Di Bawah Peta) -->
             <div class="map-filter-dropdown-bar" id="mapFilterDropdownBar">
               <div class="map-filter-group">
                 <label for="mapRadiusSelect" class="map-filter-label">
@@ -483,9 +487,6 @@
                   <option value="AKSES UTAMA">Akses Jalan Utama</option>
                 </select>
               </div>
-            </div>
-
-            <div id="parkLeafletMap" class="park-leaflet-map"></div>
 
             <!-- Scroll Hint Pill -->
             <div class="map-scroll-hint-pill">
@@ -1884,91 +1885,7 @@
                 </div>
               </div>
 
-              <!-- 1. PERSONA ADAPTIVE HOOK & JOURNEY COMPONENT (Only displayed when persona URL param is active) -->
-              <div class="persona-hook-container" id="berandaPersonaHookSection" style="display: none;">
-                <div class="persona-hook-head-row">
-                  <span class="ph-section-eyebrow">PILIH PROFIL KEBUTUHAN ANDA</span>
-                  <span class="ph-section-hint">Menyesuaikan sudut pandang &amp; jalur jelajah kawasan</span>
-                </div>
-
-                <!-- 6 Persona Switcher Capsule Bar -->
-                <div class="persona-switcher-bar" id="berandaPersonaSwitcher" role="tablist" aria-label="Pilih Persona Pembeli">
-                  <button type="button" class="persona-pill is-active" data-p="keluarga" onclick="switchPersonaUrl('keluarga')">
-                    <span class="pp-icon">👨‍👩‍👧</span>
-                    <span class="pp-label">Keluarga Muda</span>
-                  </button>
-                  <button type="button" class="persona-pill" data-p="usaha" onclick="switchPersonaUrl('usaha')">
-                    <span class="pp-icon">💼</span>
-                    <span class="pp-label">Pengusaha Lokal</span>
-                  </button>
-                  <button type="button" class="persona-pill" data-p="profesional" onclick="switchPersonaUrl('profesional')">
-                    <span class="pp-icon">🩺</span>
-                    <span class="pp-label">Nakes &amp; Akademisi</span>
-                  </button>
-                  <button type="button" class="persona-pill" data-p="perantau" onclick="switchPersonaUrl('perantau')">
-                    <span class="pp-icon">🌏</span>
-                    <span class="pp-label">Perantau</span>
-                  </button>
-                  <button type="button" class="persona-pill" data-p="upgrade" onclick="switchPersonaUrl('upgrade')">
-                    <span class="pp-icon">🏡</span>
-                    <span class="pp-label">Upgrader</span>
-                  </button>
-                  <button type="button" class="persona-pill" data-p="hadiah" onclick="switchPersonaUrl('hadiah')">
-                    <span class="pp-icon">🎁</span>
-                    <span class="pp-label">Untuk Anak</span>
-                  </button>
-                  <button type="button" class="persona-pill persona-pill-reset" onclick="exitPersonaMode()" title="Kembali ke tampilan standar">
-                    <span class="pp-icon">↺</span>
-                    <span class="pp-label">Tampilan Asli</span>
-                  </button>
-                </div>
-
-                <!-- Active Persona Showcase Card -->
-                <div class="persona-active-card" id="personaActiveCard">
-                  <div class="pac-top-row">
-                    <span class="pac-badge" id="pacBadge">P1 · KELUARGA MUDA PROFESIONAL</span>
-                    <span class="pac-source-tag" id="pacSourceTag">Pintu Masuk: Reels/TikTok "cicilan vs kontrak"</span>
-                  </div>
-
-                  <!-- Hook Pertama di Layar -->
-                  <div class="pac-hook-box">
-                    <span class="pac-hook-label">HOOK PERTAMA DI LAYAR</span>
-                    <p class="pac-hook-text" id="pacHookText">"Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?"</p>
-                  </div>
-
-                  <!-- Jalur Favorit Flow Steps -->
-                  <div class="pac-journey-box">
-                    <div class="pac-journey-label">
-                      <span>JALUR FAVORIT:</span>
-                      <strong id="pacFirstRoomLabel">Mulai: Hitung → Rumah Gold</strong>
-                    </div>
-                    <div class="pac-flow-steps" id="pacFlowSteps">
-                      <!-- Rendered dynamically via JS -->
-                    </div>
-                  </div>
-
-                  <!-- Momen "Aha" & Solusi Keberatan Utama -->
-                  <div class="pac-insights-grid">
-                    <div class="pac-insight-col">
-                      <span class="pic-tag tag-aha">MOMEN "AHA"</span>
-                      <p class="pic-text" id="pacAhaText">Cicilan Nagoya B.03 dibandingkan biaya kontrak</p>
-                    </div>
-                    <div class="pac-insight-col">
-                      <span class="pic-tag tag-solution">JAWABAN KEBERATAN</span>
-                      <p class="pic-text" id="pacObjectionText">DP &amp; KPR ditolak → simulasi DP, pra-cek KPR online, bank partner</p>
-                    </div>
-                  </div>
-
-                  <!-- Action CTA Button -->
-                  <button type="button" class="btn-primary-forest btn-launch-journey" id="btnLaunchPersonaJourney" onclick="launchPersonaJourney()">
-                    <span id="btnLaunchJourneyText">Jelajahi Jalur Favorit: Hitung → Rumah Gold →</span>
-                  </button>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- 2. PRESALE EXCLUSIVE HERO HEADER -->
+              <!-- 2. PRESALE EXCLUSIVE HERO HEADER -->
             <div class="beranda-hero-box">
 
 
@@ -2217,7 +2134,10 @@
 
               <!-- Interactive Leaflet Map Visual Card (Sama Persis dengan Ruang Peta) -->
               <div class="map-visual-card is-hero-tall" id="berandaMapVisualCard">
-                <!-- Filter Dropdown Bar: Radius & Fasilitas -->
+
+                <div id="berandaLeafletMap" class="park-leaflet-map"></div>
+
+                <!-- Filter Dropdown Bar: Radius & Fasilitas (Di Bawah Peta) -->
                 <div class="map-filter-dropdown-bar" id="berandaMapFilterDropdownBar">
                   <div class="map-filter-group">
                     <label for="berandaMapRadiusSelect" class="map-filter-label">
@@ -2257,9 +2177,6 @@
                       <option value="olahraga">Olahraga &amp; Rekreasi</option>
                     </select>
                   </div>
-                </div>
-
-                <div id="berandaLeafletMap" class="park-leaflet-map"></div>
 
                 <!-- Scroll Hint Pill -->
                 <div class="map-scroll-hint-pill">
@@ -4906,664 +4823,696 @@
                   </div>
                 </div>
 
+                <!-- 4 Highlight Areas with Images -->
                 <!-- 4 Highlight Areas with Images (Click to open Katalog Unit) -->
                 <div class="clubhouse-areas-grid">
-                  <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0" title="Buka Katalog Unit">
-                    <div class="ch-area-img-box">
-                      <img src="assets/drive/gate.png" alt="Marketing Gallery" class="ch-area-img" />
-                      <span class="ch-area-badge">Lantai 1</span>
+                  <div class="ch-area-tile">
+                    <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                      title="Buka Katalog Unit">
+                      <div class="ch-area-img-box">
+                        <img src="assets/drive/gate.png" alt="Marketing Gallery" class="ch-area-img" />
+                        <span class="ch-area-badge">Lantai 1</span>
+                      </div>
+                      <div class="ch-area-content">
+                        <strong>Marketing Gallery</strong>
+                        <small>Pusat konsultasi &amp; legalitas resmi</small>
+                      </div>
                     </div>
-                    <div class="ch-area-content">
-                      <strong>Marketing Gallery</strong>
-                      <small>Pusat konsultasi &amp; legalitas resmi</small>
+                    <div class="ch-area-tile">
+                      <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                        title="Buka Katalog Unit">
+                        <div class="ch-area-img-box">
+                          <img src="assets/room-bersama.jpg" alt="Gym &amp; Fitness" class="ch-area-img" />
+                          <span class="ch-area-badge">Lantai 2</span>
+                        </div>
+                        <div class="ch-area-content">
+                          <strong>Gym &amp; Fitness</strong>
+                          <small>Kebugaran kardio ber-AC lantai 2</small>
+                        </div>
+                      </div>
+                      <div class="ch-area-tile">
+                        <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                          title="Buka Katalog Unit">
+                          <div class="ch-area-img-box">
+                            <img src="assets/drive/dalam-6.png" alt="Meeting &amp; Lounge" class="ch-area-img" />
+                            <span class="ch-area-badge">Lantai 1</span>
+                          </div>
+                          <div class="ch-area-content">
+                            <strong>Meeting &amp; Lounge</strong>
+                            <small>Ruang pertemuan komunitas elegan</small>
+                          </div>
+                        </div>
+                        <div class="ch-area-tile">
+                          <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                            title="Buka Katalog Unit">
+                            <div class="ch-area-img-box">
+                              <img src="assets/drive/clubhousee.png" alt="Resort Pool" class="ch-area-img" />
+                              <span class="ch-area-badge">Outdoor</span>
+                            </div>
+                            <div class="ch-area-content">
+                              <strong>Resort Pool</strong>
+                              <small>Kolam renang dewasa &amp; anak terawat</small>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- SPACIOUS & PREMIUM -->
+                      <div class="landing-section-card">
+                        <div class="section-card-head">
+                          <span class="section-tag-gold">SPACIOUS &amp; PREMIUM</span>
+                          <h3 class="section-card-title">Terbesar di Kelasnya</h3>
+                          <p class="section-card-sub">Ruang lebih luas untuk kenyamanan tanpa kompromi.</p>
+                        </div>
+                        <div class="spacious-metrics-grid">
+                          <div class="spacious-metric-card">
+                            <span class="metric-val">88 m²</span>
+                            <strong class="metric-label">Main Hall</strong>
+                          </div>
+                          <div class="spacious-metric-card">
+                            <span class="metric-val">68,25 m²</span>
+                            <strong class="metric-label">Dining &amp; Lounge</strong>
+                          </div>
+                          <div class="spacious-metric-card">
+                            <span class="metric-val">21 m²</span>
+                            <strong class="metric-label">Gym Area</strong>
+                          </div>
+                          <div class="spacious-metric-card highlight-card">
+                            <span class="metric-val">177,25 m²</span>
+                            <strong class="metric-label">Total Luas</strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- FASILITAS UNGGULAN -->
+                      <div class="landing-section-card">
+                        <div class="section-card-head">
+                          <span class="section-tag-gold">FASILITAS UNGGULAN</span>
+                          <h3 class="section-card-title">Ruang di Setiap Lantai</h3>
+                        </div>
+                        <div class="floors-specs-grid">
+                          <div class="floor-spec-card">
+                            <div class="floor-tag">Lantai 1</div>
+                            <h4>Ruang Utama</h4>
+                            <p>Area lobby dan lounge elegan untuk menyambut tamu dengan kenyamanan maksimal.</p>
+                          </div>
+                          <div class="floor-spec-card">
+                            <div class="floor-tag">Lantai 2</div>
+                            <h4>Ruang Gym &amp; Lounge</h4>
+                            <p>Fasilitas kebugaran modern dengan pemandangan hijau yang menenangkan.</p>
+                          </div>
+                        </div>
+
+                        <div class="section-card-head" style="margin-top: 14px;">
+                          <h4 class="section-card-title" style="font-size: 13.5px;">Ruang di Halaman Sendiri</h4>
+                        </div>
+                        <div class="floors-specs-grid">
+                          <div class="floor-spec-card">
+                            <div class="floor-tag-sub">Taman &amp; Rekreasi</div>
+                            <h4>Kids' Playground</h4>
+                            <p>Area bermain anak yang aman, menyenangkan, dan penuh warna.</p>
+                          </div>
+                          <div class="floor-spec-card">
+                            <div class="floor-tag-sub">Area Terbuka</div>
+                            <h4>BBQ &amp; Garden Terrace</h4>
+                            <p>Ruang terbuka untuk acara kebersamaan bersama keluarga dan teman.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- KENYAMANAN TANPA BATAS -->
+                      <div class="landing-section-card">
+                        <div class="section-card-head">
+                          <span class="section-tag-gold">HIDUP NYAMAN, SETIAP HARI</span>
+                          <h3 class="section-card-title">Kenyamanan Tanpa Batas</h3>
+                          <p class="section-card-sub">
+                            Clubhouse The Park Townhouse hadir untuk melengkapi gaya hidup modern Anda dengan fasilitas
+                            premium,
+                            suasana eksklusif, dan ruang yang dirancang untuk setiap momen berharga.
+                          </p>
+                        </div>
+                        <div class="comfort-pillars-grid">
+                          <div class="comfort-pillar-card">
+                            <span class="cp-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon
+                                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                              </svg></span>
+                            <strong>Desain Modern &amp; Elegan</strong>
+                            <p>Material berkualitas tinggi dengan arsitektur modern yang timeless.</p>
+                          </div>
+                          <div class="comfort-pillar-card">
+                            <span class="cp-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                              </svg></span>
+                            <strong>Privasi &amp; Keamanan Terjamin</strong>
+                            <p>Akses eksklusif untuk penghuni dengan sistem keamanan 24 jam.</p>
+                          </div>
+                        </div>
+
+                        <!-- Final CTA -->
+                        <div class="f-detail-footer-cta">
+                          <h4>Rasakan pengalaman hidup yang lebih lengkap di The Park Townhouse</h4>
+                          <div class="f-cta-btns-row">
+                            <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Unit')">
+                              <span>Lihat Unit</span>
+                            </button>
+                            <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
+                              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                <path
+                                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
+                              </svg>
+                              <span>Tanya Marketing</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0" title="Buka Katalog Unit">
-                    <div class="ch-area-img-box">
-                      <img src="assets/room-bersama.jpg" alt="Gym &amp; Fitness" class="ch-area-img" />
-                      <span class="ch-area-badge">Lantai 2</span>
+
+                    <!-- DETAIL SUBPAGE 2: ANDARA IMPERIAL SUPER APP -->
+                    <div class="fasilitas-subpage" id="fasilitasDetail_superapp" style="display: none;">
+                      <!-- Navigation Header -->
+                      <div class="fasilitas-subpage-header">
+                        <h2 class="fasilitas-nav-title">Fasilitas</h2>
+                      </div>
+
+                      <!-- Segmented Slide Bar (Detached Below Navbar) -->
+                      <div class="fasilitas-cluster-bar-wrap">
+                        <div class="fasilitas-subpage-pills">
+                          <button type="button" class="f-sub-pill is-active"
+                            onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
+                          <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super
+                            App</button>
+                          <button type="button" class="f-sub-pill"
+                            onclick="openFasilitasDetail('hospitality')">Hospitality</button>
+                        </div>
+                      </div>
+
+                      <!-- Hero Card with Visual Image -->
+                      <div class="landing-section-card" style="padding: 0; overflow: hidden;">
+                        <div class="f-detail-hero-wrap">
+                          <img src="assets/drive/gate.png" alt="Andara Imperial Super App Living"
+                            class="f-detail-hero-img" />
+                          <div class="f-detail-hero-overlay">
+                            <span class="section-tag-gold">FASILITAS DALAM GENGGAMAN</span>
+                            <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">Andara Imperial
+                              Super App
+                            </h2>
+                            <p style="color: #e3ede6; font-size: 11px; line-height: 1.5; margin: 0;">
+                              Ekosistem kehidupan pintar dalam genggaman tangan — 24 jam sehari terintegrasi dengan
+                              akses
+                              gerbang, clubhouse, dan seluruh fasilitas kawasan The Park Townhouse Sukoharjo.
+                            </p>
+                          </div>
+                        </div>
+
+                        <!-- Stats Bar & Badges (Matching Clubhouse & Hospitality) -->
+                        <div class="f-detail-stats-bar">
+                          <div class="f-stat-item">
+                            <strong class="stat-num">Smart Home IoT</strong>
+                            <span class="stat-lbl">Integrasi Ekosistem Pintar</span>
+                          </div>
+                          <div class="f-badge-pills-row">
+                            <span class="f-badge-pill">Online 24/7</span>
+                            <span class="f-badge-pill">Ver. Pro</span>
+                            <span class="f-badge-pill">Aman &amp; Terenkripsi</span>
+                          </div>
+                        </div>
+
+                        <div style="padding: 12px 14px;">
+                          <div class="superapp-metrics-triptych">
+                            <div class="sa-metric-tile">
+                              <strong class="sa-val">Online 24/7</strong>
+                              <span class="sa-lbl">Akses Kapan Saja</span>
+                            </div>
+                            <div class="sa-metric-tile">
+                              <strong class="sa-val">Ver. Pro</strong>
+                              <span class="sa-lbl">Fitur Lengkap</span>
+                            </div>
+                            <div class="sa-metric-tile">
+                              <strong class="sa-val">Smart Home IoT</strong>
+                              <span class="sa-lbl">Ekosistem Pintar</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- FITUR UNGGULAN & DEMO INTERAKTIF -->
+                      <div class="landing-section-card">
+                        <div class="section-card-head" style="margin-bottom: 4px;">
+                          <span class="section-tag-gold">KONTROL PINTAR KAWASAN</span>
+                          <h3 class="section-card-title">Fitur Unggulan Super App</h3>
+                          <p class="section-card-sub">Demo interaktif — ketuk kartu fitur untuk mencoba kendali
+                            langsung.</p>
+                        </div>
+
+                        <!-- 6 Interactive Feature Cards Grid -->
+                        <div class="sa-features-grid">
+                          <div class="sa-feature-card" onclick="demoAppAction('lock')">
+                            <div class="sa-card-top">
+                              <span class="sa-card-badge">TERKUNCI</span>
+                              <span class="sa-svg-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                  stroke-width="2">
+                                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                </svg>
+                              </span>
+                            </div>
+                            <h4>Smart Lock Pintu Utama</h4>
+                            <p>Kendalikan kunci pintu rumah dari mana saja via Bluetooth &amp; Wi-Fi IoT tanpa repot
+                              kunci
+                              fisik.</p>
+                            <button type="button" class="sa-card-action">Buka Pintu (Unlock)</button>
+                          </div>
+
+                          <div class="sa-feature-card" onclick="demoAppAction('qr')">
+                            <div class="sa-card-top">
+                              <span class="sa-card-badge">AVENUE GATE QR</span>
+                              <span class="sa-svg-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                  stroke-width="2">
+                                  <rect x="3" y="3" width="7" height="7" />
+                                  <rect x="14" y="3" width="7" height="7" />
+                                  <rect x="3" y="14" width="7" height="7" />
+                                  <path d="M14 14h3v3h-3zM17 17h4v4h-4z" />
+                                </svg>
+                              </span>
+                            </div>
+                            <h4>Pass Akses QR Tamu</h4>
+                            <p>Buat kode QR sementara untuk tamu atau kurir agar bisa langsung melintas gerbang tanpa
+                              hambatan.
+                            </p>
+                            <button type="button" class="sa-card-action">Generate QR Tamu</button>
+                          </div>
+
+                          <div class="sa-feature-card" onclick="demoAppAction('booking')">
+                            <div class="sa-card-top">
+                              <span class="sa-card-badge">CLUBHOUSE</span>
+                              <span class="sa-svg-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                  stroke-width="2">
+                                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                  <line x1="16" y1="2" x2="16" y2="6" />
+                                  <line x1="8" y1="2" x2="8" y2="6" />
+                                  <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
+                              </span>
+                            </div>
+                            <h4>Booking Gym &amp; Kolam Renang</h4>
+                            <p>Reservasi slot olahraga, kolam renang, atau ruang komunitas di clubhouse tanpa perlu
+                              antre.</p>
+                            <button type="button" class="sa-card-action">Pesan Slot</button>
+                          </div>
+
+                          <div class="sa-feature-card" onclick="demoAppAction('ipl')">
+                            <div class="sa-card-top">
+                              <span class="sa-card-badge">TRANSPARAN</span>
+                              <span class="sa-svg-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                  stroke-width="2">
+                                  <path
+                                    d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z" />
+                                  <line x1="8" y1="8" x2="16" y2="8" />
+                                  <line x1="8" y1="12" x2="16" y2="12" />
+                                </svg>
+                              </span>
+                            </div>
+                            <h4>Iuran Pemeliharaan (IPL)</h4>
+                            <p>Tagihan keamanan, kebersihan, dan perawatan taman dikelola transparan dan dibayar online.
+                            </p>
+                            <button type="button" class="sa-card-action">Bayar Virtual Account</button>
+                          </div>
+
+                          <div class="sa-feature-card" onclick="demoAppAction('maint')">
+                            <div class="sa-card-top">
+                              <span class="sa-card-badge">LAYANAN</span>
+                              <span class="sa-svg-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                  stroke-width="2">
+                                  <path
+                                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                                </svg>
+                              </span>
+                            </div>
+                            <h4>Lapor Kendala / Maintenance</h4>
+                            <p>Ajukan perbaikan atau kendala rumah langsung ke tim pengelola dan pantau progresnya.</p>
+                            <button type="button" class="sa-card-action">Buat Laporan</button>
+                          </div>
+
+                          <div class="sa-feature-card is-sos-card" onclick="demoAppAction('sos')">
+                            <div class="sa-card-top">
+                              <span class="sa-card-badge badge-sos">DARURAT</span>
+                              <span class="sa-svg-icon sa-svg-sos">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                  stroke-width="2">
+                                  <polygon points="12 2 2 22 22 22 12 2" />
+                                  <line x1="12" y1="9" x2="12" y2="13" />
+                                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                                </svg>
+                              </span>
+                            </div>
+                            <h4>Emergency Panic Button</h4>
+                            <p>Satu ketukan memanggil satpam dan bantuan darurat kawasan kapan pun dibutuhkan.</p>
+                            <button type="button" class="sa-card-action">Kirim SOS</button>
+                          </div>
+                        </div>
+
+                        <div class="app-demo-feedback" id="appDemoFeedbackSubpage" style="margin-top: 10px;">
+                          <span>Ketuk kartu fitur di atas untuk mencoba simulasi kendali pintar langsung.</span>
+                        </div>
+                      </div>
+
+                      <!-- RASAKAN HIDUP PINTAR CTA -->
+                      <div class="landing-section-card">
+                        <div class="f-detail-footer-cta">
+                          <span class="section-tag-gold">EKOSISTEM DIGITAL</span>
+                          <h4>Rasakan Hidup Pintar di The Park Townhouse Sukoharjo</h4>
+                          <p style="color: #5c6860; font-size: 11px; margin: 4px 0 12px;">Setiap unit otomatis terhubung
+                            ke
+                            Andara Imperial Super App setelah serah terima.</p>
+                          <div class="f-cta-btns-row">
+                            <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Unit')">
+                              <span>Amankan Unit Anda</span>
+                            </button>
+                            <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
+                              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                <path
+                                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
+                              </svg>
+                              <span>Tanya Marketing</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <div class="ch-area-content">
-                      <strong>Gym &amp; Fitness</strong>
-                      <small>Kebugaran kardio ber-AC lantai 2</small>
+
+                    <!-- DETAIL SUBPAGE 3: ANDARA MANAJEMEN HOSPITALITY -->
+                    <div class="fasilitas-subpage" id="fasilitasDetail_hospitality" style="display: none;">
+                      <!-- Navigation Header -->
+                      <div class="fasilitas-subpage-header">
+                        <h2 class="fasilitas-nav-title">Fasilitas</h2>
+                      </div>
+
+                      <!-- Segmented Slide Bar (Detached Below Navbar) -->
+                      <div class="fasilitas-cluster-bar-wrap">
+                        <div class="fasilitas-subpage-pills">
+                          <button type="button" class="f-sub-pill is-active"
+                            onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
+                          <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super
+                            App</button>
+                          <button type="button" class="f-sub-pill"
+                            onclick="openFasilitasDetail('hospitality')">Hospitality</button>
+                        </div>
+                      </div>
+
+                      <!-- Hero Card with Visual Header & Streamlined Content -->
+                      <div class="landing-section-card" style="padding: 0; overflow: hidden;">
+                        <div class="f-detail-hero-wrap">
+                          <img src="assets/drive/aerial-drone.jpeg" alt="Andara Manajemen Hospitality"
+                            class="f-detail-hero-img" />
+                          <div class="f-detail-hero-overlay">
+                            <span class="section-tag-gold">LAYANAN PENGELOLAAN PROPERTI</span>
+                            <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">Andara Manajemen
+                              Hospitality</h2>
+                            <p style="color: #e3ede6; font-size: 11px; line-height: 1.45; margin: 0;">
+                              Kelola unit sewa dengan standar bintang lima untuk penghasilan pasif maksimal tanpa repot.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;">
+                          <div class="f-badge-pills-row" style="justify-content: center;">
+                            <span class="f-badge-pill">Full-Service</span>
+                            <span class="f-badge-pill">6–8% p.a. Yield</span>
+                            <span class="f-badge-pill">Laporan Transparan</span>
+                          </div>
+
+                          <div class="f-cta-btns-row">
+                            <button type="button" class="btn-primary-forest" onclick="openQuickModal('wa')">
+                              <span>Titipkan Unit Saya</span>
+                            </button>
+                            <button type="button" class="btn-secondary-link" onclick="scrollToHospCalc()">
+                              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="4" y="2" width="16" height="20" rx="2" />
+                                <line x1="8" y1="6" x2="16" y2="6" />
+                                <line x1="16" y1="14" x2="16" y2="18" />
+                                <path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01" />
+                              </svg>
+                              <span>Simulasi Keuntungan</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- SATU MITRA, SEMUA BERES (6 LAYANAN) -->
+                      <div class="landing-section-card">
+                        <div class="section-card-head">
+                          <span class="section-tag-gold">SATU MITRA, SEMUA BERES</span>
+                          <h3 class="section-card-title">Layanan Andara Manajemen Hospitality</h3>
+                        </div>
+                        <div class="hosp-services-grid">
+                          <div class="hosp-service-card">
+                            <div class="hosp-service-img-box">
+                              <img src="assets/drive/aerial-drone.jpeg" alt="Investasi Masa Depan"
+                                class="hosp-service-img" />
+                              <span class="hosp-service-badge">Aset</span>
+                            </div>
+                            <div class="hosp-service-content">
+                              <h4>Investasi Masa Depan</h4>
+                              <p>Keuntungan ganda untuk masa depan yang lebih pasti.</p>
+                            </div>
+                          </div>
+                          <div class="hosp-service-card">
+                            <div class="hosp-service-img-box">
+                              <img src="assets/drive/dalam-9.png" alt="Housekeeping &amp; Perawatan"
+                                class="hosp-service-img" />
+                              <span class="hosp-service-badge">Higienis</span>
+                            </div>
+                            <div class="hosp-service-content">
+                              <h4>Housekeeping &amp; Perawatan</h4>
+                              <p>Kebersihan berkala, perawatan taman, dan perbaikan minor menjaga unit selalu prima
+                                &amp;
+                                bernilai tinggi.</p>
+                            </div>
+                          </div>
+                          <div class="hosp-service-card">
+                            <div class="hosp-service-img-box">
+                              <img src="assets/drive/dalam-6.png" alt="Layanan Concierge" class="hosp-service-img" />
+                              <span class="hosp-service-badge">Bintang 5</span>
+                            </div>
+                            <div class="hosp-service-content">
+                              <h4>Layanan Concierge</h4>
+                              <p>Check-in/out tamu, penyambutan, dan bantuan kebutuhan penghuni ala hospitality hotel
+                                bintang
+                                lima.</p>
+                            </div>
+                          </div>
+                          <div class="hosp-service-card">
+                            <div class="hosp-service-img-box">
+                              <img src="assets/drive/gate.png" alt="Estate Management" class="hosp-service-img" />
+                              <span class="hosp-service-badge">24 Jam</span>
+                            </div>
+                            <div class="hosp-service-content">
+                              <h4>Estate Management</h4>
+                              <p>Keamanan one-gate 24 jam, pengelolaan IPL, dan koordinasi fasilitas kawasan secara
+                                profesional.
+                              </p>
+                            </div>
+                          </div>
+                          <div class="hosp-service-card">
+                            <div class="hosp-service-img-box">
+                              <img src="assets/drive/housee.jpeg" alt="Pemasaran Sewa" class="hosp-service-img" />
+                              <span class="hosp-service-badge">Multi-Platform</span>
+                            </div>
+                            <div class="hosp-service-content">
+                              <h4>Pemasaran Sewa</h4>
+                              <p>Listing multi-platform, fotografi, dan promosi aktif untuk menjaga tingkat hunian tetap
+                                tinggi.
+                              </p>
+                            </div>
+                          </div>
+                          <div class="hosp-service-card">
+                            <div class="hosp-service-img-box">
+                              <img src="assets/drive/dalam-12.png" alt="Pelaporan Transparan"
+                                class="hosp-service-img" />
+                              <span class="hosp-service-badge">Real-Time</span>
+                            </div>
+                            <div class="hosp-service-content">
+                              <h4>Pelaporan Transparan</h4>
+                              <p>Laporan pemasukan, okupansi, dan biaya bulanan real-time — terintegrasi Andara Imperial
+                                Super
+                                App.</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- PASSIVE INCOME DALAM 1 KALI KLIK (4 TAHAPAN) -->
+                      <div class="landing-section-card">
+                        <div class="section-card-head">
+                          <span class="section-tag-gold">PROSES PRAKTIS</span>
+                          <h3 class="section-card-title">Passive Income dalam 1 kali Klik</h3>
+                        </div>
+                        <div class="hosp-steps-grid">
+                          <div class="hosp-step-card">
+                            <div class="hs-step-num">01</div>
+                            <h4>Pembelian Unit</h4>
+                            <p>Pilih unit hunian favorit Anda di The Park Townhouse.</p>
+                          </div>
+                          <div class="hosp-step-card">
+                            <div class="hs-step-num">02</div>
+                            <h4>Aktivasi Layanan</h4>
+                            <p>Daftarkan unit ke program pengelolaan Andara Hospitality.</p>
+                          </div>
+                          <div class="hosp-step-card">
+                            <div class="hs-step-num">03</div>
+                            <h4>Pengelolaan Penuh</h4>
+                            <p>Tim profesional mengurus pemasaran, tamu, hingga pemeliharaan.</p>
+                          </div>
+                          <div class="hosp-step-card">
+                            <div class="hs-step-num">04</div>
+                            <h4>Terima Pasif Income</h4>
+                            <p>Pantau laporan berkala &amp; nikmati hasil sewa langsung ke rekening Anda.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- MENGAPA DITITIPKAN KE KAMI? -->
+                      <div class="landing-section-card">
+                        <div class="section-card-head">
+                          <span class="section-tag-gold">MENGAPA DITITIPKAN KE KAMI?</span>
+                          <h3 class="section-card-title">Investasi Tenang, Hasil Berjalan</h3>
+                        </div>
+                        <div class="hosp-benefits-list">
+                          <div class="hb-item">
+                            <span class="hb-check"><svg viewBox="0 0 24 24" width="10" height="10" fill="none"
+                                stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12" />
+                              </svg></span>
+                            <span>100% hands-off — cocok untuk investor &amp; perantau</span>
+                          </div>
+                          <div class="hb-item">
+                            <span class="hb-check"><svg viewBox="0 0 24 24" width="10" height="10" fill="none"
+                                stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12" />
+                              </svg></span>
+                            <span>Penyewa terverifikasi &amp; kontrak legal</span>
+                          </div>
+                          <div class="hb-item">
+                            <span class="hb-check"><svg viewBox="0 0 24 24" width="10" height="10" fill="none"
+                                stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12" />
+                              </svg></span>
+                            <span>Unit terawat, nilai jual kembali terjaga</span>
+                          </div>
+                          <div class="hb-item">
+                            <span class="hb-check"><svg viewBox="0 0 24 24" width="10" height="10" fill="none"
+                                stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12" />
+                              </svg></span>
+                            <span>Terintegrasi Andara Imperial Super App</span>
+                          </div>
+                          <div class="hb-item">
+                            <span class="hb-check"><svg viewBox="0 0 24 24" width="10" height="10" fill="none"
+                                stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12" />
+                              </svg></span>
+                            <span>Tim hospitality profesional berpengalaman</span>
+                          </div>
+                        </div>
+                        <button type="button" class="btn-primary-forest" onclick="openQuickModal('wa')"
+                          style="margin-top: 14px; width: 100%;">
+                          <span>Konsultasi Pengelolaan</span>
+                        </button>
+                      </div>
+
+                      <!-- SIMULASI KEUNTUNGAN INVESTASI (KALKULATOR) -->
+                      <div class="landing-section-card" id="hospSimSection">
+                        <div class="section-card-head">
+                          <span class="section-tag-gold">SIMULASI KEUNTUNGAN INVESTASI</span>
+                          <h3 class="section-card-title">Sewa + Kenaikan Nilai Properti</h3>
+                        </div>
+
+                        <div class="hosp-sim-tabs">
+                          <button type="button" class="hosp-sim-pill is-active" id="hospSimTab60"
+                            onclick="switchHospSimType('t60')">Type 60</button>
+                          <button type="button" class="hosp-sim-pill" id="hospSimTab80"
+                            onclick="switchHospSimType('t80')">Type
+                            80</button>
+                        </div>
+
+                        <div class="hosp-calc-display-card">
+                          <div class="hosp-calc-row">
+                            <span>Harga Unit</span>
+                            <strong id="hospSimUnitPrice">Rp 498.278.753</strong>
+                          </div>
+                          <div class="hosp-calc-row">
+                            <span>Estimasi Sewa / Bulan</span>
+                            <strong id="hospSimRentMonth">Rp 3.000.000</strong>
+                          </div>
+                          <div class="hosp-calc-row">
+                            <span>Lama Investasi</span>
+                            <strong>5 Tahun</strong>
+                          </div>
+
+                          <div class="hosp-roi-triptych">
+                            <div class="roi-item">
+                              <strong id="hospSimRoiTotal">111%</strong>
+                              <span>ROI Total</span>
+                            </div>
+                            <div class="roi-item">
+                              <strong id="hospSimRoiYear">22.2%</strong>
+                              <span>ROI / Thn</span>
+                            </div>
+                            <div class="roi-item">
+                              <strong id="hospSimRentYield">7.2%</strong>
+                              <span>Yield Sewa</span>
+                            </div>
+                          </div>
+
+                          <div class="hosp-total-profit-box">
+                            <span class="profit-lbl">Total Estimasi Keuntungan (5 Thn)</span>
+                            <strong class="profit-num" id="hospSimTotalProfit">Rp 553.709.065</strong>
+                            <span class="profit-sub" id="hospSimProfitBreakdown">Sewa Rp 180.000.000 + Capital Gain +Rp
+                              373.709.065</span>
+                          </div>
+
+                          <small class="hosp-calc-disclaimer">
+                            *Estimasi non-mengikat berbasis potensi kawasan (yield 6–8% &amp; capital gain 12–18% p.a.).
+                            Hasil
+                            bergantung kondisi pasar.
+                          </small>
+                        </div>
+                      </div>
+
+                      <!-- MILIKI UNIT CTA -->
+                      <div class="landing-section-card">
+                        <div class="f-detail-footer-cta">
+                          <span class="section-tag-gold">PENUTUP</span>
+                          <h4>Miliki Unit, Biarkan Kami yang Mengurus</h4>
+                          <p style="color: #5c6860; font-size: 11.5px; margin: 4px 0 14px;">
+                            Setiap unit The Park Townhouse Sukoharjo dapat dikelola penuh oleh Andara Manajemen
+                            Hospitality —
+                            terhubung otomatis dengan Andara Imperial Super App.
+                          </p>
+                          <div class="f-cta-btns-row">
+                            <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Unit')">
+                              <span>Amankan Unit Anda</span>
+                            </button>
+                            <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
+                              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                <path
+                                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
+                              </svg>
+                              <span>Tanya Marketing</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0" title="Buka Katalog Unit">
-                    <div class="ch-area-img-box">
-                      <img src="assets/drive/dalam-6.png" alt="Meeting &amp; Lounge" class="ch-area-img" />
-                      <span class="ch-area-badge">Lantai 1</span>
-                    </div>
-                    <div class="ch-area-content">
-                      <strong>Meeting &amp; Lounge</strong>
-                      <small>Ruang pertemuan komunitas elegan</small>
-                    </div>
-                  </div>
-                  <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0" title="Buka Katalog Unit">
-                    <div class="ch-area-img-box">
-                      <img src="assets/drive/clubhousee.png" alt="Resort Pool" class="ch-area-img" />
-                      <span class="ch-area-badge">Outdoor</span>
-                    </div>
-                    <div class="ch-area-content">
-                      <strong>Resort Pool</strong>
-                      <small>Kolam renang dewasa &amp; anak terawat</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- SPACIOUS & PREMIUM -->
-              <div class="landing-section-card">
-                <div class="section-card-head">
-                  <span class="section-tag-gold">SPACIOUS &amp; PREMIUM</span>
-                  <h3 class="section-card-title">Terbesar di Kelasnya</h3>
-                  <p class="section-card-sub">Ruang lebih luas untuk kenyamanan tanpa kompromi.</p>
-                </div>
-                <div class="spacious-metrics-grid">
-                  <div class="spacious-metric-card">
-                    <span class="metric-val">88 m²</span>
-                    <strong class="metric-label">Main Hall</strong>
-                  </div>
-                  <div class="spacious-metric-card">
-                    <span class="metric-val">68,25 m²</span>
-                    <strong class="metric-label">Dining &amp; Lounge</strong>
-                  </div>
-                  <div class="spacious-metric-card">
-                    <span class="metric-val">21 m²</span>
-                    <strong class="metric-label">Gym Area</strong>
-                  </div>
-                  <div class="spacious-metric-card highlight-card">
-                    <span class="metric-val">177,25 m²</span>
-                    <strong class="metric-label">Total Luas</strong>
-                  </div>
-                </div>
-              </div>
-
-              <!-- FASILITAS UNGGULAN -->
-              <div class="landing-section-card">
-                <div class="section-card-head">
-                  <span class="section-tag-gold">FASILITAS UNGGULAN</span>
-                  <h3 class="section-card-title">Ruang di Setiap Lantai</h3>
-                </div>
-                <div class="floors-specs-grid">
-                  <div class="floor-spec-card">
-                    <div class="floor-tag">Lantai 1</div>
-                    <h4>Ruang Utama</h4>
-                    <p>Area lobby dan lounge elegan untuk menyambut tamu dengan kenyamanan maksimal.</p>
-                  </div>
-                  <div class="floor-spec-card">
-                    <div class="floor-tag">Lantai 2</div>
-                    <h4>Ruang Gym &amp; Lounge</h4>
-                    <p>Fasilitas kebugaran modern dengan pemandangan hijau yang menenangkan.</p>
-                  </div>
-                </div>
-
-                <div class="section-card-head" style="margin-top: 14px;">
-                  <h4 class="section-card-title" style="font-size: 13.5px;">Ruang di Halaman Sendiri</h4>
-                </div>
-                <div class="floors-specs-grid">
-                  <div class="floor-spec-card">
-                    <div class="floor-tag-sub">Taman &amp; Rekreasi</div>
-                    <h4>Kids' Playground</h4>
-                    <p>Area bermain anak yang aman, menyenangkan, dan penuh warna.</p>
-                  </div>
-                  <div class="floor-spec-card">
-                    <div class="floor-tag-sub">Area Terbuka</div>
-                    <h4>BBQ &amp; Garden Terrace</h4>
-                    <p>Ruang terbuka untuk acara kebersamaan bersama keluarga dan teman.</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- KENYAMANAN TANPA BATAS -->
-              <div class="landing-section-card">
-                <div class="section-card-head">
-                  <span class="section-tag-gold">HIDUP NYAMAN, SETIAP HARI</span>
-                  <h3 class="section-card-title">Kenyamanan Tanpa Batas</h3>
-                  <p class="section-card-sub">
-                    Clubhouse The Park Townhouse hadir untuk melengkapi gaya hidup modern Anda dengan fasilitas premium,
-                    suasana eksklusif, dan ruang yang dirancang untuk setiap momen berharga.
-                  </p>
-                </div>
-                <div class="comfort-pillars-grid">
-                  <div class="comfort-pillar-card">
-                    <span class="cp-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon
-                          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                      </svg></span>
-                    <strong>Desain Modern &amp; Elegan</strong>
-                    <p>Material berkualitas tinggi dengan arsitektur modern yang timeless.</p>
-                  </div>
-                  <div class="comfort-pillar-card">
-                    <span class="cp-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      </svg></span>
-                    <strong>Privasi &amp; Keamanan Terjamin</strong>
-                    <p>Akses eksklusif untuk penghuni dengan sistem keamanan 24 jam.</p>
-                  </div>
-                </div>
-
-                <!-- Final CTA -->
-                <div class="f-detail-footer-cta">
-                  <h4>Rasakan pengalaman hidup yang lebih lengkap di The Park Townhouse</h4>
-                  <div class="f-cta-btns-row">
-                    <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Unit')">
-                      <span>Lihat Unit</span>
-                    </button>
-                    <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                        <path
-                          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
-                      </svg>
-                      <span>Tanya Marketing</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- DETAIL SUBPAGE 2: ANDARA IMPERIAL SUPER APP -->
-            <div class="fasilitas-subpage" id="fasilitasDetail_superapp" style="display: none;">
-              <!-- Navigation Header -->
-              <div class="fasilitas-subpage-header">
-                <h2 class="fasilitas-nav-title">Fasilitas</h2>
-              </div>
-
-              <!-- Segmented Slide Bar (Detached Below Navbar) -->
-              <div class="fasilitas-cluster-bar-wrap">
-                <div class="fasilitas-subpage-pills">
-                  <button type="button" class="f-sub-pill is-active"
-                    onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
-                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super App</button>
-                  <button type="button" class="f-sub-pill"
-                    onclick="openFasilitasDetail('hospitality')">Hospitality</button>
-                </div>
-              </div>
-
-              <!-- Hero Card with Visual Image -->
-              <div class="landing-section-card" style="padding: 0; overflow: hidden;">
-                <div class="f-detail-hero-wrap">
-                  <img src="assets/drive/gate.png" alt="Andara Imperial Super App Living" class="f-detail-hero-img" />
-                  <div class="f-detail-hero-overlay">
-                    <span class="section-tag-gold">FASILITAS DALAM GENGGAMAN</span>
-                    <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">Andara Imperial Super App
-                    </h2>
-                    <p style="color: #e3ede6; font-size: 11px; line-height: 1.5; margin: 0;">
-                      Ekosistem kehidupan pintar dalam genggaman tangan — 24 jam sehari terintegrasi dengan akses
-                      gerbang, clubhouse, dan seluruh fasilitas kawasan The Park Townhouse Sukoharjo.
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Stats Bar & Badges (Matching Clubhouse & Hospitality) -->
-                <div class="f-detail-stats-bar">
-                  <div class="f-stat-item">
-                    <strong class="stat-num">Smart Home IoT</strong>
-                    <span class="stat-lbl">Integrasi Ekosistem Pintar</span>
-                  </div>
-                  <div class="f-badge-pills-row">
-                    <span class="f-badge-pill">Online 24/7</span>
-                    <span class="f-badge-pill">Ver. Pro</span>
-                    <span class="f-badge-pill">Aman &amp; Terenkripsi</span>
-                  </div>
-                </div>
-
-                <div style="padding: 12px 14px;">
-                  <div class="superapp-metrics-triptych">
-                    <div class="sa-metric-tile">
-                      <strong class="sa-val">Online 24/7</strong>
-                      <span class="sa-lbl">Akses Kapan Saja</span>
-                    </div>
-                    <div class="sa-metric-tile">
-                      <strong class="sa-val">Ver. Pro</strong>
-                      <span class="sa-lbl">Fitur Lengkap</span>
-                    </div>
-                    <div class="sa-metric-tile">
-                      <strong class="sa-val">Smart Home IoT</strong>
-                      <span class="sa-lbl">Ekosistem Pintar</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- FITUR UNGGULAN & DEMO INTERAKTIF -->
-              <div class="landing-section-card">
-                <div class="section-card-head" style="margin-bottom: 4px;">
-                  <span class="section-tag-gold">KONTROL PINTAR KAWASAN</span>
-                  <h3 class="section-card-title">Fitur Unggulan Super App</h3>
-                  <p class="section-card-sub">Demo interaktif — ketuk kartu fitur untuk mencoba kendali langsung.</p>
-                </div>
-
-                <!-- 6 Interactive Feature Cards Grid -->
-                <div class="sa-features-grid">
-                  <div class="sa-feature-card" onclick="demoAppAction('lock')">
-                    <div class="sa-card-top">
-                      <span class="sa-card-badge">TERKUNCI</span>
-                      <span class="sa-svg-icon">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                        </svg>
-                      </span>
-                    </div>
-                    <h4>Smart Lock Pintu Utama</h4>
-                    <p>Kendalikan kunci pintu rumah dari mana saja via Bluetooth &amp; Wi-Fi IoT tanpa repot kunci
-                      fisik.</p>
-                    <button type="button" class="sa-card-action">Buka Pintu (Unlock)</button>
-                  </div>
-
-                  <div class="sa-feature-card" onclick="demoAppAction('qr')">
-                    <div class="sa-card-top">
-                      <span class="sa-card-badge">AVENUE GATE QR</span>
-                      <span class="sa-svg-icon">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <rect x="3" y="3" width="7" height="7" />
-                          <rect x="14" y="3" width="7" height="7" />
-                          <rect x="3" y="14" width="7" height="7" />
-                          <path d="M14 14h3v3h-3zM17 17h4v4h-4z" />
-                        </svg>
-                      </span>
-                    </div>
-                    <h4>Pass Akses QR Tamu</h4>
-                    <p>Buat kode QR sementara untuk tamu atau kurir agar bisa langsung melintas gerbang tanpa hambatan.
-                    </p>
-                    <button type="button" class="sa-card-action">Generate QR Tamu</button>
-                  </div>
-
-                  <div class="sa-feature-card" onclick="demoAppAction('booking')">
-                    <div class="sa-card-top">
-                      <span class="sa-card-badge">CLUBHOUSE</span>
-                      <span class="sa-svg-icon">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                          <line x1="16" y1="2" x2="16" y2="6" />
-                          <line x1="8" y1="2" x2="8" y2="6" />
-                          <line x1="3" y1="10" x2="21" y2="10" />
-                        </svg>
-                      </span>
-                    </div>
-                    <h4>Booking Gym &amp; Kolam Renang</h4>
-                    <p>Reservasi slot olahraga, kolam renang, atau ruang komunitas di clubhouse tanpa perlu antre.</p>
-                    <button type="button" class="sa-card-action">Pesan Slot</button>
-                  </div>
-
-                  <div class="sa-feature-card" onclick="demoAppAction('ipl')">
-                    <div class="sa-card-top">
-                      <span class="sa-card-badge">TRANSPARAN</span>
-                      <span class="sa-svg-icon">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <path
-                            d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z" />
-                          <line x1="8" y1="8" x2="16" y2="8" />
-                          <line x1="8" y1="12" x2="16" y2="12" />
-                        </svg>
-                      </span>
-                    </div>
-                    <h4>Iuran Pemeliharaan (IPL)</h4>
-                    <p>Tagihan keamanan, kebersihan, dan perawatan taman dikelola transparan dan dibayar online.</p>
-                    <button type="button" class="sa-card-action">Bayar Virtual Account</button>
-                  </div>
-
-                  <div class="sa-feature-card" onclick="demoAppAction('maint')">
-                    <div class="sa-card-top">
-                      <span class="sa-card-badge">LAYANAN</span>
-                      <span class="sa-svg-icon">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <path
-                            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                        </svg>
-                      </span>
-                    </div>
-                    <h4>Lapor Kendala / Maintenance</h4>
-                    <p>Ajukan perbaikan atau kendala rumah langsung ke tim pengelola dan pantau progresnya.</p>
-                    <button type="button" class="sa-card-action">Buat Laporan</button>
-                  </div>
-
-                  <div class="sa-feature-card is-sos-card" onclick="demoAppAction('sos')">
-                    <div class="sa-card-top">
-                      <span class="sa-card-badge badge-sos">DARURAT</span>
-                      <span class="sa-svg-icon sa-svg-sos">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <polygon points="12 2 2 22 22 22 12 2" />
-                          <line x1="12" y1="9" x2="12" y2="13" />
-                          <line x1="12" y1="17" x2="12.01" y2="17" />
-                        </svg>
-                      </span>
-                    </div>
-                    <h4>Emergency Panic Button</h4>
-                    <p>Satu ketukan memanggil satpam dan bantuan darurat kawasan kapan pun dibutuhkan.</p>
-                    <button type="button" class="sa-card-action">Kirim SOS</button>
-                  </div>
-                </div>
-
-                <div class="app-demo-feedback" id="appDemoFeedbackSubpage" style="margin-top: 10px;">
-                  <span>Ketuk kartu fitur di atas untuk mencoba simulasi kendali pintar langsung.</span>
-                </div>
-              </div>
-
-              <!-- RASAKAN HIDUP PINTAR CTA -->
-              <div class="landing-section-card">
-                <div class="f-detail-footer-cta">
-                  <span class="section-tag-gold">EKOSISTEM DIGITAL</span>
-                  <h4>Rasakan Hidup Pintar di The Park Townhouse Sukoharjo</h4>
-                  <p style="color: #5c6860; font-size: 11px; margin: 4px 0 12px;">Setiap unit otomatis terhubung ke
-                    Andara Imperial Super App setelah serah terima.</p>
-                  <div class="f-cta-btns-row">
-                    <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Unit')">
-                      <span>Amankan Unit Anda</span>
-                    </button>
-                    <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                        <path
-                          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
-                      </svg>
-                      <span>Tanya Marketing</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- DETAIL SUBPAGE 3: ANDARA MANAJEMEN HOSPITALITY -->
-            <div class="fasilitas-subpage" id="fasilitasDetail_hospitality" style="display: none;">
-              <!-- Navigation Header -->
-              <div class="fasilitas-subpage-header">
-                <h2 class="fasilitas-nav-title">Fasilitas</h2>
-              </div>
-
-              <!-- Segmented Slide Bar (Detached Below Navbar) -->
-              <div class="fasilitas-cluster-bar-wrap">
-                <div class="fasilitas-subpage-pills">
-                  <button type="button" class="f-sub-pill is-active"
-                    onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
-                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super App</button>
-                  <button type="button" class="f-sub-pill"
-                    onclick="openFasilitasDetail('hospitality')">Hospitality</button>
-                </div>
-              </div>
-
-              <!-- Hero Card with Visual Header & Streamlined Content -->
-              <div class="landing-section-card" style="padding: 0; overflow: hidden;">
-                <div class="f-detail-hero-wrap">
-                  <img src="assets/drive/aerial-drone.jpeg" alt="Andara Manajemen Hospitality"
-                    class="f-detail-hero-img" />
-                  <div class="f-detail-hero-overlay">
-                    <span class="section-tag-gold">LAYANAN PENGELOLAAN PROPERTI</span>
-                    <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">Andara Manajemen
-                      Hospitality</h2>
-                    <p style="color: #e3ede6; font-size: 11px; line-height: 1.45; margin: 0;">
-                      Kelola unit sewa dengan standar bintang lima untuk penghasilan pasif maksimal tanpa repot.
-                    </p>
-                  </div>
-                </div>
-
-                <div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;">
-                  <div class="f-badge-pills-row" style="justify-content: center;">
-                    <span class="f-badge-pill">Full-Service</span>
-                    <span class="f-badge-pill">6–8% p.a. Yield</span>
-                    <span class="f-badge-pill">Laporan Transparan</span>
-                  </div>
-
-                  <div class="f-cta-btns-row">
-                    <button type="button" class="btn-primary-forest" onclick="openQuickModal('wa')">
-                      <span>Titipkan Unit Saya</span>
-                    </button>
-                    <button type="button" class="btn-secondary-link" onclick="scrollToHospCalc()">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <rect x="4" y="2" width="16" height="20" rx="2" />
-                        <line x1="8" y1="6" x2="16" y2="6" />
-                        <line x1="16" y1="14" x2="16" y2="18" />
-                        <path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01" />
-                      </svg>
-                      <span>Simulasi Keuntungan</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- SATU MITRA, SEMUA BERES (6 LAYANAN) -->
-              <div class="landing-section-card">
-                <div class="section-card-head">
-                  <span class="section-tag-gold">SATU MITRA, SEMUA BERES</span>
-                  <h3 class="section-card-title">Layanan Andara Manajemen Hospitality</h3>
-                </div>
-                <div class="hosp-services-grid">
-                  <div class="hosp-service-card">
-                    <div class="hosp-service-img-box">
-                      <img src="assets/drive/aerial-drone.jpeg" alt="Investasi Masa Depan" class="hosp-service-img" />
-                      <span class="hosp-service-badge">Aset</span>
-                    </div>
-                    <div class="hosp-service-content">
-                      <h4>Investasi Masa Depan</h4>
-                      <p>Keuntungan ganda untuk masa depan yang lebih pasti.</p>
-                    </div>
-                  </div>
-                  <div class="hosp-service-card">
-                    <div class="hosp-service-img-box">
-                      <img src="assets/drive/dalam-9.png" alt="Housekeeping &amp; Perawatan" class="hosp-service-img" />
-                      <span class="hosp-service-badge">Higienis</span>
-                    </div>
-                    <div class="hosp-service-content">
-                      <h4>Housekeeping &amp; Perawatan</h4>
-                      <p>Kebersihan berkala, perawatan taman, dan perbaikan minor menjaga unit selalu prima &amp;
-                        bernilai tinggi.</p>
-                    </div>
-                  </div>
-                  <div class="hosp-service-card">
-                    <div class="hosp-service-img-box">
-                      <img src="assets/drive/dalam-6.png" alt="Layanan Concierge" class="hosp-service-img" />
-                      <span class="hosp-service-badge">Bintang 5</span>
-                    </div>
-                    <div class="hosp-service-content">
-                      <h4>Layanan Concierge</h4>
-                      <p>Check-in/out tamu, penyambutan, dan bantuan kebutuhan penghuni ala hospitality hotel bintang
-                        lima.</p>
-                    </div>
-                  </div>
-                  <div class="hosp-service-card">
-                    <div class="hosp-service-img-box">
-                      <img src="assets/drive/gate.png" alt="Estate Management" class="hosp-service-img" />
-                      <span class="hosp-service-badge">24 Jam</span>
-                    </div>
-                    <div class="hosp-service-content">
-                      <h4>Estate Management</h4>
-                      <p>Keamanan one-gate 24 jam, pengelolaan IPL, dan koordinasi fasilitas kawasan secara profesional.
-                      </p>
-                    </div>
-                  </div>
-                  <div class="hosp-service-card">
-                    <div class="hosp-service-img-box">
-                      <img src="assets/drive/housee.jpeg" alt="Pemasaran Sewa" class="hosp-service-img" />
-                      <span class="hosp-service-badge">Multi-Platform</span>
-                    </div>
-                    <div class="hosp-service-content">
-                      <h4>Pemasaran Sewa</h4>
-                      <p>Listing multi-platform, fotografi, dan promosi aktif untuk menjaga tingkat hunian tetap tinggi.
-                      </p>
-                    </div>
-                  </div>
-                  <div class="hosp-service-card">
-                    <div class="hosp-service-img-box">
-                      <img src="assets/drive/dalam-12.png" alt="Pelaporan Transparan" class="hosp-service-img" />
-                      <span class="hosp-service-badge">Real-Time</span>
-                    </div>
-                    <div class="hosp-service-content">
-                      <h4>Pelaporan Transparan</h4>
-                      <p>Laporan pemasukan, okupansi, dan biaya bulanan real-time — terintegrasi Andara Imperial Super
-                        App.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- PASSIVE INCOME DALAM 1 KALI KLIK (4 TAHAPAN) -->
-              <div class="landing-section-card">
-                <div class="section-card-head">
-                  <span class="section-tag-gold">PROSES PRAKTIS</span>
-                  <h3 class="section-card-title">Passive Income dalam 1 kali Klik</h3>
-                </div>
-                <div class="hosp-steps-grid">
-                  <div class="hosp-step-card">
-                    <div class="hs-step-num">01</div>
-                    <h4>Pembelian Unit</h4>
-                    <p>Pilih unit hunian favorit Anda di The Park Townhouse.</p>
-                  </div>
-                  <div class="hosp-step-card">
-                    <div class="hs-step-num">02</div>
-                    <h4>Aktivasi Layanan</h4>
-                    <p>Daftarkan unit ke program pengelolaan Andara Hospitality.</p>
-                  </div>
-                  <div class="hosp-step-card">
-                    <div class="hs-step-num">03</div>
-                    <h4>Pengelolaan Penuh</h4>
-                    <p>Tim profesional mengurus pemasaran, tamu, hingga pemeliharaan.</p>
-                  </div>
-                  <div class="hosp-step-card">
-                    <div class="hs-step-num">04</div>
-                    <h4>Terima Pasif Income</h4>
-                    <p>Pantau laporan berkala &amp; nikmati hasil sewa langsung ke rekening Anda.</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- MENGAPA DITITIPKAN KE KAMI? -->
-              <div class="landing-section-card">
-                <div class="section-card-head">
-                  <span class="section-tag-gold">MENGAPA DITITIPKAN KE KAMI?</span>
-                  <h3 class="section-card-title">Investasi Tenang, Hasil Berjalan</h3>
-                </div>
-                <div class="hosp-benefits-list">
-                  <div class="hb-item">
-                    <span class="hb-check"><svg viewBox="0 0 24 24" width="10" height="10" fill="none"
-                        stroke="currentColor" stroke-width="3">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg></span>
-                    <span>100% hands-off — cocok untuk investor &amp; perantau</span>
-                  </div>
-                  <div class="hb-item">
-                    <span class="hb-check"><svg viewBox="0 0 24 24" width="10" height="10" fill="none"
-                        stroke="currentColor" stroke-width="3">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg></span>
-                    <span>Penyewa terverifikasi &amp; kontrak legal</span>
-                  </div>
-                  <div class="hb-item">
-                    <span class="hb-check"><svg viewBox="0 0 24 24" width="10" height="10" fill="none"
-                        stroke="currentColor" stroke-width="3">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg></span>
-                    <span>Unit terawat, nilai jual kembali terjaga</span>
-                  </div>
-                  <div class="hb-item">
-                    <span class="hb-check"><svg viewBox="0 0 24 24" width="10" height="10" fill="none"
-                        stroke="currentColor" stroke-width="3">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg></span>
-                    <span>Terintegrasi Andara Imperial Super App</span>
-                  </div>
-                  <div class="hb-item">
-                    <span class="hb-check"><svg viewBox="0 0 24 24" width="10" height="10" fill="none"
-                        stroke="currentColor" stroke-width="3">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg></span>
-                    <span>Tim hospitality profesional berpengalaman</span>
-                  </div>
-                </div>
-                <button type="button" class="btn-primary-forest" onclick="openQuickModal('wa')"
-                  style="margin-top: 14px; width: 100%;">
-                  <span>Konsultasi Pengelolaan</span>
-                </button>
-              </div>
-
-              <!-- SIMULASI KEUNTUNGAN INVESTASI (KALKULATOR) -->
-              <div class="landing-section-card" id="hospSimSection">
-                <div class="section-card-head">
-                  <span class="section-tag-gold">SIMULASI KEUNTUNGAN INVESTASI</span>
-                  <h3 class="section-card-title">Sewa + Kenaikan Nilai Properti</h3>
-                </div>
-
-                <div class="hosp-sim-tabs">
-                  <button type="button" class="hosp-sim-pill is-active" id="hospSimTab60"
-                    onclick="switchHospSimType('t60')">Type 60</button>
-                  <button type="button" class="hosp-sim-pill" id="hospSimTab80" onclick="switchHospSimType('t80')">Type
-                    80</button>
-                </div>
-
-                <div class="hosp-calc-display-card">
-                  <div class="hosp-calc-row">
-                    <span>Harga Unit</span>
-                    <strong id="hospSimUnitPrice">Rp 498.278.753</strong>
-                  </div>
-                  <div class="hosp-calc-row">
-                    <span>Estimasi Sewa / Bulan</span>
-                    <strong id="hospSimRentMonth">Rp 3.000.000</strong>
-                  </div>
-                  <div class="hosp-calc-row">
-                    <span>Lama Investasi</span>
-                    <strong>5 Tahun</strong>
-                  </div>
-
-                  <div class="hosp-roi-triptych">
-                    <div class="roi-item">
-                      <strong id="hospSimRoiTotal">111%</strong>
-                      <span>ROI Total</span>
-                    </div>
-                    <div class="roi-item">
-                      <strong id="hospSimRoiYear">22.2%</strong>
-                      <span>ROI / Thn</span>
-                    </div>
-                    <div class="roi-item">
-                      <strong id="hospSimRentYield">7.2%</strong>
-                      <span>Yield Sewa</span>
-                    </div>
-                  </div>
-
-                  <div class="hosp-total-profit-box">
-                    <span class="profit-lbl">Total Estimasi Keuntungan (5 Thn)</span>
-                    <strong class="profit-num" id="hospSimTotalProfit">Rp 553.709.065</strong>
-                    <span class="profit-sub" id="hospSimProfitBreakdown">Sewa Rp 180.000.000 + Capital Gain +Rp
-                      373.709.065</span>
-                  </div>
-
-                  <small class="hosp-calc-disclaimer">
-                    *Estimasi non-mengikat berbasis potensi kawasan (yield 6–8% &amp; capital gain 12–18% p.a.). Hasil
-                    bergantung kondisi pasar.
-                  </small>
-                </div>
-              </div>
-
-              <!-- MILIKI UNIT CTA -->
-              <div class="landing-section-card">
-                <div class="f-detail-footer-cta">
-                  <span class="section-tag-gold">PENUTUP</span>
-                  <h4>Miliki Unit, Biarkan Kami yang Mengurus</h4>
-                  <p style="color: #5c6860; font-size: 11.5px; margin: 4px 0 14px;">
-                    Setiap unit The Park Townhouse Sukoharjo dapat dikelola penuh oleh Andara Manajemen Hospitality —
-                    terhubung otomatis dengan Andara Imperial Super App.
-                  </p>
-                  <div class="f-cta-btns-row">
-                    <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Unit')">
-                      <span>Amankan Unit Anda</span>
-                    </button>
-                    <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                        <path
-                          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
-                      </svg>
-                      <span>Tanya Marketing</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
           </section>
 
           <!-- TAB 5: KEMITRAAN & PENDAFTARAN MITRA -->
@@ -6196,7 +6145,29 @@
           </section>
 
           <!-- TAB 6: DEVELOPER SALES OS - PARTNER PORTAL -->
-          <section class="landing-tab-panel" id="panelSalesOS" style="display: none;">
+          
+          <!-- TAB 7: DEDICATED PERSONA EXPERIENCE (Sesuai Blueprint Bab 3 & 3.1) -->
+          <section class="landing-tab-panel" id="panelPersona" style="display: none;">
+            <div class="persona-page-container">
+              <!-- Sticky Subpage Navbar Header -->
+              <div class="fasilitas-subpage-header persona-subpage-header">
+                <button type="button" class="btn-mitra-nav-back" onclick="switchLandingTab('Beranda')" title="Kembali ke Beranda">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                  </svg>
+                  <span>Beranda</span>
+                </button>
+                <h2 class="fasilitas-nav-title" id="personaPageNavTitle" style="font-size: 15px;">Jalur Persona</h2>
+                <span class="reg-role-badge-header" id="personaPageNavBadge">P1 · KELUARGA</span>
+              </div>
+
+              <!-- Dynamic Persona Page Content Body -->
+              <div id="personaPageContentWrap" class="persona-page-body">
+                <!-- Dynamically populated by renderPersonaDedicatedPage(key) -->
+              </div>
+            </div>
+          </section>
+<section class="landing-tab-panel" id="panelSalesOS" style="display: none;">
             <div class="salesos-page-container">
               <!-- Sticky Subpage Navbar Header -->
               <div class="fasilitas-subpage-header salesos-subpage-header">
@@ -6800,7 +6771,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261127t"></script>
+  <script src="app.js?v=20261127y"></script>
 </body>
 
 </html>
