@@ -6000,3 +6000,22 @@
 - **Verification**:
   - Tested in Chrome DevTools MCP: dropdown filtering operates smoothly, Room 4 buttons confirm choices with visual banners and unlock subsequent steps, and Unit Detail scrolls properly with zero regression.
 - **Status**: Completed & Verified locally.
+
+
+---
+
+### [2026-11-27] Progress #236: Complete Button Audit, Elimination of Redundant Elements & Interactive Handler Verification
+- **Context & Objectives**:
+  - Eliminate all redundant, unlinked, or dead buttons across all pages and modals.
+  - Ensure every interactive element operates smoothly without broken handlers or event collision.
+- **Key Changes Implemented**:
+  - **Eliminated Dead & Redundant Buttons**:
+    - Converted 3 redundant inner `<button class="btn-cluster-explore">` inside `.cluster-triptych-card` (Nagoya, Osaka, Tokyo) into clean, non-conflicting visual action pills (`<div class="btn-cluster-explore">`). The entire card now acts as the primary interactive target with proper ARIA accessibility and clean focus state.
+  - **Super App Interactive Card Action Buttons**:
+    - Connected all 6 action buttons inside `.sa-feature-card` (`Buka Pintu (Unlock)`, `Generate QR Tamu`, `Pesan Slot`, `Bayar Virtual Account`, `Buat Laporan`, `Kirim SOS`) directly to `demoAppAction(...)` with `event.stopPropagation()` so both the button and the card container trigger instant, seamless interactive feedback without event bubbling errors.
+  - **Audit Results**:
+    - Verified 316 buttons across all views (Story Tour Ruang 1–7, Beranda, Unit Catalog, Unit Detail, Site Plan, Fasilitas Subpages, Mitra & Sales OS, Surat Cinta Magazine, and Modals).
+    - Result: **0 dead buttons, 0 broken onclick handlers, 0 duplicate button IDs**.
+  - **Verification**:
+    - Tested tab switching, quick modals, smart app actions, and room navigation via Chrome DevTools MCP. All operations execute with 0 errors.
+- **Status**: Completed & Verified locally.

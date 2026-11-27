@@ -3789,7 +3789,8 @@
                 <div class="cluster-triptych-grid">
                   <!-- KLASTER 01: NAGOYA -->
                   <div class="cluster-triptych-card"
-                    onclick="switchLandingTab('siteplan'); switchLandingSiteplan('nagoya')" style="cursor: pointer;">
+                    onclick="switchLandingTab('siteplan'); switchLandingSiteplan('nagoya')" style="cursor: pointer;"
+                    role="button" tabindex="0" aria-label="Buka Peta Klaster Nagoya">
                     <div class="cluster-card-img-wrap">
                       <img src="assets/drive/clubhouse.png" alt="Klaster Nagoya" class="cluster-card-img" />
                       <span class="cluster-card-badge">KLASTER 01</span>
@@ -3803,15 +3804,16 @@
                         </div>
                         <span class="cluster-unit-pill pill-available">14 Unit Tersedia</span>
                       </div>
-                      <button type="button" class="btn-cluster-explore">
-                        <span>Peta Kawasan</span>
-                      </button>
+                      <div class="btn-cluster-explore">
+                        <span>Buka Peta Klaster</span>
+                      </div>
                     </div>
                   </div>
 
                   <!-- KLASTER 02: OSAKA -->
                   <div class="cluster-triptych-card"
-                    onclick="switchLandingTab('siteplan'); switchLandingSiteplan('osaka')" style="cursor: pointer;">
+                    onclick="switchLandingTab('siteplan'); switchLandingSiteplan('osaka')" style="cursor: pointer;"
+                    role="button" tabindex="0" aria-label="Buka Peta Klaster Osaka">
                     <div class="cluster-card-img-wrap">
                       <img src="assets/drive/housee.jpeg" alt="Klaster Osaka" class="cluster-card-img" />
                       <span class="cluster-card-badge">KLASTER 02</span>
@@ -3825,15 +3827,16 @@
                         </div>
                         <span class="cluster-unit-pill pill-exclusive">9 Unit Eksklusif</span>
                       </div>
-                      <button type="button" class="btn-cluster-explore">
-                        <span>Peta Kawasan</span>
-                      </button>
+                      <div class="btn-cluster-explore">
+                        <span>Buka Peta Klaster</span>
+                      </div>
                     </div>
                   </div>
 
                   <!-- KLASTER 03: TOKYO -->
                   <div class="cluster-triptych-card"
-                    onclick="switchLandingTab('siteplan'); switchLandingSiteplan('tokyo')" style="cursor: pointer;">
+                    onclick="switchLandingTab('siteplan'); switchLandingSiteplan('tokyo')" style="cursor: pointer;"
+                    role="button" tabindex="0" aria-label="Buka Peta Klaster Tokyo">
                     <div class="cluster-card-img-wrap">
                       <img src="assets/drive/dalam-6.png" alt="Klaster Tokyo" class="cluster-card-img" />
                       <span class="cluster-card-badge">KLASTER 03</span>
@@ -3847,9 +3850,9 @@
                         </div>
                         <span class="cluster-unit-pill pill-limited">7 Unit Terbatas</span>
                       </div>
-                      <button type="button" class="btn-cluster-explore">
-                        <span>Peta Kawasan</span>
-                      </button>
+                      <div class="btn-cluster-explore">
+                        <span>Buka Peta Klaster</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -4726,7 +4729,7 @@
                     <h4>Smart Lock Pintu Utama</h4>
                     <p>Kendalikan kunci pintu rumah dari mana saja via Bluetooth &amp; Wi-Fi IoT tanpa repot kunci
                       fisik.</p>
-                    <button type="button" class="sa-card-action">Buka Pintu (Unlock)</button>
+                    <button type="button" class="sa-card-action" onclick="event.stopPropagation(); demoAppAction('lock');">Buka Pintu (Unlock)</button>
                   </div>
 
                   <div class="sa-feature-card" onclick="demoAppAction('qr')">
@@ -4745,7 +4748,7 @@
                     <h4>Pass Akses QR Tamu</h4>
                     <p>Buat kode QR sementara untuk tamu atau kurir agar bisa langsung melintas gerbang tanpa hambatan.
                     </p>
-                    <button type="button" class="sa-card-action">Generate QR Tamu</button>
+                    <button type="button" class="sa-card-action" onclick="event.stopPropagation(); demoAppAction('qr');">Generate QR Tamu</button>
                   </div>
 
                   <div class="sa-feature-card" onclick="demoAppAction('booking')">
@@ -4763,7 +4766,7 @@
                     </div>
                     <h4>Booking Gym &amp; Kolam Renang</h4>
                     <p>Reservasi slot olahraga, kolam renang, atau ruang komunitas di clubhouse tanpa perlu antre.</p>
-                    <button type="button" class="sa-card-action">Pesan Slot</button>
+                    <button type="button" class="sa-card-action" onclick="event.stopPropagation(); demoAppAction('booking');">Pesan Slot</button>
                   </div>
 
                   <div class="sa-feature-card" onclick="demoAppAction('ipl')">
@@ -4781,7 +4784,7 @@
                     </div>
                     <h4>Iuran Pemeliharaan (IPL)</h4>
                     <p>Tagihan keamanan, kebersihan, dan perawatan taman dikelola transparan dan dibayar online.</p>
-                    <button type="button" class="sa-card-action">Bayar Virtual Account</button>
+                    <button type="button" class="sa-card-action" onclick="event.stopPropagation(); demoAppAction('ipl');">Bayar Virtual Account</button>
                   </div>
 
                   <div class="sa-feature-card" onclick="demoAppAction('maint')">
@@ -4797,7 +4800,7 @@
                     </div>
                     <h4>Lapor Kendala / Maintenance</h4>
                     <p>Ajukan perbaikan atau kendala rumah langsung ke tim pengelola dan pantau progresnya.</p>
-                    <button type="button" class="sa-card-action">Buat Laporan</button>
+                    <button type="button" class="sa-card-action" onclick="event.stopPropagation(); demoAppAction('maint');">Buat Laporan</button>
                   </div>
 
                   <div class="sa-feature-card is-sos-card" onclick="demoAppAction('sos')">
@@ -4814,7 +4817,7 @@
                     </div>
                     <h4>Emergency Panic Button</h4>
                     <p>Satu ketukan memanggil satpam dan bantuan darurat kawasan kapan pun dibutuhkan.</p>
-                    <button type="button" class="sa-card-action">Kirim SOS</button>
+                    <button type="button" class="sa-card-action" onclick="event.stopPropagation(); demoAppAction('sos');">Kirim SOS</button>
                   </div>
                 </div>
 
