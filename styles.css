@@ -9300,6 +9300,7 @@ body {
   display: flex;
   flex-direction: column;
   transition: all 0.25s ease;
+  cursor: pointer;
 }
 
 .ch-area-tile:hover {

@@ -5987,3 +5987,16 @@
     - `?hadiah`: Hero *"Rumah pertama untuk putra-putri Anda..."* · Action opens **Unit Detail Nagoya B.06 (Entry LB 60/LT 63-75) & Cash**.
   - **Cache Buster Update**: Bumped to `v=20261127q` on `styles.css` and `app.js` in `index.html`.
 - **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
+
+---
+
+### [2026-11-27] Progress #134: Connect Clubhouse Areas Grid Tiles to Katalog Unit
+- **Context & Objective**: Enable direct navigation to the Unit Catalog page (`#panelUnit`) whenever any tile inside `.clubhouse-areas-grid` (Marketing Gallery, Gym & Fitness, Meeting & Lounge, Resort Pool) is clicked/opened.
+- **Key Changes Implemented**:
+  - **Click Event Wiring (`index.html`)**:
+    - Added `onclick="switchLandingTab('Unit')"` to each `.ch-area-tile` inside `.clubhouse-areas-grid`.
+    - Added accessibility attributes `role="button"`, `tabindex="0"`, and `title="Buka Katalog Unit"`.
+  - **Affordance & Pointer Styling (`styles.css`)**:
+    - Added `cursor: pointer;` to `.ch-area-tile`.
+  - **Cache Buster Update**: Bumped to `v=20261127r` on `styles.css` and `app.js` in `index.html`.
+- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
