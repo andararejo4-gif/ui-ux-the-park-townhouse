@@ -6173,3 +6173,19 @@
   - **Clean 7-Ruang Restoration (`index.html`)**:
     - Reverted Room 02 (Ruang Cermin) back to default questions and options without any persona override logic.
 - **Status**: Completed, Verified via Chrome DevTools MCP & Committed via RTK.
+
+---
+
+### [2026-11-27] Progress #131: Reverted Landing Page to Pre-6 Persona State
+- **Context & Objective**:
+  - Per user request ("kembalikan tampilannya halaman lading page sebelum adanya permintaan untuk 6 persona"), completely remove the dedicated persona landing subpage overlay/panel and restore the landing page strictly to its original, pure Beranda layout.
+- **Key Changes Implemented**:
+  - **Removed `#panelPersona` from DOM (`index.html`)**:
+    - Eliminated `<section class="landing-tab-panel" id="panelPersona">` from `index.html`.
+  - **Restored Pure Landing Page Routing (`app.js`)**:
+    - Updated `directToBerandaOnLoad()`, `checkUrlPersonaParam()`, `detectPersonaFromUrl()`, and `openPersonaDedicatedPage()` to always keep the user strictly on the pristine Beranda experience (`#panelBeranda`).
+    - Normalized any persona route requests directly to `'Beranda'`.
+    - Retained original hero copy: *"THE PARK TOWNHOUSE"*, *"Ada Rumah Ada Rasa Pulang"*, and *"Ruang teduh untuk meletakkan lelah & merayakan tawa keluarga."*.
+  - **Eliminated Persona Interference**:
+    - Clean URLs and query parameters now unconditionally load the standard Beranda landing page without redirection or persona overlays.
+- **Status**: Completed, Verified via Chrome DevTools MCP & Committed via RTK.

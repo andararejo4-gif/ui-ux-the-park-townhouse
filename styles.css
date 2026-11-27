@@ -23788,9 +23788,10 @@ body,
   flex-shrink: 0 !important;
   white-space: nowrap !important;
 }
-  padding: 5px 10px !important;
-  border-radius: 999px !important;
-  text-transform: uppercase !important;
+
+padding: 5px 10px !important;
+border-radius: 999px !important;
+text-transform: uppercase !important;
 }
 
 .persona-page-body {
@@ -24501,6 +24502,7 @@ body,
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
+
 .nearby-filter-chips::-webkit-scrollbar {
   display: none;
 }
@@ -24542,10 +24544,12 @@ body,
 .nearby-facilities-scroll-wrap::-webkit-scrollbar {
   width: 5px;
 }
+
 .nearby-facilities-scroll-wrap::-webkit-scrollbar-track {
   background: #f0eee6;
   border-radius: 4px;
 }
+
 .nearby-facilities-scroll-wrap::-webkit-scrollbar-thumb {
   background: #c59b27;
   border-radius: 4px;
@@ -24603,13 +24607,40 @@ body,
   white-space: nowrap;
 }
 
-.nearby-cat-pill.cat-olahraga { background: #e8f5e9; color: #2e7d32; }
-.nearby-cat-pill.cat-ibadah { background: #e0f2f1; color: #00796b; }
-.nearby-cat-pill.cat-pendidikan { background: #e3f2fd; color: #1565c0; }
-.nearby-cat-pill.cat-kesehatan { background: #ffebee; color: #c62828; }
-.nearby-cat-pill.cat-pemerintahan { background: #f3e5f5; color: #6a1b9a; }
-.nearby-cat-pill.cat-rekreasi { background: #fff3e0; color: #e65100; }
-.nearby-cat-pill.cat-belanja { background: #fbe9e7; color: #d84315; }
+.nearby-cat-pill.cat-olahraga {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.nearby-cat-pill.cat-ibadah {
+  background: #e0f2f1;
+  color: #00796b;
+}
+
+.nearby-cat-pill.cat-pendidikan {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.nearby-cat-pill.cat-kesehatan {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.nearby-cat-pill.cat-pemerintahan {
+  background: #f3e5f5;
+  color: #6a1b9a;
+}
+
+.nearby-cat-pill.cat-rekreasi {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.nearby-cat-pill.cat-belanja {
+  background: #fbe9e7;
+  color: #d84315;
+}
 
 .nearby-distance-box {
   display: inline-flex;

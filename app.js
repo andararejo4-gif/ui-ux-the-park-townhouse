@@ -114,13 +114,8 @@ function directToBerandaOnLoad() {
   }
 
   initLandingPage();
-
-  const personaParam = detectPersonaFromUrl();
-  if (personaParam) {
-    openPersonaDedicatedPage(personaParam);
-  } else {
-    resetToDefaultBeranda();
-  }
+  resetToDefaultBeranda();
+  switchLandingTab('Beranda');
 }
 
 function saveCurrentConfigToStorage() {
@@ -1791,26 +1786,6 @@ function resolvePersonaKey(input) {
 }
 
 function detectPersonaFromUrl() {
-  const rawSearch = (window.location.search || '').toLowerCase();
-  if (!rawSearch || rawSearch === '?') return null;
-
-  const validKeys = ['mudapro', 'keluarga', 'usaha', 'profesional', 'perantau', 'upgrade', 'hadiah'];
-
-  // 1. Check direct query flag like ?mudapro, ?keluarga, ?usaha, ?profesional, ?perantau, ?upgrade, ?hadiah
-  for (const k of validKeys) {
-    if (rawSearch === '?' + k || rawSearch.startsWith('?' + k + '&') || rawSearch.includes('&' + k + '&') || rawSearch.endsWith('&' + k) || rawSearch.includes('?' + k + '=') || rawSearch.includes('&' + k + '=')) {
-      return k === 'keluarga' ? 'mudapro' : k;
-    }
-  }
-
-  // 2. Check standard parameters like ?p=mudapro or ?persona=mudapro
-  const urlParams = new URLSearchParams(window.location.search);
-  const pParam = urlParams.get('p') || urlParams.get('persona');
-  if (pParam) {
-    const resolved = typeof resolvePersonaKey === 'function' ? resolvePersonaKey(pParam) : pParam.toLowerCase();
-    if (resolved) return resolved === 'keluarga' ? 'mudapro' : resolved;
-  }
-
   return null;
 }
 
@@ -2044,14 +2019,7 @@ function applySuratInitialCards(cardsArray) {
 }
 
 function checkUrlPersonaParam() {
-  const detectedKey = detectPersonaFromUrl();
-  if (detectedKey) {
-    // Persona URL detected -> set active key
-    activePersonaHookKey = detectedKey;
-  } else {
-    // Clean URL -> strictly pristine Beranda
-    resetToDefaultBeranda();
-  }
+  resetToDefaultBeranda();
 }
 
 function selectRhythm(btn, unitKey, unitLabel) {
@@ -4625,7 +4593,7 @@ function selectUnitFromLanding(clusterKey, unitId, priceM) {
 function normalizeLandingTab(tabName) {
   if (!tabName) return 'Beranda';
   const t = tabName.toLowerCase();
-  if (t === 'persona' || t === 'jalurpersona' || t === 'p') return 'Persona';
+  if (t === 'persona' || t === 'jalurpersona' || t === 'p') return 'Beranda';
   if (t === 'beranda') return 'Beranda';
   if (t === 'unit') return 'Unit';
   if (t === 'suratcinta' || t === 'surat' || t === 'surat_cinta') return 'SuratCinta';
@@ -5246,25 +5214,8 @@ const PERSONA_PAGE_DATA = {
 };
 
 function openPersonaDedicatedPage(personaKey) {
-  const normKey = (personaKey || 'mudapro').toLowerCase().replace('p=', '').trim();
-  const resolved = normKey === 'keluarga' ? 'mudapro' : normKey;
-  activePersonaHookKey = PERSONA_PAGE_DATA[resolved] ? resolved : 'mudapro';
-
-  // Update browser URL query parameter without reload
-  if (window.history && window.history.pushState) {
-    const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + activePersonaHookKey;
-    window.history.pushState({ persona: activePersonaHookKey }, '', newUrl);
-  }
-
-  // Switch to Persona tab
-  switchLandingTab('Persona');
-
-  // Render content
-  renderPersonaDedicatedPage(activePersonaHookKey);
-
-  // Scroll to top
-  const sc = document.getElementById('landingScrollContent');
-  if (sc) sc.scrollTop = 0;
+  resetToDefaultBeranda();
+  switchLandingTab('Beranda');
 }
 
 function renderPersonaDedicatedPage(key) {
