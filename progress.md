@@ -5923,43 +5923,29 @@
 
 ---
 
-### [2026-11-27] Progress #129: Complete End-to-End User Flow & Cross Button Removal
-- **Context & Objective**: Address user requirements:
-  1. Eliminate close cross button (`✕`) from drawers/modals per screenshot ("hapus tanda silangnya").
-  2. Ensure color palette on Surat Cinta concept filter bar (`#suratConceptFilterBar`) renders with high contrast and luxury brand colors.
-  3. Implement end-to-end user flow: 3 package tiers (Gold, Diamond, Platinum) -> Site Plan with house visual & save button -> Unit Detail with drag-and-drop custom floor plan studio -> Leaflet radius map returning to package tiers.
-- **Key Changes Implemented**:
-  - **Eliminate Redundant Close Cross Buttons (`styles.css`, `index.html`)**:
-    - Removed `✕` text and set `display: none !important; visibility: hidden !important; width: 0 !important; height: 0 !important;` on `.saved-drawer-close`, `.share-close-btn`, `.drawer-close-btn`, and `.btn-detail-back-square`.
-    - Preserved seamless dismissal via backdrop tap (`onclick="closeSavedUnitsModal(event)"` / `closeGlobalShareModal(event)`).
-  - **Surat Cinta Concept Filter Bar High-Contrast Verification (`styles.css`)**:
-    - Active pill renders with signature Forest Green gradient `linear-gradient(135deg, #11332a 0%, #1e4d40 100%)` and pure white text `#ffffff`.
-    - Inactive pills render with clean warm ivory fill `#f5f2eb`, delicate border `#dfd7c5`, and deep charcoal forest text `#16241c` (11.8:1 contrast ratio, WCAG AAA compliant).
-  - **Unit Catalog 3-Package Tier Selection (`index.html`, `styles.css`, `app.js`)**:
-    - Added `#katalogPackageSection` in `#panelUnit` with 3 luxury tiers: Gold (LB 60 m² · Rp 535–650 Jt), Diamond (LB 80 m² · Rp 679–795 Jt), Platinum (LB 110 m² · Rp 895 Jt – 1,2 M).
-    - `selectPackageTier(tier)` filters cluster and transitions user to Site Plan tab.
-  - **Site Plan Available Units & House Visual Render (`index.html`, `styles.css`, `app.js`)**:
-    - Displays active package banner `#siteplanActivePkgBanner` with return button.
-    - Lot selection reactive inspector card displays real exterior house photo (`#pageInspHouseImg`) and save button `#btnSaveSiteplanChoice`.
-    - `saveSiteplanChoiceAndProceed()` saves selection and opens Unit Detail (`openUnitDetail()`).
-  - **Interactive Room Customization Studio (`index.html`, `styles.css`, `app.js`)**:
-    - Integrated `#detailCustomDenahSec` container in Unit Detail.
-    - Studio customizer `#customLandCanvas` supports drag-and-drop of 8 SVG room assets, dimension steppers, fixed land boundary (cannot alter land size), collision detection (rooms cannot overlap), and custom room renaming.
-  - **Leaflet Radius Interactive Map Return Navigation (`app.js`)**:
-    - Configured pins for all 3 clusters (Nagoya, Tokyo, Osaka) in `initDetailUnitLeafletMap()`.
-    - Clicking any cluster pin calls `selectClusterFromMapAndGoToPackages(clusterKey)`, returning user to Katalog Unit and highlighting the corresponding package tier card with animated pulse.
-  - **Cache Buster Update**: Bumped to `v=20261127m` on `styles.css` and `app.js` in `index.html`.
-- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
+... [truncated for diff preview]
+
 
 ---
 
-### [2026-11-27] Progress #130: Remove Capital Gain / Tahun Pillar
-- **Context & Objective**: Per user request ("hapus bagian <div class=\"invest-pillar-item\">... capital gain/tahun"), remove the speculative Capital Gain investment pillar from the Beranda section.
+### [2026-11-27] Progress #131: 6 Adaptive Persona Hooks Engine, URL Parameter Router, and Journey Cards
+- **Context & Objective**: Implement 6 persona hooks and custom user journeys per user specification tables:
+  - Table 1: P1–P6 (Pintu Masuk, Hook Pertama di Layar, Jalur Favorit, Momen "Aha", Keberatan Utama → Jawaban di Website).
+  - Table 2: URL Parameters (`?p=keluarga`, `?p=usaha`, `?p=profesional`, `?p=perantau`, `?p=upgrade`, `?p=hadiah`), personalized Hero titles, first rooms, and initial card subsets.
 - **Key Changes Implemented**:
-  - **Remove Pillar Item (`index.html`)**:
-    - Completely removed the `invest-pillar-item` containing `Capital Gain/Tahun`, badge `18%/Thn`, and asset `assets/drive/gate.png`.
-    - Retained 3 authentic pillars: Unit Terbatas (30 Unit), Keunggulan Kawasan (99 Nilai), Booking Perdana (Rp 5 Jt).
-  - **Grid Column Alignment (`styles.css`)**:
-    - Updated desktop grid `.invest-pillars-grid` from `repeat(4, 1fr)` to `repeat(3, 1fr)` for clean, proportional 3-column symmetry.
-  - **Cache Buster Update**: Bumped to `v=20261127n` on `styles.css` and `app.js` in `index.html`.
+  - **Persona Hooks Database & Router (`app.js`)**:
+    - Created `PERSONA_HOOKS_CONFIG` storing complete metadata for all 6 personas:
+      1. `keluarga` (P1): Hero *"Mulai mencicil rumah sendiri, sebelum si kecil masuk SD."* · Hook *"Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?"* · Jalur: Kuis → Hitung → Rumah (Gold) → Bersama.
+      2. `usaha` (P2): Hero *"Koridor Sudirman, dua garasi dalam, big lot hingga 125 m²."* · Hook *"Koridor Jenderal Sudirman. Dua garasi dalam. Big lot sampai 125 m²."* · Jalur: Peta → Rumah (Diamond, big lot) → Di balik dinding → Hitung cash.
+      3. `profesional` (P3): Hero *"Dekat tempat kerja, pulang malam tetap tenang."* · Hook *"Pulang shift malam tetap tenang. One-gate RFID, CCTV 4K, satpam 24 jam."* · Jalur: Peta (waktu tempuh ke RSUD/Univet) → Keamanan → Rumah (kamar kerja).
+      4. `perantau` (P4): Hero *"Rumah di kampung halaman, bisa dilihat dari mana saja."* · Hook *"Lihat rumah di kampung halaman dari mana saja, hari ini juga."* · Jalur: Mode Perantau → tur 360° → Legal → Video call.
+      5. `upgrade` (P5): Hero *"Lebih ringan dirawat, lebih banyak waktu untuk keluarga."* · Hook *"Rumah yang lebih ringan dirawat, dengan kolam dan gym di lingkungan sendiri."* · Jalur: Bersama → Keamanan → Rumah → Layanan jual rumah lama.
+      6. `hadiah` (P6): Hero *"Rumah pertama untuk putra-putri Anda."* · Hook *"Hadiah rumah pertama untuk putra-putri, dekat pusat kota."* · Jalur: Rumah (entry 63/75) → Smart living → Hitung cash.
+    - Added `applyPersonaHook(key, autoScroll)` to update Hero titles, subtitle hook, active switcher, journey steps, and Surat Cinta initial cards.
+    - Added `checkUrlPersonaParam()` to automatically read `?p=` on page load.
+    - Added `launchPersonaJourney()` and `navigatePersonaStep()` for interactive navigation.
+  - **Persona Showcase Component & Switcher Bar (`index.html`, `styles.css`)**:
+    - Added `#berandaPersonaHookSection` with horizontal scrollable pill bar `#berandaPersonaSwitcher` and active card `#personaActiveCard`.
+    - Styled with luxury Japandi aesthetic, Cormorant Garamond serif italic quotes, and interactive step pills.
+  - **Cache Buster Update**: Bumped to `v=20261127o` on `styles.css` and `app.js` in `index.html`.
 - **Status**: Completed, Verified & Tested via Chrome DevTools MCP.

@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261127n" />
+  <link rel="stylesheet" href="styles.css?v=20261127o" />
 </head>
 
 <body>
@@ -1867,17 +1867,95 @@
                   <div class="top-photo-overlay-green"></div>
                   <div class="top-photo-glow-radial"></div>
                   <div class="top-photo-content">
-                    <span class="top-photo-eyebrow">THE PARK TOWNHOUSE</span>
-                    <h2 class="top-photo-title">
-                      <span class="title-line-1">Ada Rumah</span>
-                      <span class="title-line-2">Ada Rasa Pulang</span>
+                    <span class="top-photo-eyebrow" id="topPhotoEyebrow">THE PARK TOWNHOUSE</span>
+                    <h2 class="top-photo-title" id="topPhotoTitle">
+                      <span class="title-line-1" id="topPhotoTitleLine1">Ada Rumah</span>
+                      <span class="title-line-2" id="topPhotoTitleLine2">Ada Rasa Pulang</span>
                     </h2>
-                    <p class="top-photo-sub">Ruang teduh untuk meletakkan lelah &amp; merayakan tawa keluarga.</p>
+                    <p class="top-photo-sub" id="topPhotoSub">Ruang teduh untuk meletakkan lelah &amp; merayakan tawa keluarga.</p>
                   </div>
                   <div class="top-video-info-bar">
                     <p class="top-video-caption" id="topVideoCaption">Kawasan hunian eksklusif dua lantai diapit
                       keteduhan alam dan kemudahan koridor Sukoharjo.</p>
                   </div>
+                </div>
+              </div>
+
+              <!-- 1. PERSONA ADAPTIVE HOOK & JOURNEY COMPONENT -->
+              <div class="persona-hook-container" id="berandaPersonaHookSection">
+                <div class="persona-hook-head-row">
+                  <span class="ph-section-eyebrow">PILIH PROFIL KEBUTUHAN ANDA</span>
+                  <span class="ph-section-hint">Menyesuaikan sudut pandang &amp; jalur jelajah kawasan</span>
+                </div>
+
+                <!-- 6 Persona Switcher Capsule Bar -->
+                <div class="persona-switcher-bar" id="berandaPersonaSwitcher" role="tablist" aria-label="Pilih Persona Pembeli">
+                  <button type="button" class="persona-pill is-active" data-p="keluarga" onclick="applyPersonaHook('keluarga')">
+                    <span class="pp-icon">👨‍👩‍👧</span>
+                    <span class="pp-label">Keluarga Muda</span>
+                  </button>
+                  <button type="button" class="persona-pill" data-p="usaha" onclick="applyPersonaHook('usaha')">
+                    <span class="pp-icon">💼</span>
+                    <span class="pp-label">Pengusaha Lokal</span>
+                  </button>
+                  <button type="button" class="persona-pill" data-p="profesional" onclick="applyPersonaHook('profesional')">
+                    <span class="pp-icon">🩺</span>
+                    <span class="pp-label">Nakes &amp; Akademisi</span>
+                  </button>
+                  <button type="button" class="persona-pill" data-p="perantau" onclick="applyPersonaHook('perantau')">
+                    <span class="pp-icon">🌏</span>
+                    <span class="pp-label">Perantau</span>
+                  </button>
+                  <button type="button" class="persona-pill" data-p="upgrade" onclick="applyPersonaHook('upgrade')">
+                    <span class="pp-icon">🏡</span>
+                    <span class="pp-label">Upgrader</span>
+                  </button>
+                  <button type="button" class="persona-pill" data-p="hadiah" onclick="applyPersonaHook('hadiah')">
+                    <span class="pp-icon">🎁</span>
+                    <span class="pp-label">Untuk Anak</span>
+                  </button>
+                </div>
+
+                <!-- Active Persona Showcase Card -->
+                <div class="persona-active-card" id="personaActiveCard">
+                  <div class="pac-top-row">
+                    <span class="pac-badge" id="pacBadge">P1 · KELUARGA MUDA PROFESIONAL</span>
+                    <span class="pac-source-tag" id="pacSourceTag">Pintu Masuk: Reels/TikTok "cicilan vs kontrak"</span>
+                  </div>
+
+                  <!-- Hook Pertama di Layar -->
+                  <div class="pac-hook-box">
+                    <span class="pac-hook-label">HOOK PERTAMA DI LAYAR</span>
+                    <p class="pac-hook-text" id="pacHookText">"Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?"</p>
+                  </div>
+
+                  <!-- Jalur Favorit Flow Steps -->
+                  <div class="pac-journey-box">
+                    <div class="pac-journey-label">
+                      <span>JALUR FAVORIT:</span>
+                      <strong id="pacFirstRoomLabel">Mulai: Hitung → Rumah Gold</strong>
+                    </div>
+                    <div class="pac-flow-steps" id="pacFlowSteps">
+                      <!-- Rendered dynamically via JS -->
+                    </div>
+                  </div>
+
+                  <!-- Momen "Aha" & Solusi Keberatan Utama -->
+                  <div class="pac-insights-grid">
+                    <div class="pac-insight-col">
+                      <span class="pic-tag tag-aha">MOMEN "AHA"</span>
+                      <p class="pic-text" id="pacAhaText">Cicilan Nagoya B.03 dibandingkan biaya kontrak</p>
+                    </div>
+                    <div class="pac-insight-col">
+                      <span class="pic-tag tag-solution">JAWABAN KEBERATAN</span>
+                      <p class="pic-text" id="pacObjectionText">DP &amp; KPR ditolak → simulasi DP, pra-cek KPR online, bank partner</p>
+                    </div>
+                  </div>
+
+                  <!-- Action CTA Button -->
+                  <button type="button" class="btn-primary-forest btn-launch-journey" id="btnLaunchPersonaJourney" onclick="launchPersonaJourney()">
+                    <span id="btnLaunchJourneyText">Jelajahi Jalur Favorit: Hitung → Rumah Gold →</span>
+                  </button>
                 </div>
               </div>
 
@@ -6666,7 +6744,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261127n"></script>
+  <script src="app.js?v=20261127o"></script>
 </body>
 
 </html>

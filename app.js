@@ -1646,6 +1646,271 @@ function applyPersonaToHouseTour(clusterKey, unitId) {
   }, 400);
 }
 
+/* ==========================================================================
+   6 ADAPTIVE PERSONA HOOKS ENGINE & FAVORITE JOURNEY ROUTER
+   ========================================================================== */
+const PERSONA_HOOKS_CONFIG = {
+  keluarga: {
+    code: 'P1',
+    name: 'Keluarga Muda Profesional',
+    param: 'keluarga',
+    aliases: ['p1', 'keluarga', 'family'],
+    heroTitle: 'Mulai mencicil rumah sendiri, sebelum si kecil masuk SD.',
+    hookFirst: 'Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?',
+    pintuMasuk: 'Reels/TikTok "cicilan vs kontrak", WA Status',
+    jalurFavorit: ['Kuis', 'Hitung', 'Rumah (Gold)', 'Bersama (kolam, mini golf)'],
+    ruangDibukaLebihDulu: 'Hitung → Rumah Gold',
+    momenAha: 'Cicilan Nagoya B.03 dibandingkan biaya kontrak',
+    keberatanUtama: 'DP & KPR ditolak → simulasi DP, pra-cek KPR online, bank partner',
+    kartuAwal: ['#21', '#22', '#28', '#38', '#46', '#91', '#93'],
+    targetCluster: 'nagoya',
+    targetUnitId: 'B.03',
+    action: () => {
+      selectPackageTier('gold');
+    }
+  },
+  usaha: {
+    code: 'P2',
+    name: 'Pengusaha Lokal',
+    param: 'usaha',
+    aliases: ['p2', 'usaha', 'bisnis', 'business'],
+    heroTitle: 'Koridor Sudirman, dua garasi dalam, big lot hingga 125 m².',
+    hookFirst: 'Koridor Jenderal Sudirman. Dua garasi dalam. Big lot sampai 125 m².',
+    pintuMasuk: 'Facebook, Google "rumah Jl. Sudirman Sukoharjo", referral',
+    jalurFavorit: ['Peta', 'Rumah (Diamond, big lot)', 'Di balik dinding', 'Hitung cash'],
+    ruangDibukaLebihDulu: 'Peta → Rumah Diamond',
+    momenAha: 'Selisih cash keras vs tempo + spesifikasi teknis',
+    keberatanUtama: 'Kredibilitas → legal vault, rekening PT, progres bertanggal',
+    kartuAwal: ['#12', '#16', '#17', '#30', '#41', '#73', '#74', '#75', '#96'],
+    targetCluster: 'osaka',
+    targetUnitId: 'A.09',
+    action: () => {
+      selectPackageTier('diamond');
+    }
+  },
+  profesional: {
+    code: 'P3',
+    name: 'Nakes & Akademisi',
+    param: 'profesional',
+    aliases: ['p3', 'profesional', 'nakes', 'dokter', 'akademisi'],
+    heroTitle: 'Dekat tempat kerja, pulang malam tetap tenang.',
+    hookFirst: 'Pulang shift malam tetap tenang. One-gate RFID, CCTV 4K, satpam 24 jam.',
+    pintuMasuk: 'Instagram, LinkedIn, QR presentasi di RS/kampus',
+    jalurFavorit: ['Peta (waktu tempuh ke RSUD/Univet)', 'Keamanan', 'Rumah (kamar kerja)'],
+    ruangDibukaLebihDulu: 'Peta → Keamanan',
+    momenAha: 'Waktu tempuh 5–10 menit ke tempat kerja',
+    keberatanUtama: 'Waktu survei → video call tour & kunjungan malam/akhir pekan',
+    kartuAwal: ['#23', '#43', '#55', '#56', '#57', '#58', '#61', '#64', '#70'],
+    targetCluster: 'nagoya',
+    targetUnitId: 'B.04',
+    action: () => {
+      switchLandingTab('SitePlan');
+      setTimeout(() => {
+        const mapEl = document.getElementById('berandaLeafletMap') || document.getElementById('siteplanLeafletMap');
+        if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 150);
+    }
+  },
+  perantau: {
+    code: 'P4',
+    name: 'Perantau / Pekerja Migran',
+    param: 'perantau',
+    aliases: ['p4', 'perantau', 'migran'],
+    heroTitle: 'Rumah di kampung halaman, bisa dilihat dari mana saja.',
+    hookFirst: 'Lihat rumah di kampung halaman dari mana saja, hari ini juga.',
+    pintuMasuk: 'Iklan Meta/TikTok luar kota & luar negeri, YouTube tour',
+    jalurFavorit: ['Mode Perantau', 'tur 360°', 'Legal', 'Video call'],
+    ruangDibukaLebihDulu: 'Mode Perantau → 360°',
+    momenAha: 'Video call langsung dari lokasi + update progres bulanan',
+    keberatanUtama: 'Takut penipuan → rekening resmi PT, verifikasi, kuasa keluarga',
+    kartuAwal: ['#34', '#55', '#56', '#57', '#58', '#59', '#60', '#65', '#70', '#95', '#96', '#99'],
+    targetCluster: 'tokyo',
+    targetUnitId: 'B.03',
+    action: () => {
+      reopenStoryTour();
+    }
+  },
+  upgrade: {
+    code: 'P5',
+    name: 'Upgrader & Pra-Pensiun',
+    param: 'upgrade',
+    aliases: ['p5', 'upgrade', 'pensiun', 'upgrader'],
+    heroTitle: 'Lebih ringan dirawat, lebih banyak waktu untuk keluarga.',
+    hookFirst: 'Rumah yang lebih ringan dirawat, dengan kolam dan gym di lingkungan sendiri.',
+    pintuMasuk: 'Facebook, referral, QR di CFD/Gelora Merdeka',
+    jalurFavorit: ['Bersama', 'Keamanan', 'Rumah', 'Layanan jual rumah lama'],
+    ruangDibukaLebihDulu: 'Bersama → Layanan',
+    momenAha: 'Concierge, teknis on-call, dekat Gelora Merdeka',
+    keberatanUtama: 'Tangga 2 lantai & rumah lama → info denah, bantuan agen mitra',
+    kartuAwal: ['#03', '#37', '#38', '#39', '#57', '#70', '#71', '#97'],
+    targetCluster: 'nagoya',
+    targetUnitId: 'A.05',
+    action: () => {
+      switchLandingTab('Fasilitas');
+    }
+  },
+  hadiah: {
+    code: 'P6',
+    name: 'Orang Tua untuk Anak',
+    param: 'hadiah',
+    aliases: ['p6', 'hadiah', 'anak', 'gift'],
+    heroTitle: 'Rumah pertama untuk putra-putri Anda.',
+    hookFirst: 'Hadiah rumah pertama untuk putra-putri, dekat pusat kota.',
+    pintuMasuk: 'WA, Facebook, jaringan bank prioritas',
+    jalurFavorit: ['Rumah (entry 63/75)', 'Smart living', 'Hitung cash'],
+    ruangDibukaLebihDulu: 'Rumah entry → Hitung cash',
+    momenAha: 'Unit Rp650 juta dengan clubhouse tanpa membership terpisah',
+    keberatanUtama: 'Atas nama siapa → FAQ legal; tanpa janji imbal hasil',
+    kartuAwal: ['#10', '#14', '#45', '#64', '#65', '#66', '#67', '#68', '#69', '#91', '#98'],
+    targetCluster: 'nagoya',
+    targetUnitId: 'B.06',
+    action: () => {
+      openUnitDetail('nagoya', 'B.06');
+    }
+  }
+};
+
+let activePersonaHookKey = 'keluarga';
+
+function resolvePersonaKey(input) {
+  if (!input) return 'keluarga';
+  const raw = String(input).toLowerCase().trim();
+  for (const [key, conf] of Object.entries(PERSONA_HOOKS_CONFIG)) {
+    if (key === raw || conf.code.toLowerCase() === raw || conf.aliases.includes(raw)) {
+      return key;
+    }
+  }
+  return 'keluarga';
+}
+
+function applyPersonaHook(keyInput, autoScroll = false) {
+  const key = resolvePersonaKey(keyInput);
+  activePersonaHookKey = key;
+  const cfg = PERSONA_HOOKS_CONFIG[key];
+  if (!cfg) return;
+
+  // 1. Update Hero on the first screen
+  const heroTitle = document.getElementById('topPhotoTitle');
+  if (heroTitle) {
+    heroTitle.innerHTML = `<span class="title-line-1" style="font-size: clamp(20px, 4.2vw, 30px); line-height: 1.25; display: block; font-weight: 700;">${cfg.heroTitle}</span>`;
+  }
+  const heroSub = document.getElementById('topPhotoSub');
+  if (heroSub) {
+    heroSub.textContent = cfg.hookFirst;
+  }
+  const heroCaption = document.getElementById('topVideoCaption');
+  if (heroCaption) {
+    heroCaption.textContent = `Pintu Masuk: ${cfg.pintuMasuk} · Alur rekomendasi: ${cfg.ruangDibukaLebihDulu}`;
+  }
+
+  // 2. Update Persona Switcher Pills UI
+  document.querySelectorAll('#berandaPersonaSwitcher .persona-pill').forEach(pill => {
+    pill.classList.toggle('is-active', pill.getAttribute('data-p') === key);
+  });
+
+  // 3. Update Showcase Card UI
+  const badgeEl = document.getElementById('pacBadge');
+  if (badgeEl) badgeEl.textContent = `${cfg.code} · ${cfg.name.toUpperCase()}`;
+
+  const sourceTag = document.getElementById('pacSourceTag');
+  if (sourceTag) sourceTag.textContent = `Pintu Masuk: ${cfg.pintuMasuk}`;
+
+  const hookText = document.getElementById('pacHookText');
+  if (hookText) hookText.textContent = `“${cfg.hookFirst}”`;
+
+  const firstRoomLbl = document.getElementById('pacFirstRoomLabel');
+  if (firstRoomLbl) firstRoomLbl.textContent = `Mulai: ${cfg.ruangDibukaLebihDulu}`;
+
+  const flowContainer = document.getElementById('pacFlowSteps');
+  if (flowContainer) {
+    flowContainer.innerHTML = cfg.jalurFavorit.map((step, idx) => {
+      const isLast = idx === cfg.jalurFavorit.length - 1;
+      return `
+        <span class="pac-step-pill" onclick="navigatePersonaStep('${key}', '${step.replace(/'/g, "\\'")}')" style="cursor: pointer;" title="Klik untuk menuju ${step}">
+          ${step}
+        </span>
+        ${!isLast ? '<span class="pac-step-arrow">→</span>' : ''}
+      `;
+    }).join('');
+  }
+
+  const ahaText = document.getElementById('pacAhaText');
+  if (ahaText) ahaText.textContent = cfg.momenAha;
+
+  const objectionText = document.getElementById('pacObjectionText');
+  if (objectionText) objectionText.textContent = cfg.keberatanUtama;
+
+  const btnText = document.getElementById('btnLaunchJourneyText');
+  if (btnText) btnText.textContent = `Jelajahi Jalur Favorit: ${cfg.ruangDibukaLebihDulu} →`;
+
+  // 4. Synchronize with Ruang Cermin Persona profile
+  if (typeof selectPersonaProfile === 'function') {
+    selectPersonaProfile(cfg.code);
+  }
+
+  // 5. Highlight / filter initial cards in Surat Cinta
+  applySuratInitialCards(cfg.kartuAwal);
+
+  // 6. Smooth scroll if requested
+  if (autoScroll) {
+    const sec = document.getElementById('berandaPersonaHookSection');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function launchPersonaJourney() {
+  const cfg = PERSONA_HOOKS_CONFIG[activePersonaHookKey];
+  if (cfg && typeof cfg.action === 'function') {
+    cfg.action();
+  }
+}
+
+function navigatePersonaStep(personaKey, stepName) {
+  const raw = stepName.toLowerCase();
+  if (raw.includes('kuis')) {
+    goToRoom(0);
+  } else if (raw.includes('hitung')) {
+    switchLandingTab('Unit');
+    setTimeout(() => {
+      const calc = document.getElementById('unitCalcSec') || document.getElementById('unitCatalogHub');
+      if (calc) calc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 150);
+  } else if (raw.includes('gold')) {
+    selectPackageTier('gold');
+  } else if (raw.includes('diamond')) {
+    selectPackageTier('diamond');
+  } else if (raw.includes('peta')) {
+    switchLandingTab('SitePlan');
+  } else if (raw.includes('bersama') || raw.includes('kolam') || raw.includes('mini golf')) {
+    switchLandingTab('Fasilitas');
+  } else if (raw.includes('keamanan') || raw.includes('dinding')) {
+    switchLandingTab('Surat');
+  } else if (raw.includes('perantau') || raw.includes('360')) {
+    reopenStoryTour();
+  } else if (raw.includes('layanan') || raw.includes('legal')) {
+    switchLandingTab('Surat');
+  } else if (raw.includes('video call')) {
+    if (typeof openWAInquiry === 'function') openWAInquiry();
+  } else {
+    launchPersonaJourney();
+  }
+}
+
+function applySuratInitialCards(cardsArray) {
+  if (!cardsArray || !Array.isArray(cardsArray)) return;
+  window.currentPersonaInitialCards = cardsArray;
+}
+
+function checkUrlPersonaParam() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const pParam = urlParams.get('p') || urlParams.get('persona');
+  if (pParam) {
+    applyPersonaHook(pParam, false);
+  } else {
+    applyPersonaHook('keluarga', false);
+  }
+}
+
 function selectRhythm(btn, unitKey, unitLabel) {
   document.querySelectorAll('#quizOptions .quiz-option-btn').forEach((b) => {
     b.classList.remove('is-selected');
@@ -8095,6 +8360,7 @@ window.addEventListener('resize', () => {
 });
 
 window.addEventListener('DOMContentLoaded', () => {
+  checkUrlPersonaParam();
   initRoomBottomBarObserver();
   updateRoomQtyUI();
   initFloorplanPuzzle();

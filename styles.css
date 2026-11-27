@@ -23041,3 +23041,276 @@ body,
   font-weight: 700;
   border-radius: 8px;
 }
+
+/* ==========================================================================
+   ADAPTIVE 6-PERSONA HOOK & JOURNEY COMPONENT (The Park Townhouse)
+   ========================================================================== */
+.persona-hook-container {
+  margin: 12px 0 16px 0;
+  padding: 0 4px;
+}
+
+.persona-hook-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ph-section-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #11332a;
+  text-transform: uppercase;
+}
+
+.ph-section-hint {
+  font-size: 10.5px;
+  color: #607268;
+  font-style: italic;
+}
+
+.persona-switcher-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 12px;
+}
+
+.persona-switcher-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.persona-pill {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #f5f2eb;
+  border: 1px solid #dfd7c5;
+  color: #16241c !important;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(17, 51, 42, 0.06);
+}
+
+.persona-pill .pp-icon {
+  font-size: 13px;
+}
+
+.persona-pill:hover {
+  background: #ece7db;
+  border-color: #c9bda4;
+  color: #11332a !important;
+  transform: translateY(-1px);
+}
+
+.persona-pill.is-active {
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
+  border-color: #11332a !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 12px rgba(17, 51, 42, 0.22), inset 0 0 0 1px rgba(223, 185, 109, 0.35) !important;
+  font-weight: 700;
+  transform: translateY(-1px);
+}
+
+.persona-pill.is-active .pp-label {
+  color: #ffffff !important;
+}
+
+.persona-active-card {
+  background: #ffffff;
+  border: 1px solid rgba(223, 185, 109, 0.35);
+  border-top: 3px solid #dfb96d;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 18px rgba(17, 51, 42, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.pac-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #f0eae1;
+  padding-bottom: 10px;
+}
+
+.pac-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #11332a;
+  background: rgba(223, 185, 109, 0.18);
+  border: 1px solid rgba(223, 185, 109, 0.45);
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.pac-source-tag {
+  font-size: 10px;
+  color: #607268;
+}
+
+.pac-hook-box {
+  background: linear-gradient(135deg, rgba(245, 242, 235, 0.75) 0%, rgba(255, 255, 255, 0.95) 100%);
+  border-left: 3.5px solid #dfb96d;
+  padding: 12px 14px;
+  border-radius: 0 10px 10px 0;
+}
+
+.pac-hook-label {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #9c7e42;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.pac-hook-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #11332a;
+  margin: 0;
+  font-style: italic;
+}
+
+.pac-journey-box {
+  background: #faf8f5;
+  border: 1px solid #ede7dc;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.pac-journey-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pac-journey-label span {
+  font-weight: 800;
+  color: #11332a;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+}
+
+.pac-journey-label strong {
+  color: #8a6c32;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.pac-flow-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pac-step-pill {
+  background: #ffffff;
+  border: 1px solid #dcd3c3;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #16241c;
+}
+
+.pac-step-arrow {
+  color: #dfb96d;
+  font-weight: 800;
+  font-size: 11px;
+}
+
+.pac-insights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .pac-insights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pac-insight-col {
+  background: #fdfcf9;
+  border: 1px solid #eee8dd;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pic-tag {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+.tag-aha {
+  background: rgba(223, 185, 109, 0.22);
+  color: #8a6c32;
+  border: 1px solid rgba(223, 185, 109, 0.4);
+}
+
+.tag-solution {
+  background: rgba(17, 51, 42, 0.1);
+  color: #11332a;
+  border: 1px solid rgba(17, 51, 42, 0.2);
+}
+
+.pic-text {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #2c3830;
+  margin: 0;
+}
+
+.btn-launch-journey {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
