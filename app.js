@@ -5236,6 +5236,9 @@ let activeClusterFocus = 'all';
 let mapCircleLayers = [];
 let modalCircleLayers = [];
 let parkFacilityMarkersList = [];
+let berandaCircleLayers = [];
+let berandaFacilityMarkersList = [];
+let berandaClusterMarkersList = [];
 
 function getCategoryIconSvg(iconType) {
   switch (iconType) {
@@ -5309,6 +5312,8 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     modalCircleLayers = [circle3, circle2, circle1];
   } else if (!isBeranda) {
     mapCircleLayers = [circle3, circle2, circle1];
+  } else {
+    berandaCircleLayers = [circle3, circle2, circle1];
   }
 
   const centerHomeIcon = L.divIcon({
@@ -5338,12 +5343,24 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     iconAnchor: [47, 13]
   });
 
+  if (isBeranda) {
+    berandaClusterMarkersList = [];
+  }
+
   MAP_CLUSTERS.forEach((c) => {
     const marker = L.marker(c.latLng, { icon: clusterIcon(c.short, c.tag) }).addTo(map);
     marker.on('click', () => {
-      openLocationCard(c, isModal, isBeranda);
-      map.panTo(c.latLng, { animate: true, duration: 0.5 });
+      if (isBeranda) {
+        // Direct navigation to Site Plan tab for the clicked cluster
+        openSiteplanFromClusterMap(c.id);
+      } else {
+        openLocationCard(c, isModal, isBeranda);
+        map.panTo(c.latLng, { animate: true, duration: 0.5 });
+      }
     });
+    if (isBeranda) {
+      berandaClusterMarkersList.push({ marker, data: c });
+    }
   });
 
   const facilityIcon = (item) => L.divIcon({
@@ -5355,6 +5372,8 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
 
   if (!isModal && !isBeranda) {
     parkFacilityMarkersList = [];
+  } else if (isBeranda) {
+    berandaFacilityMarkersList = [];
   }
 
   MAP_FACILITIES.forEach((f) => {
@@ -5364,6 +5383,8 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     });
     if (!isModal && !isBeranda) {
       parkFacilityMarkersList.push({ marker, data: f });
+    } else if (isBeranda) {
+      berandaFacilityMarkersList.push({ marker, data: f });
     }
   });
 
@@ -5374,6 +5395,8 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     });
     if (!isModal && !isBeranda) {
       parkFacilityMarkersList.push({ marker, data: s });
+    } else if (isBeranda) {
+      berandaFacilityMarkersList.push({ marker, data: s });
     }
   });
 
@@ -5387,6 +5410,118 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
   });
 
   return map;
+}
+
+function openSiteplanFromClusterMap(clusterId) {
+  const clusterKey = (clusterId || 'nagoya').toLowerCase();
+  
+  // 1. Switch to Site Plan Tab
+  switchLandingTab('SitePlan');
+  switchLandingSiteplan(clusterKey);
+  if (typeof renderSitePlan === 'function') {
+    renderSitePlan(clusterKey);
+  }
+  
+  // 2. Update Site Plan Package Banner
+  const banner = document.getElementById('siteplanPackageBanner');
+  const tagEl = document.getElementById('spbTag');
+  const titleEl = document.getElementById('spbTitle');
+  if (banner) banner.style.display = 'flex';
+  const pkgMap = { nagoya: 'gold', tokyo: 'platinum', osaka: 'diamond' };
+  const pkgKey = pkgMap[clusterKey] || 'gold';
+  if (tagEl) tagEl.textContent = `PAKET ${pkgKey.toUpperCase()}`;
+  if (titleEl) {
+    const pkgTitles = {
+      gold: 'Paket Gold · Klaster Nagoya (Tipe 60 / 75)',
+      platinum: 'Paket Platinum · Klaster Tokyo (Tipe 80)',
+      diamond: 'Paket Diamond · Klaster Osaka (Tipe 110)'
+    };
+    titleEl.textContent = pkgTitles[pkgKey] || `Paket ${pkgKey.toUpperCase()}`;
+  }
+}
+
+function applyBerandaMapFilters() {
+  const radSelect = document.getElementById('berandaMapRadiusSelect');
+  const facSelect = document.getElementById('berandaMapFacilitySelect');
+  const radVal = radSelect ? radSelect.value : 'all';
+  const facVal = facSelect ? facSelect.value : 'all';
+
+  if (!berandaLeafletMapInstance) return;
+
+  const maxDist = radVal === '1' ? 1.0 : (radVal === '2' ? 2.5 : (radVal === '3' ? 4.5 : 999));
+
+  // 1. Filter facilities
+  if (berandaFacilityMarkersList && berandaFacilityMarkersList.length > 0) {
+    berandaFacilityMarkersList.forEach(item => {
+      const distMatch = radVal === 'all' || item.data.distance <= maxDist;
+      let catMatch = facVal === 'all';
+      if (!catMatch) {
+        if (facVal === 'internal') {
+          catMatch = (item.data.category === 'AKSES UTAMA' || item.data.iconType === 'cluster');
+        } else if (facVal === 'edukasi' || facVal === 'PENDIDIKAN') {
+          catMatch = (item.data.category === 'PENDIDIKAN' || item.data.iconType === 'school');
+        } else if (facVal === 'kesehatan' || facVal === 'KESEHATAN') {
+          catMatch = (item.data.category === 'KESEHATAN' || item.data.iconType === 'hospital');
+        } else if (facVal === 'belanja' || facVal === 'PERBELANJAAN') {
+          catMatch = (item.data.category === 'PERBELANJAAN' || item.data.iconType === 'market');
+        } else if (facVal === 'transportasi' || facVal === 'TRANSPORTASI') {
+          catMatch = (item.data.category === 'TRANSPORTASI' || item.data.iconType === 'train');
+        } else if (facVal === 'olahraga' || facVal === 'OLAHRAGA & REKREASI') {
+          catMatch = (item.data.category === 'OLAHRAGA & REKREASI' || item.data.iconType === 'sports');
+        } else if (facVal === 'pemerintahan' || facVal === 'PEMERINTAHAN') {
+          catMatch = (item.data.category === 'PEMERINTAHAN' || item.data.iconType === 'government');
+        } else {
+          catMatch = (item.data.category === facVal);
+        }
+      }
+
+      if (distMatch && catMatch) {
+        if (!berandaLeafletMapInstance.hasLayer(item.marker)) {
+          berandaLeafletMapInstance.addLayer(item.marker);
+        }
+      } else {
+        if (berandaLeafletMapInstance.hasLayer(item.marker)) {
+          berandaLeafletMapInstance.removeLayer(item.marker);
+        }
+      }
+    });
+  }
+
+  // 2. Filter clusters
+  if (berandaClusterMarkersList && berandaClusterMarkersList.length > 0) {
+    berandaClusterMarkersList.forEach(item => {
+      const distMatch = true; // all clusters are located inside Circle 1
+      const catMatch = (facVal === 'all' || facVal === 'internal');
+      if (distMatch && catMatch) {
+        if (!berandaLeafletMapInstance.hasLayer(item.marker)) {
+          berandaLeafletMapInstance.addLayer(item.marker);
+        }
+      } else {
+        if (berandaLeafletMapInstance.hasLayer(item.marker)) {
+          berandaLeafletMapInstance.removeLayer(item.marker);
+        }
+      }
+    });
+  }
+
+  // 3. Adjust circles & view
+  if (berandaCircleLayers && berandaCircleLayers.length > 0) {
+    if (radVal === '1') {
+      berandaLeafletMapInstance.flyTo(SUKOHARJO_CENTER, 15.2, { animate: true, duration: 0.6 });
+      if (berandaCircleLayers[2] && !berandaLeafletMapInstance.hasLayer(berandaCircleLayers[2])) berandaLeafletMapInstance.addLayer(berandaCircleLayers[2]);
+    } else if (radVal === '2') {
+      berandaLeafletMapInstance.flyTo(SUKOHARJO_CENTER, 14.3, { animate: true, duration: 0.6 });
+      if (berandaCircleLayers[1] && !berandaLeafletMapInstance.hasLayer(berandaCircleLayers[1])) berandaLeafletMapInstance.addLayer(berandaCircleLayers[1]);
+    } else if (radVal === '3') {
+      berandaLeafletMapInstance.flyTo(SUKOHARJO_CENTER, 13.2, { animate: true, duration: 0.6 });
+      if (berandaCircleLayers[0] && !berandaLeafletMapInstance.hasLayer(berandaCircleLayers[0])) berandaLeafletMapInstance.addLayer(berandaCircleLayers[0]);
+    } else {
+      berandaLeafletMapInstance.flyTo(SUKOHARJO_CENTER, 14.2, { animate: true, duration: 0.6 });
+      berandaCircleLayers.forEach(c => {
+        if (c && !berandaLeafletMapInstance.hasLayer(c)) berandaLeafletMapInstance.addLayer(c);
+      });
+    }
+  }
 }
 
 function handleMapRadiusFilter(radiusVal) {
@@ -5547,6 +5682,31 @@ function openLocationCard(item, isModal = false, isBeranda = false) {
   if (descEl) descEl.textContent = item.desc;
   if (sellingTextEl) {
     sellingTextEl.innerHTML = `<strong>Nilai jual:</strong> ${item.sellingPoint}`;
+  }
+
+  const ctaBtn = card.querySelector('.map-card-siteplan-cta');
+  if (item.id === 'nagoya' || item.id === 'osaka' || item.id === 'tokyo') {
+    if (!ctaBtn) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-primary-forest map-card-siteplan-cta';
+      btn.style.cssText = 'width: 100%; margin-top: 10px; height: 36px; min-height: 36px; font-size: 11px; display: flex; align-items: center; justify-content: center;';
+      btn.innerHTML = `<span>Buka Master Site Plan Klaster ${item.short}</span>`;
+      btn.onclick = () => {
+        closeLocationCard(isModal, isBeranda);
+        openSiteplanFromClusterMap(item.id);
+      };
+      card.appendChild(btn);
+    } else {
+      ctaBtn.style.display = 'flex';
+      ctaBtn.innerHTML = `<span>Buka Master Site Plan Klaster ${item.short}</span>`;
+      ctaBtn.onclick = () => {
+        closeLocationCard(isModal, isBeranda);
+        openSiteplanFromClusterMap(item.id);
+      };
+    }
+  } else if (ctaBtn) {
+    ctaBtn.style.display = 'none';
   }
 
   card.classList.add('is-visible');

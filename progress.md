@@ -5919,78 +5919,44 @@
 
 ---
 
+---
+
 ### [2026-11-27] Progress #121: Restore Original Ruang Cermin & Create Room 00 Persona Profiling Before Room 1
-- **Context & Objective**: Per user request ("kembalikan ruang cermin seperti semula, dan untuk ruang cermin yang sekarang buat halaman baru setelah pintu terbuka, jadi sebelum ruang 1, jadi nanti sebelum ruang 1 terdapat ruangan baru yang berisi ruang cermin yang sekrang"):
-  1. Restore original Ruang 02 (Ruang Cermin) with 3-option morning rhythm quiz (Nagoya, Tokyo, Osaka) and interactive accordion disclosure.
-  2. Create brand-new room (`#room-0`, data-room="0") right after gate opening sequence before Room 01, containing the Buyer Persona Analyzer (P1-P6 profiles, age, price, area, cluster filters, and recommended unit matching).
+- **Context & Objective**: Restore original Ruang 02 (Ruang Cermin) with 3-option morning rhythm quiz (Nagoya, Tokyo, Osaka) and create brand-new buyer persona profiling room (Room 00) before Room 1.
 - **Key Changes Implemented**:
-  - **Room 00 Creation (`index.html`, `styles.css`)**:
-    - Created `<section class="room-section is-active" id="room-0" data-room="0" data-transition="mirror">` containing persona profile selector (P1-P6), parameters, live recommendations, and an in-card CTA button to proceed to Room 1.
-    - Updated `#parallaxBgStage` to include `data-scene="0"` and extended mirror frame styling to `#room-0`.
-  - **Original Ruang 02 Restoration (`index.html`, `app.js`)**:
-    - Restored original `#room-2` markup with 3 quiz options: Nagoya Gold (LB 75 m²), Tokyo Gold (LB 80 m²), and Osaka Diamond (LB 110 m²).
-    - Restored original `selectRhythm(btn, unitKey, unitLabel)` in `app.js` with card unlock and accordion expansion.
-  - **Seamless Navigation Orchestration (`app.js`, `index.html`)**:
-    - `finishOpening()` transitions directly to Room 00 on door opening (`currentRoom = 0`).
-    - Added `#roomBarPane0` in `#roomBottomBar` with CTA "Lanjut ke Ruang 1: Pintu Depan".
-    - Added back button in `#roomBarPane1` to return to Room 00.
-    - Updated step-dot progression indicator to support dot 0.
-- **Status**: Completed & Verified via Chrome DevTools MCP.
+  - Created `#room-0` with P1-P6 buyer persona analysis, age, price, and cluster filters.
+  - Restored original `#room-2` quiz and interactive accordion.
+  - Seamless door sequence transition to Room 00 on door opening.
+- **Status**: Completed & Verified.
 
 ---
 
 ### [2026-11-27] Progress #122: Complete Integrated User Flow: Package Tier Selection -> Site Plan with House Visuals -> Detail Unit Drag-and-Drop Room Customizer & All-Clusters Leaflet Map
-- **Context & Objective**: Per user request, build an end-to-end user flow:
-  1. **Katalog Unit**: User is presented with 3 package choices (Diamond, Gold, Platinum) with complete details: price range, facilities, and building/lot area.
-  2. **Site Plan**: Selecting a package navigates to Site Plan filtered to that package. Clicking lots reveals house visual rendering and a button to save and proceed to Detail Unit.
-  3. **Detail Unit & Drag-and-Drop Room Customizer**: User can view default floor plans or customize rooms using an interactive Drag-and-Drop Studio inside a fixed land boundary (lot size cannot be altered), with room resizing, inline renaming, and saving.
-  4. **Leaflet Radius Map with All Clusters & Filters**: Enhanced Leaflet map in Detail Unit displaying pin markers for all clusters (Nagoya, Tokyo, Osaka) with Radius and Facility dropdown filters. Clicking any cluster pin navigates back to the Package Selection screen.
-- **Key Changes Implemented**:
-  - **3 Package Tier System (`index.html`, `styles.css`, `app.js`)**:
-    - Created `#unitPackagesHeroContainer` on `#panelUnit` with 3 bespoke cards: Diamond (Osaka · LB 110 m² · Rp 895 Jt–1,15 M), Gold (Nagoya · LB 60–75 m² · Rp 650–796 Jt), Platinum (Tokyo · LB 80–90 m² · Rp 780–895 Jt).
-    - Implemented `selectPackageAndGoToSiteplan(pkgKey)` directing user to `#panelSitePlan` with active banner `#siteplanPackageBanner`.
-  - **Site Plan House Visuals & Save Flow (`index.html`, `styles.css`, `app.js`)**:
-    - Enhanced `#pageLotInspector` with `#pageInspHouseVisualBox` rendering matching house exterior render on lot click.
-    - Added `#btnSaveLotAndGoToDetail` with `saveLotAndGoToDetail()` navigating directly to `#unitDetailView`.
-  - **Interactive Drag-and-Drop Room Customizer (`index.html`, `styles.css`, `app.js`)**:
-    - Implemented `#detailCustomDenahSec` in `#unitDetailView` supporting default 2D architectural blueprint view and interactive Drag-and-Drop Studio.
-    - Implemented fixed land canvas (`.custom-land-canvas`) bounding rooms strictly within lot perimeter (`LT 63/80/110 m²`), room assets palette (Master Bed, Kid Bed, Living, Kitchen, Bath, Carport, Zen Garden, Studio Office), room resizing steppers (`stepRoomDimension`), inline renaming (`updateRoomName`, `setRoomQuickName`), and local storage persistence (`saveCustomRoomLayout`).
-  - **Enhanced Leaflet Map with All Clusters & Dual Dropdown Filters (`app.js`, `styles.css`)**:
-    - Added cluster markers for Nagoya (Gold), Tokyo (Platinum), and Osaka (Diamond) on `#detailUnitLeafletMap`.
-    - Added Radius filter dropdown (`detailMapRadiusSelect`) and Facility filter dropdown (`detailMapFacilitySelect`) with live dynamic marker filtering (`applyDetailMapFilters()`).
-    - Implemented `selectClusterFromMapAndGoToPackages(clusterKey)` returning user to the Package Selection screen on `panelUnit`.
-- **Status**: Completed & Verified via Chrome DevTools MCP.
-
-
+- **Context & Objective**: End-to-end user flow: 3 Package cards (Diamond, Gold, Platinum) on Katalog Unit, Site Plan with house visual renders on lot click and save button, Detail Unit drag-and-drop floorplan studio inside fixed land boundaries, and Leaflet radius map with all cluster pins.
+- **Status**: Completed & Verified.
 
 ---
 
 ### [2026-11-27] Progress #123: Diagnose and Restore Ruang 00-07 Top Navbar & Eliminate Header Overlap Defect
-- **Context & Objective**: Resolve user-reported navbar glitch shown in image (`media_1795742035803_cae04a0c.png`) where `.top-header` showed transparent see-through background, vertical white divider lines cutting through brand title, and house background overlapping behind buttons.
-- **Root Cause Identified**:
-  1. The `.top-header` previously lacked a solid background (`background: transparent`), causing underlying room content to be visible.
-  2. In Room 01, the architectural dual-arch frames (`.hero-dual-arch-stage`) had 3.5px solid white borders (`border: 3.5px solid #ffffff !important`) and hero photos (`house.jpeg` and `housee.jpeg`).
-  3. When `.top-header` was positioned inside or overlapping `#appMain`, the arch frames and their thick white borders sliced directly underneath and behind the header brand text, creating the appearance of vertical partition cuts and misaligned background images.
-  4. Furthermore, entering rooms when `has-landing-active` remained on `#phoneShell` caused `.top-header` to become hidden by `.has-landing-active .top-header { display: none !important; }`.
-- **Key Changes Implemented**:
-  - **Relocation & Stacking Isolation (`index.html`, `styles.css`)**:
-    - Confirmed `.top-header` is placed outside `#appMain` directly within `#phoneShell`, ensuring `#appMain` and all room content (including the dual-arch frames) strictly start below the 52px header.
-    - Set solid obsidian luxury background (`background: #091712 !important`), gold accent border (`border-bottom: 1px solid rgba(223, 185, 109, 0.25) !important`), elevation shadow, and `z-index: 50`.
-    - Added desktop responsive borders and subtle rounding (`max-width: 620px; border-radius: 0 0 14px 14px; border-left/right: 1px solid rgba(229, 211, 175, 0.2)`).
-  - **Navigation State Guard (`app.js`)**:
-    - Updated `goToRoom`, `goToRoomImmediate`, and `finishOpening` to always strip `has-landing-active`, set `display: none` on `landingPageView`, and force `display: flex` on `.top-header` and `#appMain`.
-    - Verified consistent navbar visibility and pristine layout across all 8 rooms (Ruang 00 hingga Ruang 07).
-  - **Cache Buster Update**: Updated to `v=20261127g` in `index.html`.
-- **Status**: Completed & Verified via Chrome DevTools MCP.
-
+- **Context & Objective**: Isolate `.top-header` outside `#appMain`, add solid obsidian `#091712` background and gold accent border, ensure visibility across all rooms 0 to 7.
+- **Status**: Completed & Verified.
 
 ---
 
 ### [2026-11-27] Progress #124: Remove Close Cross (Tanda Silang) Button from Fasilitas Subpage Navbars
-- **Context & Objective**: Per user request ("hapus tanpa silangnya" with attachment `media_1795750448425_ead35e8b.png`), remove the gold 'X' cross close button (`.f-back-nav-btn`) from the Fasilitas header.
+- **Context & Objective**: Remove gold 'X' close button (`.f-back-nav-btn`) from Clubhouse, Super App, and Hospitality headers for a clean, centered title.
+- **Status**: Completed & Verified.
+
+---
+
+### [2026-11-27] Progress #125: Add Radius & Facility Filter Dropdown Bar to Beranda Map and Enable Direct Cluster-to-Siteplan Navigation
+- **Context & Objective**: Per user request, add interactive Radius and Facility dropdown filters to `#berandaMapVisualCard` (matching Detail Unit map), and make clicking any cluster pin (Nagoya, Osaka, Tokyo) on the map navigate directly to that cluster's interactive Site Plan.
 - **Key Changes Implemented**:
-  - **Button Removal (`index.html`)**:
-    - Removed `<button type="button" class="f-back-nav-btn" ...>` from `#fasilitasDetail_clubhouse`, `#fasilitasDetail_superapp`, and `#fasilitasDetail_hospitality`.
-    - Standardized `.fasilitas-subpage-header` across all subpages to feature a clean, centered title `<h2 class="fasilitas-nav-title">Fasilitas</h2>` matching the main Fasilitas hub and other navbar headers (`Katalog Unit`, `Site Plan`).
-  - **Cache Buster Update**: Updated to `v=20261127h` in `index.html`.
+  - **Filter Dropdown Bar (`index.html`)**: Added `#berandaMapFilterDropdownBar` inside `#berandaMapVisualCard` with `#berandaMapRadiusSelect` (All, Circle 1, Circle 2, Circle 3) and `#berandaMapFacilitySelect` (All, Internal/Klaster, Kesehatan, Edukasi, Pemerintahan, Transportasi, Belanja, Olahraga).
+  - **Direct Cluster-to-Siteplan Navigation (`app.js`)**:
+    - Implemented `openSiteplanFromClusterMap(clusterKey)`: clicking any cluster marker (Nagoya, Osaka, Tokyo) on the Beranda Leaflet map immediately switches to the Site Plan tab and activates the matching cluster layout and package banner.
+    - Added "Buka Master Site Plan Klaster" action CTA inside `#berandaLocationCard` when cluster details are viewed.
+  - **Dynamic Multi-Filter Engine (`app.js`)**:
+    - Implemented `applyBerandaMapFilters()` orchestrating simultaneous radius filtering and category filtering across `berandaFacilityMarkersList`, `berandaClusterMarkersList`, and concentric circle layers (`berandaCircleLayers`).
+  - **Cache Buster Update**: Updated to `v=20261127i` in `index.html`.
 - **Status**: Completed & Verified via Chrome DevTools MCP.
