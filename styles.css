@@ -23130,6 +23130,18 @@ body,
   color: #ffffff !important;
 }
 
+.persona-pill-reset {
+  background: #ffffff !important;
+  border: 1px dashed #c0b7a4 !important;
+  color: #7a6e5d !important;
+}
+
+.persona-pill-reset:hover {
+  background: #fbf9f5 !important;
+  border-color: #8c7e68 !important;
+  color: #11332a !important;
+}
+
 .persona-active-card {
   background: #ffffff;
   border: 1px solid rgba(223, 185, 109, 0.35);

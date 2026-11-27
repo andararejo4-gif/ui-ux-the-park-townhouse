@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261127p" />
+  <link rel="stylesheet" href="styles.css?v=20261127q" />
 </head>
 
 <body>
@@ -1881,8 +1881,8 @@
                 </div>
               </div>
 
-              <!-- 1. PERSONA ADAPTIVE HOOK & JOURNEY COMPONENT -->
-              <div class="persona-hook-container" id="berandaPersonaHookSection">
+              <!-- 1. PERSONA ADAPTIVE HOOK & JOURNEY COMPONENT (Only displayed when persona URL param is active) -->
+              <div class="persona-hook-container" id="berandaPersonaHookSection" style="display: none;">
                 <div class="persona-hook-head-row">
                   <span class="ph-section-eyebrow">PILIH PROFIL KEBUTUHAN ANDA</span>
                   <span class="ph-section-hint">Menyesuaikan sudut pandang &amp; jalur jelajah kawasan</span>
@@ -1890,29 +1890,33 @@
 
                 <!-- 6 Persona Switcher Capsule Bar -->
                 <div class="persona-switcher-bar" id="berandaPersonaSwitcher" role="tablist" aria-label="Pilih Persona Pembeli">
-                  <button type="button" class="persona-pill is-active" data-p="keluarga" onclick="applyPersonaHook('keluarga')">
+                  <button type="button" class="persona-pill is-active" data-p="keluarga" onclick="switchPersonaUrl('keluarga')">
                     <span class="pp-icon">👨‍👩‍👧</span>
                     <span class="pp-label">Keluarga Muda</span>
                   </button>
-                  <button type="button" class="persona-pill" data-p="usaha" onclick="applyPersonaHook('usaha')">
+                  <button type="button" class="persona-pill" data-p="usaha" onclick="switchPersonaUrl('usaha')">
                     <span class="pp-icon">💼</span>
                     <span class="pp-label">Pengusaha Lokal</span>
                   </button>
-                  <button type="button" class="persona-pill" data-p="profesional" onclick="applyPersonaHook('profesional')">
+                  <button type="button" class="persona-pill" data-p="profesional" onclick="switchPersonaUrl('profesional')">
                     <span class="pp-icon">🩺</span>
                     <span class="pp-label">Nakes &amp; Akademisi</span>
                   </button>
-                  <button type="button" class="persona-pill" data-p="perantau" onclick="applyPersonaHook('perantau')">
+                  <button type="button" class="persona-pill" data-p="perantau" onclick="switchPersonaUrl('perantau')">
                     <span class="pp-icon">🌏</span>
                     <span class="pp-label">Perantau</span>
                   </button>
-                  <button type="button" class="persona-pill" data-p="upgrade" onclick="applyPersonaHook('upgrade')">
+                  <button type="button" class="persona-pill" data-p="upgrade" onclick="switchPersonaUrl('upgrade')">
                     <span class="pp-icon">🏡</span>
                     <span class="pp-label">Upgrader</span>
                   </button>
-                  <button type="button" class="persona-pill" data-p="hadiah" onclick="applyPersonaHook('hadiah')">
+                  <button type="button" class="persona-pill" data-p="hadiah" onclick="switchPersonaUrl('hadiah')">
                     <span class="pp-icon">🎁</span>
                     <span class="pp-label">Untuk Anak</span>
+                  </button>
+                  <button type="button" class="persona-pill persona-pill-reset" onclick="exitPersonaMode()" title="Kembali ke tampilan standar">
+                    <span class="pp-icon">↺</span>
+                    <span class="pp-label">Tampilan Asli</span>
                   </button>
                 </div>
 
@@ -6501,7 +6505,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261127p"></script>
+  <script src="app.js?v=20261127q"></script>
 </body>
 
 </html>

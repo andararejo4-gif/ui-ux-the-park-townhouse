@@ -1770,26 +1770,118 @@ const PERSONA_HOOKS_CONFIG = {
   }
 };
 
-let activePersonaHookKey = 'keluarga';
+let activePersonaHookKey = null;
 
 function resolvePersonaKey(input) {
-  if (!input) return 'keluarga';
+  if (!input) return null;
   const raw = String(input).toLowerCase().trim();
   for (const [key, conf] of Object.entries(PERSONA_HOOKS_CONFIG)) {
     if (key === raw || conf.code.toLowerCase() === raw || conf.aliases.includes(raw)) {
       return key;
     }
   }
-  return 'keluarga';
+  return null;
 }
+
+function detectPersonaFromUrl() {
+  const search = window.location.search.toLowerCase();
+  if (!search || search === '?') return null;
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const validKeys = ['keluarga', 'usaha', 'profesional', 'perantau', 'upgrade', 'hadiah'];
+
+  // 1. Check direct query flag like ?keluarga or ?usaha
+  for (const k of validKeys) {
+    if (urlParams.has(k) || search === `?${k}` || search.startsWith(`?${k}&`) || search.includes(`&${k}`) || search.includes(`?${k}`)) {
+      return k;
+    }
+  }
+
+  // 2. Check standard parameters like ?p=keluarga or ?persona=keluarga
+  const pParam = urlParams.get('p') || urlParams.get('persona');
+  if (pParam) {
+    const resolved = resolvePersonaKey(pParam);
+    if (resolved && validKeys.includes(resolved)) return resolved;
+  }
+
+  return null;
+}
+
+function resetToDefaultBeranda() {
+  activePersonaHookKey = null;
+  const hookSection = document.getElementById('berandaPersonaHookSection');
+  if (hookSection) {
+    hookSection.style.display = 'none';
+  }
+
+  // Restore original Hero Title
+  const heroTitle = document.getElementById('topPhotoTitle');
+  if (heroTitle) {
+    heroTitle.innerHTML = `
+      <span class="title-line-1" id="topPhotoTitleLine1">Ada Rumah</span>
+      <span class="title-line-2" id="topPhotoTitleLine2">Ada Rasa Pulang</span>
+    `;
+  }
+  // Restore original Eyebrow
+  const heroEyebrow = document.getElementById('topPhotoEyebrow');
+  if (heroEyebrow) {
+    heroEyebrow.textContent = 'THE PARK TOWNHOUSE';
+  }
+  // Restore original Subtitle
+  const heroSub = document.getElementById('topPhotoSub');
+  if (heroSub) {
+    heroSub.textContent = 'Ruang teduh untuk meletakkan lelah & merayakan tawa keluarga.';
+  }
+  // Restore original Caption
+  const heroCaption = document.getElementById('topVideoCaption');
+  if (heroCaption) {
+    heroCaption.textContent = 'Kawasan hunian eksklusif dua lantai diapit keteduhan alam dan kemudahan koridor Sukoharjo.';
+  }
+
+  // Reset Surat Cinta initial cards
+  window.currentPersonaInitialCards = null;
+}
+
+function switchPersonaUrl(key) {
+  if (window.history && window.history.pushState) {
+    const newUrl = window.location.pathname + '?' + key;
+    window.history.pushState({ persona: key }, '', newUrl);
+  }
+  applyPersonaHook(key, true);
+}
+
+function exitPersonaMode() {
+  if (window.history && window.history.pushState) {
+    window.history.pushState({}, '', window.location.pathname);
+  }
+  resetToDefaultBeranda();
+}
+
+window.addEventListener('popstate', () => {
+  checkUrlPersonaParam();
+});
 
 function applyPersonaHook(keyInput, autoScroll = false) {
   const key = resolvePersonaKey(keyInput);
+  if (!key) {
+    resetToDefaultBeranda();
+    return;
+  }
   activePersonaHookKey = key;
   const cfg = PERSONA_HOOKS_CONFIG[key];
   if (!cfg) return;
 
+  // 0. Ensure the persona hook container is visible
+  const hookSection = document.getElementById('berandaPersonaHookSection');
+  if (hookSection) {
+    hookSection.style.display = 'block';
+  }
+
   // 1. Update Hero on the first screen
+  const heroEyebrow = document.getElementById('topPhotoEyebrow');
+  if (heroEyebrow) {
+    heroEyebrow.textContent = `REKOMENDASI KHUSUS · ${cfg.name.toUpperCase()}`;
+  }
   const heroTitle = document.getElementById('topPhotoTitle');
   if (heroTitle) {
     heroTitle.innerHTML = `<span class="title-line-1" style="font-size: clamp(20px, 4.2vw, 30px); line-height: 1.25; display: block; font-weight: 700;">${cfg.heroTitle}</span>`;
@@ -1870,27 +1962,58 @@ function navigatePersonaStep(personaKey, stepName) {
   if (raw.includes('kuis')) {
     goToRoom(0);
   } else if (raw.includes('hitung')) {
-    switchLandingTab('Unit');
-    setTimeout(() => {
-      const calc = document.getElementById('unitCalcSec') || document.getElementById('unitCatalogHub');
-      if (calc) calc.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 150);
+    if (raw.includes('cash')) {
+      goToRoom(6);
+      if (typeof selectPaymentScheme === 'function') selectPaymentScheme('cash');
+    } else {
+      goToRoom(6);
+      if (typeof selectPaymentScheme === 'function') selectPaymentScheme('kpr');
+    }
   } else if (raw.includes('gold')) {
     selectPackageTier('gold');
   } else if (raw.includes('diamond')) {
     selectPackageTier('diamond');
   } else if (raw.includes('peta')) {
     switchLandingTab('SitePlan');
+    setTimeout(() => {
+      const mapEl = document.getElementById('berandaLeafletMap') || document.getElementById('siteplanLeafletMap');
+      if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 150);
   } else if (raw.includes('bersama') || raw.includes('kolam') || raw.includes('mini golf')) {
     switchLandingTab('Fasilitas');
-  } else if (raw.includes('keamanan') || raw.includes('dinding')) {
+  } else if (raw.includes('keamanan')) {
     switchLandingTab('Surat');
+    setTimeout(() => {
+      if (typeof switchSuratConceptCategory === 'function') switchSuratConceptCategory('keamanan');
+    }, 150);
+  } else if (raw.includes('dinding')) {
+    switchLandingTab('Surat');
+    setTimeout(() => {
+      if (typeof switchSuratConceptCategory === 'function') switchSuratConceptCategory('struktur');
+    }, 150);
   } else if (raw.includes('perantau') || raw.includes('360')) {
     reopenStoryTour();
-  } else if (raw.includes('layanan') || raw.includes('legal')) {
+  } else if (raw.includes('layanan')) {
     switchLandingTab('Surat');
+    setTimeout(() => {
+      if (typeof switchSuratConceptCategory === 'function') switchSuratConceptCategory('layanan');
+    }, 150);
+  } else if (raw.includes('legal')) {
+    switchLandingTab('Surat');
+    setTimeout(() => {
+      if (typeof switchSuratConceptCategory === 'function') switchSuratConceptCategory('legalitas');
+    }, 150);
+  } else if (raw.includes('kamar kerja') || raw.includes('b.04')) {
+    openUnitDetail('nagoya', 'B.04');
+  } else if (raw.includes('entry') || raw.includes('63/75') || raw.includes('b.06')) {
+    openUnitDetail('nagoya', 'B.06');
+  } else if (raw.includes('smart living')) {
+    switchLandingTab('Surat');
+    setTimeout(() => {
+      if (typeof switchSuratConceptCategory === 'function') switchSuratConceptCategory('arsitektur');
+    }, 150);
   } else if (raw.includes('video call')) {
-    if (typeof openWAInquiry === 'function') openWAInquiry();
+    if (typeof openWAInquiry === 'function') openWAInquiry('Halo admin The Park Townhouse, saya ingin jadwal video call tour lokasi');
   } else {
     launchPersonaJourney();
   }
@@ -1902,12 +2025,11 @@ function applySuratInitialCards(cardsArray) {
 }
 
 function checkUrlPersonaParam() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const pParam = urlParams.get('p') || urlParams.get('persona');
-  if (pParam) {
-    applyPersonaHook(pParam, false);
+  const detectedKey = detectPersonaFromUrl();
+  if (detectedKey) {
+    applyPersonaHook(detectedKey, false);
   } else {
-    applyPersonaHook('keluarga', false);
+    resetToDefaultBeranda();
   }
 }
 

@@ -5965,3 +5965,25 @@
     - Verified filter and cluster utility functions (`renderLandingUnits`, `filterUnitByCluster`, `toggleUnitFilterCard`) operate safely with null checks.
   - **Cache Buster Update**: Bumped to `v=20261127p` on `styles.css` and `app.js` in `index.html`.
 - **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
+
+---
+
+### [2026-11-27] Progress #133: Clean Default Beranda Restoration & URL-Driven Persona Hook Router
+- **Context & Objective**: Restore the original clean Beranda by default (without any hook elements) and trigger personalized persona hooks exclusively via URL parameters (e.g. `?keluarga`, `?usaha`, `?profesional`, `?perantau`, `?upgrade`, `?hadiah`), with each persona directing to a distinct landing experience.
+- **Key Changes Implemented**:
+  - **Clean Default View (`index.html`, `app.js`)**:
+    - Set `#berandaPersonaHookSection` to `display: none;` by default.
+    - When visiting root without persona query params (`/` or `/?v=...`), Beranda retains its original editorial look (*"Ada Rumah Ada Rasa Pulang"*, original subtitle, caption, and 4 metric cards).
+  - **Direct URL Persona Detector (`app.js`)**:
+    - Added `detectPersonaFromUrl()` to parse both direct key queries (`?keluarga`, `?usaha`, `?profesional`, `?perantau`, `?upgrade`, `?hadiah`) and key-value params (`?p=keluarga`, `?persona=keluarga`).
+    - Added `resetToDefaultBeranda()` to restore original text and hide hook container when params are absent or cleared.
+    - Added `switchPersonaUrl(key)` and `exitPersonaMode()` utilizing `history.pushState` with `popstate` support.
+  - **Distinct Journey Destinations for Each Persona**:
+    - `?keluarga`: Hero *"Mulai mencicil rumah sendiri..."* · Action opens **Site Plan Paket Gold & KPR Simulator**.
+    - `?usaha`: Hero *"Koridor Sudirman, dua garasi dalam..."* · Action opens **Site Plan Paket Diamond (Big Lot 125m²)**.
+    - `?profesional`: Hero *"Dekat tempat kerja, pulang malam tetap tenang..."* · Action opens **Peta Radius Waktu Tempuh & Keamanan RFID**.
+    - `?perantau`: Hero *"Rumah di kampung halaman, bisa dilihat dari mana saja..."* · Action opens **Interactive 360° Virtual Tour**.
+    - `?upgrade`: Hero *"Lebih ringan dirawat, lebih banyak waktu untuk keluarga..."* · Action opens **Fasilitas Bersama (Clubhouse/Pool/Gym)**.
+    - `?hadiah`: Hero *"Rumah pertama untuk putra-putri Anda..."* · Action opens **Unit Detail Nagoya B.06 (Entry LB 60/LT 63-75) & Cash**.
+  - **Cache Buster Update**: Bumped to `v=20261127q` on `styles.css` and `app.js` in `index.html`.
+- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
