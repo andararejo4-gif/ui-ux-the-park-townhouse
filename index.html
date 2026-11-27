@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261127c" />
+  <link rel="stylesheet" href="styles.css?v=20261127d" />
 </head>
 
 <body>
@@ -64,8 +64,8 @@
            PARALLAX ARCHITECTURAL HOUSE BACKGROUND STAGE
            ================================================================ -->
       <div class="parallax-bg-stage" id="parallaxBgStage" aria-hidden="true">
-        <div class="bg-scene-layer is-active" data-scene="1" style="background-image: url('assets/drive/gate.png');">
-        </div>
+        <div class="bg-scene-layer is-active" data-scene="0" style="background-image: url('assets/drive/gate.png');"></div>
+        <div class="bg-scene-layer" data-scene="1" style="background-image: url('assets/drive/gate.png');"></div>
         <div class="bg-scene-layer" data-scene="2" style="background-image: url('assets/drive/dalam-9.png');"></div>
         <div class="bg-scene-layer" data-scene="3" style="background-image: url('assets/drive/aerial-drone.jpeg');">
         </div>
@@ -116,13 +116,14 @@
       <main class="app-main" id="appMain">
 
         <!-- ============================================================
-             ROOM 01 · PINTU DEPAN
+             ROOM 00 · REFLEKSI PERSONA BUYER (Sebelum Ruang 1)
              ============================================================ -->
-        <section class="room-section is-active" id="room-1" data-room="1" data-transition="arch">
+        <section class="room-section is-active" id="room-0" data-room="0" data-transition="mirror">
           <div class="room-progress-row stagger-item" data-delay="80">
-            <span class="room-step-label">01 / 07 · PINTU DEPAN</span>
-            <div class="step-dots" aria-label="Progres 7 ruang">
-              <button class="step-dot is-active" onclick="goToRoom(1)" aria-label="Ruang 1"></button>
+            <span class="room-step-label">00 / 07 · ANALISIS PROFIL BUYER</span>
+            <div class="step-dots" aria-label="Progres tur persona & 7 ruang">
+              <button class="step-dot is-active" onclick="goToRoom(0)" aria-label="Ruang 0"></button>
+              <button class="step-dot" onclick="goToRoom(1)" aria-label="Ruang 1"></button>
               <button class="step-dot" onclick="goToRoom(2)" aria-label="Ruang 2"></button>
               <button class="step-dot" onclick="goToRoom(3)" aria-label="Ruang 3"></button>
               <button class="step-dot" onclick="goToRoom(4)" aria-label="Ruang 4"></button>
@@ -132,76 +133,19 @@
             </div>
           </div>
 
-          <!-- Overlapping Dual-Arch Architectural Frame (Matching Reference Image) -->
-          <div class="hero-dual-arch-stage stagger-item" id="pintuDepanFrame" data-delay="180">
-            <!-- Back Arch Frame (Top-Left: Cathedral Dome Arch) -->
-            <div class="dual-arch-item arch-top-frame">
-              <img src="assets/drive/house.jpeg" alt="The Park Townhouse Tampak Depan" class="room-visual-img"
-                id="heroArchImg" />
-              <div class="dual-arch-scrim"></div>
-              <div class="mirror-sheen"></div>
-              <canvas class="hero-spark-overlay" id="heroSparkCanvas"></canvas>
-              <div class="dual-arch-tag-pill top-pill">
-                <span class="da-dot gold"></span>
-                <span>Nagoya · Japandi</span>
-              </div>
-            </div>
-
-            <!-- Front Arch Frame (Bottom-Right: Curved Bowl Arch) -->
-            <div class="dual-arch-item arch-bottom-frame">
-              <img src="assets/drive/clubhouse.png" alt="Clubhouse & Infinity Pool" class="room-visual-img"
-                id="heroArchImgSecondary" />
-              <div class="dual-arch-scrim"></div>
-              <div class="dual-arch-tag-pill bottom-pill">
-                <span class="da-dot green"></span>
-                <span>Clubhouse 177 m²</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="room-card compact-card stagger-item" data-delay="280">
-            <h1 class="room-title">
-              Ada rumah. Ada rasa pulang.
-            </h1>
-
-            <p class="hero-subcopy">
-              Bukan sekadar bangunan dua lantai. Ini tempat di mana lelah Anda luruh saat gerbang terbuka.
-            </p>
-          </div>
-
-          <!-- Tombol Mulai dipindahkan ke .room-bottom-bar -->
-        </section>
-
-        <!-- ============================================================
-             ROOM 02 · RUANG CERMIN (Visual Dominan + Kuis Ringkas)
-             ============================================================ -->
-        <section class="room-section" id="room-2" data-room="2" data-transition="mirror">
-          <div class="room-progress-row stagger-item" data-delay="80">
-            <span class="room-step-label">02 / 07 · RUANG CERMIN</span>
-            <div class="step-dots">
-              <button class="step-dot" onclick="goToRoom(1)"></button>
-              <button class="step-dot is-active" onclick="goToRoom(2)"></button>
-              <button class="step-dot" onclick="goToRoom(3)"></button>
-              <button class="step-dot" onclick="goToRoom(4)"></button>
-              <button class="step-dot" onclick="goToRoom(5)"></button>
-              <button class="step-dot" onclick="goToRoom(6)"></button>
-              <button class="step-dot" onclick="goToRoom(7)"></button>
-            </div>
-          </div>
-
           <div class="room-visual-frame is-arch is-hero-tall mirror-frame stagger-item" data-delay="180">
             <img src="assets/drive/dalam-9.png" alt="Suasana hunian The Park Townhouse" class="room-visual-img"
-              id="room2VisualImg" />
+              id="room0VisualImg" />
             <div class="mirror-sheen"></div>
             <div class="room-visual-overlay">
-              <span class="room-visual-tag" id="room2VisualTag">Refleksi Persona Hunian</span>
-              <span class="room-visual-sub" id="room2VisualSub">Analisis Profil Buyer</span>
+              <span class="room-visual-tag" id="room0VisualTag">Refleksi Persona Hunian</span>
+              <span class="room-visual-sub" id="room0VisualSub">Analisis Profil Buyer</span>
             </div>
           </div>
 
           <div class="room-card compact-card stagger-item" data-delay="300">
             <div class="persona-section-header">
-              <span class="persona-mini-badge">ANALISIS PROFIL BUYER · RUANG CERMIN</span>
+              <span class="persona-mini-badge">ANALISIS PROFIL BUYER · PROLOG</span>
               <h2 class="room-title" style="margin-bottom: 4px;">Cermin Persona &amp; Kebutuhan Hunian</h2>
               <p class="room-desc" style="font-size: 12px; color: #a3b899; margin-bottom: 14px; line-height: 1.45;">
                 Pilih golongan profil dan parameter rumah idaman Anda untuk menganalisis kecocokan unit hunian secara
@@ -326,6 +270,155 @@
             <div class="persona-analysis-card" id="personaAnalysisCard">
               <!-- Rendered dynamically via renderPersonaAnalysis() -->
             </div>
+          
+            <!-- In-Card CTA to Proceed to Room 1 -->
+            <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(223, 185, 109, 0.2); text-align: center;">
+              <button type="button" class="btn-primary-forest" onclick="goToRoom(1)" style="width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                <span>Lanjut ke Ruang 1: Pintu Depan &rarr;</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ROOM 01 · PINTU DEPAN
+             ============================================================ -->
+        <section class="room-section" id="room-1" data-room="1" data-transition="arch">
+          <div class="room-progress-row stagger-item" data-delay="80">
+            <span class="room-step-label">01 / 07 · PINTU DEPAN</span>
+            <div class="step-dots" aria-label="Progres tur persona & 7 ruang">
+              <button class="step-dot" onclick="goToRoom(0)" aria-label="Ruang 0"></button>
+              <button class="step-dot is-active" onclick="goToRoom(1)" aria-label="Ruang 1"></button>
+              <button class="step-dot" onclick="goToRoom(2)" aria-label="Ruang 2"></button>
+              <button class="step-dot" onclick="goToRoom(3)" aria-label="Ruang 3"></button>
+              <button class="step-dot" onclick="goToRoom(4)" aria-label="Ruang 4"></button>
+              <button class="step-dot" onclick="goToRoom(5)" aria-label="Ruang 5"></button>
+              <button class="step-dot" onclick="goToRoom(6)" aria-label="Ruang 6"></button>
+              <button class="step-dot" onclick="goToRoom(7)" aria-label="Ruang 7"></button>
+            </div>
+          </div>
+
+          <!-- Overlapping Dual-Arch Architectural Frame (Matching Reference Image) -->
+          <div class="hero-dual-arch-stage stagger-item" id="pintuDepanFrame" data-delay="180">
+            <!-- Back Arch Frame (Top-Left: Cathedral Dome Arch) -->
+            <div class="dual-arch-item arch-top-frame">
+              <img src="assets/drive/house.jpeg" alt="The Park Townhouse Tampak Depan" class="room-visual-img"
+                id="heroArchImg" />
+              <div class="dual-arch-scrim"></div>
+              <div class="mirror-sheen"></div>
+              <canvas class="hero-spark-overlay" id="heroSparkCanvas"></canvas>
+              <div class="dual-arch-tag-pill top-pill">
+                <span class="da-dot gold"></span>
+                <span>Nagoya · Japandi</span>
+              </div>
+            </div>
+
+            <!-- Front Arch Frame (Bottom-Right: Curved Bowl Arch) -->
+            <div class="dual-arch-item arch-bottom-frame">
+              <img src="assets/drive/clubhouse.png" alt="Clubhouse & Infinity Pool" class="room-visual-img"
+                id="heroArchImgSecondary" />
+              <div class="dual-arch-scrim"></div>
+              <div class="dual-arch-tag-pill bottom-pill">
+                <span class="da-dot green"></span>
+                <span>Clubhouse 177 m²</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="room-card compact-card stagger-item" data-delay="280">
+            <h1 class="room-title">
+              Ada rumah. Ada rasa pulang.
+            </h1>
+
+            <p class="hero-subcopy">
+              Bukan sekadar bangunan dua lantai. Ini tempat di mana lelah Anda luruh saat gerbang terbuka.
+            </p>
+          </div>
+
+          <!-- Tombol Mulai dipindahkan ke .room-bottom-bar -->
+        </section>
+
+        <!-- ============================================================
+             ROOM 02 · RUANG CERMIN (Visual Dominan + Kuis Ringkas)
+             ============================================================ -->
+        <section class="room-section" id="room-2" data-room="2" data-transition="mirror">
+          <div class="room-progress-row stagger-item" data-delay="80">
+            <span class="room-step-label">02 / 07 · RUANG CERMIN</span>
+            <div class="step-dots">
+              <button class="step-dot" onclick="goToRoom(0)" aria-label="Ruang 0"></button>
+              <button class="step-dot" onclick="goToRoom(1)" aria-label="Ruang 1"></button>
+              <button class="step-dot is-active" onclick="goToRoom(2)" aria-label="Ruang 2"></button>
+              <button class="step-dot" onclick="goToRoom(3)" aria-label="Ruang 3"></button>
+              <button class="step-dot" onclick="goToRoom(4)" aria-label="Ruang 4"></button>
+              <button class="step-dot" onclick="goToRoom(5)" aria-label="Ruang 5"></button>
+              <button class="step-dot" onclick="goToRoom(6)" aria-label="Ruang 6"></button>
+              <button class="step-dot" onclick="goToRoom(7)" aria-label="Ruang 7"></button>
+            </div>
+          </div>
+
+          <div class="room-visual-frame is-arch is-hero-tall mirror-frame stagger-item" data-delay="180">
+            <img src="assets/drive/dalam-9.png" alt="Suasana kamar hangat The Park Townhouse" class="room-visual-img" />
+            <div class="mirror-sheen"></div>
+            <div class="room-visual-overlay">
+              <span class="room-visual-tag">Ritme Pagi Anda</span>
+              <span class="room-visual-sub">60 detik</span>
+            </div>
+          </div>
+
+          <div class="room-card compact-card stagger-item" data-delay="300">
+            <h2 class="room-title">Pagi seperti apa yang ingin Anda bangun?</h2>
+
+            <div class="quiz-options" id="quizOptions">
+              <div class="quiz-item">
+                <button class="quiz-option-btn" onclick="selectRhythm(this, 'nagoya', 'Nagoya Gold · LB 75 m²')"
+                  type="button">
+                  <span class="opt-left">
+                    <span class="opt-index">01</span>
+                    <span>Pagi tenang selangkah ke taman &amp; clubhouse</span>
+                  </span>
+                </button>
+                <div class="quiz-inline-desc">
+                  <div class="quiz-inline-inner">
+                    Jodoh Anda ada di <strong>Nagoya B.02–B.04 (LB 75 m²)</strong> mulai <strong>Rp 650 jt</strong> — 3
+                    kamar hangat, garasi dalam, dan akses kolam renang tanpa batas.
+                  </div>
+                </div>
+              </div>
+
+              <div class="quiz-item">
+                <button class="quiz-option-btn" onclick="selectRhythm(this, 'tokyo', 'Tokyo Gold · LB 80 m²')"
+                  type="button">
+                  <span class="opt-left">
+                    <span class="opt-index">02</span>
+                    <span>Ritme keluarga hangat di jantung kota</span>
+                  </span>
+                </button>
+                <div class="quiz-inline-desc">
+                  <div class="quiz-inline-inner">
+                    Jodoh Anda ada di <strong>Tokyo B.03 (LB 80 m²)</strong> <strong>Rp 775 jt</strong> — ruang tumbuh 2
+                    lantai bergaya Japandi di koridor Jl. Jendral Sudirman.
+                  </div>
+                </div>
+              </div>
+
+              <div class="quiz-item">
+                <button class="quiz-option-btn" onclick="selectRhythm(this, 'osaka', 'Osaka Diamond · LB 110 m²')"
+                  type="button">
+                  <span class="opt-left">
+                    <span class="opt-index">03</span>
+                    <span>Ruang lapang untuk berkarya &amp; pulang</span>
+                  </span>
+                </button>
+                <div class="quiz-inline-desc">
+                  <div class="quiz-inline-inner">
+                    Jodoh Anda ada di <strong>Osaka A.09 (LB 110 m²)</strong> <strong>Rp 1,15 M</strong> — 4 kamar
+                    tidur, 2 garasi dalam, kemewahan yang tenang untuk keluarga besar.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Navigasi dipindahkan ke .room-bottom-bar -->
           </div>
         </section>
 
@@ -1524,8 +1617,16 @@
            ROOM BOTTOM BAR (Fixed Persistent Navigation for Room 1–7)
            ================================================================ -->
       <nav class="room-bottom-bar" id="roomBottomBar" aria-label="Navigasi Ruang">
+        <!-- Room 0 Actions -->
+        <div class="room-bar-pane" id="roomBarPane0" data-room="0">
+          <button class="btn-primary-forest" onclick="goToRoom(1)" type="button">
+            <span>Lanjut ke Ruang 1: Pintu Depan &rarr;</span>
+          </button>
+        </div>
+
         <!-- Room 1 Actions -->
-        <div class="room-bar-pane" id="roomBarPane1" data-room="1">
+        <div class="room-bar-pane" id="roomBarPane1" data-room="1" style="display: none;">
+          <button class="btn-back-outline" onclick="goToRoom(0)" type="button" aria-label="Kembali">Kembali</button>
           <button class="btn-primary-forest" onclick="goToRoom(2)" type="button">
             <span>Mulai perjalanan pulang</span>
           </button>
@@ -4729,7 +4830,7 @@
                     <h4>Smart Lock Pintu Utama</h4>
                     <p>Kendalikan kunci pintu rumah dari mana saja via Bluetooth &amp; Wi-Fi IoT tanpa repot kunci
                       fisik.</p>
-                    <button type="button" class="sa-card-action" onclick="event.stopPropagation(); demoAppAction('lock');">Buka Pintu (Unlock)</button>
+                    <button type="button" class="sa-card-action">Buka Pintu (Unlock)</button>
                   </div>
 
                   <div class="sa-feature-card" onclick="demoAppAction('qr')">
@@ -4748,7 +4849,7 @@
                     <h4>Pass Akses QR Tamu</h4>
                     <p>Buat kode QR sementara untuk tamu atau kurir agar bisa langsung melintas gerbang tanpa hambatan.
                     </p>
-                    <button type="button" class="sa-card-action" onclick="event.stopPropagation(); demoAppAction('qr');">Generate QR Tamu</button>
+                    <button type="button" class="sa-card-action">Generate QR Tamu</button>
                   </div>
 
                   <div class="sa-feature-card" onclick="demoAppAction('booking')">
@@ -4766,7 +4867,7 @@
                     </div>
                     <h4>Booking Gym &amp; Kolam Renang</h4>
                     <p>Reservasi slot olahraga, kolam renang, atau ruang komunitas di clubhouse tanpa perlu antre.</p>
-                    <button type="button" class="sa-card-action" onclick="event.stopPropagation(); demoAppAction('booking');">Pesan Slot</button>
+                    <button type="button" class="sa-card-action">Pesan Slot</button>
                   </div>
 
                   <div class="sa-feature-card" onclick="demoAppAction('ipl')">
@@ -4784,7 +4885,7 @@
                     </div>
                     <h4>Iuran Pemeliharaan (IPL)</h4>
                     <p>Tagihan keamanan, kebersihan, dan perawatan taman dikelola transparan dan dibayar online.</p>
-                    <button type="button" class="sa-card-action" onclick="event.stopPropagation(); demoAppAction('ipl');">Bayar Virtual Account</button>
+                    <button type="button" class="sa-card-action">Bayar Virtual Account</button>
                   </div>
 
                   <div class="sa-feature-card" onclick="demoAppAction('maint')">
@@ -4800,7 +4901,7 @@
                     </div>
                     <h4>Lapor Kendala / Maintenance</h4>
                     <p>Ajukan perbaikan atau kendala rumah langsung ke tim pengelola dan pantau progresnya.</p>
-                    <button type="button" class="sa-card-action" onclick="event.stopPropagation(); demoAppAction('maint');">Buat Laporan</button>
+                    <button type="button" class="sa-card-action">Buat Laporan</button>
                   </div>
 
                   <div class="sa-feature-card is-sos-card" onclick="demoAppAction('sos')">
@@ -4817,7 +4918,7 @@
                     </div>
                     <h4>Emergency Panic Button</h4>
                     <p>Satu ketukan memanggil satpam dan bantuan darurat kawasan kapan pun dibutuhkan.</p>
-                    <button type="button" class="sa-card-action" onclick="event.stopPropagation(); demoAppAction('sos');">Kirim SOS</button>
+                    <button type="button" class="sa-card-action">Kirim SOS</button>
                   </div>
                 </div>
 
@@ -6386,7 +6487,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261127b"></script>
+  <script src="app.js?v=20261127d"></script>
 </body>
 
 </html>

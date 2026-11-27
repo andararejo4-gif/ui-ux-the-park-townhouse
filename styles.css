@@ -2947,6 +2947,7 @@ body {
 }
 
 /* Responsive Room 1–7 Refinements */
+#room-0 .room-visual-frame,
 #room-1 .hero-arch-card,
 #room-1 .room-visual-frame,
 #room-2 .room-visual-frame,
@@ -17539,14 +17540,16 @@ body {
 }
 
 /* ==========================================================================
-   ROOM 02 RUANG CERMIN: STANDING ARCH MIRROR (User Request: Perbesar ke bawah, cermin)
+   ROOM 00 & ROOM 02: STANDING ARCH MIRROR (Persona Profiling & Ruang Cermin)
    ========================================================================== */
+#room-0,
 #room-2 {
   justify-content: flex-start !important;
   gap: clamp(10px, 1.8dvh, 16px) !important;
   overflow-y: auto !important;
 }
 
+#room-0 .room-visual-frame.mirror-frame,
 #room-2 .room-visual-frame.mirror-frame {
   position: relative !important;
   width: 100% !important;
@@ -17562,6 +17565,7 @@ body {
   background: #15221b !important;
 }
 
+#room-0 .room-visual-frame.mirror-frame .room-visual-img,
 #room-2 .room-visual-frame.mirror-frame .room-visual-img {
   width: 100% !important;
   height: 100% !important;
@@ -17572,6 +17576,7 @@ body {
   transition: transform 1.2s var(--ease-luxury, ease);
 }
 
+#room-0 .room-visual-frame.mirror-frame .mirror-sheen,
 #room-2 .room-visual-frame.mirror-frame .mirror-sheen {
   position: absolute !important;
   inset: 0 !important;
@@ -17585,6 +17590,7 @@ body {
   z-index: 3 !important;
 }
 
+#room-0 .room-visual-frame.mirror-frame::before,
 #room-2 .room-visual-frame.mirror-frame::before {
   content: '';
   position: absolute;
@@ -17595,6 +17601,7 @@ body {
   z-index: 2;
 }
 
+#room-0 .room-visual-frame.mirror-frame .room-visual-overlay,
 #room-2 .room-visual-frame.mirror-frame .room-visual-overlay {
   position: absolute !important;
   bottom: 0 !important;
@@ -17608,6 +17615,7 @@ body {
   z-index: 4 !important;
 }
 
+#room-0 .room-card.compact-card,
 #room-2 .room-card.compact-card {
   width: 100% !important;
   max-width: 380px !important;

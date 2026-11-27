@@ -160,7 +160,7 @@ const cardsCountLabel = document.getElementById('cardsCountLabel');
 let openingTimers = [];
 let sparkAnimId = null;
 let heroSparkAnimId = null;
-let currentRoom = 1;
+let currentRoom = 0;
 let isTransitioning = false;
 
 let collectedCards = [
@@ -602,7 +602,7 @@ function clearOpeningTimers() {
   openingTimers = [];
 }
 
-function revealRoomStagger(roomNum = 1) {
+function revealRoomStagger(roomNum = 0) {
   phoneShell.classList.add('app-entered');
   const items = document.querySelectorAll(`#room-${roomNum} .stagger-item`);
   items.forEach((el) => el.classList.remove('is-visible'));
@@ -613,7 +613,7 @@ function revealRoomStagger(roomNum = 1) {
     }, delay);
     openingTimers.push(t);
   });
-  if (roomNum === 2 && typeof renderPersonaAnalysis === 'function') {
+  if ((roomNum === 0 || roomNum === 2) && typeof renderPersonaAnalysis === 'function') {
     renderPersonaAnalysis();
   }
 }
@@ -644,9 +644,13 @@ function finishOpening() {
     roomBottomBar.classList.remove('is-hidden');
   }
 
-  revealRoomStagger(1);
+  currentRoom = 0;
+  revealRoomStagger(0);
   startHeroSparks();
-  updateRoomBottomBarUI(1);
+  updateRoomBottomBarUI(0);
+  if (typeof renderPersonaAnalysis === 'function') {
+    renderPersonaAnalysis();
+  }
 
   const widget = document.getElementById('floatingReturnWidget');
   if (widget) {
@@ -772,7 +776,7 @@ if (skipOpeningBtn) {
 const replayOpeningBtn = document.getElementById('replayOpeningBtn');
 if (replayOpeningBtn) {
   replayOpeningBtn.addEventListener('click', () => {
-    goToRoomImmediate(1);
+    goToRoomImmediate(0);
     prepareOpeningStandby();
   });
 }
@@ -1024,7 +1028,9 @@ function setKeunggulanCount(targetCount, toastReason = '') {
 }
 
 function updateKeunggulanProgress(roomNum) {
-  if (roomNum === 1) {
+  if (roomNum === 0) {
+    setKeunggulanCount(0, 'Refleksi Persona Buyer');
+  } else if (roomNum === 1) {
     setKeunggulanCount(3, 'Prolog & Alamat');
   } else if (roomNum === 2) {
     setKeunggulanCount(12, 'Karakter 3 Klaster');
@@ -1069,8 +1075,8 @@ function updateRoomBottomBarUI(roomNum) {
 
   bar.classList.remove('is-hidden');
 
-  const targetRoom = roomNum || currentRoom || 1;
-  for (let i = 1; i <= 7; i++) {
+  const targetRoom = (roomNum !== undefined && roomNum !== null) ? roomNum : (currentRoom !== undefined ? currentRoom : 0);
+  for (let i = 0; i <= 7; i++) {
     const pane = document.getElementById(`roomBarPane${i}`);
     if (pane) {
       pane.style.display = i === targetRoom ? 'flex' : 'none';
@@ -1416,9 +1422,9 @@ function setPersonaCriterion(type, val) {
 }
 
 function updateRoom2VisualStage(clusterKey) {
-  const img = document.getElementById('room2VisualImg');
-  const tag = document.getElementById('room2VisualTag');
-  const sub = document.getElementById('room2VisualSub');
+  const img = document.getElementById('room0VisualImg') || document.getElementById('room2VisualImg');
+  const tag = document.getElementById('room0VisualTag') || document.getElementById('room2VisualTag');
+  const sub = document.getElementById('room0VisualSub') || document.getElementById('room2VisualSub');
 
   const visuals = {
     nagoya: {
@@ -1578,23 +1584,40 @@ function applyPersonaToHouseTour(clusterKey, unitId) {
   // Show Toast
   const toast = document.getElementById('saveToast');
   if (toast) {
-    toast.textContent = `Profil ${currentPersona} diterapkan! Menuju Ruang Peta...`;
+    toast.textContent = `Profil ${currentPersona} diterapkan! Menuju Pintu Depan...`;
     toast.classList.add('is-show');
     setTimeout(() => toast.classList.remove('is-show'), 2000);
   }
 
-  // Advance to Room 3 (Ruang Peta)
+  // Advance to Room 1 (Ruang Pintu Depan)
   setTimeout(() => {
     if (typeof goToRoom === 'function') {
-      goToRoom(3);
+      goToRoom(1);
     }
   }, 400);
 }
 
-// Backward-compatibility wrapper for selectRhythm
 function selectRhythm(btn, unitKey, unitLabel) {
-  setPersonaCriterion('cluster', unitKey);
-  applyPersonaToHouseTour(unitKey);
+  document.querySelectorAll('#quizOptions .quiz-option-btn').forEach((b) => {
+    b.classList.remove('is-selected');
+  });
+  document.querySelectorAll('#quizOptions .quiz-item').forEach((item) => {
+    item.classList.remove('is-open');
+  });
+
+  btn.classList.add('is-selected');
+  const parentItem = btn.closest('.quiz-item');
+  if (parentItem) {
+    parentItem.classList.add('is-open');
+  }
+
+  selectedRhythm = unitLabel;
+  unlockCard({ id: 12, title: `Rekomendasi Ritme: ${unitLabel}`, room: 'Ruang Cermin' });
+
+  const matchingTab = document.querySelector(`.unit-tab-btn[onclick*="${unitKey}"]`);
+  if (matchingTab) {
+    selectHouseUnit(unitKey, matchingTab);
+  }
 }
 
 function selectHouseUnit(unitKey, btn) {

@@ -5919,103 +5919,20 @@
 
 ---
 
-... [truncated for diff preview]
-
-
----
-
-### [2026-11-26] Progress #232: Executive PDF Report Generation with High-Resolution Visual Snapshots
-- **Context & Objectives**:
-  - Convert the comprehensive official daily report (`IT-LH-26-NOV-2026`) into a publication-ready PDF document matching the visual typography, headers, footers, tables, and badge styling of the sample document.
+### [2026-11-27] Progress #121: Restore Original Ruang Cermin & Create Room 00 Persona Profiling Before Room 1
+- **Context & Objective**: Per user request ("kembalikan ruang cermin seperti semula, dan untuk ruang cermin yang sekarang buat halaman baru setelah pintu terbuka, jadi sebelum ruang 1, jadi nanti sebelum ruang 1 terdapat ruangan baru yang berisi ruang cermin yang sekrang"):
+  1. Restore original Ruang 02 (Ruang Cermin) with 3-option morning rhythm quiz (Nagoya, Tokyo, Osaka) and interactive accordion disclosure.
+  2. Create brand-new room (`#room-0`, data-room="0") right after gate opening sequence before Room 01, containing the Buyer Persona Analyzer (P1-P6 profiles, age, price, area, cluster filters, and recommended unit matching).
 - **Key Changes Implemented**:
-  - **PDF Generation Engine**:
-    - Created an executive print layout with `@page { size: A4; margin: 16mm 14mm; }`, running headers, footers, corporate lockup, and clean tabular layouts.
-    - Embedded 7 high-resolution Chrome DevTools mobile snapshots as base64 data URIs to guarantee zero missing assets or cross-origin issues during rendering.
-    - Rendered vector-grade 8-page PDF via Chrome Headless print-to-pdf pipeline:
-      - Workspace destination: `Laporan_Harian_Divisi_IT_26_November_2026.pdf` (1,50 MB).
-      - Artifact directory destination: `Laporan_Harian_Divisi_IT_26_November_2026.pdf`.
-- **Verification**:
-  - Confirmed PDF existence, file size (1.498.611 bytes), 8-page layout integrity, and visual fidelity of embedded snapshots.
-- **Status**: Completed & Verified locally.
-
-
----
-
-### [2026-11-26] Progress #233: Clubhouse Direct-Open Configuration & Mitra Portal Inclusion in Daily Report
-- **Context & Objectives**:
-  - Configure `#fasilitasDetail_clubhouse` to immediately appear in active state (`display: flex !important`) whenever the Fasilitas section is opened, hiding the main hub.
-  - Update official Daily IT Report (`Laporan_Harian_Divisi_IT_26_November_2026.pdf` and markdown artifact) to prominently feature Halaman Kemitraan Digital (Mitra Portal — DEV-37) and Halaman Clubhouse (DEV-38) alongside 8 embedded high-resolution snapshots.
-- **Key Changes Implemented**:
-  - **Clubhouse Direct Open (`index.html` & `app.js`)**:
-    - `index.html`: Set `#fasilitasMainHub` to `style="display: none !important;"` and `#fasilitasDetail_clubhouse` to `style="display: flex !important;"`.
-    - `app.js`: In `switchLandingTab('Fasilitas')`, replaced `closeFasilitasDetail()` with `openFasilitasDetail('clubhouse')`. Guarded against recursive re-renders.
-  - **Daily Report Rebuild (`Laporan_Harian_Divisi_IT_26_November_2026.pdf`)**:
-    - Rebuilt 8-page publication PDF with 8 mobile snapshots including `snap_halaman_mitra.png` (Mitra Portal) and `snap_clubhouse.png` (Clubhouse Facilities).
-    - Fully detailed 12 development tasks with DEV-37 (Program Kemitraan Digital) and DEV-38 (The Park Clubhouse).
-- **Verification**:
-  - DevTools evaluation confirmed `#panelFasilitas` opens Clubhouse directly on tab selection.
-  - Regenerated PDF verified at 1.829.288 bytes across workspace and artifact storage.
-- **Status**: Completed & Verified locally.
-
-
----
-
-### [2026-11-27] Progress #234: Structural Fix for Ruang 1-7 Top Navbar Alignment & Placement
-- **Context & Objectives**:
-  - Resolve defect where the top navbar in rooms 1-7 (`top-header`) appeared broken, overlapping, and centered in the middle of room content rather than pinned at the top.
-  - Keep navbar strictly confined to Ruang 1-7, hidden on Landing/Beranda and subpages.
-- **Root Cause**:
-  - `<header class="top-header">` was placed inside `<main class="app-main" id="appMain">`. Because `.app-main` acts as the scrollable/animated container for `.room-section` (which has `position: absolute; inset: 0`), flex layout caused `.top-header` to stretch to the full height of `.app-main` (674px) and vertically center its child elements (`brand-lockup` and `header-actions`) directly in the middle of the room photograph.
-- **Key Changes Implemented**:
-  - **DOM Relocation (`index.html`)**:
-    - Moved `<header class="top-header" id="topHeader">` outside of `<main class="app-main" id="appMain">` as a direct child of `<div class="phone-shell">`.
-  - **Unified Luxury Styling (`styles.css`)**:
-    - Styled `.top-header` with `height: 52px; min-height: 52px; max-height: 52px; padding: 0 16px; background: #091712 !important; border-bottom: 1px solid rgba(223, 185, 109, 0.25) !important; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important; z-index: 50; flex-shrink: 0;`.
-    - Maintained strict isolation so `.top-header` is automatically hidden via `.has-landing-active .top-header` when visiting Beranda and subpage panels.
-  - **Visual Verification**:
-    - Verified on 375x667 mobile viewport and desktop viewport across Rooms 1 through 7 with Chrome DevTools MCP. Captured visual snapshot confirming crisp luxury brand lockup and right-aligned controls.
-- **Status**: Completed & Verified locally.
-
-
----
-
-### [2026-11-27] Progress #235: Resolve Button Workflow & Fix Unit Detail Scroll Lock & Room 3 Filter Dropdowns
-- **Context & Objectives**:
-  - Address user report:
-    1. Tombol `btnSaveSiteplan` & `btnSaveCustom` di Ruang 4 (Ruang Rumah) terasa error atau tidak membuka alur.
-    2. Halaman Ruang 3 (Ruang Peta) memerlukan filter dropdown untuk opsi Radius dan Fasilitas yang ditampilkan langsung pada peta Leaflet.
-    3. Halaman Detail Unit dan transisi ke halaman lain mengalami scroll lock (tidak bisa di-scroll).
-- **Key Changes Implemented**:
-  - **Scroll Lock Resolution (`app.js` & `styles.css`)**:
-    - Fixed root cause of scroll lock: `openUnitDetail` was setting `landingPage.style.display = 'block'`. In block mode, flex child `.landing-content-scroll` could not calculate its viewport height (`flex: 1` had no flex context), expanding to 7790px and freezing scroll events.
-    - Updated `openUnitDetail` to set `landingPage.style.display = 'flex'`.
-    - Added CSS enforcement: `.landing-page-view { display: flex; }` and `.landing-page-view[style*="display: none"] { display: none !important; }` so scrolling is fully restored across Unit Detail and all landing tabs.
-  - **Room 3 Interactive Map Filters (`index.html`, `styles.css`, `app.js`)**:
-    - Added luxury `.map-filter-dropdown-bar` containing two dropdowns:
-      - **Radius Dropdown (`#mapRadiusSelect`)**: Pilihan Semua Radius (Circle 1–3), Circle 1 (≤ 1.0 km), Circle 2 (≤ 2.5 km), Circle 3 (≤ 4.5 km), Jangkauan Luas (10 km).
-      - **Fasilitas Dropdown (`#mapFacilitySelect`)**: Filter kategori interaktif (Kesehatan, Pendidikan, Pemerintahan, Transportasi, Perbelanjaan, Olahraga & Rekreasi, Akses Utama).
-    - Integrated handlers `handleMapRadiusFilter` and `handleMapFacilityFilter` which dynamically update Leaflet circle radius, filter markers on the map, fly to the target, and display location details.
-  - **Room 4 Action Flow Validation**:
-    - Verified `saveSiteplanChoice()` and `saveRoomCustomization()` functions. Confirmed state tracking (`hasSelectedSiteplanLot` & `hasSavedRoomCustomization`), success toast feedback, and auto-unlocking of `#btnNextToRoom5`.
-- **Verification**:
-  - Tested in Chrome DevTools MCP: dropdown filtering operates smoothly, Room 4 buttons confirm choices with visual banners and unlock subsequent steps, and Unit Detail scrolls properly with zero regression.
-- **Status**: Completed & Verified locally.
-
-
----
-
-### [2026-11-27] Progress #236: Complete Button Audit, Elimination of Redundant Elements & Interactive Handler Verification
-- **Context & Objectives**:
-  - Eliminate all redundant, unlinked, or dead buttons across all pages and modals.
-  - Ensure every interactive element operates smoothly without broken handlers or event collision.
-- **Key Changes Implemented**:
-  - **Eliminated Dead & Redundant Buttons**:
-    - Converted 3 redundant inner `<button class="btn-cluster-explore">` inside `.cluster-triptych-card` (Nagoya, Osaka, Tokyo) into clean, non-conflicting visual action pills (`<div class="btn-cluster-explore">`). The entire card now acts as the primary interactive target with proper ARIA accessibility and clean focus state.
-  - **Super App Interactive Card Action Buttons**:
-    - Connected all 6 action buttons inside `.sa-feature-card` (`Buka Pintu (Unlock)`, `Generate QR Tamu`, `Pesan Slot`, `Bayar Virtual Account`, `Buat Laporan`, `Kirim SOS`) directly to `demoAppAction(...)` with `event.stopPropagation()` so both the button and the card container trigger instant, seamless interactive feedback without event bubbling errors.
-  - **Audit Results**:
-    - Verified 316 buttons across all views (Story Tour Ruang 1–7, Beranda, Unit Catalog, Unit Detail, Site Plan, Fasilitas Subpages, Mitra & Sales OS, Surat Cinta Magazine, and Modals).
-    - Result: **0 dead buttons, 0 broken onclick handlers, 0 duplicate button IDs**.
-  - **Verification**:
-    - Tested tab switching, quick modals, smart app actions, and room navigation via Chrome DevTools MCP. All operations execute with 0 errors.
-- **Status**: Completed & Verified locally.
+  - **Room 00 Creation (`index.html`, `styles.css`)**:
+    - Created `<section class="room-section is-active" id="room-0" data-room="0" data-transition="mirror">` containing persona profile selector (P1-P6), parameters, live recommendations, and an in-card CTA button to proceed to Room 1.
+    - Updated `#parallaxBgStage` to include `data-scene="0"` and extended mirror frame styling to `#room-0`.
+  - **Original Ruang 02 Restoration (`index.html`, `app.js`)**:
+    - Restored original `#room-2` markup with 3 quiz options: Nagoya Gold (LB 75 m²), Tokyo Gold (LB 80 m²), and Osaka Diamond (LB 110 m²).
+    - Restored original `selectRhythm(btn, unitKey, unitLabel)` in `app.js` with card unlock and accordion expansion.
+  - **Seamless Navigation Orchestration (`app.js`, `index.html`)**:
+    - `finishOpening()` transitions directly to Room 00 on door opening (`currentRoom = 0`).
+    - Added `#roomBarPane0` in `#roomBottomBar` with CTA "Lanjut ke Ruang 1: Pintu Depan".
+    - Added back button in `#roomBarPane1` to return to Room 00.
+    - Updated step-dot progression indicator to support dot 0.
+- **Status**: Completed & Verified via Chrome DevTools MCP.
