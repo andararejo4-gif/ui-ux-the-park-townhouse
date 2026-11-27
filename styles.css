@@ -842,7 +842,7 @@ body {
 
 .top-header {
   position: relative;
-  z-index: 50;
+  z-index: 95 !important;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -858,7 +858,9 @@ body {
   flex-shrink: 0;
 }
 
-/* Strictly hide top-header when landing page / tab panels are active (Ruang 1-7 ONLY) */
+/* Strictly hide top-header when opening sequence or landing page / tab panels are active (Ruang 1-7 ONLY) */
+#phoneShell:not(.app-entered) .top-header,
+#phoneShell.has-landing-active .top-header,
 .has-landing-active .top-header,
 #landingPageView .top-header,
 .landing-tab-panel .top-header {
@@ -16402,6 +16404,8 @@ body {
     border-radius: 0 0 14px 14px;
     border-left: 1px solid rgba(229, 211, 175, 0.2);
     border-right: 1px solid rgba(229, 211, 175, 0.2);
+    background: #091712 !important;
+    z-index: 95 !important;
   }
 
   .app-main {
@@ -19449,11 +19453,12 @@ body,
 
 .f-back-nav-btn,
 .btn-detail-back-square {
-  background: rgba(223, 185, 109, 0.12) !important;
-  border: 1px solid rgba(223, 185, 109, 0.3) !important;
-  color: #dfb96d !important;
-  border-radius: 10px !important;
-  transition: all 0.2s ease !important;
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
 }
 
 .f-back-nav-btn:hover,
@@ -22201,6 +22206,13 @@ body,
   border-color: #dfb96d;
   box-shadow: 0 0 0 2px #dfb96d, 0 6px 14px rgba(0, 0, 0, 0.15);
   z-index: 30;
+}
+
+.canvas-room-item.is-collision {
+  border-color: #e53e3e !important;
+  box-shadow: 0 0 0 2.5px #e53e3e, 0 6px 16px rgba(229, 62, 62, 0.35) !important;
+  background: #fff5f5 !important;
+  z-index: 50 !important;
 }
 
 .cri-header {

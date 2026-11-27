@@ -5960,3 +5960,35 @@
     - Implemented `applyBerandaMapFilters()` orchestrating simultaneous radius filtering and category filtering across `berandaFacilityMarkersList`, `berandaClusterMarkersList`, and concentric circle layers (`berandaCircleLayers`).
   - **Cache Buster Update**: Updated to `v=20261127i` in `index.html`.
 - **Status**: Completed & Verified via Chrome DevTools MCP.
+
+---
+
+### [2026-11-27] Progress #126: Remove SHM Badge from Siteplan & Implement Non-Overlapping Collision Prevention for Room Studio
+- **Context & Objective**: Per user request, remove SHM badge (`#pageSpShmBadge`) from Site Plan header and implement strict AABB collision detection in the Room Studio customizer so rooms cannot overlap or be placed on top of one another ("ruangan tidak bisa tertimbun").
+- **Key Changes Implemented**:
+  - **SHM Badge Removal (`index.html`)**: Removed `#pageSpShmBadge` from `#pageMasterPlan` header.
+  - **AABB Collision Detection Engine (`app.js`)**: Implemented `checkRoomsCollision()` and `getRoomPixelDimensions()` to validate position clearances (3px minimum clearance margin) between all room blocks.
+  - **Collision Drag Interaction (`app.js`, `styles.css`)**:
+    - During drag, added `.is-collision` state highlighting colliding rooms with bold red warning borders (`#e53e3e`) and soft red background fill.
+    - On pointer release, if collision is detected, automatically reverts the room to its previous valid coordinates with a warning toast ("Ruangan tidak bisa tertimbun! Posisi dikembalikan.").
+  - **Smart Free Slot Placement (`app.js`)**: `addRoomFromPalette()` automatically searches grid slots to find an unoccupied position before placing a new room.
+  - **Dimension Expansion Safety (`app.js`)**: `stepRoomDimension()` blocks dimension increments (+0.5m) if expanding would cause collision or exceed the fixed lot boundary.
+- **Status**: Completed & Verified.
+
+---
+
+### [2026-11-27] Progress #127: Fix Top-Header Shutter Slicing Defect & Remove Unit Detail Floating Close Cross (Tanda Silang) Button
+- **Context & Objective**: Per user request and screenshot attachments (`media_1795752644554_f7fd6c98.png` and `media_1795750448425_ead35e8b.png`), eliminate the vertical slicing defect on the top navbar (`.top-header`) and remove the floating gold cross button (`.btn-detail-back-square`) from the Unit Detail subpage.
+- **Key Changes Implemented**:
+  - **Elevate Top-Header Stacking (`styles.css`)**:
+    - Increased `.top-header` `z-index` from 50 to `95 !important` (above `.transition-shutter` z-index 60, `.transition-spark-canvas` 65, and `.center-light-bloom` 70), completely preventing shutter panels from slicing or covering the navbar.
+    - Enforced solid `#091712 !important` background, eliminating transparent gaps across all room scenes.
+  - **Initial Load & Overlay Guard (`index.html`, `styles.css`, `app.js`)**:
+    - Added inline `style="display: none;"` on `#topHeader` in `index.html` to prevent initial flicker before room entry.
+    - Scoped hiding rule to `#phoneShell:not(.app-entered) .top-header` and `.has-landing-active .top-header`.
+  - **Remove Close Cross Button (`index.html`, `styles.css`)**:
+    - Completely removed `<button type="button" class="btn-detail-back-square">` from `unit-detail-floating-header`.
+    - Added CSS rule `.btn-detail-back-square { display: none !important; }`.
+    - Made `.unit-detail-header-left` clickable with pointer cursor so users can return to Katalog simply by tapping the header title, while preserving bottom bar navigation.
+  - **Cache Buster Update**: Updated to `v=20261127k` on `styles.css` and `app.js` in `index.html`.
+- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.

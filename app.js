@@ -95,6 +95,7 @@ function directToBerandaOnLoad() {
     openingOverlay.style.display = 'none';
     openingOverlay.setAttribute('aria-hidden', 'true');
     openingOverlay.setAttribute('data-stage', 'door-open');
+    openingOverlay.classList.add('is-entering-room');
   }
   if (appMain) appMain.style.display = 'none';
   if (topHeader) topHeader.style.display = 'none';
@@ -9468,15 +9469,75 @@ function setRoomQuickName(roomId, newName) {
   }
 }
 
+function getRoomPixelDimensions(room) {
+  const pixelW = Math.max(90, Math.min(240, Math.round(room.w * 32)));
+  const pixelH = Math.max(65, Math.min(180, Math.round(room.l * 28)));
+  return { w: pixelW, h: pixelH };
+}
+
+function checkRoomsCollision(testId, testX, testY, testW, testH) {
+  for (const r of activeCustomRoomsList) {
+    if (r.id === testId) continue;
+    const rDim = getRoomPixelDimensions(r);
+    const rX = r.x;
+    const rY = r.y;
+    const rW = rDim.w;
+    const rH = rDim.h;
+
+    // Check AABB collision (with 3px padding margin so rooms don't overlap edges)
+    const isOverlapping = !(
+      testX + testW <= rX + 3 ||
+      testX >= rX + rW - 3 ||
+      testY + testH <= rY + 3 ||
+      testY >= rY + rH - 3
+    );
+
+    if (isOverlapping) {
+      return r;
+    }
+  }
+  return null;
+}
+
 function stepRoomDimension(roomId, dim, delta) {
   const room = activeCustomRoomsList.find(r => r.id === roomId);
   if (!room) return;
   
-  if (dim === 'w') {
-    room.w = Math.max(2.0, Math.min(5.5, room.w + delta));
-  } else if (dim === 'l') {
-    room.l = Math.max(1.5, Math.min(5.5, room.l + delta));
+  const targetW = dim === 'w' ? Math.max(2.0, Math.min(5.5, parseFloat((room.w + delta).toFixed(1)))) : room.w;
+  const targetL = dim === 'l' ? Math.max(1.5, Math.min(5.5, parseFloat((room.l + delta).toFixed(1)))) : room.l;
+  
+  if (delta > 0) {
+    const newDim = getRoomPixelDimensions({ w: targetW, l: targetL });
+    const canvas = document.getElementById('customLandCanvas');
+    const canvasW = canvas ? canvas.clientWidth : 340;
+    const canvasH = canvas ? canvas.clientHeight : 380;
+    
+    // Boundary check
+    if (room.x + newDim.w > canvasW - 4 || room.y + newDim.h > canvasH - 30) {
+      const toast = document.getElementById('appToast');
+      if (toast) {
+        toast.textContent = 'Ukuran mencapai batas kavling tanah!';
+        toast.classList.add('is-show');
+        setTimeout(() => toast.classList.remove('is-show'), 2000);
+      }
+      return;
+    }
+    
+    // Collision check: prevent expanding into an adjacent room
+    const collidingRoom = checkRoomsCollision(roomId, room.x, room.y, newDim.w, newDim.h);
+    if (collidingRoom) {
+      const toast = document.getElementById('appToast');
+      if (toast) {
+        toast.textContent = `Ukuran tidak dapat ditambah karena akan menimbun "${collidingRoom.name}"!`;
+        toast.classList.add('is-show');
+        setTimeout(() => toast.classList.remove('is-show'), 2400);
+      }
+      return;
+    }
   }
+  
+  room.w = targetW;
+  room.l = targetL;
   
   // Re-render canvas items & inspector
   const wrapper = document.getElementById('placedRoomsWrapper');
@@ -9498,14 +9559,43 @@ function addRoomFromPalette(typeKey) {
   if (!sample) return;
   
   const newId = 'r_' + Date.now().toString().slice(-4);
+  const tempDim = getRoomPixelDimensions({ w: sample.w, l: sample.l });
+  
+  // Find unoccupied coordinate inside canvas
+  const canvas = document.getElementById('customLandCanvas');
+  const canvasW = canvas ? canvas.clientWidth : 340;
+  const canvasH = canvas ? canvas.clientHeight : 380;
+  
+  let validPos = null;
+  // Scan grid positions to find first non-overlapping spot
+  for (let y = 15; y <= canvasH - tempDim.h - 35; y += 20) {
+    for (let x = 15; x <= canvasW - tempDim.w - 8; x += 20) {
+      if (!checkRoomsCollision(newId, x, y, tempDim.w, tempDim.h)) {
+        validPos = { x, y };
+        break;
+      }
+    }
+    if (validPos) break;
+  }
+  
+  if (!validPos) {
+    const toast = document.getElementById('appToast');
+    if (toast) {
+      toast.textContent = 'Lahan kavling penuh! Hapus atau atur ulang ruangan agar tidak tertimbun.';
+      toast.classList.add('is-show');
+      setTimeout(() => toast.classList.remove('is-show'), 2400);
+    }
+    return;
+  }
+  
   const newRoom = {
     id: newId,
     name: sample.name,
     w: sample.w,
     l: sample.l,
     image: sample.image,
-    x: 20 + (activeCustomRoomsList.length * 15) % 110,
-    y: 20 + (activeCustomRoomsList.length * 20) % 130,
+    x: validPos.x,
+    y: validPos.y,
     type: sample.type,
     color: sample.color
   };
@@ -9553,11 +9643,16 @@ function initCanvasDragHandlers() {
   let draggedEl = null;
   let offsetX = 0;
   let offsetY = 0;
+  let startX = 0;
+  let startY = 0;
   
   canvas.addEventListener('pointerdown', (e) => {
     const target = e.target.closest('.canvas-room-item');
     if (!target) return;
     
+    // Ignore clicks on delete button
+    if (e.target.closest('.cri-del-btn')) return;
+
     draggedEl = target;
     const roomId = target.getAttribute('data-room-id');
     selectCustomRoom(roomId);
@@ -9566,6 +9661,9 @@ function initCanvasDragHandlers() {
     offsetX = e.clientX - rect.left;
     offsetY = e.clientY - rect.top;
     
+    startX = parseInt(target.style.left, 10) || target.offsetLeft || 0;
+    startY = parseInt(target.style.top, 10) || target.offsetTop || 0;
+
     target.setPointerCapture(e.pointerId);
   });
   
@@ -9587,16 +9685,55 @@ function initCanvasDragHandlers() {
     draggedEl.style.top = `${newY}px`;
     
     const roomId = draggedEl.getAttribute('data-room-id');
-    const roomObj = activeCustomRoomsList.find(r => r.id === roomId);
-    if (roomObj) {
-      roomObj.x = Math.round(newX);
-      roomObj.y = Math.round(newY);
+    const collidingRoom = checkRoomsCollision(roomId, newX, newY, draggedEl.offsetWidth, draggedEl.offsetHeight);
+    
+    if (collidingRoom) {
+      draggedEl.classList.add('is-collision');
+    } else {
+      draggedEl.classList.remove('is-collision');
     }
   });
   
   const stopDrag = (e) => {
     if (draggedEl) {
       try { draggedEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      
+      const roomId = draggedEl.getAttribute('data-room-id');
+      const currentX = parseInt(draggedEl.style.left, 10) || 0;
+      const currentY = parseInt(draggedEl.style.top, 10) || 0;
+      
+      const collidingRoom = checkRoomsCollision(roomId, currentX, currentY, draggedEl.offsetWidth, draggedEl.offsetHeight);
+      const roomObj = activeCustomRoomsList.find(r => r.id === roomId);
+
+      if (collidingRoom) {
+        // Prevent stacking/overlap! Revert back to original valid position
+        draggedEl.classList.remove('is-collision');
+        draggedEl.style.transition = 'left 0.25s cubic-bezier(0.16, 1, 0.3, 1), top 0.25s cubic-bezier(0.16, 1, 0.3, 1)';
+        draggedEl.style.left = `${startX}px`;
+        draggedEl.style.top = `${startY}px`;
+        setTimeout(() => {
+          if (draggedEl) draggedEl.style.transition = '';
+        }, 260);
+
+        if (roomObj) {
+          roomObj.x = startX;
+          roomObj.y = startY;
+        }
+
+        const toast = document.getElementById('appToast');
+        if (toast) {
+          toast.textContent = `Ruangan tidak bisa tertimbun! Posisi dikembalikan.`;
+          toast.classList.add('is-show');
+          setTimeout(() => toast.classList.remove('is-show'), 2200);
+        }
+      } else {
+        draggedEl.classList.remove('is-collision');
+        if (roomObj) {
+          roomObj.x = Math.round(currentX);
+          roomObj.y = Math.round(currentY);
+        }
+      }
+
       draggedEl = null;
     }
   };

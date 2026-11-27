@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261127i" />
+  <link rel="stylesheet" href="styles.css?v=20261127k" />
 </head>
 
 <body>
@@ -90,7 +90,7 @@
       <!-- ================================================================
            TOP STICKY NAVBAR (Minimal Luxury Brand Lockup & Global Controls - Ruang 1-7 Only)
            ================================================================ -->
-      <header class="top-header" id="topHeader">
+      <header class="top-header" id="topHeader" style="display: none;">
         <div class="brand-lockup" onclick="goToRoom(1)">
           <img src="assets/drive/logo-tpt.png" alt="The Park Townhouse" class="header-logo-emblem" />
           <div>
@@ -3018,15 +3018,7 @@
               <div class="unit-detail-hero-stage">
                 <!-- Floating Top Navigation (Clean Unified Top Bar) -->
                 <div class="unit-detail-floating-header">
-                  <div class="unit-detail-header-left">
-                    <button type="button" class="btn-detail-back-square" onclick="closeUnitDetail()"
-                      aria-label="Kembali ke Katalog">
-                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18" />
-                        <line x1="6" y1="6" x2="18" y2="18" />
-                      </svg>
-                    </button>
+                  <div class="unit-detail-header-left" onclick="closeUnitDetail()" style="cursor: pointer;" title="Klik untuk kembali ke Katalog">
                     <div class="unit-detail-header-title" id="detailNavClusterTitle">Nagoya B.02</div>
                   </div>
                   <div class="unit-detail-header-actions">
@@ -3609,7 +3601,6 @@
                 <div class="siteplan-header">
                   <div class="siteplan-title-row">
                     <h3 class="siteplan-cluster-title" id="pageSpClusterTitle">Nagoya</h3>
-                    <span class="siteplan-shm-badge" id="pageSpShmBadge">SHM sudah pecah sempurna (Nagoya)</span>
                   </div>
                   <div class="siteplan-top-specs-box">
                     <div class="sp-spec-item"><span>Kavling</span> <strong id="pageTopStatKavling">15 unit</strong>
@@ -6503,7 +6494,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261127i"></script>
+  <script src="app.js?v=20261127k"></script>
 </body>
 
 </html>
