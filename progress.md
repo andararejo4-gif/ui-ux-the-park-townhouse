@@ -5961,3 +5961,31 @@
   - **Eliminated Duplicate Script Tags (`index.html`)**:
     - Removed duplicate `<script src="app.js..."></script>` tag preventing syntax identifier collision errors.
 - **Status**: Completed, Verified via Chrome DevTools MCP & Auto-Committed via RTK.
+---
+
+### [2026-11-27] Progress #123: Unit Detail Navbar Back Button, Super App Visual Imagery, Hospitality Click Navigation, and 3-Column Invest Pillars
+- **Context & Objective**:
+  1. Add a prominent back button (`btn-detail-nav-back`) on the unit detail navbar (`.unit-detail-floating-header`) and resolve layout crowding where the back button was previously absent and the status badge was pushed out of view.
+  2. Add rich visual photographic imagery to the 6 feature cards in the Super App subpage (`.sa-features-grid`).
+  3. Enable click interaction on all hospitality cards (`.hosp-service-card`) to smoothly transition to the unit catalog tab (`switchLandingTab('Unit')`).
+  4. Redesign the 3 investment pillars (`.invest-pillars-grid`) in Beranda to a horizontal 3-column layout (`grid-template-columns: repeat(3, minmax(0, 1fr))`).
+- **Key Changes Implemented**:
+  - **Unit Detail Navbar Restoration (`index.html`, `styles.css`)**:
+    - Replaced the cramped title-only header with a 3-zone layout: left back button (`.btn-detail-nav-back` with arrow icon and "Katalog" label), centered serif cluster/unit title (`#detailNavClusterTitle`), and right status badge (`#detailHeroStatus`).
+    - Styled with `display: flex !important; justify-content: space-between !important; height: 58px !important; min-height: 58px !important; background: #091712 !important; border-bottom: 1.5px solid rgba(223, 185, 109, 0.3) !important;` with 44x44px minimum tap target.
+  - **Super App Rich Visual Imagery (`index.html`, `styles.css`)**:
+    - Embedded `.sa-card-img-box` with contextual photography across all 6 features:
+      - Smart Lock: `assets/drive/dalam-6.png`
+      - Pass Akses QR Tamu: `assets/drive/gate.png`
+      - Booking Gym & Kolam: `assets/drive/clubhouse.png`
+      - Iuran Pemeliharaan (IPL): `assets/drive/aerial-drone.jpeg`
+      - Lapor Kendala / Teknisi: `assets/drive/housee.jpeg`
+      - Emergency Panic SOS: `assets/drive/dalam-9.png`
+    - Styled with responsive aspect ratio, dark vignette overlay, and hover zoom.
+  - **Hospitality to Unit Catalog Click Flow (`index.html`, `styles.css`)**:
+    - Added `onclick="switchLandingTab('Unit')"` and `cursor: pointer` to all cards in `.hosp-services-grid`.
+    - Added subtle hover elevation and action hint ("Pilih Unit →").
+  - **3-Column Investment Pillars Grid (`styles.css`)**:
+    - Converted `.invest-pillars-grid` to `grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important;`.
+    - Rescaled `.pillar-img-box` to `clamp(65px, 11vw, 90px)` with tailored typography (`.pillar-title` 11px, `.pillar-desc` 9px) for clean responsive alignment.
+- **Status**: Completed, Verified via Chrome DevTools MCP & Committed via RTK.

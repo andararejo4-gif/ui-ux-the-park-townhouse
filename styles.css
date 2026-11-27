@@ -1416,8 +1416,8 @@ body {
 .room-visual-frame.is-hero-tall,
 .map-visual-card.is-hero-tall {
   flex: 1;
-  min-height: 240px;
-  max-height: 365px;
+  min-height: clamp(480px, 60dvh, 620px);
+  max-height: none;
   height: auto;
 }
 
@@ -1666,8 +1666,8 @@ body {
 .map-visual-card {
   position: relative;
   width: 100%;
-  height: 330px;
-  min-height: 330px;
+  height: clamp(480px, 60dvh, 640px);
+  min-height: clamp(480px, 60dvh, 640px);
   flex-shrink: 0;
   border-radius: 20px;
   overflow: hidden;
@@ -1676,6 +1676,26 @@ body {
   box-shadow: 0 10px 28px rgba(29, 43, 35, 0.08);
   display: flex;
   flex-direction: column;
+}
+
+#secLokasiRadius .map-visual-card,
+#berandaMapVisualCard {
+  width: 100% !important;
+  min-height: clamp(480px, 60dvh, 640px) !important;
+  height: clamp(480px, 60dvh, 640px) !important;
+  max-height: none !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#secLokasiRadius .park-leaflet-map,
+#berandaLeafletMap {
+  width: 100% !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: 100% !important;
 }
 
 /* Luxury Map Filter Dropdown Bar (Radius & Fasilitas) - Positioned Under Map */
@@ -10507,11 +10527,81 @@ body {
   margin: 0;
 }
 
-/* Invest Pillars with Rich Visual Vignettes */
+/* Invest Pillars with Rich Visual Vignettes - 3 Columns Across */
 .invest-pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.invest-pillar-item {
+  display: flex !important;
+  flex-direction: column !important;
+  background: #ffffff !important;
+  border: 1px solid #ebe5d9 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  height: 100% !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 1px 4px rgba(17, 51, 42, 0.05) !important;
+}
+
+.invest-pillar-item:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(17, 51, 42, 0.12) !important;
+  border-color: #dfb96d !important;
+}
+
+.pillar-img-box {
+  width: 100% !important;
+  height: clamp(65px, 11vw, 90px) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  background: #11332a !important;
+}
+
+.pillar-thumb-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.pillar-num-badge {
+  position: absolute !important;
+  bottom: 5px !important;
+  right: 5px !important;
+  background: rgba(9, 23, 18, 0.85) !important;
+  color: #dfb96d !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  backdrop-filter: blur(4px) !important;
+  letter-spacing: 0.02em !important;
+}
+
+.pillar-content {
+  padding: 8px 6px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+
+.pillar-title {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #11332a !important;
+  line-height: 1.25 !important;
+  margin-bottom: 3px !important;
+}
+
+.pillar-desc {
+  font-size: 9px !important;
+  color: #5c6860 !important;
+  line-height: 1.35 !important;
+  margin: 0 !important;
 }
 
 .invest-pillar-item {
@@ -16559,12 +16649,17 @@ body {
   }
 
   /* 8. Map & Radius Analyzer */
-  #secLokasiRadius .map-visual-card {
-    height: 440px;
+  #secLokasiRadius .map-visual-card,
+  #berandaMapVisualCard {
+    min-height: 580px !important;
+    height: 600px !important;
+    max-height: none !important;
   }
 
-  #secLokasiRadius .park-leaflet-map {
-    height: 440px;
+  #secLokasiRadius .park-leaflet-map,
+  #berandaLeafletMap {
+    height: 100% !important;
+    min-height: 100% !important;
   }
 
   /* 9. Landing Section Cards */
@@ -23939,4 +24034,258 @@ body,
   color: #3b4d42;
   line-height: 1.45;
   margin: 0;
+}
+
+
+/* ==========================================================================
+   UNIT DETAIL VIEW: STANDARDIZED 3-COLUMN NAVBAR WITH BACK BUTTON
+   ========================================================================== */
+.unit-detail-floating-header,
+.unit-detail-navbar-clean {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 99999 !important;
+  background: #091712 !important;
+  border: none !important;
+  border-bottom: 1.5px solid rgba(223, 185, 109, 0.3) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important;
+  color: #f7ecd6 !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  padding: 0 14px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.btn-detail-nav-back {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background: rgba(223, 185, 109, 0.12) !important;
+  border: 1px solid rgba(223, 185, 109, 0.35) !important;
+  color: #dfb96d !important;
+  border-radius: 8px !important;
+  padding: 7px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  min-height: 38px !important;
+  min-width: 44px !important;
+  transition: all 0.2s ease !important;
+  flex-shrink: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.btn-detail-nav-back:hover {
+  background: rgba(223, 185, 109, 0.22) !important;
+  border-color: #dfb96d !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+
+.unit-detail-header-title {
+  color: #f7ecd6 !important;
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+  line-height: 1.2 !important;
+  flex: 1 1 auto !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.unit-detail-header-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-shrink: 0 !important;
+}
+
+.unit-detail-status-pill {
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  white-space: nowrap !important;
+}
+
+.unit-detail-status-pill.status-avail {
+  background: rgba(22, 163, 74, 0.18) !important;
+  border: 1px solid rgba(22, 163, 74, 0.4) !important;
+  color: #4ade80 !important;
+}
+
+.unit-detail-status-pill.status-sold {
+  background: rgba(148, 163, 184, 0.18) !important;
+  border: 1px solid rgba(148, 163, 184, 0.4) !important;
+  color: #cbd5e1 !important;
+}
+
+
+/* ==========================================================================
+   SUPER APP FEATURE CARDS: RICH VISUAL IMAGERY
+   ========================================================================== */
+.sa-features-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+  margin-top: 10px !important;
+}
+
+@media (min-width: 640px) {
+  .sa-features-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px !important;
+  }
+}
+
+.sa-feature-card {
+  background: #ffffff !important;
+  border: 1px solid #ebe5d9 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 2px 6px rgba(17, 51, 42, 0.06) !important;
+  cursor: pointer !important;
+}
+
+.sa-feature-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 18px rgba(17, 51, 42, 0.14) !important;
+  border-color: #dfb96d !important;
+}
+
+.sa-card-img-box {
+  width: 100% !important;
+  height: clamp(80px, 16vw, 110px) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: #11332a !important;
+}
+
+.sa-card-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  transition: transform 0.3s ease !important;
+}
+
+.sa-feature-card:hover .sa-card-img {
+  transform: scale(1.05) !important;
+}
+
+.sa-card-img-box .sa-card-badge {
+  position: absolute !important;
+  top: 6px !important;
+  left: 6px !important;
+  background: rgba(9, 23, 18, 0.85) !important;
+  color: #dfb96d !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  letter-spacing: 0.03em !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+.sa-card-content {
+  padding: 10px 10px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+
+.sa-card-header-row {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  margin-bottom: 4px !important;
+}
+
+.sa-card-header-row h4 {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #11332a !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+  flex: 1 !important;
+}
+
+.sa-card-header-row .sa-svg-icon {
+  color: #dfb96d !important;
+  flex-shrink: 0 !important;
+  margin-top: 1px !important;
+}
+
+.sa-card-content p {
+  font-size: 10px !important;
+  color: #5c6860 !important;
+  line-height: 1.35 !important;
+  margin: 0 0 8px !important;
+  flex: 1 1 auto !important;
+}
+
+.sa-card-action {
+  background: #f7f4ec !important;
+  border: 1px solid #dcd4c3 !important;
+  color: #11332a !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  padding: 5px 8px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  width: 100% !important;
+  transition: all 0.15s ease !important;
+}
+
+.sa-feature-card:hover .sa-card-action {
+  background: #11332a !important;
+  color: #dfb96d !important;
+  border-color: #11332a !important;
+}
+
+/* Hospitality Clickable Cards to Unit Catalog */
+.hosp-service-card.is-clickable {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hosp-service-card.is-clickable:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 18px rgba(17, 51, 42, 0.15) !important;
+  border-color: #dfb96d !important;
+}
+
+.hosp-cta-link {
+  display: inline-block !important;
+  color: #1b4d3e !important;
+  font-weight: 700 !important;
+  margin-top: 4px !important;
+  font-size: 10px !important;
+  text-decoration: underline !important;
+}
+
+.hosp-service-card.is-clickable:hover .hosp-cta-link {
+  color: #dfb96d !important;
 }

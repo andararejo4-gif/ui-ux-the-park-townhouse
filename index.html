@@ -11,8 +11,8 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261127y" />
-  <link rel="stylesheet" href="styles.css?v=20261127y" />
+  <link rel="stylesheet" href="styles.css?v=20261127final2" />
+  <link rel="stylesheet" href="styles.css?v=20261127final2" />
 </head>
 
 <body>
@@ -3206,12 +3206,15 @@
             <div class="unit-detail-page-container" id="unitDetailView" style="display: none;">
               <!-- Top Hero Stage -->
               <div class="unit-detail-hero-stage">
-                <!-- Floating Top Navigation (Clean Unified Top Bar) -->
-                <div class="unit-detail-floating-header">
-                  <div class="unit-detail-header-left" onclick="closeUnitDetail()" style="cursor: pointer;"
-                    title="Klik untuk kembali ke Katalog">
-                    <div class="unit-detail-header-title" id="detailNavClusterTitle">Nagoya B.02</div>
-                  </div>
+                <!-- Floating Top Navigation (Clean Unified Top Bar with Back Button) -->
+                <div class="unit-detail-floating-header unit-detail-navbar-clean">
+                  <button type="button" class="btn-mitra-nav-back btn-detail-nav-back" onclick="closeUnitDetail()" title="Kembali ke Katalog Unit" aria-label="Kembali ke Katalog Unit">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    <span>Katalog</span>
+                  </button>
+                  <h2 class="unit-detail-header-title" id="detailNavClusterTitle">Nagoya B.02</h2>
                   <div class="unit-detail-header-actions">
                     <span class="unit-detail-status-pill status-avail" id="detailHeroStatus">Tersedia</span>
                   </div>
@@ -5070,112 +5073,128 @@
                         <!-- 6 Interactive Feature Cards Grid -->
                         <div class="sa-features-grid">
                           <div class="sa-feature-card" onclick="demoAppAction('lock')">
-                            <div class="sa-card-top">
+                            <div class="sa-card-img-box">
+                              <img src="assets/drive/dalam-6.png" alt="Smart Lock Pintu Utama" class="sa-card-img">
                               <span class="sa-card-badge">TERKUNCI</span>
-                              <span class="sa-svg-icon">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                  stroke-width="2">
-                                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                                </svg>
-                              </span>
                             </div>
-                            <h4>Smart Lock Pintu Utama</h4>
-                            <p>Kendalikan kunci pintu rumah dari mana saja via Bluetooth &amp; Wi-Fi IoT tanpa repot
-                              kunci
-                              fisik.</p>
-                            <button type="button" class="sa-card-action">Buka Pintu (Unlock)</button>
+                            <div class="sa-card-content">
+                              <div class="sa-card-header-row">
+                                <h4>Smart Lock Pintu Utama</h4>
+                                <span class="sa-svg-icon">
+                                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                  </svg>
+                                </span>
+                              </div>
+                              <p>Kendalikan kunci pintu rumah dari mana saja via Bluetooth &amp; Wi-Fi IoT tanpa repot kunci fisik.</p>
+                              <button type="button" class="sa-card-action">Buka Pintu (Unlock)</button>
+                            </div>
                           </div>
 
                           <div class="sa-feature-card" onclick="demoAppAction('qr')">
-                            <div class="sa-card-top">
+                            <div class="sa-card-img-box">
+                              <img src="assets/drive/gate.png" alt="Pass Akses QR Tamu" class="sa-card-img">
                               <span class="sa-card-badge">AVENUE GATE QR</span>
-                              <span class="sa-svg-icon">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                  stroke-width="2">
-                                  <rect x="3" y="3" width="7" height="7" />
-                                  <rect x="14" y="3" width="7" height="7" />
-                                  <rect x="3" y="14" width="7" height="7" />
-                                  <path d="M14 14h3v3h-3zM17 17h4v4h-4z" />
-                                </svg>
-                              </span>
                             </div>
-                            <h4>Pass Akses QR Tamu</h4>
-                            <p>Buat kode QR sementara untuk tamu atau kurir agar bisa langsung melintas gerbang tanpa
-                              hambatan.
-                            </p>
-                            <button type="button" class="sa-card-action">Generate QR Tamu</button>
+                            <div class="sa-card-content">
+                              <div class="sa-card-header-row">
+                                <h4>Pass Akses QR Tamu</h4>
+                                <span class="sa-svg-icon">
+                                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7" />
+                                    <rect x="14" y="3" width="7" height="7" />
+                                    <rect x="3" y="14" width="7" height="7" />
+                                    <path d="M14 14h3v3h-3zM17 17h4v4h-4z" />
+                                  </svg>
+                                </span>
+                              </div>
+                              <p>Buat kode QR sementara untuk tamu atau kurir agar bisa langsung melintas gerbang tanpa hambatan.</p>
+                              <button type="button" class="sa-card-action">Generate QR Tamu</button>
+                            </div>
                           </div>
 
                           <div class="sa-feature-card" onclick="demoAppAction('booking')">
-                            <div class="sa-card-top">
+                            <div class="sa-card-img-box">
+                              <img src="assets/drive/clubhouse.png" alt="Booking Gym &amp; Kolam Renang" class="sa-card-img">
                               <span class="sa-card-badge">CLUBHOUSE</span>
-                              <span class="sa-svg-icon">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                  stroke-width="2">
-                                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                                  <line x1="16" y1="2" x2="16" y2="6" />
-                                  <line x1="8" y1="2" x2="8" y2="6" />
-                                  <line x1="3" y1="10" x2="21" y2="10" />
-                                </svg>
-                              </span>
                             </div>
-                            <h4>Booking Gym &amp; Kolam Renang</h4>
-                            <p>Reservasi slot olahraga, kolam renang, atau ruang komunitas di clubhouse tanpa perlu
-                              antre.</p>
-                            <button type="button" class="sa-card-action">Pesan Slot</button>
+                            <div class="sa-card-content">
+                              <div class="sa-card-header-row">
+                                <h4>Booking Gym &amp; Kolam</h4>
+                                <span class="sa-svg-icon">
+                                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                  </svg>
+                                </span>
+                              </div>
+                              <p>Reservasi slot olahraga, kolam renang, atau ruang komunitas di clubhouse tanpa perlu antre.</p>
+                              <button type="button" class="sa-card-action">Pesan Slot</button>
+                            </div>
                           </div>
 
                           <div class="sa-feature-card" onclick="demoAppAction('ipl')">
-                            <div class="sa-card-top">
+                            <div class="sa-card-img-box">
+                              <img src="assets/drive/aerial-drone.jpeg" alt="Iuran Pemeliharaan (IPL)" class="sa-card-img">
                               <span class="sa-card-badge">TRANSPARAN</span>
-                              <span class="sa-svg-icon">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                  stroke-width="2">
-                                  <path
-                                    d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z" />
-                                  <line x1="8" y1="8" x2="16" y2="8" />
-                                  <line x1="8" y1="12" x2="16" y2="12" />
-                                </svg>
-                              </span>
                             </div>
-                            <h4>Iuran Pemeliharaan (IPL)</h4>
-                            <p>Tagihan keamanan, kebersihan, dan perawatan taman dikelola transparan dan dibayar online.
-                            </p>
-                            <button type="button" class="sa-card-action">Bayar Virtual Account</button>
+                            <div class="sa-card-content">
+                              <div class="sa-card-header-row">
+                                <h4>Iuran Pemeliharaan (IPL)</h4>
+                                <span class="sa-svg-icon">
+                                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z" />
+                                    <line x1="8" y1="8" x2="16" y2="8" />
+                                    <line x1="8" y1="12" x2="16" y2="12" />
+                                  </svg>
+                                </span>
+                              </div>
+                              <p>Tagihan keamanan, kebersihan, dan perawatan taman dikelola transparan dan dibayar online.</p>
+                              <button type="button" class="sa-card-action">Bayar Virtual Account</button>
+                            </div>
                           </div>
 
                           <div class="sa-feature-card" onclick="demoAppAction('maint')">
-                            <div class="sa-card-top">
+                            <div class="sa-card-img-box">
+                              <img src="assets/drive/housee.jpeg" alt="Lapor Kendala / Maintenance" class="sa-card-img">
                               <span class="sa-card-badge">LAYANAN</span>
-                              <span class="sa-svg-icon">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                  stroke-width="2">
-                                  <path
-                                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                                </svg>
-                              </span>
                             </div>
-                            <h4>Lapor Kendala / Maintenance</h4>
-                            <p>Ajukan perbaikan atau kendala rumah langsung ke tim pengelola dan pantau progresnya.</p>
-                            <button type="button" class="sa-card-action">Buat Laporan</button>
+                            <div class="sa-card-content">
+                              <div class="sa-card-header-row">
+                                <h4>Lapor Kendala / Teknisi</h4>
+                                <span class="sa-svg-icon">
+                                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                                  </svg>
+                                </span>
+                              </div>
+                              <p>Ajukan perbaikan atau kendala rumah langsung ke tim pengelola dan pantau progresnya.</p>
+                              <button type="button" class="sa-card-action">Buat Laporan</button>
+                            </div>
                           </div>
 
                           <div class="sa-feature-card is-sos-card" onclick="demoAppAction('sos')">
-                            <div class="sa-card-top">
+                            <div class="sa-card-img-box">
+                              <img src="assets/drive/dalam-9.png" alt="Emergency Panic Button" class="sa-card-img">
                               <span class="sa-card-badge badge-sos">DARURAT</span>
-                              <span class="sa-svg-icon sa-svg-sos">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                  stroke-width="2">
-                                  <polygon points="12 2 2 22 22 22 12 2" />
-                                  <line x1="12" y1="9" x2="12" y2="13" />
-                                  <line x1="12" y1="17" x2="12.01" y2="17" />
-                                </svg>
-                              </span>
                             </div>
-                            <h4>Emergency Panic Button</h4>
-                            <p>Satu ketukan memanggil satpam dan bantuan darurat kawasan kapan pun dibutuhkan.</p>
-                            <button type="button" class="sa-card-action">Kirim SOS</button>
+                            <div class="sa-card-content">
+                              <div class="sa-card-header-row">
+                                <h4>Emergency Panic SOS</h4>
+                                <span class="sa-svg-icon sa-svg-sos">
+                                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 2 22 22 22 12 2" />
+                                    <line x1="12" y1="9" x2="12" y2="13" />
+                                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                                  </svg>
+                                </span>
+                              </div>
+                              <p>Satu ketukan memanggil satpam dan bantuan darurat kawasan kapan pun dibutuhkan.</p>
+                              <button type="button" class="sa-card-action">Kirim SOS</button>
+                            </div>
                           </div>
                         </div>
 
@@ -5274,83 +5293,70 @@
                           <h3 class="section-card-title">Layanan Andara Manajemen Hospitality</h3>
                         </div>
                         <div class="hosp-services-grid">
-                          <div class="hosp-service-card">
-                            <div class="hosp-service-img-box">
-                              <img src="assets/drive/aerial-drone.jpeg" alt="Investasi Masa Depan"
-                                class="hosp-service-img" />
-                              <span class="hosp-service-badge">Aset</span>
-                            </div>
-                            <div class="hosp-service-content">
-                              <h4>Investasi Masa Depan</h4>
-                              <p>Keuntungan ganda untuk masa depan yang lebih pasti.</p>
-                            </div>
-                          </div>
-                          <div class="hosp-service-card">
-                            <div class="hosp-service-img-box">
-                              <img src="assets/drive/dalam-9.png" alt="Housekeeping &amp; Perawatan"
-                                class="hosp-service-img" />
-                              <span class="hosp-service-badge">Higienis</span>
-                            </div>
-                            <div class="hosp-service-content">
-                              <h4>Housekeeping &amp; Perawatan</h4>
-                              <p>Kebersihan berkala, perawatan taman, dan perbaikan minor menjaga unit selalu prima
-                                &amp;
-                                bernilai tinggi.</p>
-                            </div>
-                          </div>
-                          <div class="hosp-service-card">
-                            <div class="hosp-service-img-box">
-                              <img src="assets/drive/dalam-6.png" alt="Layanan Concierge" class="hosp-service-img" />
-                              <span class="hosp-service-badge">Bintang 5</span>
-                            </div>
-                            <div class="hosp-service-content">
-                              <h4>Layanan Concierge</h4>
-                              <p>Check-in/out tamu, penyambutan, dan bantuan kebutuhan penghuni ala hospitality hotel
-                                bintang
-                                lima.</p>
-                            </div>
-                          </div>
-                          <div class="hosp-service-card">
-                            <div class="hosp-service-img-box">
-                              <img src="assets/drive/gate.png" alt="Estate Management" class="hosp-service-img" />
-                              <span class="hosp-service-badge">24 Jam</span>
-                            </div>
-                            <div class="hosp-service-content">
-                              <h4>Estate Management</h4>
-                              <p>Keamanan one-gate 24 jam, pengelolaan IPL, dan koordinasi fasilitas kawasan secara
-                                profesional.
-                              </p>
-                            </div>
-                          </div>
-                          <div class="hosp-service-card">
-                            <div class="hosp-service-img-box">
-                              <img src="assets/drive/housee.jpeg" alt="Pemasaran Sewa" class="hosp-service-img" />
-                              <span class="hosp-service-badge">Multi-Platform</span>
-                            </div>
-                            <div class="hosp-service-content">
-                              <h4>Pemasaran Sewa</h4>
-                              <p>Listing multi-platform, fotografi, dan promosi aktif untuk menjaga tingkat hunian tetap
-                                tinggi.
-                              </p>
-                            </div>
-                          </div>
-                          <div class="hosp-service-card">
-                            <div class="hosp-service-img-box">
-                              <img src="assets/drive/dalam-12.png" alt="Pelaporan Transparan"
-                                class="hosp-service-img" />
-                              <span class="hosp-service-badge">Real-Time</span>
-                            </div>
-                            <div class="hosp-service-content">
-                              <h4>Pelaporan Transparan</h4>
-                              <p>Laporan pemasukan, okupansi, dan biaya bulanan real-time — terintegrasi Andara Imperial
-                                Super
-                                App.</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- PASSIVE INCOME DALAM 1 KALI KLIK (4 TAHAPAN) -->
+                  <div class="hosp-service-card is-clickable" onclick="switchLandingTab('Unit')" style="cursor: pointer;" title="Klik untuk melihat Katalog Unit The Park Townhouse">
+                    <div class="hosp-service-img-box">
+                      <img src="assets/drive/aerial-drone.jpeg" alt="Investasi Masa Depan" class="hosp-service-img">
+                      <span class="hosp-service-badge">Aset</span>
+                    </div>
+                    <div class="hosp-service-content">
+                      <h4>Investasi Masa Depan</h4>
+                      <p>Keuntungan ganda untuk masa depan yang lebih pasti. <span class="hosp-cta-link">Pilih Unit →</span></p>
+                    </div>
+                  </div>
+                  <div class="hosp-service-card is-clickable" onclick="switchLandingTab('Unit')" style="cursor: pointer;" title="Klik untuk melihat Katalog Unit The Park Townhouse">
+                    <div class="hosp-service-img-box">
+                      <img src="assets/drive/dalam-9.png" alt="Housekeeping &amp; Perawatan" class="hosp-service-img">
+                      <span class="hosp-service-badge">Higienis</span>
+                    </div>
+                    <div class="hosp-service-content">
+                      <h4>Housekeeping &amp; Perawatan</h4>
+                      <p>Kebersihan berkala, perawatan taman, dan perbaikan minor menjaga unit selalu prima &amp; bernilai tinggi. <span class="hosp-cta-link">Pilih Unit →</span></p>
+                    </div>
+                  </div>
+                  <div class="hosp-service-card is-clickable" onclick="switchLandingTab('Unit')" style="cursor: pointer;" title="Klik untuk melihat Katalog Unit The Park Townhouse">
+                    <div class="hosp-service-img-box">
+                      <img src="assets/drive/dalam-6.png" alt="Layanan Concierge" class="hosp-service-img">
+                      <span class="hosp-service-badge">Bintang 5</span>
+                    </div>
+                    <div class="hosp-service-content">
+                      <h4>Layanan Concierge</h4>
+                      <p>Check-in/out tamu, penyambutan, dan bantuan kebutuhan penghuni ala hospitality hotel bintang lima. <span class="hosp-cta-link">Pilih Unit →</span></p>
+                    </div>
+                  </div>
+                  <div class="hosp-service-card is-clickable" onclick="switchLandingTab('Unit')" style="cursor: pointer;" title="Klik untuk melihat Katalog Unit The Park Townhouse">
+                    <div class="hosp-service-img-box">
+                      <img src="assets/drive/gate.png" alt="Estate Management" class="hosp-service-img">
+                      <span class="hosp-service-badge">24 Jam</span>
+                    </div>
+                    <div class="hosp-service-content">
+                      <h4>Estate Management</h4>
+                      <p>Keamanan one-gate 24 jam, pengelolaan IPL, dan koordinasi fasilitas kawasan secara profesional. <span class="hosp-cta-link">Pilih Unit →</span></p>
+                    </div>
+                  </div>
+                  <div class="hosp-service-card is-clickable" onclick="switchLandingTab('Unit')" style="cursor: pointer;" title="Klik untuk melihat Katalog Unit The Park Townhouse">
+                    <div class="hosp-service-img-box">
+                      <img src="assets/drive/housee.jpeg" alt="Pemasaran Sewa" class="hosp-service-img">
+                      <span class="hosp-service-badge">Multi-Platform</span>
+                    </div>
+                    <div class="hosp-service-content">
+                      <h4>Pemasaran Sewa</h4>
+                      <p>Listing multi-platform, fotografi, dan promosi aktif untuk menjaga tingkat hunian tetap tinggi. <span class="hosp-cta-link">Pilih Unit →</span></p>
+                    </div>
+                  </div>
+                  <div class="hosp-service-card is-clickable" onclick="switchLandingTab('Unit')" style="cursor: pointer;" title="Klik untuk melihat Katalog Unit The Park Townhouse">
+                    <div class="hosp-service-img-box">
+                      <img src="assets/drive/dalam-12.png" alt="Pelaporan Transparan" class="hosp-service-img">
+                      <span class="hosp-service-badge">Real-Time</span>
+                    </div>
+                    <div class="hosp-service-content">
+                      <h4>Pelaporan Transparan</h4>
+                      <p>Laporan pemasukan, okupansi, dan biaya bulanan real-time — terintegrasi Andara Imperial Super App. <span class="hosp-cta-link">Pilih Unit →</span></p>
+                    </div>
+                  </div>
+                </div>
+                    </div>
+                  </div>
+                  <!-- PASSIVE INCOME DALAM 1 KALI KLIK (4 TAHAPAN) -->
                       <div class="landing-section-card">
                         <div class="section-card-head">
                           <span class="section-tag-gold">PROSES PRAKTIS</span>
@@ -6771,7 +6777,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261127y"></script>
+  <script src="app.js?v=20261127final2"></script>
 </body>
 
 </html>
