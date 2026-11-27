@@ -19452,7 +19452,10 @@ body,
 }
 
 .f-back-nav-btn,
-.btn-detail-back-square {
+.btn-detail-back-square,
+.saved-drawer-close,
+.share-close-btn,
+.drawer-close-btn {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
@@ -22667,4 +22670,374 @@ body,
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* ==========================================================================
+   KATALOG UNIT: 3 PILIHAN PAKET (GOLD, DIAMOND, PLATINUM)
+   ========================================================================== */
+.katalog-package-section {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.katalog-pkg-head {
+  margin-bottom: 14px;
+}
+
+.katalog-pkg-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #11332a;
+  margin: 4px 0 6px 0;
+  line-height: 1.25;
+}
+
+.katalog-pkg-sub {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #556b60;
+  margin: 0;
+}
+
+.katalog-packages-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .katalog-packages-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
+
+.katalog-pkg-card {
+  background: #ffffff;
+  border: 1px solid #e2ddd3;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(17, 51, 42, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  position: relative;
+}
+
+.katalog-pkg-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(17, 51, 42, 0.14);
+  border-color: #bfa368;
+}
+
+.katalog-pkg-card.is-featured {
+  border: 2px solid #dfb96d;
+  box-shadow: 0 6px 26px rgba(223, 185, 109, 0.25);
+}
+
+.katalog-pkg-card.highlight-pulse {
+  animation: pulseCardHighlight 1.2s ease 2;
+}
+
+@keyframes pulseCardHighlight {
+  0% { box-shadow: 0 0 0 0 rgba(223, 185, 109, 0.8); }
+  70% { box-shadow: 0 0 0 14px rgba(223, 185, 109, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(223, 185, 109, 0); }
+}
+
+.pkg-card-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px;
+  background: #fbf9f5;
+  border-bottom: 1px solid #f0eae1;
+}
+
+.pkg-tier-badge {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.tier-gold {
+  background: rgba(223, 185, 109, 0.18);
+  color: #8c6820;
+  border: 1px solid rgba(223, 185, 109, 0.5);
+}
+
+.tier-diamond {
+  background: rgba(17, 51, 42, 0.12);
+  color: #11332a;
+  border: 1px solid rgba(17, 51, 42, 0.35);
+}
+
+.tier-platinum {
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
+  color: #ffffff;
+  border: 1px solid #11332a;
+}
+
+.pkg-status-pill {
+  font-size: 10px;
+  font-weight: 700;
+  color: #6a7c71;
+  background: #ece8df;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.pkg-status-pill.feat-pill {
+  background: #dfb96d;
+  color: #11332a;
+}
+
+.pkg-status-pill.royal-pill {
+  background: #2d6a4f;
+  color: #ffffff;
+}
+
+.pkg-card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  background: #11261d;
+}
+
+.pkg-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.katalog-pkg-card:hover .pkg-card-img {
+  transform: scale(1.04);
+}
+
+.pkg-area-pill {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  background: rgba(17, 51, 42, 0.88);
+  backdrop-filter: blur(4px);
+  color: #dfb96d;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(223, 185, 109, 0.4);
+}
+
+.pkg-card-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pkg-name {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #11332a;
+  margin: 0 0 6px 0;
+}
+
+.pkg-price-row {
+  margin-bottom: 10px;
+}
+
+.pkg-price-lbl {
+  font-size: 10.5px;
+  color: #7a8c82;
+  display: block;
+}
+
+.pkg-price-val {
+  font-size: 15px;
+  color: #b3842c;
+  font-weight: 700;
+}
+
+.pkg-specs-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  background: #f7f5f0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.pkg-spec-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: #3b4d44;
+  font-weight: 600;
+}
+
+.pkg-features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.pkg-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11px;
+  color: #44584e;
+  line-height: 1.35;
+}
+
+.pf-bullet {
+  color: #2d6a4f;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.btn-select-pkg {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   SITE PLAN: ACTIVE PACKAGE BANNER & HOUSE VISUAL CARD
+   ========================================================================== */
+.siteplan-active-package-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #091712 0%, #153326 100%);
+  border: 1px solid rgba(223, 185, 109, 0.35);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  color: #f7ecd6;
+}
+
+.sapb-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sapb-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #dfb96d;
+  text-transform: uppercase;
+}
+
+.sapb-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sapb-change-btn {
+  background: rgba(223, 185, 109, 0.16);
+  border: 1px solid rgba(223, 185, 109, 0.5);
+  color: #dfb96d;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.sapb-change-btn:hover {
+  background: #dfb96d;
+  color: #11332a;
+}
+
+/* House Visual Render on Kapling Click */
+.kavling-house-visual-card {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 10px 0 12px 0;
+  border: 1px solid rgba(17, 51, 42, 0.15);
+  box-shadow: 0 3px 12px rgba(17, 51, 42, 0.08);
+  background: #11261d;
+}
+
+.khvc-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 150px;
+}
+
+.khvc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.khvc-overlay-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, transparent 0%, rgba(9, 23, 18, 0.92) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.khvc-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #dfb96d;
+}
+
+.khvc-cluster {
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  background: rgba(17, 51, 42, 0.85);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.btn-save-siteplan {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border-radius: 8px;
 }

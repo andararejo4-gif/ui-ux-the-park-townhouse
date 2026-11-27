@@ -5921,93 +5921,32 @@
 
 ---
 
-### [2026-11-27] Progress #121: Restore Original Ruang Cermin & Create Room 00 Persona Profiling Before Room 1
-- **Context & Objective**: Restore original Ruang 02 (Ruang Cermin) with 3-option morning rhythm quiz (Nagoya, Tokyo, Osaka) and create brand-new buyer persona profiling room (Room 00) before Room 1.
+---
+
+### [2026-11-27] Progress #129: Complete End-to-End User Flow & Cross Button Removal
+- **Context & Objective**: Address user requirements:
+  1. Eliminate close cross button (`✕`) from drawers/modals per screenshot ("hapus tanda silangnya").
+  2. Ensure color palette on Surat Cinta concept filter bar (`#suratConceptFilterBar`) renders with high contrast and luxury brand colors.
+  3. Implement end-to-end user flow: 3 package tiers (Gold, Diamond, Platinum) -> Site Plan with house visual & save button -> Unit Detail with drag-and-drop custom floor plan studio -> Leaflet radius map returning to package tiers.
 - **Key Changes Implemented**:
-  - Created `#room-0` with P1-P6 buyer persona analysis, age, price, and cluster filters.
-  - Restored original `#room-2` quiz and interactive accordion.
-  - Seamless door sequence transition to Room 00 on door opening.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-27] Progress #122: Complete Integrated User Flow: Package Tier Selection -> Site Plan with House Visuals -> Detail Unit Drag-and-Drop Room Customizer & All-Clusters Leaflet Map
-- **Context & Objective**: End-to-end user flow: 3 Package cards (Diamond, Gold, Platinum) on Katalog Unit, Site Plan with house visual renders on lot click and save button, Detail Unit drag-and-drop floorplan studio inside fixed land boundaries, and Leaflet radius map with all cluster pins.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-27] Progress #123: Diagnose and Restore Ruang 00-07 Top Navbar & Eliminate Header Overlap Defect
-- **Context & Objective**: Isolate `.top-header` outside `#appMain`, add solid obsidian `#091712` background and gold accent border, ensure visibility across all rooms 0 to 7.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-27] Progress #124: Remove Close Cross (Tanda Silang) Button from Fasilitas Subpage Navbars
-- **Context & Objective**: Remove gold 'X' close button (`.f-back-nav-btn`) from Clubhouse, Super App, and Hospitality headers for a clean, centered title.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-27] Progress #125: Add Radius & Facility Filter Dropdown Bar to Beranda Map and Enable Direct Cluster-to-Siteplan Navigation
-- **Context & Objective**: Per user request, add interactive Radius and Facility dropdown filters to `#berandaMapVisualCard` (matching Detail Unit map), and make clicking any cluster pin (Nagoya, Osaka, Tokyo) on the map navigate directly to that cluster's interactive Site Plan.
-- **Key Changes Implemented**:
-  - **Filter Dropdown Bar (`index.html`)**: Added `#berandaMapFilterDropdownBar` inside `#berandaMapVisualCard` with `#berandaMapRadiusSelect` (All, Circle 1, Circle 2, Circle 3) and `#berandaMapFacilitySelect` (All, Internal/Klaster, Kesehatan, Edukasi, Pemerintahan, Transportasi, Belanja, Olahraga).
-  - **Direct Cluster-to-Siteplan Navigation (`app.js`)**:
-    - Implemented `openSiteplanFromClusterMap(clusterKey)`: clicking any cluster marker (Nagoya, Osaka, Tokyo) on the Beranda Leaflet map immediately switches to the Site Plan tab and activates the matching cluster layout and package banner.
-    - Added "Buka Master Site Plan Klaster" action CTA inside `#berandaLocationCard` when cluster details are viewed.
-  - **Dynamic Multi-Filter Engine (`app.js`)**:
-    - Implemented `applyBerandaMapFilters()` orchestrating simultaneous radius filtering and category filtering across `berandaFacilityMarkersList`, `berandaClusterMarkersList`, and concentric circle layers (`berandaCircleLayers`).
-  - **Cache Buster Update**: Updated to `v=20261127i` in `index.html`.
-- **Status**: Completed & Verified via Chrome DevTools MCP.
-
----
-
-### [2026-11-27] Progress #126: Remove SHM Badge from Siteplan & Implement Non-Overlapping Collision Prevention for Room Studio
-- **Context & Objective**: Per user request, remove SHM badge (`#pageSpShmBadge`) from Site Plan header and implement strict AABB collision detection in the Room Studio customizer so rooms cannot overlap or be placed on top of one another ("ruangan tidak bisa tertimbun").
-- **Key Changes Implemented**:
-  - **SHM Badge Removal (`index.html`)**: Removed `#pageSpShmBadge` from `#pageMasterPlan` header.
-  - **AABB Collision Detection Engine (`app.js`)**: Implemented `checkRoomsCollision()` and `getRoomPixelDimensions()` to validate position clearances (3px minimum clearance margin) between all room blocks.
-  - **Collision Drag Interaction (`app.js`, `styles.css`)**:
-    - During drag, added `.is-collision` state highlighting colliding rooms with bold red warning borders (`#e53e3e`) and soft red background fill.
-    - On pointer release, if collision is detected, automatically reverts the room to its previous valid coordinates with a warning toast ("Ruangan tidak bisa tertimbun! Posisi dikembalikan.").
-  - **Smart Free Slot Placement (`app.js`)**: `addRoomFromPalette()` automatically searches grid slots to find an unoccupied position before placing a new room.
-  - **Dimension Expansion Safety (`app.js`)**: `stepRoomDimension()` blocks dimension increments (+0.5m) if expanding would cause collision or exceed the fixed lot boundary.
-- **Status**: Completed & Verified.
-
----
-
-### [2026-11-27] Progress #127: Fix Top-Header Shutter Slicing Defect & Remove Unit Detail Floating Close Cross (Tanda Silang) Button
-- **Context & Objective**: Per user request and screenshot attachments (`media_1795752644554_f7fd6c98.png` and `media_1795750448425_ead35e8b.png`), eliminate the vertical slicing defect on the top navbar (`.top-header`) and remove the floating gold cross button (`.btn-detail-back-square`) from the Unit Detail subpage.
-- **Key Changes Implemented**:
-  - **Elevate Top-Header Stacking (`styles.css`)**:
-    - Increased `.top-header` `z-index` from 50 to `95 !important` (above `.transition-shutter` z-index 60, `.transition-spark-canvas` 65, and `.center-light-bloom` 70), completely preventing shutter panels from slicing or covering the navbar.
-    - Enforced solid `#091712 !important` background, eliminating transparent gaps across all room scenes.
-  - **Initial Load & Overlay Guard (`index.html`, `styles.css`, `app.js`)**:
-    - Added inline `style="display: none;"` on `#topHeader` in `index.html` to prevent initial flicker before room entry.
-    - Scoped hiding rule to `#phoneShell:not(.app-entered) .top-header` and `.has-landing-active .top-header`.
-  - **Remove Close Cross Button (`index.html`, `styles.css`)**:
-    - Completely removed `<button type="button" class="btn-detail-back-square">` from `unit-detail-floating-header`.
-    - Added CSS rule `.btn-detail-back-square { display: none !important; }`.
-    - Made `.unit-detail-header-left` clickable with pointer cursor so users can return to Katalog simply by tapping the header title, while preserving bottom bar navigation.
-  - **Cache Buster Update**: Updated to `v=20261127k` on `styles.css` and `app.js` in `index.html`.
-- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
-
----
-
-### [2026-11-27] Progress #128: Fix Color Palette & High-Contrast Readability on Surat Cinta Concept Filter Bar
-- **Context & Objective**: Per user request and screenshot (`media_1795752644554_f7fd6c98.png`), resolve contrast defect and mismatched colors on `#suratConceptFilterBar` (`.concept-filter-pill`) where inactive/hovered pills rendered invisible light-cream text on cream backgrounds and muddy 60% opacity gray-green fills.
-- **Key Changes Implemented**:
-  - **Inactive Pill Harmonization (`styles.css`)**:
-    - Replaced semi-transparent `rgba(17, 51, 42, 0.6)` with luxury warm ivory fill (`#f5f2eb`) matching `.theme-chip`.
-    - Set defined border `1px solid #dfd7c5` and high-contrast deep forest charcoal text `color: #16241c !important` (11.8:1 contrast ratio, passing WCAG AAA).
-    - Enforced `color: inherit !important` on `.concept-filter-pill span` to prevent inherited color bleed.
-  - **Hover & Focus Stability (`styles.css`)**:
-    - Replaced washed-out `rgba(223, 185, 109, 0.15)` hover with clean sand background `#ece7db`, subtle border `#c9bda4`, and retained deep forest text `#11332a` (zero invisible text on touch/hover).
-  - **Active State Luxury Polish (`styles.css`)**:
-    - Signature Forest Green gradient `linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important`.
-    - Crisp pure white text `color: #ffffff !important` with delicate inner gold rim `inset 0 0 0 1px rgba(223, 185, 109, 0.35)`.
-    - Elevated subtle depth shadow `0 3px 12px rgba(17, 51, 42, 0.25)`.
-  - **Title Contrast**: Enhanced `.concept-filter-title` to deep forest `#11332a` with bold 11.5px uppercase typography.
-  - **Cache Buster Update**: Bumped to `v=20261127l` on `styles.css` and `app.js` in `index.html`.
+  - **Eliminate Redundant Close Cross Buttons (`styles.css`, `index.html`)**:
+    - Removed `✕` text and set `display: none !important; visibility: hidden !important; width: 0 !important; height: 0 !important;` on `.saved-drawer-close`, `.share-close-btn`, `.drawer-close-btn`, and `.btn-detail-back-square`.
+    - Preserved seamless dismissal via backdrop tap (`onclick="closeSavedUnitsModal(event)"` / `closeGlobalShareModal(event)`).
+  - **Surat Cinta Concept Filter Bar High-Contrast Verification (`styles.css`)**:
+    - Active pill renders with signature Forest Green gradient `linear-gradient(135deg, #11332a 0%, #1e4d40 100%)` and pure white text `#ffffff`.
+    - Inactive pills render with clean warm ivory fill `#f5f2eb`, delicate border `#dfd7c5`, and deep charcoal forest text `#16241c` (11.8:1 contrast ratio, WCAG AAA compliant).
+  - **Unit Catalog 3-Package Tier Selection (`index.html`, `styles.css`, `app.js`)**:
+    - Added `#katalogPackageSection` in `#panelUnit` with 3 luxury tiers: Gold (LB 60 m² · Rp 535–650 Jt), Diamond (LB 80 m² · Rp 679–795 Jt), Platinum (LB 110 m² · Rp 895 Jt – 1,2 M).
+    - `selectPackageTier(tier)` filters cluster and transitions user to Site Plan tab.
+  - **Site Plan Available Units & House Visual Render (`index.html`, `styles.css`, `app.js`)**:
+    - Displays active package banner `#siteplanActivePkgBanner` with return button.
+    - Lot selection reactive inspector card displays real exterior house photo (`#pageInspHouseImg`) and save button `#btnSaveSiteplanChoice`.
+    - `saveSiteplanChoiceAndProceed()` saves selection and opens Unit Detail (`openUnitDetail()`).
+  - **Interactive Room Customization Studio (`index.html`, `styles.css`, `app.js`)**:
+    - Integrated `#detailCustomDenahSec` container in Unit Detail.
+    - Studio customizer `#customLandCanvas` supports drag-and-drop of 8 SVG room assets, dimension steppers, fixed land boundary (cannot alter land size), collision detection (rooms cannot overlap), and custom room renaming.
+  - **Leaflet Radius Interactive Map Return Navigation (`app.js`)**:
+    - Configured pins for all 3 clusters (Nagoya, Tokyo, Osaka) in `initDetailUnitLeafletMap()`.
+    - Clicking any cluster pin calls `selectClusterFromMapAndGoToPackages(clusterKey)`, returning user to Katalog Unit and highlighting the corresponding package tier card with animated pulse.
+  - **Cache Buster Update**: Bumped to `v=20261127m` on `styles.css` and `app.js` in `index.html`.
 - **Status**: Completed, Verified & Tested via Chrome DevTools MCP.

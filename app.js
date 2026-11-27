@@ -6930,8 +6930,8 @@ function initDetailUnitLeafletMap(unit) {
   // Add All 3 Cluster Markers (Nagoya, Tokyo, Osaka)
   const allClusters = [
     { key: 'nagoya', name: 'Nagoya Townhouse', tier: 'Paket Gold', coords: [-7.6738726546957565, 110.84397833605674] },
-    { key: 'tokyo', name: 'Tokyo Enclave', tier: 'Paket Platinum', coords: [-7.670599344181913, 110.83923919943206] },
-    { key: 'osaka', name: 'Osaka Boulevard', tier: 'Paket Diamond', coords: [-7.670296745443235, 110.83933117795694] }
+    { key: 'tokyo', name: 'Tokyo Enclave', tier: 'Paket Diamond', coords: [-7.670599344181913, 110.83923919943206] },
+    { key: 'osaka', name: 'Osaka Boulevard', tier: 'Paket Platinum', coords: [-7.670296745443235, 110.83933117795694] }
   ];
 
   allClusters.forEach(c => {
@@ -6939,7 +6939,7 @@ function initDetailUnitLeafletMap(unit) {
     const cPinIcon = L.divIcon({
       className: '',
       html: `
-        <div class="cluster-map-pin" title="Klik untuk lihat paket ${c.tier}">
+        <div class="cluster-map-pin ${isCurrent ? 'is-current-cluster' : ''}" title="Klik untuk lihat paket ${c.tier}">
           <span class="cmp-dot"></span>
           <span class="cmp-name">${c.name}</span>
           <span class="cmp-tier">${c.tier}</span>
@@ -6955,12 +6955,12 @@ function initDetailUnitLeafletMap(unit) {
         <strong style="color:#11332a; font-size:12px; display:block;">Klaster ${c.name}</strong>
         <span style="font-size:10px; color:#b39255; font-weight:700; display:block; margin:2px 0 6px;">${c.tier}</span>
         <button type="button" class="btn-primary-forest" onclick="selectClusterFromMapAndGoToPackages('${c.key}')" style="padding:4px 10px; font-size:10.5px; border-radius:4px; cursor:pointer;">
-          Lihat Pilihan Paket →
+          Pilih Paket Klaster Ini (Kembali ke Pilihan Paket) →
         </button>
       </div>
     `);
     cMarker.on('click', () => {
-      // Optional direct click navigation
+      selectClusterFromMapAndGoToPackages(c.key);
     });
   });
 
@@ -9764,6 +9764,100 @@ function saveCustomRoomLayout() {
 }
 
 /* ==========================================================================
+   PACKAGE TIER SELECTION (GOLD, DIAMOND, PLATINUM) & SITE PLAN FLOW
+   ========================================================================== */
+let currentSelectedPackageTier = 'diamond';
+
+function selectPackageTier(tier) {
+  currentSelectedPackageTier = tier;
+  
+  // 1. Switch to Site Plan Tab
+  switchLandingTab('SitePlan');
+  
+  // 2. Select matching cluster in Site Plan
+  // Gold -> Nagoya (LB 60–75)
+  // Diamond -> Tokyo (LB 80)
+  // Platinum -> Osaka (LB 110)
+  const tierClusterMap = {
+    gold: 'nagoya',
+    diamond: 'tokyo',
+    platinum: 'osaka'
+  };
+  const targetCluster = tierClusterMap[tier] || 'nagoya';
+  
+  setTimeout(() => {
+    switchBerandaLotCluster(targetCluster);
+    updateSiteplanPackageBanner(tier);
+    
+    // Smooth scroll to siteplan map
+    const mapEl = document.getElementById('pageMasterPlan') || document.getElementById('secMasterPlan');
+    if (mapEl) {
+      mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, 140);
+
+  const toast = document.getElementById('appToast');
+  if (toast) {
+    const tierName = tier.charAt(0).toUpperCase() + tier.slice(1);
+    toast.textContent = `Paket ${tierName} dipilih! Menampilkan kapling tersedia di Site Plan.`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 2600);
+  }
+}
+
+function updateSiteplanPackageBanner(tier) {
+  const banner = document.getElementById('siteplanActivePkgBanner');
+  const titleEl = document.getElementById('sapbTitle');
+  if (!banner || !titleEl) return;
+  
+  const tierData = {
+    gold: { title: 'Paket Gold · LB 60 m² (Rp 535 – 650 Juta)', cluster: 'Nagoya' },
+    diamond: { title: 'Paket Diamond · LB 80 m² (Rp 679 – 795 Juta)', cluster: 'Tokyo / Nagoya A' },
+    platinum: { title: 'Paket Platinum · LB 110 m² (Rp 895 Jt – 1,2 M)', cluster: 'Osaka' }
+  };
+  
+  const data = tierData[tier] || tierData.diamond;
+  titleEl.textContent = data.title;
+  banner.style.display = 'flex';
+}
+
+function returnToPackageSelection() {
+  switchLandingTab('Unit');
+  setTimeout(() => {
+    const sec = document.getElementById('katalogPackageSection');
+    if (sec) {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, 150);
+}
+
+function saveSiteplanChoiceAndProceed() {
+  const cluster = currentBerandaLotCluster || 'nagoya';
+  const lotId = inspectedLotNumber || 'A.01';
+  
+  try {
+    localStorage.setItem('theParkSelectedSiteplanUnit', JSON.stringify({
+      cluster: cluster,
+      lotId: lotId,
+      packageTier: currentSelectedPackageTier,
+      timestamp: Date.now()
+    }));
+  } catch (_) {}
+  
+  const toast = document.getElementById('appToast');
+  if (toast) {
+    toast.textContent = `Pilihan Kavling ${lotId} (${cluster.toUpperCase()}) tersimpan! Membuka Detail Unit...`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 2000);
+  }
+  
+  // Directly transition to Unit Detail View for the selected unit
+  setTimeout(() => {
+    openUnitDetail(cluster, lotId);
+  }, 350);
+}
+
+/* ==========================================================================
    LEAFLET MAP: ALL CLUSTERS MARKERS & RADIUS + FACILITY FILTERING
    ========================================================================== */
 
@@ -9772,19 +9866,24 @@ function selectClusterFromMapAndGoToPackages(clusterKey) {
   switchLandingTab('Unit');
   
   // Highlight the matching package card
-  const pkgMap = { nagoya: 'gold', tokyo: 'platinum', osaka: 'diamond' };
+  const pkgMap = { nagoya: 'gold', tokyo: 'diamond', osaka: 'platinum' };
   const targetPkg = pkgMap[clusterKey] || 'gold';
   
-  const pkgCard = document.querySelector(`.package-${targetPkg}`);
-  if (pkgCard) {
-    pkgCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    pkgCard.style.outline = '3px solid #dfb96d';
-    setTimeout(() => { pkgCard.style.outline = ''; }, 2000);
-  }
+  setTimeout(() => {
+    const pkgCard = document.querySelector(`.package-${targetPkg}`);
+    if (pkgCard) {
+      pkgCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      pkgCard.classList.add('highlight-pulse');
+      setTimeout(() => {
+        pkgCard.classList.remove('highlight-pulse');
+      }, 2500);
+    }
+  }, 200);
   
   const toast = document.getElementById('appToast');
   if (toast) {
-    toast.textContent = `Menampilkan pilihan paket untuk Klaster ${clusterKey.toUpperCase()}!`;
+    const tierName = targetPkg.charAt(0).toUpperCase() + targetPkg.slice(1);
+    toast.textContent = `Menampilkan Paket ${tierName} untuk Klaster ${clusterKey.toUpperCase()}!`;
     toast.classList.add('is-show');
     setTimeout(() => toast.classList.remove('is-show'), 2400);
   }

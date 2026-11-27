@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261127l" />
+  <link rel="stylesheet" href="styles.css?v=20261127m" />
 </head>
 
 <body>
@@ -2758,6 +2758,157 @@
                 <h2 class="unit-nav-title">Katalog Unit</h2>
               </div>
 
+              <!-- ============================================================
+                   3 PILIHAN PAKET HUNIAN: GOLD, DIAMOND, PLATINUM
+                   ============================================================ -->
+              <div class="katalog-package-section" id="katalogPackageSection">
+                <div class="katalog-pkg-head">
+                  <span class="section-tag-gold">PILIHAN KATEGORI PAKET</span>
+                  <h3 class="katalog-pkg-title">Pilih Paket Hunian Impian Anda</h3>
+                  <p class="katalog-pkg-sub">Tentukan kategori paket untuk memilih kapling di Master Site Plan, melihat denah, serta mengkustomisasi tata ruang.</p>
+                </div>
+
+                <div class="katalog-packages-grid">
+                  <!-- PAKET 1: GOLD -->
+                  <div class="katalog-pkg-card package-gold" id="pkgCardGold">
+                    <div class="pkg-card-badge-row">
+                      <span class="pkg-tier-badge tier-gold">PAKET GOLD</span>
+                      <span class="pkg-status-pill">Paling Efisien</span>
+                    </div>
+                    <div class="pkg-card-img-wrap">
+                      <img src="assets/drive/house.jpeg" alt="Paket Gold The Park Townhouse" class="pkg-card-img" />
+                      <span class="pkg-area-pill">LB 60 m² · LT 63–75 m²</span>
+                    </div>
+                    <div class="pkg-card-body">
+                      <h4 class="pkg-name">The Gold Japandi</h4>
+                      <div class="pkg-price-row">
+                        <span class="pkg-price-lbl">Range Harga:</span>
+                        <strong class="pkg-price-val">Rp 535 Jt – Rp 650 Juta</strong>
+                      </div>
+                      <div class="pkg-specs-summary">
+                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> 2 Lantai</span>
+                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg> 2 Kamar Tidur</span>
+                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16a2 2 0 0 1 2 2v2a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-2a2 2 0 0 1 2-2z"/></svg> 2 Kamar Mandi</span>
+                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 8"/></svg> Carport 1 Mobil</span>
+                      </div>
+                      <div class="pkg-features-list">
+                        <div class="pkg-feature-item">
+                          <span class="pf-bullet">✓</span>
+                          <span>Living room lapang &amp; dapur bersih efisien</span>
+                        </div>
+                        <div class="pkg-feature-item">
+                          <span class="pf-bullet">✓</span>
+                          <span>Taman depan asri &amp; area terbuka hijau belakang</span>
+                        </div>
+                        <div class="pkg-feature-item">
+                          <span class="pf-bullet">✓</span>
+                          <span>Smart Door Lock digital &amp; listrik 2.200 VA</span>
+                        </div>
+                        <div class="pkg-feature-item">
+                          <span class="pf-bullet">✓</span>
+                          <span>Sertifikat SHM IMB PBB pecah siap balik nama</span>
+                        </div>
+                      </div>
+                      <button type="button" class="btn-primary-forest btn-select-pkg" onclick="selectPackageTier('gold')">
+                        <span>Pilih Paket Gold &amp; Buka Site Plan →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- PAKET 2: DIAMOND -->
+                  <div class="katalog-pkg-card package-diamond is-featured" id="pkgCardDiamond">
+                    <div class="pkg-card-badge-row">
+                      <span class="pkg-tier-badge tier-diamond">PAKET DIAMOND</span>
+                      <span class="pkg-status-pill feat-pill">Terfavorit</span>
+                    </div>
+                    <div class="pkg-card-img-wrap">
+                      <img src="assets/drive/housee.jpeg" alt="Paket Diamond The Park Townhouse" class="pkg-card-img" />
+                      <span class="pkg-area-pill">LB 80 m² · LT 80–90 m²</span>
+                    </div>
+                    <div class="pkg-card-body">
+                      <h4 class="pkg-name">The Diamond Modern</h4>
+                      <div class="pkg-price-row">
+                        <span class="pkg-price-lbl">Range Harga:</span>
+                        <strong class="pkg-price-val">Rp 679 Jt – Rp 795 Juta</strong>
+                      </div>
+                      <div class="pkg-specs-summary">
+                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> 2 Lantai</span>
+                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg> 3 Kamar Tidur</span>
+                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16a2 2 0 0 1 2 2v2a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-2a2 2 0 0 1 2-2z"/></svg> 2–3 Kamar Mandi</span>
+                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 8"/></svg> Carport 1–2 Mobil</span>
+                      </div>
+                      <div class="pkg-features-list">
+                        <div class="pkg-feature-item">
+                          <span class="pf-bullet">✓</span>
+                          <span>Inner Courtyard taman terbuka privat di tengah rumah</span>
+                        </div>
+                        <div class="pkg-feature-item">
+                          <span class="pf-bullet">✓</span>
+                          <span>Ruang kerja / mezzanine privat lantai 2</span>
+                        </div>
+                        <div class="pkg-feature-item">
+                          <span class="pf-bullet">✓</span>
+                          <span>Fasad megah double-height berkarakter Japandi</span>
+                        </div>
+                        <div class="pkg-feature-item">
+                          <span class="pf-bullet">✓</span>
+                          <span>Smart Home Ecosystem &amp; listrik 2.200 VA</span>
+                        </div>
+                      </div>
+                      <button type="button" class="btn-primary-forest btn-select-pkg" onclick="selectPackageTier('diamond')">
+                        <span>Pilih Paket Diamond &amp; Buka Site Plan →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- PAKET 3: PLATINUM -->
+                  <div class="katalog-pkg-card package-platinum" id="pkgCardPlatinum">
+                    <div class="pkg-card-badge-row">
+                      <span class="pkg-tier-badge tier-platinum">PAKET PLATINUM</span>
+                      <span class="pkg-status-pill royal-pill">Grand Luxury</span>
+                    </div>
+                    <div class="pkg-card-img-wrap">
+                      <img src="assets/drive/dalam-9.png" alt="Paket Platinum The Park Townhouse" class="pkg-card-img" />
+                      <span class="pkg-area-pill">LB 110 m² · LT 95–125 m²</span>
+                    </div>
+                    <div class="pkg-card-body">
+                      <h4 class="pkg-name">The Platinum Royal</h4>
+                      <div class="pkg-price-row">
+                        <span class="pkg-price-lbl">Range Harga:</span>
+                        <strong class="pkg-price-val">Rp 895 Jt – Rp 1,2 Milyar</strong>
+                      </div>
+                      <div class="pkg-specs-summary">
+                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> 2 Lantai Grand</span>
+                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg> 4 Kamar Tidur</span>
+                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16a2 2 0 0 1 2 2v2a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-2a2 2 0 0 1 2-2z"/></svg> 3 Kamar Mandi</span>
+                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 8"/></svg> Garasi + Carport (2 Mobil)</span>
+                      </div>
+                      <div class="pkg-features-list">
+                        <div class="pkg-feature-item">
+                          <span class="pf-bullet">✓</span>
+                          <span>Master Suite dengan Walk-in Closet &amp; Balkon privat</span>
+                        </div>
+                        <div class="pkg-feature-item">
+                          <span class="pf-bullet">✓</span>
+                          <span>Rooftop terrace view lanskap asri Sukoharjo</span>
+                        </div>
+                        <div class="pkg-feature-item">
+                          <span class="pf-bullet">✓</span>
+                          <span>Kapasitas 2 mobil (Garasi dalam + Carport)</span>
+                        </div>
+                        <div class="pkg-feature-item">
+                          <span class="pf-bullet">✓</span>
+                          <span>Full Premium Smart Home Suite &amp; listrik 3.500 VA</span>
+                        </div>
+                      </div>
+                      <button type="button" class="btn-primary-forest btn-select-pkg" onclick="selectPackageTier('platinum')">
+                        <span>Pilih Paket Platinum &amp; Buka Site Plan →</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <!-- Segmented Capsule Pills (Detached Below Navbar) -->
               <div class="unit-cluster-bar-wrap">
                 <div class="fasilitas-subpage-pills" id="unitClusterTabs">
@@ -3123,6 +3274,13 @@
                     </div>
                     <span class="spec-circle-label">Kitchen</span>
                   </div>
+                </div>
+
+                <!-- ============================================================
+                     0. DENAH ARSITEKTUR & STUDIO KUSTOMISASI RUANGAN INTERAKTIF
+                     ============================================================ -->
+                <div class="unit-detail-section-card" id="detailCustomDenahSec">
+                  <!-- Populated via renderUnitDetailFloorplanAndCustomizer() in app.js -->
                 </div>
 
                 <!-- ============================================================
@@ -3597,6 +3755,17 @@
 
 
               <div class="landing-section-card sync-masterplan-card" id="pageMasterPlan">
+                <!-- Active Package Banner (When Arriving from Package Selector) -->
+                <div class="siteplan-active-package-banner" id="siteplanActivePkgBanner">
+                  <div class="sapb-left">
+                    <span class="sapb-tag">PAKET TERPILIH</span>
+                    <strong class="sapb-title" id="sapbTitle">Paket Diamond (LB 80 m² · Rp 679–795 Jt)</strong>
+                  </div>
+                  <button type="button" class="sapb-change-btn" onclick="returnToPackageSelection()" title="Ganti pilihan paket">
+                    <span>Ganti Paket</span>
+                  </button>
+                </div>
+
                 <!-- Cluster Summary Header & Top Specs -->
                 <div class="siteplan-header">
                   <div class="siteplan-title-row">
@@ -3647,6 +3816,17 @@
                     <span class="kavling-status-badge status-available" id="pageInspLotStatus">TERSEDIA</span>
                   </div>
 
+                  <!-- Visual Rumah Kavling (Muncul saat kavling diklik) -->
+                  <div class="kavling-house-visual-card" id="pageInspHouseVisualCard">
+                    <div class="khvc-img-wrap">
+                      <img src="assets/drive/house.jpeg" alt="Visual Rumah" id="pageInspHouseImg" class="khvc-img" />
+                      <div class="khvc-overlay-info">
+                        <span class="khvc-badge" id="pageInspHouseTag">Nagoya Gold (LB 75)</span>
+                        <span class="khvc-cluster" id="pageInspHouseCluster">Klaster NAGOYA</span>
+                      </div>
+                    </div>
+                  </div>
+
                   <div class="kavling-specs-clean">
                     <div class="kavling-clean-row">
                       <span class="label">Luas Bangunan</span>
@@ -3666,8 +3846,9 @@
                     </div>
                   </div>
 
-                  <button type="button" class="btn-order-kavling-champagne" onclick="orderInspectedLot()">
-                    <span>Pesan Kavling Ini</span>
+                  <!-- Tombol Simpan Pilihan Unit & Lanjut ke Detail Unit -->
+                  <button type="button" class="btn-primary-forest btn-save-siteplan" id="btnSaveSiteplanChoice" onclick="saveSiteplanChoiceAndProceed()">
+                    <span id="btnSaveSiteplanText">Simpan Pilihan Unit &amp; Lanjut ke Detail Unit →</span>
                   </button>
                 </div>
 
@@ -6405,7 +6586,7 @@
               <h3 class="saved-drawer-title">Unit Tersimpan (<span id="savedUnitsHeaderCount">0</span>)</h3>
             </div>
             <button class="saved-drawer-close" onclick="closeSavedUnitsModal()" type="button"
-              aria-label="Tutup Halaman Simpan">✕</button>
+              aria-label="Tutup Halaman Simpan" style="display:none;"></button>
           </div>
           <div class="saved-drawer-body" id="savedUnitsListContainer">
             <!-- Populated dynamically via app.js -->
@@ -6425,7 +6606,7 @@
               <h3 class="share-sheet-title">Bagikan &amp; Dapatkan Referral</h3>
             </div>
             <button class="share-close-btn" onclick="closeGlobalShareModal()" type="button"
-              aria-label="Tutup">✕</button>
+              aria-label="Tutup" style="display:none;"></button>
           </div>
           <div class="share-sheet-body">
             <!-- Referral Code Box -->
@@ -6494,7 +6675,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261127l"></script>
+  <script src="app.js?v=20261127m"></script>
 </body>
 
 </html>
