@@ -5956,3 +5956,22 @@
   - DevTools evaluation confirmed `#panelFasilitas` opens Clubhouse directly on tab selection.
   - Regenerated PDF verified at 1.829.288 bytes across workspace and artifact storage.
 - **Status**: Completed & Verified locally.
+
+
+---
+
+### [2026-11-27] Progress #234: Structural Fix for Ruang 1-7 Top Navbar Alignment & Placement
+- **Context & Objectives**:
+  - Resolve defect where the top navbar in rooms 1-7 (`top-header`) appeared broken, overlapping, and centered in the middle of room content rather than pinned at the top.
+  - Keep navbar strictly confined to Ruang 1-7, hidden on Landing/Beranda and subpages.
+- **Root Cause**:
+  - `<header class="top-header">` was placed inside `<main class="app-main" id="appMain">`. Because `.app-main` acts as the scrollable/animated container for `.room-section` (which has `position: absolute; inset: 0`), flex layout caused `.top-header` to stretch to the full height of `.app-main` (674px) and vertically center its child elements (`brand-lockup` and `header-actions`) directly in the middle of the room photograph.
+- **Key Changes Implemented**:
+  - **DOM Relocation (`index.html`)**:
+    - Moved `<header class="top-header" id="topHeader">` outside of `<main class="app-main" id="appMain">` as a direct child of `<div class="phone-shell">`.
+  - **Unified Luxury Styling (`styles.css`)**:
+    - Styled `.top-header` with `height: 52px; min-height: 52px; max-height: 52px; padding: 0 16px; background: #091712 !important; border-bottom: 1px solid rgba(223, 185, 109, 0.25) !important; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important; z-index: 50; flex-shrink: 0;`.
+    - Maintained strict isolation so `.top-header` is automatically hidden via `.has-landing-active .top-header` when visiting Beranda and subpage panels.
+  - **Visual Verification**:
+    - Verified on 375x667 mobile viewport and desktop viewport across Rooms 1 through 7 with Chrome DevTools MCP. Captured visual snapshot confirming crisp luxury brand lockup and right-aligned controls.
+- **Status**: Completed & Verified locally.
