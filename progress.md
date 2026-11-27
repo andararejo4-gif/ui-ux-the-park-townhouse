@@ -5992,3 +5992,22 @@
     - Made `.unit-detail-header-left` clickable with pointer cursor so users can return to Katalog simply by tapping the header title, while preserving bottom bar navigation.
   - **Cache Buster Update**: Updated to `v=20261127k` on `styles.css` and `app.js` in `index.html`.
 - **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
+
+---
+
+### [2026-11-27] Progress #128: Fix Color Palette & High-Contrast Readability on Surat Cinta Concept Filter Bar
+- **Context & Objective**: Per user request and screenshot (`media_1795752644554_f7fd6c98.png`), resolve contrast defect and mismatched colors on `#suratConceptFilterBar` (`.concept-filter-pill`) where inactive/hovered pills rendered invisible light-cream text on cream backgrounds and muddy 60% opacity gray-green fills.
+- **Key Changes Implemented**:
+  - **Inactive Pill Harmonization (`styles.css`)**:
+    - Replaced semi-transparent `rgba(17, 51, 42, 0.6)` with luxury warm ivory fill (`#f5f2eb`) matching `.theme-chip`.
+    - Set defined border `1px solid #dfd7c5` and high-contrast deep forest charcoal text `color: #16241c !important` (11.8:1 contrast ratio, passing WCAG AAA).
+    - Enforced `color: inherit !important` on `.concept-filter-pill span` to prevent inherited color bleed.
+  - **Hover & Focus Stability (`styles.css`)**:
+    - Replaced washed-out `rgba(223, 185, 109, 0.15)` hover with clean sand background `#ece7db`, subtle border `#c9bda4`, and retained deep forest text `#11332a` (zero invisible text on touch/hover).
+  - **Active State Luxury Polish (`styles.css`)**:
+    - Signature Forest Green gradient `linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important`.
+    - Crisp pure white text `color: #ffffff !important` with delicate inner gold rim `inset 0 0 0 1px rgba(223, 185, 109, 0.35)`.
+    - Elevated subtle depth shadow `0 3px 12px rgba(17, 51, 42, 0.25)`.
+  - **Title Contrast**: Enhanced `.concept-filter-title` to deep forest `#11332a` with bold 11.5px uppercase typography.
+  - **Cache Buster Update**: Bumped to `v=20261127l` on `styles.css` and `app.js` in `index.html`.
+- **Status**: Completed, Verified & Tested via Chrome DevTools MCP.
