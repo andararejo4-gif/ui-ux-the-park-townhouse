@@ -6097,3 +6097,30 @@
     - Styled `.siteplan-lot-marker.is-pink-lot` with vibrant magenta/rose gradient (`#e91e63` to `#c2185b`), pink glowing outline (`#ff80ab`), and hover lift.
     - Bound lot click in both `renderSitePlan` and `renderBerandaMasterplanSiteplan` to `openUnitDetail(cluster, lot.id)`.
 - **Status**: Completed, Verified via Chrome DevTools MCP & Committed via RTK.
+
+
+---
+
+### [2026-11-27] Progress #128: Restored Pristine Default State, Multi-Persona URL Hook Routing, and Dynamic Ruang Cermin Customization Aligned with Market Research Blueprint
+- **Context & Objective**:
+  1. Clean Default Landing:
+     - When visiting clean URL (e.g. `http://localhost:8085/`), guarantee the page opens in pristine default condition (showing *"Ada Rumah Ada Rasa Pulang"*, no forced persona banners/cards, and default Ruang Cermin questions *"Pagi seperti apa yang ingin Anda bangun?"*).
+  2. URL Persona Hook Routing:
+     - Detect direct persona flags (`?keluarga`, `?usaha`, `?profesional`, `?perantau`, `?upgrade`, `?hadiah`) or standard parameters (`?p=...`).
+  3. Tailored Ruang Cermin (Room 02) Post-Opening Content:
+     - When entering through a persona hook, dynamically adapt the Ruang Cermin headline and questionnaire options to match the persona blueprint table:
+       - `?keluarga`: *"Mulai mencicil rumah sendiri, sebelum si kecil masuk SD."* (Rekomendasi unit: Nagoya B.02–B.04 atau Tokyo B.03 / Gold).
+       - `?usaha`: *"Koridor Sudirman, dua garasi dalam, big lot hingga 125 m²."* (Rekomendasi unit: Osaka A.1–A.9 / Big lot s.d 125 m²).
+       - `?profesional`: *"Dekat tempat kerja, pulang malam tetap tenang."* (Rekomendasi unit: Nagoya B.04 Worksuite / dekat RSUD, Pemkab, Kampus).
+       - `?perantau`: *"Rumah di kampung halaman, bisa dilihat dari mana saja."* (Rekomendasi unit: Tokyo B.03 / due diligence legal & rekening resmi).
+       - `?upgrade`: *"Lebih ringan dirawat, lebih banyak waktu untuk keluarga."* (Rekomendasi unit: Osaka A.8 Diamond / 4 KT, 3 KM).
+       - `?hadiah`: *"Rumah pertama untuk putra-putri Anda."* (Rekomendasi unit: Nagoya B.02–B.04 / free clubhouse & SHM anak).
+- **Key Changes Implemented**:
+  - **Dynamic Ruang Cermin Controller (`app.js`, `index.html`)**:
+    - Added IDs `room2Title`, `quizOptTitle01`, `quizOptDesc01`, `quizOptTitle02`, `quizOptDesc02`, `quizOptTitle03`, `quizOptDesc03` in `index.html`.
+    - Added `updateRoom2ForPersona(cfg)` and `resetRoom2ToDefault()` in `app.js`.
+    - Integrated with `goToRoom(roomNum)` and `goToRoomImmediate(roomNum)` so whenever Room 2 is accessed, the persona customization or default state is reactively enforced.
+    - Updated `PERSONA_DATABASE` across P1–P6 with precise age demographics, incomes, lifestyle descriptions, key needs, and exact unit recommendations.
+  - **Pristine State Isolation**:
+    - Clean URLs execute `resetToDefaultBeranda()` and `resetRoom2ToDefault()`, completely hiding persona cards and retaining original copy.
+- **Status**: Completed, Verified via Chrome DevTools MCP & Auto-Committed via RTK.

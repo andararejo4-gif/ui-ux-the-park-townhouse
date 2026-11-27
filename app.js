@@ -674,6 +674,11 @@ function finishOpening() {
     renderPersonaAnalysis();
   }
 
+  // If a persona was passed in URL, configure Room 2 immediately
+  if (activePersonaHookKey && PERSONA_HOOKS_CONFIG[activePersonaHookKey]) {
+    updateRoom2ForPersona(PERSONA_HOOKS_CONFIG[activePersonaHookKey]);
+  }
+
   const widget = document.getElementById('floatingReturnWidget');
   if (widget) {
     widget.style.display = 'block';
@@ -1165,6 +1170,13 @@ function goToRoomImmediate(roomNum) {
     target.classList.add('is-active');
     revealRoomStagger(roomNum);
   }
+  if (roomNum === 2) {
+    if (activePersonaHookKey && PERSONA_HOOKS_CONFIG[activePersonaHookKey]) {
+      updateRoom2ForPersona(PERSONA_HOOKS_CONFIG[activePersonaHookKey]);
+    } else {
+      resetRoom2ToDefault();
+    }
+  }
   if (roomNum === 3) {
     handleRoom3Enter();
   }
@@ -1263,7 +1275,13 @@ function goToRoom(roomNum) {
 
   updateKeunggulanProgress(roomNum);
   currentRoom = roomNum;
-  if (roomNum === 3) {
+  if (roomNum === 2) {
+    if (activePersonaHookKey && PERSONA_HOOKS_CONFIG[activePersonaHookKey]) {
+      updateRoom2ForPersona(PERSONA_HOOKS_CONFIG[activePersonaHookKey]);
+    } else {
+      resetRoom2ToDefault();
+    }
+  } else if (roomNum === 3) {
     handleRoom3Enter();
   } else if (roomNum === 5) {
     updateFacilityView();
@@ -1295,77 +1313,78 @@ function highlightRoute(routeId) {
 const PERSONA_DATABASE = {
   P1: {
     code: 'P1',
-    title: 'Keluarga Muda Profesional',
+    title: 'Keluarga Muda Profesional (28–40)',
     badge: 'P1 · KELUARGA MUDA',
-    tagline: 'Keseimbangan karier dinamis & ruang tumbuh kembang keluarga baru',
-    lifestyleDesc: 'Sebagai pasangan profesional muda, waktu dan kepraktisan adalah prioritas. Anda membutuhkan hunian 2 lantai yang hemat energi, lingkungan aman bersahabat anak, dan kemudahan rekreasi akhir pekan di Clubhouse & Pool tanpa kemacetan kota.',
+    tagline: 'Pendapatan Rp15–25 jt+, 1–2 anak, dekat fasilitas kota & lingkungan aman',
+    lifestyleDesc: 'Keluarga muda usia 28–40 dengan 1–2 anak dan pendapatan gabungan Rp15–25 jt+. Anda membutuhkan lingkungan aman, ruang bertambah, dan dekat fasilitas kota. Keberatan DP, biaya transaksi, dan cicilan daycare diatasi dengan simulasi bank, total cash-to-close, dan daftar biaya transparan.',
     keyNeeds: [
-      'Akses jalan kaki 30 detik ke Clubhouse & Infinity Pool untuk rekreasi anak',
-      'Desain Japandi Modern 2 lantai dengan ventilasi silang & pencahayaan alami',
-      'Smart Door Lock & keamanan 24 jam untuk ketenangan saat dinas kantor'
+      'Dekat fasilitas kota, lingkungan aman, ruang bertambah',
+      'Entry Nagoya B.02–B.04 atau Tokyo B.03 jika benar tersedia/fit (Gold paling relevan)',
+      'Simulasi bank, total cash-to-close, visit & daftar biaya transparan'
     ],
     recommendedCluster: 'nagoya',
-    recommendedUnitId: 'A.02',
-    recommendedUnitTitle: 'Nagoya A.02 · Tipe 60 / LB 60 m²',
-    recommendedPrice: 'Rp 699 Juta (Cicilan Rp 5,3 Jt/bln)',
+    recommendedUnitId: 'B.03',
+    recommendedUnitTitle: 'Nagoya B.03 · Tipe Gold / LB 75 m²',
+    recommendedPrice: 'Rp 650 Juta (Cicilan Rp 4,9 Jt/bln)',
     relevantSuratKeunggulan: [
       { num: '01', title: 'Alamat di pusat aktivitas Sukoharjo', desc: 'Dekat dengan sarana pendidikan, olahraga, dan layanan publik.' },
-      { num: '33', title: 'Clubhouse eksklusif 2 lantai seluas 177,25 m²', desc: 'Fasilitas infinity pool anak & dewasa selangkah dari teras rumah.' },
-      { num: '77', title: 'Smart Door Lock multi-akses modern', desc: 'Kemudahan kontrol akses via PIN & Bluetooth demi fleksibilitas keluarga.' }
+      { num: '21', title: 'Pilihan skema pembiayaan fleksibel', desc: 'KPR bank rekanan dengan transparansi simulasi angsuran.' },
+      { num: '33', title: 'Clubhouse eksklusif 2 lantai seluas 177,25 m²', desc: 'Fasilitas infinity pool anak & dewasa selangkah dari teras rumah.' }
     ]
   },
   P2: {
     code: 'P2',
-    title: 'Pengusaha Lokal',
-    badge: 'P2 · PENGUSAHA LOKAL',
-    tagline: 'Prestise kawasan, akses arteri bisnis Sukoharjo-Solo, & ruang lapang',
-    lifestyleDesc: 'Sebagai pelaku bisnis aktif, hunian Anda adalah simbol kredibilitas sekaligus tempat pemulihan energi. Anda membutuhkan akses jalan boulevard lebar, kapasitas parkir leluasa menyambut relasi, dan tata ruang lapang untuk ruang kerja privat.',
+    name: 'Pemilik UMKM / Pelaku Usaha Lokal (32–55)',
+    title: 'Pemilik UMKM / Pelaku Usaha Lokal (32–55)',
+    badge: 'P2 · PELAKU USAHA',
+    tagline: 'Cash flow terdiversifikasi, koridor Sudirman, dua garasi dalam & big lot s.d 125 m²',
+    lifestyleDesc: 'Pelaku usaha usia 32–55 dengan cash flow terdiversifikasi. Butuh lokasi pusat, ruang kerja dari rumah, garasi dan fleksibilitas cash tempo. Osaka untuk koridor utama, Gold/Diamond sesuai keluarga. Dokumen usaha disiapkan untuk perbankan.',
     keyNeeds: [
-      'Posisi terdepan di jalur Avenue Boulevard dengan Row jalan 10 meter',
-      'Kapasitas carport & garasi dalam untuk 2 kendaraan operasional',
-      'Tipe Diamond 4 Kamar Tidur untuk ruang kerja privat & keluarga besar'
+      'Lokasi pusat, ruang kerja dari rumah, garasi dan fleksibilitas cash tempo',
+      'Klaster Osaka untuk koridor utama, Gold/Diamond sesuai keluarga (Big Lot s.d 125 m²)',
+      'Jalur dokumen usaha disiapkan khusus dan konsultasi bank partner'
     ],
     recommendedCluster: 'osaka',
-    recommendedUnitId: 'A.09',
-    recommendedUnitTitle: 'Osaka A.09 · Diamond Hook / LB 110 m²',
-    recommendedPrice: 'Rp 1,15 Milyar (Cicilan Rp 8,7 Jt/bln)',
+    recommendedUnitId: 'A.1',
+    recommendedUnitTitle: 'Osaka A.1 · Diamond Koridor Utama / LB 80–110 m²',
+    recommendedPrice: 'Rp 791 Juta (Diskon Cash / Tempo 24 Bln)',
     relevantSuratKeunggulan: [
       { num: '02', title: 'Dua koridor untuk ritme berbeda', desc: 'Akses kilat ke koridor Jl. Jend. Sudirman menuju Solo Baru.' },
       { num: '14', title: 'Lebar jalan utama hingga 10 meter', desc: 'Manuver kendaraan leluasa dan parkir tamu yang representatif.' },
-      { num: '27', title: 'Lantai Homogeneous Tile 60x60 cm mewah', desc: 'Kemewahan visual standar hotel berbintang menyambut tamu bisnis.' }
+      { num: '75', title: 'Fleksibilitas pembayaran cash tempo', desc: 'Skema bertahap s.d 24 bulan tanpa bunga bank.' }
     ]
   },
   P3: {
     code: 'P3',
-    title: 'Nakes & Akademisi',
-    badge: 'P3 · NAKES & AKADEMISI',
-    tagline: 'Ketenangan pemulihan pasca-jaga & kedekatan RSUD/sentra pendidikan',
-    lifestyleDesc: 'Jadwal kerja Anda menuntut konsentrasi tinggi dan istirahat berkualitas. Anda memerlukan hunian asri dengan pemisahan tegas Kamar Mandi Basah & Kering demi higienitas medis, serta jarak tempuh cepat ke rumah sakit rujukan utama.',
+    title: 'Profesional, Pegawai Publik, Guru/Dosen & Nakes (30–50)',
+    badge: 'P3 · PROFESIONAL & NAKES',
+    tagline: 'Penghasilan tetap / dua income, dekat sekolah, RSUD, Pemkab, kampus & koridor Sudirman',
+    lifestyleDesc: 'Profesional & pegawai publik usia 30–50 dengan penghasilan tetap atau dua income. Dekat sekolah, RSUD, Pemkab, kampus dan koridor Sudirman. Keberatan kredibilitas legalitas & waktu survei diatasi dengan Legal & Technical Clinic dan kunjungan jam kerja/pulang.',
     keyNeeds: [
-      'Hanya 5 menit berkendara ke RSUD Ir. Soekarno & RS Indriati',
-      'Pemisahan tegas Kamar Mandi Basah & Kering untuk standar higienitas keluarga',
-      'Pencahayaan alami kaca 5mm & sirkulasi udara segar pegunungan'
+      'Dekat sekolah, RS, Pemkab, kampus dan koridor Sudirman (Gold/Osaka/Nagoya)',
+      'Kredibilitas legalitas/struktur, akses parkir, waktu ke tempat kerja singkat',
+      'Legal & Technical Clinic dan pre-check KPR tanpa komitmen'
     ],
     recommendedCluster: 'nagoya',
     recommendedUnitId: 'B.04',
-    recommendedUnitTitle: 'Nagoya B.04 · Gold / LB 75 m²',
+    recommendedUnitTitle: 'Nagoya B.04 · Gold Worksuite / LB 75 m²',
     recommendedPrice: 'Rp 650 Juta (Cicilan Rp 4,9 Jt/bln)',
     relevantSuratKeunggulan: [
       { num: '10', title: 'Kawasan bebas polusi industri', desc: 'Udara bersih lingkungan pemukiman asri untuk pernapasan sehat.' },
       { num: '55', title: 'Kamar mandi basah dan kering terpisah', desc: 'Mencegah kelembapan berlebih dan menjaga higienitas keluarga.' },
-      { num: '68', title: 'Sistem one-gate dengan keamanan 24 jam', desc: 'Ketenteraman tidur nyenyak setelah dinas malam rumah sakit.' }
+      { num: '68', title: 'Sistem one-gate dengan keamanan 24 jam', desc: 'Ketenteraman tidur nyenyak setelah dinas malam.' }
     ]
   },
   P4: {
     code: 'P4',
-    title: 'Perantau / Pekerja Migran',
-    badge: 'P4 · PERANTAU & MIGRAN',
-    tagline: 'Jangkar pulang kampung halaman & aset investasi SHM bernilai tinggi',
-    lifestyleDesc: 'Keringat Anda di perantauan layak diwujudkan dalam aset tanah dan bangunan yang legalitasnya 100% aman, dikelola profesional, dan memiliki nilai capital gain tinggi saat Anda kembali ke Sukoharjo.',
+    title: 'Pembeli Regional Diaspora / Perantau',
+    badge: 'P4 · DIASPORA & PERANTAU',
+    tagline: 'Ingin rumah di kampung halaman dekat layanan, keluarga dan kota; pembelian jarak jauh aman',
+    lifestyleDesc: 'Pembeli diaspora atau anak membelikan orang tua. Ingin rumah dekat layanan, keluarga dan kota. Keberatan kepercayaan dan pengawasan diatasi dengan video site update, notaris/PPAT, rekening resmi PT, dan checklist due diligence.',
     keyNeeds: [
-      'Sertifikat SHM siap balik nama & rekening escrow resmi pengembang',
-      'Garansi pemeliharaan 100 hari BAST untuk rasa tenang dari jarak jauh',
-      'Pengelolaan estate teratur dengan nilai sewa & apresiasi tanah stabil'
+      'Ingin rumah dekat layanan, keluarga dan kota; pembelian jarak jauh perlu proses aman',
+      'Unit Gold / Tokyo B.03 paling fit untuk aset keluarga kampung halaman',
+      'Video site update, notaris/PPAT, kanal rekening perusahaan, checklist due diligence'
     ],
     recommendedCluster: 'tokyo',
     recommendedUnitId: 'B.03',
@@ -1379,44 +1398,44 @@ const PERSONA_DATABASE = {
   },
   P5: {
     code: 'P5',
-    title: 'Upgrader & Pra-Pensiun',
-    badge: 'P5 · UPGRADER & PRA-PENSIUN',
-    tagline: 'Kenyamanan hidup matang, lingkungan ramah lansia, & bebas banjir',
-    lifestyleDesc: 'Masa purna tugas adalah waktu menikmati hasil jerih payah dalam lingkungan yang tenang, datar, dan mudah dirawat. Anda membutuhkan kamar tidur lantai 1 ramah mobilitas, tetangga berkualitas, dan udara pagi yang sejuk.',
+    title: 'Keluarga Mapan / Upgrader (35–55)',
+    badge: 'P5 · KELUARGA MAPAN / UPGRADER',
+    tagline: 'Rumah lama kurang ruang; butuh 4 kamar, 3 KM, garasi banyak; Diamond unit LB 95–110 m²',
+    lifestyleDesc: 'Keluarga mapan usia 35–55, rumah lama kurang ruang. Membutuhkan 4 kamar, 3 KM, garasi lebih banyak, fasilitas keluarga. Diamond unit LB 95–110 m². Disediakan jadwal pindah dan demo fasilitas dengan status aktual serta bantuan agen mitra jual rumah lama.',
     keyNeeds: [
-      'Kamar tidur utama di lantai 1 memudahkan akses tanpa tangga berlebih',
-      'Jalan lingkungan paving datar aman untuk jalan santai & senam pagi',
-      'One gate system dengan tetangga berstrata sosial seimbang'
+      '4 kamar, 3 KM, garasi lebih banyak, fasilitas keluarga; Diamond unit LB 95–110 m²',
+      'Solusi titip jual rumah lama & koordinasi jadwal pindahan',
+      'Demo operasional clubhouse & status fasilitas aktual'
     ],
-    recommendedCluster: 'nagoya',
-    recommendedUnitId: 'A.05',
-    recommendedUnitTitle: 'Nagoya A.05 · Gold Hook / LB 75 m²',
-    recommendedPrice: 'Rp 720 Juta (Cicilan Rp 5,4 Jt/bln)',
+    recommendedCluster: 'osaka',
+    recommendedUnitId: 'A.8',
+    recommendedUnitTitle: 'Osaka A.8 · Diamond LB 95–110 m² / Hook',
+    recommendedPrice: 'Rp 901 Juta – Rp 1,05 M',
     relevantSuratKeunggulan: [
-      { num: '03', title: 'Ruang untuk kebiasaan jogging pagi', desc: 'Kompleks Gelora Merdeka & jalan lingkungan asri ramah lansia.' },
+      { num: '03', title: 'Ruang untuk kebiasaan jogging pagi', desc: 'Kompleks Gelora Merdeka & jalan lingkungan asri ramah keluarga.' },
       { num: '19', title: 'Struktur pondasi footplat beton bertulang K-225', desc: 'Kekokohan bangunan seumur hidup bebas retak struktural.' },
-      { num: '63', title: 'Saluran drainase tertutup bebas genangan', desc: 'Kawasan bersih, tidak becek, dan bebas genangan air hujan.' }
+      { num: '37', title: 'Pilihan kamar tidur utama di lantai 1', desc: 'Aksesibilitas maksimal dan kenyamanan keluarga besar.' }
     ]
   },
   P6: {
     code: 'P6',
-    title: 'Orang Tua untuk Anak',
-    badge: 'P6 · UNTUK GENERASI ANAK',
-    tagline: 'Fondasi awal mandiri anak tersayang di kawasan strategis kota',
-    lifestyleDesc: 'Hadiah terbaik untuk pernikahan atau kelulusan anak adalah kemandirian tempat tinggal. Hunian 2 lantai Japandi yang estetik dan siap huni memberikan kebanggaan awal membangun masa depan di Sukoharjo.',
+    title: 'Multigenerasi / Hadiah Orang Tua untuk Anak',
+    badge: 'P6 · MULTIGENERASI & HADIAH',
+    tagline: 'Kamar lebih banyak, privasi orang tua/anak, aksesibilitas tangga, hadiah rumah pertama',
+    lifestyleDesc: 'Pembeli multigenerasi dengan orang tua atau kerabat, atau orang tua yang membelikan rumah pertama untuk anak. Kamar lebih banyak, pembagian privasi, 3 KM/garasi (Diamond atau unit besar); untuk hadiah anak tersedia entry Nagoya B.02–B.04 (Rp 650 Jt) dengan free clubhouse & SHM langsung atas nama anak.',
     keyNeeds: [
-      'Tipe 60 Japandi Modern yang mudah dirawat keluarga baru',
-      'Dekat SMA/SMK Negeri koridor kota & fasilitas olahraga pemuda',
-      'Harga presale perdana mulai Rp 400–600 Jutaan dengan potensi apresiasi tinggi'
+      'Kamar lebih banyak, pembagian privasi, 3 kamar mandi/garasi; Diamond atau unit besar',
+      'Akses tangga untuk lansia, walkthrough accessibility, bukan hanya foto',
+      'Untuk anak: Nagoya B.02–B.04 (Rp 650 Jt) SHM langsung nama anak & free clubhouse'
     ],
     recommendedCluster: 'nagoya',
-    recommendedUnitId: 'B.06',
-    recommendedUnitTitle: 'Nagoya B.06 · Tipe Kompak / LB 60 m²',
-    recommendedPrice: 'Rp 498 Juta (Cicilan Rp 3,7 Jt/bln)',
+    recommendedUnitId: 'B.02',
+    recommendedUnitTitle: 'Nagoya B.02 · Gold Kompak / LB 63–75 m²',
+    recommendedPrice: 'Rp 498–650 Juta (Cicilan Rp 3,8 Jt/bln)',
     relevantSuratKeunggulan: [
       { num: '06', title: 'Pilihan sekolah unggulan di koridor kota', desc: 'Sangat dekat dengan SMKN 1 dan SMAN 3 Sukoharjo.' },
-      { num: '22', title: 'Dinding bata merah plester aci finishing rapi', desc: 'Peredam suhu dan suara optimal untuk istirahat keluarga muda.' },
-      { num: '92', title: 'Investasi properti dengan capital gain menjanjikan', desc: 'Pertumbuhan harga tanah strategis koridor Sukoharjo-Solo.' }
+      { num: '38', title: 'Walkthrough accessibility lansia', desc: 'Desain ramah mobilitas keluarga multigenerasi.' },
+      { num: '91', title: 'Pilihan November mulai Rp650 juta', desc: 'Titik awal konkret memiliki rumah pertama yang bernilai tinggi.' }
     ]
   }
 };
@@ -1667,49 +1686,58 @@ const PERSONA_HOOKS_CONFIG = {
     pintuMasuk: 'Reels/TikTok "cicilan vs kontrak", WA Status',
     jalurFavorit: ['Kuis', 'Hitung', 'Rumah (Gold)', 'Bersama (kolam, mini golf)'],
     ruangDibukaLebihDulu: 'Hitung → Rumah Gold',
-    momenAha: 'Cicilan Nagoya B.03 dibandingkan biaya kontrak',
-    keberatanUtama: 'DP & KPR ditolak → simulasi DP, pra-cek KPR online, bank partner',
-    kartuAwal: ['#21', '#22', '#28', '#38', '#46', '#91', '#93'],
+    momenAha: 'Cicilan Nagoya B.02–B.04 dibandingkan biaya kontrak',
+    keberatanUtama: 'DP & biaya transaksi, cicilan vs daycare/utang lain → simulasi bank, total cash-to-close, visit & daftar biaya transparan',
+    channelCta: 'Meta/Instagram, WhatsApp CRM, open house keluarga; CTA "Cek simulasi dan lihat denah"',
     targetCluster: 'nagoya',
     targetUnitId: 'B.03',
+    room2OptionTitle: 'Mulai mencicil rumah sendiri, sebelum si kecil masuk SD.',
+    room2OptionDesc: 'Kebutuhan ruang bertambah untuk 1–2 anak, lingkungan aman dekat fasilitas kota. Entry Nagoya B.02–B.04 atau Tokyo B.03.',
+    kartuAwal: ['#21', '#22', '#28', '#38', '#46', '#91', '#93'],
     action: () => {
       selectPackageTier('gold');
     }
   },
   usaha: {
     code: 'P2',
-    name: 'Pengusaha Lokal',
+    name: 'Pemilik UMKM / Pelaku Usaha Lokal',
     param: 'usaha',
-    aliases: ['p2', 'usaha', 'bisnis', 'business'],
+    aliases: ['p2', 'usaha', 'bisnis', 'business', 'umkm'],
     heroTitle: 'Koridor Sudirman, dua garasi dalam, big lot hingga 125 m².',
     hookFirst: 'Koridor Jenderal Sudirman. Dua garasi dalam. Big lot sampai 125 m².',
     pintuMasuk: 'Facebook, Google "rumah Jl. Sudirman Sukoharjo", referral',
     jalurFavorit: ['Peta', 'Rumah (Diamond, big lot)', 'Di balik dinding', 'Hitung cash'],
     ruangDibukaLebihDulu: 'Peta → Rumah Diamond',
-    momenAha: 'Selisih cash keras vs tempo + spesifikasi teknis',
-    keberatanUtama: 'Kredibilitas → legal vault, rekening PT, progres bertanggal',
-    kartuAwal: ['#12', '#16', '#17', '#30', '#41', '#73', '#74', '#75', '#96'],
+    momenAha: 'Selisih cash keras vs tempo 24 bln + spesifikasi teknis',
+    keberatanUtama: 'Pembuktian penghasilan usaha untuk KPR; likuiditas cash tempo; intensitas jalan/traffic → jalur dokumen usaha & konsultasi bank',
+    channelCta: 'Asosiasi usaha, referral broker lokal, event komunitas; CTA "Pilih opsi bayar dan rincian biaya"',
     targetCluster: 'osaka',
-    targetUnitId: 'A.09',
+    targetUnitId: 'A.1',
+    room2OptionTitle: 'Koridor Sudirman, dua garasi dalam, big lot hingga 125 m².',
+    room2OptionDesc: 'Lokasi pusat, ruang kerja dari rumah, garasi dan fleksibilitas cash tempo. Osaka koridor utama, Gold/Diamond sesuai keluarga.',
+    kartuAwal: ['#12', '#16', '#17', '#30', '#41', '#73', '#74', '#75', '#96'],
     action: () => {
       selectPackageTier('diamond');
     }
   },
   profesional: {
     code: 'P3',
-    name: 'Nakes & Akademisi',
+    name: 'Profesional, Pegawai Publik, Guru/Dosen & Nakes',
     param: 'profesional',
-    aliases: ['p3', 'profesional', 'nakes', 'dokter', 'akademisi'],
+    aliases: ['p3', 'profesional', 'nakes', 'dokter', 'akademisi', 'guru', 'dosen', 'pegawai'],
     heroTitle: 'Dekat tempat kerja, pulang malam tetap tenang.',
     hookFirst: 'Pulang shift malam tetap tenang. One-gate RFID, CCTV 4K, satpam 24 jam.',
-    pintuMasuk: 'Instagram, LinkedIn, QR presentasi di RS/kampus',
+    pintuMasuk: 'Instagram, LinkedIn, QR presentasi di RS/kampus/Pemkab',
     jalurFavorit: ['Peta (waktu tempuh ke RSUD/Univet)', 'Keamanan', 'Rumah (kamar kerja)'],
     ruangDibukaLebihDulu: 'Peta → Keamanan',
-    momenAha: 'Waktu tempuh 5–10 menit ke tempat kerja',
-    keberatanUtama: 'Waktu survei → video call tour & kunjungan malam/akhir pekan',
-    kartuAwal: ['#23', '#43', '#55', '#56', '#57', '#58', '#61', '#64', '#70'],
+    momenAha: 'Waktu tempuh 5–10 menit ke sekolah, RS, Pemkab, kampus & koridor Sudirman',
+    keberatanUtama: 'Kredibilitas legalitas/struktur, akses parkir, waktu ke tempat kerja → legal & technical clinic, kunjungan jam kerja/pulang',
+    channelCta: 'Partnership employer/komunitas profesi; payroll/relasi bank, seminar KPR; CTA "Pre-check KPR tanpa komitmen"',
     targetCluster: 'nagoya',
     targetUnitId: 'B.04',
+    room2OptionTitle: 'Dekat tempat kerja, pulang malam tetap tenang.',
+    room2OptionDesc: 'Dekat sekolah, RSUD, Pemkab, kampus & koridor Sudirman. Gold / Osaka / Nagoya. One-gate RFID 4K.',
+    kartuAwal: ['#23', '#43', '#55', '#56', '#57', '#58', '#61', '#64', '#70'],
     action: () => {
       switchLandingTab('SitePlan');
       setTimeout(() => {
@@ -1720,59 +1748,68 @@ const PERSONA_HOOKS_CONFIG = {
   },
   perantau: {
     code: 'P4',
-    name: 'Perantau / Pekerja Migran',
+    name: 'Pembeli Regional Diaspora / Perantau',
     param: 'perantau',
-    aliases: ['p4', 'perantau', 'migran'],
+    aliases: ['p4', 'perantau', 'migran', 'diaspora'],
     heroTitle: 'Rumah di kampung halaman, bisa dilihat dari mana saja.',
     hookFirst: 'Lihat rumah di kampung halaman dari mana saja, hari ini juga.',
     pintuMasuk: 'Iklan Meta/TikTok luar kota & luar negeri, YouTube tour',
     jalurFavorit: ['Mode Perantau', 'tur 360°', 'Legal', 'Video call'],
     ruangDibukaLebihDulu: 'Mode Perantau → 360°',
-    momenAha: 'Video call langsung dari lokasi + update progres bulanan',
-    keberatanUtama: 'Takut penipuan → rekening resmi PT, verifikasi, kuasa keluarga',
-    kartuAwal: ['#34', '#55', '#56', '#57', '#58', '#59', '#60', '#65', '#70', '#95', '#96', '#99'],
+    momenAha: 'Video call langsung dari lokasi + update progres bulanan + rekening resmi PT',
+    keberatanUtama: 'Kepercayaan, akses dokumen & pengawasan pembangunan jarak jauh → video site update, notaris/PPAT, rekening PT, due diligence checklist',
+    channelCta: 'Search/retargeting, komunitas alumni/keluarga, video visit; CTA "Walk-through online dan legal checklist"',
     targetCluster: 'tokyo',
     targetUnitId: 'B.03',
+    room2OptionTitle: 'Rumah di kampung halaman, bisa dilihat dari mana saja.',
+    room2OptionDesc: 'Ingin rumah dekat layanan keluarga dan kota; pembelian jarak jauh transparan dengan notaris & rekening resmi perusahaan.',
+    kartuAwal: ['#34', '#55', '#56', '#57', '#58', '#59', '#60', '#65', '#70', '#95', '#96', '#99'],
     action: () => {
       reopenStoryTour();
     }
   },
   upgrade: {
     code: 'P5',
-    name: 'Upgrader & Pra-Pensiun',
+    name: 'Keluarga Mapan / Upgrader',
     param: 'upgrade',
-    aliases: ['p5', 'upgrade', 'pensiun', 'upgrader'],
+    aliases: ['p5', 'upgrade', 'pensiun', 'upgrader', 'mapan'],
     heroTitle: 'Lebih ringan dirawat, lebih banyak waktu untuk keluarga.',
     hookFirst: 'Rumah yang lebih ringan dirawat, dengan kolam dan gym di lingkungan sendiri.',
-    pintuMasuk: 'Facebook, referral, QR di CFD/Gelora Merdeka',
+    pintuMasuk: 'Facebook, referral, database homeowner, open house premium',
     jalurFavorit: ['Bersama', 'Keamanan', 'Rumah', 'Layanan jual rumah lama'],
     ruangDibukaLebihDulu: 'Bersama → Layanan',
-    momenAha: 'Concierge, teknis on-call, dekat Gelora Merdeka',
-    keberatanUtama: 'Tangga 2 lantai & rumah lama → info denah, bantuan agen mitra',
+    momenAha: 'Concierge, teknisi on-call, dekat Gelora Merdeka, unit LB 95–110 m²',
+    keberatanUtama: 'Perlu rumah lama dijual, pindahan, furnitur, operasional clubhouse → jadwal pindah & demo fasilitas status aktual',
+    channelCta: 'Referral, database homeowner, open house premium; CTA "Bandingkan Gold vs Diamond"',
+    targetCluster: 'osaka',
+    targetUnitId: 'A.8',
+    room2OptionTitle: 'Lebih ringan dirawat, lebih banyak waktu untuk keluarga.',
+    room2OptionDesc: 'Rumah lama kurang ruang. Butuh 4 kamar, 3 KM, garasi leluasa; Diamond unit LB 95–110 m².',
     kartuAwal: ['#03', '#37', '#38', '#39', '#57', '#70', '#71', '#97'],
-    targetCluster: 'nagoya',
-    targetUnitId: 'A.05',
     action: () => {
       switchLandingTab('Fasilitas');
     }
   },
   hadiah: {
     code: 'P6',
-    name: 'Orang Tua untuk Anak',
+    name: 'Hadiah Orang Tua untuk Anak / Multigenerasi',
     param: 'hadiah',
-    aliases: ['p6', 'hadiah', 'anak', 'gift'],
+    aliases: ['p6', 'hadiah', 'anak', 'gift', 'orangtua'],
     heroTitle: 'Rumah pertama untuk putra-putri Anda.',
     hookFirst: 'Hadiah rumah pertama untuk putra-putri, dekat pusat kota.',
-    pintuMasuk: 'WA, Facebook, jaringan bank prioritas',
+    pintuMasuk: 'WA, Facebook, jaringan bank prioritas, konsultasi tatap muka',
     jalurFavorit: ['Rumah (entry 63/75)', 'Smart living', 'Hitung cash'],
     ruangDibukaLebihDulu: 'Rumah entry → Hitung cash',
-    momenAha: 'Unit Rp650 juta dengan clubhouse tanpa membership terpisah',
-    keberatanUtama: 'Atas nama siapa → FAQ legal; tanpa janji imbal hasil',
-    kartuAwal: ['#10', '#14', '#45', '#64', '#65', '#66', '#67', '#68', '#69', '#91', '#98'],
+    momenAha: 'Unit Rp650 juta dengan clubhouse tanpa membership terpisah, SHM atas nama anak',
+    keberatanUtama: 'Atas nama siapa & aksesibilitas lansia → FAQ legal, SHM langsung anak, walkthrough accessibility',
+    channelCta: 'Komunitas keluarga, referral, konsultasi tatap muka; CTA "Pilih unit pertama putra-putri"',
     targetCluster: 'nagoya',
-    targetUnitId: 'B.06',
+    targetUnitId: 'B.02',
+    room2OptionTitle: 'Rumah pertama untuk putra-putri Anda.',
+    room2OptionDesc: 'Hadiah masa depan mandiri anak atau hunian multigenerasi ramah orang tua. Nagoya B.02–B.04 atau Diamond unit besar.',
+    kartuAwal: ['#10', '#14', '#45', '#64', '#65', '#66', '#67', '#68', '#69', '#91', '#98'],
     action: () => {
-      openUnitDetail('nagoya', 'B.06');
+      openUnitDetail('nagoya', 'B.02');
     }
   }
 };
@@ -1851,6 +1888,59 @@ function resetToDefaultBeranda() {
 
   // Reset Surat Cinta initial cards
   window.currentPersonaInitialCards = null;
+
+  // Reset Ruang 2 Cermin headline and options to default
+  resetRoom2ToDefault();
+}
+
+function updateRoom2ForPersona(cfg) {
+  if (!cfg) return;
+  const titleEl = document.getElementById('room2Title');
+  if (titleEl && cfg.heroTitle) {
+    titleEl.innerHTML = `<span style="display:block; font-size: 0.78em; color: #dfb96d; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">${cfg.name}</span>“${cfg.heroTitle}”`;
+  }
+
+  // Highlight or prioritize the best matching option
+  const optTitle1 = document.getElementById('quizOptTitle01');
+  const optDesc1 = document.getElementById('quizOptDesc01');
+  if (optTitle1 && optDesc1 && cfg.room2OptionTitle) {
+    // If persona has tailored option text, update option 1 or matching cluster
+    if (cfg.targetCluster === 'nagoya') {
+      optTitle1.textContent = cfg.room2OptionTitle;
+      optDesc1.innerHTML = `${cfg.room2OptionDesc} Jodoh Anda ada di <strong>${cfg.targetUnitId ? ('Nagoya ' + cfg.targetUnitId) : 'Nagoya Gold'}</strong>.`;
+    } else if (cfg.targetCluster === 'tokyo') {
+      const optTitle2 = document.getElementById('quizOptTitle02');
+      const optDesc2 = document.getElementById('quizOptDesc02');
+      if (optTitle2) optTitle2.textContent = cfg.room2OptionTitle;
+      if (optDesc2) optDesc2.innerHTML = `${cfg.room2OptionDesc} Jodoh Anda ada di <strong>${cfg.targetUnitId ? ('Tokyo ' + cfg.targetUnitId) : 'Tokyo B.03'}</strong>.`;
+    } else if (cfg.targetCluster === 'osaka') {
+      const optTitle3 = document.getElementById('quizOptTitle03');
+      const optDesc3 = document.getElementById('quizOptDesc03');
+      if (optTitle3) optTitle3.textContent = cfg.room2OptionTitle;
+      if (optDesc3) optDesc3.innerHTML = `${cfg.room2OptionDesc} Jodoh Anda ada di <strong>${cfg.targetUnitId ? ('Osaka ' + cfg.targetUnitId) : 'Osaka Diamond'}</strong>.`;
+    }
+  }
+}
+
+function resetRoom2ToDefault() {
+  const titleEl = document.getElementById('room2Title');
+  if (titleEl) {
+    titleEl.textContent = 'Pagi seperti apa yang ingin Anda bangun?';
+  }
+  const optTitle1 = document.getElementById('quizOptTitle01');
+  const optDesc1 = document.getElementById('quizOptDesc01');
+  if (optTitle1) optTitle1.textContent = 'Pagi tenang selangkah ke taman & clubhouse';
+  if (optDesc1) optDesc1.innerHTML = 'Jodoh Anda ada di <strong>Nagoya B.02–B.04 (LB 75 m²)</strong> mulai <strong>Rp 650 jt</strong> — 3 kamar hangat, garasi dalam, dan akses kolam renang tanpa batas.';
+
+  const optTitle2 = document.getElementById('quizOptTitle02');
+  const optDesc2 = document.getElementById('quizOptDesc02');
+  if (optTitle2) optTitle2.textContent = 'Ritme keluarga hangat di jantung kota';
+  if (optDesc2) optDesc2.innerHTML = 'Jodoh Anda ada di <strong>Tokyo B.03 (LB 80 m²)</strong> <strong>Rp 775 jt</strong> — ruang tumbuh 2 lantai bergaya Japandi di koridor Jl. Jendral Sudirman.';
+
+  const optTitle3 = document.getElementById('quizOptTitle03');
+  const optDesc3 = document.getElementById('quizOptDesc03');
+  if (optTitle3) optTitle3.textContent = 'Ruang lapang untuk berkarya & pulang';
+  if (optDesc3) optDesc3.innerHTML = 'Jodoh Anda ada di <strong>Osaka A.09 (LB 110 m²)</strong> <strong>Rp 1,15 M</strong> — 4 kamar tidur, 2 garasi dalam, kemewahan yang tenang untuk keluarga besar.';
 }
 
 function switchPersonaUrl(key) {
@@ -1946,10 +2036,11 @@ function applyPersonaHook(keyInput, autoScroll = false) {
   const btnText = document.getElementById('btnLaunchJourneyText');
   if (btnText) btnText.textContent = `Jelajahi Jalur Favorit: ${cfg.ruangDibukaLebihDulu} →`;
 
-  // 4. Synchronize with Ruang Cermin Persona profile
+  // 4. Synchronize with Ruang Cermin Persona profile & customize Room 2 headline
   if (typeof selectPersonaProfile === 'function') {
     selectPersonaProfile(cfg.code);
   }
+  updateRoom2ForPersona(cfg);
 
   // 5. Highlight / filter initial cards in Surat Cinta
   applySuratInitialCards(cfg.kartuAwal);
