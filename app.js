@@ -3612,7 +3612,7 @@ function openUnitDetail(clusterKey, unitId) {
 
   // Ensure landingPageView is visible and appMain is hidden
   const landingPage = document.getElementById('landingPageView');
-  if (landingPage) landingPage.style.display = 'block';
+  if (landingPage) landingPage.style.display = 'flex';
   const mainTour = document.getElementById('appMain');
   if (mainTour) mainTour.style.display = 'none';
 
@@ -5164,6 +5164,7 @@ let currentSearchRadius = 5000;
 let activeClusterFocus = 'all';
 let mapCircleLayers = [];
 let modalCircleLayers = [];
+let parkFacilityMarkersList = [];
 
 function getCategoryIconSvg(iconType) {
   switch (iconType) {
@@ -5281,11 +5282,18 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     iconAnchor: [45, 13]
   });
 
+  if (!isModal && !isBeranda) {
+    parkFacilityMarkersList = [];
+  }
+
   MAP_FACILITIES.forEach((f) => {
     const marker = L.marker(f.latLng, { icon: facilityIcon(f) }).addTo(map);
     marker.on('click', () => {
       openFacilityDetail(f.id, null, isBeranda);
     });
+    if (!isModal && !isBeranda) {
+      parkFacilityMarkersList.push({ marker, data: f });
+    }
   });
 
   MAP_EXTRA_SPOTS.forEach((s) => {
@@ -5293,6 +5301,9 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     marker.on('click', () => {
       openFacilityDetail(s.id, null, isBeranda);
     });
+    if (!isModal && !isBeranda) {
+      parkFacilityMarkersList.push({ marker, data: s });
+    }
   });
 
   map.on('click', (e) => {
@@ -5305,6 +5316,70 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
   });
 
   return map;
+}
+
+function handleMapRadiusFilter(radiusVal) {
+  if (!parkMap) return;
+  const radSelect = document.getElementById('mapRadiusSelect');
+  if (radSelect && radSelect.value !== radiusVal) radSelect.value = radiusVal;
+
+  if (radiusVal === 'all') {
+    parkMap.flyTo(SUKOHARJO_CENTER, 13.8, { animate: true, duration: 0.6 });
+    if (mapCircleLayers && mapCircleLayers.length > 0) {
+      mapCircleLayers.forEach(c => {
+        if (!parkMap.hasLayer(c)) parkMap.addLayer(c);
+      });
+      mapCircleLayers[0].setRadius(4500);
+      mapCircleLayers[1].setRadius(2500);
+      mapCircleLayers[2].setRadius(1000);
+    }
+  } else {
+    const radM = parseInt(radiusVal, 10);
+    const zoomMap = { 1000: 15.2, 2500: 14.3, 4500: 13.2, 10000: 12 };
+    parkMap.flyTo(SUKOHARJO_CENTER, zoomMap[radM] || 14, { animate: true, duration: 0.6 });
+    
+    if (mapCircleLayers && mapCircleLayers.length > 0) {
+      // Highlight focused circle
+      if (radM <= 1000) {
+        mapCircleLayers[2].setRadius(1000);
+        if (!parkMap.hasLayer(mapCircleLayers[2])) parkMap.addLayer(mapCircleLayers[2]);
+      } else if (radM <= 2500) {
+        mapCircleLayers[1].setRadius(2500);
+        if (!parkMap.hasLayer(mapCircleLayers[1])) parkMap.addLayer(mapCircleLayers[1]);
+      } else {
+        mapCircleLayers[0].setRadius(radM);
+        if (!parkMap.hasLayer(mapCircleLayers[0])) parkMap.addLayer(mapCircleLayers[0]);
+      }
+    }
+  }
+}
+
+function handleMapFacilityFilter(catVal) {
+  if (!parkMap || !parkFacilityMarkersList) return;
+  const facSelect = document.getElementById('mapFacilitySelect');
+  if (facSelect && facSelect.value !== catVal) facSelect.value = catVal;
+
+  let firstMatch = null;
+  parkFacilityMarkersList.forEach(item => {
+    const match = (catVal === 'all' || item.data.category === catVal);
+    if (match) {
+      if (!parkMap.hasLayer(item.marker)) {
+        parkMap.addLayer(item.marker);
+      }
+      if (!firstMatch) firstMatch = item;
+    } else {
+      if (parkMap.hasLayer(item.marker)) {
+        parkMap.removeLayer(item.marker);
+      }
+    }
+  });
+
+  if (firstMatch && catVal !== 'all') {
+    parkMap.flyTo(firstMatch.data.latLng, 14.8, { animate: true, duration: 0.6 });
+    setTimeout(() => {
+      openFacilityDetail(firstMatch.data.id, null, false);
+    }, 650);
+  }
 }
 
 function setSearchRadius(radiusMeters, btnEl) {

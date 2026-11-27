@@ -1664,20 +1664,85 @@ body {
 .map-visual-card {
   position: relative;
   width: 100%;
-  height: 290px;
-  min-height: 290px;
+  height: 330px;
+  min-height: 330px;
   flex-shrink: 0;
   border-radius: 20px;
   overflow: hidden;
   background: #eef2eb;
   border: 1px solid rgba(46, 125, 50, 0.2);
   box-shadow: 0 10px 28px rgba(29, 43, 35, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Luxury Map Filter Dropdown Bar (Radius & Fasilitas) */
+.map-filter-dropdown-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #091712;
+  border-bottom: 1px solid rgba(223, 185, 109, 0.25);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  position: relative;
+  z-index: 500;
+  flex-shrink: 0;
+}
+
+.map-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+}
+
+.map-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #dfb96d;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.map-filter-select {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(223, 185, 109, 0.35);
+  color: #f7ecd6;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+  min-height: 30px;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.map-filter-select:focus,
+.map-filter-select:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #dfb96d;
+  color: #ffffff;
+}
+
+.map-filter-select option {
+  background: #0d1e18;
+  color: #f7ecd6;
 }
 
 .park-leaflet-map,
 .modal-leaflet-map {
   width: 100%;
   height: 100%;
+  flex: 1;
   z-index: 1;
 }
 
@@ -5329,6 +5394,10 @@ body {
   color: #1c2820;
   overflow: hidden;
   animation: fadeIn 0.6s ease forwards;
+}
+
+.landing-page-view[style*="display: none"] {
+  display: none !important;
 }
 
 .landing-navbar {

@@ -5975,3 +5975,28 @@
   - **Visual Verification**:
     - Verified on 375x667 mobile viewport and desktop viewport across Rooms 1 through 7 with Chrome DevTools MCP. Captured visual snapshot confirming crisp luxury brand lockup and right-aligned controls.
 - **Status**: Completed & Verified locally.
+
+
+---
+
+### [2026-11-27] Progress #235: Resolve Button Workflow & Fix Unit Detail Scroll Lock & Room 3 Filter Dropdowns
+- **Context & Objectives**:
+  - Address user report:
+    1. Tombol `btnSaveSiteplan` & `btnSaveCustom` di Ruang 4 (Ruang Rumah) terasa error atau tidak membuka alur.
+    2. Halaman Ruang 3 (Ruang Peta) memerlukan filter dropdown untuk opsi Radius dan Fasilitas yang ditampilkan langsung pada peta Leaflet.
+    3. Halaman Detail Unit dan transisi ke halaman lain mengalami scroll lock (tidak bisa di-scroll).
+- **Key Changes Implemented**:
+  - **Scroll Lock Resolution (`app.js` & `styles.css`)**:
+    - Fixed root cause of scroll lock: `openUnitDetail` was setting `landingPage.style.display = 'block'`. In block mode, flex child `.landing-content-scroll` could not calculate its viewport height (`flex: 1` had no flex context), expanding to 7790px and freezing scroll events.
+    - Updated `openUnitDetail` to set `landingPage.style.display = 'flex'`.
+    - Added CSS enforcement: `.landing-page-view { display: flex; }` and `.landing-page-view[style*="display: none"] { display: none !important; }` so scrolling is fully restored across Unit Detail and all landing tabs.
+  - **Room 3 Interactive Map Filters (`index.html`, `styles.css`, `app.js`)**:
+    - Added luxury `.map-filter-dropdown-bar` containing two dropdowns:
+      - **Radius Dropdown (`#mapRadiusSelect`)**: Pilihan Semua Radius (Circle 1–3), Circle 1 (≤ 1.0 km), Circle 2 (≤ 2.5 km), Circle 3 (≤ 4.5 km), Jangkauan Luas (10 km).
+      - **Fasilitas Dropdown (`#mapFacilitySelect`)**: Filter kategori interaktif (Kesehatan, Pendidikan, Pemerintahan, Transportasi, Perbelanjaan, Olahraga & Rekreasi, Akses Utama).
+    - Integrated handlers `handleMapRadiusFilter` and `handleMapFacilityFilter` which dynamically update Leaflet circle radius, filter markers on the map, fly to the target, and display location details.
+  - **Room 4 Action Flow Validation**:
+    - Verified `saveSiteplanChoice()` and `saveRoomCustomization()` functions. Confirmed state tracking (`hasSelectedSiteplanLot` & `hasSavedRoomCustomization`), success toast feedback, and auto-unlocking of `#btnNextToRoom5`.
+- **Verification**:
+  - Tested in Chrome DevTools MCP: dropdown filtering operates smoothly, Room 4 buttons confirm choices with visual banners and unlock subsequent steps, and Unit Detail scrolls properly with zero regression.
+- **Status**: Completed & Verified locally.
