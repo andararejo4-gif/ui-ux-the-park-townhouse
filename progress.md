@@ -6024,3 +6024,18 @@
   - **Unit Detail Navbar & Back Button Verification (styles.css)**:
     - Styled .btn-detail-nav-back with high-contrast #f7ecd6 text, gold arrow stroke, rgba(255, 255, 255, 0.15) backdrop, 44x44px touch target, and flush connection to the hero image frame.
 - **Status**: Completed, Verified via Chrome DevTools MCP & Committed via RTK.
+---
+
+### [2026-11-27] Progress #125: Map Filter Dropdown Bar Under Map & Enlarged Map Visual Canvas
+- **Context & Objective**:
+  1. Ensure the map filter dropdown bar (#mapFilterDropdownBar with Radius and Fasilitas dropdown selects) is cleanly docked directly underneath the map canvas without floating overlays or layout breaking.
+  2. Enlarge the Leaflet map frame (#mapVisualCard, #berandaMapVisualCard, #parkLeafletMap, #berandaLeafletMap) across both Ruang Peta (Room 3) and Beranda for panoramic visibility.
+- **Key Changes Implemented**:
+  - **HTML Tag Nesting Repair (index.html)**:
+    - Fixed missing closing </div> tags on #mapFilterDropdownBar and #berandaMapFilterDropdownBar right after #mapFacilitySelect and #berandaMapFacilitySelect.
+    - Prevented child elements (map-scroll-hint-pill and location detail cards) from being swallowed into the dropdown bar container.
+  - **Enlarged Map Frame & Under-Map Docking (styles.css)**:
+    - Expanded .map-visual-card, #mapVisualCard, and #berandaMapVisualCard height from 363px/420px to clamp(520px, 68dvh, 740px) !important.
+    - Set #parkLeafletMap and #berandaLeafletMap to min-height: clamp(440px, 58dvh, 660px) !important; height: 100% !important; flex: 1 1 auto !important.
+    - Positioned .map-filter-dropdown-bar, #mapFilterDropdownBar, and #berandaMapFilterDropdownBar directly at the bottom with flex-shrink: 0, border-radius: 0 0 20px 20px, border-top: 1.5px solid rgba(223, 185, 109, 0.35), and 0px vertical gap with map canvas.
+- **Status**: Completed, Verified via Chrome DevTools MCP & Auto-Committed via RTK.
