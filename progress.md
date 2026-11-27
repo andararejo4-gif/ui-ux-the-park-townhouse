@@ -6137,3 +6137,39 @@
   - **Hospitality Services Grid (`index.html`)**:
     - Removed injected `.is-clickable` wrapper, `onclick="switchLandingTab('Unit')"`, and `<span class="hosp-cta-link">Pilih Unit →</span>` from `.hosp-service-card` elements, restoring the original informative layout.
 - **Status**: Completed, Verified via Chrome DevTools MCP & Committed via RTK.
+
+---
+
+### [2026-11-27] Progress #130: Dedicated Persona Campaign Landing Pages with Harmonized Luxury Palette, `?mudapro` Ad Hook Routing, and Pristine 7-Ruang Tour Restoration
+- **Context & Objective**:
+  1. Halaman Dedicated Persona (`#panelPersona` / `renderPersonaDedicatedPage`):
+     - Support dedicated hook query param for young professional family: `?mudapro` (and `?p=mudapro`), alongside `?usaha`, `?profesional`, `?perantau`, `?upgrade`, `?hadiah`.
+     - Harmonize theme and color palette with the application's signature Japandi luxury aesthetic: deep forest green (`#091712`, `#11332a`), rich gold accents (`#dfb96d`), and warm cream ivory (`#f7ecd6`, `#fbf9f5`).
+     - Deliver 6 distinct persona campaign landing pages designed for social media ad targeting with custom hooks, curated value propositions, and dedicated unit recommendations.
+  2. Restore "7 Ruang" Tour (Room 00–07) to Pristine Initial State:
+     - Remove dynamic headline and option rewrites on Ruang Cermin (Room 02).
+     - Restore original question *"Pagi seperti apa yang ingin Anda bangun?"* and original options without persona overrides.
+- **Key Changes Implemented**:
+  - **Persona Hook URL Detection & Direct Routing (`app.js`)**:
+    - Updated `detectPersonaFromUrl()` and `PERSONA_HOOKS_CONFIG` to map `mudapro` as the canonical key for P1 (aliases: `mudapro`, `keluarga`, `p1`, `family`).
+    - Configured automatic routing: visiting `/?mudapro`, `/?usaha`, `/?profesional`, `/?perantau`, `/?upgrade`, `/?hadiah` (or `?p=...`) triggers `openPersonaDedicatedPage(key)` directly on page load.
+    - Clean visits (`http://localhost:8085/`) route strictly to the pristine Beranda with 7 Ruang untouched.
+  - **6 Dedicated Social Media Campaign Pages (`app.js`)**:
+    - **P1 · Keluarga Muda Profesional (`?mudapro`)**: Hero *"Mulai mencicil rumah sendiri, sebelum si kecil masuk SD."*, Nagoya B.03 Gold (LB 75/LT 88) mulai Rp 4,8 Jt/bln, pra-cek KPR online 6 bank rekanan, Surat Cinta points #21, #22, #28, #38, #46, #91, #93.
+    - **P2 · Pengusaha Lokal & Pebisnis (`?usaha`)**: Hero *"Koridor Sudirman, dua garasi dalam, big lot hingga 125 m²."*, Tokyo A.01 Diamond Big Lot (125 m²), diskon cash keras s.d Rp 80 Jt, tempo developer 24 bulan flat, Surat Cinta points #12, #16, #17, #30, #41, #73–75, #96.
+    - **P3 · Nakes & Profesional Akademisi (`?profesional`)**: Hero *"Dekat tempat kerja, pulang malam tetap tenang."*, Nagoya B.04 Worksuite, 5–10 menit ke RSUD Ir. Soekarno / Univet, one-gate RFID 4K, video call tour 20 menit, Surat Cinta points #23, #43, #55–58, #61, #64, #70.
+    - **P4 · Perantau & Pekerja Migran (`?perantau`)**: Hero *"Rumah di kampung halaman, bisa dilihat dari mana saja."*, Nagoya B.05 Gold Perantau, tur 360°, rekening escrow resmi Bank Mandiri, Surat Cinta points #34, #55–60, #65, #70, #95, #96, #99.
+    - **P5 · Upgrader & Pra-Pensiun (`?upgrade`)**: Hero *"Lebih ringan dirawat, lebih banyak waktu untuk keluarga."*, Osaka C.02 Elderly Friendly (kamar tidur utama lantai 1 zero-step), fasilitas kolam & gym, jaringan titip jual rumah lama, Surat Cinta points #03, #37–39, #57, #70, #71, #97.
+    - **P6 · Hadiah untuk Anak (`?hadiah`)**: Hero *"Rumah pertama untuk putra-putri Anda, hadiah masa depan tak ternilai."*, Nagoya B.06 Tipe 60/72 Rp 650 Juta, sertifikat SHM langsung atas nama anak, clubhouse free membership, Surat Cinta points #10, #14, #45, #64–69, #91, #98.
+  - **Bespoke Luxury UI/UX Styling (`styles.css`, `index.html`)**:
+    - **Sticky Subpage Header**: Dedicated `.persona-subpage-header` with 52px height, deep forest green background (`#091712`), gold border `rgba(223, 185, 109, 0.28)`, gold-bordered back pill `.btn-persona-nav-back` (44px min tap target), centered serif title, and gold role badge.
+    - **Hero Card**: Luxury dark forest green gradient (`linear-gradient(145deg, #0d2720, #11332a)`), gold pill tag, dark glass quote container with gold left border and italic serif quote.
+    - **Metrics Bar**: 3-column Japandi card with uppercase labels and bold forest green stats.
+    - **Jalur Favorit Track**: Numbered dark green + gold circular nodes with interactive hover animation.
+    - **Value Pillars**: Momen "AHA" with warm gold badge and Keberatan Utama with security shield badge.
+    - **Featured Recommended Unit**: Photography viewport with floating glass price tag, specifications row, and dual CTAs ("Lihat Detail & Denah Unit Ini" and "Kustomisasi Ruangan").
+    - **Curated Surat Cinta Cards**: Correctly bound `p.head` title, excerpt, and one-click jump to Surat Cinta.
+    - **Persona Switcher & CTA Footer**: Quick pill switcher highlighting active persona in gold, WhatsApp consultation CTA, and Site Plan shortcut with proper bottom nav clearance.
+  - **Clean 7-Ruang Restoration (`index.html`)**:
+    - Reverted Room 02 (Ruang Cermin) back to default questions and options without any persona override logic.
+- **Status**: Completed, Verified via Chrome DevTools MCP & Committed via RTK.

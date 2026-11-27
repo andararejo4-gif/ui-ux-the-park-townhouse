@@ -23695,195 +23695,404 @@ body,
 
 /* ==========================================================================
    DEDICATED PERSONA EXPERIENCE STYLES (Blueprint Bab 3 & 3.1)
+   Harmonized with Signature Forest Green & Gold Luxury Palette
    ========================================================================== */
+#panelPersona {
+  background: #f7f4ed !important;
+  min-height: 100vh;
+}
+
 .persona-page-container {
   width: 100%;
-  max-width: 540px;
+  max-width: 580px;
   margin: 0 auto;
-  padding-bottom: 40px;
+  padding: 0 14px calc(var(--bottom-bar-height, 64px) + env(safe-area-inset-bottom, 16px) + 36px);
+  box-sizing: border-box;
+}
+
+/* Sticky Subpage Navbar Header */
+.persona-subpage-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 99999 !important;
+  background: #091712 !important;
+  border-bottom: 1px solid rgba(223, 185, 109, 0.28) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important;
+  color: #f7ecd6 !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 16px !important;
+  margin-left: -14px !important;
+  margin-right: -14px !important;
+  width: calc(100% + 28px) !important;
+  box-sizing: border-box !important;
+}
+
+.persona-subpage-header .btn-persona-nav-back,
+.persona-subpage-header .btn-mitra-nav-back {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(223, 185, 109, 0.45) !important;
+  color: #f7ecd6 !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+  min-height: 44px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  transition: all 0.2s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.persona-subpage-header .btn-persona-nav-back:hover,
+.persona-subpage-header .btn-mitra-nav-back:hover {
+  background: rgba(223, 185, 109, 0.22) !important;
+  border-color: #dfb96d !important;
+  color: #ffffff !important;
+}
+
+.persona-subpage-header .persona-nav-title,
+.persona-subpage-header .fasilitas-nav-title {
+  color: #f7ecd6 !important;
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+  line-height: 1.2 !important;
+  padding: 0 6px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.persona-subpage-header .persona-nav-badge,
+.persona-subpage-header .reg-role-badge-header {
+  background: rgba(223, 185, 109, 0.16) !important;
+  border: 1px solid rgba(223, 185, 109, 0.45) !important;
+  color: #dfb96d !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  text-transform: uppercase !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  text-transform: uppercase !important;
 }
 
 .persona-page-body {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding-top: 10px;
+  padding-top: 14px;
 }
 
+/* 1. Hero Card */
 .persona-hero-card {
-  background: #ffffff;
-  border: 1px solid #dfd7c5;
-  border-radius: 14px;
-  padding: 16px;
-  box-shadow: 0 4px 16px rgba(17, 51, 42, 0.08);
+  background: linear-gradient(145deg, #0d2720 0%, #11332a 100%) !important;
+  border: 1px solid rgba(223, 185, 109, 0.35) !important;
+  border-radius: 16px !important;
+  padding: 20px 18px !important;
+  box-shadow: 0 8px 24px rgba(9, 23, 18, 0.22) !important;
+  color: #f7ecd6 !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.persona-hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
 .persona-eyebrow-pill {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #dfb96d;
-  background: #11332a;
-  padding: 3px 8px;
-  border-radius: 4px;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  color: #dfb96d !important;
+  background: rgba(223, 185, 109, 0.18) !important;
+  border: 1px solid rgba(223, 185, 109, 0.5) !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
   display: inline-block;
-  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.persona-pintu-tag {
+  font-size: 11px;
+  color: rgba(247, 236, 214, 0.88);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .persona-hero-heading {
-  font-family: var(--font-serif);
-  font-size: 19px;
-  font-weight: 700;
-  color: #16241c;
-  line-height: 1.3;
-  margin: 0 0 10px;
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 21px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  line-height: 1.35 !important;
+  margin: 4px 0 14px !important;
+  letter-spacing: -0.01em;
 }
 
 .persona-hero-quote-box {
-  background: #fbf9f5;
-  border-left: 3px solid #dfb96d;
-  padding: 10px 12px;
-  border-radius: 0 8px 8px 0;
-  margin-bottom: 12px;
-}
-
-.persona-hero-quote-text {
-  font-family: var(--font-serif);
-  font-size: 15px;
-  color: #11332a;
-  font-style: italic;
-  line-height: 1.45;
-  margin: 0;
-}
-
-.persona-source-badge {
-  font-size: 11px;
-  color: #607268;
+  background: rgba(0, 0, 0, 0.25) !important;
+  border-left: 3px solid #dfb96d !important;
+  border-radius: 0 10px 10px 0 !important;
+  padding: 12px 14px !important;
   display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.persona-flow-tracker {
-  background: #ffffff;
-  border: 1px solid #dfd7c5;
-  border-radius: 12px;
-  padding: 14px;
-}
-
-.persona-flow-title {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #11332a;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.persona-pillars-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 10px;
+  align-items: flex-start;
 }
 
-.persona-pillar-cell {
-  background: #fdfbf7;
-  border: 1px solid #ebd9c5;
-  border-radius: 10px;
-  padding: 12px;
+.persona-quote-icon {
+  color: #dfb96d !important;
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
-.persona-pillar-lbl {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #8c7247;
-  text-transform: uppercase;
-  margin-bottom: 4px;
+.persona-quote-text {
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 15px !important;
+  color: #f7ecd6 !important;
+  font-style: italic !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
 }
 
-.persona-pillar-val {
-  font-size: 12px;
-  line-height: 1.4;
-  color: #16241c;
-  font-weight: 600;
-}
-
-.persona-spotlight-card {
-  background: #ffffff;
-  border: 1px solid #dfd7c5;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 4px 16px rgba(17, 51, 42, 0.06);
-}
-
-.persona-spotlight-header {
-  margin-bottom: 12px;
-}
-
-.persona-spotlight-badge {
-  font-size: 10.5px;
-  font-weight: 800;
-  color: #1d5138;
-  background: rgba(46, 125, 50, 0.12);
-  padding: 3px 8px;
-  border-radius: 4px;
-  display: inline-block;
-  margin-bottom: 6px;
-}
-
-.persona-spotlight-title {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-weight: 700;
-  color: #16241c;
-  margin: 0 0 6px;
-  line-height: 1.3;
-}
-
-.persona-spotlight-desc {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #4a5c51;
-  margin: 0;
-}
-
+/* 2. Metrics Highlights Bar */
 .persona-metrics-bar {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin: 12px 0;
-  background: #fbf9f5;
-  border: 1px solid #dfd7c5;
-  border-radius: 8px;
-  padding: 10px;
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+  background: #ffffff !important;
+  border: 1px solid #ebd9c5 !important;
+  border-radius: 14px !important;
+  padding: 14px 10px !important;
+  box-shadow: 0 4px 14px rgba(17, 51, 42, 0.05) !important;
 }
 
 .persona-metric-item {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2px 4px;
+  border-right: 1px solid #ebd9c5;
 }
 
-.pmi-lbl {
-  font-size: 10px;
-  color: #7a6e5d;
+.persona-metric-item:last-child {
+  border-right: none;
+}
+
+.persona-metric-label {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  color: #7a6e5d !important;
+}
+
+.persona-metric-val {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  color: #11332a !important;
+  margin-top: 4px !important;
+  line-height: 1.25;
+}
+
+/* 3. Section Boxes */
+.persona-section-box,
+.persona-curated-section {
+  background: #ffffff !important;
+  border: 1px solid #ebd9c5 !important;
+  border-radius: 16px !important;
+  padding: 18px 16px !important;
+  box-shadow: 0 4px 16px rgba(17, 51, 42, 0.05) !important;
+}
+
+.persona-sec-header {
+  margin-bottom: 14px;
+}
+
+.persona-sec-title {
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #11332a !important;
+  margin: 0 0 4px !important;
+  line-height: 1.3 !important;
+}
+
+.persona-sec-sub {
+  font-size: 12px !important;
+  color: #607268 !important;
+  display: block;
+}
+
+/* Jalur Favorit Steps Navigation */
+.persona-steps-track {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.persona-step-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  background: #fbf9f5;
+  border: 1px solid #ebd9c5;
+  border-radius: 10px;
+  cursor: pointer;
+  min-height: 44px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.persona-step-node:hover {
+  background: #f4eee2;
+  border-color: #dfb96d;
+  transform: translateX(2px);
+}
+
+.persona-step-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #11332a;
+  color: #dfb96d;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.persona-step-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+}
+
+.persona-step-title {
+  font-size: 13.5px;
   font-weight: 700;
+  color: #16241c;
+}
+
+.persona-step-action {
+  font-size: 12px;
+  font-weight: 700;
+  color: #11332a;
+}
+
+/* 4. Value Pillars (Momen Aha & Jawaban Keberatan) */
+.persona-pillars-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+}
+
+@media (max-width: 480px) {
+  .persona-pillars-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.persona-pillar-card {
+  background: #ffffff !important;
+  border: 1px solid #ebd9c5 !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+  box-shadow: 0 4px 14px rgba(17, 51, 42, 0.04) !important;
+}
+
+.persona-pillar-badge {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 10px !important;
+  border-radius: 6px !important;
+  margin-bottom: 8px !important;
+}
+
+.aha-pillar .persona-pillar-badge {
+  background: rgba(223, 185, 109, 0.18) !important;
+  color: #8c7247 !important;
+  border: 1px solid rgba(223, 185, 109, 0.45) !important;
+}
+
+.objection-pillar .persona-pillar-badge {
+  background: rgba(17, 51, 42, 0.08) !important;
+  color: #11332a !important;
+  border: 1px solid rgba(17, 51, 42, 0.2) !important;
+}
+
+.persona-pillar-text {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  color: #2e3e34 !important;
+  margin: 0 !important;
+}
+
+/* 5. Featured Recommended Unit */
+.persona-unit-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(223, 185, 109, 0.5) !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 8px 24px rgba(17, 51, 42, 0.08) !important;
+}
+
+.persona-unit-badge-row {
+  background: #11332a;
+  padding: 9px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.persona-unit-rec-pill {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #dfb96d;
   text-transform: uppercase;
 }
 
-.pmi-val {
-  font-size: 12.5px;
+.persona-unit-tier-pill {
+  font-size: 10px;
   font-weight: 800;
-  color: #11332a;
-  margin-top: 2px;
-}
-
-.persona-unit-card {
-  background: #ffffff;
-  border: 1.5px solid #11332a;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 6px 20px rgba(17, 51, 42, 0.12);
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2px 8px;
+  border-radius: 4px;
 }
 
 .persona-unit-img-wrap {
@@ -23900,104 +24109,280 @@ body,
   display: block;
 }
 
-.persona-unit-price-tag {
+.persona-unit-price-float {
   position: absolute;
   bottom: 10px;
   left: 10px;
-  background: rgba(9, 23, 18, 0.88);
+  background: rgba(9, 23, 18, 0.92);
+  border: 1px solid rgba(223, 185, 109, 0.45);
   backdrop-filter: blur(4px);
   color: #dfb96d;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 
-.persona-unit-body {
-  padding: 14px;
-}
-
-.persona-unit-name {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-weight: 700;
-  color: #16241c;
-  margin: 0 0 4px;
-}
-
-.persona-unit-sub {
-  font-size: 12px;
-  color: #556259;
-  margin: 0 0 12px;
-}
-
-.persona-curated-cards-section {
-  background: #ffffff;
-  border: 1px solid #dfd7c5;
-  border-radius: 12px;
+.persona-unit-info {
   padding: 16px;
 }
 
-.persona-curated-list {
+.persona-unit-name {
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #11332a !important;
+  margin: 0 0 6px !important;
+}
+
+.persona-unit-desc {
+  font-size: 12.5px !important;
+  color: #4a5c51 !important;
+  line-height: 1.5 !important;
+  margin: 0 0 12px !important;
+}
+
+.persona-unit-specs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 12px;
+  color: #2e3e34;
+  background: #fbf9f5;
+  border: 1px solid #ebd9c5;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.persona-unit-cicilan-tag {
+  color: #11332a;
+  font-weight: 800;
+}
+
+.persona-unit-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-persona-unit-detail {
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 11px 16px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  min-height: 44px !important;
+  box-shadow: 0 2px 8px rgba(17, 51, 42, 0.18) !important;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.btn-persona-unit-detail:hover {
+  background: linear-gradient(135deg, #0d2720 0%, #173d32 100%) !important;
+  transform: translateY(-1px);
+}
+
+.btn-persona-unit-custom {
+  background: #ffffff !important;
+  color: #11332a !important;
+  border: 1px solid rgba(17, 51, 42, 0.25) !important;
+  border-radius: 8px !important;
+  padding: 10px 16px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  min-height: 44px !important;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.btn-persona-unit-custom:hover {
+  background: #f5f2eb !important;
+  border-color: #11332a !important;
+}
+
+/* 6. Curated Surat Cards */
+.persona-surat-grid {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 12px;
 }
 
-.p-curated-card {
+.persona-surat-item {
   background: #fbf9f5;
   border: 1px solid #ebd9c5;
-  border-radius: 8px;
-  padding: 10px 12px;
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
+  border-radius: 10px;
+  padding: 12px 14px;
 }
 
-.p-curated-num {
-  font-size: 12px;
-  font-weight: 800;
-  color: #11332a;
+.persona-surat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.persona-surat-num {
   background: #dfb96d;
-  padding: 2px 6px;
+  color: #11332a;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
   border-radius: 4px;
   flex-shrink: 0;
 }
 
-.p-curated-content h5 {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #16241c;
-  margin: 0 0 2px;
-}
-
-.p-curated-content p {
-  font-size: 11.5px;
-  color: #4a5c51;
-  margin: 0;
-  line-height: 1.4;
-}
-
-.persona-faq-box {
-  background: #f5f2eb;
-  border: 1px solid #dfd7c5;
-  border-radius: 10px;
-  padding: 12px;
-}
-
-.pf-q {
-  font-size: 12px;
+.persona-surat-title {
+  font-size: 13.5px;
   font-weight: 700;
   color: #11332a;
-  margin-bottom: 4px;
 }
 
-.pf-a {
-  font-size: 11.5px;
-  color: #3b4d42;
+.persona-surat-desc {
+  font-size: 12px;
   line-height: 1.45;
-  margin: 0;
+  color: #4a5c51;
+  margin: 0 0 8px;
+}
+
+.persona-surat-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.persona-surat-theme {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #8c7247;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.btn-persona-surat-view {
+  background: none;
+  border: none;
+  color: #11332a;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 7. Persona Quick Switcher Bar */
+.persona-switcher-box {
+  background: #11332a !important;
+  border: 1px solid rgba(223, 185, 109, 0.35) !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+  color: #f7ecd6 !important;
+  box-shadow: 0 4px 16px rgba(17, 51, 42, 0.15) !important;
+}
+
+.persona-switcher-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #dfb96d;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.persona-switcher-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.persona-switch-btn {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(223, 185, 109, 0.28) !important;
+  color: #f7ecd6 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 7px 12px !important;
+  border-radius: 999px !important;
+  cursor: pointer !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  transition: all 0.2s ease !important;
+}
+
+.persona-switch-btn:hover {
+  background: rgba(223, 185, 109, 0.22) !important;
+  border-color: #dfb96d !important;
+  color: #ffffff !important;
+}
+
+.persona-switch-btn.is-active {
+  background: #dfb96d !important;
+  border-color: #dfb96d !important;
+  color: #11332a !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 8. WhatsApp & Floating Action Bar */
+.persona-action-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  padding-bottom: 16px;
+}
+
+.btn-persona-wa-consult {
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(223, 185, 109, 0.4) !important;
+  border-radius: 8px !important;
+  padding: 12px 18px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  text-decoration: none !important;
+  min-height: 48px !important;
+  box-shadow: 0 4px 14px rgba(17, 51, 42, 0.25) !important;
+  transition: all 0.2s ease;
+}
+
+.btn-persona-wa-consult:hover {
+  background: linear-gradient(135deg, #0d2720 0%, #173d32 100%) !important;
+  transform: translateY(-1px);
+}
+
+.btn-persona-siteplan {
+  background: #ffffff !important;
+  color: #11332a !important;
+  border: 1px solid rgba(17, 51, 42, 0.25) !important;
+  border-radius: 8px !important;
+  padding: 12px 18px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  min-height: 48px !important;
+  cursor: pointer !important;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.btn-persona-siteplan:hover {
+  background: #f5f2eb !important;
+  border-color: #11332a !important;
 }
 
 /* --- ZERO GAP HERO BANNER AND UNIT DETAIL NAVBAR OVERRIDE --- */
