@@ -4657,17 +4657,33 @@ body {
 .siteplan-lot-marker {
   position: absolute;
   transform: translate(-50%, -50%);
-  background: rgba(24, 45, 34, 0.88);
+  background: rgba(22, 36, 28, 0.92);
   border: 1.5px solid #e5d3af;
   color: #ffffff;
   border-radius: 6px;
-  padding: 2px 5px;
-  font-size: 9px;
+  padding: 3px 6px;
+  font-size: 10px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.18s ease;
   white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.siteplan-lot-marker.is-pink-lot {
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.92), rgba(194, 24, 91, 0.95)) !important;
+  border: 1.8px solid #ff80ab !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 10px rgba(233, 30, 99, 0.65), 0 2px 6px rgba(0, 0, 0, 0.4) !important;
+}
+
+.siteplan-lot-marker.is-pink-lot:hover,
+.siteplan-lot-marker.is-pink-lot.is-active {
+  background: linear-gradient(135deg, #d81b60, #ad1457) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 16px rgba(255, 64, 129, 0.9), 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+  transform: translate(-50%, -50%) scale(1.22) !important;
+  z-index: 20 !important;
 }
 
 .siteplan-lot-marker:hover,
@@ -12265,6 +12281,22 @@ body {
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.sync-masterplan-card .siteplan-lot-marker.is-pink-lot {
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.92), rgba(194, 24, 91, 0.95)) !important;
+  border: 1.8px solid #ff80ab !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 10px rgba(233, 30, 99, 0.65), 0 2px 6px rgba(0, 0, 0, 0.4) !important;
+}
+
+.sync-masterplan-card .siteplan-lot-marker.is-pink-lot:hover,
+.sync-masterplan-card .siteplan-lot-marker.is-pink-lot.is-active {
+  background: linear-gradient(135deg, #d81b60, #ad1457) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 16px rgba(255, 64, 129, 0.9), 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+  transform: translate(-50%, -50%) scale(1.22) !important;
+  z-index: 20 !important;
 }
 
 .sync-masterplan-card .siteplan-lot-marker:hover,
@@ -24046,7 +24078,7 @@ body,
 }
 
 .nearby-section-header {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .nearby-eyebrow {
@@ -24074,24 +24106,84 @@ body,
   line-height: 1.4;
 }
 
+.nearby-filter-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 0 10px 0;
+  margin-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.nearby-filter-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.nearby-filter-chip {
+  flex-shrink: 0;
+  background: #f4efe4;
+  border: 1px solid #dfd7c5;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1a3329;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  min-height: 32px;
+}
+
+.nearby-filter-chip:hover {
+  background: #ebe3d3;
+  border-color: #c59b27;
+}
+
+.nearby-filter-chip.is-active {
+  background: #11332a;
+  border-color: #c59b27;
+  color: #f7ecd6;
+  box-shadow: 0 2px 6px rgba(17, 51, 42, 0.2);
+}
+
+.nearby-facilities-scroll-wrap {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #c59b27 #f0eee6;
+}
+
+.nearby-facilities-scroll-wrap::-webkit-scrollbar {
+  width: 5px;
+}
+.nearby-facilities-scroll-wrap::-webkit-scrollbar-track {
+  background: #f0eee6;
+  border-radius: 4px;
+}
+.nearby-facilities-scroll-wrap::-webkit-scrollbar-thumb {
+  background: #c59b27;
+  border-radius: 4px;
+}
+
 .nearby-facilities-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
 }
 
 .nearby-facility-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   background: #fbfbf9;
   border: 1px solid #ebe6dc;
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: 10px;
+  padding: 10px 12px;
   cursor: pointer;
   transition: all 0.2s ease;
-  min-height: 44px;
+  min-height: 52px;
   box-sizing: border-box;
 }
 
@@ -24165,13 +24257,14 @@ body,
 .map-visual-card.is-hero-tall,
 .map-visual-card {
   width: 100% !important;
-  min-height: clamp(520px, 68dvh, 740px) !important;
-  height: clamp(520px, 68dvh, 740px) !important;
+  min-height: 520px !important;
+  height: 520px !important;
   max-height: none !important;
   display: flex !important;
   flex-direction: column !important;
   position: relative !important;
   border-radius: 20px !important;
+  border: 1.5px solid rgba(223, 185, 109, 0.4) !important;
   overflow: hidden !important;
   box-shadow: 0 12px 32px rgba(10, 24, 18, 0.12) !important;
 }
@@ -24181,8 +24274,10 @@ body,
 .park-leaflet-map {
   width: 100% !important;
   flex: 1 1 auto !important;
-  min-height: clamp(440px, 58dvh, 660px) !important;
-  height: 100% !important;
+  min-height: 450px !important;
+  height: 450px !important;
+  display: block !important;
+  position: relative !important;
   z-index: 1 !important;
 }
 
@@ -24193,6 +24288,8 @@ body,
   align-items: center !important;
   justify-content: space-between !important;
   gap: 8px !important;
+  height: 58px !important;
+  min-height: 58px !important;
   padding: 10px 14px !important;
   background: #091712 !important;
   border-top: 1.5px solid rgba(223, 185, 109, 0.35) !important;
@@ -24207,6 +24304,33 @@ body,
   width: 100% !important;
   border-radius: 0 0 20px 20px !important;
   box-sizing: border-box !important;
+}
+
+.map-scroll-hint-pill {
+  position: absolute !important;
+  top: 14px !important;
+  left: 14px !important;
+  z-index: 450 !important;
+  background: rgba(13, 23, 19, 0.88) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(223, 185, 109, 0.5) !important;
+  border-radius: 999px !important;
+  padding: 5px 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #f7ecd6 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  pointer-events: none !important;
+}
+
+.map-scroll-hint-pill .hint-bullet {
+  color: #4ade80 !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
 }
 
 .map-filter-group {

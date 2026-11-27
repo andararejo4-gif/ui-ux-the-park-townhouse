@@ -2197,23 +2197,25 @@ const SITEPLAN_DATA = {
   osaka: {
     title: 'Osaka',
     shmText: 'Dalam proses pecah sertifikat',
-    tagSub: 'Boulevard 6 m terlebar · Avenue Plaza · 7 Unit Eksklusif',
+    tagSub: 'Boulevard 6 m terlebar · Avenue Plaza · 9 Unit Eksklusif',
     areaSub: 'Cluster Osaka · 1312 m²',
     img: 'assets/drive/siteplan-osaka.jpg',
     stats: {
-      kavling: '7 unit',
+      kavling: '9 unit',
       prasarana: '336 m²',
       sarana: '49 m²',
       rth: '75 m²'
     },
     lots: [
-      { id: 'B.1', name: 'Osaka B.1', type: 'Osaka Diamond (LB 110)', area: '90 m²', price: 'Rp 895 Juta', status: 'Tersedia', x: 44.5, y: 26 },
-      { id: 'B.2', name: 'Osaka B.2', type: 'Osaka Diamond (LB 110)', area: '90 m²', price: 'Rp 895 Juta', status: 'Tersedia', x: 44.5, y: 46 },
-      { id: 'B.3', name: 'Osaka B.3', type: 'Osaka Diamond (LB 110)', area: '93 m²', price: 'Rp 910 Juta', status: 'Tersedia · Hook', x: 49.0, y: 66 },
-      { id: 'B.4', name: 'Osaka B.4', type: 'Osaka Diamond (LB 110)', area: '90 m²', price: 'Rp 895 Juta', status: 'Tersedia', x: 58.0, y: 30 },
-      { id: 'B.5', name: 'Osaka B.5', type: 'Osaka Diamond (LB 110)', area: '90 m²', price: 'Rp 895 Juta', status: 'Tersedia', x: 58.0, y: 46 },
-      { id: 'B.6', name: 'Osaka B.6', type: 'Osaka Diamond (LB 110)', area: '90 m²', price: 'Rp 895 Juta', status: 'Tersedia', x: 58.0, y: 62 },
-      { id: 'B.7', name: 'Osaka B.7', type: 'Osaka Diamond (LB 110)', area: '125 m²', price: 'Rp 1,05 Miliar', status: 'Tersedia · Terluas 125 m²', x: 58.0, y: 78 }
+      { id: 'A.1', name: 'Osaka A.1', type: 'Osaka Diamond (LB 80)', area: '80 m²', price: 'Rp 791 Juta', status: 'Tersedia', x: 44.5, y: 16 },
+      { id: 'A.2', name: 'Osaka A.2', type: 'Osaka Diamond (LB 60)', area: '60 m²', price: 'Rp 685 Juta', status: 'Tersedia', x: 44.5, y: 28 },
+      { id: 'A.3', name: 'Osaka A.3', type: 'Osaka Diamond (LB 60)', area: '60 m²', price: 'Rp 685 Juta', status: 'Tersedia', x: 44.5, y: 40 },
+      { id: 'A.4', name: 'Osaka A.4', type: 'Osaka Diamond (LB 80)', area: '80 m²', price: 'Rp 769 Juta', status: 'Tersedia', x: 44.5, y: 52 },
+      { id: 'A.5', name: 'Osaka A.5', type: 'Osaka Diamond (LB 60)', area: '60 m²', price: 'Rp 690 Juta', status: 'Tersedia', x: 49.0, y: 68 },
+      { id: 'A.6', name: 'Osaka A.6', type: 'Osaka Diamond (LB 80)', area: '80 m²', price: 'Rp 834 Juta', status: 'Tersedia', x: 58.0, y: 22 },
+      { id: 'A.7', name: 'Osaka A.7', type: 'Osaka Diamond (LB 80)', area: '80 m²', price: 'Rp 834 Juta', status: 'Tersedia', x: 58.0, y: 38 },
+      { id: 'A.8', name: 'Osaka A.8', type: 'Osaka Diamond (LB 80)', area: '80 m²', price: 'Rp 901 Juta', status: 'Tersedia · Hook', x: 58.0, y: 54 },
+      { id: 'A.9', name: 'Osaka A.9', type: 'Osaka Diamond (LB 80)', area: '80 m²', price: 'Rp 906 Juta', status: 'Tersedia · Hook', x: 58.0, y: 72 }
     ]
   }
 };
@@ -2310,7 +2312,7 @@ function renderSitePlan(clusterKey) {
   const overlay = document.getElementById('siteplanLotsOverlay');
   if (overlay) {
     overlay.innerHTML = data.lots.map((lot) => `
-      <button class="siteplan-lot-marker" style="left: ${lot.x}%; top: ${lot.y}%;" onclick="selectKavlingLot('${lot.id}', true)" type="button" title="${lot.name} (${lot.status})">
+      <button class="siteplan-lot-marker ${(clusterKey === 'osaka' || clusterKey === 'tokyo') ? 'is-pink-lot' : ''}" style="left: ${lot.x}%; top: ${lot.y}%;" onclick="openUnitDetail('${clusterKey}', '${lot.id}')" type="button" title="Lihat Detail Kavling ${lot.name} (${lot.status})">
         ${lot.id}
       </button>
     `).join('');
@@ -2319,7 +2321,7 @@ function renderSitePlan(clusterKey) {
   const pillsRow = document.getElementById('kavlingPillsRow');
   if (pillsRow) {
     pillsRow.innerHTML = data.lots.map((lot) => `
-      <button class="kavling-pill-btn" id="pill-${lot.id}" onclick="selectKavlingLot('${lot.id}', true)" type="button">
+      <button class="kavling-pill-btn" id="pill-${lot.id}" onclick="openUnitDetail('${clusterKey}', '${lot.id}')" type="button" title="Buka Detail Unit ${lot.id}">
         ${lot.id} · ${lot.area}
       </button>
     `).join('');
@@ -9346,11 +9348,11 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
   if (pageStatRth) pageStatRth.textContent = data.stats.rth;
 
   const markersHtml = data.lots.map(lot => `
-    <button class="siteplan-lot-marker ${lot.id === inspectedLotNumber ? 'is-active' : ''}"
+    <button class="siteplan-lot-marker ${(cluster === 'osaka' || cluster === 'tokyo') ? 'is-pink-lot' : ''} ${lot.id === inspectedLotNumber ? 'is-active' : ''}"
       style="left: ${lot.x}%; top: ${lot.y}%;"
-      onclick="selectBerandaLot('${lot.id}', '${cluster}')"
+      onclick="handleSiteplanLotClick('${lot.id}', '${cluster}')"
       type="button"
-      title="${lot.name} (${lot.status})">
+      title="${lot.name} (${lot.status}) · Klik untuk buka Detail Unit">
       ${lot.id}
     </button>
   `).join('');
@@ -9362,8 +9364,9 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
     <button class="kavling-pill-btn ${lot.id === inspectedLotNumber ? 'is-active' : ''}"
       id="pill-${lot.id}"
       data-lot-id="${lot.id}"
-      onclick="selectBerandaLot('${lot.id}', '${cluster}')"
-      type="button">
+      onclick="handleSiteplanLotClick('${lot.id}', '${cluster}')"
+      type="button"
+      title="Buka Detail Unit ${lot.id}">
       ${lot.id} · ${lot.area}
     </button>
   `).join('');
@@ -9395,6 +9398,14 @@ function switchBerandaLotCluster(clusterKey, btnEl) {
     selectedLotId = data.lots[0].id;
   }
   renderBerandaMasterplanSiteplan(clusterKey);
+}
+
+function handleSiteplanLotClick(lotId, clusterKey) {
+  selectBerandaLot(lotId, clusterKey);
+  // When user clicks the interactive lot marker, open Unit Detail directly
+  setTimeout(() => {
+    openUnitDetail(clusterKey, lotId);
+  }, 120);
 }
 
 function selectBerandaLot(lotId, clusterKey) {
@@ -11116,11 +11127,17 @@ const NEARBY_17_LOCATIONS = [
   }
 ];
 
-function renderBerandaNearbyList() {
+let activeNearbyCategoryFilter = 'all';
+
+function renderBerandaNearbyList(filterCategory = 'all') {
   const grid = document.getElementById('berandaNearbyListGrid');
   if (!grid) return;
 
-  grid.innerHTML = NEARBY_17_LOCATIONS.map(loc => `
+  const filtered = filterCategory === 'all' 
+    ? NEARBY_17_LOCATIONS 
+    : NEARBY_17_LOCATIONS.filter(loc => loc.catSlug.toLowerCase() === filterCategory.toLowerCase());
+
+  grid.innerHTML = filtered.map(loc => `
     <div class="nearby-facility-card" onclick="openFacilityDetail('${loc.id}', null, true)" role="button" tabindex="0">
       <div class="nearby-facility-top">
         <span class="nearby-facility-name">${loc.name}</span>
@@ -11135,4 +11152,14 @@ function renderBerandaNearbyList() {
       </div>
     </div>
   `).join('');
+}
+
+function filterNearbyFacilities(catSlug, btnEl) {
+  activeNearbyCategoryFilter = catSlug;
+  const container = document.getElementById('nearbyFilterChips');
+  if (container) {
+    container.querySelectorAll('.nearby-filter-chip').forEach(b => b.classList.remove('is-active'));
+  }
+  if (btnEl) btnEl.classList.add('is-active');
+  renderBerandaNearbyList(catSlug);
 }

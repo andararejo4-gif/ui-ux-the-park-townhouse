@@ -2286,8 +2286,24 @@
                   <h3 class="nearby-title">Lokasi &amp; Fasilitas Terdekat</h3>
                   <p class="nearby-sub">Jarak tempuh terukur dari gerbang Klaster Nagoya &amp; Klaster Tokyo/Osaka</p>
                 </div>
-                <div class="nearby-facilities-grid" id="berandaNearbyListGrid">
-                  <!-- Populated dynamically with all 17 locations via app.js -->
+
+                <!-- Quick Filter Category Chips -->
+                <div class="nearby-filter-chips" id="nearbyFilterChips">
+                  <button type="button" class="nearby-filter-chip is-active" onclick="filterNearbyFacilities('all', this)">Semua (17)</button>
+                  <button type="button" class="nearby-filter-chip" onclick="filterNearbyFacilities('olahraga', this)">Olahraga</button>
+                  <button type="button" class="nearby-filter-chip" onclick="filterNearbyFacilities('ibadah', this)">Ibadah</button>
+                  <button type="button" class="nearby-filter-chip" onclick="filterNearbyFacilities('pendidikan', this)">Pendidikan</button>
+                  <button type="button" class="nearby-filter-chip" onclick="filterNearbyFacilities('kesehatan', this)">Kesehatan</button>
+                  <button type="button" class="nearby-filter-chip" onclick="filterNearbyFacilities('pemerintahan', this)">Pemerintahan</button>
+                  <button type="button" class="nearby-filter-chip" onclick="filterNearbyFacilities('rekreasi', this)">Rekreasi</button>
+                  <button type="button" class="nearby-filter-chip" onclick="filterNearbyFacilities('belanja', this)">Belanja</button>
+                </div>
+
+                <!-- Compact Scrollable Grid Wrap -->
+                <div class="nearby-facilities-scroll-wrap">
+                  <div class="nearby-facilities-grid" id="berandaNearbyListGrid">
+                    <!-- Populated dynamically with all 17 locations via app.js -->
+                  </div>
                 </div>
               </div>
 

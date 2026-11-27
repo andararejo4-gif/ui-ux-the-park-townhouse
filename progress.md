@@ -6066,3 +6066,34 @@
     - Role guidance card dynamically updating with role benefits.
     - Fully integrated registration form with adaptive fields (dynamic inputs for referral background, sales agency, and creator sub-role + social media URL).
 - **Status**: Completed, Verified via Chrome DevTools MCP & Auto-Committed via RTK.
+
+
+---
+
+### [2026-11-27] Progress #127: Beranda Map Height Stabilization, Compact Facilities Container with Category Chips, and Interactive Pink Siteplan Lots for Osaka & Tokyo
+- **Context & Objective**:
+  1. Fix crushed/squeezed Leaflet map on Beranda and Ruang Peta shown in user screenshot (`media_1795770676562_bbbd4de5.png`):
+     - Ensure `#berandaMapVisualCard` has rigid 520px height, `#berandaLeafletMap` has 450px min-height, and the dropdown bar (`#berandaMapFilterDropdownBar`) stays cleanly docked at the bottom.
+     - Reposition `.map-scroll-hint-pill` to absolute `top: 14px; left: 14px;` so it floats gracefully at top-left of map canvas without overlapping dropdown controls.
+  2. Compact the 17 nearby facilities block (`#berandaNearbyBlock`) to prevent infinite vertical page stretch:
+     - Wrap the grid in `.nearby-facilities-scroll-wrap` with `max-height: 340px; overflow-y: auto;` and custom sleek scrollbar.
+     - Add interactive horizontal category filter chips (`Semua`, `Olahraga`, `Ibadah`, `Pendidikan`, `Kesehatan`, `Pemerintahan`, `Rekreasi`, `Belanja`) powered by `filterNearbyFacilities()`.
+  3. Wire interactive siteplan for Klaster Osaka & Tokyo:
+     - Use siteplan imagery `assets/drive/siteplan-osaka.jpg` and `assets/drive/siteplan-tokyo.jpg`.
+     - Align Osaka lots with catalog inventory (`A.1` through `A.9`) and Tokyo lots (`B.1` through `B.7`).
+     - Style interactive lot buttons with distinctive pulsing rose/pink accents (`.siteplan-lot-marker.is-pink-lot`).
+     - Wire click on pink lot markers directly to `openUnitDetail(clusterKey, lot.id)`.
+- **Key Changes Implemented**:
+  - **Beranda Map Frame & Hint Pill Restoration (`styles.css`)**:
+    - Set `#berandaMapVisualCard` to `min-height: 520px !important; height: 520px !important; display: flex !important; flex-direction: column !important;`.
+    - Set `#berandaLeafletMap` to `flex: 1 1 auto !important; min-height: 450px !important; height: 450px !important;`.
+    - Positioned `.map-scroll-hint-pill` to `top: 14px !important; left: 14px !important; z-index: 450 !important;` with frosted dark glass (`rgba(13, 23, 19, 0.88)`), gold border, and green pulse bullet.
+  - **Compact Nearby Facilities with Category Chips (`index.html`, `styles.css`, `app.js`)**:
+    - Added `#nearbyFilterChips` with category filters.
+    - Wrapped `#berandaNearbyListGrid` in `.nearby-facilities-scroll-wrap` (340px max-height).
+    - Added `filterNearbyFacilities(catSlug, btnEl)` in `app.js` with instant filtering of all 17 dual-distance venues.
+  - **Osaka & Tokyo Site Plan Pink Clickable Lots (`app.js`, `styles.css`)**:
+    - Updated `SITEPLAN_DATA.osaka` lots to `A.1`–`A.9` (matching `CATALOG_INVENTORY`).
+    - Styled `.siteplan-lot-marker.is-pink-lot` with vibrant magenta/rose gradient (`#e91e63` to `#c2185b`), pink glowing outline (`#ff80ab`), and hover lift.
+    - Bound lot click in both `renderSitePlan` and `renderBerandaMasterplanSiteplan` to `openUnitDetail(cluster, lot.id)`.
+- **Status**: Completed, Verified via Chrome DevTools MCP & Committed via RTK.
