@@ -24232,3 +24232,292 @@ body,
   cursor: pointer !important;
   outline: none !important;
 }
+
+
+/* ==========================================================================
+   ENHANCED MITRA HUB & ACTION CARDS SYSTEM (Adendum ARM-DSOS-CLK-TPTH-2026-02)
+   ========================================================================== */
+
+/* 1. Two-Pocket Financial Model Grid */
+.mitra-two-pocket-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (min-width: 680px) {
+  .mitra-two-pocket-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.mitra-pocket-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid #dfd8cb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(17, 51, 42, 0.04);
+}
+
+.mitra-pocket-card.pocket-a {
+  border-top: 3px solid #2e7d32;
+}
+
+.mitra-pocket-card.pocket-b {
+  border-top: 3px solid #1565c0;
+}
+
+.pocket-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pocket-pill {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.pocket-pill.pill-a {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.pocket-pill.pill-b {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.pocket-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #11332a;
+  margin: 2px 0 0;
+}
+
+.pocket-desc {
+  font-size: 12px;
+  color: #556b60;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.pocket-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pocket-feature-list li {
+  font-size: 11.5px;
+  color: #16241c;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.4;
+}
+
+.pocket-feature-list li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* 2. Three Role Action Cards (Referral, Sales, Creator) */
+.mitra-role-action-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.mitra-role-action-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1.5px solid #ebe5d8;
+  padding: 18px 16px;
+  box-shadow: 0 6px 20px rgba(17, 51, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.25s ease;
+}
+
+.mitra-role-action-card:hover {
+  border-color: #dfb96d;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(17, 51, 42, 0.1);
+}
+
+.mrc-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mrc-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mrc-role-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.mrc-role-tag.tag-ref {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.mrc-role-tag.tag-sales {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.mrc-role-tag.tag-creator {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.mrc-code-pill {
+  font-family: monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #8a6d3b;
+  background: #fdfaf3;
+  padding: 2px 7px;
+  border: 1px solid #ebd9b0;
+  border-radius: 4px;
+}
+
+.mrc-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #11332a;
+  margin: 4px 0 2px;
+}
+
+.mrc-target {
+  font-size: 11px;
+  color: #728479;
+  margin: 0;
+  font-style: italic;
+}
+
+.mrc-desc {
+  font-size: 12.5px;
+  color: #3b5043;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.mrc-benefit-box {
+  background: #fbfbf9;
+  border: 1px solid #ede8de;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mrc-benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #16241c;
+}
+
+.mrc-benefit-item svg {
+  flex-shrink: 0;
+}
+
+.mrc-benefit-item strong {
+  color: #11332a;
+}
+
+.mrc-action-btn-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (min-width: 480px) {
+  .mrc-action-btn-group {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+
+.btn-mrc-register {
+  background: #11332a !important;
+  color: #f7ecd6 !important;
+  border: 1px solid #11332a !important;
+  border-radius: 10px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(17, 51, 42, 0.2) !important;
+  transition: all 0.2s ease !important;
+  text-decoration: none !important;
+}
+
+.btn-mrc-register:hover,
+.btn-mrc-register:active {
+  background: #1d5138 !important;
+  border-color: #dfb96d !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.btn-mrc-login {
+  background: transparent !important;
+  color: #11332a !important;
+  border: 1.5px solid #dfd8cb !important;
+  border-radius: 10px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  text-decoration: none !important;
+}
+
+.btn-mrc-login:hover,
+.btn-mrc-login:active {
+  background: #f4efe4 !important;
+  border-color: #dfb96d !important;
+  color: #8a6d3b !important;
+}

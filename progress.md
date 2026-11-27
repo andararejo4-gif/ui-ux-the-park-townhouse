@@ -6039,3 +6039,30 @@
     - Set #parkLeafletMap and #berandaLeafletMap to min-height: clamp(440px, 58dvh, 660px) !important; height: 100% !important; flex: 1 1 auto !important.
     - Positioned .map-filter-dropdown-bar, #mapFilterDropdownBar, and #berandaMapFilterDropdownBar directly at the bottom with flex-shrink: 0, border-radius: 0 0 20px 20px, border-top: 1.5px solid rgba(223, 185, 109, 0.35), and 0px vertical gap with map canvas.
 - **Status**: Completed, Verified via Chrome DevTools MCP & Auto-Committed via RTK.
+---
+
+### [2026-11-27] Progress #126: Restructured Mitra Flow into Dedicated Information Hub and Subpage Registration / Portal Access
+- **Context & Objective**:
+  1. Align the Mitra page (panelMitra) flow with the Master Blueprint & Cross-Check Document (ARM-DSOS-CLK-TPTH-2026-02):
+     - Transform the main view into an authoritative, informative Kemitraan Hub (#mitraHubView).
+     - Provide clear actionable cards to Register (openMitraRegisterSubpage) and Enter/Login (openDeveloperSalesOS) for all 3 categories:
+       1) Referral Partner (RP-)
+       2) Sales Partner (SP-)
+       3) Konten Kreator (AC-, AL-, AK- for Clipper, Live Streaming & KOL)
+  2. Move the registration form into a separate, focused registration subpage (#mitraRegisterView) with a back button (backToMitraHub) so the main information page remains uncluttered and professional.
+- **Key Changes Implemented**:
+  - **Mitra Information Hub View (index.html, styles.css)**:
+    - Hero card with Developer Sales OS & PT Andara Rejo Makmur branding.
+    - 4 Stat Badges: 100% Transparan, 2 Kantong Imbalan, 90 Hari Atribusi, Rp 0,- Gratis.
+    - Two-Pocket Financial Model (.mitra-two-pocket-grid): Kantong A (Aktivitas & Media: Clipper, Live Host, KOL, Bonus QL) and Kantong B (Komisi Penjualan: Closing Unit Kas Sah).
+    - 3 Role Action Cards (.mitra-role-action-cards-grid):
+      - Referral Partner: Description, benefits, 'Daftar Referral Partner' button & 'Masuk Referral Hub →' button.
+      - Sales Partner: Description, benefits, 'Daftar Sales Partner' button & 'Masuk Sales Desk →' button.
+      - Konten Kreator: Description, 3 sub-roles (Clipper, Live, KOL), 'Daftar Konten Kreator' button & 'Masuk Creator Desk →' button.
+    - 4 Principles Governance (Bank Fakta F04, Privasi UU PDP F92, Ledger F81, Bebas Biaya) and 4-Step Onboarding.
+  - **Registration Subpage (index.html, styles.css, app.js)**:
+    - Separate view (#mitraRegisterView) triggered by openMitraRegisterSubpage(roleKey).
+    - Subpage header with back button '← Kembali ke Info Kemitraan' (backToMitraHub) and dynamic role badge.
+    - Role guidance card dynamically updating with role benefits.
+    - Fully integrated registration form with adaptive fields (dynamic inputs for referral background, sales agency, and creator sub-role + social media URL).
+- **Status**: Completed, Verified via Chrome DevTools MCP & Auto-Committed via RTK.
