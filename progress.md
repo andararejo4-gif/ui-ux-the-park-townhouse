@@ -5961,3 +5961,24 @@
     - Implemented `selectClusterFromMapAndGoToPackages(clusterKey)` returning user to the Package Selection screen on `panelUnit`.
 - **Status**: Completed & Verified via Chrome DevTools MCP.
 
+
+
+---
+
+### [2026-11-27] Progress #123: Diagnose and Restore Ruang 00-07 Top Navbar & Eliminate Header Overlap Defect
+- **Context & Objective**: Resolve user-reported navbar glitch shown in image (`media_1795742035803_cae04a0c.png`) where `.top-header` showed transparent see-through background, vertical white divider lines cutting through brand title, and house background overlapping behind buttons.
+- **Root Cause Identified**:
+  1. The `.top-header` previously lacked a solid background (`background: transparent`), causing underlying room content to be visible.
+  2. In Room 01, the architectural dual-arch frames (`.hero-dual-arch-stage`) had 3.5px solid white borders (`border: 3.5px solid #ffffff !important`) and hero photos (`house.jpeg` and `housee.jpeg`).
+  3. When `.top-header` was positioned inside or overlapping `#appMain`, the arch frames and their thick white borders sliced directly underneath and behind the header brand text, creating the appearance of vertical partition cuts and misaligned background images.
+  4. Furthermore, entering rooms when `has-landing-active` remained on `#phoneShell` caused `.top-header` to become hidden by `.has-landing-active .top-header { display: none !important; }`.
+- **Key Changes Implemented**:
+  - **Relocation & Stacking Isolation (`index.html`, `styles.css`)**:
+    - Confirmed `.top-header` is placed outside `#appMain` directly within `#phoneShell`, ensuring `#appMain` and all room content (including the dual-arch frames) strictly start below the 52px header.
+    - Set solid obsidian luxury background (`background: #091712 !important`), gold accent border (`border-bottom: 1px solid rgba(223, 185, 109, 0.25) !important`), elevation shadow, and `z-index: 50`.
+    - Added desktop responsive borders and subtle rounding (`max-width: 620px; border-radius: 0 0 14px 14px; border-left/right: 1px solid rgba(229, 211, 175, 0.2)`).
+  - **Navigation State Guard (`app.js`)**:
+    - Updated `goToRoom`, `goToRoomImmediate`, and `finishOpening` to always strip `has-landing-active`, set `display: none` on `landingPageView`, and force `display: flex` on `.top-header` and `#appMain`.
+    - Verified consistent navbar visibility and pristine layout across all 8 rooms (Ruang 00 hingga Ruang 07).
+  - **Cache Buster Update**: Updated to `v=20261127g` in `index.html`.
+- **Status**: Completed & Verified via Chrome DevTools MCP.

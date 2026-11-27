@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261127e" />
+  <link rel="stylesheet" href="styles.css?v=20261127g" />
 </head>
 
 <body>
@@ -2717,7 +2717,6 @@
               <div class="unit-navbar-header" id="unitNavbarHeader">
                 <h2 class="unit-nav-title">Katalog Unit</h2>
               </div>
-
               <!-- ============================================================
                    3 PILIHAN KATEGORI PAKET HUNIAN (DIAMOND, GOLD, PLATINUM)
                    ============================================================ -->
@@ -2864,6 +2863,7 @@
                 </div>
               </div>
 
+              <div id="rawInventoryWrapper" style="display: none;">
               <!-- Segmented Capsule Pills (Detached Below Navbar) -->
               <div class="unit-cluster-bar-wrap">
                 <div class="fasilitas-subpage-pills" id="unitClusterTabs">
@@ -3117,6 +3117,7 @@
                   Modern Enclave · PT Andara Rejo Makmur</span>
               </div>
             </div>
+              </div><!-- /rawInventoryWrapper -->
 
             <!-- View B: Dedicated Unit Product Detail Subpage (Matching Reference Style) -->
             <div class="unit-detail-page-container" id="unitDetailView" style="display: none;">
@@ -3242,7 +3243,7 @@
                 <!-- ============================================================
                      1. ISI DARI SURAT CINTA TERKAIT UNIT TERSEBUT
                      ============================================================ -->
-                                <!-- ============================================================
+                <!-- ============================================================
                      0. TATA RUANG & KUSTOMISASI DENAH UNIT (DRAG & DROP STUDIO)
                      ============================================================ -->
                 <div class="unit-detail-section-card" id="detailCustomDenahSec">
@@ -3779,8 +3780,7 @@
                       <span class="kavling-house-cluster-tag" id="pageInspHouseCluster">Klaster Nagoya</span>
                     </div>
                   </div>
-
-                  <div class="kavling-detail-header" style="margin-top: 10px;">
+                  <div class="kavling-detail-header">
                     <div>
                       <span class="kavling-label">KAVLING TERPILIH</span>
                       <h4 class="kavling-id-title" id="pageInspLotTag">Kavling A.01</h4>
@@ -3809,7 +3809,7 @@
 
                   <!-- Save Lot & Proceed to Detail Unit Button -->
                   <button type="button" class="btn-primary-forest btn-save-lot-action" id="btnSaveLotAndGoToDetail" onclick="saveLotAndGoToDetail()" style="width: 100%; min-height: 44px; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                    <span>Simpan &amp; Lanjut ke Detail Unit →</span>
+                    <span>Simpan Kavling &amp; Lanjut ke Detail Unit →</span>
                   </button>
                 </div>
 
@@ -6660,7 +6660,7 @@
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261127e"></script>
+  <script src="app.js?v=20261127g"></script>
 </body>
 
 </html>

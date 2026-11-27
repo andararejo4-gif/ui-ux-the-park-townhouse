@@ -640,8 +640,15 @@ function finishOpening() {
 
   const rootShell = document.getElementById('phoneShell') || phoneShell;
   if (rootShell) {
+    rootShell.classList.remove('has-landing-active');
     rootShell.classList.add('app-entered');
   }
+
+  const landingPage = document.getElementById('landingPageView');
+  if (landingPage) landingPage.style.display = 'none';
+
+  const mainTour = document.getElementById('appMain');
+  if (mainTour) mainTour.style.display = 'flex';
 
   const topHeader = document.querySelector('.top-header');
   if (topHeader) topHeader.style.display = 'flex';
@@ -1123,6 +1130,23 @@ function updateBackgroundScene(roomNum) {
 
 function goToRoomImmediate(roomNum) {
   currentRoom = roomNum;
+  const rootShell = document.getElementById('phoneShell') || phoneShell;
+  if (rootShell) {
+    rootShell.classList.remove('has-landing-active');
+    rootShell.classList.add('app-entered');
+  }
+  const landingPage = document.getElementById('landingPageView');
+  if (landingPage) landingPage.style.display = 'none';
+  const bottomBar = document.getElementById('landingBottomBar');
+  if (bottomBar) {
+    bottomBar.classList.remove('is-visible');
+    bottomBar.style.display = 'none';
+  }
+  const mainTour = document.getElementById('appMain');
+  if (mainTour) mainTour.style.display = 'flex';
+  const topHeader = document.querySelector('.top-header');
+  if (topHeader) topHeader.style.display = 'flex';
+
   updateBackgroundScene(roomNum);
   document.querySelectorAll('.room-section').forEach((sec) => {
     sec.classList.remove('is-active', 'is-exiting-up', 'is-exiting-down');
@@ -1152,6 +1176,23 @@ function triggerRoomNatureFX(roomNum) {
 function goToRoom(roomNum) {
   if (roomNum === currentRoom || isTransitioning) return;
   isTransitioning = true;
+
+  const rootShell = document.getElementById('phoneShell') || phoneShell;
+  if (rootShell) {
+    rootShell.classList.remove('has-landing-active');
+    rootShell.classList.add('app-entered');
+  }
+  const landingPage = document.getElementById('landingPageView');
+  if (landingPage) landingPage.style.display = 'none';
+  const bottomBar = document.getElementById('landingBottomBar');
+  if (bottomBar) {
+    bottomBar.classList.remove('is-visible');
+    bottomBar.style.display = 'none';
+  }
+  const mainTour = document.getElementById('appMain');
+  if (mainTour) mainTour.style.display = 'flex';
+  const topHeader = document.querySelector('.top-header');
+  if (topHeader) topHeader.style.display = 'flex';
 
   const prevRoomEl = document.getElementById(`room-${currentRoom}`);
   const nextRoomEl = document.getElementById(`room-${roomNum}`);
@@ -8901,21 +8942,17 @@ function selectPackageAndGoToSiteplan(pkgKey) {
 }
 
 function toggleRawInventoryVisibility() {
-  const filterCard = document.getElementById('unitFilterCard');
-  const clusterTabs = document.getElementById('unitClusterTabs');
-  const rawToggleText = document.getElementById('rawInvToggleText');
-  
-  if (!filterCard) return;
-  
-  const isHidden = window.getComputedStyle(filterCard).display === 'none';
+  const wrapper = document.getElementById('rawInventoryWrapper');
+  const toggleBtn = document.getElementById('rawInvToggleText');
+  if (!wrapper) return;
+  const isHidden = window.getComputedStyle(wrapper).display === 'none';
   if (isHidden) {
-    filterCard.style.display = 'block';
-    if (clusterTabs && clusterTabs.parentElement) clusterTabs.parentElement.style.display = 'block';
-    if (rawToggleText) rawToggleText.textContent = 'Sembunyikan Katalog Lengkap';
-    filterCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    wrapper.style.display = 'block';
+    if (toggleBtn) toggleBtn.textContent = 'Sembunyikan Katalog Lengkap';
+    wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } else {
-    filterCard.style.display = 'none';
-    if (rawToggleText) rawToggleText.textContent = 'Lihat Semua 30 Kavling & Filter Detail';
+    wrapper.style.display = 'none';
+    if (toggleBtn) toggleBtn.textContent = 'Lihat Semua 30 Kavling & Filter Detail';
   }
 }
 
@@ -8944,15 +8981,14 @@ function saveLotAndGoToDetail() {
 let isCustomDenahStudioActive = false;
 
 const ROOM_CATALOG_PALETTE = [
-  { type: 'master_bed', name: 'Kamar Tidur Utama', w: 4.0, l: 3.5, icon: 'bed', color: '#2d6a4f', bg: '#f2f8f5' },
-  { type: 'kid_bed', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, icon: 'bed', color: '#2b5f75', bg: '#f0f6f8' },
-  { type: 'living', name: 'Ruang Keluarga & Tamu', w: 4.5, l: 3.5, icon: 'sofa', color: '#7a5a22', bg: '#fcf8f2' },
-  { type: 'kitchen', name: 'Dapur & Ruang Makan', w: 3.5, l: 3.0, icon: 'kitchen', color: '#556b2f', bg: '#f6f9f2' },
-  { type: 'bathroom', name: 'Kamar Mandi Utama', w: 2.5, l: 2.0, icon: 'bath', color: '#206371', bg: '#f0f8fa' },
-  { type: 'powder_room', name: 'Kamar Mandi Tamu', w: 2.0, l: 1.5, icon: 'bath', color: '#4a6b5d', bg: '#f2f6f4' },
-  { type: 'carport', name: 'Carport Teduh', w: 5.0, l: 3.0, icon: 'car', color: '#3d4f45', bg: '#f2f4f3' },
-  { type: 'garden', name: 'Taman Zen Belakang', w: 3.0, l: 2.5, icon: 'tree', color: '#2e7d32', bg: '#f1f8f3' },
-  { type: 'office', name: 'Ruang Kerja / Studio', w: 3.0, l: 2.5, icon: 'desk', color: '#4a4063', bg: '#f5f3f9' }
+  { type: 'master_bed', name: 'Kamar Tidur Utama', w: 4.0, l: 3.5, image: 'master-bedroom.svg', color: '#2d6a4f', bg: '#f2f8f5' },
+  { type: 'kid_bed', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, image: 'kid-bedroom.svg', color: '#2b5f75', bg: '#f0f6f8' },
+  { type: 'living', name: 'Ruang Keluarga & Tamu', w: 4.5, l: 3.5, image: 'living-room.svg', color: '#7a5a22', bg: '#fcf8f2' },
+  { type: 'kitchen', name: 'Dapur & Ruang Makan', w: 3.5, l: 3.0, image: 'kitchen-dining.svg', color: '#556b2f', bg: '#f6f9f2' },
+  { type: 'bathroom', name: 'Kamar Mandi Utama', w: 2.5, l: 2.0, image: 'master-bathroom.svg', color: '#206371', bg: '#f0f8fa' },
+  { type: 'carport', name: 'Carport Teduh', w: 5.0, l: 3.0, image: 'carport.svg', color: '#3d4f45', bg: '#f2f4f3' },
+  { type: 'garden', name: 'Taman Zen Belakang', w: 3.0, l: 2.5, image: 'zen-garden.svg', color: '#2e7d32', bg: '#f1f8f3' },
+  { type: 'office', name: 'Ruang Kerja / Studio', w: 3.0, l: 2.5, image: 'home-office.svg', color: '#4a4063', bg: '#f5f3f9' }
 ];
 
 function getRoomSvgIcon(iconType) {
@@ -8977,27 +9013,27 @@ function initDefaultRoomsForUnit(unit) {
   const cluster = (unit && unit.cluster) || 'nagoya';
   if (cluster === 'osaka') {
     activeCustomRoomsList = [
-      { id: 'r1', name: 'Grand Master Bedroom Suite', w: 4.5, l: 4.0, x: 20, y: 20, type: 'master_bed', color: '#2d6a4f' },
-      { id: 'r2', name: 'Kamar Tidur Anak 1', w: 3.5, l: 3.0, x: 190, y: 20, type: 'kid_bed', color: '#2b5f75' },
-      { id: 'r3', name: 'Ruang Tamu & Keluarga Luas', w: 5.0, l: 4.0, x: 20, y: 140, type: 'living', color: '#7a5a22' },
-      { id: 'r4', name: 'Dapur Island & Ruang Makan', w: 4.0, l: 3.0, x: 190, y: 140, type: 'kitchen', color: '#556b2f' },
-      { id: 'r5', name: 'Double Carport Kanopi', w: 5.5, l: 3.5, x: 20, y: 260, type: 'carport', color: '#3d4f45' }
+      { id: 'r1', name: 'Grand Master Bedroom Suite', w: 4.5, l: 4.0, x: 15, y: 15, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+      { id: 'r2', name: 'Kamar Tidur Anak', w: 3.5, l: 3.0, x: 175, y: 15, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+      { id: 'r3', name: 'Ruang Tamu & Keluarga Luas', w: 4.5, l: 3.5, x: 15, y: 135, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+      { id: 'r4', name: 'Dapur Island & Ruang Makan', w: 3.5, l: 3.0, x: 175, y: 135, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+      { id: 'r5', name: 'Double Carport Kanopi', w: 5.0, l: 3.0, x: 15, y: 250, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
     ];
   } else if (cluster === 'tokyo') {
     activeCustomRoomsList = [
-      { id: 'r1', name: 'Kamar Tidur Utama + Balkon', w: 4.0, l: 3.5, x: 20, y: 20, type: 'master_bed', color: '#2d6a4f' },
-      { id: 'r2', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, x: 180, y: 20, type: 'kid_bed', color: '#2b5f75' },
-      { id: 'r3', name: 'Ruang Keluarga Japandi', w: 4.0, l: 3.5, x: 20, y: 130, type: 'living', color: '#7a5a22' },
-      { id: 'r4', name: 'Dapur & Meja Bar', w: 3.5, l: 2.5, x: 180, y: 130, type: 'kitchen', color: '#556b2f' },
-      { id: 'r5', name: 'Carport 2 Mobil', w: 5.0, l: 3.0, x: 20, y: 250, type: 'carport', color: '#3d4f45' }
+      { id: 'r1', name: 'Kamar Tidur Utama + Balkon', w: 4.0, l: 3.5, x: 15, y: 15, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+      { id: 'r2', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, x: 170, y: 15, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+      { id: 'r3', name: 'Ruang Keluarga Japandi', w: 4.0, l: 3.5, x: 15, y: 130, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+      { id: 'r4', name: 'Dapur & Meja Bar', w: 3.5, l: 2.5, x: 170, y: 130, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+      { id: 'r5', name: 'Carport 2 Mobil', w: 4.5, l: 3.0, x: 15, y: 245, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
     ];
   } else {
     activeCustomRoomsList = [
-      { id: 'r1', name: 'Kamar Tidur Utama', w: 3.5, l: 3.5, x: 20, y: 20, type: 'master_bed', color: '#2d6a4f' },
-      { id: 'r2', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, x: 170, y: 20, type: 'kid_bed', color: '#2b5f75' },
-      { id: 'r3', name: 'Ruang Tamu Terbuka', w: 4.0, l: 3.0, x: 20, y: 130, type: 'living', color: '#7a5a22' },
-      { id: 'r4', name: 'Dapur Sehat & Ruang Makan', w: 3.0, l: 2.5, x: 170, y: 130, type: 'kitchen', color: '#556b2f' },
-      { id: 'r5', name: 'Carport & Taman Depan', w: 4.5, l: 3.0, x: 20, y: 250, type: 'carport', color: '#3d4f45' }
+      { id: 'r1', name: 'Kamar Tidur Utama', w: 3.5, l: 3.5, x: 15, y: 15, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+      { id: 'r2', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, x: 165, y: 15, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+      { id: 'r3', name: 'Ruang Tamu Terbuka', w: 4.0, l: 3.0, x: 15, y: 130, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+      { id: 'r4', name: 'Dapur Sehat & Ruang Makan', w: 3.0, l: 2.5, x: 165, y: 130, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+      { id: 'r5', name: 'Carport & Taman Depan', w: 4.5, l: 3.0, x: 15, y: 245, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
     ];
   }
   selectedCustomRoomId = activeCustomRoomsList[0].id;
@@ -9109,9 +9145,9 @@ function renderUnitDetailFloorplanAndCustomizer(unit) {
         </div>
         <div class="palette-grid">
           ${ROOM_CATALOG_PALETTE.map(item => `
-            <div class="palette-room-card" onclick="addRoomFromPalette('${item.type}')">
-              <div class="prc-icon-wrap" style="color:${item.color};">
-                ${getRoomSvgIcon(item.icon)}
+            <div class="palette-room-card" onclick="addRoomFromPalette('${item.type}')" title="Klik untuk pasang ruangan ini ke kanvas">
+              <div class="prc-thumb-box">
+                <img src="assets/rooms/${item.image}" alt="${item.name}" class="prc-thumb-img" draggable="false" />
               </div>
               <div class="prc-info">
                 <strong class="prc-name">${item.name}</strong>
@@ -9161,8 +9197,8 @@ function renderPlacedRoomsHtml() {
           <span class="cri-title" title="${room.name}">${room.name}</span>
           <span class="cri-dim-badge">${room.w} × ${room.l}m</span>
         </div>
-        <div class="cri-icon-box">
-          ${getRoomSvgIcon(room.icon || 'bed')}
+        <div class="cri-img-box">
+          <img src="assets/rooms/${room.image || 'master-bedroom.svg'}" alt="${room.name}" class="cri-room-visual-img" draggable="false" />
         </div>
         <div class="cri-footer">
           <span class="cri-area-tag">${area} m²</span>
@@ -9307,8 +9343,9 @@ function addRoomFromPalette(typeKey) {
     name: sample.name,
     w: sample.w,
     l: sample.l,
-    x: 30 + (activeCustomRoomsList.length * 15) % 120,
-    y: 30 + (activeCustomRoomsList.length * 20) % 140,
+    image: sample.image,
+    x: 20 + (activeCustomRoomsList.length * 15) % 110,
+    y: 20 + (activeCustomRoomsList.length * 20) % 130,
     type: sample.type,
     color: sample.color
   };

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200">
+  <rect width="160" height="200" fill="#e8eae8" rx="6"/>
+  <!-- Paving Stone Grid -->
+  <path d="M0 25h160M0 50h160M0 75h160M0 100h160M0 125h160M0 150h160M0 175h160M25 0v200M50 0v200M75 0v200M100 0v200M125 0v200M150 0v200" stroke="#d5dad6" stroke-width="1"/>
+  <rect x="2" y="2" width="156" height="196" fill="none" stroke="#3d4f45" stroke-width="3" rx="4"/>
+  <!-- Car Silhouette Top-Down -->
+  <path d="M45 40c0-12 12-18 35-18s35 6 35 18v110c0 10-10 16-35 16s-35-6-35-16z" fill="#2d3732" stroke="#111" stroke-width="1.5"/>
+  <!-- Car Windshield & Roof -->
+  <path d="M52 55c0-4 6-8 28-8s28 4 28 8v20c0 4-6 6-28 6s-28-2-28-6z" fill="#718278"/>
+  <rect x="56" y="85" width="48" height="40" rx="3" fill="#1e2622"/>
+  <!-- Rear Window -->
+  <path d="M54 135c0-2 6-4 26-4s26 2 26 4v10c0 3-6 5-26 5s-26-2-26-5z" fill="#718278"/>
+  <!-- Side Mirrors -->
+  <rect x="38" y="60" width="7" height="12" rx="2" fill="#2d3732"/>
+  <rect x="115" y="60" width="7" height="12" rx="2" fill="#2d3732"/>
+  <!-- Label -->
+  <rect x="25" y="172" width="110" height="20" rx="3" fill="rgba(61,79,69,0.9)"/>
+  <text x="80" y="186" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle">CARPORT KANOPI</text>
+</svg>
