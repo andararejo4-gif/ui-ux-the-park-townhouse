@@ -6310,7 +6310,8 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     berandaFacilityMarkersList = [];
   }
 
-  MAP_FACILITIES.forEach((f) => {
+  const sourceFacilities = (isBeranda && typeof NEARBY_17_LOCATIONS !== 'undefined') ? NEARBY_17_LOCATIONS : MAP_FACILITIES;
+  sourceFacilities.forEach((f) => {
     const marker = L.marker(f.latLng, { icon: facilityIcon(f) }).addTo(map);
     marker.on('click', () => {
       openFacilityDetail(f.id, null, isBeranda);
@@ -6609,7 +6610,7 @@ function openLocationCard(item, isModal = false, isBeranda = false) {
 
   if (categoryEl) categoryEl.textContent = item.category || 'FASILITAS';
   if (distTextEl) {
-    distTextEl.textContent = item.distance > 0 ? `~${item.distance} km · ${item.duration}` : item.duration;
+    distTextEl.textContent = item.dualDist ? item.dualDist : (item.distance > 0 ? `~${item.distance} km · ${item.duration}` : item.duration);
   }
   if (iconBadgeEl) iconBadgeEl.innerHTML = getCategoryIconSvg(item.iconType);
   if (titleEl) titleEl.textContent = item.name;
@@ -6674,7 +6675,7 @@ function closeModalLocationCard() {
 }
 
 function openFacilityDetail(id, btnEl, isBeranda = false) {
-  const allList = [...MAP_FACILITIES, ...MAP_EXTRA_SPOTS, ...MAP_CLUSTERS];
+  const allList = [...(typeof NEARBY_17_LOCATIONS !== 'undefined' ? NEARBY_17_LOCATIONS : []), ...MAP_FACILITIES, ...MAP_EXTRA_SPOTS, ...MAP_CLUSTERS];
   const item = allList.find((f) => f.id === id);
   if (!item) return;
 
@@ -9114,6 +9115,7 @@ let currentBerandaSearchRadius = 5000;
 let currentBerandaCategoryFilter = 'all';
 
 function initBerandaLeafletMap() {
+  renderBerandaNearbyList();
   const mapEl = document.getElementById('berandaLeafletMap');
   if (!mapEl) return;
 
@@ -10870,4 +10872,267 @@ function applyDetailMapFilters() {
       detailUnitLeafletMapInstance.removeLayer(marker);
     }
   });
+}
+
+
+const NEARBY_17_LOCATIONS = [
+  {
+    id: 'stadion-gelora',
+    name: 'Stadion Gelora Merdeka Sukoharjo',
+    short: 'Gelora Merdeka',
+    category: 'OLAHRAGA & REKREASI',
+    catSlug: 'olahraga',
+    dualDist: '± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)',
+    latLng: [-7.6745, 110.8445],
+    distance: 0.1,
+    duration: '± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)',
+    iconType: 'sports',
+    desc: 'Kompleks stadion olahraga kebanggaan Sukoharjo untuk jogging, sepakbola, dan kebugaran keluarga.',
+    sellingPoint: 'Hanya sepelemparan batu dari Nagoya, sarana olahraga aktif setiap hari.'
+  },
+  {
+    id: 'lapangan-basket',
+    name: 'Lapangan Basket',
+    short: 'Lap. Basket',
+    category: 'OLAHRAGA & REKREASI',
+    catSlug: 'olahraga',
+    dualDist: '± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)',
+    latLng: [-7.6748, 110.8448],
+    distance: 0.1,
+    duration: '± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)',
+    iconType: 'sports',
+    desc: 'Lapangan basket standar publik di kompleks Gelora Merdeka, aktif untuk latihan dan komunitas anak muda.',
+    sellingPoint: 'Fasilitas olahraga rekreasi remaja dan anak-anak sangat dekat.'
+  },
+  {
+    id: 'lapangan-tenis',
+    name: 'Lapangan Tenis',
+    short: 'Lap. Tenis',
+    category: 'OLAHRAGA & REKREASI',
+    catSlug: 'olahraga',
+    dualDist: '± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)',
+    latLng: [-7.6752, 110.8450],
+    distance: 0.1,
+    duration: '± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)',
+    iconType: 'sports',
+    desc: 'Lapangan tenis outdoor berkualitas untuk menjaga kebugaran fisik dan networking olahraga.',
+    sellingPoint: 'Gaya hidup sehat tenis dan kebugaran dapat dinikmati setiap pagi/sore.'
+  },
+  {
+    id: 'lapangan-skateboard',
+    name: 'Lapangan Skateboard',
+    short: 'Skatepark',
+    category: 'OLAHRAGA & REKREASI',
+    catSlug: 'olahraga',
+    dualDist: '± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)',
+    latLng: [-7.6742, 110.8452],
+    distance: 0.1,
+    duration: '± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)',
+    iconType: 'sports',
+    desc: 'Area skatepark terbuka untuk komunitas papan luncur dan inline skate di kawasan Gelora Merdeka.',
+    sellingPoint: 'Wadah kreativitas dan hobi generasi muda langsung di samping kawasan.'
+  },
+  {
+    id: 'lapangan-panahan',
+    name: 'Lapangan Panahan',
+    short: 'Lap. Panahan',
+    category: 'OLAHRAGA & REKREASI',
+    catSlug: 'olahraga',
+    dualDist: '± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)',
+    latLng: [-7.6739, 110.8455],
+    distance: 0.1,
+    duration: '± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)',
+    iconType: 'sports',
+    desc: 'Fasilitas panahan outdoor yang aman dan terstandar untuk latihan fokus dan konsentrasi.',
+    sellingPoint: 'Olahraga prestisius dan sunnah dalam jangkauan jalan kaki santai.'
+  },
+  {
+    id: 'masjid-al-hidayah',
+    name: 'Masjid Al-Hidayah',
+    short: 'Masjid Hidayah',
+    category: 'IBADAH',
+    catSlug: 'ibadah',
+    dualDist: '± 50 m (Tokyo/Osaka) / ± 700 m (Nagoya)',
+    latLng: [-7.6708, 110.8395],
+    distance: 0.05,
+    duration: '± 50 m (Tokyo/Osaka) / ± 700 m (Nagoya)',
+    iconType: 'mosque',
+    desc: 'Masjid jami warga yang makmur dan nyaman untuk salat lima waktu berjamaah serta kegiatan keagamaan.',
+    sellingPoint: 'Hanya 50 meter dari gerbang Tokyo & Osaka, langkah kaki menuju rumah ibadah.'
+  },
+  {
+    id: 'smkn1-sukoharjo',
+    name: 'SMKN 1 Sukoharjo',
+    short: 'SMKN 1',
+    category: 'PENDIDIKAN',
+    catSlug: 'pendidikan',
+    dualDist: '± 300 m (Tokyo/Osaka) / ± 750 m (Nagoya)',
+    latLng: [-7.6715, 110.8410],
+    distance: 0.3,
+    duration: '± 300 m (Tokyo/Osaka) / ± 750 m (Nagoya)',
+    iconType: 'school',
+    desc: 'Sekolah Menengah Kejuruan Negeri rujukan favorit dengan jurusan teknologi dan kejuruan unggulan.',
+    sellingPoint: 'Anak sekolah cukup berjalan kaki santai atau bersepeda beberapa menit.'
+  },
+  {
+    id: 'rsud-ir-soekarno',
+    name: 'RSUD IR Soekarno Kabupaten Sukoharjo',
+    short: 'RSUD Soekarno',
+    category: 'KESEHATAN',
+    catSlug: 'kesehatan',
+    dualDist: '± 2.2 km (Tokyo/Osaka) / ± 2.3 km (Nagoya)',
+    latLng: [-7.6845, 110.8385],
+    distance: 2.2,
+    duration: '± 2.2 km (Tokyo/Osaka) / ± 2.3 km (Nagoya)',
+    iconType: 'hospital',
+    desc: 'Rumah Sakit Umum Daerah Tipe B rujukan utama dengan IGD 24 jam dan dokter spesialis lengkap.',
+    sellingPoint: 'Ketenangan hati dengan akses fasilitas medis darurat terdepan di bawah 7 menit.'
+  },
+  {
+    id: 'kejaksaan-negeri',
+    name: 'Kejaksaan Negeri Sukoharjo',
+    short: 'Kejaksaan',
+    category: 'PEMERINTAHAN',
+    catSlug: 'pemerintahan',
+    dualDist: '± 250 m (Tokyo/Osaka) / ± 700 m (Nagoya)',
+    latLng: [-7.6722, 110.8408],
+    distance: 0.25,
+    duration: '± 250 m (Tokyo/Osaka) / ± 700 m (Nagoya)',
+    iconType: 'government',
+    desc: 'Kantor Kejaksaan Negeri Sukoharjo di koridor pusat pemerintahan sipil daerah.',
+    sellingPoint: 'Kawasan tertib hukum dan aman dengan presensi instansi penegak hukum di sekitar.'
+  },
+  {
+    id: 'kemenag-sukoharjo',
+    name: 'Kantor Kementerian Agama Kabupaten Sukoharjo',
+    short: 'Kemenag',
+    category: 'PEMERINTAHAN',
+    catSlug: 'pemerintahan',
+    dualDist: '± 250 m (Tokyo/Osaka) / ± 700 m (Nagoya)',
+    latLng: [-7.6720, 110.8412],
+    distance: 0.25,
+    duration: '± 250 m (Tokyo/Osaka) / ± 700 m (Nagoya)',
+    iconType: 'government',
+    desc: 'Kantor Kemenag Sukoharjo untuk urusan administrasi keagamaan, madrasah, dan bimbingan masyarakat.',
+    sellingPoint: 'Layanan administrasi publik instansi vertikal berada di koridor yang sama.'
+  },
+  {
+    id: 'plhut-sukoharjo',
+    name: 'Pusat Layanan Haji dan Umrah Terpadu',
+    short: 'PLHUT',
+    category: 'PEMERINTAHAN',
+    catSlug: 'pemerintahan',
+    dualDist: '± 250 m (Tokyo/Osaka) / ± 700 m (Nagoya)',
+    latLng: [-7.6718, 110.8415],
+    distance: 0.25,
+    duration: '± 250 m (Tokyo/Osaka) / ± 700 m (Nagoya)',
+    iconType: 'government',
+    desc: 'Pusat administrasi dan pelayanan satu atap bagi calon jemaah haji dan umrah Kabupaten Sukoharjo.',
+    sellingPoint: 'Akses mudah dan nyaman untuk pengurusan pendaftaran dan manasik ibadah ke tanah suci.'
+  },
+  {
+    id: 'alun-alun-sukoharjo',
+    name: 'Alun-Alun Kota Sukoharjo',
+    short: 'Alun-Alun',
+    category: 'REKREASI',
+    catSlug: 'rekreasi',
+    dualDist: '± 1,9 km (Tokyo/Osaka) / ± 1.7 km (Nagoya)',
+    latLng: [-7.6865, 110.8355],
+    distance: 1.7,
+    duration: '± 1,9 km (Tokyo/Osaka) / ± 1.7 km (Nagoya)',
+    iconType: 'park',
+    desc: 'Jantung ruang terbuka publik, sentra kuliner malam khas, dan area bermain anak di pusat kota.',
+    sellingPoint: 'Rekreasi keluarga murah meriah dan kuliner malam Sukoharjo hanya 5 menit berkendara.'
+  },
+  {
+    id: 'taman-pramuka',
+    name: 'Taman Pramuka',
+    short: 'Taman Pramuka',
+    category: 'REKREASI',
+    catSlug: 'rekreasi',
+    dualDist: '± 1,9 km (Tokyo/Osaka) / ± 1.7 km (Nagoya)',
+    latLng: [-7.6835, 110.8360],
+    distance: 1.7,
+    duration: '± 1,9 km (Tokyo/Osaka) / ± 1.7 km (Nagoya)',
+    iconType: 'park',
+    desc: 'Taman hijau rindang untuk santai sore, jogging, dan kegiatan pramuka serta rekreasi alam terbuka.',
+    sellingPoint: 'Oksigen segar dan pepohonan hijau penyejuk kota dekat dari kawasan hunian.'
+  },
+  {
+    id: 'univ-bangun-nusantara',
+    name: 'Universitas Veteran Bangun Nusantara',
+    short: 'Univet',
+    category: 'PENDIDIKAN',
+    catSlug: 'pendidikan',
+    dualDist: '± 500 m (Tokyo/Osaka) / ± 1.3 km (Nagoya)',
+    latLng: [-7.6750, 110.8355],
+    distance: 0.5,
+    duration: '± 500 m (Tokyo/Osaka) / ± 1.3 km (Nagoya)',
+    iconType: 'school',
+    desc: 'Perguruan tinggi swasta terbesar di Sukoharjo dengan berbagai fakultas dan ribuan mahasiswa aktif.',
+    sellingPoint: 'Daya tarik investasi sewa dan kos eksklusif dengan target pasar mahasiswa dan dosen.'
+  },
+  {
+    id: 'sma3-sukoharjo',
+    name: 'SMA 3 Sukoharjo',
+    short: 'SMA 3',
+    category: 'PENDIDIKAN',
+    catSlug: 'pendidikan',
+    dualDist: '± 400 m (Tokyo/Osaka) / ± 1.2 km (Nagoya)',
+    latLng: [-7.6735, 110.8370],
+    distance: 0.4,
+    duration: '± 400 m (Tokyo/Osaka) / ± 1.2 km (Nagoya)',
+    iconType: 'school',
+    desc: 'Sekolah Menengah Atas favorit dengan prestasi akademik dan ekstrakurikuler unggulan.',
+    sellingPoint: 'Pendidikan lanjutan terbaik bagi putra-putri tanpa terjebak kemacetan pagi.'
+  },
+  {
+    id: 'sd-jombor-3',
+    name: 'SD Negeri Jombor 3 Sukoharjo',
+    short: 'SD Jombor 3',
+    category: 'PENDIDIKAN',
+    catSlug: 'pendidikan',
+    dualDist: '± 400 m (Tokyo/Osaka) / ± 1.1 km (Nagoya)',
+    latLng: [-7.6728, 110.8375],
+    distance: 0.4,
+    duration: '± 400 m (Tokyo/Osaka) / ± 1.1 km (Nagoya)',
+    iconType: 'school',
+    desc: 'Sekolah dasar negeri lingkungan terdekat yang ramah anak dan asri.',
+    sellingPoint: 'Anak usia sekolah dasar aman diantar jemput dalam hitungan 2 menit.'
+  },
+  {
+    id: 'pusat-perbelanjaan',
+    name: 'Pusat Perbelanjaan',
+    short: 'Pusat Belanja',
+    category: 'BELANJA',
+    catSlug: 'belanja',
+    dualDist: '± 500 m (Tokyo/Osaka) / ± 700 m (Nagoya)',
+    latLng: [-7.6755, 110.8400],
+    distance: 0.5,
+    duration: '± 500 m (Tokyo/Osaka) / ± 700 m (Nagoya)',
+    iconType: 'market',
+    desc: 'Sentra belanja kebutuhan harian, minimarket, pasar segar, dan pertokoan niaga lengkap.',
+    sellingPoint: 'Kebutuhan dapur, logistik rumah tangga, dan perbankan terpenuhi tanpa keluar kota.'
+  }
+];
+
+function renderBerandaNearbyList() {
+  const grid = document.getElementById('berandaNearbyListGrid');
+  if (!grid) return;
+
+  grid.innerHTML = NEARBY_17_LOCATIONS.map(loc => `
+    <div class="nearby-facility-card" onclick="openFacilityDetail('${loc.id}', null, true)" role="button" tabindex="0">
+      <div class="nearby-facility-top">
+        <span class="nearby-facility-name">${loc.name}</span>
+        <span class="nearby-cat-pill cat-${loc.catSlug}">${loc.category.split(' ')[0]}</span>
+      </div>
+      <div class="nearby-distance-box">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>${loc.dualDist}</span>
+      </div>
+    </div>
+  `).join('');
 }

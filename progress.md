@@ -5989,3 +5989,38 @@
     - Converted `.invest-pillars-grid` to `grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important;`.
     - Rescaled `.pillar-img-box` to `clamp(65px, 11vw, 90px)` with tailored typography (`.pillar-title` 11px, `.pillar-desc` 9px) for clean responsive alignment.
 - **Status**: Completed, Verified via Chrome DevTools MCP & Committed via RTK.
+---
+
+### [2026-11-27] Progress #124: 17 Nearby Locations Dual Distances Grid, Hero Banner Zero Gap, and Unit Detail Navbar Verification
+- **Context & Objective**:
+  1. Update nearby locations list with the 17 exact locations and dual distance measurements (Nagoya vs Tokyo/Osaka).
+  2. Eliminate vertical margin/gap between the Beranda top video banner (#berandaTopVideoBanner) and the adjacent frame directly underneath (.beranda-hero-box).
+  3. Verify and refine the unit detail navbar back button (.btn-detail-nav-back) and flush border layout with zero gaps.
+- **Key Changes Implemented**:
+  - **17 Nearby Locations Dual Distance System (app.js, index.html, styles.css)**:
+    - Added NEARBY_17_LOCATIONS data array with all 17 venues and dual distances:
+      1. Stadion Gelora Merdeka Sukoharjo (Olahraga): ± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)
+      2. Lapangan Basket (Olahraga): ± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)
+      3. Lapangan Tenis (Olahraga): ± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)
+      4. Lapangan Skateboard (Olahraga): ± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)
+      5. Lapangan Panahan (Olahraga): ± 100 m (Nagoya) / ± 300 m (Tokyo/Osaka)
+      6. Masjid Al-Hidayah (Ibadah): ± 50 m (Tokyo/Osaka) / ± 700 m (Nagoya)
+      7. SMKN 1 Sukoharjo (Pendidikan): ± 300 m (Tokyo/Osaka) / ± 750 m (Nagoya)
+      8. RSUD IR Soekarno Kabupaten Sukoharjo (Kesehatan): ± 2.2 km (Tokyo/Osaka) / ± 2.3 km (Nagoya)
+      9. Kejaksaan Negeri Sukoharjo (Pemerintahan): ± 250 m (Tokyo/Osaka) / ± 700 m (Nagoya)
+      10. Kantor Kementerian Agama Kabupaten Sukoharjo (Pemerintahan): ± 250 m (Tokyo/Osaka) / ± 700 m (Nagoya)
+      11. Pusat Layanan Haji dan Umrah Terpadu (Pemerintahan): ± 250 m (Tokyo/Osaka) / ± 700 m (Nagoya)
+      12. Alun-Alun Kota Sukoharjo (Rekreasi): ± 1,9 km (Tokyo/Osaka) / ± 1.7 km (Nagoya)
+      13. Taman Pramuka (Rekreasi): ± 1,9 km (Tokyo/Osaka) / ± 1.7 km (Nagoya)
+      14. Universitas Veteran Bangun Nusantara (Pendidikan): ± 500 m (Tokyo/Osaka) / ± 1.3 km (Nagoya)
+      15. SMA 3 Sukoharjo (Pendidikan): ± 400 m (Tokyo/Osaka) / ± 1.2 km (Nagoya)
+      16. SD Negeri Jombor 3 Sukoharjo (Pendidikan): ± 400 m (Tokyo/Osaka) / ± 1.1 km (Nagoya)
+      17. Pusat Perbelanjaan (Belanja): ± 500 m (Tokyo/Osaka) / ± 700 m (Nagoya)
+    - Embedded #berandaNearbyBlock under Leaflet Map with dynamic card grid, category badges, dual distance chips, and click-to-focus interactivity that flies the map and opens the location detail card.
+  - **Hero Video Banner Zero Gap (styles.css)**:
+    - Removed margin-bottom: 22px !important on .beranda-top-video-banner, replaced with margin-bottom: 0 !important; padding-bottom: 0 !important.
+    - Set .beranda-hero-box to margin-top: 0 !important; padding-top: 8px !important.
+    - Verified via Chrome DevTools MCP: bounding box gap equals exactly 0.000px.
+  - **Unit Detail Navbar & Back Button Verification (styles.css)**:
+    - Styled .btn-detail-nav-back with high-contrast #f7ecd6 text, gold arrow stroke, rgba(255, 255, 255, 0.15) backdrop, 44x44px touch target, and flush connection to the hero image frame.
+- **Status**: Completed, Verified via Chrome DevTools MCP & Committed via RTK.
