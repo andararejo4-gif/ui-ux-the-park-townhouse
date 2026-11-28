@@ -6417,3 +6417,41 @@
     - `siteplan_unit_preview_card.png`: Verifying that clicking lot `B.03` shows the quick unit preview card over the map and keeps the site plan open.
     - `siteplan_unit_detail_modal.png`: Verifying that clicking the preview card opens the full unit detail modal.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-28] Progress #138: Button Redundancy Removal, Direct Canvas Drag & Resize Handles, and Architect Blueprint Margins
+- **Context & Objective**:
+  1. Eliminate all redundant buttons across pages (specifically remove floating action menu #floatingReturnWidget with label 'Pintu Awal', and eliminate duplicate header badges).
+  2. Implement direct canvas drag & drop and direct width/length resizing via interactive edge/corner handles on the Denahku canvas (#customLandCanvas).
+  3. Reconfigure default room layouts and margins to match the user-provided 2-floor architectural blueprint (media_1795849605598_60393098.jpg).
+  4. Enforce strict building size (LB) selection rules based on lot land area (LT), disabling incompatible LBs.
+- **Key Changes Implemented**:
+  - **Button Redundancy Elimination (index.html, styles.css, pp.js)**:
+    - Removed #floatingReturnWidget from the DOM and added .floating-return-widget { display: none !important; } to styles.
+    - Hid duplicate #personaPageNavBadge in dedicated persona views.
+    - Verified clean navigation across Beranda, Katalog Unit, Site Plan, Fasilitas, and Persona pages.
+  - **Architect Blueprint Margins & Layout Configuration (pp.js)**:
+    - **Lantai 1 (LT 63 m² / 6.0m × 10.5m)**:
+      - Left column: Taman Belakang (3.5×1.0m), Garasi Mobil Dalam (2.5×5.0m), Carport 1 (2.5×4.5m).
+      - Right column: Kamar 1 (2.5×2.0m), Toilet 1 (1.5×1.3m), Toilet 2 (1.5×1.3m), Dapur & Dining (2.0×2.0m), R. Tamu & Keluarga (3.5×2.0m), Teras Depan & Tabebuya (3.5×3.0m).
+    - **Lantai 2 (6.0m × 10.5m)**:
+      - Kamar 3 (3.5×2.0m, top), Tangga & Void (1.5×5.0m, right), Kamar 2 (2.6×3.0m, bottom left), Balkon Fasad (2.6×1.5m, bottom).
+  - **Interactive Direct Canvas Drag & Resize Engine (pp.js, styles.css)**:
+    - Embedded .cri-resize-handle: .handle-e (resizes width w), .handle-s (resizes length l), and .handle-se (resizes both dimensions).
+    - Pointer event handlers support real-time dragging, bounds clipping within boundary walls, snapping to 0.5m increments, and live recalculation of area tags, dimension badges, inspector steppers, and total LB usage.
+  - **Strict LT-to-LB Pairing (pp.js, styles.css)**:
+    - Implemented LT_LB_ALLOWED_MAP:
+      - LT 60/63 $\rightarrow$ LB 60 & LB 75
+      - LT 88, 90, 100, 125 $\rightarrow$ LB 70 & LB 95
+      - LT 93 $\rightarrow$ LB 60 & LB 75
+      - LT 99, 110 $\rightarrow$ LB 80 & LB 110
+    - Non-permitted LBs are styled with .is-disabled, disabled, and informational tooltips.
+- **Verification**:
+  - Validated syntax with 
+ode -c app.js.
+  - Tested in Headless Chrome via Chrome DevTools MCP:
+    - Verified Lantai 1 and Lantai 2 canvas layouts matching the architectural drawing.
+    - Verified direct drag & drop movement and handle-based resizing.
+    - Verified LB button restrictions and complete absence of redundant floating buttons.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

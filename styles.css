@@ -26392,3 +26392,133 @@ text-transform: uppercase !important;
   border-color: rgba(223, 185, 109, 0.6);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
+
+
+/* ==========================================================================
+   DENAHKU CANVAS RESIZE HANDLES & REDUNDANCY ELIMINATION
+   ========================================================================== */
+
+/* Redundancy Elimination */
+.floating-return-widget,
+#floatingReturnWidget {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+#personaPageNavBadge {
+  display: none !important;
+}
+
+/* Denahku Canvas Height & Resize Handles */
+.custom-land-canvas {
+  height: 480px !important;
+  min-height: 480px !important;
+}
+
+.canvas-room-item {
+  position: absolute;
+  box-sizing: border-box;
+  touch-action: none;
+  border: 1.5px solid #2d6a4f;
+  border-radius: 6px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4px;
+}
+
+.canvas-room-item.is-selected {
+  border-color: #dfb96d !important;
+  box-shadow: 0 0 0 2px #dfb96d, 0 6px 14px rgba(0, 0, 0, 0.25) !important;
+  z-index: 40 !important;
+}
+
+/* Interactive Direct Canvas Resize Handles */
+.cri-resize-handle {
+  position: absolute;
+  z-index: 50;
+  touch-action: none;
+  user-select: none;
+}
+
+.cri-resize-handle.handle-e {
+  right: -5px;
+  top: 15%;
+  bottom: 15%;
+  width: 10px;
+  cursor: ew-resize;
+  background: transparent;
+}
+.cri-resize-handle.handle-e::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 18px;
+  background: #dfb96d;
+  border: 1px solid #11332a;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.cri-resize-handle.handle-s {
+  bottom: -5px;
+  left: 15%;
+  right: 15%;
+  height: 10px;
+  cursor: ns-resize;
+  background: transparent;
+}
+.cri-resize-handle.handle-s::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 4px;
+  background: #dfb96d;
+  border: 1px solid #11332a;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.cri-resize-handle.handle-se {
+  right: -6px;
+  bottom: -6px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  background: transparent;
+}
+.cri-resize-handle.handle-se::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 9px;
+  height: 9px;
+  background: #dfb96d;
+  border: 1.5px solid #11332a;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+/* Disabled LB Selector Buttons (Strict LT-LB Pairing) */
+.denah-lb-btn.is-disabled {
+  opacity: 0.32 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  filter: grayscale(0.85);
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+.denah-lb-btn.is-disabled strong {
+  color: #64748b !important;
+}
+.denah-lb-btn.is-disabled small {
+  color: #475569 !important;
+}
