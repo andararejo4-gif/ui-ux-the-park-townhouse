@@ -6393,3 +6393,27 @@
   - Validated syntax with `node -c app.js`.
   - Captured Headless Chrome screenshots (`cermin_restored_default.png`, `cermin_restored_p1_keluarga.png`, `cermin_restored_p5_upgrade.png`).
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-28] Progress #137: Interactive Site Plan Unit Preview Card (Gambaran Unit Sebelum Buka Halaman Unit)
+- **Context & Objective**:
+  - Prevent the site plan from directly opening the full unit detail page on lot marker click.
+  - Implement a dedicated unit preview card ("gambaran unit") first when a lot pin or quick selector pill is tapped on the site plan map.
+  - Only open the full unit detail page/modal when the user clicks the unit preview card or its CTA button ("Lihat Halaman Unit →").
+- **Key Changes Implemented**:
+  - **Site Plan Floating Preview Card (`index.html`, `styles.css`, `app.js`)**:
+    - Created `#siteplanUnitPreviewCard` floating gracefully over the bottom of the site plan map (`#pageSiteplanMapContainer`).
+    - Displays complete unit overview: 3D Japandi house exterior thumbnail, status badge (`TERSEDIA`/`BOOKING`/`TERJUAL`), cluster name, kavling title (e.g. `Kavling B.03`), specs (`LB 75 m² / LT 63 m² · 2 Lantai Japandi`), cash price (`Rp 650 Juta`), and gold action pill `[Lihat Halaman Unit →]`.
+    - Added dismiss button `×` to close the preview anytime.
+  - **Click Handler Refactoring (`app.js`)**:
+    - Updated `handleSiteplanLotClick(lotId, clusterKey)`: removed automatic `openUnitDetail` timeout; now updates inspector and displays `#siteplanUnitPreviewCard`.
+    - Updated Room 04 site plan markers and pills: replaced direct `openUnitDetail` with `selectKavlingLot('${lot.id}')`.
+    - Added `showSiteplanUnitPreview()`, `hideSiteplanUnitPreview()`, `openPreviewedUnitDetail()`, and `openRoom4SelectedUnitDetail()`.
+    - Made the inspector house visual card (`#pageInspHouseVisualCard`) and `#kavlingDetailCard` in Room 04 interactive and clickable to open unit detail on demand.
+- **Verification**:
+  - Validated syntax with `node -c app.js`.
+  - Headless Chrome tests captured:
+    - `siteplan_unit_preview_card.png`: Verifying that clicking lot `B.03` shows the quick unit preview card over the map and keeps the site plan open.
+    - `siteplan_unit_detail_modal.png`: Verifying that clicking the preview card opens the full unit detail modal.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

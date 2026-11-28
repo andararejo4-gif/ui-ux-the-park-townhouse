@@ -2429,7 +2429,7 @@ function renderSitePlan(clusterKey) {
   const overlay = document.getElementById('siteplanLotsOverlay');
   if (overlay) {
     overlay.innerHTML = data.lots.map((lot) => `
-      <button class="siteplan-lot-marker ${(clusterKey === 'osaka' || clusterKey === 'tokyo') ? 'is-pink-lot' : ''}" style="left: ${lot.x}%; top: ${lot.y}%;" onclick="openUnitDetail('${clusterKey}', '${lot.id}')" type="button" title="Lihat Detail Kavling ${lot.name} (${lot.status})">
+      <button class="siteplan-lot-marker ${(clusterKey === 'osaka' || clusterKey === 'tokyo') ? 'is-pink-lot' : ''}" style="left: ${lot.x}%; top: ${lot.y}%;" onclick="selectKavlingLot('${lot.id}')" type="button" title="Pilih Kavling ${lot.name} (${lot.status})">
         ${lot.id}
       </button>
     `).join('');
@@ -2438,7 +2438,7 @@ function renderSitePlan(clusterKey) {
   const pillsRow = document.getElementById('kavlingPillsRow');
   if (pillsRow) {
     pillsRow.innerHTML = data.lots.map((lot) => `
-      <button class="kavling-pill-btn" id="pill-${lot.id}" onclick="openUnitDetail('${clusterKey}', '${lot.id}')" type="button" title="Buka Detail Unit ${lot.id}">
+      <button class="kavling-pill-btn" id="pill-${lot.id}" onclick="selectKavlingLot('${lot.id}')" type="button" title="Pilih Kavling ${lot.id}">
         ${lot.id} · ${lot.area}
       </button>
     `).join('');
@@ -9557,12 +9557,90 @@ function switchBerandaLotCluster(clusterKey, btnEl) {
   renderBerandaMasterplanSiteplan(clusterKey);
 }
 
+let currentPreviewedCluster = 'nagoya';
+let currentPreviewedLotId = 'B.03';
+
 function handleSiteplanLotClick(lotId, clusterKey) {
-  selectBerandaLot(lotId, clusterKey);
-  // When user clicks the interactive lot marker, open Unit Detail directly
-  setTimeout(() => {
-    openUnitDetail(clusterKey, lotId);
-  }, 120);
+  const cluster = clusterKey || currentBerandaLotCluster || 'nagoya';
+  currentPreviewedCluster = cluster;
+  currentPreviewedLotId = lotId;
+
+  // 1. Update selection state & inspector
+  selectBerandaLot(lotId, cluster);
+
+  // 2. Show floating Quick Unit Preview Card over Site Plan
+  showSiteplanUnitPreview(cluster, lotId);
+}
+
+function showSiteplanUnitPreview(cluster, lotId) {
+  currentPreviewedCluster = cluster;
+  currentPreviewedLotId = lotId;
+
+  const previewCard = document.getElementById('siteplanUnitPreviewCard');
+  if (!previewCard) return;
+
+  const data = SITEPLAN_DATA[cluster] || SITEPLAN_DATA.nagoya;
+  const lot = data.lots.find(l => l.id === lotId) || data.lots[0];
+  const plData = typeof getUnitPricelistData === 'function' ? getUnitPricelistData(cluster, lotId) : null;
+
+  const houseImgs = {
+    nagoya: 'assets/drive/house.jpeg',
+    tokyo: 'assets/drive/housee.jpeg',
+    osaka: 'assets/drive/dalam-9.png'
+  };
+
+  const imgEl = document.getElementById('supcHouseImg');
+  const statusEl = document.getElementById('supcStatusBadge');
+  const clusterEl = document.getElementById('supcCluster');
+  const titleEl = document.getElementById('supcTitle');
+  const specsEl = document.getElementById('supcSpecs');
+  const priceEl = document.getElementById('supcPrice');
+
+  if (imgEl) imgEl.src = houseImgs[cluster] || houseImgs.nagoya;
+  if (statusEl && lot) {
+    statusEl.textContent = (lot.status || 'Tersedia').toUpperCase();
+    const st = (lot.status || '').toLowerCase();
+    if (st.includes('booking') || st.includes('booked')) {
+      statusEl.className = 'supc-status-badge status-booked';
+    } else if (st.includes('terjual') || st.includes('sold')) {
+      statusEl.className = 'supc-status-badge status-sold';
+    } else {
+      statusEl.className = 'supc-status-badge status-available';
+    }
+  }
+
+  if (clusterEl) clusterEl.textContent = `KLASTER ${cluster.toUpperCase()}`;
+  if (titleEl) titleEl.textContent = `Kavling ${lotId}`;
+
+  const lbVal = plData ? plData.lb : (cluster === 'osaka' ? 95 : (cluster === 'tokyo' ? 80 : 75));
+  const ltVal = plData ? plData.lt : (lot ? parseInt(lot.area) : 75);
+  const priceVal = plData ? formatRupiahJuta(plData.ck) : (lot ? lot.price : 'Rp 650 Juta');
+
+  if (specsEl) specsEl.textContent = `Tipe LB ${lbVal} / LT ${ltVal} m² · 2 Lantai Japandi`;
+  if (priceEl) priceEl.textContent = priceVal;
+
+  previewCard.style.display = 'block';
+  previewCard.classList.add('is-visible');
+}
+
+function hideSiteplanUnitPreview() {
+  const previewCard = document.getElementById('siteplanUnitPreviewCard');
+  if (previewCard) {
+    previewCard.classList.remove('is-visible');
+    previewCard.style.display = 'none';
+  }
+}
+
+function openPreviewedUnitDetail() {
+  const cluster = currentPreviewedCluster || currentBerandaLotCluster || 'nagoya';
+  const lotId = currentPreviewedLotId || inspectedLotNumber || 'B.03';
+  openUnitDetail(cluster, lotId);
+}
+
+function openRoom4SelectedUnitDetail() {
+  const cluster = currentClusterKey || 'nagoya';
+  const lotId = selectedLotId || 'B.04';
+  openUnitDetail(cluster, lotId);
 }
 
 function selectBerandaLot(lotId, clusterKey) {
