@@ -17682,6 +17682,22 @@ body {
   z-index: 4 !important;
 }
 
+#room-2 #cerminVisualTag {
+  position: absolute !important;
+  top: 26px !important;
+  right: 28px !important;
+  max-width: calc(100% - 56px) !important;
+  font-size: 10.5px !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  background: rgba(245, 243, 238, 0.95) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  z-index: 5 !important;
+}
+
 #room-0 .room-card.compact-card,
 #room-2 .room-card.compact-card {
   width: 100% !important;
@@ -25873,4 +25889,229 @@ text-transform: uppercase !important;
 
 .pbc-item.is-highlight .pbc-val {
   color: #dfb96d;
+}
+
+
+/* ==========================================================================
+   DENAHKU.COM ARCHITECT STUDIO & BUILDING SIZE (LB) SELECTOR STYLES
+   ========================================================================== */
+.denahku-studio-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+/* Building Size (LB) Selector Bar */
+.denah-lb-section {
+  background: rgba(26, 44, 34, 0.6);
+  border: 1px solid rgba(223, 185, 109, 0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.denah-lb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.denah-lb-eyebrow {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #dfb96d;
+  text-transform: uppercase;
+}
+
+.denah-lb-fit-hint {
+  font-size: 11px;
+  color: #a7f3d0;
+  font-weight: 600;
+}
+
+.denah-lb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+@media (min-width: 600px) {
+  .denah-lb-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.denah-lb-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 7px 6px;
+  color: #cbd5e1;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 44px;
+  justify-content: center;
+}
+
+.denah-lb-btn:hover {
+  background: rgba(223, 185, 109, 0.15);
+  border-color: rgba(223, 185, 109, 0.4);
+  transform: translateY(-1px);
+}
+
+.denah-lb-btn.is-active {
+  background: #1e3d2f;
+  border-color: #dfb96d;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(223, 185, 109, 0.35);
+}
+
+.denah-lb-btn strong {
+  font-size: 12.5px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.denah-lb-btn.is-active strong {
+  color: #fef08a;
+}
+
+.denah-lb-btn small {
+  font-size: 9px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.denah-lb-btn.is-active small {
+  color: #dfb96d;
+}
+
+/* Floor Switcher (Lantai 1 vs Lantai 2) */
+.denah-floor-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(10, 24, 18, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.dft-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #dfb96d;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dft-btn-group {
+  display: flex;
+  gap: 6px;
+}
+
+.denah-floor-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  min-height: 38px;
+}
+
+.denah-floor-btn:hover {
+  background: rgba(223, 185, 109, 0.15);
+  color: #ffffff;
+}
+
+.denah-floor-btn.is-active {
+  background: #2d6a4f;
+  color: #ffffff;
+  border-color: #a7f3d0;
+  box-shadow: 0 0 10px rgba(167, 243, 208, 0.3);
+}
+
+.dfb-badge {
+  background: rgba(0, 0, 0, 0.3);
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #fcd34d;
+}
+
+/* Rotate Button in Inspector */
+.rib-rotate-btn {
+  background: rgba(223, 185, 109, 0.15);
+  border: 1px solid rgba(223, 185, 109, 0.4);
+  color: #dfb96d;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  width: 100%;
+  transition: all 0.2s ease;
+  min-height: 38px;
+}
+
+.rib-rotate-btn:hover {
+  background: rgba(223, 185, 109, 0.3);
+  color: #ffffff;
+}
+
+/* Floor Badge on Placed Room */
+.cri-floor-badge {
+  font-size: 8px;
+  font-weight: 800;
+  background: rgba(17, 51, 42, 0.12);
+  color: #11332a;
+  padding: 1px 4px;
+  border-radius: 3px;
+  border: 1px solid rgba(17, 51, 42, 0.2);
+}
+
+/* Real-Time Area Status Badge */
+.cdsb-status-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cdsb-status-badge.status-ok {
+  background: rgba(74, 222, 128, 0.2);
+  color: #86efac;
+  border: 1px solid rgba(134, 239, 172, 0.35);
+}
+
+.cdsb-status-badge.status-over {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(252, 165, 165, 0.35);
 }

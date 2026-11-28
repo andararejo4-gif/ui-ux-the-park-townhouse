@@ -1,7 +1,7 @@
 
 let currentSelectedPackage = 'gold';
-let activeCustomRoomsList = [];
-let selectedCustomRoomId = null;
+// custom rooms initialized
+selectedCustomRoomId = null;
 let currentDetailMapRadiusFilter = 'all';
 let currentDetailMapFacilityFilter = 'all';
 
@@ -1063,6 +1063,9 @@ function updateKeunggulanProgress(roomNum) {
     setKeunggulanCount(21, 'Akses Pusat Kota & Fasilitas Penting');
   } else if (roomNum === 4) {
     setKeunggulanCount(43, 'Desain Japandi & Tata Ruang 22 Poin');
+    if (typeof renderDenahkuStudio === 'function') {
+      renderDenahkuStudio('room4DenahkuStudioContainer', { lb: currentCustomizerLb || 75 });
+    }
   } else if (roomNum === 5) {
     setKeunggulanCount(73, 'Clubhouse, Pool & Rekreasi');
   } else if (roomNum === 6) {
@@ -2004,7 +2007,7 @@ function switchCerminPersona(keyInput, updateUrl = true) {
   if (hookParamEl) hookParamEl.textContent = data.hookParamDisplay;
 
   const titleEl = document.getElementById('cpcTitle');
-  if (titleEl) titleEl.textContent = data.title;
+  if (titleEl) titleEl.textContent = (data.title || '').replace(/^#+\s*/, '');
 
   const heroJudulEl = document.getElementById('cpcHeroJudul');
   if (heroJudulEl) heroJudulEl.textContent = `"${data.heroJudul}"`;
@@ -2275,11 +2278,12 @@ function selectHouseUnit(unitKey, btn) {
   // Render site plan corresponding to cluster
   renderSitePlan(unitKey);
 
-  // Sync denah selector
-  const denahMap = { nagoya: '60', tokyo: '80', osaka: '110' };
-  const targetDenahType = denahMap[unitKey] || '60';
-  const targetDenahBtn = document.getElementById(`denahType${targetDenahType}`);
-  selectDenahType(targetDenahType, targetDenahBtn);
+  // Sync denah selector & initialize Denahku Studio
+  const lbMap = { nagoya: 75, tokyo: 80, osaka: 110 };
+  const targetLb = lbMap[unitKey] || 75;
+  if (typeof switchDenahkuBuildingSize === 'function') {
+    switchDenahkuBuildingSize(targetLb, 'room4DenahkuStudioContainer');
+  }
 
   updateCalc();
 }
@@ -10377,210 +10381,460 @@ function saveLotAndGoToDetail() {
    INTERACTIVE ROOM CUSTOMIZER STUDIO (DRAG & DROP, RESIZE, RENAME)
    ========================================================================== */
 
-let isCustomDenahStudioActive = false;
+/* ==========================================================================
+   DENAHKU.COM DIGITAL ARCHITECT STUDIO ENGINE (2-FLOOR CUSTOMIZER)
+   ========================================================================== */
+let currentCustomizerLb = 75;
+let currentCustomizerFloor = 1;
+let isCustomDenahStudioActive = true;
+let customRoomsByFloor = { 1: [], 2: [] };
+// custom rooms initialized
+selectedCustomRoomId = null;
+
+const DENAHKU_LB_CONFIGS = {
+  60: {
+    lb: 60,
+    title: 'Tipe 60 · Compact Japandi',
+    badge: 'TIPE 60 (LB 60 m²)',
+    ltDefault: 63,
+    lebar: 6.0,
+    panjang: 10.5,
+    blueprintImg: 'assets/drive/denah-tipe60.jpg',
+    floors: {
+      1: {
+        rooms: [
+          { id: 'f1_r1', floor: 1, name: 'Ruang Tamu & Keluarga', w: 4.0, l: 3.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Dapur & Meja Makan', w: 3.0, l: 2.5, x: 165, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+          { id: 'f1_r3', floor: 1, name: 'Kamar Mandi Tamu', w: 2.0, l: 1.5, x: 165, y: 120, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' },
+          { id: 'f1_r4', floor: 1, name: 'Carport 1 Mobil', w: 4.5, l: 3.0, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
+        ]
+      },
+      2: {
+        rooms: [
+          { id: 'f2_r1', floor: 2, name: 'Kamar Tidur Utama', w: 4.0, l: 3.5, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f2_r2', floor: 2, name: 'Kamar Anak / Tamu', w: 3.0, l: 3.0, x: 165, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f2_r3', floor: 2, name: 'Kamar Mandi Lt 2', w: 2.5, l: 2.0, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
+        ]
+      }
+    },
+    specs: [
+      { name: 'Kamar Tidur Utama', dim: 'Lt 2 · 4.0m × 3.5m (14 m²)' },
+      { name: 'Kamar Anak / Tamu', dim: 'Lt 2 · 3.0m × 3.0m (9 m²)' },
+      { name: 'Ruang Keluarga & Tamu', dim: 'Lt 1 · 4.0m × 3.5m (14 m²)' },
+      { name: 'Dapur & Ruang Makan', dim: 'Lt 1 · 3.0m × 2.5m (7.5 m²)' }
+    ]
+  },
+  70: {
+    lb: 70,
+    title: 'Tipe 70 · Smart Family',
+    badge: 'TIPE 70 (LB 70 m²)',
+    ltDefault: 88,
+    lebar: 7.0,
+    panjang: 12.5,
+    blueprintImg: 'assets/drive/denah-tipe60.jpg',
+    floors: {
+      1: {
+        rooms: [
+          { id: 'f1_r1', floor: 1, name: 'Living Room Terbuka', w: 4.5, l: 3.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Dapur Bersih & Dining', w: 3.5, l: 2.5, x: 175, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+          { id: 'f1_r3', floor: 1, name: 'Kamar Tamu Lt 1', w: 3.0, l: 2.5, x: 175, y: 120, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f1_r4', floor: 1, name: 'Carport Teduh', w: 4.5, l: 3.0, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
+        ]
+      },
+      2: {
+        rooms: [
+          { id: 'f2_r1', floor: 2, name: 'Master Bedroom Ensuite', w: 4.0, l: 3.5, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f2_r2', floor: 2, name: 'Kamar Anak', w: 3.0, l: 3.0, x: 165, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f2_r3', floor: 2, name: 'Kamar Mandi Keluarga', w: 2.5, l: 2.0, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
+        ]
+      }
+    },
+    specs: [
+      { name: 'Kamar Utama Ensuite', dim: 'Lt 2 · 4.0m × 3.5m (14 m²)' },
+      { name: 'Kamar Anak & Tamu', dim: 'Lt 1 & 2 · 3.0m × 3.0m (9 m²)' },
+      { name: 'Living Room Terbuka', dim: 'Lt 1 · 4.5m × 3.5m (15.8 m²)' },
+      { name: 'Dapur & Meja Makan', dim: 'Lt 1 · 3.5m × 2.5m (8.8 m²)' }
+    ]
+  },
+  75: {
+    lb: 75,
+    title: 'Tipe 75 · Gold Signature',
+    badge: 'TIPE 75 (LB 75 m²)',
+    ltDefault: 63,
+    lebar: 6.0,
+    panjang: 10.5,
+    blueprintImg: 'assets/drive/denah-tipe60.jpg',
+    floors: {
+      1: {
+        rooms: [
+          { id: 'f1_r1', floor: 1, name: 'Living Room & Foyer', w: 4.5, l: 3.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Dapur & Ruang Makan', w: 3.5, l: 3.0, x: 175, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+          { id: 'f1_r3', floor: 1, name: 'Taman Kering Zen', w: 3.0, l: 2.0, x: 175, y: 130, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32' },
+          { id: 'f1_r4', floor: 1, name: 'Carport 1 Mobil Lapang', w: 5.0, l: 3.0, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
+        ]
+      },
+      2: {
+        rooms: [
+          { id: 'f2_r1', floor: 2, name: 'Master Suite + Balkon', w: 4.5, l: 3.5, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f2_r2', floor: 2, name: 'Kamar Tidur Anak', w: 3.5, l: 3.0, x: 175, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f2_r3', floor: 2, name: 'Kamar Mandi Mewah Lt 2', w: 2.5, l: 2.0, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
+        ]
+      }
+    },
+    specs: [
+      { name: 'Master Suite + Balkon', dim: 'Lt 2 · 4.5m × 3.5m (15.8 m²)' },
+      { name: 'Kamar Tidur Anak', dim: 'Lt 2 · 3.5m × 3.0m (10.5 m²)' },
+      { name: 'Living Room & Foyer', dim: 'Lt 1 · 4.5m × 3.5m (15.8 m²)' },
+      { name: 'Dapur & Ruang Makan', dim: 'Lt 1 · 3.5m × 3.0m (10.5 m²)' }
+    ]
+  },
+  80: {
+    lb: 80,
+    title: 'Tipe 80 · Tokyo Japandi',
+    badge: 'TIPE 80 (LB 80 m²)',
+    ltDefault: 90,
+    lebar: 7.5,
+    panjang: 12.0,
+    blueprintImg: 'assets/drive/denah-tipe60.jpg',
+    floors: {
+      1: {
+        rooms: [
+          { id: 'f1_r1', floor: 1, name: 'Ruang Keluarga Zen', w: 4.5, l: 3.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Dapur & Meja Bar', w: 3.5, l: 3.0, x: 175, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+          { id: 'f1_r3', floor: 1, name: 'Taman Zen Belakang', w: 3.5, l: 2.0, x: 175, y: 130, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32' },
+          { id: 'f1_r4', floor: 1, name: 'Carport 2 Mobil', w: 5.0, l: 3.0, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
+        ]
+      },
+      2: {
+        rooms: [
+          { id: 'f2_r1', floor: 2, name: 'Kamar Utama King Size', w: 4.5, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f2_r2', floor: 2, name: 'Kamar Tidur Anak', w: 3.5, l: 3.0, x: 175, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f2_r3', floor: 2, name: 'Kamar Mandi Lt 2', w: 2.5, l: 2.0, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
+        ]
+      }
+    },
+    specs: [
+      { name: 'Kamar Utama King Size', dim: 'Lt 2 · 4.5m × 4.0m (18.0 m²)' },
+      { name: 'Kamar Tidur Anak', dim: 'Lt 2 · 3.5m × 3.0m (10.5 m²)' },
+      { name: 'Ruang Keluarga Zen', dim: 'Lt 1 · 4.5m × 3.5m (15.8 m²)' },
+      { name: 'Dapur & Meja Bar', dim: 'Lt 1 · 3.5m × 3.0m (10.5 m²)' }
+    ]
+  },
+  95: {
+    lb: 95,
+    title: 'Tipe 95 · Platinum Royal',
+    badge: 'TIPE 95 (LB 95 m²)',
+    ltDefault: 90,
+    lebar: 7.5,
+    panjang: 12.0,
+    blueprintImg: 'assets/drive/denah-tipe110.jpg',
+    floors: {
+      1: {
+        rooms: [
+          { id: 'f1_r1', floor: 1, name: 'Grand Living Area', w: 5.0, l: 4.0, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Dapur Island & Dining', w: 4.0, l: 3.0, x: 180, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+          { id: 'f1_r3', floor: 1, name: 'Kamar Tidur Tamu Lt 1', w: 3.5, l: 3.0, x: 180, y: 130, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f1_r4', floor: 1, name: 'Carport 2 Mobil Kanopi', w: 5.0, l: 3.5, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
+        ]
+      },
+      2: {
+        rooms: [
+          { id: 'f2_r1', floor: 2, name: 'Master Suite + Walk-in Closet', w: 5.0, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f2_r2', floor: 2, name: 'Kamar Anak 1', w: 3.5, l: 3.0, x: 180, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f2_r3', floor: 2, name: 'Kamar Anak 2 / Studio', w: 3.0, l: 3.0, x: 180, y: 130, image: 'home-office.svg', type: 'office', color: '#4a4063' },
+          { id: 'f2_r4', floor: 2, name: 'Kamar Mandi Mewah Bathtub', w: 2.5, l: 2.5, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
+        ]
+      }
+    },
+    specs: [
+      { name: 'Master Suite + Walk-in', dim: 'Lt 2 · 5.0m × 4.0m (20.0 m²)' },
+      { name: '2 Kamar Anak / Studio', dim: 'Lt 2 · 3.5m × 3.0m (10.5 m²)' },
+      { name: 'Grand Living Area', dim: 'Lt 1 · 5.0m × 4.0m (20.0 m²)' },
+      { name: 'Dapur Island & Dining', dim: 'Lt 1 · 4.0m × 3.0m (12.0 m²)' }
+    ]
+  },
+  110: {
+    lb: 110,
+    title: 'Tipe 110 · Diamond Prestige',
+    badge: 'TIPE 110 (LB 110 m²)',
+    ltDefault: 110,
+    lebar: 8.8,
+    panjang: 12.5,
+    blueprintImg: 'assets/drive/denah-tipe110.jpg',
+    floors: {
+      1: {
+        rooms: [
+          { id: 'f1_r1', floor: 1, name: 'Mega Living Room & Foyer', w: 5.5, l: 4.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Gourmet Kitchen & Dining', w: 4.5, l: 3.5, x: 180, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+          { id: 'f1_r3', floor: 1, name: 'Kamar Tamu VIP Lt 1', w: 4.0, l: 3.0, x: 180, y: 140, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f1_r4', floor: 1, name: '2 Garasi Dalam Tertutup', w: 5.5, l: 3.5, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
+        ]
+      },
+      2: {
+        rooms: [
+          { id: 'f2_r1', floor: 2, name: 'Presidential Master Suite', w: 5.5, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f2_r2', floor: 2, name: 'Kamar Anak 1 Ensuite', w: 4.0, l: 3.5, x: 180, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f2_r3', floor: 2, name: 'Mezzanine Studio WFH', w: 3.5, l: 3.0, x: 180, y: 140, image: 'home-office.svg', type: 'office', color: '#4a4063' },
+          { id: 'f2_r4', floor: 2, name: 'Master Bathroom Spa', w: 3.0, l: 2.5, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
+        ]
+      }
+    },
+    specs: [
+      { name: 'Presidential Master Suite', dim: 'Lt 2 · 5.5m × 4.0m (22.0 m²)' },
+      { name: 'Kamar Anak Ensuite & Mezzanine', dim: 'Lt 2 · 4.0m × 3.5m (14.0 m²)' },
+      { name: 'Mega Living Room & Foyer', dim: 'Lt 1 · 5.5m × 4.5m (24.7 m²)' },
+      { name: 'Gourmet Kitchen & Dining', dim: 'Lt 1 · 4.5m × 3.5m (15.8 m²)' }
+    ]
+  }
+};
 
 const ROOM_CATALOG_PALETTE = [
-  { type: 'master_bed', name: 'Kamar Tidur Utama', w: 4.0, l: 3.5, image: 'master-bedroom.svg', color: '#2d6a4f', bg: '#f2f8f5' },
-  { type: 'kid_bed', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, image: 'kid-bedroom.svg', color: '#2b5f75', bg: '#f0f6f8' },
-  { type: 'living', name: 'Ruang Keluarga & Tamu', w: 4.5, l: 3.5, image: 'living-room.svg', color: '#7a5a22', bg: '#fcf8f2' },
-  { type: 'kitchen', name: 'Dapur & Ruang Makan', w: 3.5, l: 3.0, image: 'kitchen-dining.svg', color: '#556b2f', bg: '#f6f9f2' },
-  { type: 'bathroom', name: 'Kamar Mandi Utama', w: 2.5, l: 2.0, image: 'master-bathroom.svg', color: '#206371', bg: '#f0f8fa' },
-  { type: 'carport', name: 'Carport Teduh', w: 5.0, l: 3.0, image: 'carport.svg', color: '#3d4f45', bg: '#f2f4f3' },
-  { type: 'garden', name: 'Taman Zen Belakang', w: 3.0, l: 2.5, image: 'zen-garden.svg', color: '#2e7d32', bg: '#f1f8f3' },
-  { type: 'office', name: 'Ruang Kerja / Studio', w: 3.0, l: 2.5, image: 'home-office.svg', color: '#4a4063', bg: '#f5f3f9' }
+  { type: 'master_bed', name: 'Kamar Tidur Utama', w: 4.0, l: 3.5, image: 'master-bedroom.svg', color: '#2d6a4f' },
+  { type: 'kid_bed', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, image: 'kid-bedroom.svg', color: '#2b5f75' },
+  { type: 'living', name: 'Ruang Keluarga & Tamu', w: 4.5, l: 3.5, image: 'living-room.svg', color: '#7a5a22' },
+  { type: 'kitchen', name: 'Dapur & Ruang Makan', w: 3.5, l: 3.0, image: 'kitchen-dining.svg', color: '#556b2f' },
+  { type: 'bathroom', name: 'Kamar Mandi Utama', w: 2.5, l: 2.0, image: 'master-bathroom.svg', color: '#206371' },
+  { type: 'carport', name: 'Carport Teduh', w: 5.0, l: 3.0, image: 'carport.svg', color: '#3d4f45' },
+  { type: 'garden', name: 'Taman Zen Belakang', w: 3.0, l: 2.5, image: 'zen-garden.svg', color: '#2e7d32' },
+  { type: 'office', name: 'Ruang Kerja / Studio', w: 3.0, l: 2.5, image: 'home-office.svg', color: '#4a4063' }
 ];
 
-function getRoomSvgIcon(iconType) {
-  if (iconType === 'bed') {
-    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>`;
-  } else if (iconType === 'sofa') {
-    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0zM4 18v2M20 18v2"/></svg>`;
-  } else if (iconType === 'kitchen') {
-    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/></svg>`;
-  } else if (iconType === 'bath') {
-    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM6 12V5a2 2 0 0 1 2-2h1M4 21l1-2M20 21l-1-2"/></svg>`;
-  } else if (iconType === 'car') {
-    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="m5 11 2-5h10l2 5"/><circle cx="7.5" cy="15.5" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/></svg>`;
-  } else if (iconType === 'tree') {
-    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7M8 17l4-4 4 4"/></svg>`;
-  } else {
-    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>`;
-  }
+function initDenahkuRoomsForLb(lb) {
+  const cfg = DENAHKU_LB_CONFIGS[lb] || DENAHKU_LB_CONFIGS[75];
+  currentCustomizerLb = cfg.lb;
+
+  // Clone rooms for floor 1 and floor 2
+  customRoomsByFloor = {
+    1: JSON.parse(JSON.stringify(cfg.floors[1].rooms)),
+    2: JSON.parse(JSON.stringify(cfg.floors[2].rooms))
+  };
+
+  currentCustomizerFloor = 1;
+  activeCustomRoomsList = customRoomsByFloor[1];
+  selectedCustomRoomId = activeCustomRoomsList.length > 0 ? activeCustomRoomsList[0].id : null;
 }
 
-function initDefaultRoomsForUnit(unit) {
-  const cluster = (unit && unit.cluster) || 'nagoya';
-  if (cluster === 'osaka') {
-    activeCustomRoomsList = [
-      { id: 'r1', name: 'Grand Master Bedroom Suite', w: 4.5, l: 4.0, x: 15, y: 15, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
-      { id: 'r2', name: 'Kamar Tidur Anak', w: 3.5, l: 3.0, x: 175, y: 15, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-      { id: 'r3', name: 'Ruang Tamu & Keluarga Luas', w: 4.5, l: 3.5, x: 15, y: 135, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
-      { id: 'r4', name: 'Dapur Island & Ruang Makan', w: 3.5, l: 3.0, x: 175, y: 135, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
-      { id: 'r5', name: 'Double Carport Kanopi', w: 5.0, l: 3.0, x: 15, y: 250, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
-    ];
-  } else if (cluster === 'tokyo') {
-    activeCustomRoomsList = [
-      { id: 'r1', name: 'Kamar Tidur Utama + Balkon', w: 4.0, l: 3.5, x: 15, y: 15, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
-      { id: 'r2', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, x: 170, y: 15, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-      { id: 'r3', name: 'Ruang Keluarga Japandi', w: 4.0, l: 3.5, x: 15, y: 130, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
-      { id: 'r4', name: 'Dapur & Meja Bar', w: 3.5, l: 2.5, x: 170, y: 130, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
-      { id: 'r5', name: 'Carport 2 Mobil', w: 4.5, l: 3.0, x: 15, y: 245, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
-    ];
-  } else {
-    activeCustomRoomsList = [
-      { id: 'r1', name: 'Kamar Tidur Utama', w: 3.5, l: 3.5, x: 15, y: 15, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
-      { id: 'r2', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, x: 165, y: 15, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-      { id: 'r3', name: 'Ruang Tamu Terbuka', w: 4.0, l: 3.0, x: 15, y: 130, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
-      { id: 'r4', name: 'Dapur Sehat & Ruang Makan', w: 3.0, l: 2.5, x: 165, y: 130, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
-      { id: 'r5', name: 'Carport & Taman Depan', w: 4.5, l: 3.0, x: 15, y: 245, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
-    ];
-  }
-  selectedCustomRoomId = activeCustomRoomsList[0].id;
+function calculateTotalCustomArea() {
+  const f1 = customRoomsByFloor[1] || [];
+  const f2 = customRoomsByFloor[2] || [];
+  const total = [...f1, ...f2].reduce((acc, r) => acc + (r.w * r.l), 0);
+  return parseFloat(total.toFixed(1));
 }
 
-function renderUnitDetailFloorplanAndCustomizer(unit) {
-  const container = document.getElementById('detailCustomDenahSec');
+function renderDenahkuStudio(targetContainerId, options = {}) {
+  const container = document.getElementById(targetContainerId);
   if (!container) return;
 
-  if (activeCustomRoomsList.length === 0) {
-    initDefaultRoomsForUnit(unit);
+  const lb = options.lb || currentCustomizerLb || 75;
+  if (!customRoomsByFloor[1] || customRoomsByFloor[1].length === 0 || currentCustomizerLb !== lb) {
+    initDenahkuRoomsForLb(lb);
   }
 
-  const ltVal = unit.lt || 63;
-  const lbVal = unit.lb || 60;
-
-  // Calculate total room m²
-  const totalRoomArea = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
-
-  const denahImg = (unit.cluster === 'osaka') ? 'assets/drive/denah-tipe110.jpg' : 'assets/drive/denah-tipe60.jpg';
+  const cfg = DENAHKU_LB_CONFIGS[currentCustomizerLb] || DENAHKU_LB_CONFIGS[75];
+  const lotLt = options.unit?.lt || cfg.ltDefault;
+  const totalArea = calculateTotalCustomArea();
+  const isOverQuota = totalArea > cfg.lb;
 
   container.innerHTML = `
-    <div class="detail-sec-head">
-      <span class="detail-sec-tag">ARSITEKTUR & TATA RUANG INTERAKTIF</span>
-      <h3 class="detail-sec-title">Denah &amp; Kustomisasi Ruangan Kavling ${unit.id}</h3>
-      <p class="detail-sec-desc">Tinjau denah arsitek 2 lantai resmi atau kustomisasi tata letak ruangan Anda secara langsung menggunakan studio drag &amp; drop.</p>
-    </div>
+    <div class="denahku-studio-wrapper" data-container-id="${targetContainerId}">
+      <!-- Denahku Brand Header -->
+      <div class="detail-sec-head">
+        <span class="detail-sec-tag">DENAHKU.COM ARCHITECT STUDIO · 2 LANTAI</span>
+        <h3 class="detail-sec-title">Kustomisasi Tata Ruang Denah Rumah</h3>
+        <p class="detail-sec-desc">Pilih ukuran luas bangunan (LB), tinjau denah arsitek 2 lantai resmi, atau kustomisasi tata letak ruangan Lantai 1 &amp; Lantai 2 menggunakan studio interaktif.</p>
+      </div>
 
-    <!-- Mode Tabs: Default vs Studio Customizer -->
-    <div class="denah-mode-tabs">
-      <button type="button" class="denah-mode-btn ${!isCustomDenahStudioActive ? 'is-active' : ''}" onclick="toggleDenahStudioMode(false)">
-        <span>Denah Arsitek Standar</span>
-      </button>
-      <button type="button" class="denah-mode-btn ${isCustomDenahStudioActive ? 'is-active' : ''}" onclick="toggleDenahStudioMode(true)">
-        <span>Studio Kustomisasi (Drag &amp; Drop)</span>
-      </button>
-    </div>
-
-    <!-- View 1: Standard Blueprint Render -->
-    <div id="denahStandardView" style="display: ${!isCustomDenahStudioActive ? 'block' : 'none'};">
-      <div class="standard-denah-img-wrap" style="position:relative; border-radius:10px; overflow:hidden; border:1px solid rgba(17,51,42,0.15); background:#15221b; text-align:center;">
-        <img src="${denahImg}" alt="Denah Resmi ${unit.id}" style="width:100%; max-height:420px; object-fit:contain; display:block; margin:0 auto;" />
-        <div style="position:absolute; bottom:10px; right:12px; background:rgba(17,51,42,0.85); color:#dfb96d; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:700;">
-          Denah Resmi ${unit.type} · 2 Lantai
+      <!-- 1. Pilihan Ukuran Bangunan (LB) Selector -->
+      <div class="denah-lb-section">
+        <div class="denah-lb-header">
+          <span class="denah-lb-eyebrow">PILIHAN UKURAN BANGUNAN (LUAS BANGUNAN):</span>
+          <span class="denah-lb-fit-hint">Kavling ${options.unit?.id || 'Pilihan'} · LT ${lotLt} m²</span>
+        </div>
+        <div class="denah-lb-grid">
+          ${[60, 70, 75, 80, 95, 110].map(size => {
+            const isAct = (size === currentCustomizerLb);
+            const subName = size === 60 ? 'Compact' : (size === 70 ? 'Smart' : (size === 75 ? 'Gold' : (size === 80 ? 'Tokyo' : (size === 95 ? 'Platinum' : 'Diamond'))));
+            return `
+              <button type="button" class="denah-lb-btn ${isAct ? 'is-active' : ''}"
+                onclick="switchDenahkuBuildingSize(${size}, '${targetContainerId}')">
+                <strong>LB ${size} m²</strong>
+                <small>${subName}</small>
+              </button>
+            `;
+          }).join('')}
         </div>
       </div>
 
-      <div class="denah-room-breakdown-list" style="margin-top:12px; display:grid; grid-template-columns:repeat(2, 1fr); gap:6px;">
-        <div class="spec-pill" style="background:#f2f6f4; padding:8px 10px; border-radius:6px; font-size:11px;">
-          <strong style="display:block; color:#11332a;">Kamar Tidur Utama</strong>
-          <span style="color:#6a7c71;">Lt 2 · 4.0m × 3.5m (14 m²)</span>
-        </div>
-        <div class="spec-pill" style="background:#f2f6f4; padding:8px 10px; border-radius:6px; font-size:11px;">
-          <strong style="display:block; color:#11332a;">Kamar Anak / Tamu</strong>
-          <span style="color:#6a7c71;">Lt 2 · 3.0m × 3.0m (9 m²)</span>
-        </div>
-        <div class="spec-pill" style="background:#f2f6f4; padding:8px 10px; border-radius:6px; font-size:11px;">
-          <strong style="display:block; color:#11332a;">Ruang Keluarga & Tamu</strong>
-          <span style="color:#6a7c71;">Lt 1 · 4.5m × 3.5m (15.7 m²)</span>
-        </div>
-        <div class="spec-pill" style="background:#f2f6f4; padding:8px 10px; border-radius:6px; font-size:11px;">
-          <strong style="display:block; color:#11332a;">Dapur & Ruang Makan</strong>
-          <span style="color:#6a7c71;">Lt 1 · 3.5m × 3.0m (10.5 m²)</span>
-        </div>
+      <!-- 2. Mode Tabs: Default vs Studio Customizer -->
+      <div class="denah-mode-tabs">
+        <button type="button" class="denah-mode-btn ${!isCustomDenahStudioActive ? 'is-active' : ''}"
+          onclick="toggleDenahStudioMode(false, '${targetContainerId}')">
+          <span>Denah Arsitek Standar</span>
+        </button>
+        <button type="button" class="denah-mode-btn ${isCustomDenahStudioActive ? 'is-active' : ''}"
+          onclick="toggleDenahStudioMode(true, '${targetContainerId}')">
+          <span>Studio Kustomisasi (Drag &amp; Drop)</span>
+        </button>
       </div>
 
-      <button type="button" class="btn-primary-forest" onclick="toggleDenahStudioMode(true)" style="width:100%; min-height:44px; margin-top:14px; display:flex; align-items:center; justify-content:center; gap:8px;">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        <span>Kustomisasi Tata Ruang (Drag &amp; Drop) →</span>
-      </button>
-    </div>
-
-    <!-- View 2: Drag & Drop Interactive Canvas -->
-    <div id="denahStudioView" style="display: ${isCustomDenahStudioActive ? 'block' : 'none'};">
-      <div class="custom-land-canvas-container">
-        <div class="land-boundary-header">
-          <span class="land-boundary-badge">BATAS LAHAN KAVLING: ${ltVal} m²</span>
-          <span class="land-boundary-lock">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span>Ukuran Lahan Tetap</span>
-          </span>
-        </div>
-
-        <div class="custom-land-canvas" id="customLandCanvas">
-          <span class="canvas-dimension-tag top">LEBAR LAHAN: 6.0 METER</span>
-          <span class="canvas-dimension-tag left">PANJANG: 10.5 METER</span>
-
-          <!-- Placed Room Items Rendered Dynamically -->
-          <div id="placedRoomsWrapper">
-            ${renderPlacedRoomsHtml()}
-          </div>
-
-          <div class="canvas-road-indicator">
-            <span>ROW JALAN KAWASAN KLASTER</span>
+      <!-- View 1: Standard Blueprint Render -->
+      <div id="${targetContainerId}_denahStandardView" style="display: ${!isCustomDenahStudioActive ? 'block' : 'none'};">
+        <div class="standard-denah-img-wrap" style="position:relative; border-radius:10px; overflow:hidden; border:1px solid rgba(17,51,42,0.15); background:#15221b; text-align:center;">
+          <img src="${cfg.blueprintImg}" alt="Denah Arsitek ${cfg.title}" style="width:100%; max-height:420px; object-fit:contain; display:block; margin:0 auto;" />
+          <div style="position:absolute; bottom:10px; right:12px; background:rgba(17,51,42,0.85); color:#dfb96d; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:700;">
+            ${cfg.title} · 2 Lantai
           </div>
         </div>
-      </div>
 
-      <!-- Selected Room Inspector & Resize Controls -->
-      <div class="room-inspector-box" id="roomInspectorBox">
-        ${renderRoomInspectorHtml()}
-      </div>
-
-      <!-- Room Assets Palette -->
-      <div class="room-palette-section">
-        <div class="palette-title-row">
-          <span class="palette-title">PILIHAN ASSET RUANGAN:</span>
-          <span class="palette-hint">Klik untuk menambahkan ke lahan</span>
-        </div>
-        <div class="palette-grid">
-          ${ROOM_CATALOG_PALETTE.map(item => `
-            <div class="palette-room-card" onclick="addRoomFromPalette('${item.type}')" title="Klik untuk pasang ruangan ini ke kanvas">
-              <div class="prc-thumb-box">
-                <img src="assets/rooms/${item.image}" alt="${item.name}" class="prc-thumb-img" draggable="false" />
-              </div>
-              <div class="prc-info">
-                <strong class="prc-name">${item.name}</strong>
-                <span class="prc-default-dim">${item.w}m × ${item.l}m (${(item.w * item.l).toFixed(1)} m²)</span>
-              </div>
+        <div class="denah-room-breakdown-list" style="margin-top:12px; display:grid; grid-template-columns:repeat(2, 1fr); gap:6px;">
+          ${cfg.specs.map(s => `
+            <div class="spec-pill" style="background:#f2f6f4; padding:8px 10px; border-radius:6px; font-size:11px;">
+              <strong style="display:block; color:#11332a;">${s.name}</strong>
+              <span style="color:#6a7c71;">${s.dim}</span>
             </div>
           `).join('')}
         </div>
+
+        <button type="button" class="btn-primary-forest" onclick="toggleDenahStudioMode(true, '${targetContainerId}')"
+          style="width:100%; min-height:44px; margin-top:14px; display:flex; align-items:center; justify-content:center; gap:8px;">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Buka Studio Kustomisasi Tata Ruang (Drag &amp; Drop) →</span>
+        </button>
       </div>
 
-      <!-- Total Summary Bar & Save CTA -->
-      <div class="custom-denah-summary-bar">
-        <div class="cdsb-col">
-          <span class="cdsb-lbl">Total Luas Ruangan Terpasang:</span>
-          <strong class="cdsb-val" id="customTotalAreaVal">${totalRoomArea.toFixed(1)} m² / LB ${lbVal} m²</strong>
+      <!-- View 2: Drag & Drop Interactive Canvas (Denahku Style) -->
+      <div id="${targetContainerId}_denahStudioView" style="display: ${isCustomDenahStudioActive ? 'block' : 'none'};">
+        <!-- Floor Tabs (Lantai 1 vs Lantai 2) -->
+        <div class="denah-floor-tabs-bar">
+          <span class="dft-label">PILIH TINGKAT LANTAI:</span>
+          <div class="dft-btn-group">
+            <button type="button" class="denah-floor-btn ${currentCustomizerFloor === 1 ? 'is-active' : ''}"
+              onclick="switchDenahkuFloor(1, '${targetContainerId}')">
+              <span>Lantai 1 (Dasar)</span>
+              <span class="dfb-badge">${(customRoomsByFloor[1] || []).length} Ruang</span>
+            </button>
+            <button type="button" class="denah-floor-btn ${currentCustomizerFloor === 2 ? 'is-active' : ''}"
+              onclick="switchDenahkuFloor(2, '${targetContainerId}')">
+              <span>Lantai 2 (Atas)</span>
+              <span class="dfb-badge">${(customRoomsByFloor[2] || []).length} Ruang</span>
+            </button>
+          </div>
         </div>
-        <div class="cdsb-col" style="text-align:right;">
-          <span class="cdsb-lbl">Status Tata Ruang:</span>
-          <strong class="cdsb-val" style="color:#a3e635; font-size:12px;">Dalam Batas Lahan</strong>
-        </div>
-      </div>
 
-      <button type="button" class="btn-primary-forest btn-save-custom-layout" onclick="saveCustomRoomLayout()">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-        <span>Simpan Desain Ruangan Ini</span>
-      </button>
+        <div class="custom-land-canvas-container">
+          <div class="land-boundary-header">
+            <span class="land-boundary-badge">BATAS BANGUNAN: ${cfg.title.toUpperCase()} (LT ${lotLt} m²)</span>
+            <span class="land-boundary-lock">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Lantai ${currentCustomizerFloor}</span>
+            </span>
+          </div>
+
+          <div class="custom-land-canvas" id="customLandCanvas">
+            <span class="canvas-dimension-tag top">LEBAR: ${cfg.lebar.toFixed(1)} METER</span>
+            <span class="canvas-dimension-tag left">PANJANG: ${cfg.panjang.toFixed(1)} METER</span>
+
+            <!-- Placed Room Items Rendered Dynamically -->
+            <div id="placedRoomsWrapper">
+              ${renderPlacedRoomsHtml()}
+            </div>
+
+            <div class="canvas-road-indicator">
+              <span>${currentCustomizerFloor === 1 ? 'ROW JALAN KAWASAN KLASTER' : 'TAMPAK FASAD DEPAN LANTAI 2'}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Room Inspector & Resize Controls -->
+        <div class="room-inspector-box" id="roomInspectorBox">
+          ${renderRoomInspectorHtml(targetContainerId)}
+        </div>
+
+        <!-- Room Assets Palette -->
+        <div class="room-palette-section">
+          <div class="palette-title-row">
+            <span class="palette-title">PILIHAN ASSET RUANGAN LANTAI ${currentCustomizerFloor}:</span>
+            <span class="palette-hint">Klik untuk menambahkan ke kanvas</span>
+          </div>
+          <div class="palette-grid">
+            ${ROOM_CATALOG_PALETTE.map(item => `
+              <div class="palette-room-card" onclick="addRoomFromPalette('${item.type}', '${targetContainerId}')" title="Klik untuk pasang ruangan ini ke kanvas">
+                <div class="prc-thumb-box">
+                  <img src="assets/rooms/${item.image}" alt="${item.name}" class="prc-thumb-img" draggable="false" />
+                </div>
+                <div class="prc-info">
+                  <strong class="prc-name">${item.name}</strong>
+                  <span class="prc-default-dim">${item.w}m × ${item.l}m (${(item.w * item.l).toFixed(1)} m²)</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Real-Time Total Summary Bar (denahku.com style) -->
+        <div class="custom-denah-summary-bar">
+          <div class="cdsb-col">
+            <span class="cdsb-lbl">Total Luas Ruangan Terpasang (2 Lantai):</span>
+            <strong class="cdsb-val" id="customTotalAreaVal">${totalArea.toFixed(1)} m² / LB ${cfg.lb} m²</strong>
+          </div>
+          <div class="cdsb-col" style="text-align:right;">
+            <span class="cdsb-lbl">Status Tata Ruang:</span>
+            <strong class="cdsb-status-badge ${isOverQuota ? 'status-over' : 'status-ok'}" id="customAreaStatusBadge">
+              ${isOverQuota ? 'Melebihi Batas LB' : 'Dalam Batas LB'}
+            </strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary-forest btn-save-custom-layout" onclick="saveCustomRoomLayout('${targetContainerId}')">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span>Simpan Desain Ruangan Ini</span>
+        </button>
+      </div>
     </div>
   `;
 
-  initCanvasDragHandlers();
+  initCanvasDragHandlers(targetContainerId);
+}
+
+function switchDenahkuBuildingSize(targetLb, containerId) {
+  initDenahkuRoomsForLb(targetLb);
+  renderDenahkuStudio(containerId, { lb: targetLb });
+
+  // Update specs and price in room 4 if applicable
+  const areaEl = document.getElementById('specArea');
+  if (areaEl) areaEl.textContent = `${targetLb} m²`;
+
+  const toast = document.getElementById('appToast');
+  if (toast) {
+    toast.textContent = `Tipe Bangunan LB ${targetLb} m² aktif! Tata letak disesuaikan.`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 2200);
+  }
+}
+
+function switchDenahkuFloor(floorNum, containerId) {
+  currentCustomizerFloor = floorNum;
+  activeCustomRoomsList = customRoomsByFloor[floorNum] || [];
+  selectedCustomRoomId = activeCustomRoomsList.length > 0 ? activeCustomRoomsList[0].id : null;
+
+  renderDenahkuStudio(containerId, { lb: currentCustomizerLb });
+}
+
+function toggleDenahStudioMode(enableStudio, containerId) {
+  isCustomDenahStudioActive = enableStudio;
+  const stdView = document.getElementById(`${containerId}_denahStandardView`);
+  const stdStudio = document.getElementById(`${containerId}_denahStudioView`);
+  if (stdView) stdView.style.display = enableStudio ? 'none' : 'block';
+  if (stdStudio) stdStudio.style.display = enableStudio ? 'block' : 'none';
+
+  document.querySelectorAll(`#${containerId} .denah-mode-btn`).forEach((btn, idx) => {
+    btn.classList.toggle('is-active', (idx === 1 && enableStudio) || (idx === 0 && !enableStudio));
+  });
 }
 
 function renderPlacedRoomsHtml() {
-  return activeCustomRoomsList.map((room) => {
+  const rooms = activeCustomRoomsList || [];
+  return rooms.map((room) => {
     const isSelected = (room.id === selectedCustomRoomId);
     const pixelW = Math.max(90, Math.min(240, Math.round(room.w * 32)));
     const pixelH = Math.max(65, Math.min(180, Math.round(room.l * 28)));
@@ -10610,21 +10864,22 @@ function renderPlacedRoomsHtml() {
   }).join('');
 }
 
-function renderRoomInspectorHtml() {
+function renderRoomInspectorHtml(containerId = 'room4DenahkuStudioContainer') {
   const room = activeCustomRoomsList.find(r => r.id === selectedCustomRoomId) || activeCustomRoomsList[0];
   if (!room) {
-    return `<p style="font-size:11px; color:#6a7c71; margin:0;">Pilih ruangan pada kanvas di atas untuk mengubah ukuran atau mengganti nama.</p>`;
+    return `<p style="font-size:11px; color:#6a7c71; margin:0;">Pilih ruangan pada kanvas di atas untuk mengubah ukuran, memutar orientasi, atau mengganti nama.</p>`;
   }
 
   return `
     <div class="rib-header">
-      <span class="rib-title">PENGATURAN RUANGAN TERPILIH:</span>
+      <span class="rib-title">PENGATURAN RUANGAN TERPILIH (LT. ${currentCustomizerFloor}):</span>
       <span style="font-size:10px; color:#2d6a4f; font-weight:700;">${(room.w * room.l).toFixed(1)} m²</span>
     </div>
 
     <!-- Rename Field -->
     <div class="rib-rename-row">
-      <input type="text" class="rib-rename-input" id="inputRoomName" value="${room.name}" oninput="updateRoomName('${room.id}', this.value)" placeholder="Nama Ruangan..." />
+      <input type="text" class="rib-rename-input" id="inputRoomName" value="${room.name}"
+        oninput="updateRoomName('${room.id}', this.value)" placeholder="Nama Ruangan..." />
     </div>
 
     <!-- Quick Name Suggestions -->
@@ -10633,6 +10888,7 @@ function renderRoomInspectorHtml() {
       <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Kamar Anak Montessori')">+ Kamar Montessori</span>
       <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Ruang Meditasi / Musholla')">+ Musholla Privat</span>
       <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Walk-in Closet Mewah')">+ Walk-in Closet</span>
+      <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Ruang Kerja Mezzanine')">+ Mezzanine Kerja</span>
     </div>
 
     <!-- Stepper Controls for Width and Length -->
@@ -10640,33 +10896,47 @@ function renderRoomInspectorHtml() {
       <div class="rib-stepper-item">
         <span class="rib-stepper-label">Lebar Ruangan:</span>
         <div class="rib-stepper-ctrls">
-          <button type="button" class="rib-step-btn" onclick="stepRoomDimension('${room.id}', 'w', -0.5)">-</button>
+          <button type="button" class="rib-step-btn" onclick="stepRoomDimension('${room.id}', 'w', -0.5, '${containerId}')">−</button>
           <span class="rib-step-val">${room.w.toFixed(1)} m</span>
-          <button type="button" class="rib-step-btn" onclick="stepRoomDimension('${room.id}', 'w', 0.5)">+</button>
+          <button type="button" class="rib-step-btn" onclick="stepRoomDimension('${room.id}', 'w', 0.5, '${containerId}')">+</button>
         </div>
       </div>
       <div class="rib-stepper-item">
         <span class="rib-stepper-label">Panjang Ruangan:</span>
         <div class="rib-stepper-ctrls">
-          <button type="button" class="rib-step-btn" onclick="stepRoomDimension('${room.id}', 'l', -0.5)">-</button>
+          <button type="button" class="rib-step-btn" onclick="stepRoomDimension('${room.id}', 'l', -0.5, '${containerId}')">−</button>
           <span class="rib-step-val">${room.l.toFixed(1)} m</span>
-          <button type="button" class="rib-step-btn" onclick="stepRoomDimension('${room.id}', 'l', 0.5)">+</button>
+          <button type="button" class="rib-step-btn" onclick="stepRoomDimension('${room.id}', 'l', 0.5, '${containerId}')">+</button>
         </div>
       </div>
     </div>
+
+    <!-- 90 Degree Rotation Control (denahku.com style) -->
+    <button type="button" class="rib-rotate-btn" onclick="rotateCustomRoom('${room.id}', '${containerId}')">
+      <span>↻ Putar Orientasi Ruangan (Rotasi 90°)</span>
+    </button>
   `;
 }
 
-function toggleDenahStudioMode(enableStudio) {
-  isCustomDenahStudioActive = enableStudio;
-  const stdView = document.getElementById('denahStandardView');
-  const stdStudio = document.getElementById('denahStudioView');
-  if (stdView) stdView.style.display = enableStudio ? 'none' : 'block';
-  if (stdStudio) stdStudio.style.display = enableStudio ? 'block' : 'none';
+function rotateCustomRoom(roomId, containerId) {
+  const room = activeCustomRoomsList.find(r => r.id === roomId);
+  if (!room) return;
 
-  document.querySelectorAll('.denah-mode-btn').forEach((btn, idx) => {
-    btn.classList.toggle('is-active', (idx === 1 && enableStudio) || (idx === 0 && !enableStudio));
-  });
+  const tempW = room.w;
+  room.w = room.l;
+  room.l = tempW;
+
+  const wrapper = document.getElementById('placedRoomsWrapper');
+  if (wrapper) wrapper.innerHTML = renderPlacedRoomsHtml();
+  const insp = document.getElementById('roomInspectorBox');
+  if (insp) insp.innerHTML = renderRoomInspectorHtml(containerId);
+
+  const toast = document.getElementById('appToast');
+  if (toast) {
+    toast.textContent = `Orientasi "${room.name}" diputar 90° (${room.w} × ${room.l}m)`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 1800);
+  }
 }
 
 function selectCustomRoom(roomId, event) {
@@ -10722,7 +10992,6 @@ function checkRoomsCollision(testId, testX, testY, testW, testH) {
     const rW = rDim.w;
     const rH = rDim.h;
 
-    // Check AABB collision (with 3px padding margin so rooms don't overlap edges)
     const isOverlapping = !(
       testX + testW <= rX + 3 ||
       testX >= rX + rW - 3 ||
@@ -10737,12 +11006,12 @@ function checkRoomsCollision(testId, testX, testY, testW, testH) {
   return null;
 }
 
-function stepRoomDimension(roomId, dim, delta) {
+function stepRoomDimension(roomId, dim, delta, containerId) {
   const room = activeCustomRoomsList.find(r => r.id === roomId);
   if (!room) return;
 
-  const targetW = dim === 'w' ? Math.max(2.0, Math.min(5.5, parseFloat((room.w + delta).toFixed(1)))) : room.w;
-  const targetL = dim === 'l' ? Math.max(1.5, Math.min(5.5, parseFloat((room.l + delta).toFixed(1)))) : room.l;
+  const targetW = dim === 'w' ? Math.max(2.0, Math.min(6.0, parseFloat((room.w + delta).toFixed(1)))) : room.w;
+  const targetL = dim === 'l' ? Math.max(1.5, Math.min(6.0, parseFloat((room.l + delta).toFixed(1)))) : room.l;
 
   if (delta > 0) {
     const newDim = getRoomPixelDimensions({ w: targetW, l: targetL });
@@ -10750,18 +11019,16 @@ function stepRoomDimension(roomId, dim, delta) {
     const canvasW = canvas ? canvas.clientWidth : 340;
     const canvasH = canvas ? canvas.clientHeight : 380;
 
-    // Boundary check
     if (room.x + newDim.w > canvasW - 4 || room.y + newDim.h > canvasH - 30) {
       const toast = document.getElementById('appToast');
       if (toast) {
-        toast.textContent = 'Ukuran mencapai batas kavling tanah!';
+        toast.textContent = 'Ukuran mencapai batas kanvas kavling!';
         toast.classList.add('is-show');
         setTimeout(() => toast.classList.remove('is-show'), 2000);
       }
       return;
     }
 
-    // Collision check: prevent expanding into an adjacent room
     const collidingRoom = checkRoomsCollision(roomId, room.x, room.y, newDim.w, newDim.h);
     if (collidingRoom) {
       const toast = document.getElementById('appToast');
@@ -10777,35 +11044,42 @@ function stepRoomDimension(roomId, dim, delta) {
   room.w = targetW;
   room.l = targetL;
 
-  // Re-render canvas items & inspector
   const wrapper = document.getElementById('placedRoomsWrapper');
   if (wrapper) wrapper.innerHTML = renderPlacedRoomsHtml();
   const insp = document.getElementById('roomInspectorBox');
-  if (insp) insp.innerHTML = renderRoomInspectorHtml();
+  if (insp) insp.innerHTML = renderRoomInspectorHtml(containerId);
 
-  // Update total area
-  const total = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
+  updateCustomTotalAreaUI();
+}
+
+function updateCustomTotalAreaUI() {
+  const total = calculateTotalCustomArea();
+  const cfg = DENAHKU_LB_CONFIGS[currentCustomizerLb] || DENAHKU_LB_CONFIGS[75];
   const totalAreaEl = document.getElementById('customTotalAreaVal');
+  const badgeEl = document.getElementById('customAreaStatusBadge');
+
   if (totalAreaEl) {
-    const lb = currentDetailUnitObj?.lb || 60;
-    totalAreaEl.textContent = `${total.toFixed(1)} m² / LB ${lb} m²`;
+    totalAreaEl.textContent = `${total.toFixed(1)} m² / LB ${cfg.lb} m²`;
+  }
+  if (badgeEl) {
+    const isOver = total > cfg.lb;
+    badgeEl.className = `cdsb-status-badge ${isOver ? 'status-over' : 'status-ok'}`;
+    badgeEl.textContent = isOver ? 'Melebihi Batas LB' : 'Dalam Batas LB';
   }
 }
 
-function addRoomFromPalette(typeKey) {
+function addRoomFromPalette(typeKey, containerId) {
   const sample = ROOM_CATALOG_PALETTE.find(p => p.type === typeKey);
   if (!sample) return;
 
-  const newId = 'r_' + Date.now().toString().slice(-4);
+  const newId = `f${currentCustomizerFloor}_r_` + Date.now().toString().slice(-4);
   const tempDim = getRoomPixelDimensions({ w: sample.w, l: sample.l });
 
-  // Find unoccupied coordinate inside canvas
   const canvas = document.getElementById('customLandCanvas');
   const canvasW = canvas ? canvas.clientWidth : 340;
   const canvasH = canvas ? canvas.clientHeight : 380;
 
   let validPos = null;
-  // Scan grid positions to find first non-overlapping spot
   for (let y = 15; y <= canvasH - tempDim.h - 35; y += 20) {
     for (let x = 15; x <= canvasW - tempDim.w - 8; x += 20) {
       if (!checkRoomsCollision(newId, x, y, tempDim.w, tempDim.h)) {
@@ -10819,7 +11093,7 @@ function addRoomFromPalette(typeKey) {
   if (!validPos) {
     const toast = document.getElementById('appToast');
     if (toast) {
-      toast.textContent = 'Lahan kavling penuh! Hapus atau atur ulang ruangan agar tidak tertimbun.';
+      toast.textContent = 'Kanvas penuh! Atur atau hapus ruangan lain agar tidak saling menimbun.';
       toast.classList.add('is-show');
       setTimeout(() => toast.classList.remove('is-show'), 2400);
     }
@@ -10828,6 +11102,7 @@ function addRoomFromPalette(typeKey) {
 
   const newRoom = {
     id: newId,
+    floor: currentCustomizerFloor,
     name: sample.name,
     w: sample.w,
     l: sample.l,
@@ -10844,19 +11119,18 @@ function addRoomFromPalette(typeKey) {
   const wrapper = document.getElementById('placedRoomsWrapper');
   if (wrapper) wrapper.innerHTML = renderPlacedRoomsHtml();
   const insp = document.getElementById('roomInspectorBox');
-  if (insp) insp.innerHTML = renderRoomInspectorHtml();
+  if (insp) insp.innerHTML = renderRoomInspectorHtml(containerId);
 
-  const total = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
-  const totalAreaEl = document.getElementById('customTotalAreaVal');
-  if (totalAreaEl) {
-    const lb = currentDetailUnitObj?.lb || 60;
-    totalAreaEl.textContent = `${total.toFixed(1)} m² / LB ${lb} m²`;
-  }
+  updateCustomTotalAreaUI();
 }
 
 function deleteCustomRoom(roomId, event) {
   if (event) event.stopPropagation();
   activeCustomRoomsList = activeCustomRoomsList.filter(r => r.id !== roomId);
+  if (customRoomsByFloor[currentCustomizerFloor]) {
+    customRoomsByFloor[currentCustomizerFloor] = activeCustomRoomsList;
+  }
+
   if (selectedCustomRoomId === roomId) {
     selectedCustomRoomId = activeCustomRoomsList.length > 0 ? activeCustomRoomsList[0].id : null;
   }
@@ -10866,12 +11140,47 @@ function deleteCustomRoom(roomId, event) {
   const insp = document.getElementById('roomInspectorBox');
   if (insp) insp.innerHTML = renderRoomInspectorHtml();
 
-  const total = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
-  const totalAreaEl = document.getElementById('customTotalAreaVal');
-  if (totalAreaEl) {
-    const lb = currentDetailUnitObj?.lb || 60;
-    totalAreaEl.textContent = `${total.toFixed(1)} m² / LB ${lb} m²`;
+  updateCustomTotalAreaUI();
+}
+
+function saveCustomRoomLayout(containerId) {
+  hasSavedRoomCustomization = true;
+  saveCurrentConfigToStorage();
+
+  const total = calculateTotalCustomArea();
+  const cfg = DENAHKU_LB_CONFIGS[currentCustomizerLb] || DENAHKU_LB_CONFIGS[75];
+
+  try {
+    localStorage.setItem('theParkDenahkuCustomLayout', JSON.stringify({
+      lb: cfg.lb,
+      title: cfg.title,
+      floors: customRoomsByFloor,
+      totalArea: total,
+      timestamp: Date.now()
+    }));
+  } catch (_) { }
+
+  const toast = document.getElementById('appToast');
+  if (toast) {
+    toast.textContent = `Desain Tata Ruang LB ${cfg.lb} m² (Total ${total.toFixed(1)} m²) berhasil disimpan!`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 2800);
   }
+
+  const banner = document.getElementById('customSuccessBanner');
+  if (banner) {
+    banner.innerHTML = `<span>Desain tata ruang 2 lantai (LB ${cfg.lb} m²) tersimpan!</span>`;
+    banner.classList.add('is-shown');
+  }
+
+  if (typeof checkUnlockProgress === 'function') {
+    checkUnlockProgress();
+  }
+}
+
+function renderUnitDetailFloorplanAndCustomizer(unit) {
+  const targetLb = unit?.lb || 75;
+  renderDenahkuStudio('detailCustomDenahSec', { unit: unit, lb: targetLb });
 }
 
 function initCanvasDragHandlers() {
@@ -11638,3 +11947,14 @@ function filterNearbyFacilities(catSlug, btnEl) {
   if (btnEl) btnEl.classList.add('is-active');
   renderBerandaNearbyList(catSlug);
 }
+
+
+// Initialize Room 4 Denahku Studio on startup
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    if (typeof renderDenahkuStudio === 'function') {
+      const r4 = document.getElementById('room4DenahkuStudioContainer');
+      if (r4) renderDenahkuStudio('room4DenahkuStudioContainer', { lb: 75 });
+    }
+  }, 400);
+});

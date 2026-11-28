@@ -6330,3 +6330,35 @@
     - `siteplan_paket_diamond_filtered.png`
     - `siteplan_paket_ekonomis_inspector.png`
 - **Status**: Completed, Verified & Committed via RTK.
+
+---
+
+### [2026-11-28] Progress #135: Denahku.com 2-Floor Customizer Studio & Reference Alignment Verification
+- **Context & Objective**:
+  - Implement full `denahku.com`-style interactive 2-floor layout customizer studio in Room 04 (`#room-4`) and Unit Detail modal.
+  - Dynamically adapt building size options (LB 60, LB 70, LB 75, LB 80, LB 95, LB 110 m²) with floor-by-floor room configuration, area tally, meter boundary tags, and room rotation.
+  - Re-verify and align the 5 key visual & architectural reference states provided by user:
+    1. Nearby facilities and Leaflet map header clear layout without overlapping controls.
+    2. Exact parameter-to-hero title mapping (`?p=keluarga`, `?p=usaha`, `?p=profesional`, `?p=perantau`, `?p=upgrade`, `?p=hadiah`).
+    3. Ruang Cermin arch frame and 01–03 default quiz toggle.
+    4. Dedicated persona landing experience for campaign URLs (`/?p=upgrade` etc.).
+    5. Integrated Denahku canvas in Room 04 and Unit Detail modal.
+- **Key Changes Implemented**:
+  - **Denahku Studio Engine (`app.js`, `index.html`, `styles.css`)**:
+    - Building Size Pills: LB 60 (Compact), LB 70 (Smart), LB 75 (Gold), LB 80 (Tokyo), LB 95 (Platinum), LB 110 (Diamond).
+    - Mode Switcher: `Denah Arsitek Standar` vs `Studio Kustomisasi (Drag & Drop)`.
+    - Multi-Floor Tabs: `Lantai 1 (Dasar)` vs `Lantai 2 (Atas)` with real-time room counts.
+    - Blueprint Canvas: Interactive grid, perimeter dimensions (Lebar & Panjang dalam meter), room draggable cards with dimension tags, area tally, and 90° rotation.
+    - Integrated directly in `#customizerCard` in Room 04 via `renderDenahkuStudio()` and synchronized with Unit Detail modal (`#detailCustomDenahSec`).
+  - **Persona Hook & Ruang Cermin Polish (`app.js`, `styles.css`)**:
+    - Cleaned markdown header syntax from `#cpcTitle` (`P5 Upgrader & pra-pensiun`).
+    - Styled `#room-2 #cerminVisualTag` to prevent any clipping inside arch curvature.
+    - Guaranteed instant toggle between Persona Hooks (`P1`–`P6`) and Default 3-Option Quiz (`01–03 Kuis Default`).
+- **Verification**:
+  - Validated syntax with `node -c app.js`.
+  - Headless Chrome testing captured:
+    - `check_p_upgrade.png`: Persona campaign landing page.
+    - `check_cermin_upgrade.png`: Ruang Cermin persona hook under arch frame.
+    - `check_denahku_room4.png`: Denahku Studio in Room 04 with LB 75 m² and 2 floors.
+    - `check_denahku_lb75_fl2.png`: Floor 2 room arrangement.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
