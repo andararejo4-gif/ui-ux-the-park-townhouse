@@ -6221,3 +6221,69 @@
   - **Official Sign-Off**:
     - Atas nama penutup: **IT Product** (*Divisi IT — PT Andara Rejo Makmur*).
 - **Status**: Completed, Verified & Committed via RTK.
+
+
+---
+
+### [2026-11-28] Progress #133: Adaptive User Persona Hook Content with Hero (Judul) on Ruang Cermin (P1–P6 Non-Table Specifications & Default Quiz Preservation)
+- **Context & Objective**:
+  - Implement adaptive persona hook copywriting under the arch frame in Ruang Cermin (`02 / 07 · RUANG CERMIN`) without HTML tables, matching blueprint user persona rules (P1 through P6).
+  - Prominently integrate the official **Hero (judul)** from the blueprint table for all query hooks (`?p=keluarga`, `?p=usaha`, `?p=profesional`, `?p=perantau`, `?p=upgrade`, `?p=hadiah`).
+  - Preserve pristine default quiz experience (`Pagi seperti apa yang ingin Anda bangun?` + options 01–03) when visited without a hook or when switching to Default Quiz mode.
+- **Key Deliverables & Specifications**:
+  - **Persona Hook & Hero (Judul) Mapping**:
+    - **P1 Keluarga Muda Profesional** (`/?keluarga`):
+      - Hero (Judul): *"Mulai mencicil rumah sendiri, sebelum si kecil masuk SD."*
+      - Pintu Masuk: Reels/TikTok "cicilan vs kontrak", WA Status
+      - Hook pertama: *"Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?"*
+      - Jalur favorit: Kuis → Hitung → Rumah (Gold) → Bersama (kolam, mini golf)
+      - Momen "aha": Cicilan Nagoya B.03 dibandingkan biaya kontrak
+      - Keberatan utama: DP & KPR ditolak → simulasi DP, pra-cek KPR online, bank partner
+      - Rekomendasi Unit: Nagoya B.03 · Gold LB 75 m²
+    - **P2 Pengusaha Lokal** (`/?usaha`):
+      - Hero (Judul): *"Koridor Sudirman, dua garasi dalam, big lot hingga 125 m²."*
+      - Pintu Masuk: Facebook, Google "rumah Jl. Sudirman Sukoharjo", referral
+      - Hook pertama: *"Koridor Jenderal Sudirman. Dua garasi dalam. Big lot sampai 125 m²."*
+      - Jalur favorit: Peta → Rumah (Diamond, big lot) → Di balik dinding → Hitung cash
+      - Momen "aha": Selisih cash keras vs tempo + spesifikasi teknis
+      - Keberatan utama: Kredibilitas → legal vault, rekening PT, progres bertanggal
+      - Rekomendasi Unit: Osaka A.09 / Tokyo A.01 · Diamond Big Lot (LB 110 m² / LT 125 m²)
+    - **P3 Nakes & Akademisi** (`/?profesional`):
+      - Hero (Judul): *"Dekat tempat kerja, pulang malam tetap tenang."*
+      - Pintu Masuk: Instagram, LinkedIn, QR presentasi di RS/kampus
+      - Hook pertama: *"Pulang shift malam tetap tenang. One-gate RFID, CCTV 4K, satpam 24 jam."*
+      - Jalur favorit: Peta (waktu tempuh ke RSUD/Univet) → Keamanan → Rumah (kamar kerja)
+      - Momen "aha": Waktu tempuh 5–10 menit ke tempat kerja
+      - Keberatan utama: Waktu survei → video call tour & kunjungan malam/akhir pekan
+      - Rekomendasi Unit: Nagoya B.04 · Gold Worksuite (LB 75 m²)
+    - **P4 Perantau / Pekerja Migran** (`/?perantau`):
+      - Hero (Judul): *"Rumah di kampung halaman, bisa dilihat dari mana saja."*
+      - Pintu Masuk: Iklan Meta/TikTok luar kota & luar negeri, YouTube tour
+      - Hook pertama: *"Lihat rumah di kampung halaman dari mana saja, hari ini juga."*
+      - Jalur favorit: Mode Perantau → tur 360° → Legal → Video call
+      - Momen "aha": Video call langsung dari lokasi + update progres bulanan
+      - Keberatan utama: Takut penipuan → rekening resmi PT, verifikasi, kuasa keluarga
+      - Rekomendasi Unit: Tokyo B.03 · Japandi Enclave (LB 80 m²)
+    - **P5 Upgrader & Pra-Pensiun** (`/?upgrade`):
+      - Hero (Judul): *"Lebih ringan dirawat, lebih banyak waktu untuk keluarga."*
+      - Pintu Masuk: Facebook, referral, QR di CFD/Gelora Merdeka
+      - Hook pertama: *"Rumah yang lebih ringan dirawat, dengan kolam dan gym di lingkungan sendiri."*
+      - Jalur favorit: Bersama → Keamanan → Rumah → Layanan jual rumah lama
+      - Momen "aha": Concierge, teknisi on-call, dekat Gelora Merdeka
+      - Keberatan utama: Tangga 2 lantai & rumah lama → info denah, bantuan agen mitra
+      - Rekomendasi Unit: Osaka C.02 · Elderly Friendly (LB 95 m²)
+    - **P6 Orang Tua untuk Anak** (`/?hadiah`):
+      - Hero (Judul): *"Rumah pertama untuk putra-putri Anda."*
+      - Pintu Masuk: WA, Facebook, jaringan bank prioritas
+      - Hook pertama: *"Hadiah rumah pertama untuk putra-putri, dekat pusat kota."*
+      - Jalur favorit: Rumah (entry 63/75) → Smart living → Hitung cash
+      - Momen "aha": Unit Rp650 juta dengan clubhouse tanpa membership terpisah
+      - Keberatan utama: Atas nama siapa → FAQ legal; tanpa janji imbal hasil
+      - Rekomendasi Unit: Nagoya B.06 · Entry T60/72
+  - **Dual-Mode Architectural Integration (`index.html`, `styles.css`, `app.js`)**:
+    - Mode A (Default Tanpa Hook): Menampilkan kuis 3 opsi orisinal (`#cerminDefaultQuizBlock`) sesuai desain awal ("Pagi seperti apa yang ingin Anda bangun?").
+    - Mode B (Persona Hook): Menampilkan card persona (`#cerminPersonaCard`) dengan Hero (Judul) bergaris aksen emas Jepang, bullet list tanpa tabel, rekomendasi unit spesifik, dan tombol kembali ke kuis.
+    - Tab Switcher: Tab bar horizontal swipeable mencakup `[01–03 Kuis Default]` serta `[P1]` s.d. `[P6]`.
+  - **Verification**: Headless Chrome screenshots captured for all 6 persona hooks and default quiz view (`cermin_default_quiz_verified.png`, `cermin_hook_upgrade_v2.png`, `cermin_hook_keluarga_v2.png`, `cermin_hook_usaha_v2.png`, `cermin_hook_profesional_v2.png`, `cermin_hook_perantau_v2.png`, `cermin_hook_hadiah_v2.png`).
+- **Status**: Completed, Verified & Committed via RTK.
+

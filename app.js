@@ -661,10 +661,18 @@ function finishOpening() {
     roomBottomBar.classList.remove('is-hidden');
   }
 
-  currentRoom = 0;
-  revealRoomStagger(0);
+  const detected = (typeof detectPersonaFromUrl === 'function' ? detectPersonaFromUrl() : null);
+  if (detected) {
+    switchCerminPersona(detected, false);
+  } else {
+    switchCerminPersona('default', false);
+  }
+
+  currentRoom = 2;
+  goToRoomImmediate(2);
+  revealRoomStagger(2);
   startHeroSparks();
-  updateRoomBottomBarUI(0);
+  updateRoomBottomBarUI(2);
   if (typeof renderPersonaAnalysis === 'function') {
     renderPersonaAnalysis();
   }
@@ -1772,21 +1780,298 @@ const PERSONA_HOOKS_CONFIG = {
   }
 };
 
+/* ==========================================================================
+   CERMIN PERSONA DATA & ADAPTIVE HOOK SYSTEM (RUANG CERMIN)
+   ========================================================================== */
+const CERMIN_PERSONA_DATA = {
+  p1: {
+    code: 'P1',
+    key: 'p1',
+    param: 'keluarga',
+    aliases: ['p1', 'keluarga', 'mudapro', 'family'],
+    hookParamDisplay: '/?keluarga',
+    title: '## P1 Keluarga muda profesional',
+    badge: 'P1 · KELUARGA MUDA PROFESIONAL',
+    heroJudul: 'Mulai mencicil rumah sendiri, sebelum si kecil masuk SD.',
+    pintuMasuk: 'Reels/TikTok "cicilan vs kontrak", WA Status',
+    hookPertama: '"Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?"',
+    jalurFavorit: 'Kuis → Hitung → Rumah (Gold) → Bersama (kolam, mini golf)',
+    momenAha: 'Cicilan Nagoya B.03 dibandingkan biaya kontrak',
+    keberatanUtama: 'DP & KPR ditolak → simulasi DP, pra-cek KPR online, bank partner',
+    unitName: 'Nagoya B.03 · Gold LB 75 m²',
+    unitDesc: 'Mulai Rp 650 Juta (Cicilan Rp 4,8 Jt/bln) · 3 Kamar Hangat, Garasi Dalam & Akses Kolam Renang',
+    unitCluster: 'nagoya',
+    unitId: 'B.03',
+    visualTag: 'P1 · Keluarga Muda'
+  },
+  p2: {
+    code: 'P2',
+    key: 'p2',
+    param: 'usaha',
+    aliases: ['p2', 'usaha', 'bisnis', 'business', 'umkm'],
+    hookParamDisplay: '/?usaha',
+    title: '## P2 Pengusaha lokal',
+    badge: 'P2 · PENGUSAHA LOKAL',
+    heroJudul: 'Koridor Sudirman, dua garasi dalam, big lot hingga 125 m².',
+    pintuMasuk: 'Facebook, Google "rumah Jl. Sudirman Sukoharjo", referral',
+    hookPertama: '"Koridor Jenderal Sudirman. Dua garasi dalam. Big lot sampai 125 m²."',
+    jalurFavorit: 'Peta → Rumah (Diamond, big lot) → Di balik dinding → Hitung cash',
+    momenAha: 'Selisih cash keras vs tempo + spesifikasi teknis',
+    keberatanUtama: 'Kredibilitas → legal vault, rekening PT, progres bertanggal',
+    unitName: 'Osaka A.09 / Tokyo A.01 · Diamond Big Lot (LB 110 m² / LT 125 m²)',
+    unitDesc: 'Mulai Rp 1,15 M (Diskon Cash s.d Rp 80 Jt) · 4 KT, 3 KM & 2 Garasi Dalam',
+    unitCluster: 'osaka',
+    unitId: 'A.09',
+    visualTag: 'P2 · Pengusaha Lokal'
+  },
+  p3: {
+    code: 'P3',
+    key: 'p3',
+    param: 'profesional',
+    aliases: ['p3', 'profesional', 'nakes', 'akademisi', 'dokter', 'guru', 'dosen'],
+    hookParamDisplay: '/?profesional',
+    title: '## P3 Nakes & akademisi',
+    badge: 'P3 · NAKES & AKADEMISI',
+    heroJudul: 'Dekat tempat kerja, pulang malam tetap tenang.',
+    pintuMasuk: 'Instagram, LinkedIn, QR presentasi di RS/kampus',
+    hookPertama: '"Pulang shift malam tetap tenang. One-gate RFID, CCTV 4K, satpam 24 jam."',
+    jalurFavorit: 'Peta (waktu tempuh ke RSUD/Univet) → Keamanan → Rumah (kamar kerja)',
+    momenAha: 'Waktu tempuh 5–10 menit ke tempat kerja',
+    keberatanUtama: 'Waktu survei → video call tour & kunjungan malam/akhir pekan',
+    unitName: 'Nagoya B.04 · Gold Worksuite (LB 75 m²)',
+    unitDesc: 'Mulai Rp 699 Juta · 5–10 Menit ke RSUD Ir. Soekarno / Univet, One-Gate RFID 4K',
+    unitCluster: 'nagoya',
+    unitId: 'B.04',
+    visualTag: 'P3 · Nakes & Akademisi'
+  },
+  p4: {
+    code: 'P4',
+    key: 'p4',
+    param: 'perantau',
+    aliases: ['p4', 'perantau', 'migran', 'diaspora'],
+    hookParamDisplay: '/?perantau',
+    title: '## P4 Perantau / pekerja migran',
+    badge: 'P4 · PERANTAU / PEKERJA MIGRAN',
+    heroJudul: 'Rumah di kampung halaman, bisa dilihat dari mana saja.',
+    pintuMasuk: 'Iklan Meta/TikTok luar kota & luar negeri, YouTube tour',
+    hookPertama: '"Lihat rumah di kampung halaman dari mana saja, hari ini juga."',
+    jalurFavorit: 'Mode Perantau → tur 360° → Legal → Video call',
+    momenAha: 'Video call langsung dari lokasi + update progres bulanan',
+    keberatanUtama: 'Takut penipuan → rekening resmi PT, verifikasi, kuasa keluarga',
+    unitName: 'Tokyo B.03 · Japandi Enclave (LB 80 m²)',
+    unitDesc: 'Mulai Rp 775 Juta · Tur 360° Realtime & Rekening Escrow Resmi Bank Mandiri',
+    unitCluster: 'tokyo',
+    unitId: 'B.03',
+    visualTag: 'P4 · Perantau & Migran'
+  },
+  p5: {
+    code: 'P5',
+    key: 'p5',
+    param: 'upgrade',
+    aliases: ['p5', 'upgrade', 'pensiun', 'upgrader'],
+    hookParamDisplay: '/?upgrade',
+    title: '## P5 Upgrader & pra-pensiun',
+    badge: 'P5 · UPGRADER & PRA-PENSIUN',
+    heroJudul: 'Lebih ringan dirawat, lebih banyak waktu untuk keluarga.',
+    pintuMasuk: 'Facebook, referral, QR di CFD/Gelora Merdeka',
+    hookPertama: '"Rumah yang lebih ringan dirawat, dengan kolam dan gym di lingkungan sendiri."',
+    jalurFavorit: 'Bersama → Keamanan → Rumah → Layanan jual rumah lama',
+    momenAha: 'Concierge, teknisi on-call, dekat Gelora Merdeka',
+    keberatanUtama: 'Tangga 2 lantai & rumah lama → info denah, bantuan agen mitra',
+    unitName: 'Osaka C.02 · Elderly Friendly (LB 95 m²)',
+    unitDesc: 'Mulai Rp 890 Juta · Kamar Tidur Utama Lantai 1 Zero-Step, 3 Menit Gelora Merdeka',
+    unitCluster: 'osaka',
+    unitId: 'A.05',
+    visualTag: 'P5 · Upgrader'
+  },
+  p6: {
+    code: 'P6',
+    key: 'p6',
+    param: 'hadiah',
+    aliases: ['p6', 'hadiah', 'anak', 'gift'],
+    hookParamDisplay: '/?hadiah',
+    title: '## P6 Orang tua untuk anak',
+    badge: 'P6 · ORANG TUA UNTUK ANAK',
+    heroJudul: 'Rumah pertama untuk putra-putri Anda.',
+    pintuMasuk: 'WA, Facebook, jaringan bank prioritas',
+    hookPertama: '"Hadiah rumah pertama untuk putra-putri, dekat pusat kota."',
+    jalurFavorit: 'Rumah (entry 63/75) → Smart living → Hitung cash',
+    momenAha: 'Unit Rp650 juta dengan clubhouse tanpa membership terpisah',
+    keberatanUtama: 'Atas nama siapa → FAQ legal; tanpa janji imbal hasil',
+    unitName: 'Nagoya B.06 · Entry T60/72',
+    unitDesc: 'Mulai Rp 650 Juta · SHM Langsung Atas Nama Anak, Bebas Membership Clubhouse',
+    unitCluster: 'nagoya',
+    unitId: 'B.06',
+    visualTag: 'P6 · Hadiah Anak'
+  }
+};
+
+let activeCerminPersonaKey = 'default';
 let activePersonaHookKey = null;
 
-function resolvePersonaKey(input) {
+function resolveCerminPersonaKey(input) {
   if (!input) return null;
-  const raw = String(input).toLowerCase().trim();
-  for (const [key, conf] of Object.entries(PERSONA_HOOKS_CONFIG)) {
-    if (key === raw || conf.code.toLowerCase() === raw || conf.aliases.includes(raw)) {
+  const raw = String(input).toLowerCase().trim().replace(/^[?&=#]+/, '');
+  if (raw === 'default') return 'default';
+  for (const [key, conf] of Object.entries(CERMIN_PERSONA_DATA)) {
+    if (key === raw || conf.code.toLowerCase() === raw || conf.param === raw || conf.aliases.includes(raw)) {
       return key;
     }
   }
   return null;
 }
 
+function resolvePersonaKey(input) {
+  return resolveCerminPersonaKey(input);
+}
+
 function detectPersonaFromUrl() {
+  const search = window.location.search || '';
+  if (!search) return null;
+  const params = new URLSearchParams(search);
+
+  // 1. Explicit query parameter: ?p=... or ?persona=... or ?hook=...
+  const explicit = params.get('p') || params.get('persona') || params.get('hook');
+  if (explicit) {
+    const res = resolveCerminPersonaKey(explicit);
+    if (res) return res;
+  }
+
+  // 2. Standalone flag query parameters: ?keluarga, ?mudapro, ?usaha, ?profesional, ?perantau, ?upgrade, ?hadiah
+  for (const [key, conf] of Object.entries(CERMIN_PERSONA_DATA)) {
+    if (params.has(key)) return key;
+    if (params.has(conf.param)) return key;
+    for (const alias of conf.aliases) {
+      if (params.has(alias)) return key;
+    }
+  }
+
+  // 3. Fallback raw search scan
+  const rawClean = search.toLowerCase();
+  for (const [key, conf] of Object.entries(CERMIN_PERSONA_DATA)) {
+    if (rawClean.includes(key) || rawClean.includes(conf.param)) return key;
+    for (const alias of conf.aliases) {
+      if (rawClean.includes(alias)) return key;
+    }
+  }
+
   return null;
+}
+
+function switchCerminPersona(keyInput, updateUrl = true) {
+  const defaultQuizBlock = document.getElementById('cerminDefaultQuizBlock');
+  const personaCard = document.getElementById('cerminPersonaCard');
+
+  // Mode Default Kuis (Tanpa hook / kembali ke kuis awal)
+  if (keyInput === 'default') {
+    activeCerminPersonaKey = 'default';
+    document.querySelectorAll('#cerminPersonaTabs .cermin-ptab').forEach((tab) => {
+      tab.classList.toggle('is-active', tab.getAttribute('data-persona') === 'default');
+    });
+    if (defaultQuizBlock) defaultQuizBlock.style.display = 'block';
+    if (personaCard) personaCard.style.display = 'none';
+
+    const visualTagEl = document.getElementById('cerminVisualTag');
+    if (visualTagEl) visualTagEl.textContent = 'Ritme Pagi Anda';
+    const visualSubEl = document.getElementById('cerminVisualSub');
+    if (visualSubEl) visualSubEl.textContent = '60 detik';
+
+    if (updateUrl && window.history && window.history.replaceState) {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+    return;
+  }
+
+  const key = resolveCerminPersonaKey(keyInput) || 'p1';
+  activeCerminPersonaKey = key;
+  const data = CERMIN_PERSONA_DATA[key];
+  if (!data) return;
+
+  // Tampilkan card persona, sembunyikan kuis default
+  if (defaultQuizBlock) defaultQuizBlock.style.display = 'none';
+  if (personaCard) personaCard.style.display = 'block';
+
+  // 1. Update Tab Pills
+  document.querySelectorAll('#cerminPersonaTabs .cermin-ptab').forEach((tab) => {
+    tab.classList.toggle('is-active', tab.getAttribute('data-persona') === key);
+  });
+
+  // 2. Update Header Info & Hero (Judul)
+  const badgeEl = document.getElementById('cpcBadge');
+  if (badgeEl) badgeEl.textContent = data.badge;
+
+  const hookParamEl = document.getElementById('cpcHookParam');
+  if (hookParamEl) hookParamEl.textContent = data.hookParamDisplay;
+
+  const titleEl = document.getElementById('cpcTitle');
+  if (titleEl) titleEl.textContent = data.title;
+
+  const heroJudulEl = document.getElementById('cpcHeroJudul');
+  if (heroJudulEl) heroJudulEl.textContent = `"${data.heroJudul}"`;
+
+  // 3. Update Bullet Points (Non-table format)
+  const pintuMasukEl = document.getElementById('cpcPintuMasuk');
+  if (pintuMasukEl) pintuMasukEl.textContent = data.pintuMasuk;
+
+  const hookPertamaEl = document.getElementById('cpcHookPertama');
+  if (hookPertamaEl) hookPertamaEl.textContent = data.hookPertama;
+
+  const jalurFavoritEl = document.getElementById('cpcJalurFavorit');
+  if (jalurFavoritEl) jalurFavoritEl.textContent = data.jalurFavorit;
+
+  const momenAhaEl = document.getElementById('cpcMomenAha');
+  if (momenAhaEl) momenAhaEl.textContent = data.momenAha;
+
+  const keberatanEl = document.getElementById('cpcKeberatanUtama');
+  if (keberatanEl) keberatanEl.textContent = data.keberatanUtama;
+
+  // 4. Update Recommended Unit Box
+  const unitNameEl = document.getElementById('cpcUnitName');
+  if (unitNameEl) unitNameEl.textContent = data.unitName;
+
+  const unitDescEl = document.getElementById('cpcUnitDesc');
+  if (unitDescEl) unitDescEl.textContent = data.unitDesc;
+
+  // 5. Update Arch Frame Overlay Tag
+  const visualTagEl = document.getElementById('cerminVisualTag');
+  if (visualTagEl) visualTagEl.textContent = data.visualTag || 'Ritme Pagi Anda';
+
+  const visualSubEl = document.getElementById('cerminVisualSub');
+  if (visualSubEl) visualSubEl.textContent = 'Ritme Persona';
+
+  // 6. Update URL if requested
+  if (updateUrl && window.history && window.history.replaceState) {
+    const newUrl = window.location.pathname + '?' + data.param;
+    window.history.replaceState({ cerminPersona: key }, '', newUrl);
+  }
+}
+
+function cpcExplorePersonaUnit() {
+  const data = CERMIN_PERSONA_DATA[activeCerminPersonaKey] || CERMIN_PERSONA_DATA.p1;
+  if (data && data.unitCluster && data.unitId) {
+    if (typeof openUnitDetail === 'function') {
+      openUnitDetail(data.unitCluster, data.unitId);
+    } else {
+      goToRoom(4);
+    }
+  } else {
+    goToRoom(4);
+  }
+}
+
+function toggleCerminQuizAccordion() {
+  const collapse = document.getElementById('cerminQuizCollapse');
+  const btn = document.getElementById('btnToggleCerminQuiz');
+  if (collapse) {
+    const isClosed = collapse.classList.contains('is-collapsed');
+    if (isClosed) {
+      collapse.classList.remove('is-collapsed');
+      if (btn) btn.innerHTML = '<span>Sembunyikan kuis ritme pagi &uarr;</span>';
+    } else {
+      collapse.classList.add('is-collapsed');
+      if (btn) btn.innerHTML = '<span>Atau telusuri opsi kuis ritme pagi &darr;</span>';
+    }
+  }
 }
 
 function resetToDefaultBeranda() {
@@ -1808,23 +2093,19 @@ function resetToDefaultBeranda() {
       <span class="title-line-2" id="topPhotoTitleLine2">Ada Rasa Pulang</span>
     `;
   }
-  // Restore original Eyebrow
   const heroEyebrow = document.getElementById('topPhotoEyebrow');
   if (heroEyebrow) {
     heroEyebrow.textContent = 'THE PARK TOWNHOUSE';
   }
-  // Restore original Subtitle
   const heroSub = document.getElementById('topPhotoSub');
   if (heroSub) {
     heroSub.textContent = 'Ruang teduh untuk meletakkan lelah & merayakan tawa keluarga.';
   }
-  // Restore original Caption
   const heroCaption = document.getElementById('topVideoCaption');
   if (heroCaption) {
     heroCaption.textContent = 'Kawasan hunian eksklusif dua lantai diapit keteduhan alam dan kemudahan koridor Sukoharjo.';
   }
 
-  // Reset Surat Cinta initial cards
   window.currentPersonaInitialCards = null;
 }
 
@@ -1833,7 +2114,7 @@ function switchPersonaUrl(key) {
     const newUrl = window.location.pathname + '?' + key;
     window.history.pushState({ persona: key }, '', newUrl);
   }
-  applyPersonaHook(key, true);
+  switchCerminPersona(key, false);
 }
 
 function exitPersonaMode() {
@@ -1854,153 +2135,7 @@ function applyPersonaHook(keyInput, autoScroll = false) {
     return;
   }
   activePersonaHookKey = key;
-  const cfg = PERSONA_HOOKS_CONFIG[key];
-  if (!cfg) return;
-
-  // 0. Ensure the persona hook container is visible
-  const hookSection = document.getElementById('berandaPersonaHookSection');
-  if (hookSection) {
-    hookSection.style.display = 'block';
-  }
-
-  // 1. Update Hero on the first screen
-  const heroEyebrow = document.getElementById('topPhotoEyebrow');
-  if (heroEyebrow) {
-    heroEyebrow.textContent = `REKOMENDASI KHUSUS · ${cfg.name.toUpperCase()}`;
-  }
-  const heroTitle = document.getElementById('topPhotoTitle');
-  if (heroTitle) {
-    heroTitle.innerHTML = `<span class="title-line-1" style="font-size: clamp(20px, 4.2vw, 30px); line-height: 1.25; display: block; font-weight: 700;">${cfg.heroTitle}</span>`;
-  }
-  const heroSub = document.getElementById('topPhotoSub');
-  if (heroSub) {
-    heroSub.textContent = cfg.hookFirst;
-  }
-  const heroCaption = document.getElementById('topVideoCaption');
-  if (heroCaption) {
-    heroCaption.textContent = `Pintu Masuk: ${cfg.pintuMasuk} · Alur rekomendasi: ${cfg.ruangDibukaLebihDulu}`;
-  }
-
-  // 2. Update Persona Switcher Pills UI
-  document.querySelectorAll('#berandaPersonaSwitcher .persona-pill').forEach(pill => {
-    pill.classList.toggle('is-active', pill.getAttribute('data-p') === key);
-  });
-
-  // 3. Update Showcase Card UI
-  const badgeEl = document.getElementById('pacBadge');
-  if (badgeEl) badgeEl.textContent = `${cfg.code} · ${cfg.name.toUpperCase()}`;
-
-  const sourceTag = document.getElementById('pacSourceTag');
-  if (sourceTag) sourceTag.textContent = `Pintu Masuk: ${cfg.pintuMasuk}`;
-
-  const hookText = document.getElementById('pacHookText');
-  if (hookText) hookText.textContent = `“${cfg.hookFirst}”`;
-
-  const firstRoomLbl = document.getElementById('pacFirstRoomLabel');
-  if (firstRoomLbl) firstRoomLbl.textContent = `Mulai: ${cfg.ruangDibukaLebihDulu}`;
-
-  const flowContainer = document.getElementById('pacFlowSteps');
-  if (flowContainer) {
-    flowContainer.innerHTML = cfg.jalurFavorit.map((step, idx) => {
-      const isLast = idx === cfg.jalurFavorit.length - 1;
-      return `
-        <span class="pac-step-pill" onclick="navigatePersonaStep('${key}', '${step.replace(/'/g, "\\'")}')" style="cursor: pointer;" title="Klik untuk menuju ${step}">
-          ${step}
-        </span>
-        ${!isLast ? '<span class="pac-step-arrow">→</span>' : ''}
-      `;
-    }).join('');
-  }
-
-  const ahaText = document.getElementById('pacAhaText');
-  if (ahaText) ahaText.textContent = cfg.momenAha;
-
-  const objectionText = document.getElementById('pacObjectionText');
-  if (objectionText) objectionText.textContent = cfg.keberatanUtama;
-
-  const btnText = document.getElementById('btnLaunchJourneyText');
-  if (btnText) btnText.textContent = `Jelajahi Jalur Favorit: ${cfg.ruangDibukaLebihDulu} →`;
-
-  // 4. Synchronize with Ruang Cermin Persona profile
-  if (typeof selectPersonaProfile === 'function') {
-    selectPersonaProfile(cfg.code);
-  }
-
-  // 5. Highlight / filter initial cards in Surat Cinta
-  applySuratInitialCards(cfg.kartuAwal);
-
-  // 6. Smooth scroll if requested
-  if (autoScroll) {
-    const sec = document.getElementById('berandaPersonaHookSection');
-    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-}
-
-function launchPersonaJourney() {
-  const key = activePersonaHookKey || 'keluarga';
-  openPersonaDedicatedPage(key);
-}
-
-function navigatePersonaStep(personaKey, stepName) {
-  const raw = stepName.toLowerCase();
-  if (raw.includes('kuis')) {
-    goToRoom(0);
-  } else if (raw.includes('hitung')) {
-    if (raw.includes('cash')) {
-      goToRoom(6);
-      if (typeof selectPaymentScheme === 'function') selectPaymentScheme('cash');
-    } else {
-      goToRoom(6);
-      if (typeof selectPaymentScheme === 'function') selectPaymentScheme('kpr');
-    }
-  } else if (raw.includes('gold')) {
-    selectPackageTier('gold');
-  } else if (raw.includes('diamond')) {
-    selectPackageTier('diamond');
-  } else if (raw.includes('peta')) {
-    switchLandingTab('SitePlan');
-    setTimeout(() => {
-      const mapEl = document.getElementById('berandaLeafletMap') || document.getElementById('siteplanLeafletMap');
-      if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 150);
-  } else if (raw.includes('bersama') || raw.includes('kolam') || raw.includes('mini golf')) {
-    switchLandingTab('Fasilitas');
-  } else if (raw.includes('keamanan')) {
-    switchLandingTab('Surat');
-    setTimeout(() => {
-      if (typeof switchSuratConceptCategory === 'function') switchSuratConceptCategory('keamanan');
-    }, 150);
-  } else if (raw.includes('dinding')) {
-    switchLandingTab('Surat');
-    setTimeout(() => {
-      if (typeof switchSuratConceptCategory === 'function') switchSuratConceptCategory('struktur');
-    }, 150);
-  } else if (raw.includes('perantau') || raw.includes('360')) {
-    reopenStoryTour();
-  } else if (raw.includes('layanan')) {
-    switchLandingTab('Surat');
-    setTimeout(() => {
-      if (typeof switchSuratConceptCategory === 'function') switchSuratConceptCategory('layanan');
-    }, 150);
-  } else if (raw.includes('legal')) {
-    switchLandingTab('Surat');
-    setTimeout(() => {
-      if (typeof switchSuratConceptCategory === 'function') switchSuratConceptCategory('legalitas');
-    }, 150);
-  } else if (raw.includes('kamar kerja') || raw.includes('b.04')) {
-    openUnitDetail('nagoya', 'B.04');
-  } else if (raw.includes('entry') || raw.includes('63/75') || raw.includes('b.06')) {
-    openUnitDetail('nagoya', 'B.06');
-  } else if (raw.includes('smart living')) {
-    switchLandingTab('Surat');
-    setTimeout(() => {
-      if (typeof switchSuratConceptCategory === 'function') switchSuratConceptCategory('arsitektur');
-    }, 150);
-  } else if (raw.includes('video call')) {
-    if (typeof openWAInquiry === 'function') openWAInquiry('Halo admin The Park Townhouse, saya ingin jadwal video call tour lokasi');
-  } else {
-    launchPersonaJourney();
-  }
+  switchCerminPersona(key, false);
 }
 
 function applySuratInitialCards(cardsArray) {
@@ -2008,7 +2143,6 @@ function applySuratInitialCards(cardsArray) {
   const normalizedNums = cardsArray.map(c => c.replace('#', '').trim().padStart(2, '0'));
   window.currentPersonaInitialCards = normalizedNums;
 
-  // Jump to the theme containing the first recommended card
   if (typeof SURAT_THEMES !== 'undefined' && SURAT_THEMES.length > 0) {
     const firstNum = normalizedNums[0];
     const targetIdx = SURAT_THEMES.findIndex(t => t.points && t.points.some(p => p.num.padStart(2, '0') === firstNum));
@@ -2019,7 +2153,51 @@ function applySuratInitialCards(cardsArray) {
 }
 
 function checkUrlPersonaParam() {
-  resetToDefaultBeranda();
+  const detected = detectPersonaFromUrl();
+  if (detected) {
+    // URL hook detected: activate persona & open Ruang Cermin directly
+    switchCerminPersona(detected, false);
+
+    const openingOverlay = document.getElementById('openingOverlay');
+    if (openingOverlay) {
+      openingOverlay.style.display = 'none';
+      openingOverlay.setAttribute('aria-hidden', 'true');
+      openingOverlay.setAttribute('data-stage', 'door-open');
+      openingOverlay.classList.add('is-entering-room');
+    }
+    const landingPage = document.getElementById('landingPageView');
+    if (landingPage) landingPage.style.display = 'none';
+    const bottomBar = document.getElementById('landingBottomBar');
+    if (bottomBar) {
+      bottomBar.classList.remove('is-visible');
+      bottomBar.style.display = 'none';
+    }
+    const mainTour = document.getElementById('appMain');
+    if (mainTour) mainTour.style.display = 'flex';
+    const topHeader = document.querySelector('.top-header');
+    if (topHeader) topHeader.style.display = 'flex';
+    const roomBottomBar = document.getElementById('roomBottomBar');
+    if (roomBottomBar) roomBottomBar.classList.remove('is-hidden');
+
+    const rootShell = document.getElementById('phoneShell') || phoneShell;
+    if (rootShell) {
+      rootShell.classList.remove('has-landing-active');
+      rootShell.classList.add('app-entered');
+    }
+
+    goToRoomImmediate(2);
+    revealRoomStagger(2);
+    updateRoomBottomBarUI(2);
+
+    const widget = document.getElementById('floatingReturnWidget');
+    if (widget) {
+      widget.style.display = 'block';
+    }
+  } else {
+    // Initialize default Room 2 cermin quiz without overriding Beranda
+    switchCerminPersona('default', false);
+    resetToDefaultBeranda();
+  }
 }
 
 function selectRhythm(btn, unitKey, unitLabel) {
@@ -5867,7 +6045,7 @@ function shareViaNativeAPI() {
       title: 'The Park Townhouse Sukoharjo',
       text: `Jelajahi The Park Townhouse Sukoharjo dengan kode referral: ${refCode}`,
       url: link
-    }).catch(() => {});
+    }).catch(() => { });
   } else {
     copySharePageLink();
   }
@@ -6336,14 +6514,14 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
 
 function openSiteplanFromClusterMap(clusterId) {
   const clusterKey = (clusterId || 'nagoya').toLowerCase();
-  
+
   // 1. Switch to Site Plan Tab
   switchLandingTab('SitePlan');
   switchLandingSiteplan(clusterKey);
   if (typeof renderSitePlan === 'function') {
     renderSitePlan(clusterKey);
   }
-  
+
   // 2. Update Site Plan Package Banner
   const banner = document.getElementById('siteplanPackageBanner');
   const tagEl = document.getElementById('spbTag');
@@ -6465,7 +6643,7 @@ function handleMapRadiusFilter(radiusVal) {
     const radM = parseInt(radiusVal, 10);
     const zoomMap = { 1000: 15.2, 2500: 14.3, 4500: 13.2, 10000: 12 };
     parkMap.flyTo(SUKOHARJO_CENTER, zoomMap[radM] || 14, { animate: true, duration: 0.6 });
-    
+
     if (mapCircleLayers && mapCircleLayers.length > 0) {
       // Highlight focused circle
       if (radM <= 1000) {
@@ -7419,7 +7597,7 @@ let currentSuratConceptFilter = 'all';
 
 function switchSuratConceptCategory(catKey) {
   currentSuratConceptFilter = catKey;
-  
+
   // Update pills UI
   const pills = document.querySelectorAll('.concept-filter-pill');
   pills.forEach(p => {
@@ -7497,8 +7675,8 @@ function getSuratCintaExcerptForUnit(unit) {
     clusterPoint,
     tierPoint,
     materialPoints,
-    officialQuote: isDiamond 
-      ? 'Lebih banyak ruang bagi orang-orang yang berarti. Empat kamar tidur dan tiga kamar mandi memberi Diamond keleluasaan hidup yang tenang.' 
+    officialQuote: isDiamond
+      ? 'Lebih banyak ruang bagi orang-orang yang berarti. Empat kamar tidur dan tiga kamar mandi memberi Diamond keleluasaan hidup yang tenang.'
       : 'Ruang untuk keluarga dan hari-hari yang terus berjalan. Tiga kamar tidur dan dua kamar mandi memberi Gold susunan yang dekat dengan kebutuhan keluarga.'
   };
 }
@@ -8420,7 +8598,7 @@ function renderSuratTheme(idx) {
   if (!box) return;
 
   const pointsHtml = data.points.map(p => {
-    const isPersonaRec = window.currentPersonaInitialCards && 
+    const isPersonaRec = window.currentPersonaInitialCards &&
       window.currentPersonaInitialCards.includes(p.num.padStart(2, '0'));
     return `
       <div class="theme-point-card ${isPersonaRec ? 'is-persona-highlighted' : ''}">
@@ -9039,8 +9217,11 @@ window.addEventListener('DOMContentLoaded', () => {
   initLandingNavbarScrollTrigger();
   initMetricsCounterAnimation();
 
-  // Check if tour was already completed (by local state or verified IP)
-  if (checkIsTourCompleted()) {
+  // Check if a persona hook parameter exists in the URL
+  const detectedHookPersona = (typeof detectPersonaFromUrl === 'function') ? detectPersonaFromUrl() : null;
+  if (detectedHookPersona) {
+    checkUrlPersonaParam();
+  } else if (checkIsTourCompleted()) {
     directToBerandaOnLoad();
   } else {
     setTimeout(initBerandaLeafletMap, 500);
@@ -9999,24 +10180,24 @@ window.initDetailGallerySwipe = initDetailGallerySwipe;
 
 function selectPackageAndGoToSiteplan(pkgKey) {
   currentSelectedPackage = pkgKey || 'gold';
-  
+
   const clusterMap = {
     gold: 'nagoya',
     platinum: 'tokyo',
     diamond: 'osaka'
   };
-  
+
   const cluster = clusterMap[pkgKey] || 'nagoya';
-  
+
   // 1. Switch to Site Plan Tab
   switchLandingTab('SitePlan');
   switchLandingSiteplan(cluster);
-  
+
   // 2. Update Site Plan Package Banner
   const banner = document.getElementById('siteplanPackageBanner');
   const tagEl = document.getElementById('spbTag');
   const titleEl = document.getElementById('spbTitle');
-  
+
   if (banner) {
     banner.style.display = 'flex';
   }
@@ -10031,7 +10212,7 @@ function selectPackageAndGoToSiteplan(pkgKey) {
     };
     titleEl.textContent = pkgTitles[pkgKey] || `Paket ${pkgKey.toUpperCase()}`;
   }
-  
+
   // 3. Toast confirmation
   const toast = document.getElementById('appToast');
   if (toast) {
@@ -10060,14 +10241,14 @@ function saveLotAndGoToDetail() {
   saveSiteplanChoice();
   const cluster = currentBerandaLotCluster || 'nagoya';
   const lotId = inspectedLotNumber || selectedLotId || (SITEPLAN_DATA[cluster]?.lots[0]?.id) || 'A.01';
-  
+
   const toast = document.getElementById('appToast');
   if (toast) {
     toast.textContent = `Kavling ${lotId} tersimpan! Menuju detail model unit...`;
     toast.classList.add('is-show');
     setTimeout(() => toast.classList.remove('is-show'), 2000);
   }
-  
+
   setTimeout(() => {
     openUnitDetail(cluster, lotId);
   }, 300);
@@ -10142,17 +10323,17 @@ function initDefaultRoomsForUnit(unit) {
 function renderUnitDetailFloorplanAndCustomizer(unit) {
   const container = document.getElementById('detailCustomDenahSec');
   if (!container) return;
-  
+
   if (activeCustomRoomsList.length === 0) {
     initDefaultRoomsForUnit(unit);
   }
 
   const ltVal = unit.lt || 63;
   const lbVal = unit.lb || 60;
-  
+
   // Calculate total room m²
   const totalRoomArea = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
-  
+
   const denahImg = (unit.cluster === 'osaka') ? 'assets/drive/denah-tipe110.jpg' : 'assets/drive/denah-tipe60.jpg';
 
   container.innerHTML = `
@@ -10286,7 +10467,7 @@ function renderPlacedRoomsHtml() {
     const pixelW = Math.max(90, Math.min(240, Math.round(room.w * 32)));
     const pixelH = Math.max(65, Math.min(180, Math.round(room.l * 28)));
     const area = (room.w * room.l).toFixed(1);
-    
+
     return `
       <div class="canvas-room-item ${isSelected ? 'is-selected' : ''}" 
            id="canvasRoom_${room.id}"
@@ -10364,7 +10545,7 @@ function toggleDenahStudioMode(enableStudio) {
   const stdStudio = document.getElementById('denahStudioView');
   if (stdView) stdView.style.display = enableStudio ? 'none' : 'block';
   if (stdStudio) stdStudio.style.display = enableStudio ? 'block' : 'none';
-  
+
   document.querySelectorAll('.denah-mode-btn').forEach((btn, idx) => {
     btn.classList.toggle('is-active', (idx === 1 && enableStudio) || (idx === 0 && !enableStudio));
   });
@@ -10373,11 +10554,11 @@ function toggleDenahStudioMode(enableStudio) {
 function selectCustomRoom(roomId, event) {
   if (event) event.stopPropagation();
   selectedCustomRoomId = roomId;
-  
+
   document.querySelectorAll('.canvas-room-item').forEach(el => {
     el.classList.toggle('is-selected', el.getAttribute('data-room-id') === roomId);
   });
-  
+
   const insp = document.getElementById('roomInspectorBox');
   if (insp) insp.innerHTML = renderRoomInspectorHtml();
 }
@@ -10441,16 +10622,16 @@ function checkRoomsCollision(testId, testX, testY, testW, testH) {
 function stepRoomDimension(roomId, dim, delta) {
   const room = activeCustomRoomsList.find(r => r.id === roomId);
   if (!room) return;
-  
+
   const targetW = dim === 'w' ? Math.max(2.0, Math.min(5.5, parseFloat((room.w + delta).toFixed(1)))) : room.w;
   const targetL = dim === 'l' ? Math.max(1.5, Math.min(5.5, parseFloat((room.l + delta).toFixed(1)))) : room.l;
-  
+
   if (delta > 0) {
     const newDim = getRoomPixelDimensions({ w: targetW, l: targetL });
     const canvas = document.getElementById('customLandCanvas');
     const canvasW = canvas ? canvas.clientWidth : 340;
     const canvasH = canvas ? canvas.clientHeight : 380;
-    
+
     // Boundary check
     if (room.x + newDim.w > canvasW - 4 || room.y + newDim.h > canvasH - 30) {
       const toast = document.getElementById('appToast');
@@ -10461,7 +10642,7 @@ function stepRoomDimension(roomId, dim, delta) {
       }
       return;
     }
-    
+
     // Collision check: prevent expanding into an adjacent room
     const collidingRoom = checkRoomsCollision(roomId, room.x, room.y, newDim.w, newDim.h);
     if (collidingRoom) {
@@ -10474,16 +10655,16 @@ function stepRoomDimension(roomId, dim, delta) {
       return;
     }
   }
-  
+
   room.w = targetW;
   room.l = targetL;
-  
+
   // Re-render canvas items & inspector
   const wrapper = document.getElementById('placedRoomsWrapper');
   if (wrapper) wrapper.innerHTML = renderPlacedRoomsHtml();
   const insp = document.getElementById('roomInspectorBox');
   if (insp) insp.innerHTML = renderRoomInspectorHtml();
-  
+
   // Update total area
   const total = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
   const totalAreaEl = document.getElementById('customTotalAreaVal');
@@ -10496,15 +10677,15 @@ function stepRoomDimension(roomId, dim, delta) {
 function addRoomFromPalette(typeKey) {
   const sample = ROOM_CATALOG_PALETTE.find(p => p.type === typeKey);
   if (!sample) return;
-  
+
   const newId = 'r_' + Date.now().toString().slice(-4);
   const tempDim = getRoomPixelDimensions({ w: sample.w, l: sample.l });
-  
+
   // Find unoccupied coordinate inside canvas
   const canvas = document.getElementById('customLandCanvas');
   const canvasW = canvas ? canvas.clientWidth : 340;
   const canvasH = canvas ? canvas.clientHeight : 380;
-  
+
   let validPos = null;
   // Scan grid positions to find first non-overlapping spot
   for (let y = 15; y <= canvasH - tempDim.h - 35; y += 20) {
@@ -10516,7 +10697,7 @@ function addRoomFromPalette(typeKey) {
     }
     if (validPos) break;
   }
-  
+
   if (!validPos) {
     const toast = document.getElementById('appToast');
     if (toast) {
@@ -10526,7 +10707,7 @@ function addRoomFromPalette(typeKey) {
     }
     return;
   }
-  
+
   const newRoom = {
     id: newId,
     name: sample.name,
@@ -10538,15 +10719,15 @@ function addRoomFromPalette(typeKey) {
     type: sample.type,
     color: sample.color
   };
-  
+
   activeCustomRoomsList.push(newRoom);
   selectedCustomRoomId = newId;
-  
+
   const wrapper = document.getElementById('placedRoomsWrapper');
   if (wrapper) wrapper.innerHTML = renderPlacedRoomsHtml();
   const insp = document.getElementById('roomInspectorBox');
   if (insp) insp.innerHTML = renderRoomInspectorHtml();
-  
+
   const total = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
   const totalAreaEl = document.getElementById('customTotalAreaVal');
   if (totalAreaEl) {
@@ -10561,12 +10742,12 @@ function deleteCustomRoom(roomId, event) {
   if (selectedCustomRoomId === roomId) {
     selectedCustomRoomId = activeCustomRoomsList.length > 0 ? activeCustomRoomsList[0].id : null;
   }
-  
+
   const wrapper = document.getElementById('placedRoomsWrapper');
   if (wrapper) wrapper.innerHTML = renderPlacedRoomsHtml();
   const insp = document.getElementById('roomInspectorBox');
   if (insp) insp.innerHTML = renderRoomInspectorHtml();
-  
+
   const total = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
   const totalAreaEl = document.getElementById('customTotalAreaVal');
   if (totalAreaEl) {
@@ -10578,69 +10759,69 @@ function deleteCustomRoom(roomId, event) {
 function initCanvasDragHandlers() {
   const canvas = document.getElementById('customLandCanvas');
   if (!canvas) return;
-  
+
   let draggedEl = null;
   let offsetX = 0;
   let offsetY = 0;
   let startX = 0;
   let startY = 0;
-  
+
   canvas.addEventListener('pointerdown', (e) => {
     const target = e.target.closest('.canvas-room-item');
     if (!target) return;
-    
+
     // Ignore clicks on delete button
     if (e.target.closest('.cri-del-btn')) return;
 
     draggedEl = target;
     const roomId = target.getAttribute('data-room-id');
     selectCustomRoom(roomId);
-    
+
     const rect = target.getBoundingClientRect();
     offsetX = e.clientX - rect.left;
     offsetY = e.clientY - rect.top;
-    
+
     startX = parseInt(target.style.left, 10) || target.offsetLeft || 0;
     startY = parseInt(target.style.top, 10) || target.offsetTop || 0;
 
     target.setPointerCapture(e.pointerId);
   });
-  
+
   canvas.addEventListener('pointermove', (e) => {
     if (!draggedEl) return;
-    
+
     const canvasRect = canvas.getBoundingClientRect();
     let newX = e.clientX - canvasRect.left - offsetX;
     let newY = e.clientY - canvasRect.top - offsetY;
-    
+
     // Constraint strictly within lot boundary
     const maxW = canvasRect.width - draggedEl.offsetWidth - 4;
     const maxH = canvasRect.height - draggedEl.offsetHeight - 32;
-    
+
     newX = Math.max(4, Math.min(maxW, newX));
     newY = Math.max(4, Math.min(maxH, newY));
-    
+
     draggedEl.style.left = `${newX}px`;
     draggedEl.style.top = `${newY}px`;
-    
+
     const roomId = draggedEl.getAttribute('data-room-id');
     const collidingRoom = checkRoomsCollision(roomId, newX, newY, draggedEl.offsetWidth, draggedEl.offsetHeight);
-    
+
     if (collidingRoom) {
       draggedEl.classList.add('is-collision');
     } else {
       draggedEl.classList.remove('is-collision');
     }
   });
-  
+
   const stopDrag = (e) => {
     if (draggedEl) {
-      try { draggedEl.releasePointerCapture(e.pointerId); } catch (_) {}
-      
+      try { draggedEl.releasePointerCapture(e.pointerId); } catch (_) { }
+
       const roomId = draggedEl.getAttribute('data-room-id');
       const currentX = parseInt(draggedEl.style.left, 10) || 0;
       const currentY = parseInt(draggedEl.style.top, 10) || 0;
-      
+
       const collidingRoom = checkRoomsCollision(roomId, currentX, currentY, draggedEl.offsetWidth, draggedEl.offsetHeight);
       const roomObj = activeCustomRoomsList.find(r => r.id === roomId);
 
@@ -10676,7 +10857,7 @@ function initCanvasDragHandlers() {
       draggedEl = null;
     }
   };
-  
+
   canvas.addEventListener('pointerup', stopDrag);
   canvas.addEventListener('pointercancel', stopDrag);
 }
@@ -10689,11 +10870,11 @@ function saveCustomRoomLayout() {
     customRooms: activeCustomRoomsList,
     totalArea: total
   };
-  
+
   try {
     localStorage.setItem('theParkCustomDenah', JSON.stringify(config));
-  } catch (_) {}
-  
+  } catch (_) { }
+
   const toast = document.getElementById('appToast');
   if (toast) {
     toast.textContent = `Desain ruangan kustom tersimpan! (${total.toFixed(1)} m²)`;
@@ -10709,10 +10890,10 @@ let currentSelectedPackageTier = 'diamond';
 
 function selectPackageTier(tier) {
   currentSelectedPackageTier = tier;
-  
+
   // 1. Switch to Site Plan Tab
   switchLandingTab('SitePlan');
-  
+
   // 2. Select matching cluster in Site Plan
   // Gold -> Nagoya (LB 60–75)
   // Diamond -> Tokyo (LB 80)
@@ -10723,11 +10904,11 @@ function selectPackageTier(tier) {
     platinum: 'osaka'
   };
   const targetCluster = tierClusterMap[tier] || 'nagoya';
-  
+
   setTimeout(() => {
     switchBerandaLotCluster(targetCluster);
     updateSiteplanPackageBanner(tier);
-    
+
     // Smooth scroll to siteplan map
     const mapEl = document.getElementById('pageMasterPlan') || document.getElementById('secMasterPlan');
     if (mapEl) {
@@ -10748,13 +10929,13 @@ function updateSiteplanPackageBanner(tier) {
   const banner = document.getElementById('siteplanActivePkgBanner');
   const titleEl = document.getElementById('sapbTitle');
   if (!banner || !titleEl) return;
-  
+
   const tierData = {
     gold: { title: 'Paket Gold · LB 60 m² (Rp 535 – 650 Juta)', cluster: 'Nagoya' },
     diamond: { title: 'Paket Diamond · LB 80 m² (Rp 679 – 795 Juta)', cluster: 'Tokyo / Nagoya A' },
     platinum: { title: 'Paket Platinum · LB 110 m² (Rp 895 Jt – 1,2 M)', cluster: 'Osaka' }
   };
-  
+
   const data = tierData[tier] || tierData.diamond;
   titleEl.textContent = data.title;
   banner.style.display = 'flex';
@@ -10773,7 +10954,7 @@ function returnToPackageSelection() {
 function saveSiteplanChoiceAndProceed() {
   const cluster = currentBerandaLotCluster || 'nagoya';
   const lotId = inspectedLotNumber || 'A.01';
-  
+
   try {
     localStorage.setItem('theParkSelectedSiteplanUnit', JSON.stringify({
       cluster: cluster,
@@ -10781,15 +10962,15 @@ function saveSiteplanChoiceAndProceed() {
       packageTier: currentSelectedPackageTier,
       timestamp: Date.now()
     }));
-  } catch (_) {}
-  
+  } catch (_) { }
+
   const toast = document.getElementById('appToast');
   if (toast) {
     toast.textContent = `Pilihan Kavling ${lotId} (${cluster.toUpperCase()}) tersimpan! Membuka Detail Unit...`;
     toast.classList.add('is-show');
     setTimeout(() => toast.classList.remove('is-show'), 2000);
   }
-  
+
   // Directly transition to Unit Detail View for the selected unit
   setTimeout(() => {
     openUnitDetail(cluster, lotId);
@@ -10803,11 +10984,11 @@ function saveSiteplanChoiceAndProceed() {
 function selectClusterFromMapAndGoToPackages(clusterKey) {
   closeUnitDetail();
   switchLandingTab('Unit');
-  
+
   // Highlight the matching package card
   const pkgMap = { nagoya: 'gold', tokyo: 'diamond', osaka: 'platinum' };
   const targetPkg = pkgMap[clusterKey] || 'gold';
-  
+
   setTimeout(() => {
     const pkgCard = document.querySelector(`.package-${targetPkg}`);
     if (pkgCard) {
@@ -10818,7 +10999,7 @@ function selectClusterFromMapAndGoToPackages(clusterKey) {
       }, 2500);
     }
   }, 200);
-  
+
   const toast = document.getElementById('appToast');
   if (toast) {
     const tierName = targetPkg.charAt(0).toUpperCase() + targetPkg.slice(1);
@@ -10831,19 +11012,19 @@ function selectClusterFromMapAndGoToPackages(clusterKey) {
 function applyDetailMapFilters() {
   const radSel = document.getElementById('detailMapRadiusSelect');
   const facSel = document.getElementById('detailMapFacilitySelect');
-  
+
   currentDetailMapRadiusFilter = radSel ? radSel.value : 'all';
   currentDetailMapFacilityFilter = facSel ? facSel.value : 'all';
-  
+
   if (!detailUnitLeafletMapInstance || !detailUnitPoiMarkers) return;
-  
+
   detailUnitPoiMarkers.forEach(item => {
     const poi = item.poi;
     const marker = item.marker;
-    
+
     // Check radius filter
     const matchesRadius = (currentDetailMapRadiusFilter === 'all') || (String(poi.circle) === String(currentDetailMapRadiusFilter));
-    
+
     // Check facility filter
     let matchesFacility = (currentDetailMapFacilityFilter === 'all');
     if (!matchesFacility) {
@@ -10861,7 +11042,7 @@ function applyDetailMapFilters() {
         matchesFacility = (poi.cat === 'olahraga');
       }
     }
-    
+
     if (matchesRadius && matchesFacility) {
       marker.addTo(detailUnitLeafletMapInstance);
     } else {
@@ -11118,8 +11299,8 @@ function renderBerandaNearbyList(filterCategory = 'all') {
   const grid = document.getElementById('berandaNearbyListGrid');
   if (!grid) return;
 
-  const filtered = filterCategory === 'all' 
-    ? NEARBY_17_LOCATIONS 
+  const filtered = filterCategory === 'all'
+    ? NEARBY_17_LOCATIONS
     : NEARBY_17_LOCATIONS.filter(loc => loc.catSlug.toLowerCase() === filterCategory.toLowerCase());
 
   grid.innerHTML = filtered.map(loc => `

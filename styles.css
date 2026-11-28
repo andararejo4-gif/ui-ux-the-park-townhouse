@@ -25061,3 +25061,340 @@ text-transform: uppercase !important;
   border-color: #dfb96d !important;
   color: #8a6d3b !important;
 }
+
+
+/* ==========================================================================
+   RUANG CERMIN · ADAPTIVE PERSONA HOOK CONTENT (NON-TABLE LIST)
+   ========================================================================== */
+.cermin-persona-nav {
+  margin-bottom: 12px;
+}
+
+.cermin-nav-eyebrow {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #dfb96d;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.cermin-persona-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 8px 2px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.cermin-persona-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.cermin-ptab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(223, 185, 109, 0.25);
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 44px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cermin-ptab:hover {
+  background: rgba(223, 185, 109, 0.12);
+  border-color: rgba(223, 185, 109, 0.5);
+  color: #ffffff;
+}
+
+.cermin-ptab.is-active {
+  background: linear-gradient(135deg, #11332a 0%, #1a4d3e 100%);
+  border-color: #dfb96d;
+  color: #f7ecd6;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(223, 185, 109, 0.3);
+}
+
+.cpt-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(223, 185, 109, 0.2);
+  color: #dfb96d;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.cermin-ptab.is-active .cpt-code {
+  background: #dfb96d;
+  color: #0d2720;
+}
+
+.cpt-label {
+  font-size: 11px;
+}
+
+.cermin-persona-card {
+  background: linear-gradient(160deg, rgba(17, 51, 42, 0.85) 0%, rgba(9, 23, 18, 0.95) 100%);
+  border: 1px solid rgba(223, 185, 109, 0.3);
+  border-radius: 14px;
+  padding: 16px 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  margin-bottom: 12px;
+}
+
+.cpc-header {
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(223, 185, 109, 0.2);
+  padding-bottom: 10px;
+}
+
+.cpc-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cpc-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #dfb96d;
+  background: rgba(223, 185, 109, 0.15);
+  border: 1px solid rgba(223, 185, 109, 0.3);
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.cpc-hook-tag {
+  font-family: monospace;
+  font-size: 10.5px;
+  color: #94a3b8;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cpc-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f7ecd6;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.cpc-hero-quote-wrap {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: rgba(223, 185, 109, 0.08);
+  border-left: 3px solid #dfb96d;
+  border-radius: 0 8px 8px 0;
+}
+
+.cpc-hero-label {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #dfb96d;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.cpc-hero-judul {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  font-style: italic;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.cermin-default-quiz-block {
+  animation: fadeInCermin 0.25s ease-out;
+}
+
+.cermin-default-quiz-block .room-title {
+  margin-bottom: 14px;
+}
+
+.cpc-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cpc-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  line-height: 1.45;
+}
+
+.cpc-dot {
+  color: #dfb96d;
+  font-size: 16px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.cpc-item-body {
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.cpc-item-body strong {
+  color: #f1f5f9;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.cpc-val {
+  color: #e2e8f0;
+}
+
+.cpc-quote {
+  color: #dfb96d;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.cpc-path {
+  color: #86efac;
+  font-weight: 600;
+}
+
+.cpc-unit-recommendation {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(223, 185, 109, 0.22);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.cpc-unit-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.cpc-unit-pill {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #dfb96d;
+  text-transform: uppercase;
+}
+
+.cpc-unit-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.cpc-unit-desc {
+  font-size: 11px;
+  color: #94a3b8;
+  margin: 0 0 10px 0;
+  line-height: 1.4;
+}
+
+.cpc-action-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-cpc-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  background: linear-gradient(135deg, #dfb96d 0%, #c39a48 100%);
+  color: #0d2720;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cpc-action:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.cermin-quiz-accordion {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 10px;
+}
+
+.cermin-quiz-toggle {
+  background: none;
+  border: none;
+  color: #a3b899;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 0;
+  width: 100%;
+  text-align: center;
+  font-family: inherit;
+  transition: color 0.2s ease;
+}
+
+.cermin-quiz-toggle:hover {
+  color: #dfb96d;
+}
+
+.cermin-quiz-collapse.is-collapsed {
+  display: none;
+}
+
+.cermin-back-to-quiz-wrap {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.btn-cermin-back-quiz {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-cermin-back-quiz:hover {
+  color: #dfb96d;
+  background: rgba(255, 255, 255, 0.04);
+}

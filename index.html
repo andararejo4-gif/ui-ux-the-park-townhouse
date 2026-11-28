@@ -360,68 +360,175 @@
           </div>
 
           <div class="room-visual-frame is-arch is-hero-tall mirror-frame stagger-item" data-delay="180">
-            <img src="assets/drive/dalam-9.png" alt="Suasana kamar hangat The Park Townhouse" class="room-visual-img" />
+            <img src="assets/drive/dalam-9.png" alt="Suasana kamar hangat The Park Townhouse" class="room-visual-img" id="cerminVisualImg" />
             <div class="mirror-sheen"></div>
             <div class="room-visual-overlay">
-              <span class="room-visual-tag">Ritme Pagi Anda</span>
-              <span class="room-visual-sub">60 detik</span>
+              <span class="room-visual-tag" id="cerminVisualTag">Ritme Pagi Anda</span>
+              <span class="room-visual-sub" id="cerminVisualSub">60 detik</span>
             </div>
           </div>
 
-          <div class="room-card compact-card stagger-item" data-delay="300">
-            <h2 class="room-title">Pagi seperti apa yang ingin Anda bangun?</h2>
-
-            <div class="quiz-options" id="quizOptions">
-              <div class="quiz-item">
-                <button class="quiz-option-btn" onclick="selectRhythm(this, 'nagoya', 'Nagoya Gold · LB 75 m²')"
-                  type="button">
-                  <span class="opt-left">
-                    <span class="opt-index">01</span>
-                    <span>Pagi tenang selangkah ke taman &amp; clubhouse</span>
-                  </span>
+          <div class="room-card compact-card stagger-item" data-delay="300" id="cerminContentCard">
+            <!-- 1. Persona Switcher Pills (Default Kuis + P1 - P6) -->
+            <div class="cermin-persona-nav">
+              <span class="cermin-nav-eyebrow">PILIH USER PERSONA &amp; HOOK KAMPANYE:</span>
+              <div class="cermin-persona-tabs" id="cerminPersonaTabs" role="tablist" aria-label="Pilih Persona">
+                <button type="button" class="cermin-ptab is-active" data-persona="default" onclick="switchCerminPersona('default')">
+                  <span class="cpt-code">01–03</span>
+                  <span class="cpt-label">Kuis Default</span>
                 </button>
-                <div class="quiz-inline-desc">
-                  <div class="quiz-inline-inner">
-                    Jodoh Anda ada di <strong>Nagoya B.02–B.04 (LB 75 m²)</strong> mulai <strong>Rp 650 jt</strong> — 3
-                    kamar hangat, garasi dalam, dan akses kolam renang tanpa batas.
+                <button type="button" class="cermin-ptab" data-persona="p1" onclick="switchCerminPersona('p1')">
+                  <span class="cpt-code">P1</span>
+                  <span class="cpt-label">Keluarga Muda</span>
+                </button>
+                <button type="button" class="cermin-ptab" data-persona="p2" onclick="switchCerminPersona('p2')">
+                  <span class="cpt-code">P2</span>
+                  <span class="cpt-label">Pengusaha</span>
+                </button>
+                <button type="button" class="cermin-ptab" data-persona="p3" onclick="switchCerminPersona('p3')">
+                  <span class="cpt-code">P3</span>
+                  <span class="cpt-label">Nakes &amp; Akademisi</span>
+                </button>
+                <button type="button" class="cermin-ptab" data-persona="p4" onclick="switchCerminPersona('p4')">
+                  <span class="cpt-code">P4</span>
+                  <span class="cpt-label">Perantau</span>
+                </button>
+                <button type="button" class="cermin-ptab" data-persona="p5" onclick="switchCerminPersona('p5')">
+                  <span class="cpt-code">P5</span>
+                  <span class="cpt-label">Upgrader</span>
+                </button>
+                <button type="button" class="cermin-ptab" data-persona="p6" onclick="switchCerminPersona('p6')">
+                  <span class="cpt-code">P6</span>
+                  <span class="cpt-label">Hadiah Anak</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Original Default Quiz Block (Tampil saat tanpa hook / mode kuis default) -->
+            <div class="cermin-default-quiz-block" id="cerminDefaultQuizBlock">
+              <h2 class="room-title">Pagi seperti apa yang ingin Anda bangun?</h2>
+
+              <div class="quiz-options" id="quizOptions">
+                <div class="quiz-item">
+                  <button class="quiz-option-btn" onclick="selectRhythm(this, 'nagoya', 'Nagoya Gold · LB 75 m²')" type="button">
+                    <span class="opt-left">
+                      <span class="opt-index">01</span>
+                      <span>Pagi tenang selangkah ke taman &amp; clubhouse</span>
+                    </span>
+                  </button>
+                  <div class="quiz-inline-desc">
+                    <div class="quiz-inline-inner">
+                      Jodoh Anda ada di <strong>Nagoya B.02–B.04 (LB 75 m²)</strong> mulai <strong>Rp 650 jt</strong> — 3 kamar hangat, garasi dalam, dan akses kolam renang tanpa batas.
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="quiz-item">
-                <button class="quiz-option-btn" onclick="selectRhythm(this, 'tokyo', 'Tokyo Gold · LB 80 m²')"
-                  type="button">
-                  <span class="opt-left">
-                    <span class="opt-index">02</span>
-                    <span>Ritme keluarga hangat di jantung kota</span>
-                  </span>
-                </button>
-                <div class="quiz-inline-desc">
-                  <div class="quiz-inline-inner">
-                    Jodoh Anda ada di <strong>Tokyo B.03 (LB 80 m²)</strong> <strong>Rp 775 jt</strong> — ruang tumbuh 2
-                    lantai bergaya Japandi di koridor Jl. Jendral Sudirman.
+                <div class="quiz-item">
+                  <button class="quiz-option-btn" onclick="selectRhythm(this, 'tokyo', 'Tokyo Gold · LB 80 m²')" type="button">
+                    <span class="opt-left">
+                      <span class="opt-index">02</span>
+                      <span>Ritme keluarga hangat di jantung kota</span>
+                    </span>
+                  </button>
+                  <div class="quiz-inline-desc">
+                    <div class="quiz-inline-inner">
+                      Jodoh Anda ada di <strong>Tokyo B.03 (LB 80 m²)</strong> <strong>Rp 775 jt</strong> — ruang tumbuh 2 lantai bergaya Japandi di koridor Jl. Jendral Sudirman.
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="quiz-item">
-                <button class="quiz-option-btn" onclick="selectRhythm(this, 'osaka', 'Osaka Diamond · LB 110 m²')"
-                  type="button">
-                  <span class="opt-left">
-                    <span class="opt-index">03</span>
-                    <span>Ruang lapang untuk berkarya &amp; pulang</span>
-                  </span>
-                </button>
-                <div class="quiz-inline-desc">
-                  <div class="quiz-inline-inner">
-                    Jodoh Anda ada di <strong>Osaka A.09 (LB 110 m²)</strong> <strong>Rp 1,15 M</strong> — 4 kamar
-                    tidur, 2 garasi dalam, kemewahan yang tenang untuk keluarga besar.
+                <div class="quiz-item">
+                  <button class="quiz-option-btn" onclick="selectRhythm(this, 'osaka', 'Osaka Diamond · LB 110 m²')" type="button">
+                    <span class="opt-left">
+                      <span class="opt-index">03</span>
+                      <span>Ruang lapang untuk berkarya &amp; pulang</span>
+                    </span>
+                  </button>
+                  <div class="quiz-inline-desc">
+                    <div class="quiz-inline-inner">
+                      Jodoh Anda ada di <strong>Osaka A.09 (LB 110 m²)</strong> <strong>Rp 1,15 M</strong> — 4 kamar tidur, 2 garasi dalam, kemewahan yang tenang untuk keluarga besar.
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Navigasi dipindahkan ke .room-bottom-bar -->
+            <!-- 3. Adaptive Persona Hook Card (Tampil saat hook parameter aktif / tab P1-P6 dipilih) -->
+            <div class="cermin-persona-card" id="cerminPersonaCard" style="display: none;">
+              <div class="cpc-header">
+                <div class="cpc-meta-row">
+                  <span class="cpc-badge" id="cpcBadge">P1 · KELUARGA MUDA PROFESIONAL</span>
+                  <span class="cpc-hook-tag" id="cpcHookParam">/?keluarga</span>
+                </div>
+                <h2 class="cpc-title" id="cpcTitle">## P1 Keluarga muda profesional</h2>
+                <div class="cpc-hero-quote-wrap">
+                  <span class="cpc-hero-label">HERO (JUDUL):</span>
+                  <p class="cpc-hero-judul" id="cpcHeroJudul">"Mulai mencicil rumah sendiri, sebelum si kecil masuk SD."</p>
+                </div>
+              </div>
+
+              <div class="cpc-bullet-list" id="cpcBulletList">
+                <div class="cpc-bullet-item">
+                  <span class="cpc-dot">•</span>
+                  <div class="cpc-item-body">
+                    <strong class="cpc-label">Pintu masuk:</strong>
+                    <span class="cpc-val" id="cpcPintuMasuk">Reels/TikTok "cicilan vs kontrak", WA Status</span>
+                  </div>
+                </div>
+
+                <div class="cpc-bullet-item">
+                  <span class="cpc-dot">•</span>
+                  <div class="cpc-item-body">
+                    <strong class="cpc-label">Hook pertama di layar:</strong>
+                    <span class="cpc-val cpc-quote" id="cpcHookPertama">"Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?"</span>
+                  </div>
+                </div>
+
+                <div class="cpc-bullet-item">
+                  <span class="cpc-dot">•</span>
+                  <div class="cpc-item-body">
+                    <strong class="cpc-label">Jalur favorit:</strong>
+                    <span class="cpc-val cpc-path" id="cpcJalurFavorit">Kuis → Hitung → Rumah (Gold) → Bersama (kolam, mini golf)</span>
+                  </div>
+                </div>
+
+                <div class="cpc-bullet-item">
+                  <span class="cpc-dot">•</span>
+                  <div class="cpc-item-body">
+                    <strong class="cpc-label">Momen "aha":</strong>
+                    <span class="cpc-val" id="cpcMomenAha">Cicilan Nagoya B.03 dibandingkan biaya kontrak</span>
+                  </div>
+                </div>
+
+                <div class="cpc-bullet-item">
+                  <span class="cpc-dot">•</span>
+                  <div class="cpc-item-body">
+                    <strong class="cpc-label">Keberatan utama → jawaban di website:</strong>
+                    <span class="cpc-val" id="cpcKeberatanUtama">DP &amp; KPR ditolak → simulasi DP, pra-cek KPR online, bank partner</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rekomendasi Unit Spesifik Persona -->
+              <div class="cpc-unit-recommendation" id="cpcUnitRec">
+                <div class="cpc-unit-header">
+                  <span class="cpc-unit-pill">REKOMENDASI UNIT PERSONA</span>
+                  <strong class="cpc-unit-name" id="cpcUnitName">Nagoya B.03 · Gold LB 75 m²</strong>
+                </div>
+                <p class="cpc-unit-desc" id="cpcUnitDesc">Mulai Rp 650 Juta (Cicilan Rp 4,8 Jt/bln) · 3 Kamar Hangat, Garasi Dalam &amp; Akses Kolam Renang</p>
+                <div class="cpc-action-row">
+                  <button type="button" class="btn-cpc-action" onclick="cpcExplorePersonaUnit()" id="btnCpcUnitAction">
+                    <span>Lihat Denah &amp; Detail Unit &rarr;</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="cermin-back-to-quiz-wrap">
+                <button type="button" class="btn-cermin-back-quiz" onclick="switchCerminPersona('default')">
+                  <span>&larr; Kembali ke Kuis Ritme Pagi Default</span>
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
