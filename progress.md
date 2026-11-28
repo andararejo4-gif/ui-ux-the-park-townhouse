@@ -6455,3 +6455,50 @@ ode -c app.js.
     - Verified direct drag & drop movement and handle-based resizing.
     - Verified LB button restrictions and complete absence of redundant floating buttons.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-28] Progress #139: Full-Site Layout Audit, Fasilitas Subpage Nesting Repair & CSS Balance Restoration
+- **Context & Objective**:
+  - Perform comprehensive audit across all website pages to ensure zero rendering errors, intact styling, and full content preservation.
+- **Key Changes Implemented**:
+  - **HTML Structure Repair (`index.html`)**:
+    - Fixed deeply nested `.ch-area-tile` divs in `#fasilitasDetail_clubhouse` that previously caused `#fasilitasDetail_superapp` and `#fasilitasDetail_hospitality` to be trapped as hidden child nodes.
+    - Closed `#fasilitasDetail_clubhouse` properly, restoring Super App and Hospitality to clean top-level subpages in `#panelFasilitas`.
+  - **CSS Syntax & Brace Balance (`styles.css`)**:
+    - Excised orphaned CSS rule block near line 23820, restoring zero unclosed braces and zero negative balance errors.
+    - Set `.cri-del-btn` to appear only on selected rooms, eliminating visual clutter.
+    - Adjusted preview card bottom clearance (`bottom: 24px !important; z-index: 99 !important;`) above mobile bottom bar.
+  - **JavaScript Logic (`app.js`)**:
+    - Enhanced `normalizeLandingTab` to support space/hyphen agnostic strings (`'Surat Cinta'` $\rightarrow$ `'SuratCinta'`).
+    - Auto-closes `#suratPrologueModal` upon switching tabs.
+- **Verification**:
+  - Validated syntax with `node -c app.js` and verified `styles.css` brace balance.
+- **Status**: Completed & Verified.
+
+---
+
+### [2026-11-28] Progress #140: Ruang Cermin Persona Hero Headings & Denahku Architect Alignment
+- **Context & Objective**:
+  - Restore Ruang Cermin (Room 02 / 07) to the clean, pristine layout shown in user image (clean arch frame, heading "Pagi seperti apa yang ingin Anda bangun?", 3 quiz options, action buttons).
+  - Hide redundant persona switcher pills bar (`.cermin-persona-nav`) to eliminate visual clutter.
+  - Implement dynamic persona Hero (judul) integration matching user table:
+    - `?p=keluarga`: `"Mulai mencicil rumah sendiri, sebelum si kecil masuk SD."`
+    - `?p=usaha`: `"Koridor Sudirman, dua garasi dalam, big lot hingga 125 m²."`
+    - `?p=profesional`: `"Dekat tempat kerja, pulang malam tetap tenang."`
+    - `?p=perantau`: `"Rumah di kampung halaman, bisa dilihat dari mana saja."`
+    - `?p=upgrade`: `"Lebih ringan dirawat, lebih banyak waktu untuk keluarga."`
+    - `?p=hadiah`: `"Rumah pertama untuk putra-putri Anda."`
+  - Align Denahku studio room default dimensions for LB 60 & LB 75 with architect blueprint drawings (Images 3 & 4):
+    - R. Tamu: $3.5\text{m} \times 1.5\text{m}$
+    - Teras & Tabebuya: $3.5\text{m} \times 3.5\text{m}$
+    - Lantai 2 Tangga & Void: $1.0\text{m} \times 5.0\text{m}$
+  - Added architectural watermark disclaimer:
+    `NB: DENAH BISA DI KUSTOMISASI SESUAI PERMINTAAN KONSUMEN`
+    both in Standard Blueprint View and below the interactive custom land canvas container.
+- **Verification**:
+  - Validated syntax with `node -c app.js`.
+  - Verified CSS brace balance (`open_braces == 0`).
+  - Executed automated node verification asserting all 6 persona headings, room layout dimensions, and watermark notices match exactly.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

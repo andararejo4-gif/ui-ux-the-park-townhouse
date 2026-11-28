@@ -412,7 +412,7 @@
 
             <!-- 2. Original Default Quiz Block (Selalu Aktif & Tidak Dihilangkan) -->
             <div class="cermin-default-quiz-block" id="cerminDefaultQuizBlock" style="display: block;">
-              <h2 class="room-title">Pagi seperti apa yang ingin Anda bangun?</h2>
+              <h2 class="room-title" id="cerminRoomTitle">Pagi seperti apa yang ingin Anda bangun?</h2>
 
               <div class="quiz-options" id="quizOptions">
                 <div class="quiz-item">
@@ -4672,59 +4672,56 @@
                   </div>
                 </div>
 
-                <!-- 4 Highlight Areas with Images -->
                 <!-- 4 Highlight Areas with Images (Click to open Katalog Unit) -->
                 <div class="clubhouse-areas-grid">
-                  <div class="ch-area-tile">
-                    <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
-                      title="Buka Katalog Unit">
-                      <div class="ch-area-img-box">
-                        <img src="assets/drive/gate.png" alt="Marketing Gallery" class="ch-area-img" />
-                        <span class="ch-area-badge">Lantai 1</span>
-                      </div>
-                      <div class="ch-area-content">
-                        <strong>Marketing Gallery</strong>
-                        <small>Pusat konsultasi &amp; legalitas resmi</small>
-                      </div>
+                  <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                    title="Buka Katalog Unit">
+                    <div class="ch-area-img-box">
+                      <img src="assets/drive/gate.png" alt="Marketing Gallery" class="ch-area-img" />
+                      <span class="ch-area-badge">Lantai 1</span>
                     </div>
-                    <div class="ch-area-tile">
-                      <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
-                        title="Buka Katalog Unit">
-                        <div class="ch-area-img-box">
-                          <img src="assets/room-bersama.jpg" alt="Gym &amp; Fitness" class="ch-area-img" />
-                          <span class="ch-area-badge">Lantai 2</span>
-                        </div>
-                        <div class="ch-area-content">
-                          <strong>Gym &amp; Fitness</strong>
-                          <small>Kebugaran kardio ber-AC lantai 2</small>
-                        </div>
-                      </div>
-                      <div class="ch-area-tile">
-                        <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
-                          title="Buka Katalog Unit">
-                          <div class="ch-area-img-box">
-                            <img src="assets/drive/dalam-6.png" alt="Meeting &amp; Lounge" class="ch-area-img" />
-                            <span class="ch-area-badge">Lantai 1</span>
-                          </div>
-                          <div class="ch-area-content">
-                            <strong>Meeting &amp; Lounge</strong>
-                            <small>Ruang pertemuan komunitas elegan</small>
-                          </div>
-                        </div>
-                        <div class="ch-area-tile">
-                          <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
-                            title="Buka Katalog Unit">
-                            <div class="ch-area-img-box">
-                              <img src="assets/drive/clubhousee.png" alt="Resort Pool" class="ch-area-img" />
-                              <span class="ch-area-badge">Outdoor</span>
-                            </div>
-                            <div class="ch-area-content">
-                              <strong>Resort Pool</strong>
-                              <small>Kolam renang dewasa &amp; anak terawat</small>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                    <div class="ch-area-content">
+                      <strong>Marketing Gallery</strong>
+                      <small>Pusat konsultasi &amp; legalitas resmi</small>
+                    </div>
+                  </div>
+
+                  <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                    title="Buka Katalog Unit">
+                    <div class="ch-area-img-box">
+                      <img src="assets/room-bersama.jpg" alt="Gym &amp; Fitness" class="ch-area-img" />
+                      <span class="ch-area-badge">Lantai 2</span>
+                    </div>
+                    <div class="ch-area-content">
+                      <strong>Gym &amp; Fitness</strong>
+                      <small>Kebugaran kardio ber-AC lantai 2</small>
+                    </div>
+                  </div>
+
+                  <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                    title="Buka Katalog Unit">
+                    <div class="ch-area-img-box">
+                      <img src="assets/drive/dalam-6.png" alt="Meeting &amp; Lounge" class="ch-area-img" />
+                      <span class="ch-area-badge">Lantai 1</span>
+                    </div>
+                    <div class="ch-area-content">
+                      <strong>Meeting &amp; Lounge</strong>
+                      <small>Ruang pertemuan komunitas elegan</small>
+                    </div>
+                  </div>
+
+                  <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                    title="Buka Katalog Unit">
+                    <div class="ch-area-img-box">
+                      <img src="assets/drive/clubhousee.png" alt="Resort Pool" class="ch-area-img" />
+                      <span class="ch-area-badge">Outdoor</span>
+                    </div>
+                    <div class="ch-area-content">
+                      <strong>Resort Pool</strong>
+                      <small>Kolam renang dewasa &amp; anak terawat</small>
+                    </div>
+                  </div>
+                </div>
 
                       <!-- SPACIOUS & PREMIUM -->
                       <div class="landing-section-card">
@@ -4838,6 +4835,7 @@
                         </div>
                       </div>
                     </div>
+                  </div>
 
                     <!-- DETAIL SUBPAGE 2: ANDARA IMPERIAL SUPER APP -->
                     <div class="fasilitas-subpage" id="fasilitasDetail_superapp" style="display: none;">

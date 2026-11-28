@@ -23817,10 +23817,7 @@ body,
   white-space: nowrap !important;
 }
 
-padding: 5px 10px !important;
-border-radius: 999px !important;
-text-transform: uppercase !important;
-}
+
 
 .persona-page-body {
   display: flex;
@@ -25095,7 +25092,23 @@ text-transform: uppercase !important;
    RUANG CERMIN · ADAPTIVE PERSONA HOOK CONTENT (NON-TABLE LIST)
    ========================================================================== */
 .cermin-persona-nav {
+  display: none !important;
   margin-bottom: 12px;
+}
+
+.denah-architect-nb {
+  margin-top: 12px;
+  padding: 8px 14px;
+  background: rgba(223, 185, 109, 0.08);
+  border: 1px dashed rgba(223, 185, 109, 0.4);
+  border-radius: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #dfb96d;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .cermin-nav-eyebrow {
@@ -26521,4 +26534,31 @@ text-transform: uppercase !important;
 }
 .denah-lb-btn.is-disabled small {
   color: #475569 !important;
+}
+
+
+/* Denahku Room Delete Button & Clean Room Appearance */
+.cri-del-btn {
+  display: none !important;
+}
+
+.canvas-room-item.is-selected .cri-del-btn {
+  display: flex !important;
+}
+
+.canvas-room-item .cri-title {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+}
+
+.canvas-room-item .cri-dim-badge {
+  font-size: 8px !important;
+  padding: 1px 3px !important;
+}
+
+/* Site Plan Preview Card Clearance */
+.siteplan-unit-preview-card {
+  bottom: 24px !important;
+  z-index: 99 !important;
 }
