@@ -6502,3 +6502,40 @@ ode -c app.js.
   - Verified CSS brace balance (`open_braces == 0`).
   - Executed automated node verification asserting all 6 persona headings, room layout dimensions, and watermark notices match exactly.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-28] Progress #141: Super App & Hospitality Restoration + Bank Konten Assets + Denahku Studio Layout, Collision & Furniture Placement
+- **Context & Objective**:
+  - Restore Super App (`#fasilitasDetail_superapp`) and Hospitality (`#fasilitasDetail_hospitality`) subpages to match the authentic Japandi luxury aesthetic of Clubhouse.
+  - Replace all placeholder images with authentic high-resolution renders downloaded directly from Google Drive Bank Konten into `assets/drive/`.
+  - Fix HTML tag structure inside `#panelFasilitas` (removed rogue premature closing div at line 5199).
+  - Implement Denahku Architect Studio:
+    - Exact layout placement matching uploaded blueprint (`media_1795851151087_286a96cd.jpg`) for Lantai 1 (10 rooms) & Lantai 2 (4 rooms).
+    - Proportional canvas scaling matching lot dimensions (`6.0m × 10.5m` at uniform $50\text{ px/m}$ scale = $300\text{px} \times 525\text{px}$).
+    - Strict collision detection preventing rooms from overlapping or stacking during drag, resize, or palette additions.
+    - Interactive furniture/property placement (Kasur, Sofa, Meja Makan, Kitchen Set, Kloset Sanitair, Mobil, Pohon Tabebuya, Meja Kerja WFH) with badges on canvas and removal controls.
+    - Add Room functionality: automatically finds available non-overlapping space on canvas.
+- **Key Changes Implemented**:
+  - **Asset Integration (`assets/drive/`)**:
+    - Downloaded and integrated 15 high-res assets: `kawasan-aerial.jpg`, `kawasan-memanjang.jpg`, `gate-senja.jpg`, `clubhouse-sunset.jpg`, `clubhouse-pool-minigolf.jpg`, `clubhouse-lounge-bar.jpg`, `clubhouse-gym.jpg`, `interior-living.jpg`, `interior-bedroom.jpg`, `interior-bathroom.jpg`, `interior-kitchen.jpg`, `view-diamond.jpg`, `view-gold.jpg`, `view-plat.jpg`, `gate-nagoya.jpg`.
+  - **HTML Structure Repair (`index.html`)**:
+    - Removed rogue `</div>` in `#fasilitasDetail_hospitality`, ensuring all sections (`PASSIVE INCOME`, `MENGAPA DITITIPKAN`, `SIMULASI KEUNTUNGAN`, `MILIKI UNIT CTA`) remain cleanly nested and closed at line 5362.
+    - Updated active segmented subpage pills for Clubhouse, Super App, and Hospitality.
+  - **Denahku Architecture Engine (`app.js`, `styles.css`)**:
+    - Updated `DENAHKU_LB_CONFIGS[60]` and `[75]` with exact collision-free blueprint coordinates for Lantai 1 and Lantai 2.
+    - Added `ROOM_PROPERTY_CATALOG` with 8 furniture types; added `addPropertyToRoom` and `removeRoomProperty` handlers.
+    - Rendered property chips inside `.canvas-room-item` and property action trays in `.room-inspector-box`.
+    - Implemented strict AABB collision detection in `checkRoomsCollision` and clamped dragging/resizing with axis sliding in `initCanvasDragHandlers`.
+    - Enhanced `addRoomFromPalette` to scan canvas at $10\text{px}$ intervals for vacant slots.
+    - Dynamically sized canvas dimensions (`cfg.lebar * 50` by `cfg.panjang * 50`) reflecting exact lot geometry.
+- **Verification**:
+  - Code syntax validated with `node -c app.js`.
+  - CSS brace balance confirmed: 3,234 open / 3,234 close (diff: 0).
+  - Div balance across `#panelFasilitas` and overall HTML confirmed: 0 unclosed divs.
+  - Live UI visual inspection performed with Chrome DevTools MCP:
+    - Super App (`assets/drive/gate-senja.jpg`, 6 interactive feature cards).
+    - Hospitality (`assets/drive/kawasan-aerial.jpg`, 6 service cards with Google Drive renders).
+    - Denahku Studio: verified $300\text{px} \times 525\text{px}$ proportional scaling, 10 rooms on Floor 1, 4 rooms on Floor 2, collision protection, and furniture placement.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

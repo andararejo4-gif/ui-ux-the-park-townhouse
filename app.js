@@ -10460,23 +10460,24 @@ const DENAHKU_LB_CONFIGS = {
     floors: {
       1: {
         rooms: [
-          { id: 'f1_r1', floor: 1, name: 'Taman Belakang', w: 3.5, l: 1.0, x: 14, y: 14, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32' },
-          { id: 'f1_r2', floor: 1, name: 'Garasi Dalam', w: 2.5, l: 5.0, x: 14, y: 55, image: 'carport.svg', type: 'carport', color: '#3d4f45' },
-          { id: 'f1_r3', floor: 1, name: 'Carport 1', w: 2.5, l: 4.5, x: 14, y: 245, image: 'carport.svg', type: 'carport', color: '#3d4f45' },
-          { id: 'f1_r4', floor: 1, name: 'Kamar 1', w: 2.5, l: 2.0, x: 165, y: 14, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-          { id: 'f1_r5', floor: 1, name: 'Toilet 1', w: 1.5, l: 1.3, x: 210, y: 88, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' },
-          { id: 'f1_r6', floor: 1, name: 'Toilet 2', w: 1.5, l: 1.3, x: 210, y: 140, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' },
-          { id: 'f1_r7', floor: 1, name: 'Dapur & Dining', w: 2.0, l: 2.0, x: 140, y: 105, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
-          { id: 'f1_r8', floor: 1, name: 'R. Tamu & Kel.', w: 3.5, l: 1.5, x: 140, y: 190, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
-          { id: 'f1_r9', floor: 1, name: 'Teras & Tabebuya', w: 3.5, l: 3.5, x: 140, y: 245, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32' }
+          { id: 'f1_r1', floor: 1, name: 'Taman Belakang', w: 3.5, l: 1.0, x: 0, y: 0, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Batu Koral Zen', icon: '🌿' }] },
+          { id: 'f1_r2', floor: 1, name: 'Kamar 1', w: 2.5, l: 2.0, x: 175, y: 0, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75', properties: [{ name: 'Kasur Single', icon: '🛏️' }] },
+          { id: 'f1_r3', floor: 1, name: 'Garasi Dalam', w: 2.5, l: 5.0, x: 0, y: 50, image: 'carport.svg', type: 'carport', color: '#3d4f45', properties: [{ name: 'Mobil SUV', icon: '🚗' }] },
+          { id: 'f1_r4', floor: 1, name: 'Dapur & Dining', w: 2.0, l: 2.0, x: 125, y: 100, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f', properties: [{ name: 'Kitchen Set', icon: '🍳' }, { name: 'Meja Makan', icon: '🪑' }] },
+          { id: 'f1_r5', floor: 1, name: 'Toilet 1', w: 1.5, l: 1.3, x: 225, y: 100, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371', properties: [{ name: 'Kloset & Shower', icon: '🚿' }] },
+          { id: 'f1_r6', floor: 1, name: 'Toilet 2', w: 1.5, l: 1.3, x: 225, y: 165, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371', properties: [{ name: 'Kloset Sanitair', icon: '🚿' }] },
+          { id: 'f1_r7', floor: 1, name: 'R. Tamu & Kel.', w: 2.0, l: 2.0, x: 125, y: 200, image: 'living-room.svg', type: 'living', color: '#7a5a22', properties: [{ name: 'Sofa Japandi', icon: '🛋️' }] },
+          { id: 'f1_r8', floor: 1, name: 'Tangga & Bordes', w: 1.5, l: 1.4, x: 225, y: 230, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Akses Lantai 2', icon: '🪜' }] },
+          { id: 'f1_r9', floor: 1, name: 'Carport 1', w: 2.5, l: 4.5, x: 0, y: 300, image: 'carport.svg', type: 'carport', color: '#3d4f45', properties: [{ name: 'Mobil Sedan', icon: '🚗' }] },
+          { id: 'f1_r10', floor: 1, name: 'Teras & Tabebuya', w: 3.5, l: 4.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Pohon Tabebuya', icon: '🌸' }] }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Kamar 3', w: 3.5, l: 2.0, x: 20, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
-          { id: 'f2_r2', floor: 2, name: 'Kamar 2', w: 2.6, l: 3.0, x: 20, y: 145, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
-          { id: 'f2_r3', floor: 2, name: 'Tangga & Void', w: 1.0, l: 5.0, x: 220, y: 20, image: 'home-office.svg', type: 'office', color: '#4a4063' },
-          { id: 'f2_r4', floor: 2, name: 'Balkon Fasad', w: 2.6, l: 1.5, x: 20, y: 280, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32' }
+          { id: 'f2_r1', floor: 2, name: 'Kamar 3 (Master)', w: 3.5, l: 2.0, x: 125, y: 50, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur King Size', icon: '🛏️' }, { name: 'Meja Kerja', icon: '💻' }] },
+          { id: 'f2_r2', floor: 2, name: 'Kamar 2', w: 2.6, l: 3.0, x: 125, y: 150, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur Queen', icon: '🛏️' }, { name: 'Wardrobe', icon: '🚪' }] },
+          { id: 'f2_r3', floor: 2, name: 'Tangga & Void', w: 0.9, l: 3.0, x: 255, y: 150, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Void Railing', icon: '🪜' }] },
+          { id: 'f2_r4', floor: 2, name: 'Balkon Fasad', w: 2.6, l: 1.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Area Santai', icon: '🌿' }] }
         ]
       }
     },
@@ -10530,23 +10531,24 @@ const DENAHKU_LB_CONFIGS = {
     floors: {
       1: {
         rooms: [
-          { id: 'f1_r1', floor: 1, name: 'Taman Belakang', w: 3.5, l: 1.0, x: 14, y: 14, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32' },
-          { id: 'f1_r2', floor: 1, name: 'Garasi Dalam', w: 2.5, l: 5.0, x: 14, y: 55, image: 'carport.svg', type: 'carport', color: '#3d4f45' },
-          { id: 'f1_r3', floor: 1, name: 'Carport 1', w: 2.5, l: 4.5, x: 14, y: 245, image: 'carport.svg', type: 'carport', color: '#3d4f45' },
-          { id: 'f1_r4', floor: 1, name: 'Kamar 1', w: 2.5, l: 2.0, x: 165, y: 14, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-          { id: 'f1_r5', floor: 1, name: 'Toilet 1', w: 1.5, l: 1.3, x: 210, y: 88, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' },
-          { id: 'f1_r6', floor: 1, name: 'Toilet 2', w: 1.5, l: 1.3, x: 210, y: 140, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' },
-          { id: 'f1_r7', floor: 1, name: 'Dapur & Dining', w: 2.0, l: 2.0, x: 140, y: 105, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
-          { id: 'f1_r8', floor: 1, name: 'R. Tamu & Kel.', w: 3.5, l: 1.5, x: 140, y: 190, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
-          { id: 'f1_r9', floor: 1, name: 'Teras & Tabebuya', w: 3.5, l: 3.5, x: 140, y: 245, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32' }
+          { id: 'f1_r1', floor: 1, name: 'Taman Belakang', w: 3.5, l: 1.0, x: 0, y: 0, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Batu Koral Zen', icon: '🌿' }] },
+          { id: 'f1_r2', floor: 1, name: 'Kamar 1', w: 2.5, l: 2.0, x: 175, y: 0, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75', properties: [{ name: 'Kasur Single', icon: '🛏️' }] },
+          { id: 'f1_r3', floor: 1, name: 'Garasi Dalam', w: 2.5, l: 5.0, x: 0, y: 50, image: 'carport.svg', type: 'carport', color: '#3d4f45', properties: [{ name: 'Mobil SUV', icon: '🚗' }] },
+          { id: 'f1_r4', floor: 1, name: 'Dapur & Dining', w: 2.0, l: 2.0, x: 125, y: 100, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f', properties: [{ name: 'Kitchen Set', icon: '🍳' }, { name: 'Meja Makan', icon: '🪑' }] },
+          { id: 'f1_r5', floor: 1, name: 'Toilet 1', w: 1.5, l: 1.3, x: 225, y: 100, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371', properties: [{ name: 'Kloset & Shower', icon: '🚿' }] },
+          { id: 'f1_r6', floor: 1, name: 'Toilet 2', w: 1.5, l: 1.3, x: 225, y: 165, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371', properties: [{ name: 'Kloset Sanitair', icon: '🚿' }] },
+          { id: 'f1_r7', floor: 1, name: 'R. Tamu & Kel.', w: 2.0, l: 2.0, x: 125, y: 200, image: 'living-room.svg', type: 'living', color: '#7a5a22', properties: [{ name: 'Sofa Japandi', icon: '🛋️' }] },
+          { id: 'f1_r8', floor: 1, name: 'Tangga & Bordes', w: 1.5, l: 1.4, x: 225, y: 230, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Akses Lantai 2', icon: '🪜' }] },
+          { id: 'f1_r9', floor: 1, name: 'Carport 1', w: 2.5, l: 4.5, x: 0, y: 300, image: 'carport.svg', type: 'carport', color: '#3d4f45', properties: [{ name: 'Mobil Sedan', icon: '🚗' }] },
+          { id: 'f1_r10', floor: 1, name: 'Teras & Tabebuya', w: 3.5, l: 4.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Pohon Tabebuya', icon: '🌸' }] }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Kamar 3', w: 3.5, l: 2.0, x: 20, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
-          { id: 'f2_r2', floor: 2, name: 'Kamar 2', w: 2.6, l: 3.0, x: 20, y: 145, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
-          { id: 'f2_r3', floor: 2, name: 'Tangga & Void', w: 1.0, l: 5.0, x: 220, y: 20, image: 'home-office.svg', type: 'office', color: '#4a4063' },
-          { id: 'f2_r4', floor: 2, name: 'Balkon Fasad', w: 2.6, l: 1.5, x: 20, y: 280, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32' }
+          { id: 'f2_r1', floor: 2, name: 'Kamar 3 (Master)', w: 3.5, l: 2.0, x: 125, y: 50, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur King Size', icon: '🛏️' }, { name: 'Meja Kerja', icon: '💻' }] },
+          { id: 'f2_r2', floor: 2, name: 'Kamar 2', w: 2.6, l: 3.0, x: 125, y: 150, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur Queen', icon: '🛏️' }, { name: 'Wardrobe', icon: '🚪' }] },
+          { id: 'f2_r3', floor: 2, name: 'Tangga & Void', w: 0.9, l: 3.0, x: 255, y: 150, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Void Railing', icon: '🪜' }] },
+          { id: 'f2_r4', floor: 2, name: 'Balkon Fasad', w: 2.6, l: 1.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Area Santai', icon: '🌿' }] }
         ]
       }
     },
@@ -10657,16 +10659,85 @@ const DENAHKU_LB_CONFIGS = {
   }
 };
 
+const ROOM_PROPERTY_CATALOG = {
+  bed: { type: 'bed', name: 'Kasur King (2.0×1.8m)', icon: '🛏️' },
+  sofa: { type: 'sofa', name: 'Sofa Japandi 3-Seater', icon: '🛋️' },
+  dining: { type: 'dining', name: 'Meja Makan 4 Kursi', icon: '🪑' },
+  kitchen: { type: 'kitchen', name: 'Kitchen Set & Sink', icon: '🍳' },
+  toilet: { type: 'toilet', name: 'Kloset & Shower Sanitair', icon: '🚿' },
+  car: { type: 'car', name: 'Mobil Keluarga (MPV/SUV)', icon: '🚗' },
+  tabebuya: { type: 'tabebuya', name: 'Pohon Tabebuya Emas', icon: '🌸' },
+  desk: { type: 'desk', name: 'Meja Kerja & Rak Buku', icon: '💻' }
+};
+
 const ROOM_CATALOG_PALETTE = [
-  { type: 'master_bed', name: 'Kamar Tidur Utama', w: 4.0, l: 3.5, image: 'master-bedroom.svg', color: '#2d6a4f' },
-  { type: 'kid_bed', name: 'Kamar Tidur Anak', w: 3.0, l: 3.0, image: 'kid-bedroom.svg', color: '#2b5f75' },
-  { type: 'living', name: 'Ruang Keluarga & Tamu', w: 4.5, l: 3.5, image: 'living-room.svg', color: '#7a5a22' },
-  { type: 'kitchen', name: 'Dapur & Ruang Makan', w: 3.5, l: 3.0, image: 'kitchen-dining.svg', color: '#556b2f' },
-  { type: 'bathroom', name: 'Kamar Mandi Utama', w: 2.5, l: 2.0, image: 'master-bathroom.svg', color: '#206371' },
-  { type: 'carport', name: 'Carport Teduh', w: 5.0, l: 3.0, image: 'carport.svg', color: '#3d4f45' },
-  { type: 'garden', name: 'Taman Zen Belakang', w: 3.0, l: 2.5, image: 'zen-garden.svg', color: '#2e7d32' },
-  { type: 'office', name: 'Ruang Kerja / Studio', w: 3.0, l: 2.5, image: 'home-office.svg', color: '#4a4063' }
+  { type: 'master_bed', name: 'Kamar Tidur Utama', w: 3.5, l: 2.0, image: 'master-bedroom.svg', color: '#2d6a4f' },
+  { type: 'kid_bed', name: 'Kamar Tidur Anak', w: 2.5, l: 2.0, image: 'kid-bedroom.svg', color: '#2b5f75' },
+  { type: 'living', name: 'Ruang Keluarga & Tamu', w: 2.5, l: 2.0, image: 'living-room.svg', color: '#7a5a22' },
+  { type: 'kitchen', name: 'Dapur & Ruang Makan', w: 2.0, l: 2.0, image: 'kitchen-dining.svg', color: '#556b2f' },
+  { type: 'bathroom', name: 'Kamar Mandi / Toilet', w: 1.5, l: 1.3, image: 'master-bathroom.svg', color: '#206371' },
+  { type: 'carport', name: 'Carport & Garasi', w: 2.5, l: 4.5, image: 'carport.svg', color: '#3d4f45' },
+  { type: 'garden', name: 'Taman Zen Belakang', w: 3.5, l: 1.0, image: 'zen-garden.svg', color: '#2e7d32' },
+  { type: 'office', name: 'Tangga & Void Akses', w: 1.5, l: 1.5, image: 'home-office.svg', color: '#4a4063' }
 ];
+
+function addPropertyToRoom(roomId, propKey, containerId) {
+  const room = activeCustomRoomsList.find(r => r.id === roomId);
+  if (!room) return;
+  const propDef = ROOM_PROPERTY_CATALOG[propKey];
+  if (!propDef) return;
+
+  if (!room.properties) room.properties = [];
+  if (room.properties.length >= 6) {
+    const toast = document.getElementById('appToast');
+    if (toast) {
+      toast.textContent = 'Maksimal 6 furnitur per ruangan untuk menjaga sirkulasi udara!';
+      toast.classList.add('is-show');
+      setTimeout(() => toast.classList.remove('is-show'), 2200);
+    }
+    return;
+  }
+
+  room.properties.push({
+    id: 'prop_' + Date.now().toString().slice(-4),
+    type: propDef.type,
+    name: propDef.name,
+    icon: propDef.icon
+  });
+
+  document.querySelectorAll('.placed-rooms-wrapper, #placedRoomsWrapper').forEach(el => {
+    el.innerHTML = renderPlacedRoomsHtml();
+  });
+  const insp = document.getElementById('roomInspectorBox');
+  if (insp) insp.innerHTML = renderRoomInspectorHtml(containerId);
+
+  const toast = document.getElementById('appToast');
+  if (toast) {
+    toast.textContent = `${propDef.icon} ${propDef.name} ditambahkan ke ${room.name}!`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 1800);
+  }
+}
+
+function removeRoomProperty(roomId, propIndex, containerId) {
+  const room = activeCustomRoomsList.find(r => r.id === roomId);
+  if (!room || !room.properties) return;
+
+  const removed = room.properties.splice(propIndex, 1);
+
+  document.querySelectorAll('.placed-rooms-wrapper, #placedRoomsWrapper').forEach(el => {
+    el.innerHTML = renderPlacedRoomsHtml();
+  });
+  const insp = document.getElementById('roomInspectorBox');
+  if (insp) insp.innerHTML = renderRoomInspectorHtml(containerId);
+
+  const toast = document.getElementById('appToast');
+  if (toast && removed[0]) {
+    toast.textContent = `Properti "${removed[0].name}" dihapus dari ${room.name}.`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 1600);
+  }
+}
 
 function initDenahkuRoomsForLb(lb) {
   const cfg = DENAHKU_LB_CONFIGS[lb] || DENAHKU_LB_CONFIGS[75];
@@ -10833,7 +10904,8 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
             </span>
           </div>
 
-          <div class="custom-land-canvas" id="${targetContainerId}_customLandCanvas">
+          <div class="custom-land-canvas" id="${targetContainerId}_customLandCanvas"
+               style="width: ${Math.round(cfg.lebar * 50)}px; max-width: 100%; height: ${Math.round(cfg.panjang * 50)}px; min-height: ${Math.round(cfg.panjang * 50)}px; margin: 0 auto;">
             <span class="canvas-dimension-tag top">LEBAR: ${cfg.lebar.toFixed(1)} METER</span>
             <span class="canvas-dimension-tag left">PANJANG: ${cfg.panjang.toFixed(1)} METER</span>
 
@@ -10939,11 +11011,13 @@ function toggleDenahStudioMode(enableStudio, containerId) {
 
 function renderPlacedRoomsHtml() {
   const rooms = activeCustomRoomsList || [];
+  const SCALE = 50;
   return rooms.map((room) => {
     const isSelected = (room.id === selectedCustomRoomId);
-    const pixelW = Math.max(65, Math.min(280, Math.round(room.w * 48)));
-    const pixelH = Math.max(48, Math.min(250, Math.round(room.l * 36)));
+    const pixelW = Math.max(45, Math.round(room.w * SCALE));
+    const pixelH = Math.max(35, Math.round(room.l * SCALE));
     const area = (room.w * room.l).toFixed(1);
+    const props = room.properties || [];
 
     return `
       <div class="canvas-room-item ${isSelected ? 'is-selected' : ''}" 
@@ -10955,7 +11029,14 @@ function renderPlacedRoomsHtml() {
           <span class="cri-title" title="${room.name}">${room.name}</span>
           <span class="cri-dim-badge">${room.w.toFixed(1)} × ${room.l.toFixed(1)}m</span>
         </div>
-        ${(pixelH >= 70 && pixelW >= 90) ? `
+        
+        <!-- Placed Room Furniture / Properties Row -->
+        ${props.length > 0 ? `
+        <div class="cri-properties-row">
+          ${props.map(p => `<span class="cri-prop-chip" title="${p.name}">${p.icon}</span>`).join('')}
+        </div>` : ''}
+
+        ${(pixelH >= 80 && pixelW >= 95) ? `
         <div class="cri-img-box">
           <img src="assets/rooms/${room.image || 'master-bedroom.svg'}" alt="${room.name}" class="cri-room-visual-img" draggable="false" />
         </div>` : ''}
@@ -10977,8 +11058,10 @@ function renderPlacedRoomsHtml() {
 function renderRoomInspectorHtml(containerId = 'room4DenahkuStudioContainer') {
   const room = activeCustomRoomsList.find(r => r.id === selectedCustomRoomId) || activeCustomRoomsList[0];
   if (!room) {
-    return `<p style="font-size:11px; color:#6a7c71; margin:0;">Pilih ruangan pada kanvas di atas untuk mengubah ukuran, memutar orientasi, atau mengganti nama.</p>`;
+    return `<p style="font-size:11px; color:#6a7c71; margin:0;">Pilih ruangan pada kanvas di atas untuk mengubah ukuran, memutar orientasi, atau menambah furnitur.</p>`;
   }
+
+  const props = room.properties || [];
 
   return `
     <div class="rib-header">
@@ -11025,6 +11108,35 @@ function renderRoomInspectorHtml(containerId = 'room4DenahkuStudioContainer') {
     <button type="button" class="rib-rotate-btn" onclick="rotateCustomRoom('${room.id}', '${containerId}')">
       <span>↻ Putar Orientasi Ruangan (Rotasi 90°)</span>
     </button>
+
+    <!-- Furniture & Property Placement Section (denahku.com style) -->
+    <div class="rib-properties-section">
+      <div class="rib-prop-header">
+        <span class="rib-prop-title">FURNITUR &amp; PROPERTI RUANGAN:</span>
+        <span class="rib-prop-count">${props.length} Terpasang</span>
+      </div>
+      
+      <div class="rib-active-props-list">
+        ${props.length > 0 ? props.map((p, idx) => `
+          <span class="rib-prop-tag">
+            <span>${p.icon}</span>
+            <span>${p.name.split(' (')[0]}</span>
+            <button type="button" class="rpt-del-btn" onclick="removeRoomProperty('${room.id}', ${idx}, '${containerId}')" title="Hapus">×</button>
+          </span>
+        `).join('') : '<span class="rib-prop-empty">Belum ada furnitur terpasang. Pilih di bawah untuk menambah ke ruangan ini.</span>'}
+      </div>
+
+      <div class="rib-prop-buttons-grid">
+        <button type="button" class="rib-prop-add-btn" onclick="addPropertyToRoom('${room.id}', 'bed', '${containerId}')">🛏️ + Kasur</button>
+        <button type="button" class="rib-prop-add-btn" onclick="addPropertyToRoom('${room.id}', 'sofa', '${containerId}')">🛋️ + Sofa</button>
+        <button type="button" class="rib-prop-add-btn" onclick="addPropertyToRoom('${room.id}', 'dining', '${containerId}')">🪑 + Makan</button>
+        <button type="button" class="rib-prop-add-btn" onclick="addPropertyToRoom('${room.id}', 'kitchen', '${containerId}')">🍳 + Dapur</button>
+        <button type="button" class="rib-prop-add-btn" onclick="addPropertyToRoom('${room.id}', 'toilet', '${containerId}')">🚿 + Sanitair</button>
+        <button type="button" class="rib-prop-add-btn" onclick="addPropertyToRoom('${room.id}', 'car', '${containerId}')">🚗 + Mobil</button>
+        <button type="button" class="rib-prop-add-btn" onclick="addPropertyToRoom('${room.id}', 'tabebuya', '${containerId}')">🌸 + Taman</button>
+        <button type="button" class="rib-prop-add-btn" onclick="addPropertyToRoom('${room.id}', 'desk', '${containerId}')">💻 + Kerja</button>
+      </div>
+    </div>
   `;
 }
 
@@ -11090,8 +11202,9 @@ function setRoomQuickName(roomId, newName) {
 }
 
 function getRoomPixelDimensions(room) {
-  const pixelW = Math.max(65, Math.min(280, Math.round(room.w * 48)));
-  const pixelH = Math.max(48, Math.min(250, Math.round(room.l * 36)));
+  const SCALE = 50;
+  const pixelW = Math.max(45, Math.round(room.w * SCALE));
+  const pixelH = Math.max(35, Math.round(room.l * SCALE));
   return { w: pixelW, h: pixelH };
 }
 
@@ -11104,11 +11217,12 @@ function checkRoomsCollision(testId, testX, testY, testW, testH) {
     const rW = rDim.w;
     const rH = rDim.h;
 
-    const isOverlapping = !(
-      testX + testW <= rX + 3 ||
-      testX >= rX + rW - 3 ||
-      testY + testH <= rY + 3 ||
-      testY >= rY + rH - 3
+    // Strict AABB intersection test with 1px buffer to allow touching borders without collision
+    const isOverlapping = (
+      testX < rX + rW - 1 &&
+      testX + testW > rX + 1 &&
+      testY < rY + rH - 1 &&
+      testY + testH > rY + 1
     );
 
     if (isOverlapping) {
@@ -11124,6 +11238,19 @@ function stepRoomDimension(roomId, dim, delta, containerId) {
 
   const targetW = dim === 'w' ? Math.max(1.0, Math.min(6.0, parseFloat((room.w + delta).toFixed(1)))) : room.w;
   const targetL = dim === 'l' ? Math.max(1.0, Math.min(8.0, parseFloat((room.l + delta).toFixed(1)))) : room.l;
+  const SCALE = 50;
+  const newPixelW = Math.round(targetW * SCALE);
+  const newPixelH = Math.round(targetL * SCALE);
+
+  if (checkRoomsCollision(room.id, room.x, room.y, newPixelW, newPixelH)) {
+    const toast = document.getElementById('appToast');
+    if (toast) {
+      toast.textContent = 'Ukuran tidak dapat diperbesar: berbenturan dengan ruangan lain!';
+      toast.classList.add('is-show');
+      setTimeout(() => toast.classList.remove('is-show'), 2000);
+    }
+    return;
+  }
 
   room.w = targetW;
   room.l = targetL;
@@ -11159,15 +11286,17 @@ function addRoomFromPalette(typeKey, containerId) {
   if (!sample) return;
 
   const newId = `f${currentCustomizerFloor}_r_` + Date.now().toString().slice(-4);
+  const SCALE = 50;
+  const cfg = DENAHKU_LB_CONFIGS[currentCustomizerLb] || DENAHKU_LB_CONFIGS[75];
   const tempDim = getRoomPixelDimensions({ w: sample.w, l: sample.l });
 
-  const canvas = document.getElementById('customLandCanvas');
-  const canvasW = canvas ? canvas.clientWidth : 340;
-  const canvasH = canvas ? canvas.clientHeight : 380;
+  const canvasW = Math.round(cfg.lebar * SCALE);
+  const canvasH = Math.round(cfg.panjang * SCALE);
 
   let validPos = null;
-  for (let y = 15; y <= canvasH - tempDim.h - 35; y += 20) {
-    for (let x = 15; x <= canvasW - tempDim.w - 8; x += 20) {
+  // Scan canvas at 10px intervals for a non-overlapping slot
+  for (let y = 0; y <= canvasH - tempDim.h - 30; y += 10) {
+    for (let x = 0; x <= canvasW - tempDim.w; x += 10) {
       if (!checkRoomsCollision(newId, x, y, tempDim.w, tempDim.h)) {
         validPos = { x, y };
         break;
@@ -11179,12 +11308,21 @@ function addRoomFromPalette(typeKey, containerId) {
   if (!validPos) {
     const toast = document.getElementById('appToast');
     if (toast) {
-      toast.textContent = 'Kanvas penuh! Atur atau hapus ruangan lain agar tidak saling menimbun.';
+      toast.textContent = 'Kanvas penuh! Ruangan tidak bisa tertumpuk. Atur atau hapus ruangan lain terlebih dahulu.';
       toast.classList.add('is-show');
-      setTimeout(() => toast.classList.remove('is-show'), 2400);
+      setTimeout(() => toast.classList.remove('is-show'), 2600);
     }
     return;
   }
+
+  let initialProp = [];
+  if (sample.type === 'master_bed' || sample.type === 'kid_bed') initialProp = [{ name: 'Kasur King', icon: '🛏️' }];
+  else if (sample.type === 'living') initialProp = [{ name: 'Sofa Japandi', icon: '🛋️' }];
+  else if (sample.type === 'kitchen') initialProp = [{ name: 'Kitchen Set', icon: '🍳' }];
+  else if (sample.type === 'bathroom') initialProp = [{ name: 'Kloset Sanitair', icon: '🚿' }];
+  else if (sample.type === 'carport') initialProp = [{ name: 'Mobil Keluarga', icon: '🚗' }];
+  else if (sample.type === 'garden') initialProp = [{ name: 'Pohon Tabebuya', icon: '🌸' }];
+  else if (sample.type === 'office') initialProp = [{ name: 'Meja Kerja WFH', icon: '💻' }];
 
   const newRoom = {
     id: newId,
@@ -11196,10 +11334,14 @@ function addRoomFromPalette(typeKey, containerId) {
     x: validPos.x,
     y: validPos.y,
     type: sample.type,
-    color: sample.color
+    color: sample.color,
+    properties: initialProp
   };
 
   activeCustomRoomsList.push(newRoom);
+  if (customRoomsByFloor[currentCustomizerFloor]) {
+    customRoomsByFloor[currentCustomizerFloor] = activeCustomRoomsList;
+  }
   selectedCustomRoomId = newId;
 
   document.querySelectorAll('.placed-rooms-wrapper, #placedRoomsWrapper').forEach(el => {
@@ -11210,6 +11352,13 @@ function addRoomFromPalette(typeKey, containerId) {
   });
 
   updateCustomTotalAreaUI();
+
+  const toast = document.getElementById('appToast');
+  if (toast) {
+    toast.textContent = `Ruangan "${sample.name}" berhasil ditambahkan ke Lantai ${currentCustomizerFloor}!`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 2000);
+  }
 }
 
 function deleteCustomRoom(roomId, event) {
@@ -11304,8 +11453,7 @@ function initCanvasDragHandlers(targetContainerId) {
   let startTop = 0;
   let startW = 0;
   let startL = 0;
-  const SCALE_X = 48;
-  const SCALE_Y = 36;
+  const SCALE = 50;
 
   canvas.onpointerdown = (e) => {
     const handle = e.target.closest('.cri-resize-handle');
@@ -11358,6 +11506,7 @@ function initCanvasDragHandlers(targetContainerId) {
     if (!room) return;
 
     const canvasRect = canvas.getBoundingClientRect();
+    const cfg = DENAHKU_LB_CONFIGS[currentCustomizerLb] || DENAHKU_LB_CONFIGS[75];
 
     if (activeMode === 'drag') {
       const dx = e.clientX - startX;
@@ -11365,69 +11514,106 @@ function initCanvasDragHandlers(targetContainerId) {
       let newLeft = startLeft + dx;
       let newTop = startTop + dy;
 
-      const maxW = canvasRect.width - activeRoomEl.offsetWidth - 4;
-      const maxH = canvasRect.height - activeRoomEl.offsetHeight - 32;
+      const maxW = canvasRect.width - activeRoomEl.offsetWidth;
+      const maxH = canvasRect.height - activeRoomEl.offsetHeight - 26;
 
-      newLeft = Math.max(4, Math.min(maxW, newLeft));
-      newTop = Math.max(4, Math.min(maxH, newTop));
+      newLeft = Math.max(0, Math.min(maxW, newLeft));
+      newTop = Math.max(0, Math.min(maxH, newTop));
 
-      activeRoomEl.style.left = `${newLeft}px`;
-      activeRoomEl.style.top = `${newTop}px`;
+      // 5px snapping
+      newLeft = Math.round(newLeft / 5) * 5;
+      newTop = Math.round(newTop / 5) * 5;
 
-      room.x = Math.round(newLeft);
-      room.y = Math.round(newTop);
-    } else if (activeMode === 'resize-e') {
+      const rDim = getRoomPixelDimensions(room);
+      const collides = checkRoomsCollision(room.id, newLeft, newTop, rDim.w, rDim.h);
+
+      if (!collides) {
+        activeRoomEl.classList.remove('is-collision');
+        activeRoomEl.style.left = `${newLeft}px`;
+        activeRoomEl.style.top = `${newTop}px`;
+        room.x = newLeft;
+        room.y = newTop;
+      } else {
+        // Try axis sliding
+        if (!checkRoomsCollision(room.id, newLeft, room.y, rDim.w, rDim.h)) {
+          activeRoomEl.classList.remove('is-collision');
+          activeRoomEl.style.left = `${newLeft}px`;
+          room.x = newLeft;
+        } else if (!checkRoomsCollision(room.id, room.x, newTop, rDim.w, rDim.h)) {
+          activeRoomEl.classList.remove('is-collision');
+          activeRoomEl.style.top = `${newTop}px`;
+          room.y = newTop;
+        } else {
+          // Blocked by another room
+          activeRoomEl.classList.add('is-collision');
+        }
+      }
+    } else if (activeMode === 'resize-e' || activeMode === 'resize-se') {
       const dx = e.clientX - startX;
-      let newW = startW + (dx / SCALE_X);
-      newW = Math.max(1.0, Math.min(6.0, Math.round(newW * 2) / 2));
-      room.w = newW;
+      let newW = startW + (dx / SCALE);
+      newW = Math.max(1.0, Math.min(cfg.lebar, Math.round(newW * 2) / 2));
+      const newPixelW = Math.round(newW * SCALE);
+      const currH = Math.round(room.l * SCALE);
 
-      activeRoomEl.style.width = `${Math.round(newW * SCALE_X)}px`;
-      const badge = activeRoomEl.querySelector('.cri-dim-badge');
-      if (badge) badge.textContent = `${room.w.toFixed(1)} × ${room.l.toFixed(1)}m`;
-      const areaTag = activeRoomEl.querySelector('.cri-area-tag');
-      if (areaTag) areaTag.textContent = `${(room.w * room.l).toFixed(1)} m²`;
+      if (!checkRoomsCollision(room.id, room.x, room.y, newPixelW, currH)) {
+        room.w = newW;
+        activeRoomEl.style.width = `${newPixelW}px`;
+        activeRoomEl.classList.remove('is-collision');
+        const badge = activeRoomEl.querySelector('.cri-dim-badge');
+        if (badge) badge.textContent = `${room.w.toFixed(1)} × ${room.l.toFixed(1)}m`;
+        const areaTag = activeRoomEl.querySelector('.cri-area-tag');
+        if (areaTag) areaTag.textContent = `${(room.w * room.l).toFixed(1)} m²`;
 
-      updateRoomInspectorValues(room);
-      updateCustomTotalAreaUI();
-    } else if (activeMode === 'resize-s') {
+        updateRoomInspectorValues(room);
+        updateCustomTotalAreaUI();
+      } else {
+        activeRoomEl.classList.add('is-collision');
+      }
+    }
+    
+    if (activeMode === 'resize-s' || activeMode === 'resize-se') {
       const dy = e.clientY - startY;
-      let newL = startL + (dy / SCALE_Y);
-      newL = Math.max(1.0, Math.min(8.0, Math.round(newL * 2) / 2));
-      room.l = newL;
+      let newL = startL + (dy / SCALE);
+      newL = Math.max(1.0, Math.min(cfg.panjang, Math.round(newL * 2) / 2));
+      const currW = Math.round(room.w * SCALE);
+      const newPixelH = Math.round(newL * SCALE);
 
-      activeRoomEl.style.height = `${Math.round(newL * SCALE_Y)}px`;
-      const badge = activeRoomEl.querySelector('.cri-dim-badge');
-      if (badge) badge.textContent = `${room.w.toFixed(1)} × ${room.l.toFixed(1)}m`;
-      const areaTag = activeRoomEl.querySelector('.cri-area-tag');
-      if (areaTag) areaTag.textContent = `${(room.w * room.l).toFixed(1)} m²`;
+      if (!checkRoomsCollision(room.id, room.x, room.y, currW, newPixelH)) {
+        room.l = newL;
+        activeRoomEl.style.height = `${newPixelH}px`;
+        activeRoomEl.classList.remove('is-collision');
+        const badge = activeRoomEl.querySelector('.cri-dim-badge');
+        if (badge) badge.textContent = `${room.w.toFixed(1)} × ${room.l.toFixed(1)}m`;
+        const areaTag = activeRoomEl.querySelector('.cri-area-tag');
+        if (areaTag) areaTag.textContent = `${(room.w * room.l).toFixed(1)} m²`;
 
-      updateRoomInspectorValues(room);
-      updateCustomTotalAreaUI();
-    } else if (activeMode === 'resize-se') {
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      let newW = startW + (dx / SCALE_X);
-      let newL = startL + (dy / SCALE_Y);
-      newW = Math.max(1.0, Math.min(6.0, Math.round(newW * 2) / 2));
-      newL = Math.max(1.0, Math.min(8.0, Math.round(newL * 2) / 2));
-      room.w = newW;
-      room.l = newL;
-
-      activeRoomEl.style.width = `${Math.round(newW * SCALE_X)}px`;
-      activeRoomEl.style.height = `${Math.round(newL * SCALE_Y)}px`;
-      const badge = activeRoomEl.querySelector('.cri-dim-badge');
-      if (badge) badge.textContent = `${room.w.toFixed(1)} × ${room.l.toFixed(1)}m`;
-      const areaTag = activeRoomEl.querySelector('.cri-area-tag');
-      if (areaTag) areaTag.textContent = `${(room.w * room.l).toFixed(1)} m²`;
-
-      updateRoomInspectorValues(room);
-      updateCustomTotalAreaUI();
+        updateRoomInspectorValues(room);
+        updateCustomTotalAreaUI();
+      } else {
+        activeRoomEl.classList.add('is-collision');
+      }
     }
   };
 
   const endDragOrResize = (e) => {
-    if (activeMode) {
+    if (activeMode && activeRoomEl) {
+      activeRoomEl.classList.remove('is-collision');
+      const room = activeCustomRoomsList.find(r => r.id === activeRoomId);
+      if (room) {
+        const rDim = getRoomPixelDimensions(room);
+        if (checkRoomsCollision(room.id, room.x, room.y, rDim.w, rDim.h)) {
+          room.x = startLeft;
+          room.y = startTop;
+          activeRoomEl.style.left = `${startLeft}px`;
+          activeRoomEl.style.top = `${startTop}px`;
+          const toast = document.getElementById('appToast');
+          if (toast) {
+            toast.textContent = 'Ruangan tidak dapat tertumpuk! Posisi dikembalikan.';
+            toast.classList.add('is-show');
+            setTimeout(() => toast.classList.remove('is-show'), 2000);
+          }
+        }
+      }
       activeMode = null;
       activeRoomEl = null;
       activeRoomId = null;
