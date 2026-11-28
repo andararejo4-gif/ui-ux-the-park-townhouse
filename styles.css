@@ -9034,6 +9034,30 @@ body {
   width: 100%;
 }
 
+#fasilitasDetail_superapp {
+  padding-left: clamp(16px, 4vw, 24px) !important;
+  padding-right: clamp(16px, 4vw, 24px) !important;
+  max-width: 500px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+#fasilitasDetail_superapp .landing-section-card {
+  margin-bottom: 16px !important;
+  border-radius: 16px !important;
+}
+#fasilitasDetail_superapp .superapp-visual-showcase-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#fasilitasDetail_superapp .sa-visual-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+#fasilitasDetail_superapp .sa-visual-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
 .fasilitas-subpage {
   display: flex;
   flex-direction: column;
@@ -9988,8 +10012,8 @@ body {
   bottom: clamp(14px, 2.5dvh, 22px);
   left: 50%;
   transform: translateX(-50%) translateY(140%);
-  width: calc(100% - 28px);
-  max-width: 375px;
+  width: calc(100% - 20px);
+  max-width: 440px;
   height: 64px;
   background: #091712;
   backdrop-filter: blur(16px);
@@ -16642,7 +16666,7 @@ body {
     transform: translateX(-50%) translateY(140%);
     width: auto;
     min-width: 340px;
-    max-width: 390px;
+    max-width: 440px;
     height: 64px;
     border-radius: 9999px;
     background: #091712;

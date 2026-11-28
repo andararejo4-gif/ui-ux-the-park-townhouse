@@ -27,30 +27,16 @@ function updateBottomBarVisibility() {
   const bottomBar = document.getElementById('landingBottomBar');
   const landingView = document.getElementById('landingPageView');
   const returnWidget = document.getElementById('floatingReturnWidget');
-  const isSaved = checkHasSavedConfiguration();
 
-  if (isSaved) {
-    if (bottomBar) {
-      bottomBar.classList.add('is-visible');
-      bottomBar.style.display = 'flex';
-    }
-    if (landingView) {
-      landingView.classList.add('has-saved-config');
-    }
-    if (returnWidget) {
-      returnWidget.classList.add('has-bottom-bar');
-    }
-  } else {
-    if (bottomBar) {
-      bottomBar.classList.remove('is-visible');
-      bottomBar.style.display = 'none';
-    }
-    if (landingView) {
-      landingView.classList.remove('has-saved-config');
-    }
-    if (returnWidget) {
-      returnWidget.classList.remove('has-bottom-bar');
-    }
+  if (bottomBar) {
+    bottomBar.classList.add('is-visible');
+    bottomBar.style.display = 'flex';
+  }
+  if (landingView) {
+    landingView.classList.add('has-saved-config');
+  }
+  if (returnWidget) {
+    returnWidget.classList.add('has-bottom-bar');
   }
 }
 
@@ -5577,6 +5563,11 @@ function switchLandingTab(tabName, btnEl) {
   if (activePanel) {
     activePanel.style.setProperty('display', 'flex', 'important');
     activePanel.classList.add('is-active');
+  }
+
+  const targetTab = btnEl || document.getElementById(`tabBtn${norm}`);
+  if (targetTab) {
+    targetTab.classList.add('is-active', 'tab-pop');
   }
 
   if (norm === 'Mitra') {

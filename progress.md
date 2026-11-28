@@ -6539,3 +6539,47 @@ ode -c app.js.
     - Hospitality (`assets/drive/kawasan-aerial.jpg`, 6 service cards with Google Drive renders).
     - Denahku Studio: verified $300\text{px} \times 525\text{px}$ proportional scaling, 10 rooms on Floor 1, 4 rooms on Floor 2, collision protection, and furniture placement.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-28] Progress #142: Bottom Bar Pintu & Mitra Restoration + Super App Visual Enhancement + Mitra Hub Fix + Unit Detail Sticky Navbar & FAQ Expansion
+- **Context & Objective**:
+  - Address 5 specific user requests:
+    1. Restore "Pintu" (Ruang Pintu) button in the mobile bottom bar (`landingBottomBar`).
+    2. Enhance Super App subpage (`#fasilitasDetail_superapp`) with rich real visual cards from Google Drive Bank Konten and side margins.
+    3. Add a clean sticky navbar to Unit Detail (`unitDetailView`), standardizing all back buttons across all subpages to the back arrow icon (`<svg><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`).
+    4. Diagnose and resolve Mitra page (`#panelMitra`) access/error issues, adding top header navigation and bottom bar access.
+    5. Expand FAQ section with comprehensive legal, payment, and facility Q&As.
+- **Key Changes Implemented**:
+  - **Mobile Bottom Navigation (`index.html`, `app.js`, `styles.css`)**:
+    - Restored `#tabBtnPintu` as the 1st tab calling `returnToTourRoom1()`.
+    - Added `#tabBtnMitra` as the 6th tab calling `switchLandingTab('Mitra', this)`.
+    - Removed `style="display: none;"` from `#landingBottomBar` and ensured permanent visibility via `updateBottomBarVisibility()`.
+    - Adjusted max-width to $440\text{px}$ in `styles.css` ensuring thumb-friendly touch targets ($>44\text{px}$) across all 6 tabs.
+    - Updated `switchLandingTab` in `app.js` to automatically activate `#tabBtnMitra` and other corresponding buttons when selected.
+  - **Super App Enhancement (`index.html`, `styles.css`)**:
+    - Added 4 photo cards illustrating key smart capabilities using Google Drive Bank Konten assets:
+      1. Interior Living: `assets/drive/interior-living.jpg` (Smart Ambience & Remote AC).
+      2. Avenue Grand Gate: `assets/drive/gate-nagoya.jpg` (One-Gate RFID & Guest QR Pass).
+      3. Clubhouse Lounge: `assets/drive/clubhouse-lounge-bar.jpg` (Clubhouse Reservation & IPL Billing).
+      4. Interior Kitchen: `assets/drive/interior-kitchen.jpg` (Safety Sensor & Energy Management).
+    - Enforced responsive side margins: `padding: 0 clamp(16px, 4vw, 24px) !important; max-width: 500px !important; margin: 0 auto !important;`.
+  - **Mitra Page Fixes (`index.html`, `app.js`)**:
+    - Replaced low-contrast `assets/drive/gate.png` with high-resolution `assets/drive/gate-nagoya.jpg`.
+    - Added standard back button to `#mitraHubView` navbar returning to Beranda.
+    - Connected `#tabBtnMitra` in bottom bar ensuring seamless transitions into and out of the Mitra hub.
+  - **Unit Detail Navbar & Standardized Back Buttons (`index.html`)**:
+    - Moved `.unit-detail-floating-header` to top-level of `.unit-detail-page-container` creating a true sticky top navbar for the Unit Detail view.
+    - Standardized all back buttons across `#unitDetailView`, `#mitraHubView`, `#mitraRegisterView`, `#fasilitasDetail_clubhouse`, `#fasilitasDetail_superapp`, `#fasilitasDetail_hospitality`, and `#panelSalesOS` with `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`.
+  - **FAQ Expansion (`index.html`)**:
+    - Added 6 authentic Q&As covering In-House cash bertahap (0% flat), KPR DP simulation & installment, timeline STK & sertifikat, remote purchasing for diaspora/out-of-town buyers, 24/7 one-gate security, and Andara Hospitality yield management (6–8% p.a.).
+- **Verification**:
+  - Code syntax verified with `node -c app.js` (PASS).
+  - CSS brace balance confirmed: 3,239 open / 3,239 close (diff: 0).
+  - HTML tag balance confirmed via `html.parser`: 0 unclosed divs.
+  - Tested live in headless browser with Chrome DevTools MCP:
+    - 6 bottom tabs verified (`Pintu`, `Beranda`, `Surat`, `Site Plan`, `Fasilitas`, `Mitra`).
+    - 12 FAQ items verified.
+    - Super App, Mitra, and Unit Detail pages verified with working sticky navbars and back buttons.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
