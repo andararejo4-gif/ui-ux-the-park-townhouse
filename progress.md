@@ -6362,3 +6362,34 @@
     - `check_denahku_room4.png`: Denahku Studio in Room 04 with LB 75 m² and 2 floors.
     - `check_denahku_lb75_fl2.png`: Floor 2 room arrangement.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-28] Progress #136: Ruang Cermin Frame & Quiz Restoration with Unslop Persona Hooks
+- **Context & Objective**:
+  - Restore Ruang Cermin (Room 02 / 07) to its original clean state with the default quiz block intact ("Pagi seperti apa yang ingin Anda bangun?" + 3 interactive options).
+  - Add persona hook words directly under the mirror arch frame corresponding to the active persona, with zero emojis (`/unslop` principles).
+  - Enforce the 6 exact persona hook rules:
+    - P1: "Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?"
+    - P2: "Koridor Jenderal Sudirman. Dua garasi dalam. Big lot sampai 125 m²."
+    - P3: "Pulang shift malam tetap tenang. One-gate RFID, CCTV 4K, satpam 24 jam."
+    - P4: "Lihat rumah di kampung halaman dari mana saja, hari ini juga."
+    - P5: "Rumah yang lebih ringan dirawat, dengan kolam dan gym di lingkungan sendiri."
+    - P6: "Hadiah rumah pertama untuk putra-putri, dekat pusat kota."
+- **Key Changes Implemented**:
+  - **HTML (`index.html`)**:
+    - Retained the arch mirror frame (`.room-visual-frame.is-arch.mirror-frame`) with `dalam-9.png`.
+    - Removed the bloated, redundant `#cerminPersonaCard` that previously hid the quiz block.
+    - Added `#cerminHookBox` (`.cermin-hook-box`) with `#chbPersonaBadge` and `#chbHookQuote` directly under the mirror.
+    - Preserved `#cerminDefaultQuizBlock` permanently active (`display: block`) with all 3 rhythm options.
+  - **Styling (`styles.css`)**:
+    - Created `.cermin-hook-box`, `.chb-persona-badge`, and `.chb-hook-quote` using refined Japandi typography, warm gold border accent (`#dfb96d`), and zero emojis.
+    - Fixed positioning of `#room-2 #cerminVisualTag` (top right, `top: 22px; right: 24px;`) and `#room-2 #cerminVisualSub` (`60 detik` at bottom right, `bottom: 16px; right: 20px;`) to eliminate overlapping text.
+  - **JavaScript Logic (`app.js`)**:
+    - Refactored `switchCerminPersona`:
+      - Mode Default (`default`): Hides `#cerminHookBox` and displays the pristine original quiz view.
+      - Mode Persona (`p1`–`p6`): Displays `#cerminHookBox` with the exact unslop hook quote, updates active persona pill, keeps `#cerminDefaultQuizBlock` fully visible underneath, and synchronizes the URL.
+- **Verification**:
+  - Validated syntax with `node -c app.js`.
+  - Captured Headless Chrome screenshots (`cermin_restored_default.png`, `cermin_restored_p1_keluarga.png`, `cermin_restored_p5_upgrade.png`).
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

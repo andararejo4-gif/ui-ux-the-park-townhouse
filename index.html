@@ -404,8 +404,14 @@
               </div>
             </div>
 
-            <!-- 2. Original Default Quiz Block (Tampil saat tanpa hook / mode kuis default) -->
-            <div class="cermin-default-quiz-block" id="cerminDefaultQuizBlock">
+            <!-- Persona Hook Box di Bawah Cermin Sesuai Persona Aktif -->
+            <div class="cermin-hook-box" id="cerminHookBox" style="display: none;">
+              <span class="chb-persona-badge" id="chbPersonaBadge">P1 · KELUARGA MUDA PROFESIONAL</span>
+              <p class="chb-hook-quote" id="chbHookQuote">"Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?"</p>
+            </div>
+
+            <!-- 2. Original Default Quiz Block (Selalu Aktif & Tidak Dihilangkan) -->
+            <div class="cermin-default-quiz-block" id="cerminDefaultQuizBlock" style="display: block;">
               <h2 class="room-title">Pagi seperti apa yang ingin Anda bangun?</h2>
 
               <div class="quiz-options" id="quizOptions">
@@ -450,83 +456,6 @@
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <!-- 3. Adaptive Persona Hook Card (Tampil saat hook parameter aktif / tab P1-P6 dipilih) -->
-            <div class="cermin-persona-card" id="cerminPersonaCard" style="display: none;">
-              <div class="cpc-header">
-                <div class="cpc-meta-row">
-                  <span class="cpc-badge" id="cpcBadge">P1 · KELUARGA MUDA PROFESIONAL</span>
-                  <span class="cpc-hook-tag" id="cpcHookParam">/?keluarga</span>
-                </div>
-                <h2 class="cpc-title" id="cpcTitle">## P1 Keluarga muda profesional</h2>
-                <div class="cpc-hero-quote-wrap">
-                  <span class="cpc-hero-label">HERO (JUDUL):</span>
-                  <p class="cpc-hero-judul" id="cpcHeroJudul">"Mulai mencicil rumah sendiri, sebelum si kecil masuk SD."</p>
-                </div>
-              </div>
-
-              <div class="cpc-bullet-list" id="cpcBulletList">
-                <div class="cpc-bullet-item">
-                  <span class="cpc-dot">•</span>
-                  <div class="cpc-item-body">
-                    <strong class="cpc-label">Pintu masuk:</strong>
-                    <span class="cpc-val" id="cpcPintuMasuk">Reels/TikTok "cicilan vs kontrak", WA Status</span>
-                  </div>
-                </div>
-
-                <div class="cpc-bullet-item">
-                  <span class="cpc-dot">•</span>
-                  <div class="cpc-item-body">
-                    <strong class="cpc-label">Hook pertama di layar:</strong>
-                    <span class="cpc-val cpc-quote" id="cpcHookPertama">"Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?"</span>
-                  </div>
-                </div>
-
-                <div class="cpc-bullet-item">
-                  <span class="cpc-dot">•</span>
-                  <div class="cpc-item-body">
-                    <strong class="cpc-label">Jalur favorit:</strong>
-                    <span class="cpc-val cpc-path" id="cpcJalurFavorit">Kuis → Hitung → Rumah (Gold) → Bersama (kolam, mini golf)</span>
-                  </div>
-                </div>
-
-                <div class="cpc-bullet-item">
-                  <span class="cpc-dot">•</span>
-                  <div class="cpc-item-body">
-                    <strong class="cpc-label">Momen "aha":</strong>
-                    <span class="cpc-val" id="cpcMomenAha">Cicilan Nagoya B.03 dibandingkan biaya kontrak</span>
-                  </div>
-                </div>
-
-                <div class="cpc-bullet-item">
-                  <span class="cpc-dot">•</span>
-                  <div class="cpc-item-body">
-                    <strong class="cpc-label">Keberatan utama → jawaban di website:</strong>
-                    <span class="cpc-val" id="cpcKeberatanUtama">DP &amp; KPR ditolak → simulasi DP, pra-cek KPR online, bank partner</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Rekomendasi Unit Spesifik Persona -->
-              <div class="cpc-unit-recommendation" id="cpcUnitRec">
-                <div class="cpc-unit-header">
-                  <span class="cpc-unit-pill">REKOMENDASI UNIT PERSONA</span>
-                  <strong class="cpc-unit-name" id="cpcUnitName">Nagoya B.03 · Gold LB 75 m²</strong>
-                </div>
-                <p class="cpc-unit-desc" id="cpcUnitDesc">Mulai Rp 650 Juta (Cicilan Rp 4,8 Jt/bln) · 3 Kamar Hangat, Garasi Dalam &amp; Akses Kolam Renang</p>
-                <div class="cpc-action-row">
-                  <button type="button" class="btn-cpc-action" onclick="cpcExplorePersonaUnit()" id="btnCpcUnitAction">
-                    <span>Lihat Denah &amp; Detail Unit &rarr;</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="cermin-back-to-quiz-wrap">
-                <button type="button" class="btn-cermin-back-quiz" onclick="switchCerminPersona('default')">
-                  <span>&larr; Kembali ke Kuis Ritme Pagi Default</span>
-                </button>
               </div>
             </div>
           </div>

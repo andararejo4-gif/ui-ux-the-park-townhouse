@@ -1963,20 +1963,23 @@ function detectPersonaFromUrl() {
 
 function switchCerminPersona(keyInput, updateUrl = true) {
   const defaultQuizBlock = document.getElementById('cerminDefaultQuizBlock');
-  const personaCard = document.getElementById('cerminPersonaCard');
+  if (defaultQuizBlock) defaultQuizBlock.style.display = 'block'; // Always visible
+
+  const hookBox = document.getElementById('cerminHookBox');
+  const badgeEl = document.getElementById('chbPersonaBadge');
+  const quoteEl = document.getElementById('chbHookQuote');
+  const visualTagEl = document.getElementById('cerminVisualTag');
+  const visualSubEl = document.getElementById('cerminVisualSub');
 
   // Mode Default Kuis (Tanpa hook / kembali ke kuis awal)
-  if (keyInput === 'default') {
+  if (keyInput === 'default' || !keyInput) {
     activeCerminPersonaKey = 'default';
     document.querySelectorAll('#cerminPersonaTabs .cermin-ptab').forEach((tab) => {
       tab.classList.toggle('is-active', tab.getAttribute('data-persona') === 'default');
     });
-    if (defaultQuizBlock) defaultQuizBlock.style.display = 'block';
-    if (personaCard) personaCard.style.display = 'none';
+    if (hookBox) hookBox.style.display = 'none';
 
-    const visualTagEl = document.getElementById('cerminVisualTag');
     if (visualTagEl) visualTagEl.textContent = 'Ritme Pagi Anda';
-    const visualSubEl = document.getElementById('cerminVisualSub');
     if (visualSubEl) visualSubEl.textContent = '60 detik';
 
     if (updateUrl && window.history && window.history.replaceState) {
@@ -1990,59 +1993,23 @@ function switchCerminPersona(keyInput, updateUrl = true) {
   const data = CERMIN_PERSONA_DATA[key];
   if (!data) return;
 
-  // Tampilkan card persona, sembunyikan kuis default
-  if (defaultQuizBlock) defaultQuizBlock.style.display = 'none';
-  if (personaCard) personaCard.style.display = 'block';
+  // 1. Tampilkan Hook Box di bawah cermin sesuai persona
+  if (hookBox) {
+    hookBox.style.display = 'block';
+    if (badgeEl) badgeEl.textContent = data.badge;
+    if (quoteEl) quoteEl.textContent = data.hookPertama;
+  }
 
-  // 1. Update Tab Pills
+  // 2. Update Tab Pills
   document.querySelectorAll('#cerminPersonaTabs .cermin-ptab').forEach((tab) => {
     tab.classList.toggle('is-active', tab.getAttribute('data-persona') === key);
   });
 
-  // 2. Update Header Info & Hero (Judul)
-  const badgeEl = document.getElementById('cpcBadge');
-  if (badgeEl) badgeEl.textContent = data.badge;
-
-  const hookParamEl = document.getElementById('cpcHookParam');
-  if (hookParamEl) hookParamEl.textContent = data.hookParamDisplay;
-
-  const titleEl = document.getElementById('cpcTitle');
-  if (titleEl) titleEl.textContent = (data.title || '').replace(/^#+\s*/, '');
-
-  const heroJudulEl = document.getElementById('cpcHeroJudul');
-  if (heroJudulEl) heroJudulEl.textContent = `"${data.heroJudul}"`;
-
-  // 3. Update Bullet Points (Non-table format)
-  const pintuMasukEl = document.getElementById('cpcPintuMasuk');
-  if (pintuMasukEl) pintuMasukEl.textContent = data.pintuMasuk;
-
-  const hookPertamaEl = document.getElementById('cpcHookPertama');
-  if (hookPertamaEl) hookPertamaEl.textContent = data.hookPertama;
-
-  const jalurFavoritEl = document.getElementById('cpcJalurFavorit');
-  if (jalurFavoritEl) jalurFavoritEl.textContent = data.jalurFavorit;
-
-  const momenAhaEl = document.getElementById('cpcMomenAha');
-  if (momenAhaEl) momenAhaEl.textContent = data.momenAha;
-
-  const keberatanEl = document.getElementById('cpcKeberatanUtama');
-  if (keberatanEl) keberatanEl.textContent = data.keberatanUtama;
-
-  // 4. Update Recommended Unit Box
-  const unitNameEl = document.getElementById('cpcUnitName');
-  if (unitNameEl) unitNameEl.textContent = data.unitName;
-
-  const unitDescEl = document.getElementById('cpcUnitDesc');
-  if (unitDescEl) unitDescEl.textContent = data.unitDesc;
-
-  // 5. Update Arch Frame Overlay Tag
-  const visualTagEl = document.getElementById('cerminVisualTag');
+  // 3. Update Arch Frame Overlay Tag
   if (visualTagEl) visualTagEl.textContent = data.visualTag || 'Ritme Pagi Anda';
+  if (visualSubEl) visualSubEl.textContent = '60 detik';
 
-  const visualSubEl = document.getElementById('cerminVisualSub');
-  if (visualSubEl) visualSubEl.textContent = 'Ritme Persona';
-
-  // 6. Update URL if requested
+  // 4. Update URL if requested
   if (updateUrl && window.history && window.history.replaceState) {
     const newUrl = window.location.pathname + '?' + data.param;
     window.history.replaceState({ cerminPersona: key }, '', newUrl);
