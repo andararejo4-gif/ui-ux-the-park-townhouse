@@ -25398,3 +25398,479 @@ text-transform: uppercase !important;
   color: #dfb96d;
   background: rgba(255, 255, 255, 0.04);
 }
+
+/* ==========================================================================
+   KATALOG PAKET HUNIAN: COMPACT CARD EKONOMIS & MATRIX ATURAN LAHAN
+   ========================================================================== */
+.package-ekonomis.is-compact-pkg {
+  border: 1.5px solid rgba(113, 130, 119, 0.4) !important;
+  background: linear-gradient(175deg, #13241b 0%, #0d1a13 100%) !important;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.package-ekonomis.is-compact-pkg:hover {
+  transform: translateY(-3px);
+  border-color: rgba(223, 185, 109, 0.6) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
+}
+
+.tier-ekonomis {
+  background: rgba(113, 130, 119, 0.25) !important;
+  color: #a7f3d0 !important;
+  border: 1px solid rgba(167, 243, 208, 0.35) !important;
+}
+
+.eco-pill {
+  background: rgba(46, 125, 50, 0.2) !important;
+  color: #86efac !important;
+  border: 1px solid rgba(134, 239, 172, 0.3) !important;
+}
+
+.pkg-eco-compact-body {
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pkg-eco-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pkg-eco-head-row .pkg-name {
+  font-size: 19px;
+  font-weight: 700;
+  color: #f7ecd6;
+  margin: 0 0 3px 0;
+}
+
+.pkg-eco-sub {
+  font-size: 12px;
+  color: #94a3b8;
+  display: block;
+}
+
+.pkg-eco-desc {
+  font-size: 12px;
+  font-weight: 600;
+  color: #dfb96d;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.pkg-eco-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.24);
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media (min-width: 600px) {
+  .pkg-eco-matrix-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.pem-item {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 7px 9px;
+  gap: 2px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.pem-item:hover {
+  background: rgba(223, 185, 109, 0.09);
+  border-color: rgba(223, 185, 109, 0.3);
+}
+
+.pem-lt {
+  font-size: 11px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.pem-arrow {
+  display: none;
+}
+
+.pem-lb {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fcd34d;
+}
+
+.btn-compact-action {
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   SITE PLAN ACTIVE PACKAGE BANNER & FILTER BAR
+   ========================================================================== */
+.siteplan-active-package-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(26, 44, 34, 0.95) 0%, rgba(13, 26, 19, 0.95) 100%);
+  border: 1.5px solid rgba(223, 185, 109, 0.45);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.sapb-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+  flex-wrap: wrap;
+}
+
+.sapb-tag {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #dfb96d;
+  background: rgba(223, 185, 109, 0.15);
+  border: 1px solid rgba(223, 185, 109, 0.3);
+  padding: 2px 7px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.sapb-fit-summary {
+  font-size: 11px;
+  color: #a7f3d0;
+  font-weight: 600;
+}
+
+.sapb-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  display: block;
+}
+
+.sapb-change-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(223, 185, 109, 0.35);
+  color: #dfb96d;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.sapb-change-btn:hover {
+  background: rgba(223, 185, 109, 0.2);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Filter Bar */
+.siteplan-pkg-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(10, 20, 15, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.sp-filter-label-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sp-fl-eyebrow {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.sp-fl-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #dfb96d;
+}
+
+.sp-filter-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sp-pkg-filter-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.sp-pkg-filter-btn.is-active {
+  background: #1e3d2f;
+  color: #ffffff;
+  border-color: #dfb96d;
+  box-shadow: 0 0 10px rgba(223, 185, 109, 0.25);
+}
+
+.spfb-dot {
+  color: #dfb96d;
+  font-size: 9px;
+}
+
+.spfb-count-badge {
+  background: rgba(223, 185, 109, 0.25);
+  color: #dfb96d;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   PACKAGE MATCHING HIGHLIGHTS ON SITE PLAN MAP & PILLS
+   ========================================================================== */
+.siteplan-lot-marker.is-pkg-match {
+  border-color: #dfb96d !important;
+  color: #ffffff !important;
+  background: radial-gradient(circle, #2d5a42 0%, #132b1f 100%) !important;
+  box-shadow: 0 0 14px rgba(223, 185, 109, 0.8), 0 0 4px #ffffff !important;
+  transform: translate(-50%, -50%) scale(1.15) !important;
+  z-index: 25 !important;
+  animation: pulsePkgMatch 2.2s infinite ease-in-out;
+}
+
+@keyframes pulsePkgMatch {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(223, 185, 109, 0.8), 0 0 4px #ffffff;
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(223, 185, 109, 1), 0 0 8px #fef08a;
+  }
+}
+
+.siteplan-lot-marker.is-pkg-dimmed {
+  opacity: 0.28 !important;
+  filter: grayscale(0.8) !important;
+  pointer-events: auto;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.kavling-pill-btn.is-pkg-match {
+  border-color: #dfb96d !important;
+  background: linear-gradient(135deg, rgba(30, 61, 47, 0.9) 0%, rgba(19, 43, 31, 0.9) 100%) !important;
+  color: #fef08a !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(223, 185, 109, 0.25) !important;
+}
+
+.kavling-pill-btn.is-pkg-dimmed {
+  opacity: 0.35 !important;
+}
+
+/* ==========================================================================
+   INSPECTOR CARD: PACKAGE BADGE, ECO LB SELECTOR, PRICELIST BREAKDOWN
+   ========================================================================== */
+.page-insp-pkg-match-box {
+  background: #0d2218 !important;
+  border: 1px solid rgba(223, 185, 109, 0.4) !important;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.pipm-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  margin-right: 8px;
+  display: inline-block;
+}
+
+.pipm-badge.tier-gold {
+  background: #b45309 !important;
+  color: #fef3c7 !important;
+}
+
+.pipm-badge.tier-platinum {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+.pipm-badge.tier-diamond {
+  background: #065f46 !important;
+  color: #d1fae5 !important;
+}
+
+.pipm-badge.tier-ekonomis {
+  background: #1e3a5f !important;
+  color: #bfdbfe !important;
+}
+
+.pipm-desc {
+  font-size: 11.5px;
+  color: #f7ecd6 !important;
+  font-weight: 500;
+}
+
+/* Eco LB selector */
+.page-insp-eco-lb-box {
+  background: rgba(19, 36, 27, 0.7);
+  border: 1px dashed rgba(223, 185, 109, 0.4);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.eco-lb-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.eco-lb-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #dfb96d;
+}
+
+.eco-lb-hint {
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+.eco-lb-options-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.eco-lb-btn {
+  flex: 1 1 auto;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #cbd5e1;
+  font-size: 11.5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.2s ease;
+}
+
+.eco-lb-btn strong {
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.eco-lb-btn.is-active {
+  background: #1e3d2f;
+  border-color: #dfb96d;
+  color: #fcd34d;
+  box-shadow: 0 0 12px rgba(223, 185, 109, 0.3);
+}
+
+.eco-lb-btn.is-active strong {
+  color: #dfb96d;
+}
+
+/* Pricelist Breakdown Card */
+.pricelist-breakdown-card {
+  background: rgba(10, 20, 15, 0.85);
+  border: 1px solid rgba(223, 185, 109, 0.25);
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-top: 12px;
+}
+
+.pbc-header {
+  margin-bottom: 8px;
+}
+
+.pbc-tag {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #dfb96d;
+  text-transform: uppercase;
+}
+
+.pbc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.pbc-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pbc-item.is-highlight {
+  background: rgba(223, 185, 109, 0.1);
+  border-color: rgba(223, 185, 109, 0.35);
+}
+
+.pbc-lbl {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.pbc-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pbc-item.is-highlight .pbc-val {
+  color: #dfb96d;
+}

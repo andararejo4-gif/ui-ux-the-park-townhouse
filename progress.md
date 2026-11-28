@@ -6287,3 +6287,46 @@
   - **Verification**: Headless Chrome screenshots captured for all 6 persona hooks and default quiz view (`cermin_default_quiz_verified.png`, `cermin_hook_upgrade_v2.png`, `cermin_hook_keluarga_v2.png`, `cermin_hook_usaha_v2.png`, `cermin_hook_profesional_v2.png`, `cermin_hook_perantau_v2.png`, `cermin_hook_hadiah_v2.png`).
 - **Status**: Completed, Verified & Committed via RTK.
 
+
+---
+
+### [2026-11-28] Progress #134: Package-Based Site Plan Filtering, Pricelist Integration & Ruang Cermin Layout Refinement
+- **Context & Objective**:
+  - Implement interactive housing package selection (Paket Gold, Platinum, Diamond, and compact Paket Ekonomis) in Katalog Unit.
+  - Filter and highlight lots on Site Plan based on package rules and official November 2026 Pricelist (30 units total across Nagoya, Osaka, Tokyo).
+  - Perfect Ruang Cermin layout so that the arch bed frame (`frame gambar`) stays anchored at the top, and persona-specific hook details or default quiz appear seamlessly underneath.
+- **Key Changes Implemented**:
+  - **Katalog Unit Packages (`index.html`, `styles.css`)**:
+    - **Paket Gold**: LB 75 m² · Khusus Lahan LT 63 m² · Rp 650 Juta (Nagoya B.02, B.03, B.04).
+    - **Paket Platinum**: LB 95 m² · Lahan LT 88, 90, 100, 125 m² · Rp 890 Jt – 1,09 Milyar (21 unit).
+    - **Paket Diamond**: LB 110 m² · Lahan LT 99 & 110 m² · Rp 1,045 M – 1,15 Milyar (5 unit: Nagoya B.05–B.07, Osaka A.08–A.09).
+    - **Paket Ekonomis**: Compact card (`is-compact-pkg`) with responsive 8-rule matrix (`pkg-eco-matrix-grid`):
+      - LT 63 → LB 60 & 75
+      - LT 88 → LB 70 & 95
+      - LT 90 → LB 70 & 95
+      - LT 93 → LB 60 & 75
+      - LT 99 → LB 80 & 110
+      - LT 100 → LB 70 & 95
+      - LT 110 → LB 80 & 110
+      - LT 125 → LB 70 & 95
+  - **Site Plan Active Banner & Package Filter Bar (`index.html`, `styles.css`, `app.js`)**:
+    - `#siteplanActivePkgBanner`: Displays active package summary, price, and "Ganti Paket" button.
+    - `#siteplanPkgFilterBar`: Segmented buttons `[● Hanya Lahan Paket (<count>)]` vs `[Semua Lahan (30)]`.
+    - Matching lots glow with `.is-pkg-match` (pulsing gold/forest border and star badge); non-matching lots dimmed with `.is-pkg-dimmed`.
+  - **Inspector Card & Pricelist Breakdown (`app.js`, `index.html`, `styles.css`)**:
+    - Added `#pageInspPkgMatchBox`: Solid dark forest badge highlighting package compatibility.
+    - Added `#pageInspEcoLbBox`: Interactive radio toggle buttons for Paket Ekonomis allowing instant switching between allowed LB options (e.g. LB 70 vs LB 95 on LT 88) with dynamic price calculation.
+    - Added `#pageInspPricelistCard`: Complete 4-payment breakdown from official pricelist (Cash Keras, Cash Tempo 12 Bln, Cash Tempo 24 Bln, Simulasi KPR).
+  - **Ruang Cermin Layout (`app.js`, `index.html`, `styles.css`)**:
+    - Anchored arch bed frame (`.room-visual-frame.is-arch`) at the top of Room 02.
+    - Persona hook card (`#cerminPersonaCard`) and default quiz (`#cerminDefaultQuizBlock`) cleanly placed underneath with seamless dark forest & gold palette.
+- **Verification**:
+  - Validated syntax with `node -c app.js`.
+  - Automated headless Chrome CDP tests captured:
+    - `cermin_hook_upgrade_final.png`
+    - `katalog_packages_view.png`
+    - `siteplan_paket_gold_filtered.png`
+    - `siteplan_paket_platinum_filtered.png`
+    - `siteplan_paket_diamond_filtered.png`
+    - `siteplan_paket_ekonomis_inspector.png`
+- **Status**: Completed, Verified & Committed via RTK.

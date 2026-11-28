@@ -9513,29 +9513,49 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
   if (statRth) statRth.textContent = data.stats.rth;
   if (pageStatRth) pageStatRth.textContent = data.stats.rth;
 
-  const markersHtml = data.lots.map(lot => `
-    <button class="siteplan-lot-marker ${(cluster === 'osaka' || cluster === 'tokyo') ? 'is-pink-lot' : ''} ${lot.id === inspectedLotNumber ? 'is-active' : ''}"
-      style="left: ${lot.x}%; top: ${lot.y}%;"
-      onclick="handleSiteplanLotClick('${lot.id}', '${cluster}')"
-      type="button"
-      title="${lot.name} (${lot.status}) · Klik untuk buka Detail Unit">
-      ${lot.id}
-    </button>
-  `).join('');
+  const matchCount = data.lots.filter(l => isLotMatchingPackage(cluster, l.id, currentSelectedPackageTier)).length;
+  const countBadge = document.getElementById('badgeFilterPkgCount');
+  if (countBadge) countBadge.textContent = matchCount;
+
+  const markersHtml = data.lots.map(lot => {
+    const isMatch = isLotMatchingPackage(cluster, lot.id, currentSelectedPackageTier);
+    const isDimmed = isSiteplanPkgFilterActive && !isMatch;
+    const matchClass = isMatch ? 'is-pkg-match' : (isDimmed ? 'is-pkg-dimmed' : '');
+    const activeClass = lot.id === inspectedLotNumber ? 'is-active' : '';
+    const clusterClass = (cluster === 'osaka' || cluster === 'tokyo') ? 'is-pink-lot' : '';
+
+    return `
+      <button class="siteplan-lot-marker ${clusterClass} ${activeClass} ${matchClass}"
+        style="left: ${lot.x}%; top: ${lot.y}%;"
+        onclick="handleSiteplanLotClick('${lot.id}', '${cluster}')"
+        type="button"
+        data-lot-id="${lot.id}"
+        title="${lot.name} (${lot.status}) · ${lot.area}">
+        ${lot.id}
+      </button>
+    `;
+  }).join('');
 
   if (overlayEl) overlayEl.innerHTML = markersHtml;
   if (pageOverlayEl) pageOverlayEl.innerHTML = markersHtml;
 
-  const pillsHtml = data.lots.map(lot => `
-    <button class="kavling-pill-btn ${lot.id === inspectedLotNumber ? 'is-active' : ''}"
-      id="pill-${lot.id}"
-      data-lot-id="${lot.id}"
-      onclick="handleSiteplanLotClick('${lot.id}', '${cluster}')"
-      type="button"
-      title="Buka Detail Unit ${lot.id}">
-      ${lot.id} · ${lot.area}
-    </button>
-  `).join('');
+  const pillsHtml = data.lots.map(lot => {
+    const isMatch = isLotMatchingPackage(cluster, lot.id, currentSelectedPackageTier);
+    const isDimmed = isSiteplanPkgFilterActive && !isMatch;
+    const matchClass = isMatch ? 'is-pkg-match' : (isDimmed ? 'is-pkg-dimmed' : '');
+    const activeClass = lot.id === inspectedLotNumber ? 'is-active' : '';
+
+    return `
+      <button class="kavling-pill-btn ${activeClass} ${matchClass}"
+        id="pill-${lot.id}"
+        data-lot-id="${lot.id}"
+        onclick="handleSiteplanLotClick('${lot.id}', '${cluster}')"
+        type="button"
+        title="Buka Detail Unit ${lot.id}">
+        ${lot.id} · ${lot.area} ${isMatch ? '★' : ''}
+      </button>
+    `;
+  }).join('');
 
   if (pillsRow) pillsRow.innerHTML = pillsHtml;
   if (pagePillsRow) pagePillsRow.innerHTML = pillsHtml;
@@ -9610,21 +9630,124 @@ function selectBerandaLot(lotId, clusterKey) {
     }
   });
 
-  const lbVal = cluster === 'osaka' ? '110 m²' : (cluster === 'tokyo' ? '80 m²' : '75 m²');
+  const plData = getUnitPricelistData(cluster, lot.id);
+  const lotKey = `${cluster}_${lot.id}`;
+  const cfg = PACKAGE_TIER_CONFIG[currentSelectedPackageTier] || PACKAGE_TIER_CONFIG.gold;
+
+  // Determine LB and Price
+  let activeLb = plData ? plData.lb : (cluster === 'osaka' ? 95 : (cluster === 'tokyo' ? 80 : 75));
+  let cashKerasVal = plData ? plData.ck : 650000000;
+  let ct12Val = plData ? plData.ct12 : 715000000;
+  let ct24Val = plData ? plData.ct24 : 780000000;
+  let kprVal = plData ? plData.kpr : 812500000;
+
+  // If tier is Gold, enforce LB 75 m²
+  if (cfg.tier === 'gold') {
+    activeLb = 75;
+  } else if (cfg.tier === 'platinum') {
+    activeLb = 95;
+  } else if (cfg.tier === 'diamond') {
+    activeLb = (plData && plData.lb >= 110) ? 110 : 110;
+  } else if (cfg.isEco) {
+    // Check if user selected custom LB for this lot
+    if (ecoSelectedLb[lotKey]) {
+      activeLb = ecoSelectedLb[lotKey];
+    } else if (plData && plData.ecoLb && plData.ecoLb.length > 0) {
+      activeLb = plData.ecoLb[0]; // Default to first (hemat) option
+    }
+    // Dynamic price adjustment for eco LB
+    if (plData && plData.ecoLb && plData.ecoLb.length > 1) {
+      const lowerLb = plData.ecoLb[0];
+      const higherLb = plData.ecoLb[1];
+      if (activeLb === lowerLb) {
+        cashKerasVal = Math.round(plData.ck * 0.92);
+      } else {
+        cashKerasVal = plData.ck;
+      }
+      ct12Val = Math.round(cashKerasVal * 1.10);
+      ct24Val = Math.round(cashKerasVal * 1.20);
+      kprVal = Math.round(cashKerasVal * 1.25);
+    }
+  }
+
+  const ltVal = plData ? `${plData.lt} m²` : lot.area;
+
   ['inspLotLb', 'pageInspLotLb'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.textContent = lbVal;
+    if (el) el.textContent = `${activeLb} m²`;
   });
 
   ['inspLotLt', 'pageInspLotLt'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.textContent = lot.area;
+    if (el) el.textContent = ltVal;
   });
 
   ['inspLotType', 'pageInspLotType'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.textContent = lot.type;
+    if (el) el.textContent = `${cluster.toUpperCase()} ${lot.id} · Tipe LB ${activeLb}/${ltVal}`;
   });
+
+  const formattedPrice = formatRupiahJuta(cashKerasVal);
+  ['inspLotPrice', 'pageInspLotPrice'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = formattedPrice;
+  });
+
+  // Update Package Match Badge
+  const isMatch = isLotMatchingPackage(cluster, lot.id, currentSelectedPackageTier);
+  const matchBadgeEl = document.getElementById('pageInspPkgMatchBadge');
+  const matchDescEl = document.getElementById('pageInspPkgMatchDesc');
+  const matchBoxEl = document.getElementById('pageInspPkgMatchBox');
+  if (matchBadgeEl && matchDescEl) {
+    if (cfg.isEco) {
+      matchBadgeEl.className = 'pipm-badge tier-ekonomis';
+      matchBadgeEl.textContent = 'PAKET EKONOMIS';
+      matchDescEl.textContent = `Pilihan fleksibel LB ${plData && plData.ecoLb ? plData.ecoLb.join(' & ') : '60/75'} m²`;
+    } else if (isMatch) {
+      matchBadgeEl.className = `pipm-badge tier-${cfg.tier}`;
+      matchBadgeEl.textContent = `COCOK ${cfg.name.toUpperCase()}`;
+      matchDescEl.textContent = `Lahan ${ltVal} ideal untuk luas bangunan ${cfg.targetLb} m²`;
+    } else {
+      matchBadgeEl.className = 'pipm-badge';
+      matchBadgeEl.textContent = 'OPSI LAHAN LAIN';
+      matchDescEl.textContent = `Bukan standar paket ${cfg.name} (target LT ${cfg.targetLt.join(', ')} m²)`;
+    }
+  }
+
+  // Handle Ekonomis LB Selector Box
+  const ecoBox = document.getElementById('pageInspEcoLbBox');
+  const ecoOptionsRow = document.getElementById('pageInspEcoLbOptions');
+  if (ecoBox && ecoOptionsRow) {
+    if (cfg.isEco && plData && plData.ecoLb && plData.ecoLb.length > 0) {
+      ecoBox.style.display = 'block';
+      ecoOptionsRow.innerHTML = plData.ecoLb.map(lb => {
+        const isSelected = activeLb === lb;
+        const estPrice = lb === plData.ecoLb[0] && plData.ecoLb.length > 1
+          ? formatRupiahJuta(Math.round(plData.ck * 0.92))
+          : formatRupiahJuta(plData.ck);
+        return `
+          <button type="button" class="eco-lb-btn ${isSelected ? 'is-active' : ''}"
+            onclick="setEcoSelectedLb('${lotKey}', ${lb})">
+            <span>Opsi LB</span>
+            <strong>${lb} m²</strong>
+            <small>${estPrice}</small>
+          </button>
+        `;
+      }).join('');
+    } else {
+      ecoBox.style.display = 'none';
+    }
+  }
+
+  // Update Pricelist Breakdown
+  const plCkEl = document.getElementById('pagePlCashKeras');
+  const plCt12El = document.getElementById('pagePlCt12');
+  const plCt24El = document.getElementById('pagePlCt24');
+  const plKprEl = document.getElementById('pagePlKpr');
+  if (plCkEl) plCkEl.textContent = formatRupiahJuta(cashKerasVal);
+  if (plCt12El) plCt12El.textContent = formatRupiahJuta(ct12Val);
+  if (plCt24El) plCt24El.textContent = formatRupiahJuta(ct24Val);
+  if (plKprEl) plKprEl.textContent = formatRupiahJuta(kprVal);
 
   // Update House Visual in Inspector
   const houseImgs = {
@@ -9636,13 +9759,8 @@ function selectBerandaLot(lotId, clusterKey) {
   const houseTagEl = document.getElementById('pageInspHouseTag');
   const houseClusterEl = document.getElementById('pageInspHouseCluster');
   if (houseImgEl) houseImgEl.src = houseImgs[cluster] || houseImgs.nagoya;
-  if (houseTagEl) houseTagEl.textContent = lot.type;
+  if (houseTagEl) houseTagEl.textContent = `Tipe LB ${activeLb} / LT ${ltVal}`;
   if (houseClusterEl) houseClusterEl.textContent = `Klaster ${cluster.toUpperCase()}`;
-
-  ['inspLotPrice', 'pageInspLotPrice'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = lot.price;
-  });
 }
 
 function orderInspectedLot() {
@@ -10883,43 +11001,205 @@ function saveCustomRoomLayout() {
   }
 }
 
+
 /* ==========================================================================
-   PACKAGE TIER SELECTION (GOLD, DIAMOND, PLATINUM) & SITE PLAN FLOW
+   OFFICIAL NOVEMBER 2026 PRICELIST & PACKAGE TIER SPECIFICATIONS
    ========================================================================== */
-let currentSelectedPackageTier = 'diamond';
+const PRICELIST_30_UNITS = [
+  // NAGOYA (14 Units)
+  { id: 'A.02', altId: 'A.2', cluster: 'nagoya', lt: 88, lb: 95, ck: 925000000, ct12: 1017500000, ct24: 1110000000, kpr: 1156250000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.03', altId: 'A.3', cluster: 'nagoya', lt: 88, lb: 95, ck: 910000000, ct12: 1001000000, ct24: 1092000000, kpr: 1137500000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.04', altId: 'A.4', cluster: 'nagoya', lt: 88, lb: 95, ck: 890000000, ct12: 979000000, ct24: 1068000000, kpr: 1112500000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.05', altId: 'A.5', cluster: 'nagoya', lt: 88, lb: 70, ck: 800000000, ct12: 880000000, ct24: 960000000, kpr: 1000000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.06', altId: 'A.6', cluster: 'nagoya', lt: 88, lb: 70, ck: 800000000, ct12: 880000000, ct24: 960000000, kpr: 1000000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.07', altId: 'A.7', cluster: 'nagoya', lt: 88, lb: 95, ck: 890000000, ct12: 979000000, ct24: 1068000000, kpr: 1112500000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.08', altId: 'A.8', cluster: 'nagoya', lt: 88, lb: 95, ck: 920000000, ct12: 1012000000, ct24: 1104000000, kpr: 1150000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.09', altId: 'A.9', cluster: 'nagoya', lt: 88, lb: 95, ck: 935000000, ct12: 1028500000, ct24: 1122000000, kpr: 1168750000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'B.02', altId: 'B.2', cluster: 'nagoya', lt: 63, lb: 75, ck: 650000000, ct12: 715000000, ct24: 780000000, kpr: 812500000, tier: 'gold', ecoLb: [60, 75] },
+  { id: 'B.03', altId: 'B.3', cluster: 'nagoya', lt: 63, lb: 75, ck: 650000000, ct12: 715000000, ct24: 780000000, kpr: 812500000, tier: 'gold', ecoLb: [60, 75] },
+  { id: 'B.04', altId: 'B.4', cluster: 'nagoya', lt: 63, lb: 75, ck: 650000000, ct12: 715000000, ct24: 780000000, kpr: 812500000, tier: 'gold', ecoLb: [60, 75] },
+  { id: 'B.05', altId: 'B.5', cluster: 'nagoya', lt: 99, lb: 80, ck: 925000000, ct12: 1017500000, ct24: 1110000000, kpr: 1156250000, tier: 'diamond', ecoLb: [80, 110] },
+  { id: 'B.06', altId: 'B.6', cluster: 'nagoya', lt: 99, lb: 110, ck: 1045000000, ct12: 1149500000, ct24: 1254000000, kpr: 1306250000, tier: 'diamond', ecoLb: [80, 110] },
+  { id: 'B.07', altId: 'B.7', cluster: 'nagoya', lt: 99, lb: 110, ck: 1095000000, ct12: 1204500000, ct24: 1314000000, kpr: 1368750000, tier: 'diamond', ecoLb: [80, 110] },
+
+  // OSAKA (9 Units)
+  { id: 'A.01', altId: 'A.1', cluster: 'osaka', lt: 90, lb: 95, ck: 960000000, ct12: 1056000000, ct24: 1152000000, kpr: 1200000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.02', altId: 'A.2', cluster: 'osaka', lt: 90, lb: 95, ck: 930000000, ct12: 1023000000, ct24: 1116000000, kpr: 1162500000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.03', altId: 'A.3', cluster: 'osaka', lt: 90, lb: 70, ck: 840000000, ct12: 924000000, ct24: 1008000000, kpr: 1050000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.04', altId: 'A.4', cluster: 'osaka', lt: 90, lb: 95, ck: 930000000, ct12: 1023000000, ct24: 1116000000, kpr: 1162500000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.05', altId: 'A.5', cluster: 'osaka', lt: 90, lb: 95, ck: 960000000, ct12: 1056000000, ct24: 1152000000, kpr: 1200000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.06', altId: 'A.6', cluster: 'osaka', lt: 100, lb: 95, ck: 1025000000, ct12: 1127500000, ct24: 1230000000, kpr: 1281250000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.07', altId: 'A.7', cluster: 'osaka', lt: 100, lb: 70, ck: 905000000, ct12: 995500000, ct24: 1086000000, kpr: 1131250000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.08', altId: 'A.8', cluster: 'osaka', lt: 110, lb: 80, ck: 1005000000, ct12: 1105500000, ct24: 1206000000, kpr: 1256250000, tier: 'diamond', ecoLb: [80, 110] },
+  { id: 'A.09', altId: 'A.9', cluster: 'osaka', lt: 110, lb: 110, ck: 1150000000, ct12: 1265000000, ct24: 1380000000, kpr: 1437500000, tier: 'diamond', ecoLb: [80, 110] },
+
+  // TOKYO (7 Units)
+  { id: 'B.01', altId: 'B.1', cluster: 'tokyo', lt: 90, lb: 95, ck: 960000000, ct12: 1056000000, ct24: 1152000000, kpr: 1200000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'B.02', altId: 'B.2', cluster: 'tokyo', lt: 90, lb: 95, ck: 940000000, ct12: 1034000000, ct24: 1128000000, kpr: 1175000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'B.03', altId: 'B.3', cluster: 'tokyo', lt: 93, lb: 60, ck: 775000000, ct12: 852500000, ct24: 930000000, kpr: 968750000, tier: 'ekonomis', ecoLb: [60, 75] },
+  { id: 'B.04', altId: 'B.4', cluster: 'tokyo', lt: 90, lb: 95, ck: 960000000, ct12: 1056000000, ct24: 1152000000, kpr: 1200000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'B.05', altId: 'B.5', cluster: 'tokyo', lt: 90, lb: 95, ck: 940000000, ct12: 1034000000, ct24: 1128000000, kpr: 1175000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'B.06', altId: 'B.6', cluster: 'tokyo', lt: 90, lb: 70, ck: 850000000, ct12: 935000000, ct24: 1020000000, kpr: 1062500000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'B.07', altId: 'B.7', cluster: 'tokyo', lt: 125, lb: 95, ck: 1090000000, ct12: 1199000000, ct24: 1308000000, kpr: 1362500000, tier: 'platinum', ecoLb: [70, 95] }
+];
+
+const PACKAGE_TIER_CONFIG = {
+  gold: {
+    tier: 'gold',
+    name: 'Paket Gold',
+    targetLb: 75,
+    targetLt: [63],
+    priceSummary: 'Rp 650 Juta',
+    desc: 'LB 75 m² · Khusus Lahan LT 63 m²',
+    filterTitle: 'Lahan Khusus Paket Gold (LT 63 m²)',
+    defaultCluster: 'nagoya',
+    defaultLot: 'B.02'
+  },
+  platinum: {
+    tier: 'platinum',
+    name: 'Paket Platinum',
+    targetLb: 95,
+    targetLt: [88, 90, 100, 125],
+    priceSummary: 'Rp 890 Jt – Rp 1,09 Milyar',
+    desc: 'LB 95 m² · Lahan LT 88, 90, 100, 125 m²',
+    filterTitle: 'Lahan Sesuai Paket Platinum (LT 88, 90, 100, 125 m²)',
+    defaultCluster: 'nagoya',
+    defaultLot: 'A.02'
+  },
+  diamond: {
+    tier: 'diamond',
+    name: 'Paket Diamond',
+    targetLb: 110,
+    targetLt: [99, 110],
+    priceSummary: 'Rp 1,045 M – Rp 1,15 Milyar',
+    desc: 'LB 110 m² · Lahan LT 99 & 110 m²',
+    filterTitle: 'Lahan Sesuai Paket Diamond (LT 99 & 110 m²)',
+    defaultCluster: 'nagoya',
+    defaultLot: 'B.06'
+  },
+  ekonomis: {
+    tier: 'ekonomis',
+    name: 'Paket Ekonomis',
+    isEco: true,
+    priceSummary: 'Mulai Rp 650 Juta',
+    desc: 'Fleksibel: Opsi LB Hemat vs Maksimal per Ukuran Lahan',
+    filterTitle: 'Semua Lahan (Pilihan Luas Bangunan Fleksibel)',
+    ecoMatrix: {
+      63: [60, 75],
+      88: [70, 95],
+      90: [70, 95],
+      93: [60, 75],
+      99: [80, 110],
+      100: [70, 95],
+      110: [80, 110],
+      125: [70, 95]
+    },
+    defaultCluster: 'nagoya',
+    defaultLot: 'A.05'
+  }
+};
+
+let currentSelectedPackageTier = 'gold';
+let isSiteplanPkgFilterActive = true;
+let ecoSelectedLb = {};
+
+function normalizeLotId(rawId) {
+  if (!rawId) return '';
+  const trimmed = rawId.trim().toUpperCase();
+  // If e.g. "A.1" normalize to "A.01" or match both
+  const match = trimmed.match(/^([A-Z])\.?0?(\d+)$/);
+  if (match) {
+    return `${match[1]}.${match[2].padStart(2, '0')}`;
+  }
+  return trimmed;
+}
+
+function getUnitPricelistData(cluster, lotId) {
+  const normId = normalizeLotId(lotId);
+  const clusterLower = (cluster || 'nagoya').toLowerCase();
+  return PRICELIST_30_UNITS.find(u =>
+    u.cluster === clusterLower && (normalizeLotId(u.id) === normId || normalizeLotId(u.altId) === normId)
+  ) || null;
+}
+
+function isLotMatchingPackage(cluster, lotId, packageTier) {
+  const tier = packageTier || currentSelectedPackageTier || 'gold';
+  const cfg = PACKAGE_TIER_CONFIG[tier];
+  if (!cfg) return true;
+  if (cfg.isEco) return true; // Ekonomis applies to all lots
+
+  const unitData = getUnitPricelistData(cluster, lotId);
+  if (!unitData) {
+    // Fallback: check area string in SITEPLAN_DATA
+    const sData = SITEPLAN_DATA[cluster];
+    if (sData) {
+      const lot = sData.lots.find(l => l.id === lotId || normalizeLotId(l.id) === normalizeLotId(lotId));
+      if (lot) {
+        const ltMatch = (lot.area || '').match(/(\d+)/);
+        const lt = ltMatch ? parseInt(ltMatch[1], 10) : 0;
+        return cfg.targetLt.includes(lt);
+      }
+    }
+    return false;
+  }
+  return cfg.targetLt.includes(unitData.lt);
+}
+
+function countMatchingLotsInCluster(cluster, packageTier) {
+  const sData = SITEPLAN_DATA[cluster];
+  if (!sData || !sData.lots) return 0;
+  return sData.lots.filter(l => isLotMatchingPackage(cluster, l.id, packageTier)).length;
+}
+
+function countTotalMatchingLots(packageTier) {
+  let total = 0;
+  ['nagoya', 'osaka', 'tokyo'].forEach(c => {
+    total += countMatchingLotsInCluster(c, packageTier);
+  });
+  return total;
+}
+
+function formatRupiahJuta(val) {
+  if (!val) return 'Rp 650 Juta';
+  if (val >= 1000000000) {
+    const m = (val / 1000000000).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 3 });
+    return `Rp ${m} Milyar`;
+  }
+  const jt = (val / 1000000).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+  return `Rp ${jt} Juta`;
+}
 
 function selectPackageTier(tier) {
-  currentSelectedPackageTier = tier;
+  currentSelectedPackageTier = tier || 'gold';
+  isSiteplanPkgFilterActive = true;
+
+  const cfg = PACKAGE_TIER_CONFIG[tier] || PACKAGE_TIER_CONFIG.gold;
 
   // 1. Switch to Site Plan Tab
   switchLandingTab('SitePlan');
 
-  // 2. Select matching cluster in Site Plan
-  // Gold -> Nagoya (LB 60–75)
-  // Diamond -> Tokyo (LB 80)
-  // Platinum -> Osaka (LB 110)
-  const tierClusterMap = {
-    gold: 'nagoya',
-    diamond: 'tokyo',
-    platinum: 'osaka'
-  };
-  const targetCluster = tierClusterMap[tier] || 'nagoya';
+  // 2. Select initial target cluster for this package
+  const targetCluster = cfg.defaultCluster || 'nagoya';
 
   setTimeout(() => {
     switchBerandaLotCluster(targetCluster);
     updateSiteplanPackageBanner(tier);
+    renderBerandaMasterplanSiteplan(targetCluster);
 
-    // Smooth scroll to siteplan map
+    // Auto-inspect the default lot of that package
+    if (cfg.defaultLot) {
+      selectBerandaLot(cfg.defaultLot, targetCluster);
+    }
+
     const mapEl = document.getElementById('pageMasterPlan') || document.getElementById('secMasterPlan');
     if (mapEl) {
       mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }, 140);
+  }, 160);
 
   const toast = document.getElementById('appToast');
   if (toast) {
-    const tierName = tier.charAt(0).toUpperCase() + tier.slice(1);
-    toast.textContent = `Paket ${tierName} dipilih! Menampilkan kapling tersedia di Site Plan.`;
+    toast.textContent = `${cfg.name} dipilih! Menampilkan kavling sesuai di Site Plan.`;
     toast.classList.add('is-show');
     setTimeout(() => toast.classList.remove('is-show'), 2600);
   }
@@ -10928,17 +11208,46 @@ function selectPackageTier(tier) {
 function updateSiteplanPackageBanner(tier) {
   const banner = document.getElementById('siteplanActivePkgBanner');
   const titleEl = document.getElementById('sapbTitle');
-  if (!banner || !titleEl) return;
+  const badgeEl = document.getElementById('sapbTierBadge');
+  const summaryEl = document.getElementById('sapbFitSummary');
+  const filterTitleEl = document.getElementById('txtSiteplanPkgFilterTitle');
+  const badgeFilterCountEl = document.getElementById('badgeFilterPkgCount');
+  const btnOnly = document.getElementById('btnFilterPkgOnly');
+  const btnAll = document.getElementById('btnFilterPkgAll');
 
-  const tierData = {
-    gold: { title: 'Paket Gold · LB 60 m² (Rp 535 – 650 Juta)', cluster: 'Nagoya' },
-    diamond: { title: 'Paket Diamond · LB 80 m² (Rp 679 – 795 Juta)', cluster: 'Tokyo / Nagoya A' },
-    platinum: { title: 'Paket Platinum · LB 110 m² (Rp 895 Jt – 1,2 M)', cluster: 'Osaka' }
-  };
+  const cfg = PACKAGE_TIER_CONFIG[tier] || PACKAGE_TIER_CONFIG.gold;
+  if (!banner) return;
 
-  const data = tierData[tier] || tierData.diamond;
-  titleEl.textContent = data.title;
+  if (titleEl) titleEl.textContent = `${cfg.name} (${cfg.priceSummary})`;
+  if (badgeEl) badgeEl.textContent = `PAKET ${cfg.tier.toUpperCase()}`;
+  if (summaryEl) summaryEl.textContent = cfg.desc;
+  if (filterTitleEl) filterTitleEl.textContent = cfg.filterTitle;
+
+  const cluster = currentBerandaLotCluster || 'nagoya';
+  const matchCount = countMatchingLotsInCluster(cluster, tier);
+  if (badgeFilterCountEl) badgeFilterCountEl.textContent = matchCount;
+
+  if (btnOnly) btnOnly.classList.toggle('is-active', isSiteplanPkgFilterActive);
+  if (btnAll) btnAll.classList.toggle('is-active', !isSiteplanPkgFilterActive);
+
   banner.style.display = 'flex';
+}
+
+function toggleSiteplanPkgFilter(pkgOnly) {
+  isSiteplanPkgFilterActive = !!pkgOnly;
+  const btnOnly = document.getElementById('btnFilterPkgOnly');
+  const btnAll = document.getElementById('btnFilterPkgAll');
+  if (btnOnly) btnOnly.classList.toggle('is-active', isSiteplanPkgFilterActive);
+  if (btnAll) btnAll.classList.toggle('is-active', !isSiteplanPkgFilterActive);
+
+  const cluster = currentBerandaLotCluster || 'nagoya';
+  renderBerandaMasterplanSiteplan(cluster);
+}
+
+function setEcoSelectedLb(lotKey, lbVal) {
+  ecoSelectedLb[lotKey] = lbVal;
+  const cluster = currentBerandaLotCluster || 'nagoya';
+  selectBerandaLot(inspectedLotNumber, cluster);
 }
 
 function returnToPackageSelection() {
