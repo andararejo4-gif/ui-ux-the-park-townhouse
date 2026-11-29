@@ -6930,3 +6930,42 @@ ode -c app.js.
     - A.01 price: 0 (Terjual).
     - Surat Cinta price cards: 14 cards (Nagoya), 9 cards (Osaka), 7 cards (Tokyo).
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-29] Progress #152: Denahku.com Architectural Customizer Styling, Strict Non-Overlapping Collision System, and Property Assets
+- **Context & Objective**:
+  - Model interactive customizer after [denahku.com](https://denahku.com/) per user screenshot (`media_1795961815895_b42d22bf.jpg`):
+    - Architectural floor plan aesthetic: thick perimeter wall borders (`#1a1a1a`), clean room compartments with distinct architectural functional colors (terakota teras, olive carport, soft wood/beige bedrooms, cyan ceramic bathrooms, warm living/dining, lush green gardens).
+    - Side dimension adjustment: allow resizing every side of the room (Utara, Selatan, Barat, Timur) via both canvas handles and directional steppers.
+    - Strict non-overlapping enforcement: rooms cannot overlap (`checkRoomsCollision` with AABB intersection blocking and revert on overlap).
+    - Expandable property & furniture asset placement with visual icon chips and badges.
+- **Key Changes Implemented**:
+  - **Denahku Architectural Floorplan Styling (`styles.css`)**:
+    - Outer canvas perimeter styled as authentic structural walls: `border: 4px solid #1a1a1a`, background `#faf8f5` with architectural millimeter grid lines.
+    - External boundary metric tags: pill tags centered on top wall (`LEBAR: X.X METER`) and left wall (`PANJANG: X.X METER`).
+    - Interior room compartments styled with architectural black outlines (`border: 2px solid #262626`) and authentic denahku color schemes:
+      - Bedroom / Kamar: warm parquet beige `#ecdcc9`.
+      - Living / Ruang Tamu: warm off-white `#faf5ee`.
+      - Kitchen / Dapur: ceramic cream `#f7f1e5`.
+      - Bathroom / Toilet: soft ceramic cyan `#d8edf2`.
+      - Carport / Garasi: grass-block olive `#d6d39e`.
+      - Garden / Taman: lush grass green `#79a66d` with crisp white text.
+      - Terrace / Teras: terracotta peach `#e8a288`.
+    - 4-edge metric dimension callouts rendered on the inside of every room edge (`.cri-edge-dim.dim-top`, `dim-bottom`, `dim-left`, `dim-right`).
+  - **Strict Non-Overlapping Collision & Side Sizing (`app.js`)**:
+    - `checkRoomsCollision()` verifies AABB bounding box intersections across all rooms.
+    - Sizing and drag handlers strictly block movement or resizing if an intersection occurs, highlighting in red alert (`.is-collision`) and reverting to original position if dropped into an overlap.
+    - `stepRoomSideDimension()` prevents adjusting sides into neighboring rooms or past lot perimeter walls with informative toast feedback.
+  - **Property & Asset Placement (`app.js`)**:
+    - Mapped room types dynamically in `renderPlacedRoomsHtml()`.
+    - Placed furniture properties rendered as clean architectural chips directly inside the room cells (`.cri-properties-row` and `.cri-prop-chip`).
+- **Verification**:
+  - Node syntax check: `node -c app.js` (PASS).
+  - CSS brace audit: 3,306 open / 3,306 close (PASS).
+  - Chrome DevTools evaluation:
+    - Canvas border: `4px solid rgb(26, 26, 26)` (perimeter wall confirmed).
+    - Room color codes and 4-edge dimension callouts rendered (`dim-top`, `dim-bottom`, `dim-left`, `dim-right`).
+    - Total overlaps across rooms: `0` (zero collision/overlap confirmed).
+    - Property addition and chip rendering verified.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

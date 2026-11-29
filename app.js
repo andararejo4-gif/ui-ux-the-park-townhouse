@@ -11131,15 +11131,32 @@ function renderPlacedRoomsHtml() {
     const area = (room.w * room.l).toFixed(1);
     const props = room.properties || [];
 
+    // Map room name or type to Denahku styling type
+    let roomType = room.type || 'living';
+    const n = (room.name || '').toLowerCase();
+    if (n.includes('tidur') || n.includes('kamar')) roomType = 'master_bed';
+    else if (n.includes('tamu') || n.includes('keluarga')) roomType = 'living';
+    else if (n.includes('dapur') || n.includes('makan') || n.includes('dining')) roomType = 'kitchen';
+    else if (n.includes('toilet') || n.includes('mandi') || n.includes('wc')) roomType = 'bathroom';
+    else if (n.includes('carport') || n.includes('garasi')) roomType = 'carport';
+    else if (n.includes('taman') || n.includes('halaman') || n.includes('belakang')) roomType = 'garden';
+    else if (n.includes('teras') || n.includes('balkon')) roomType = 'terrace';
+
     return `
       <div class="canvas-room-item ${isSelected ? 'is-selected' : ''}" 
            id="canvasRoom_${room.id}"
            data-room-id="${room.id}"
+           data-room-type="${roomType}"
            style="left: ${room.x}px; top: ${room.y}px; width: ${pixelW}px; height: ${pixelH}px;"
            onclick="selectCustomRoom('${room.id}', event)">
+        <!-- 4-Edge Architectural Metric Labels (denahku.com style) -->
+        <span class="cri-edge-dim dim-top">${room.w.toFixed(1)}</span>
+        <span class="cri-edge-dim dim-bottom">${room.w.toFixed(1)}</span>
+        <span class="cri-edge-dim dim-left">${room.l.toFixed(1)}</span>
+        <span class="cri-edge-dim dim-right">${room.l.toFixed(1)}</span>
+
         <div class="cri-header">
           <span class="cri-title" title="${room.name}">${room.name}</span>
-          <span class="cri-dim-badge">${room.w.toFixed(1)} × ${room.l.toFixed(1)}m</span>
         </div>
         
         <!-- Placed Room Furniture / Properties Row -->
@@ -11148,16 +11165,13 @@ function renderPlacedRoomsHtml() {
           ${props.map(p => `<span class="cri-prop-chip" title="${p.name}">${p.icon}</span>`).join('')}
         </div>` : ''}
 
-        ${(pixelH >= 80 && pixelW >= 95) ? `
-        <div class="cri-img-box">
-          <img src="assets/rooms/${room.image || 'master-bedroom.svg'}" alt="${room.name}" class="cri-room-visual-img" draggable="false" />
-        </div>` : ''}
         <div class="cri-footer">
           <span class="cri-area-tag">${area} m²</span>
           <button type="button" class="cri-del-btn" onclick="deleteCustomRoom('${room.id}', event)" title="Hapus Ruangan">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
+
         <!-- Interactive Resize Handles for Direct Canvas Adjustment (8 Directions) -->
         <div class="cri-resize-handle handle-n" data-action="resize-n" title="Ubah sisi atas (Utara)"></div>
         <div class="cri-resize-handle handle-s" data-action="resize-s" title="Ubah sisi bawah (Selatan)"></div>

@@ -27064,6 +27064,244 @@ body,
   justify-content: center !important;
 }
 
+/* ==========================================================================
+   DENAHKU.COM ARCHITECTURAL FLOORPLAN STYLING (MATCHING SCREENSHOT)
+   ========================================================================== */
+
+/* Outer lot perimeter wall (8-10px thick black/dark charcoal line) */
+.custom-land-canvas {
+  position: relative !important;
+  background-color: #faf8f5 !important;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px) !important;
+  background-size: 25px 25px !important;
+  border: 4px solid #1a1a1a !important;
+  border-radius: 4px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08), inset 0 0 0 1px #000000 !important;
+  box-sizing: content-box !important;
+}
+
+/* Denahku Dimension Callout Labels Outside Walls */
+.canvas-dimension-tag.top {
+  top: -24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  color: #1f2937 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1) !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+}
+
+.canvas-dimension-tag.left {
+  left: -48px !important;
+  top: 50% !important;
+  transform: translateY(-50%) rotate(-90deg) !important;
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  color: #1f2937 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1) !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+}
+
+/* Denahku Architectural Room Cells */
+.canvas-room-item {
+  border: 2px solid #262626 !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  background-color: #f5eedc;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 4px !important;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease !important;
+  position: absolute !important;
+  box-sizing: border-box !important;
+}
+
+/* Authentic Denahku Room Color Codes */
+.canvas-room-item[data-room-type="living"],
+.canvas-room-item:has(.cri-title:empty) {
+  background-color: #faf5ee !important;
+}
+.canvas-room-item[data-room-type="master_bed"],
+.canvas-room-item[data-room-type="kid_bed"] {
+  background-color: #ecdcc9 !important; /* warm wood/beige parquet */
+}
+.canvas-room-item[data-room-type="kitchen"] {
+  background-color: #f7f1e5 !important; /* ceramic warm cream */
+}
+.canvas-room-item[data-room-type="bathroom"] {
+  background-color: #d8edf2 !important; /* soft ceramic cyan */
+}
+.canvas-room-item[data-room-type="carport"] {
+  background-color: #d6d39e !important; /* olive pavement grass block */
+}
+.canvas-room-item[data-room-type="garden"] {
+  background-color: #79a66d !important; /* lush green grass */
+  color: #ffffff !important;
+}
+.canvas-room-item[data-room-type="garden"] .cri-title {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+.canvas-room-item[data-room-type="garden"] .cri-edge-dim {
+  color: #f0fdf4 !important;
+}
+.canvas-room-item[data-room-type="terrace"] {
+  background-color: #e8a288 !important; /* terracotta peach tiles */
+}
+
+/* Selected Room State */
+.canvas-room-item.is-selected {
+  border: 2.5px solid #dfb96d !important;
+  box-shadow: 0 0 0 2px #dfb96d, 0 6px 16px rgba(0, 0, 0, 0.25) !important;
+  z-index: 40 !important;
+}
+
+/* Collision Warning Alert State (Strictly Disallows Overlap) */
+.canvas-room-item.is-collision {
+  border: 2.5px solid #ef4444 !important;
+  background-color: #fee2e2 !important;
+  box-shadow: 0 0 0 2.5px #ef4444, 0 8px 20px rgba(239, 68, 68, 0.4) !important;
+  z-index: 60 !important;
+}
+
+/* Room Content Arrangement */
+.cri-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin: auto 0 !important;
+  pointer-events: none !important;
+}
+
+.canvas-room-item .cri-title {
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  color: #1f2937 !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+
+.canvas-room-item .cri-dim-badge {
+  display: none !important;
+}
+
+.canvas-room-item .cri-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin-top: 2px !important;
+}
+
+.canvas-room-item .cri-area-tag {
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  color: #4b5563 !important;
+  background: rgba(255, 255, 255, 0.65) !important;
+  padding: 1px 5px !important;
+  border-radius: 3px !important;
+  line-height: 1.1 !important;
+}
+
+/* Denahku Dimension Callouts on 4 Edges */
+.cri-edge-dim {
+  position: absolute !important;
+  font-size: 8px !important;
+  font-weight: 700 !important;
+  color: #4b5563 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  line-height: 1 !important;
+}
+.cri-edge-dim.dim-top {
+  top: 3px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+.cri-edge-dim.dim-bottom {
+  bottom: 3px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+.cri-edge-dim.dim-left {
+  left: 3px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+.cri-edge-dim.dim-right {
+  right: 3px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Furniture Props Inside Room */
+.cri-properties-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  margin: 2px 0 !important;
+  max-height: 38px !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+.cri-prop-chip {
+  font-size: 13px !important;
+  line-height: 1 !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  border-radius: 4px !important;
+  padding: 2px 3px !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06) !important;
+}
+
+/* Denahku Clean Delete Button */
+.cri-del-btn {
+  position: absolute !important;
+  top: -8px !important;
+  right: -8px !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+  cursor: pointer !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 55 !important;
+  padding: 0 !important;
+}
+
+/* Road / Front Face Indicator */
+.canvas-road-indicator {
+  display: none !important;
+}
+
 /* Site Plan Preview Card Clearance */
 .siteplan-unit-preview-card {
   bottom: 24px !important;
