@@ -3022,16 +3022,13 @@
             <div class="unit-detail-page-container" id="unitDetailView" style="display: none;">
               <!-- Sticky Navbar Header -->
               <div class="unit-detail-floating-header unit-detail-navbar-clean">
-                <button type="button" class="btn-detail-nav-back" onclick="closeUnitDetail()" title="Kembali ke Katalog Unit" aria-label="Kembali ke Katalog Unit">
+                <button type="button" class="btn-detail-nav-back btn-back-icon-only" onclick="closeUnitDetail()" title="Kembali ke Katalog Unit" aria-label="Kembali ke Katalog Unit">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
                     <path d="M19 12H5M12 19l-7-7 7-7"/>
                   </svg>
-                  <span>Katalog</span>
                 </button>
                 <h2 class="unit-detail-header-title" id="detailNavClusterTitle">Nagoya B.02</h2>
-                <div class="unit-detail-header-actions">
-                  <span class="unit-detail-status-pill status-avail" id="detailHeroStatus">Tersedia</span>
-                </div>
+                <div class="unit-detail-header-actions" style="width: 44px; flex-shrink: 0;"></div>
               </div>
 
               <!-- Top Hero Stage -->
@@ -3041,6 +3038,7 @@
                   title="Klik untuk lihat foto ukuran penuh">
                   <img src="assets/drive/house.jpeg" alt="Detail Unit" class="unit-detail-hero-img" id="detailHeroImg">
                   <div class="unit-detail-hero-scrim"></div>
+                  <span class="unit-detail-status-pill status-avail" id="detailHeroStatus">Tersedia</span>
                 </div>
 
                 <!-- Floating Vertical Thumbnails on Left (Matching Reference Image) -->
@@ -4694,15 +4692,7 @@
             <div class="fasilitas-subpage" id="fasilitasDetail_clubhouse" style="display: flex !important;">
               <!-- Navigation Header -->
               <div class="fasilitas-subpage-header">
-                <button type="button" class="btn-detail-nav-back" onclick="switchLandingTab('Beranda')"
-                  title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path d="M19 12H5M12 19l-7-7 7-7" />
-                  </svg>
-                  <span>Beranda</span>
-                </button>
-                <h2 class="fasilitas-nav-title">Clubhouse</h2>
-                <div class="mitra-nav-spacer" style="width: 60px;"></div>
+                <h2 class="fasilitas-nav-title">Fasilitas</h2>
               </div>
 
               <!-- Segmented Slide Bar (Detached Below Navbar) -->
@@ -4914,15 +4904,7 @@
                     <div class="fasilitas-subpage" id="fasilitasDetail_superapp" style="display: none;">
                       <!-- Navigation Header -->
                       <div class="fasilitas-subpage-header">
-                        <button type="button" class="btn-detail-nav-back" onclick="switchLandingTab('Beranda')"
-                          title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
-                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-                            <path d="M19 12H5M12 19l-7-7 7-7" />
-                          </svg>
-                          <span>Beranda</span>
-                        </button>
-                        <h2 class="fasilitas-nav-title">Super App</h2>
-                        <div class="mitra-nav-spacer" style="width: 60px;"></div>
+                        <h2 class="fasilitas-nav-title">Fasilitas</h2>
                       </div>
 
                       <!-- Segmented Slide Bar (Detached Below Navbar) -->
@@ -5199,15 +5181,7 @@
                     <div class="fasilitas-subpage" id="fasilitasDetail_hospitality" style="display: none;">
                       <!-- Navigation Header -->
                       <div class="fasilitas-subpage-header">
-                        <button type="button" class="btn-detail-nav-back" onclick="switchLandingTab('Beranda')"
-                          title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
-                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-                            <path d="M19 12H5M12 19l-7-7 7-7" />
-                          </svg>
-                          <span>Beranda</span>
-                        </button>
-                        <h2 class="fasilitas-nav-title">Hospitality</h2>
-                        <div class="mitra-nav-spacer" style="width: 60px;"></div>
+                        <h2 class="fasilitas-nav-title">Fasilitas</h2>
                       </div>
 
                       <!-- Segmented Slide Bar (Detached Below Navbar) -->
@@ -5519,21 +5493,14 @@
               <div id="mitraHubView" class="mitra-hub-view" style="display: block;">
                 <!-- Sticky Subpage Navbar Header -->
                 <div class="fasilitas-subpage-header mitra-subpage-header">
-                  <button type="button" class="btn-detail-nav-back" onclick="switchLandingTab('Beranda')"
+                  <button type="button" class="btn-detail-nav-back btn-back-icon-only" onclick="switchLandingTab('Beranda')"
                     title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
                       <path d="M19 12H5M12 19l-7-7 7-7" />
                     </svg>
-                    <span>Beranda</span>
                   </button>
-                  <h2 class="fasilitas-nav-title">Kemitraan Resmi</h2>
-                  <button type="button" class="btn-mitra-login" onclick="openDeveloperSalesOS('login')"
-                    id="btnMitraHeaderLogin" title="Masuk ke Developer Sales OS">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" style="margin-right: 4px;">
-                      <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>
-                    </svg>
-                    <span>Masuk Portal</span>
-                  </button>
+                  <h2 class="fasilitas-nav-title">Mitra</h2>
+                  <div style="width: 44px; flex-shrink: 0;"></div>
                 </div>
 
                 <!-- Hero Showcase Card -->

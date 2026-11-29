@@ -6839,3 +6839,42 @@ ode -c app.js.
     - Property addition: verified adding Tabebuya, Sofa, Kasur, and property chips rendering inside room items and inspector.
     - Viewport containment: `docOverflow: false` (0 horizontal overflow).
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-29] Progress #150: Fasilitas & Mitra Navbar Polish, Unit Detail Hero Image Fix, Status Overlay, and Japandi High-Contrast Denah LB Redesign
+- **Context & Objective**:
+  - Update navbar headers per user request:
+    - Fasilitas page & subpages: Set title to "Fasilitas", remove "Beranda" button.
+    - Mitra page: Set title to "Mitra", remove "Beranda" text and "Masuk Portal" button, replace back button with circular icon-only `←` button (`.btn-back-icon-only`).
+    - Unit Detail page: Remove "Katalog" text from back button (make circular icon-only `←`), move "Tersedia" status badge out of navbar into image frame overlaying photo.
+  - Fix missing unit photo in Unit Detail view (`heroStageHeight: 0px` flex collapse and scroll position reset).
+  - Redesign `.denah-lb-section` selector from muddy dark gray into a crisp, high-contrast Japandi card with 100% readable typography for active, available, and disabled building sizes.
+- **Key Changes Implemented**:
+  - **Navbar Adjustments (`index.html`)**:
+    - Fasilitas headers (`fasilitasDetail_clubhouse`, `fasilitasDetail_superapp`, `fasilitasDetail_hospitality`): updated to `<h2 class="fasilitas-nav-title">Fasilitas</h2>` without back button.
+    - Mitra header (`mitraHubView`): updated to circular icon-only back button (`btn-back-icon-only`), title "Mitra", removed `#btnMitraHeaderLogin` and balanced with 44px spacer.
+    - Unit Detail header (`unitDetailView`): updated back button to icon-only `btn-back-icon-only`, removed "Katalog" span, moved `#detailHeroStatus` inside `.unit-detail-media-wrap` as photo overlay.
+  - **Hero Stage & Layout Reliability (`styles.css`)**:
+    - Added `flex-shrink: 0 !important; min-height: 340px !important; height: clamp(340px, 46vh, 420px) !important;` to `.unit-detail-hero-stage` preventing flexbox height collapse to 0px.
+    - Positioned `.unit-detail-hero-stage .unit-detail-status-pill` absolute overlay at top-right (`top: 68px; right: 14px; z-index: 25;`).
+    - Styled `.btn-detail-nav-back.btn-back-icon-only` with circular dimensions (`44 x 44 px`).
+  - **Japandi High-Contrast Redesign of `.denah-lb-section` (`styles.css`)**:
+    - Replaced translucent muddy green with clean solid card: `#ffffff` background, `1.5px solid rgba(17, 51, 42, 0.12)` border, `0 4px 16px rgba(17, 51, 42, 0.06)` shadow.
+    - `.denah-lb-eyebrow`: dark green `#11332a` with uppercase tracking.
+    - `.denah-lb-fit-hint`: mint green badge (`background: #f0fdf4; color: #166534; border: 1px solid rgba(22, 101, 52, 0.2)`).
+    - `.denah-lb-btn`: light card `#f8faf9` with dark text `#11332a`.
+    - `.denah-lb-btn.is-active`: forest green `#11332a` with gold border `#dfb96d` and white text.
+    - `.denah-lb-btn.is-disabled`: crisp light gray `#f1f5f3` with dashed border `#cbd5e1`, slate `#475569` bold text, and `#64748b` label (100% WCAG contrast and fully legible).
+  - **Scroll Handover & Reset (`app.js`)**:
+    - In `openUnitDetail()`, added `detail.scrollTop = 0` to ensure user always arrives at the hero photo at the top of the sheet.
+- **Verification**:
+  - `node -c app.js`: PASS (0 errors).
+  - CSS brace check: 3,277 open / 3,277 close: PASS.
+  - Chrome DevTools evaluation:
+    - Fasilitas headers title = `"Fasilitas"`, `hasBack = false`.
+    - Mitra title = `"Mitra"`, back button = `btn-back-icon-only`, text = `"none (icon only)"`, login button removed (`loginBtnExists = false`).
+    - Unit Detail back button = `"none (icon only)"`, status in navbar = `false`, status in stage overlay = `true`.
+    - Hero stage height = `340px`, image display = `block`, height = `340px`, src verified.
+    - Denah LB section: `bg = rgb(255, 255, 255)`, disabled button text strong color = `rgb(71, 85, 105)` (slate-700), small color = `rgb(100, 116, 139)` (slate-500) (high contrast).
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

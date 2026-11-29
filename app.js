@@ -4256,7 +4256,10 @@ function openUnitDetail(clusterKey, unitId) {
   if (unitNavHeader) unitNavHeader.style.setProperty('display', 'none', 'important');
   if (bottomBar) bottomBar.style.setProperty('display', 'none', 'important');
   if (returnWidget) returnWidget.style.setProperty('display', 'none', 'important');
-  if (detail) detail.style.setProperty('display', 'flex', 'important');
+  if (detail) {
+    detail.style.setProperty('display', 'flex', 'important');
+    detail.scrollTop = 0;
+  }
 
   // Populate Details
   const clusterNames = { nagoya: 'Klaster Nagoya', tokyo: 'Klaster Tokyo', osaka: 'Klaster Osaka' };
