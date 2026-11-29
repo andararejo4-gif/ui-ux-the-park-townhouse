@@ -6718,3 +6718,41 @@ ode -c app.js.
     - Interactive inspection: clicking B.1 $\rightarrow$ LT $90\text{ m}^2$, B.3 $\rightarrow$ LT $93\text{ m}^2$, B.7 $\rightarrow$ LT $125\text{ m}^2$.
     - Viewport containment: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-29] Progress #147: Osaka Cluster Masterplan Overhaul with Clean 3D Rendering & Accurate LT Dimensions
+- **Context & Objective**:
+  - Address user prompt: "ubahlah site plannya osaka menjadi seperti di gambar ini dan, dan ukuranya menjadi seperti di gambar, gunakan site plannya yang tidak ada tulisannya, tetapi untuk site plannya nanti ukuran lahannya seperti yang ada di gambar, dan tombol untuk memencet lahannya juga di sesuaikan dengan gambar ke 2, jadi yang digunakan di site plan gambar ke 1".
+  - Integrate clean high-resolution 3D site plan rendering without baked-in text (`media_1795957135165_0f01ba71.jpg`) into `assets/drive/siteplan-osaka.jpg` and `assets/drive/siteplan_osaka_clean.webp`.
+  - Update all Osaka lot sizes (Luas Tanah / LT) and positions matching reference layout (`media_1795957141979_0e198804.jpg`).
+- **Key Changes Implemented**:
+  - **Asset Integration (`assets/drive/siteplan-osaka.jpg`, `assets/drive/siteplan_osaka_clean.webp`)**:
+    - Replaced old landscape asset with the clean vertical bird's-eye 3D render ($686 \times 1024\text{ px}$).
+    - Added cache-buster `?v=20261129_osaka` to `SITEPLAN_DATA.osaka.img` to ensure immediate fresh load.
+  - **Accurate Lot Coordinates & Data Mapping (`app.js`)**:
+    - Recalculated exact percentage hotspot positions $(x\%, y\%)$ centered on each roof:
+      - **A.1**: x: 27.7%, y: 69.3% · LT 90 m² (Pink roof, Hook Gate near entrance, `isPink: true`)
+      - **A.2**: x: 29.9%, y: 55.2% · LT 90 m² (Pink roof, west row, `isPink: true`)
+      - **A.3**: x: 31.3%, y: 41.5% · LT 90 m² (Pink roof, west row, `isPink: true`)
+      - **A.4**: x: 32.8%, y: 27.8% · LT 90 m² (Pink roof, west row, `isPink: true`)
+      - **A.5**: x: 33.9%, y: 14.2% · LT 90 m² (Pink roof, north cul-de-sac, `isPink: true`)
+      - **A.6**: x: 65.6%, y: 14.6% · LT 100 m² (Beige roof, east north)
+      - **A.7**: x: 63.8%, y: 29.1% · LT 100 m² (Beige roof, east row)
+      - **A.8**: x: 62.0%, y: 43.9% · LT 110 m² (Beige roof, east row)
+      - **A.9**: x: 59.4%, y: 60.8% · LT 110 m² (Beige roof, south near security post)
+    - Synchronized `ALL_UNITS_DATA`, `SHOWCASE_CLUSTER_DATA.osaka.units`, and `pinCoordinates` with the updated LT values (90, 90, 90, 90, 90, 100, 100, 110, 110 m²).
+  - **Marker Label Styling & Dual-Line Layout (`app.js`, `styles.css`)**:
+    - Rendered lot markers with two clear tiers: `<span class="marker-id">${lot.id}</span>` (10px bold) and `<span class="marker-sub">${lot.area}</span>` (8px semi-bold).
+    - Preserved pink styling (`is-pink-lot`) for A.1–A.5 to match pink roofs, and dark forest green with gold border for A.6–A.9 to match beige roofs.
+    - Updated active selection toggling in `selectKavlingLot` and `selectBerandaLot` to robustly evaluate `data-lot-id`.
+- **Verification**:
+  - Node syntax check: `node -c app.js` (PASS).
+  - CSS brace audit: 3,242 open / 3,242 close (diff: 0) (PASS).
+  - Live Chrome DevTools MCP verification:
+    - Clean image loaded: natural dimensions 686 x 1024 px.
+    - 9 lot markers positioned dead-center on their respective roofs.
+    - Interactive inspection: clicking A.1 -> LT 90 m², A.6 -> LT 100 m², A.9 -> LT 110 m².
+    - Viewport containment: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+

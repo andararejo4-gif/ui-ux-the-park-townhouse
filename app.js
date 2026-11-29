@@ -2317,7 +2317,7 @@ const SITEPLAN_DATA = {
     shmText: 'Dalam proses pecah sertifikat',
     tagSub: 'Boulevard 6 m terlebar · Avenue Plaza · 9 Unit Eksklusif',
     areaSub: 'Cluster Osaka · 1312 m²',
-    img: 'assets/drive/siteplan-osaka.jpg',
+    img: 'assets/drive/siteplan-osaka.jpg?v=20261129_osaka',
     stats: {
       kavling: '9 unit',
       prasarana: '336 m²',
@@ -2325,15 +2325,15 @@ const SITEPLAN_DATA = {
       rth: '75 m²'
     },
     lots: [
-      { id: 'A.1', name: 'Osaka A.1', type: 'Osaka Diamond (LB 80)', area: '80 m²', price: 'Rp 791 Juta', status: 'Tersedia', x: 44.5, y: 16 },
-      { id: 'A.2', name: 'Osaka A.2', type: 'Osaka Diamond (LB 60)', area: '60 m²', price: 'Rp 685 Juta', status: 'Tersedia', x: 44.5, y: 28 },
-      { id: 'A.3', name: 'Osaka A.3', type: 'Osaka Diamond (LB 60)', area: '60 m²', price: 'Rp 685 Juta', status: 'Tersedia', x: 44.5, y: 40 },
-      { id: 'A.4', name: 'Osaka A.4', type: 'Osaka Diamond (LB 80)', area: '80 m²', price: 'Rp 769 Juta', status: 'Tersedia', x: 44.5, y: 52 },
-      { id: 'A.5', name: 'Osaka A.5', type: 'Osaka Diamond (LB 60)', area: '60 m²', price: 'Rp 690 Juta', status: 'Tersedia', x: 49.0, y: 68 },
-      { id: 'A.6', name: 'Osaka A.6', type: 'Osaka Diamond (LB 80)', area: '80 m²', price: 'Rp 834 Juta', status: 'Tersedia', x: 58.0, y: 22 },
-      { id: 'A.7', name: 'Osaka A.7', type: 'Osaka Diamond (LB 80)', area: '80 m²', price: 'Rp 834 Juta', status: 'Tersedia', x: 58.0, y: 38 },
-      { id: 'A.8', name: 'Osaka A.8', type: 'Osaka Diamond (LB 80)', area: '80 m²', price: 'Rp 901 Juta', status: 'Tersedia · Hook', x: 58.0, y: 54 },
-      { id: 'A.9', name: 'Osaka A.9', type: 'Osaka Diamond (LB 80)', area: '80 m²', price: 'Rp 906 Juta', status: 'Tersedia · Hook', x: 58.0, y: 72 }
+      { id: 'A.1', name: 'Osaka A.1', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Hook Gate', x: 27.7, y: 69.3, isPink: true },
+      { id: 'A.2', name: 'Osaka A.2', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 930 Juta', status: 'Tersedia', x: 29.9, y: 55.2, isPink: true },
+      { id: 'A.3', name: 'Osaka A.3', type: 'Osaka Platinum (LB 70/95)', area: '90 m²', price: 'Rp 840 Juta', status: 'Tersedia', x: 31.3, y: 41.5, isPink: true },
+      { id: 'A.4', name: 'Osaka A.4', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 930 Juta', status: 'Tersedia', x: 32.8, y: 27.8, isPink: true },
+      { id: 'A.5', name: 'Osaka A.5', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Ujung Cul-de-sac', x: 33.9, y: 14.2, isPink: true },
+      { id: 'A.6', name: 'Osaka A.6', type: 'Osaka Platinum (LB 95)', area: '100 m²', price: 'Rp 1,025 Milyar', status: 'Tersedia · Ujung Timur', x: 65.6, y: 14.6 },
+      { id: 'A.7', name: 'Osaka A.7', type: 'Osaka Platinum (LB 70/95)', area: '100 m²', price: 'Rp 905 Juta', status: 'Tersedia', x: 63.8, y: 29.1 },
+      { id: 'A.8', name: 'Osaka A.8', type: 'Osaka Diamond (LB 80/110)', area: '110 m²', price: 'Rp 1,005 Milyar', status: 'Tersedia · Hook', x: 62.0, y: 43.9 },
+      { id: 'A.9', name: 'Osaka A.9', type: 'Osaka Diamond (LB 110)', area: '110 m²', price: 'Rp 1,15 Milyar', status: 'Tersedia · Hook Gate', x: 59.4, y: 60.8 }
     ]
   }
 };
@@ -2430,7 +2430,7 @@ function renderSitePlan(clusterKey) {
   const overlay = document.getElementById('siteplanLotsOverlay');
   if (overlay) {
     overlay.innerHTML = data.lots.map((lot) => {
-      const isPink = (clusterKey === 'osaka' || (clusterKey === 'tokyo' && (lot.id === 'B.1' || lot.isPink)));
+      const isPink = !!lot.isPink;
       return `
         <button class="siteplan-lot-marker ${isPink ? 'is-pink-lot' : ''}" style="left: ${lot.x}%; top: ${lot.y}%;" onclick="selectKavlingLot('${lot.id}')" type="button" data-lot-id="${lot.id}" title="Pilih Kavling ${lot.name} (${lot.status})">
           <span class="marker-id">${lot.id}</span>
@@ -3532,15 +3532,15 @@ const CATALOG_INVENTORY = [
   { id: 'B.7', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 125, lb: 80, priceMillion: 1090, status: 'Tersedia', pos: 'hook' },
 
   // OSAKA (9 Units) - T60 & T80
-  { id: 'A.1', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 791, status: 'Tersedia', pos: 'gate' },
-  { id: 'A.2', cluster: 'osaka', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 685, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.3', cluster: 'osaka', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 685, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.4', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 769, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.5', cluster: 'osaka', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 690, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.6', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 834, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.7', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 834, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.8', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 901, status: 'Tersedia', pos: 'hook' },
-  { id: 'A.9', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 906, status: 'Tersedia', pos: 'hook' },
+  { id: 'A.1', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 90, lb: 80, priceMillion: 960, status: 'Tersedia', pos: 'gate' },
+  { id: 'A.2', cluster: 'osaka', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 90, lb: 60, priceMillion: 930, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.3', cluster: 'osaka', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 90, lb: 60, priceMillion: 840, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.4', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 90, lb: 80, priceMillion: 930, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.5', cluster: 'osaka', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 90, lb: 60, priceMillion: 960, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.6', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 100, lb: 80, priceMillion: 1025, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.7', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 100, lb: 80, priceMillion: 905, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.8', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 110, lb: 80, priceMillion: 1005, status: 'Tersedia', pos: 'hook' },
+  { id: 'A.9', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 110, lb: 80, priceMillion: 1150, status: 'Tersedia', pos: 'hook' },
 ];
 
 let catalogFilterState = {
@@ -3620,15 +3620,15 @@ const SHOWCASE_CLUSTER_DATA = {
     floors: '2 Lantai',
     legal: 'SHM · AJB',
     units: [
-      { id: 'A.1', beds: 4, baths: 3, lt: 80, price: 'Rp 791 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
-      { id: 'A.2', beds: 3, baths: 2, lt: 60, price: 'Rp 685 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
-      { id: 'A.3', beds: 3, baths: 2, lt: 60, price: 'Rp 685 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
-      { id: 'A.4', beds: 4, baths: 3, lt: 80, price: 'Rp 769 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
-      { id: 'A.5', beds: 3, baths: 2, lt: 60, price: 'Rp 690 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
-      { id: 'A.6', beds: 4, baths: 3, lt: 80, price: 'Rp 834 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
-      { id: 'A.7', beds: 4, baths: 3, lt: 80, price: 'Rp 834 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
-      { id: 'A.8', beds: 4, baths: 3, lt: 80, price: 'Rp 901 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
-      { id: 'A.9', beds: 4, baths: 3, lt: 80, price: 'Rp 906 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' }
+      { id: 'A.1', beds: 4, baths: 3, lt: 90, price: 'Rp 960 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
+      { id: 'A.2', beds: 3, baths: 2, lt: 90, price: 'Rp 930 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
+      { id: 'A.3', beds: 3, baths: 2, lt: 90, price: 'Rp 840 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
+      { id: 'A.4', beds: 4, baths: 3, lt: 90, price: 'Rp 930 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
+      { id: 'A.5', beds: 3, baths: 2, lt: 90, price: 'Rp 960 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
+      { id: 'A.6', beds: 4, baths: 3, lt: 100, price: 'Rp 1,025 Milyar', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
+      { id: 'A.7', beds: 4, baths: 3, lt: 100, price: 'Rp 905 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
+      { id: 'A.8', beds: 4, baths: 3, lt: 110, price: 'Rp 1,005 Milyar', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
+      { id: 'A.9', beds: 4, baths: 3, lt: 110, price: 'Rp 1,15 Milyar', status: 'Tersedia', img: 'assets/drive/housee.jpeg' }
     ]
   }
 };
@@ -7795,9 +7795,10 @@ function getUnitSitePlanData(unit) {
     'B.02': { x: 30, y: 65 }, 'B.03': { x: 37, y: 66 }, 'B.04': { x: 44, y: 67 },
     'B.05': { x: 54, y: 68 }, 'B.06': { x: 63, y: 69 }, 'B.07': { x: 72, y: 70 },
     // Osaka
-    'A.1': { x: 25, y: 42 }, 'A.2': { x: 33, y: 43 }, 'A.3': { x: 41, y: 44 },
-    'A.4': { x: 49, y: 45 }, 'A.5': { x: 57, y: 46 }, 'A.6': { x: 65, y: 47 },
-    'A.7': { x: 73, y: 48 }, 'A.8': { x: 81, y: 50 }, 'A.9': { x: 89, y: 52 },
+    'A.1': { x: 27.7, y: 69.3 }, 'A.2': { x: 29.9, y: 55.2 }, 'A.3': { x: 31.3, y: 41.5 },
+    'A.4': { x: 32.8, y: 27.8 }, 'A.5': { x: 33.9, y: 14.2 },
+    'A.6': { x: 65.6, y: 14.6 }, 'A.7': { x: 63.8, y: 29.1 }, 'A.8': { x: 62.0, y: 43.9 },
+    'A.9': { x: 59.4, y: 60.8 },
     // Tokyo
     'B.1': { x: 35.7, y: 22.7 }, 'B.2': { x: 33.9, y: 36.1 }, 'B.3': { x: 32.4, y: 51.5 },
     'B.4': { x: 66.0, y: 34.2 }, 'B.5': { x: 64.5, y: 47.6 }, 'B.6': { x: 62.3, y: 60.5 },
@@ -9534,7 +9535,7 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
     const isDimmed = isSiteplanPkgFilterActive && !isMatch;
     const matchClass = isMatch ? 'is-pkg-match' : (isDimmed ? 'is-pkg-dimmed' : '');
     const activeClass = lot.id === inspectedLotNumber ? 'is-active' : '';
-    const clusterClass = (cluster === 'osaka' || (cluster === 'tokyo' && (lot.id === 'B.1' || lot.isPink))) ? 'is-pink-lot' : '';
+    const clusterClass = (lot.isPink) ? 'is-pink-lot' : '';
 
     return `
       <button class="siteplan-lot-marker ${clusterClass} ${activeClass} ${matchClass}"
