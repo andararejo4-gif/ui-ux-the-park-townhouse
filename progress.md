@@ -6800,3 +6800,42 @@ ode -c app.js.
     - Interactive inspection verified across all units: clicking A.02 -> LT 88 m², A.07/A.07b -> LT 88 m², B.02 -> LT 63 m², B.05 -> LT 99 m², B.07 -> LT 99 m².
     - Viewport containment: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-29] Progress #149: Opening Button Removal, 4-Tab Bottom Bar, and 8-Direction Denahku Room Customizer with Property Catalog
+- **Context & Objective**:
+  - Remove redundant "Buka Pintu" button (`#btnOpenDoor`) from the opening door sequence; direct click on door portal opens the door.
+  - Enforce strictly 4 tabs on the mobile bottom navigation bar (`Beranda`, `Surat Cinta`, `Site Plan`, `Fasilitas`).
+  - Upgrade Denahku Studio / Room Customizer:
+    - Canvas aspect ratio and dimensions fitted to unit's land & building size (scale 1:20, $1\text{m} = 50\text{px}$) with responsive viewport wrapper.
+    - Allow room dimensions to be adjusted on every side (North/Top, South/Bottom, West/Left, East/Right) and 4 corners via 8 interactive handles and dedicated per-side inspector steppers.
+    - Expand property & furniture catalog (Kasur, Sofa, Meja Makan, Kitchen Set, Sanitair TOTO, Pohon Tabebuya, Bonsai, Tanaman Zen, Kolam Koi, Mobil SUV, Mobil EV, Meja Kerja WFH) with category filtering and Japandi modern styling.
+- **Key Changes Implemented**:
+  - **Opening Portal & Bottom Bar (`index.html`)**:
+    - Removed `#btnOpenDoor` button from `#openingOverlay`; `.door-portal-wrap` remains directly clickable (`cursor: pointer`, `onclick="startDoorOpeningSequence()"`).
+    - Removed `tabBtnMitra` from `#landingBottomBar`; bottom bar now strictly contains 4 items: `Beranda`, `Surat Cinta`, `Site Plan`, `Fasilitas`.
+    - Maintained `#floatingReturnWidget` ("Pintu Awal" floating quick navigation button).
+  - **8-Direction Handles & Inspector Styling (`styles.css`)**:
+    - Added CSS for 8 interactive resize handles (`.handle-n`, `.handle-s`, `.handle-w`, `.handle-e`, `.handle-nw`, `.handle-ne`, `.handle-sw`, `.handle-se`).
+    - Added styling for 4-side directional controls (`.rib-side-steppers-container`, `.rib-side-card`, `.rib-side-btn`).
+    - Added styling for property category chips (`.rib-prop-categories`, `.rib-prop-cat-chip`) and property cards grid (`.rib-prop-cards-grid`, `.rib-prop-item-card`).
+  - **Interactive Drag & Resize Engine (`app.js`)**:
+    - Updated `renderPlacedRoomsHtml()` to render all 8 handles on `.canvas-room-item`.
+    - In `initCanvasDragHandlers()`, implemented directional drag math for `resize-n`, `resize-s`, `resize-w`, `resize-e`, and 4 corner combinations with AABB collision prevention and lot boundary clamping.
+    - Added `stepRoomSideDimension(roomId, side, delta, containerId)` for adjusting length and width from individual sides (North, South, West, East) via inspector buttons.
+    - Expanded `ROOM_PROPERTY_CATALOG` with 23+ items categorized by room type (`bed`, `living`, `dining`, `bath`, `nature`, `car`, `work`).
+    - Added `switchPropertyCatalogCategory(catId, containerId)` and dynamic property card rendering in `renderRoomInspectorHtml()`.
+    - Synchronized all inspector boxes across Room 4 and Unit Detail pages using `document.querySelectorAll('.room-inspector-box')`.
+- **Verification**:
+  - Node syntax check: `node -c app.js` (PASS, 0 errors).
+  - CSS brace check: 3,272 open / 3,272 close (PASS).
+  - Live Chrome DevTools MCP verification:
+    - `btnOpenDoorExists`: `false` (door opens directly on portal tap).
+    - `bottomBarTabs`: `["Beranda", "Surat Cinta", "Site Plan", "Fasilitas"]` (EXACTLY 4 items).
+    - `floatingBtnExists`: `true` ("Pintu Awal" floating button operational).
+    - Handles count: 8 handles (`resize-n`, `resize-s`, `resize-w`, `resize-e`, `resize-nw`, `resize-ne`, `resize-sw`, `resize-se`).
+    - Directional stepping: verified North/South/West/East side changes.
+    - Property addition: verified adding Tabebuya, Sofa, Kasur, and property chips rendering inside room items and inspector.
+    - Viewport containment: `docOverflow: false` (0 horizontal overflow).
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
