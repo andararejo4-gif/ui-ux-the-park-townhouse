@@ -6615,3 +6615,36 @@ ode -c app.js.
     - Clicking `#skipOpeningBtn`: instantly enters with `pointer-events: none`.
     - 6 Bottom Bar tabs verified: `Pintu`, `Beranda`, `Surat`, `Site Plan`, `Fasilitas`, `Mitra` switch seamlessly and retain bottom bar visibility 100% of the time.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-29] Progress #144: DOM Nesting Repair, Zero Overframe & Complete Viewport Containment
+- **Context & Objective**:
+  - Address user prompt: "perbaiki tampilan yang error dan buar tidak error dan overframe".
+  - Eliminate DOM nesting mismatches and stray tags causing layout anomalies.
+  - Eliminate all instances of horizontal overframe / viewport overflow (`scrollWidth > clientWidth`) across all pages and subpages.
+- **Key Changes Implemented**:
+  - **HTML Structure & Tag Nesting Repair (`index.html`)**:
+    - Closed unclosed `<div class="beranda-top-hero-unit">` at line 1693 that previously trapped all subsequent Beranda sections inside its hero container with white background and forced styling.
+    - Removed stray orphaned `</div>` at the end of the file (former line 6702).
+    - Renamed duplicate `btnSaveSiteplanText` to `landingBtnSaveSiteplanText` on line 3892.
+    - Full HTML tag audit confirmed 0 unclosed tags and 0 mismatched tags across all 6,700+ lines.
+  - **Overframe & Horizontal Overflow Elimination (`styles.css`)**:
+    - Replaced negative margin bleed (`margin-left: -18px; width: calc(100% + 36px)`) on `.unit-navbar-header`, `.fasilitas-subpage-header`, `.surat-navbar-header`, `.unit-detail-floating-header`, and `.salesos-subpage-header` with `margin: 0 !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;`.
+    - Enforced `overflow-x: hidden !important;` on `html`, `body`, `.app-viewport`, `.phone-shell`, `.landing-page-view`, `.landing-content-scroll`, `.landing-tab-panel`, and `.unit-detail-page-container`.
+    - Added `max-width: 100%; overflow-x: hidden; box-sizing: border-box;` on `.surat-concept-filter-wrap`.
+- **Verification**:
+  - HTML Parser verified: 0 unclosed tags, 0 mismatched tags (PASS).
+  - CSS Braces balance verified: 3,239 open / 3,239 close (PASS).
+  - Node syntax check: `node -c app.js` (PASS).
+  - Chrome DevTools MCP automated overframe audit:
+    - `Pintu`: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`
+    - `Beranda`: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`
+    - `SuratCinta`: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`
+    - `SitePlan`: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`
+    - `Fasilitas`: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`
+    - `Mitra`: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`
+    - `UnitDetail`: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`
+  - Zero console errors in Chrome DevTools.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

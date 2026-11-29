@@ -18387,7 +18387,7 @@ body,
 .landing-content-scroll,
 .landing-tab-panel,
 .unit-detail-page-container {
-  overflow-x: clip !important;
+  overflow-x: hidden !important;
   max-width: 100vw !important;
   width: 100% !important;
   box-sizing: border-box !important;
@@ -18417,7 +18417,7 @@ body,
 .landing-content-scroll,
 .landing-tab-panel,
 .unit-detail-page-container {
-  overflow-x: clip !important;
+  overflow-x: hidden !important;
   max-width: 100vw !important;
   width: 100% !important;
   box-sizing: border-box !important;
@@ -19202,10 +19202,11 @@ body,
 .surat-navbar-header,
 .unit-detail-floating-header,
 .salesos-subpage-header {
-  margin-left: calc(-1 * clamp(14px, 3.8vw, 18px)) !important;
-  margin-right: calc(-1 * clamp(14px, 3.8vw, 18px)) !important;
-  width: calc(100% + 2 * clamp(14px, 3.8vw, 18px)) !important;
-  max-width: calc(100% + 2 * clamp(14px, 3.8vw, 18px)) !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 .siteplan-navbar-header {
@@ -19213,6 +19214,7 @@ body,
   margin-right: 0 !important;
   width: 100% !important;
   max-width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 @media (min-width: 768px) {
@@ -19222,10 +19224,11 @@ body,
   .surat-navbar-header,
   .unit-detail-floating-header,
   .salesos-subpage-header {
-    margin-left: -24px !important;
-    margin-right: -24px !important;
-    width: calc(100% + 48px) !important;
-    max-width: calc(100% + 48px) !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 }
 
@@ -20239,6 +20242,9 @@ body,
   gap: 8px;
   margin-bottom: 8px;
   width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .concept-filter-title {
