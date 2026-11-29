@@ -736,6 +736,13 @@ function prepareOpeningStandby() {
   const btnOpenDoor = document.getElementById('btnOpenDoor');
   if (btnOpenDoor) {
     btnOpenDoor.classList.remove('is-hidden');
+    btnOpenDoor.style.removeProperty('display');
+    btnOpenDoor.style.removeProperty('opacity');
+    btnOpenDoor.style.removeProperty('visibility');
+  }
+  const skipBtn = document.getElementById('skipOpeningBtn');
+  if (skipBtn) {
+    skipBtn.style.removeProperty('display');
   }
 
   openingSparks.start();
@@ -4737,6 +4744,7 @@ function selectUnitFromLanding(clusterKey, unitId, priceM) {
 function normalizeLandingTab(tabName) {
   if (!tabName) return 'Beranda';
   const t = tabName.toLowerCase().replace(/[\s_\-]+/g, '');
+  if (t === 'pintu' || t === 'ruangpintu') return 'Pintu';
   if (t === 'persona' || t === 'jalurpersona' || t === 'p') return 'Persona';
   if (t === 'beranda') return 'Beranda';
   if (t === 'unit') return 'Unit';
@@ -4746,6 +4754,30 @@ function normalizeLandingTab(tabName) {
   if (t === 'mitra' || t === 'kemitraan') return 'Mitra';
   if (t === 'salesos' || t === 'developersalesos') return 'SalesOS';
   return tabName.replace(/\s+/g, '');
+}
+
+function replayOpeningSequence() {
+  const landingPage = document.getElementById('landingPageView');
+  if (landingPage) landingPage.style.display = 'none';
+  const mainTour = document.getElementById('appMain');
+  if (mainTour) mainTour.style.display = 'none';
+  prepareOpeningStandby();
+}
+
+function goToTourFromPintu() {
+  const landingPage = document.getElementById('landingPageView');
+  if (landingPage) landingPage.style.display = 'none';
+  const mainTour = document.getElementById('appMain');
+  if (mainTour) mainTour.style.display = 'flex';
+  const topHeader = document.querySelector('.top-header');
+  if (topHeader) topHeader.style.display = 'flex';
+  const rootShell = document.getElementById('phoneShell');
+  if (rootShell) {
+    rootShell.classList.remove('has-landing-active');
+    rootShell.classList.add('app-entered');
+  }
+  goToRoomImmediate(1);
+  revealRoomStagger(1);
 }
 
 function openDeveloperSalesOS(roleOrAction, partnerName) {

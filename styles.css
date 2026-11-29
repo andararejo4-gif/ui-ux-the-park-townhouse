@@ -114,7 +114,7 @@ body {
 .opening-overlay {
   position: absolute;
   inset: 0;
-  z-index: 100;
+  z-index: 9999 !important;
   background: radial-gradient(circle at 50% 48%, #1d2c23 0%, #141f18 68%, #0e1510 100%);
   display: flex;
   flex-direction: column;
@@ -122,6 +122,7 @@ body {
   justify-content: center;
   overflow: hidden;
   cursor: pointer;
+  pointer-events: auto !important;
   -webkit-tap-highlight-color: transparent;
   transition:
     opacity 1.2s var(--ease-luxury),
@@ -139,6 +140,7 @@ body {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
+  z-index: -1 !important;
 }
 
 #sparkCanvas {
@@ -163,6 +165,7 @@ body {
   transform: scale(0.88);
   transition: opacity 1.4s var(--ease-luxury), transform 1.5s var(--ease-luxury);
   z-index: 1;
+  pointer-events: none !important;
 }
 
 .opening-overlay[data-stage='spark'] .opening-ambient-glow,
@@ -612,24 +615,26 @@ body {
    ========================================================================== */
 .btn-open-door {
   position: relative;
-  z-index: 10;
-  margin-top: 16px;
-  min-height: 38px;
-  height: 38px;
-  padding: 0 24px;
-  border-radius: 8px;
+  z-index: 10001 !important;
+  margin-top: 18px;
+  min-height: 44px;
+  height: 44px;
+  min-width: 140px;
+  padding: 0 32px;
+  border-radius: 999px;
   background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
-  border: 1px solid rgba(17, 51, 42, 0.25);
+  border: 1px solid rgba(223, 185, 109, 0.55);
   color: #ffffff;
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(17, 51, 42, 0.18);
+  pointer-events: auto !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 14px rgba(223, 185, 109, 0.3);
   transition: transform 0.2s ease, opacity 0.3s ease, background 0.2s ease, box-shadow 0.2s ease, visibility 0.25s;
 }
 
@@ -640,39 +645,45 @@ body {
 }
 
 .btn-open-door:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   background: linear-gradient(135deg, #0d2720 0%, #173d32 100%);
-  box-shadow: 0 4px 14px rgba(17, 51, 42, 0.28);
+  border-color: rgba(223, 185, 109, 0.85);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 20px rgba(223, 185, 109, 0.45);
 }
 
 .btn-open-door:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .btn-open-door.is-hidden,
 .opening-overlay[data-stage='spark'] .btn-open-door,
 .opening-overlay[data-stage='door-open'] .btn-open-door,
 .opening-overlay.is-entering-room .btn-open-door {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
   transform: scale(0.95) translateY(4px);
 }
 
 .opening-skip-btn {
   position: absolute;
   bottom: 24px;
-  z-index: 8;
+  z-index: 10001 !important;
+  pointer-events: auto !important;
   background: transparent;
   border: none;
   color: rgba(245, 243, 238, 0.62);
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.12em;
-  padding: 8px 14px;
+  padding: 8px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: color 0.25s ease;
+  transition: color 0.25s ease, transform 0.2s ease;
 }
 
 .opening-skip-btn:hover {
@@ -10110,7 +10121,7 @@ body {
 /* Active Tab: Brand Gold Circle Highlight matching Japandi Palette */
 .bottom-nav-tab.is-active .b-icon {
   background: linear-gradient(135deg, #dfb96d 0%, #c59b48 100%) !important;
-  box-shadow: 0 4px 14px rgba(223, 185, 109, 0.45);
+  box-shadow: 0 0 18px rgba(223, 185, 109, 0.7), 0 4px 14px rgba(223, 185, 109, 0.45) !important;
   transform: translateY(-1px);
 }
 
@@ -16748,7 +16759,7 @@ body {
 
   .landing-bottom-bar .bottom-nav-tab.is-active .b-icon {
     background: linear-gradient(135deg, #dfb96d 0%, #c59b48 100%) !important;
-    box-shadow: 0 4px 14px rgba(223, 185, 109, 0.45);
+    box-shadow: 0 0 18px rgba(223, 185, 109, 0.7), 0 4px 14px rgba(223, 185, 109, 0.45) !important;
     transform: translateY(-1px);
   }
 

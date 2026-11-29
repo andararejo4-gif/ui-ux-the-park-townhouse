@@ -6583,3 +6583,35 @@ ode -c app.js.
     - 12 FAQ items verified.
     - Super App, Mitra, and Unit Detail pages verified with working sticky navbars and back buttons.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-29] Progress #143: Door Access Button Restoration, Opening Click Fix & Persistent 6-Tab Mobile Bottom Bar
+- **Context & Objective**:
+  - Resolve opening screen unresponsiveness ("kenapa tidak bisa dipencet" reported with screenshot `media_1795952675623_cc999536.jpg`).
+  - Restore the door access button (`#btnOpenDoor` / "Buka Pintu") and skip button (`#skipOpeningBtn` / "Lewati") on the opening screen per user request ("kembalikan tombol akses pintu seperti semula").
+  - Restore persistent mobile bottom bar matching `media_1795952905582_41fabe3b.png` across all 6 tabs (`[Pintu] [Beranda] [Surat] [Site Plan] [Fasilitas] [Mitra]`) with active golden halo glow, ensuring it never vanishes upon clicking "Pintu".
+- **Key Changes Implemented**:
+  - **Opening Screen & Door Access CTA (`index.html`, `styles.css`, `app.js`)**:
+    - Re-inserted `#btnOpenDoor` ("Buka Pintu") and `#skipOpeningBtn` ("Lewati") into `#openingOverlay` with direct click handler `onclick="startDoorOpeningSequence()"`.
+    - Added direct click trigger on `.door-portal-wrap` so clicking the arch double doors initiates the opening sequence.
+    - Set `.opening-overlay` to `z-index: 9999 !important; pointer-events: auto !important;` during waiting standby, and `pointer-events: none !important; z-index: -1 !important;` when entered, preventing underlying elements from intercepting clicks.
+    - Scaled `#btnOpenDoor` to $44\text{px}$ touch target height with $32\text{px}$ horizontal padding, gold border (`rgba(223, 185, 109, 0.55)`), and elevated stacking layer (`z-index: 10001 !important;`).
+    - Added `pointer-events: none !important;` to `.opening-ambient-glow` so clicks bubble unimpeded to the button and door.
+    - Updated `prepareOpeningStandby()` and `startDoorOpeningSequence()` in `app.js` to smoothly reset and hide button/stage cleanly.
+  - **Persistent 6-Tab Mobile Bottom Bar (`index.html`, `styles.css`, `app.js`)**:
+    - Added `panelPintu` as a dedicated landing tab panel in `#landingPageView` featuring the Grand Gate visual stage (`assets/drive/gate-nagoya.jpg`), One-Gate RFID & biometric features, and options to replay the opening sequence or start the 7-room tour.
+    - Updated `tabBtnPintu` to call `switchLandingTab('Pintu', this)`, keeping `#landingBottomBar` permanently visible and eliminating the regression where clicking "Pintu" made the entire bottom bar disappear.
+    - Enhanced active tab golden circular glow (`box-shadow: 0 0 18px rgba(223, 185, 109, 0.7), 0 4px 14px rgba(223, 185, 109, 0.45) !important;`) matching reference image `media_1795952905582_41fabe3b.png`.
+    - Supported `'pintu'` in `normalizeLandingTab(tabName)` in `app.js`.
+- **Verification**:
+  - JavaScript syntax validated with `node -c app.js` (PASS).
+  - CSS brace balance confirmed: 3,239 open / 3,239 close (diff: 0).
+  - HTML tag balance confirmed: Divs 1,255/1,255 (diff: 0), Sections 16/16 (diff: 0).
+  - Verified live in Chrome DevTools MCP:
+    - Fresh reload: `#btnOpenDoor` exists ($44\text{px}$ height, $140\text{px}$ width, hitTest lands directly on button, `z-index: 10001`).
+    - Clicking `#btnOpenDoor`: triggers `stage: spark` $\rightarrow$ `door-open` $\rightarrow$ enters smoothly.
+    - Clicking `#skipOpeningBtn`: instantly enters with `pointer-events: none`.
+    - 6 Bottom Bar tabs verified: `Pintu`, `Beranda`, `Surat`, `Site Plan`, `Fasilitas`, `Mitra` switch seamlessly and retain bottom bar visibility 100% of the time.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
