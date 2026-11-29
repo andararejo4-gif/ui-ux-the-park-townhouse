@@ -26453,12 +26453,6 @@ body,
    ========================================================================== */
 
 /* Redundancy Elimination */
-.floating-return-widget,
-#floatingReturnWidget {
-  display: none !important;
-  pointer-events: none !important;
-}
-
 #personaPageNavBadge {
   display: none !important;
 }

@@ -36,6 +36,7 @@ function updateBottomBarVisibility() {
     landingView.classList.add('has-saved-config');
   }
   if (returnWidget) {
+    returnWidget.style.display = 'block';
     returnWidget.classList.add('has-bottom-bar');
   }
 }

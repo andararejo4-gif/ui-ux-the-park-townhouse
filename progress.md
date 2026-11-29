@@ -6648,3 +6648,37 @@ ode -c app.js.
     - `UnitDetail`: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`
   - Zero console errors in Chrome DevTools.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-29] Progress #145: Floating 'Pintu Awal' Action Button & Clean 5-Tab Mobile Bottom Bar Restoration
+- **Context & Objective**:
+  - Address user prompt: "buat tombol pintu awalnya seperti gambar, kembalikan tombol itu seperti semua, dan untuk bottom bar kembalikan juga seperti semula".
+  - Restore floating pill button `[🔄 Pintu Awal]` floating on the right above the bottom bar per reference image `media_1795956458246_99846d78.png`.
+  - Restore mobile bottom navigation bar to its clean 5-tab design `[Beranda] [Surat Cinta] [Site Plan] [Fasilitas] [Mitra]` matching reference image `media_1795956509467_f7503024.png`.
+- **Key Changes Implemented**:
+  - **Floating Action Pill Button (`index.html`, `styles.css`, `app.js`)**:
+    - Re-inserted `#floatingReturnWidget` with `#floatingReturnBtn` (`[🔄 Pintu Awal]`) and popover quick-nav menu `#floatingReturnMenu` right after `#landingBottomBar`.
+    - Removed `display: none !important;` suppression from `styles.css` (lines 26456-26460).
+    - Preserved styling: capsule border-radius (`999px`), luxury forest green gradient, gold border (`rgba(229, 211, 175, 0.42)`), gold curved reload SVG icon (`#dfc288`), and label "Pintu Awal".
+    - Connected interactive popover menu with 3 quick options:
+      1. `Pintu Utama (Welcome)`: cleanly resets to golden double door opening sequence standby.
+      2. `Mulai Ulang Tur Rumah`: restarts 7-room interactive house tour from Room 1.
+      3. `Halaman Beranda`: instantly returns to catalogue and facility view.
+    - Updated `updateBottomBarVisibility()` in `app.js` to ensure `#floatingReturnWidget` is displayed (`display: block`).
+  - **Clean 5-Tab Mobile Bottom Navigation Bar (`index.html`)**:
+    - Removed `tabBtnPintu` from `#landingBottomBar` so the door action lives exclusively as the floating pill above the bar.
+    - Restored the 5 canonical tabs in exact order: `Beranda`, `Surat Cinta`, `Site Plan`, `Fasilitas`, `Mitra`.
+    - Restored label text `<span class="b-text">Surat Cinta</span>` on the second tab.
+- **Verification**:
+  - HTML Parser verified: 0 unclosed tags, 0 mismatched tags (PASS).
+  - CSS Braces balance verified: 3,238 open / 3,238 close (diff: 0) (PASS).
+  - Node syntax check: `node -c app.js` (PASS).
+  - Chrome DevTools MCP automated inspection on live server (http://localhost:8085/):
+    - Opening overlay: `#btnOpenDoor` ("Buka Pintu") present, clicking opens door smoothly with spark cascades.
+    - Landing page: `#landingBottomBar` has exactly 5 tabs (`Beranda`, `Surat Cinta`, `Site Plan`, `Fasilitas`, `Mitra`).
+    - `#floatingReturnBtn` visible and positioned above the bottom bar with height $36\text{px}$, width $110.1\text{px}$, text "Pintu Awal", and gold icon.
+    - Clicking `#floatingReturnBtn` toggles quick-nav popover menu; clicking "Pintu Utama" returns cleanly to door opening standby.
+    - Viewport containment: `hasOverflow: false` across all 5 tabs (`Beranda`, `SuratCinta`, `SitePlan`, `Fasilitas`, `Mitra`).
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
