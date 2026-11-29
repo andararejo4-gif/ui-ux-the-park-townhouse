@@ -6969,3 +6969,37 @@ ode -c app.js.
     - Total overlaps across rooms: `0` (zero collision/overlap confirmed).
     - Property addition and chip rendering verified.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-29] Progress #153: Complete Removal of 'Lewati' Button on Opening Portal and Elimination of All '→' Arrow Symbols Across All Pages
+- **Context & Objective**:
+  - Remove all right arrow symbols (`→`, `&rarr;`, `&#8594;`) across all pages, cards, and buttons.
+  - Remove the "Lewati" button (`#skipOpeningBtn`) on the opening door sequence; the door portal opens via direct interaction without any skip button clutter.
+- **Key Changes Implemented**:
+  - **Removal of 'Lewati' Button (`index.html`, `styles.css`)**:
+    - Removed `<button class="opening-skip-btn" id="skipOpeningBtn">Lewati</button>` from `#openingOverlay` in `index.html`.
+    - Added `.opening-skip-btn { display: none !important; }` in `styles.css`.
+  - **Elimination of '→' Arrow Symbols Across Entire Site (`index.html`, `app.js`)**:
+    - Cleared all occurrences of `→` and `&rarr;` from CTAs, headers, pill badges, and persona recommendation paths in both `index.html` and `app.js`:
+      - "Lanjut ke Ruang 1: Pintu Depan &rarr;" -> "Lanjut ke Ruang 1: Pintu Depan".
+      - "Buka Halaman Unit Lengkap &rarr;" -> "Buka Halaman Unit Lengkap".
+      - "Pilih Paket ... & Pilih Lahan Site Plan →" -> "Pilih Paket ... & Pilih Lahan Site Plan".
+      - "Lihat Halaman Unit &rarr;" -> "Lihat Halaman Unit".
+      - "Ketuk untuk Buka Halaman Unit &rarr;" -> "Ketuk untuk Buka Halaman Unit".
+      - "Simpan Pilihan Unit & Lanjut ke Detail Unit →" -> "Simpan Pilihan Unit & Lanjut ke Detail Unit".
+      - "Masuk Referral Hub →" -> "Masuk Referral Hub".
+      - "Masuk Sales Desk →" -> "Masuk Sales Desk".
+      - "Masuk Creator Desk →" -> "Masuk Creator Desk".
+      - "Buka di Surat Cinta →" -> "Buka di Surat Cinta".
+      - "Jelajahi →" -> "Jelajahi".
+      - "Lihat Ketersediaan di Site Plan Kawasan →" -> "Lihat Ketersediaan di Site Plan Kawasan".
+      - "Buka Studio Kustomisasi Tata Ruang (Drag & Drop) →" -> "Buka Studio Kustomisasi Tata Ruang (Drag & Drop)".
+      - Replaced all persona arrow chains with clean dash delimiters (`-`).
+- **Verification**:
+  - Regex verification across `index.html` and `app.js`: `0` remaining instances of `→`, `&rarr;`, or `&#8594;`.
+  - Chrome DevTools evaluation:
+    - `skipBtnInDom`: `false` (Lewati button completely removed).
+    - `hasArrowLiteral`: `false` (zero arrow characters in DOM text).
+    - `elementsWithArrow`: `[]` (empty list confirmed).
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

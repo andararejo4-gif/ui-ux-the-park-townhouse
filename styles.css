@@ -666,6 +666,8 @@ body {
 }
 
 .opening-skip-btn {
+  display: none !important;
+}
   position: absolute;
   bottom: 24px;
   z-index: 10001 !important;

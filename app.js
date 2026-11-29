@@ -1666,9 +1666,9 @@ const PERSONA_HOOKS_CONFIG = {
     hookFirst: 'Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?',
     pintuMasuk: 'Reels/TikTok "cicilan vs kontrak", WA Status',
     jalurFavorit: ['Kuis', 'Hitung', 'Rumah (Gold)', 'Bersama (kolam, mini golf)'],
-    ruangDibukaLebihDulu: 'Hitung → Rumah Gold',
+    ruangDibukaLebihDulu: 'Hitung - Rumah Gold',
     momenAha: 'Cicilan Nagoya B.03 dibandingkan biaya kontrak',
-    keberatanUtama: 'DP & KPR ditolak → simulasi DP, pra-cek KPR online, bank partner',
+    keberatanUtama: 'DP & KPR ditolak - simulasi DP, pra-cek KPR online, bank partner',
     kartuAwal: ['#21', '#22', '#28', '#38', '#46', '#91', '#93'],
     targetCluster: 'nagoya',
     targetUnitId: 'B.03',
@@ -1685,9 +1685,9 @@ const PERSONA_HOOKS_CONFIG = {
     hookFirst: 'Koridor Jenderal Sudirman. Dua garasi dalam. Big lot sampai 125 m².',
     pintuMasuk: 'Facebook, Google "rumah Jl. Sudirman Sukoharjo", referral',
     jalurFavorit: ['Peta', 'Rumah (Diamond, big lot)', 'Di balik dinding', 'Hitung cash'],
-    ruangDibukaLebihDulu: 'Peta → Rumah Diamond',
+    ruangDibukaLebihDulu: 'Peta - Rumah Diamond',
     momenAha: 'Selisih cash keras vs tempo + spesifikasi teknis',
-    keberatanUtama: 'Kredibilitas → legal vault, rekening PT, progres bertanggal',
+    keberatanUtama: 'Kredibilitas - legal vault, rekening PT, progres bertanggal',
     kartuAwal: ['#12', '#16', '#17', '#30', '#41', '#73', '#74', '#75', '#96'],
     targetCluster: 'osaka',
     targetUnitId: 'A.09',
@@ -1704,9 +1704,9 @@ const PERSONA_HOOKS_CONFIG = {
     hookFirst: 'Pulang shift malam tetap tenang. One-gate RFID, CCTV 4K, satpam 24 jam.',
     pintuMasuk: 'Instagram, LinkedIn, QR presentasi di RS/kampus',
     jalurFavorit: ['Peta (waktu tempuh ke RSUD/Univet)', 'Keamanan', 'Rumah (kamar kerja)'],
-    ruangDibukaLebihDulu: 'Peta → Keamanan',
+    ruangDibukaLebihDulu: 'Peta - Keamanan',
     momenAha: 'Waktu tempuh 5–10 menit ke tempat kerja',
-    keberatanUtama: 'Waktu survei → video call tour & kunjungan malam/akhir pekan',
+    keberatanUtama: 'Waktu survei - video call tour & kunjungan malam/akhir pekan',
     kartuAwal: ['#23', '#43', '#55', '#56', '#57', '#58', '#61', '#64', '#70'],
     targetCluster: 'nagoya',
     targetUnitId: 'B.04',
@@ -1727,9 +1727,9 @@ const PERSONA_HOOKS_CONFIG = {
     hookFirst: 'Lihat rumah di kampung halaman dari mana saja, hari ini juga.',
     pintuMasuk: 'Iklan Meta/TikTok luar kota & luar negeri, YouTube tour',
     jalurFavorit: ['Mode Perantau', 'tur 360°', 'Legal', 'Video call'],
-    ruangDibukaLebihDulu: 'Mode Perantau → 360°',
+    ruangDibukaLebihDulu: 'Mode Perantau - 360°',
     momenAha: 'Video call langsung dari lokasi + update progres bulanan',
-    keberatanUtama: 'Takut penipuan → rekening resmi PT, verifikasi, kuasa keluarga',
+    keberatanUtama: 'Takut penipuan - rekening resmi PT, verifikasi, kuasa keluarga',
     kartuAwal: ['#34', '#55', '#56', '#57', '#58', '#59', '#60', '#65', '#70', '#95', '#96', '#99'],
     targetCluster: 'tokyo',
     targetUnitId: 'B.03',
@@ -1746,9 +1746,9 @@ const PERSONA_HOOKS_CONFIG = {
     hookFirst: 'Rumah yang lebih ringan dirawat, dengan kolam dan gym di lingkungan sendiri.',
     pintuMasuk: 'Facebook, referral, QR di CFD/Gelora Merdeka',
     jalurFavorit: ['Bersama', 'Keamanan', 'Rumah', 'Layanan jual rumah lama'],
-    ruangDibukaLebihDulu: 'Bersama → Layanan',
+    ruangDibukaLebihDulu: 'Bersama - Layanan',
     momenAha: 'Concierge, teknis on-call, dekat Gelora Merdeka',
-    keberatanUtama: 'Tangga 2 lantai & rumah lama → info denah, bantuan agen mitra',
+    keberatanUtama: 'Tangga 2 lantai & rumah lama - info denah, bantuan agen mitra',
     kartuAwal: ['#03', '#37', '#38', '#39', '#57', '#70', '#71', '#97'],
     targetCluster: 'nagoya',
     targetUnitId: 'A.05',
@@ -1765,9 +1765,9 @@ const PERSONA_HOOKS_CONFIG = {
     hookFirst: 'Hadiah rumah pertama untuk putra-putri, dekat pusat kota.',
     pintuMasuk: 'WA, Facebook, jaringan bank prioritas',
     jalurFavorit: ['Rumah (entry 63/75)', 'Smart living', 'Hitung cash'],
-    ruangDibukaLebihDulu: 'Rumah entry → Hitung cash',
+    ruangDibukaLebihDulu: 'Rumah entry - Hitung cash',
     momenAha: 'Unit Rp650 juta dengan clubhouse tanpa membership terpisah',
-    keberatanUtama: 'Atas nama siapa → FAQ legal; tanpa janji imbal hasil',
+    keberatanUtama: 'Atas nama siapa - FAQ legal; tanpa janji imbal hasil',
     kartuAwal: ['#10', '#14', '#45', '#64', '#65', '#66', '#67', '#68', '#69', '#91', '#98'],
     targetCluster: 'nagoya',
     targetUnitId: 'B.06',
@@ -1792,9 +1792,9 @@ const CERMIN_PERSONA_DATA = {
     heroJudul: 'Mulai mencicil rumah sendiri, sebelum si kecil masuk SD.',
     pintuMasuk: 'Reels/TikTok "cicilan vs kontrak", WA Status',
     hookPertama: '"Bayar kontrak tiap tahun, atau mulai mencicil rumah sendiri?"',
-    jalurFavorit: 'Kuis → Hitung → Rumah (Gold) → Bersama (kolam, mini golf)',
+    jalurFavorit: 'Kuis - Hitung - Rumah (Gold) - Bersama (kolam, mini golf)',
     momenAha: 'Cicilan Nagoya B.03 dibandingkan biaya kontrak',
-    keberatanUtama: 'DP & KPR ditolak → simulasi DP, pra-cek KPR online, bank partner',
+    keberatanUtama: 'DP & KPR ditolak - simulasi DP, pra-cek KPR online, bank partner',
     unitName: 'Nagoya B.03 · Gold LB 75 m²',
     unitDesc: 'Mulai Rp 650 Juta (Cicilan Rp 4,8 Jt/bln) · 3 Kamar Hangat, Garasi Dalam & Akses Kolam Renang',
     unitCluster: 'nagoya',
@@ -1812,9 +1812,9 @@ const CERMIN_PERSONA_DATA = {
     heroJudul: 'Koridor Sudirman, dua garasi dalam, big lot hingga 125 m².',
     pintuMasuk: 'Facebook, Google "rumah Jl. Sudirman Sukoharjo", referral',
     hookPertama: '"Koridor Jenderal Sudirman. Dua garasi dalam. Big lot sampai 125 m²."',
-    jalurFavorit: 'Peta → Rumah (Diamond, big lot) → Di balik dinding → Hitung cash',
+    jalurFavorit: 'Peta - Rumah (Diamond, big lot) - Di balik dinding - Hitung cash',
     momenAha: 'Selisih cash keras vs tempo + spesifikasi teknis',
-    keberatanUtama: 'Kredibilitas → legal vault, rekening PT, progres bertanggal',
+    keberatanUtama: 'Kredibilitas - legal vault, rekening PT, progres bertanggal',
     unitName: 'Osaka A.09 / Tokyo A.01 · Diamond Big Lot (LB 110 m² / LT 125 m²)',
     unitDesc: 'Mulai Rp 1,15 M (Diskon Cash s.d Rp 80 Jt) · 4 KT, 3 KM & 2 Garasi Dalam',
     unitCluster: 'osaka',
@@ -1832,9 +1832,9 @@ const CERMIN_PERSONA_DATA = {
     heroJudul: 'Dekat tempat kerja, pulang malam tetap tenang.',
     pintuMasuk: 'Instagram, LinkedIn, QR presentasi di RS/kampus',
     hookPertama: '"Pulang shift malam tetap tenang. One-gate RFID, CCTV 4K, satpam 24 jam."',
-    jalurFavorit: 'Peta (waktu tempuh ke RSUD/Univet) → Keamanan → Rumah (kamar kerja)',
+    jalurFavorit: 'Peta (waktu tempuh ke RSUD/Univet) - Keamanan - Rumah (kamar kerja)',
     momenAha: 'Waktu tempuh 5–10 menit ke tempat kerja',
-    keberatanUtama: 'Waktu survei → video call tour & kunjungan malam/akhir pekan',
+    keberatanUtama: 'Waktu survei - video call tour & kunjungan malam/akhir pekan',
     unitName: 'Nagoya B.04 · Gold Worksuite (LB 75 m²)',
     unitDesc: 'Mulai Rp 699 Juta · 5–10 Menit ke RSUD Ir. Soekarno / Univet, One-Gate RFID 4K',
     unitCluster: 'nagoya',
@@ -1852,9 +1852,9 @@ const CERMIN_PERSONA_DATA = {
     heroJudul: 'Rumah di kampung halaman, bisa dilihat dari mana saja.',
     pintuMasuk: 'Iklan Meta/TikTok luar kota & luar negeri, YouTube tour',
     hookPertama: '"Lihat rumah di kampung halaman dari mana saja, hari ini juga."',
-    jalurFavorit: 'Mode Perantau → tur 360° → Legal → Video call',
+    jalurFavorit: 'Mode Perantau - tur 360° - Legal - Video call',
     momenAha: 'Video call langsung dari lokasi + update progres bulanan',
-    keberatanUtama: 'Takut penipuan → rekening resmi PT, verifikasi, kuasa keluarga',
+    keberatanUtama: 'Takut penipuan - rekening resmi PT, verifikasi, kuasa keluarga',
     unitName: 'Tokyo B.03 · Japandi Enclave (LB 80 m²)',
     unitDesc: 'Mulai Rp 775 Juta · Tur 360° Realtime & Rekening Escrow Resmi Bank Mandiri',
     unitCluster: 'tokyo',
@@ -1872,9 +1872,9 @@ const CERMIN_PERSONA_DATA = {
     heroJudul: 'Lebih ringan dirawat, lebih banyak waktu untuk keluarga.',
     pintuMasuk: 'Facebook, referral, QR di CFD/Gelora Merdeka',
     hookPertama: '"Rumah yang lebih ringan dirawat, dengan kolam dan gym di lingkungan sendiri."',
-    jalurFavorit: 'Bersama → Keamanan → Rumah → Layanan jual rumah lama',
+    jalurFavorit: 'Bersama - Keamanan - Rumah - Layanan jual rumah lama',
     momenAha: 'Concierge, teknisi on-call, dekat Gelora Merdeka',
-    keberatanUtama: 'Tangga 2 lantai & rumah lama → info denah, bantuan agen mitra',
+    keberatanUtama: 'Tangga 2 lantai & rumah lama - info denah, bantuan agen mitra',
     unitName: 'Osaka C.02 · Elderly Friendly (LB 95 m²)',
     unitDesc: 'Mulai Rp 890 Juta · Kamar Tidur Utama Lantai 1 Zero-Step, 3 Menit Gelora Merdeka',
     unitCluster: 'osaka',
@@ -1892,9 +1892,9 @@ const CERMIN_PERSONA_DATA = {
     heroJudul: 'Rumah pertama untuk putra-putri Anda.',
     pintuMasuk: 'WA, Facebook, jaringan bank prioritas',
     hookPertama: '"Hadiah rumah pertama untuk putra-putri, dekat pusat kota."',
-    jalurFavorit: 'Rumah (entry 63/75) → Smart living → Hitung cash',
+    jalurFavorit: 'Rumah (entry 63/75) - Smart living - Hitung cash',
     momenAha: 'Unit Rp650 juta dengan clubhouse tanpa membership terpisah',
-    keberatanUtama: 'Atas nama siapa → FAQ legal; tanpa janji imbal hasil',
+    keberatanUtama: 'Atas nama siapa - FAQ legal; tanpa janji imbal hasil',
     unitName: 'Nagoya B.06 · Entry T60/72',
     unitDesc: 'Mulai Rp 650 Juta · SHM Langsung Atas Nama Anak, Bebas Membership Clubhouse',
     unitCluster: 'nagoya',
@@ -5440,7 +5440,7 @@ function renderPersonaDedicatedPage(key) {
         <div class="persona-surat-footer">
           <span class="persona-surat-theme">${p.themeTitle}</span>
           <button type="button" class="btn-persona-surat-view" onclick="switchLandingTab('Surat'); setTimeout(() => renderSuratTheme(${p.themeIdx}), 150);">
-            Buka di Surat Cinta →
+            Buka di Surat Cinta
           </button>
         </div>
       </div>
@@ -5486,7 +5486,7 @@ function renderPersonaDedicatedPage(key) {
             <span class="persona-step-circle">${idx + 1}</span>
             <div class="persona-step-info">
               <strong class="persona-step-title">${step}</strong>
-              <small class="persona-step-action">Jelajahi →</small>
+              <small class="persona-step-action">Jelajahi</small>
             </div>
           </div>
         `).join('')}
@@ -5576,7 +5576,7 @@ function renderPersonaDedicatedPage(key) {
         <span>Konsultasi Jalur ${data.badge} via WhatsApp</span>
       </a>
       <button type="button" class="btn-persona-siteplan" onclick="switchLandingTab('SitePlan')">
-        Lihat Ketersediaan di Site Plan Kawasan →
+        Lihat Ketersediaan di Site Plan Kawasan
       </button>
     </div>
   `;
@@ -8070,7 +8070,7 @@ function initDetailUnitLeafletMap(unit) {
         <strong style="color:#11332a; font-size:12px; display:block;">Klaster ${c.name}</strong>
         <span style="font-size:10px; color:#b39255; font-weight:700; display:block; margin:2px 0 6px;">${c.tier}</span>
         <button type="button" class="btn-primary-forest" onclick="selectClusterFromMapAndGoToPackages('${c.key}')" style="padding:4px 10px; font-size:10.5px; border-radius:4px; cursor:pointer;">
-          Pilih Paket Klaster Ini (Kembali ke Pilihan Paket) →
+          Pilih Paket Klaster Ini (Kembali ke Pilihan Paket)
         </button>
       </div>
     `);
@@ -10981,7 +10981,7 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
         <button type="button" class="btn-primary-forest" onclick="toggleDenahStudioMode(true, '${targetContainerId}')"
           style="width:100%; min-height:44px; margin-top:14px; display:flex; align-items:center; justify-content:center; gap:8px;">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          <span>Buka Studio Kustomisasi Tata Ruang (Drag &amp; Drop) →</span>
+          <span>Buka Studio Kustomisasi Tata Ruang (Drag &amp; Drop)</span>
         </button>
       </div>
 
