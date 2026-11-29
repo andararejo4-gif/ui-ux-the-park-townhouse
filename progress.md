@@ -6878,3 +6878,55 @@ ode -c app.js.
     - Hero stage height = `340px`, image display = `block`, height = `340px`, src verified.
     - Denah LB section: `bg = rgb(255, 255, 255)`, disabled button text strong color = `rgb(71, 85, 105)` (slate-700), small color = `rgb(100, 116, 139)` (slate-500) (high contrast).
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-29] Progress #151: Synchronize Official November 2026 Pricelist (CK, CT12, CT24, KPR) from Consumer PDF Document
+- **Context & Objective**:
+  - Extract and synchronize all 30 unit prices from the official document `PRICELIST THE PARK TOWNHOUSE NOVEMBER 2026 - KONSUMEN - A4 PRINT.pdf`.
+  - Ensure all 4 payment schemes (Cash Keras, Cash Tempo 12 Bulan, Cash Tempo 24 Bulan, and KPR) match the document exactly down to the Rupiah.
+  - Apply the rule: if a unit is not present in the pricelist document (e.g. Kavling Nagoya A.01 which is already sold), set price to 0.
+- **Key Changes Implemented**:
+  - **30-Unit Pricelist Master Database (`PRICELIST_30_UNITS` in `app.js`)**:
+    - **Nagoya (14 units)**:
+      - A.02: LT 88 / LB 95 — CK Rp 925 jt · CT12 Rp 972 jt · CT24 Rp 1.064 jt · KPR Rp 972 jt.
+      - A.03: LT 88 / LB 95 — CK Rp 910 jt · CT12 Rp 956 jt · CT24 Rp 1.047 jt · KPR Rp 956 jt.
+      - A.04: LT 88 / LB 95 — CK Rp 890 jt · CT12 Rp 935 jt · CT24 Rp 1.024 jt · KPR Rp 935 jt.
+      - A.05: LT 88 / LB 70 — CK Rp 800 jt · CT12 Rp 840 jt · CT24 Rp 920 jt · KPR Rp 840 jt.
+      - A.06: LT 88 / LB 70 — CK Rp 800 jt · CT12 Rp 840 jt · CT24 Rp 920 jt · KPR Rp 840 jt.
+      - A.07: LT 88 / LB 95 — CK Rp 890 jt · CT12 Rp 935 jt · CT24 Rp 1.024 jt · KPR Rp 935 jt.
+      - A.08: LT 88 / LB 95 — CK Rp 920 jt · CT12 Rp 966 jt · CT24 Rp 1.058 jt · KPR Rp 966 jt.
+      - A.09: LT 88 / LB 95 — CK Rp 935 jt · CT12 Rp 982 jt · CT24 Rp 1.076 jt · KPR Rp 982 jt.
+      - B.02, B.03, B.04: LT 63 / LB 75 — CK Rp 650 jt · CT12 Rp 683 jt · CT24 Rp 748 jt · KPR Rp 683 jt.
+      - B.05: LT 99 / LB 80 — CK Rp 925 jt · CT12 Rp 972 jt · CT24 Rp 1.064 jt · KPR Rp 972 jt.
+      - B.06: LT 99 / LB 110 — CK Rp 1.045 jt · CT12 Rp 1.098 jt · CT24 Rp 1.202 jt · KPR Rp 1.098 jt.
+      - B.07: LT 99 / LB 110 — CK Rp 1.095 jt · CT12 Rp 1.150 jt · CT24 Rp 1.260 jt · KPR Rp 1.150 jt.
+    - **Osaka (9 units)**:
+      - A.01, A.05: LT 90 / LB 95 — CK Rp 960 jt · CT12 Rp 1.008 jt · CT24 Rp 1.104 jt · KPR Rp 1.008 jt.
+      - A.02, A.04: LT 90 / LB 95 — CK Rp 930 jt · CT12 Rp 977 jt · CT24 Rp 1.070 jt · KPR Rp 977 jt.
+      - A.03: LT 90 / LB 70 — CK Rp 840 jt · CT12 Rp 882 jt · CT24 Rp 966 jt · KPR Rp 882 jt.
+      - A.06: LT 100 / LB 95 — CK Rp 1.025 jt · CT12 Rp 1.077 jt · CT24 Rp 1.179 jt · KPR Rp 1.077 jt.
+      - A.07: LT 100 / LB 70 — CK Rp 905 jt · CT12 Rp 951 jt · CT24 Rp 1.041 jt · KPR Rp 951 jt.
+      - A.08: LT 110 / LB 80 — CK Rp 1.005 jt · CT12 Rp 1.056 jt · CT24 Rp 1.156 jt · KPR Rp 1.056 jt.
+      - A.09: LT 110 / LB 110 — CK Rp 1.150 jt · CT12 Rp 1.208 jt · CT24 Rp 1.323 jt · KPR Rp 1.208 jt.
+    - **Tokyo (7 units)**:
+      - B.01, B.04: LT 90 / LB 95 — CK Rp 960 jt · CT12 Rp 1.008 jt · CT24 Rp 1.104 jt · KPR Rp 1.008 jt.
+      - B.02, B.05: LT 90 / LB 95 — CK Rp 940 jt · CT12 Rp 987 jt · CT24 Rp 1.081 jt · KPR Rp 987 jt.
+      - B.03: LT 93 / LB 60 — CK Rp 775 jt · CT12 Rp 814 jt · CT24 Rp 892 jt · KPR Rp 814 jt.
+      - B.06: LT 90 / LB 70 — CK Rp 850 jt · CT12 Rp 893 jt · CT24 Rp 978 jt · KPR Rp 893 jt.
+      - B.07: LT 125 / LB 95 — CK Rp 1.090 jt · CT12 Rp 1.145 jt · CT24 Rp 1.254 jt · KPR Rp 1.145 jt.
+  - **Surat Cinta Official Price Matrix (`PRICE_CATALOG` in `app.js`)**:
+    - Expanded from generic grouped tiers to all 30 specific individual units (14 in Nagoya, 9 in Osaka, 7 in Tokyo) showing formatted exact Cash Keras, Cash Tempo 12 Bln, Cash Tempo 24 Bln, and KPR values.
+  - **Catalog & Siteplan Consistency (`app.js`)**:
+    - Updated `CATALOG_INVENTORY` for B.05 (Rp 925 jt), B.06 (Rp 1.045 jt), B.07 (Rp 1.095 jt), and A.01 (`priceMillion: 0`, status 'Terjual').
+    - Updated `SITEPLAN_DATA` lots for Nagoya B.05, B.06, B.07 to exact prices and LB specs.
+- **Verification**:
+  - Node syntax check: `node -c app.js` (PASS).
+  - Live Chrome DevTools evaluation:
+    - `total30Units`: 30 units matched.
+    - `sampleNagoyaB05`: `ck: 925000000, ct12: 972000000, ct24: 1064000000, kpr: 972000000` (MATCH).
+    - `sampleOsakaA08`: `ck: 1005000000, ct12: 1056000000, ct24: 1156000000, kpr: 1056000000` (MATCH).
+    - `sampleTokyoB03`: `ck: 775000000, ct12: 814000000, ct24: 892000000, kpr: 814000000` (MATCH).
+    - A.01 price: 0 (Terjual).
+    - Surat Cinta price cards: 14 cards (Nagoya), 9 cards (Osaka), 7 cards (Tokyo).
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

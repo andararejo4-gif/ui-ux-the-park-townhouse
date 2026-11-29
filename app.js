@@ -2307,9 +2307,9 @@ const SITEPLAN_DATA = {
       { id: 'B.02', markerLabel: 'B.02', name: 'Nagoya B.02', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Dekat Kolam', x: 69.2, y: 58.5 },
       { id: 'B.03', markerLabel: 'B.03', name: 'Nagoya B.03', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia', x: 74.2, y: 58.5 },
       { id: 'B.04', markerLabel: 'B.04', name: 'Nagoya B.04', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Entry', x: 79.1, y: 58.5 },
-      { id: 'B.05', markerLabel: 'B.05', name: 'Nagoya B.05', type: 'Nagoya Diamond (LB 80/99)', area: '99 m²', price: 'Rp 795 Juta', status: 'Tersedia · Hook 99 m²', x: 84.2, y: 58.5 },
-      { id: 'B.06', markerLabel: 'B.06', name: 'Nagoya B.06', type: 'Nagoya Diamond (LB 80/99)', area: '99 m²', price: 'Rp 795 Juta', status: 'Tersedia · 99 m²', x: 89.8, y: 58.5 },
-      { id: 'B.07', markerLabel: 'B.07', name: 'Nagoya B.07', type: 'Nagoya Diamond (LB 80/99)', area: '99 m²', price: 'Rp 825 Juta', status: 'Tersedia · Hook 99 m²', x: 95.2, y: 58.5 }
+      { id: 'B.05', markerLabel: 'B.05', name: 'Nagoya B.05', type: 'Nagoya Diamond (LB 80)', area: '99 m²', price: 'Rp 925 Juta', status: 'Tersedia · Hook 99 m²', x: 84.2, y: 58.5 },
+      { id: 'B.06', markerLabel: 'B.06', name: 'Nagoya B.06', type: 'Nagoya Diamond (LB 110)', area: '99 m²', price: 'Rp 1,045 Milyar', status: 'Tersedia · 99 m²', x: 89.8, y: 58.5 },
+      { id: 'B.07', markerLabel: 'B.07', name: 'Nagoya B.07', type: 'Nagoya Diamond (LB 110)', area: '99 m²', price: 'Rp 1,095 Milyar', status: 'Tersedia · Hook 99 m²', x: 95.2, y: 58.5 }
     ]
   },
   osaka: {
@@ -3506,7 +3506,7 @@ function reopenStoryTour() {
    -------------------------------------------------------------------------- */
 const CATALOG_INVENTORY = [
   // NAGOYA (15 Units) - T60 & T80
-  { id: 'A.01', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 88, lb: 60, priceMillion: 699, status: 'Terjual', pos: 'gate' },
+  { id: 'A.01', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 88, lb: 60, priceMillion: 0, status: 'Terjual', pos: 'gate' },
   { id: 'A.02', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 88, lb: 60, priceMillion: 925, status: 'Tersedia', pos: 'gate' },
   { id: 'A.03', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 88, lb: 80, priceMillion: 910, status: 'Tersedia', pos: 'inner' },
   { id: 'A.04', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 88, lb: 60, priceMillion: 890, status: 'Tersedia', pos: 'inner' },
@@ -3518,9 +3518,9 @@ const CATALOG_INVENTORY = [
   { id: 'B.02', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 63, lb: 60, priceMillion: 650, status: 'Tersedia', pos: 'gate' },
   { id: 'B.03', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 63, lb: 60, priceMillion: 650, status: 'Tersedia', pos: 'inner' },
   { id: 'B.04', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 63, lb: 60, priceMillion: 650, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.05', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 99, lb: 80, priceMillion: 795, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.06', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 99, lb: 80, priceMillion: 795, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.07', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 99, lb: 80, priceMillion: 825, status: 'Tersedia', pos: 'hook' },
+  { id: 'B.05', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 99, lb: 80, priceMillion: 925, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.06', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 99, lb: 80, priceMillion: 1045, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.07', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 99, lb: 80, priceMillion: 1095, status: 'Tersedia', pos: 'hook' },
 
   // TOKYO (7 Units) - T60 & T80
   { id: 'B.1', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 90, lb: 80, priceMillion: 960, status: 'Tersedia', pos: 'gate' },
@@ -3577,10 +3577,10 @@ const SHOWCASE_CLUSTER_DATA = {
       { id: 'B.02', beds: 3, baths: 2, lt: 63, price: 'Rp 650 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
       { id: 'B.03', beds: 3, baths: 2, lt: 63, price: 'Rp 650 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
       { id: 'B.04', beds: 3, baths: 2, lt: 63, price: 'Rp 650 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
-      { id: 'B.05', beds: 4, baths: 3, lt: 99, price: 'Rp 795 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
-      { id: 'B.06', beds: 4, baths: 3, lt: 99, price: 'Rp 795 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
-      { id: 'B.07', beds: 4, baths: 3, lt: 99, price: 'Rp 825 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
-      { id: 'A.01', beds: 3, baths: 2, lt: 88, price: 'Terjual', status: 'Terjual', img: 'assets/drive/dalam-9.png' }
+      { id: 'B.05', beds: 4, baths: 3, lt: 99, price: 'Rp 925 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
+      { id: 'B.06', beds: 4, baths: 3, lt: 99, price: 'Rp 1,045 Milyar', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
+      { id: 'B.07', beds: 4, baths: 3, lt: 99, price: 'Rp 1,095 Milyar', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
+      { id: 'A.01', beds: 3, baths: 2, lt: 88, price: 'Rp 0 (Terjual)', status: 'Terjual', img: 'assets/drive/dalam-9.png' }
     ]
   },
   tokyo: {
@@ -8589,18 +8589,40 @@ let currentPriceCluster = 'nagoya';
 
 const PRICE_CATALOG = {
   nagoya: [
-    { id: 'Nagoya B.02–B.04', spec: 'LB 75 m² · LT 63 m² · 3 KT / 2 KM', ck: 'Rp 650 Juta', ct12: 'Rp 57,5 jt / bln', ct24: 'Rp 30,5 jt / bln', kpr: 'Rp 4,2 jt / bln' },
-    { id: 'Nagoya A.02–A.08', spec: 'LB 75 m² · LT 60 m² · 3 KT / 2 KM', ck: 'Rp 699 Juta', ct12: 'Rp 61,8 jt / bln', ct24: 'Rp 32,8 jt / bln', kpr: 'Rp 4,5 jt / bln' },
-    { id: 'Nagoya A.03–A.09', spec: 'LB 80 m² · LT 80 m² · 4 KT / 3 KM', ck: 'Rp 782–796 Jt', ct12: 'Rp 69,2 jt / bln', ct24: 'Rp 36,8 jt / bln', kpr: 'Rp 5,1 jt / bln' },
-    { id: 'Nagoya B.05–B.07', spec: 'LB 80 m² · LT 88 m² · 4 KT / 3 KM', ck: 'Rp 857–862 Jt', ct12: 'Rp 75,8 jt / bln', ct24: 'Rp 40,2 jt / bln', kpr: 'Rp 5,6 jt / bln' }
+    { id: 'Nagoya A.02', spec: 'LB 95 m² · LT 88 m²', ck: 'Rp 925.000.000', ct12: 'Rp 972.000.000', ct24: 'Rp 1.064.000.000', kpr: 'Rp 972.000.000' },
+    { id: 'Nagoya A.03', spec: 'LB 95 m² · LT 88 m²', ck: 'Rp 910.000.000', ct12: 'Rp 956.000.000', ct24: 'Rp 1.047.000.000', kpr: 'Rp 956.000.000' },
+    { id: 'Nagoya A.04', spec: 'LB 95 m² · LT 88 m²', ck: 'Rp 890.000.000', ct12: 'Rp 935.000.000', ct24: 'Rp 1.024.000.000', kpr: 'Rp 935.000.000' },
+    { id: 'Nagoya A.05', spec: 'LB 70 m² · LT 88 m²', ck: 'Rp 800.000.000', ct12: 'Rp 840.000.000', ct24: 'Rp 920.000.000', kpr: 'Rp 840.000.000' },
+    { id: 'Nagoya A.06', spec: 'LB 70 m² · LT 88 m²', ck: 'Rp 800.000.000', ct12: 'Rp 840.000.000', ct24: 'Rp 920.000.000', kpr: 'Rp 840.000.000' },
+    { id: 'Nagoya A.07', spec: 'LB 95 m² · LT 88 m²', ck: 'Rp 890.000.000', ct12: 'Rp 935.000.000', ct24: 'Rp 1.024.000.000', kpr: 'Rp 935.000.000' },
+    { id: 'Nagoya A.08', spec: 'LB 95 m² · LT 88 m²', ck: 'Rp 920.000.000', ct12: 'Rp 966.000.000', ct24: 'Rp 1.058.000.000', kpr: 'Rp 966.000.000' },
+    { id: 'Nagoya A.09', spec: 'LB 95 m² · LT 88 m²', ck: 'Rp 935.000.000', ct12: 'Rp 982.000.000', ct24: 'Rp 1.076.000.000', kpr: 'Rp 982.000.000' },
+    { id: 'Nagoya B.02', spec: 'LB 75 m² · LT 63 m²', ck: 'Rp 650.000.000', ct12: 'Rp 683.000.000', ct24: 'Rp 748.000.000', kpr: 'Rp 683.000.000' },
+    { id: 'Nagoya B.03', spec: 'LB 75 m² · LT 63 m²', ck: 'Rp 650.000.000', ct12: 'Rp 683.000.000', ct24: 'Rp 748.000.000', kpr: 'Rp 683.000.000' },
+    { id: 'Nagoya B.04', spec: 'LB 75 m² · LT 63 m²', ck: 'Rp 650.000.000', ct12: 'Rp 683.000.000', ct24: 'Rp 748.000.000', kpr: 'Rp 683.000.000' },
+    { id: 'Nagoya B.05', spec: 'LB 80 m² · LT 99 m²', ck: 'Rp 925.000.000', ct12: 'Rp 972.000.000', ct24: 'Rp 1.064.000.000', kpr: 'Rp 972.000.000' },
+    { id: 'Nagoya B.06', spec: 'LB 110 m² · LT 99 m²', ck: 'Rp 1.045.000.000', ct12: 'Rp 1.098.000.000', ct24: 'Rp 1.202.000.000', kpr: 'Rp 1.098.000.000' },
+    { id: 'Nagoya B.07', spec: 'LB 110 m² · LT 99 m²', ck: 'Rp 1.095.000.000', ct12: 'Rp 1.150.000.000', ct24: 'Rp 1.260.000.000', kpr: 'Rp 1.150.000.000' }
   ],
   tokyo: [
-    { id: 'Tokyo B.1–B.3', spec: 'LB 80 m² · LT 80 m² · 3 KT / 2 KM', ck: 'Rp 679 Juta', ct12: 'Rp 60,1 jt / bln', ct24: 'Rp 31,9 jt / bln', kpr: 'Rp 4,4 jt / bln' },
-    { id: 'Tokyo B.4–B.7', spec: 'LB 80 m² · LT 80 m² · 3 KT / 2 KM', ck: 'Rp 720 Juta', ct12: 'Rp 63,8 jt / bln', ct24: 'Rp 33,9 jt / bln', kpr: 'Rp 4,7 jt / bln' }
+    { id: 'Tokyo B.01', spec: 'LB 95 m² · LT 90 m²', ck: 'Rp 960.000.000', ct12: 'Rp 1.008.000.000', ct24: 'Rp 1.104.000.000', kpr: 'Rp 1.008.000.000' },
+    { id: 'Tokyo B.02', spec: 'LB 95 m² · LT 90 m²', ck: 'Rp 940.000.000', ct12: 'Rp 987.000.000', ct24: 'Rp 1.081.000.000', kpr: 'Rp 987.000.000' },
+    { id: 'Tokyo B.03', spec: 'LB 60 m² · LT 93 m²', ck: 'Rp 775.000.000', ct12: 'Rp 814.000.000', ct24: 'Rp 892.000.000', kpr: 'Rp 814.000.000' },
+    { id: 'Tokyo B.04', spec: 'LB 95 m² · LT 90 m²', ck: 'Rp 960.000.000', ct12: 'Rp 1.008.000.000', ct24: 'Rp 1.104.000.000', kpr: 'Rp 1.008.000.000' },
+    { id: 'Tokyo B.05', spec: 'LB 95 m² · LT 90 m²', ck: 'Rp 940.000.000', ct12: 'Rp 987.000.000', ct24: 'Rp 1.081.000.000', kpr: 'Rp 987.000.000' },
+    { id: 'Tokyo B.06', spec: 'LB 70 m² · LT 90 m²', ck: 'Rp 850.000.000', ct12: 'Rp 893.000.000', ct24: 'Rp 978.000.000', kpr: 'Rp 893.000.000' },
+    { id: 'Tokyo B.07', spec: 'LB 95 m² · LT 125 m²', ck: 'Rp 1.090.000.000', ct12: 'Rp 1.145.000.000', ct24: 'Rp 1.254.000.000', kpr: 'Rp 1.145.000.000' }
   ],
   osaka: [
-    { id: 'Osaka A.1–A.4', spec: 'LB 110 m² · LT 90 m² · 4 KT / 3 KM', ck: 'Rp 895 Juta', ct12: 'Rp 79,2 jt / bln', ct24: 'Rp 42,1 jt / bln', kpr: 'Rp 5,8 jt / bln' },
-    { id: 'Osaka A.5–A.9', spec: 'LB 110 m² · LT 125 m² · 4 KT / 3 KM', ck: 'Rp 1.120 Juta', ct12: 'Rp 99,1 jt / bln', ct24: 'Rp 52,6 jt / bln', kpr: 'Rp 7,3 jt / bln' }
+    { id: 'Osaka A.01', spec: 'LB 95 m² · LT 90 m²', ck: 'Rp 960.000.000', ct12: 'Rp 1.008.000.000', ct24: 'Rp 1.104.000.000', kpr: 'Rp 1.008.000.000' },
+    { id: 'Osaka A.02', spec: 'LB 95 m² · LT 90 m²', ck: 'Rp 930.000.000', ct12: 'Rp 977.000.000', ct24: 'Rp 1.070.000.000', kpr: 'Rp 977.000.000' },
+    { id: 'Osaka A.03', spec: 'LB 70 m² · LT 90 m²', ck: 'Rp 840.000.000', ct12: 'Rp 882.000.000', ct24: 'Rp 966.000.000', kpr: 'Rp 882.000.000' },
+    { id: 'Osaka A.04', spec: 'LB 95 m² · LT 90 m²', ck: 'Rp 930.000.000', ct12: 'Rp 977.000.000', ct24: 'Rp 1.070.000.000', kpr: 'Rp 977.000.000' },
+    { id: 'Osaka A.05', spec: 'LB 95 m² · LT 90 m²', ck: 'Rp 960.000.000', ct12: 'Rp 1.008.000.000', ct24: 'Rp 1.104.000.000', kpr: 'Rp 1.008.000.000' },
+    { id: 'Osaka A.06', spec: 'LB 95 m² · LT 100 m²', ck: 'Rp 1.025.000.000', ct12: 'Rp 1.077.000.000', ct24: 'Rp 1.179.000.000', kpr: 'Rp 1.077.000.000' },
+    { id: 'Osaka A.07', spec: 'LB 70 m² · LT 100 m²', ck: 'Rp 905.000.000', ct12: 'Rp 951.000.000', ct24: 'Rp 1.041.000.000', kpr: 'Rp 951.000.000' },
+    { id: 'Osaka A.08', spec: 'LB 80 m² · LT 110 m²', ck: 'Rp 1.005.000.000', ct12: 'Rp 1.056.000.000', ct24: 'Rp 1.156.000.000', kpr: 'Rp 1.056.000.000' },
+    { id: 'Osaka A.09', spec: 'LB 110 m² · LT 110 m²', ck: 'Rp 1.150.000.000', ct12: 'Rp 1.208.000.000', ct24: 'Rp 1.323.000.000', kpr: 'Rp 1.208.000.000' }
   ]
 };
 
@@ -11971,41 +11993,41 @@ function saveCustomRoomLayout() {
    OFFICIAL NOVEMBER 2026 PRICELIST & PACKAGE TIER SPECIFICATIONS
    ========================================================================== */
 const PRICELIST_30_UNITS = [
-  // NAGOYA (14 Units)
-  { id: 'A.02', altId: 'A.2', cluster: 'nagoya', lt: 88, lb: 95, ck: 925000000, ct12: 1017500000, ct24: 1110000000, kpr: 1156250000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.03', altId: 'A.3', cluster: 'nagoya', lt: 88, lb: 95, ck: 910000000, ct12: 1001000000, ct24: 1092000000, kpr: 1137500000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.04', altId: 'A.4', cluster: 'nagoya', lt: 88, lb: 95, ck: 890000000, ct12: 979000000, ct24: 1068000000, kpr: 1112500000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.05', altId: 'A.5', cluster: 'nagoya', lt: 88, lb: 70, ck: 800000000, ct12: 880000000, ct24: 960000000, kpr: 1000000000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.06', altId: 'A.6', cluster: 'nagoya', lt: 88, lb: 70, ck: 800000000, ct12: 880000000, ct24: 960000000, kpr: 1000000000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.07', altId: 'A.7', cluster: 'nagoya', lt: 88, lb: 95, ck: 890000000, ct12: 979000000, ct24: 1068000000, kpr: 1112500000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.08', altId: 'A.8', cluster: 'nagoya', lt: 88, lb: 95, ck: 920000000, ct12: 1012000000, ct24: 1104000000, kpr: 1150000000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.09', altId: 'A.9', cluster: 'nagoya', lt: 88, lb: 95, ck: 935000000, ct12: 1028500000, ct24: 1122000000, kpr: 1168750000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'B.02', altId: 'B.2', cluster: 'nagoya', lt: 63, lb: 75, ck: 650000000, ct12: 715000000, ct24: 780000000, kpr: 812500000, tier: 'gold', ecoLb: [60, 75] },
-  { id: 'B.03', altId: 'B.3', cluster: 'nagoya', lt: 63, lb: 75, ck: 650000000, ct12: 715000000, ct24: 780000000, kpr: 812500000, tier: 'gold', ecoLb: [60, 75] },
-  { id: 'B.04', altId: 'B.4', cluster: 'nagoya', lt: 63, lb: 75, ck: 650000000, ct12: 715000000, ct24: 780000000, kpr: 812500000, tier: 'gold', ecoLb: [60, 75] },
-  { id: 'B.05', altId: 'B.5', cluster: 'nagoya', lt: 99, lb: 80, ck: 925000000, ct12: 1017500000, ct24: 1110000000, kpr: 1156250000, tier: 'diamond', ecoLb: [80, 110] },
-  { id: 'B.06', altId: 'B.6', cluster: 'nagoya', lt: 99, lb: 110, ck: 1045000000, ct12: 1149500000, ct24: 1254000000, kpr: 1306250000, tier: 'diamond', ecoLb: [80, 110] },
-  { id: 'B.07', altId: 'B.7', cluster: 'nagoya', lt: 99, lb: 110, ck: 1095000000, ct12: 1204500000, ct24: 1314000000, kpr: 1368750000, tier: 'diamond', ecoLb: [80, 110] },
+  // NAGOYA (14 Units) - Official November 2026 Pricelist (CK, CT12, CT24, KPR)
+  { id: 'A.02', altId: 'A.2', cluster: 'nagoya', lt: 88, lb: 95, ck: 925000000, ct12: 972000000, ct24: 1064000000, kpr: 972000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.03', altId: 'A.3', cluster: 'nagoya', lt: 88, lb: 95, ck: 910000000, ct12: 956000000, ct24: 1047000000, kpr: 956000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.04', altId: 'A.4', cluster: 'nagoya', lt: 88, lb: 95, ck: 890000000, ct12: 935000000, ct24: 1024000000, kpr: 935000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.05', altId: 'A.5', cluster: 'nagoya', lt: 88, lb: 70, ck: 800000000, ct12: 840000000, ct24: 920000000, kpr: 840000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.06', altId: 'A.6', cluster: 'nagoya', lt: 88, lb: 70, ck: 800000000, ct12: 840000000, ct24: 920000000, kpr: 840000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.07', altId: 'A.7', cluster: 'nagoya', lt: 88, lb: 95, ck: 890000000, ct12: 935000000, ct24: 1024000000, kpr: 935000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.08', altId: 'A.8', cluster: 'nagoya', lt: 88, lb: 95, ck: 920000000, ct12: 966000000, ct24: 1058000000, kpr: 966000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.09', altId: 'A.9', cluster: 'nagoya', lt: 88, lb: 95, ck: 935000000, ct12: 982000000, ct24: 1076000000, kpr: 982000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'B.02', altId: 'B.2', cluster: 'nagoya', lt: 63, lb: 75, ck: 650000000, ct12: 683000000, ct24: 748000000, kpr: 683000000, tier: 'gold', ecoLb: [60, 75] },
+  { id: 'B.03', altId: 'B.3', cluster: 'nagoya', lt: 63, lb: 75, ck: 650000000, ct12: 683000000, ct24: 748000000, kpr: 683000000, tier: 'gold', ecoLb: [60, 75] },
+  { id: 'B.04', altId: 'B.4', cluster: 'nagoya', lt: 63, lb: 75, ck: 650000000, ct12: 683000000, ct24: 748000000, kpr: 683000000, tier: 'gold', ecoLb: [60, 75] },
+  { id: 'B.05', altId: 'B.5', cluster: 'nagoya', lt: 99, lb: 80, ck: 925000000, ct12: 972000000, ct24: 1064000000, kpr: 972000000, tier: 'diamond', ecoLb: [80, 110] },
+  { id: 'B.06', altId: 'B.6', cluster: 'nagoya', lt: 99, lb: 110, ck: 1045000000, ct12: 1098000000, ct24: 1202000000, kpr: 1098000000, tier: 'diamond', ecoLb: [80, 110] },
+  { id: 'B.07', altId: 'B.7', cluster: 'nagoya', lt: 99, lb: 110, ck: 1095000000, ct12: 1150000000, ct24: 1260000000, kpr: 1150000000, tier: 'diamond', ecoLb: [80, 110] },
 
-  // OSAKA (9 Units)
-  { id: 'A.01', altId: 'A.1', cluster: 'osaka', lt: 90, lb: 95, ck: 960000000, ct12: 1056000000, ct24: 1152000000, kpr: 1200000000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.02', altId: 'A.2', cluster: 'osaka', lt: 90, lb: 95, ck: 930000000, ct12: 1023000000, ct24: 1116000000, kpr: 1162500000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.03', altId: 'A.3', cluster: 'osaka', lt: 90, lb: 70, ck: 840000000, ct12: 924000000, ct24: 1008000000, kpr: 1050000000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.04', altId: 'A.4', cluster: 'osaka', lt: 90, lb: 95, ck: 930000000, ct12: 1023000000, ct24: 1116000000, kpr: 1162500000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.05', altId: 'A.5', cluster: 'osaka', lt: 90, lb: 95, ck: 960000000, ct12: 1056000000, ct24: 1152000000, kpr: 1200000000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.06', altId: 'A.6', cluster: 'osaka', lt: 100, lb: 95, ck: 1025000000, ct12: 1127500000, ct24: 1230000000, kpr: 1281250000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.07', altId: 'A.7', cluster: 'osaka', lt: 100, lb: 70, ck: 905000000, ct12: 995500000, ct24: 1086000000, kpr: 1131250000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'A.08', altId: 'A.8', cluster: 'osaka', lt: 110, lb: 80, ck: 1005000000, ct12: 1105500000, ct24: 1206000000, kpr: 1256250000, tier: 'diamond', ecoLb: [80, 110] },
-  { id: 'A.09', altId: 'A.9', cluster: 'osaka', lt: 110, lb: 110, ck: 1150000000, ct12: 1265000000, ct24: 1380000000, kpr: 1437500000, tier: 'diamond', ecoLb: [80, 110] },
+  // OSAKA (9 Units) - Official November 2026 Pricelist (CK, CT12, CT24, KPR)
+  { id: 'A.01', altId: 'A.1', cluster: 'osaka', lt: 90, lb: 95, ck: 960000000, ct12: 1008000000, ct24: 1104000000, kpr: 1008000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.02', altId: 'A.2', cluster: 'osaka', lt: 90, lb: 95, ck: 930000000, ct12: 977000000, ct24: 1070000000, kpr: 977000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.03', altId: 'A.3', cluster: 'osaka', lt: 90, lb: 70, ck: 840000000, ct12: 882000000, ct24: 966000000, kpr: 882000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.04', altId: 'A.4', cluster: 'osaka', lt: 90, lb: 95, ck: 930000000, ct12: 977000000, ct24: 1070000000, kpr: 977000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.05', altId: 'A.5', cluster: 'osaka', lt: 90, lb: 95, ck: 960000000, ct12: 1008000000, ct24: 1104000000, kpr: 1008000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.06', altId: 'A.6', cluster: 'osaka', lt: 100, lb: 95, ck: 1025000000, ct12: 1077000000, ct24: 1179000000, kpr: 1077000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.07', altId: 'A.7', cluster: 'osaka', lt: 100, lb: 70, ck: 905000000, ct12: 951000000, ct24: 1041000000, kpr: 951000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'A.08', altId: 'A.8', cluster: 'osaka', lt: 110, lb: 80, ck: 1005000000, ct12: 1056000000, ct24: 1156000000, kpr: 1056000000, tier: 'diamond', ecoLb: [80, 110] },
+  { id: 'A.09', altId: 'A.9', cluster: 'osaka', lt: 110, lb: 110, ck: 1150000000, ct12: 1208000000, ct24: 1323000000, kpr: 1208000000, tier: 'diamond', ecoLb: [80, 110] },
 
-  // TOKYO (7 Units)
-  { id: 'B.01', altId: 'B.1', cluster: 'tokyo', lt: 90, lb: 95, ck: 960000000, ct12: 1056000000, ct24: 1152000000, kpr: 1200000000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'B.02', altId: 'B.2', cluster: 'tokyo', lt: 90, lb: 95, ck: 940000000, ct12: 1034000000, ct24: 1128000000, kpr: 1175000000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'B.03', altId: 'B.3', cluster: 'tokyo', lt: 93, lb: 60, ck: 775000000, ct12: 852500000, ct24: 930000000, kpr: 968750000, tier: 'ekonomis', ecoLb: [60, 75] },
-  { id: 'B.04', altId: 'B.4', cluster: 'tokyo', lt: 90, lb: 95, ck: 960000000, ct12: 1056000000, ct24: 1152000000, kpr: 1200000000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'B.05', altId: 'B.5', cluster: 'tokyo', lt: 90, lb: 95, ck: 940000000, ct12: 1034000000, ct24: 1128000000, kpr: 1175000000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'B.06', altId: 'B.6', cluster: 'tokyo', lt: 90, lb: 70, ck: 850000000, ct12: 935000000, ct24: 1020000000, kpr: 1062500000, tier: 'platinum', ecoLb: [70, 95] },
-  { id: 'B.07', altId: 'B.7', cluster: 'tokyo', lt: 125, lb: 95, ck: 1090000000, ct12: 1199000000, ct24: 1308000000, kpr: 1362500000, tier: 'platinum', ecoLb: [70, 95] }
+  // TOKYO (7 Units) - Official November 2026 Pricelist (CK, CT12, CT24, KPR)
+  { id: 'B.01', altId: 'B.1', cluster: 'tokyo', lt: 90, lb: 95, ck: 960000000, ct12: 1008000000, ct24: 1104000000, kpr: 1008000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'B.02', altId: 'B.2', cluster: 'tokyo', lt: 90, lb: 95, ck: 940000000, ct12: 987000000, ct24: 1081000000, kpr: 987000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'B.03', altId: 'B.3', cluster: 'tokyo', lt: 93, lb: 60, ck: 775000000, ct12: 814000000, ct24: 892000000, kpr: 814000000, tier: 'ekonomis', ecoLb: [60, 75] },
+  { id: 'B.04', altId: 'B.4', cluster: 'tokyo', lt: 90, lb: 95, ck: 960000000, ct12: 1008000000, ct24: 1104000000, kpr: 1008000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'B.05', altId: 'B.5', cluster: 'tokyo', lt: 90, lb: 95, ck: 940000000, ct12: 987000000, ct24: 1081000000, kpr: 987000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'B.06', altId: 'B.6', cluster: 'tokyo', lt: 90, lb: 70, ck: 850000000, ct12: 893000000, ct24: 978000000, kpr: 893000000, tier: 'platinum', ecoLb: [70, 95] },
+  { id: 'B.07', altId: 'B.7', cluster: 'tokyo', lt: 125, lb: 95, ck: 1090000000, ct12: 1145000000, ct24: 1254000000, kpr: 1145000000, tier: 'platinum', ecoLb: [70, 95] }
 ];
 
 const PACKAGE_TIER_CONFIG = {
