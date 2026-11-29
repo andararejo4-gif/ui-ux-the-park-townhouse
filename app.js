@@ -2265,7 +2265,7 @@ const SITEPLAN_DATA = {
     shmText: 'Dalam proses pecah sertifikat',
     tagSub: 'Zen Garden · Tokyo Road 5 m · kavling terbesar 125 m²',
     areaSub: 'Cluster Tokyo · 1013 m²',
-    img: 'assets/drive/siteplan-tokyo.jpg',
+    img: 'assets/drive/siteplan-tokyo.jpg?v=20261129_tokyo',
     stats: {
       kavling: '7 unit',
       prasarana: '279 m²',
@@ -2273,13 +2273,13 @@ const SITEPLAN_DATA = {
       rth: '60 m²'
     },
     lots: [
-      { id: 'B.1', name: 'Tokyo B.1', type: 'Tokyo Gold (LB 80)', area: '80 m²', price: 'Rp 775 Juta', status: 'Tersedia', x: 13.5, y: 38 },
-      { id: 'B.2', name: 'Tokyo B.2', type: 'Tokyo Gold (LB 80)', area: '80 m²', price: 'Rp 775 Juta', status: 'Tersedia', x: 23.5, y: 38 },
-      { id: 'B.3', name: 'Tokyo B.3', type: 'Tokyo Gold (LB 80)', area: '91 m²', price: 'Rp 810 Juta', status: 'Tersedia · Hook', x: 33.5, y: 38 },
-      { id: 'B.4', name: 'Tokyo B.4', type: 'Tokyo Gold (LB 80)', area: '90 m²', price: 'Rp 805 Juta', status: 'Tersedia', x: 43.5, y: 38 },
-      { id: 'B.5', name: 'Tokyo B.5', type: 'Tokyo Gold (LB 80)', area: '90 m²', price: 'Rp 805 Juta', status: 'Tersedia', x: 72.0, y: 38 },
-      { id: 'B.6', name: 'Tokyo B.6', type: 'Tokyo Gold (LB 80)', area: '90 m²', price: 'Rp 805 Juta', status: 'Tersedia · Favorit', x: 80.0, y: 38 },
-      { id: 'B.7', name: 'Tokyo B.7', type: 'Tokyo Gold (LB 80)', area: '125 m²', price: 'Rp 935 Juta', status: 'Tersedia · Terbesar 125 m²', x: 88.0, y: 38 }
+      { id: 'B.1', name: 'Tokyo B.1', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Hook Gate', x: 35.7, y: 22.7, isPink: true },
+      { id: 'B.2', name: 'Tokyo B.2', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 940 Juta', status: 'Tersedia', x: 33.9, y: 36.1 },
+      { id: 'B.3', name: 'Tokyo B.3', type: 'Tokyo Gold (LB 60/75)', area: '93 m²', price: 'Rp 775 Juta', status: 'Tersedia · Hook 93 m²', x: 32.4, y: 51.5 },
+      { id: 'B.4', name: 'Tokyo B.4', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Depan Pos', x: 66.0, y: 34.2 },
+      { id: 'B.5', name: 'Tokyo B.5', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 940 Juta', status: 'Tersedia', x: 64.5, y: 47.6 },
+      { id: 'B.6', name: 'Tokyo B.6', type: 'Tokyo Platinum (LB 70/95)', area: '90 m²', price: 'Rp 850 Juta', status: 'Tersedia · Favorit', x: 62.3, y: 60.5 },
+      { id: 'B.7', name: 'Tokyo B.7', type: 'Tokyo Diamond (LB 95/110)', area: '125 m²', price: 'Rp 1,09 Milyar', status: 'Tersedia · Terbesar 125 m²', x: 60.5, y: 76.9 }
     ]
   },
   nagoya: {
@@ -2429,11 +2429,15 @@ function renderSitePlan(clusterKey) {
 
   const overlay = document.getElementById('siteplanLotsOverlay');
   if (overlay) {
-    overlay.innerHTML = data.lots.map((lot) => `
-      <button class="siteplan-lot-marker ${(clusterKey === 'osaka' || clusterKey === 'tokyo') ? 'is-pink-lot' : ''}" style="left: ${lot.x}%; top: ${lot.y}%;" onclick="selectKavlingLot('${lot.id}')" type="button" title="Pilih Kavling ${lot.name} (${lot.status})">
-        ${lot.id}
-      </button>
-    `).join('');
+    overlay.innerHTML = data.lots.map((lot) => {
+      const isPink = (clusterKey === 'osaka' || (clusterKey === 'tokyo' && (lot.id === 'B.1' || lot.isPink)));
+      return `
+        <button class="siteplan-lot-marker ${isPink ? 'is-pink-lot' : ''}" style="left: ${lot.x}%; top: ${lot.y}%;" onclick="selectKavlingLot('${lot.id}')" type="button" data-lot-id="${lot.id}" title="Pilih Kavling ${lot.name} (${lot.status})">
+          <span class="marker-id">${lot.id}</span>
+          ${lot.area ? `<span class="marker-sub">${lot.area}</span>` : ''}
+        </button>
+      `;
+    }).join('');
   }
 
   const pillsRow = document.getElementById('kavlingPillsRow');
@@ -2457,7 +2461,8 @@ function selectKavlingLot(lotId, isUserClick = true) {
   if (!lot) return;
 
   document.querySelectorAll('.siteplan-lot-marker').forEach((m) => {
-    m.classList.toggle('is-active', m.textContent.trim() === lot.id);
+    const mId = m.getAttribute('data-lot-id') || m.querySelector('.marker-id')?.textContent.trim() || m.textContent.trim();
+    m.classList.toggle('is-active', mId === lot.id);
   });
 
   document.querySelectorAll('.kavling-pill-btn').forEach((p) => {
@@ -3518,13 +3523,13 @@ const CATALOG_INVENTORY = [
   { id: 'B.07', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 857, status: 'Tersedia', pos: 'hook' },
 
   // TOKYO (7 Units) - T60 & T80
-  { id: 'B.1', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 708, status: 'Tersedia', pos: 'gate' },
-  { id: 'B.2', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 787, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.3', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 679, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.4', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 791, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.5', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 685, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.6', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 685, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.7', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 899, status: 'Tersedia', pos: 'hook' },
+  { id: 'B.1', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 90, lb: 80, priceMillion: 960, status: 'Tersedia', pos: 'gate' },
+  { id: 'B.2', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 90, lb: 80, priceMillion: 940, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.3', cluster: 'tokyo', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 93, lb: 60, priceMillion: 775, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.4', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 90, lb: 80, priceMillion: 960, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.5', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 90, lb: 80, priceMillion: 940, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.6', cluster: 'tokyo', type: 'T80', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 90, lb: 70, priceMillion: 850, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.7', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 125, lb: 80, priceMillion: 1090, status: 'Tersedia', pos: 'hook' },
 
   // OSAKA (9 Units) - T60 & T80
   { id: 'A.1', cluster: 'osaka', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 791, status: 'Tersedia', pos: 'gate' },
@@ -3592,13 +3597,13 @@ const SHOWCASE_CLUSTER_DATA = {
     floors: '2 Lantai',
     legal: 'SHM · AJB',
     units: [
-      { id: 'B.1', beds: 3, baths: 2, lt: 60, price: 'Rp 708 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
-      { id: 'B.2', beds: 4, baths: 3, lt: 80, price: 'Rp 787 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
-      { id: 'B.3', beds: 3, baths: 2, lt: 60, price: 'Rp 679 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
-      { id: 'B.4', beds: 4, baths: 3, lt: 80, price: 'Rp 791 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
-      { id: 'B.5', beds: 3, baths: 2, lt: 60, price: 'Rp 685 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
-      { id: 'B.6', beds: 3, baths: 2, lt: 60, price: 'Rp 685 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
-      { id: 'B.7', beds: 4, baths: 3, lt: 80, price: 'Rp 899 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' }
+      { id: 'B.1', beds: 4, baths: 3, lt: 90, price: 'Rp 960 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
+      { id: 'B.2', beds: 4, baths: 3, lt: 90, price: 'Rp 940 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
+      { id: 'B.3', beds: 3, baths: 2, lt: 93, price: 'Rp 775 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
+      { id: 'B.4', beds: 4, baths: 3, lt: 90, price: 'Rp 960 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
+      { id: 'B.5', beds: 4, baths: 3, lt: 90, price: 'Rp 940 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
+      { id: 'B.6', beds: 3, baths: 2, lt: 90, price: 'Rp 850 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
+      { id: 'B.7', beds: 4, baths: 3, lt: 125, price: 'Rp 1,09 Milyar', status: 'Tersedia', img: 'assets/drive/housee.jpeg' }
     ]
   },
   osaka: {
@@ -7794,9 +7799,9 @@ function getUnitSitePlanData(unit) {
     'A.4': { x: 49, y: 45 }, 'A.5': { x: 57, y: 46 }, 'A.6': { x: 65, y: 47 },
     'A.7': { x: 73, y: 48 }, 'A.8': { x: 81, y: 50 }, 'A.9': { x: 89, y: 52 },
     // Tokyo
-    'B.1': { x: 28, y: 50 }, 'B.2': { x: 38, y: 50 }, 'B.3': { x: 48, y: 50 },
-    'B.4': { x: 58, y: 50 }, 'B.5': { x: 68, y: 50 }, 'B.6': { x: 78, y: 50 },
-    'B.7': { x: 88, y: 50 }
+    'B.1': { x: 35.7, y: 22.7 }, 'B.2': { x: 33.9, y: 36.1 }, 'B.3': { x: 32.4, y: 51.5 },
+    'B.4': { x: 66.0, y: 34.2 }, 'B.5': { x: 64.5, y: 47.6 }, 'B.6': { x: 62.3, y: 60.5 },
+    'B.7': { x: 60.5, y: 76.9 }
   };
 
   const cleanId = unit.id;
@@ -9529,7 +9534,7 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
     const isDimmed = isSiteplanPkgFilterActive && !isMatch;
     const matchClass = isMatch ? 'is-pkg-match' : (isDimmed ? 'is-pkg-dimmed' : '');
     const activeClass = lot.id === inspectedLotNumber ? 'is-active' : '';
-    const clusterClass = (cluster === 'osaka' || cluster === 'tokyo') ? 'is-pink-lot' : '';
+    const clusterClass = (cluster === 'osaka' || (cluster === 'tokyo' && (lot.id === 'B.1' || lot.isPink))) ? 'is-pink-lot' : '';
 
     return `
       <button class="siteplan-lot-marker ${clusterClass} ${activeClass} ${matchClass}"
@@ -9538,7 +9543,8 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
         type="button"
         data-lot-id="${lot.id}"
         title="${lot.name} (${lot.status}) · ${lot.area}">
-        ${lot.id}
+        <span class="marker-id">${lot.id}</span>
+        ${lot.area ? `<span class="marker-sub">${lot.area}</span>` : ''}
       </button>
     `;
   }).join('');
@@ -9688,7 +9694,8 @@ function selectBerandaLot(lotId, clusterKey) {
   if (!lot) return;
 
   document.querySelectorAll('#berandaSpLotsOverlay .siteplan-lot-marker, #pageSpLotsOverlay .siteplan-lot-marker').forEach(m => {
-    m.classList.toggle('is-active', m.textContent.trim() === lot.id);
+    const mId = m.getAttribute('data-lot-id') || m.querySelector('.marker-id')?.textContent.trim() || m.textContent.trim();
+    m.classList.toggle('is-active', mId === lot.id);
   });
 
   document.querySelectorAll('#berandaKavlingPillsRow .kavling-pill-btn, #pageKavlingPillsRow .kavling-pill-btn').forEach(p => {

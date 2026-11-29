@@ -6682,3 +6682,39 @@ ode -c app.js.
     - Clicking `#floatingReturnBtn` toggles quick-nav popover menu; clicking "Pintu Utama" returns cleanly to door opening standby.
     - Viewport containment: `hasOverflow: false` across all 5 tabs (`Beranda`, `SuratCinta`, `SitePlan`, `Fasilitas`, `Mitra`).
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-29] Progress #146: Tokyo Cluster Masterplan Overhaul with Clean 3D Rendering & Precise Lot Geometry
+- **Context & Objective**:
+  - Address user prompt: "ubahlah site plannya tokyo menjadi seperti di gambar ini dan, dan ukuranya menjadi seperti di gambar, gunakan site plannya yang tidak ada tulisannya, tetapi untuk site plannya nanti ukuran lahannya seperti yang ada di gambar, dan tombol untuk memencet lahannya juga di sesuaikan dengan gambar ke 2, jadi yang digunakan di site plan gambar ke 1".
+  - Integrate clean high-resolution 3D site plan rendering without baked-in text (`media_1795957071042_8d372ee8.jpg`) into `assets/drive/siteplan-tokyo.jpg` and `assets/drive/siteplan_cluster_1row.webp`.
+  - Update all Tokyo lot sizes (Luas Tanah / LT) and positions matching reference layout (`media_1795957078891_0e44abbe.jpg`).
+- **Key Changes Implemented**:
+  - **Asset Integration (`assets/drive/siteplan-tokyo.jpg`, `assets/drive/siteplan_cluster_1row.webp`)**:
+    - Replaced old landscape asset with the clean vertical bird's-eye 3D render ($686 \times 1024\text{ px}$).
+    - Added cache-buster `?v=20261129_tokyo` to `SITEPLAN_DATA.tokyo.img` to ensure immediate fresh load.
+  - **Accurate Lot Coordinates & Data Mapping (`app.js`)**:
+    - Recalculated exact percentage hotspot positions $(x\%, y\%)$ centered on each roof:
+      - **B.1**: $x: 35.7\%, y: 22.7\%$ · LT $90\text{ m}^2$ (Pink roof at top left, Hook Gate, `isPink: true`)
+      - **B.2**: $x: 33.9\%, y: 36.1\%$ · LT $90\text{ m}^2$ (Middle left)
+      - **B.3**: $x: 32.4\%, y: 51.5\%$ · LT $93\text{ m}^2$ (Angled lot at bottom left)
+      - **B.4**: $x: 66.0\%, y: 34.2\%$ · LT $90\text{ m}^2$ (Top right, facing security gate)
+      - **B.5**: $x: 64.5\%, y: 47.6\%$ · LT $90\text{ m}^2$ (Middle right)
+      - **B.6**: $x: 62.3\%, y: 60.5\%$ · LT $90\text{ m}^2$ (Lower middle right)
+      - **B.7**: $x: 60.5\%, y: 76.9\%$ · LT $125\text{ m}^2$ (Large wedge lot at bottom right)
+    - Synchronized `ALL_UNITS_DATA`, `SHOWCASE_CLUSTER_DATA.tokyo.units`, and `pinCoordinates` with the updated LT values ($90, 90, 93, 90, 90, 90, 125\text{ m}^2$).
+  - **Marker Label Styling & Dual-Line Layout (`styles.css`, `app.js`)**:
+    - Rendered lot markers with two clear tiers: `<span class="marker-id">${lot.id}</span>` ($10\text{px}$ bold) and `<span class="marker-sub">${lot.area}</span>` ($8\text{px}$ semi-bold), faithfully replicating the visual information of Image 2 directly in interactive code.
+    - Preserved pink styling (`is-pink-lot`) specifically for B.1 to match its pink roof, while B.2–B.7 use the classic dark forest green pill with gold border.
+    - Updated active selection toggling in `selectKavlingLot` and `selectBerandaLot` to robustly evaluate `data-lot-id`.
+- **Verification**:
+  - Node syntax check: `node -c app.js` (PASS).
+  - CSS brace audit: 3,242 open / 3,242 close (diff: 0) (PASS).
+  - Live Chrome DevTools MCP verification:
+    - Clean image loaded: natural dimensions $686 \times 1024\text{ px}$.
+    - 7 lot markers positioned dead-center on their respective roofs.
+    - Interactive inspection: clicking B.1 $\rightarrow$ LT $90\text{ m}^2$, B.3 $\rightarrow$ LT $93\text{ m}^2$, B.7 $\rightarrow$ LT $125\text{ m}^2$.
+    - Viewport containment: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
