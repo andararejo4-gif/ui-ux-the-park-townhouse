@@ -6756,3 +6756,47 @@ ode -c app.js.
     - Viewport containment: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
 
+---
+
+### [2026-11-29] Progress #148: Nagoya Cluster Masterplan Overhaul with Clean Horizontal 3D Render & Exact LT Dimensions
+- **Context & Objective**:
+  - Address user prompt: "ubahlah site plannya nagoya menjadi seperti di gambar ini dan, dan ukuranya menjadi seperti di gambar, gunakan site plannya yang tidak ada tulisannya, tetapi untuk site plannya nanti ukuran lahannya seperti yang ada di gambar, dan tombol untuk memencet lahannya juga di sesuaikan dengan gambar ke 2, jadi yang digunakan di site plan gambar ke 1".
+  - Integrate clean high-resolution horizontal 3D site plan rendering without baked-in labels (`media_1795957491095_b1814e42.jpg`, $1024 \times 487\text{ px}$) into `assets/drive/siteplan-nagoya.jpg`, `assets/drive/siteplan-nagoya.webp`, and `assets/drive/siteplan_nagoya_clean.webp`.
+  - Update all Nagoya lot sizes (Luas Tanah / LT) and positions matching reference layout (`media_1795957499298_4fde3125.jpg`):
+    - Left row (9 units): all LT 88 m² (A.02–A.09).
+    - Right row (6 units): B.02–B.04 (LT 63 m²), B.05–B.07 (LT 99 m²).
+- **Key Changes Implemented**:
+  - **Asset Integration (`assets/drive/siteplan-nagoya.jpg`, `.webp`)**:
+    - Replaced vertical site plan asset with the clean horizontal bird's-eye 3D render ($1024 \times 487\text{ px}$).
+    - Added cache-buster `?v=20261129_nagoya` to `SITEPLAN_DATA.nagoya.img` and HTML image tags.
+  - **Accurate Lot Coordinates & Data Mapping (`app.js`)**:
+    - Recalculated exact percentage hotspot positions $(x\%, y\%)$ centered on each roof across the horizontal road:
+      - **A.02**: x: 9.9%, y: 58.5% · LT 88 m² (Hook Gate dekat entrance Tentara Pelajar)
+      - **A.03**: x: 14.9%, y: 58.5% · LT 88 m²
+      - **A.04**: x: 20.0%, y: 58.5% · LT 88 m²
+      - **A.05**: x: 25.0%, y: 58.5% · LT 88 m²
+      - **A.06**: x: 29.9%, y: 58.5% · LT 88 m²
+      - **A.07**: x: 34.8%, y: 58.5% · LT 88 m²
+      - **A.07b**: x: 39.8%, y: 58.5% · LT 88 m² (Label marker: A.07)
+      - **A.08**: x: 44.8%, y: 58.5% · LT 88 m²
+      - **A.09**: x: 49.9%, y: 58.5% · LT 88 m² (Hook barat dekat kolam renang / clubhouse)
+      - **B.02**: x: 69.2%, y: 58.5% · LT 63 m² (Hook timur dekat kolam renang / clubhouse)
+      - **B.03**: x: 74.2%, y: 58.5% · LT 63 m²
+      - **B.04**: x: 79.1%, y: 58.5% · LT 63 m²
+      - **B.05**: x: 84.2%, y: 58.5% · LT 99 m²
+      - **B.06**: x: 89.8%, y: 58.5% · LT 99 m²
+      - **B.07**: x: 95.2%, y: 58.5% · LT 99 m²
+    - Synchronized `CATALOG_INVENTORY`, `SHOWCASE_CLUSTER_DATA.nagoya.units`, and `pinCoordinates` with updated LT values.
+    - Updated `normalizeLotId` to cleanly normalize `A.07b` to `A.07` for pricelist evaluation.
+  - **Marker Label Styling & Dual-Line Layout (`app.js`)**:
+    - Supported `markerLabel` rendering: `<span class="marker-id">${lot.markerLabel || lot.id}</span>` and `<span class="marker-sub">${lot.area}</span>`.
+    - Both Room 4 customizer and Landing Page Site Plan display two-tier labels directly on each roof.
+- **Verification**:
+  - Node syntax check: `node -c app.js` (PASS).
+  - CSS brace audit: 3,242 open / 3,242 close (PASS).
+  - Live Chrome DevTools MCP verification:
+    - Clean horizontal image loaded: natural dimensions 1024 x 487 px.
+    - All 15 lot markers positioned dead-center on roofs.
+    - Interactive inspection verified across all units: clicking A.02 -> LT 88 m², A.07/A.07b -> LT 88 m², B.02 -> LT 63 m², B.05 -> LT 99 m², B.07 -> LT 99 m².
+    - Viewport containment: `scrollWidth: 504`, `clientWidth: 504`, `hasOverflow: false`.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

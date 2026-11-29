@@ -2287,7 +2287,7 @@ const SITEPLAN_DATA = {
     shmText: 'SHM sudah pecah sempurna (Nagoya)',
     tagSub: '100 m dari Stadion · Nagoya Road 7 M · Clubhouse',
     areaSub: 'Cluster Nagoya · 2392 m²',
-    img: 'assets/drive/siteplan-nagoya.jpg',
+    img: 'assets/drive/siteplan-nagoya.jpg?v=20261129_nagoya',
     stats: {
       kavling: '15 unit',
       prasarana: '832,30 m²',
@@ -2295,21 +2295,21 @@ const SITEPLAN_DATA = {
       rth: '119,60 m²'
     },
     lots: [
-      { id: 'A.01', name: 'Nagoya A.01', type: 'Nagoya Gold (LB 75)', area: '84 m²', price: 'Rp 720 Juta', status: 'Tersedia', x: 44.5, y: 12 },
-      { id: 'A.02', name: 'Nagoya A.02', type: 'Nagoya Gold (LB 75)', area: '84 m²', price: 'Rp 720 Juta', status: 'Tersedia', x: 44.5, y: 19.5 },
-      { id: 'A.03', name: 'Nagoya A.03', type: 'Nagoya Gold (LB 75)', area: '84 m²', price: 'Rp 720 Juta', status: 'Tersedia', x: 44.5, y: 27 },
-      { id: 'A.04', name: 'Nagoya A.04', type: 'Nagoya Gold (LB 75)', area: '84 m²', price: 'Rp 720 Juta', status: 'Tersedia', x: 44.5, y: 34.5 },
-      { id: 'A.05', name: 'Nagoya A.05', type: 'Nagoya Gold (LB 75)', area: '84 m²', price: 'Rp 720 Juta', status: 'Tersedia', x: 44.5, y: 42 },
-      { id: 'A.06', name: 'Nagoya A.06', type: 'Nagoya Gold (LB 75)', area: '84 m²', price: 'Rp 720 Juta', status: 'Tersedia', x: 44.5, y: 49.5 },
-      { id: 'A.07', name: 'Nagoya A.07', type: 'Nagoya Gold (LB 75)', area: '84 m²', price: 'Rp 720 Juta', status: 'Tersedia', x: 44.5, y: 57 },
-      { id: 'A.08', name: 'Nagoya A.08', type: 'Nagoya Gold (LB 75)', area: '84 m²', price: 'Rp 720 Juta', status: 'Tersedia', x: 44.5, y: 64.5 },
-      { id: 'A.09', name: 'Nagoya A.09', type: 'Nagoya Gold (LB 75)', area: '88 m²', price: 'Rp 735 Juta', status: 'Tersedia · Hook', x: 44.5, y: 72 },
-      { id: 'B.02', name: 'Nagoya B.02', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Dekat Kolam', x: 62.0, y: 14 },
-      { id: 'B.03', name: 'Nagoya B.03', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia', x: 62.0, y: 24.5 },
-      { id: 'B.04', name: 'Nagoya B.04', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Entry', x: 62.0, y: 35 },
-      { id: 'B.05', name: 'Nagoya B.05', type: 'Nagoya Gold (LB 75)', area: '90 m²', price: 'Rp 745 Juta', status: 'Tersedia · Favorit', x: 62.0, y: 45.5 },
-      { id: 'B.06', name: 'Nagoya B.06', type: 'Nagoya Gold (LB 75)', area: '85 m²', price: 'Rp 725 Juta', status: 'Tersedia', x: 62.0, y: 56 },
-      { id: 'B.07', name: 'Nagoya B.07', type: 'Nagoya Gold (LB 75)', area: '95 m²', price: 'Rp 765 Juta', status: 'Tersedia · Hook', x: 62.0, y: 66.5 }
+      { id: 'A.02', markerLabel: 'A.02', name: 'Nagoya A.02', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 925 Juta', status: 'Tersedia · Hook Gate', x: 9.9, y: 58.5 },
+      { id: 'A.03', markerLabel: 'A.03', name: 'Nagoya A.03', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 910 Juta', status: 'Tersedia', x: 14.9, y: 58.5 },
+      { id: 'A.04', markerLabel: 'A.04', name: 'Nagoya A.04', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 20.0, y: 58.5 },
+      { id: 'A.05', markerLabel: 'A.05', name: 'Nagoya A.05', type: 'Nagoya Gold (LB 70/95)', area: '88 m²', price: 'Rp 800 Juta', status: 'Tersedia', x: 25.0, y: 58.5 },
+      { id: 'A.06', markerLabel: 'A.06', name: 'Nagoya A.06', type: 'Nagoya Gold (LB 70/95)', area: '88 m²', price: 'Rp 800 Juta', status: 'Tersedia', x: 29.9, y: 58.5 },
+      { id: 'A.07', markerLabel: 'A.07', name: 'Nagoya A.07', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 34.8, y: 58.5 },
+      { id: 'A.07b', markerLabel: 'A.07', name: 'Nagoya A.07 (Kavling 7)', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 39.8, y: 58.5 },
+      { id: 'A.08', markerLabel: 'A.08', name: 'Nagoya A.08', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 920 Juta', status: 'Tersedia', x: 44.8, y: 58.5 },
+      { id: 'A.09', markerLabel: 'A.09', name: 'Nagoya A.09', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 935 Juta', status: 'Tersedia · Hook Kolam', x: 49.9, y: 58.5 },
+      { id: 'B.02', markerLabel: 'B.02', name: 'Nagoya B.02', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Dekat Kolam', x: 69.2, y: 58.5 },
+      { id: 'B.03', markerLabel: 'B.03', name: 'Nagoya B.03', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia', x: 74.2, y: 58.5 },
+      { id: 'B.04', markerLabel: 'B.04', name: 'Nagoya B.04', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Entry', x: 79.1, y: 58.5 },
+      { id: 'B.05', markerLabel: 'B.05', name: 'Nagoya B.05', type: 'Nagoya Diamond (LB 80/99)', area: '99 m²', price: 'Rp 795 Juta', status: 'Tersedia · Hook 99 m²', x: 84.2, y: 58.5 },
+      { id: 'B.06', markerLabel: 'B.06', name: 'Nagoya B.06', type: 'Nagoya Diamond (LB 80/99)', area: '99 m²', price: 'Rp 795 Juta', status: 'Tersedia · 99 m²', x: 89.8, y: 58.5 },
+      { id: 'B.07', markerLabel: 'B.07', name: 'Nagoya B.07', type: 'Nagoya Diamond (LB 80/99)', area: '99 m²', price: 'Rp 825 Juta', status: 'Tersedia · Hook 99 m²', x: 95.2, y: 58.5 }
     ]
   },
   osaka: {
@@ -2433,7 +2433,7 @@ function renderSitePlan(clusterKey) {
       const isPink = !!lot.isPink;
       return `
         <button class="siteplan-lot-marker ${isPink ? 'is-pink-lot' : ''}" style="left: ${lot.x}%; top: ${lot.y}%;" onclick="selectKavlingLot('${lot.id}')" type="button" data-lot-id="${lot.id}" title="Pilih Kavling ${lot.name} (${lot.status})">
-          <span class="marker-id">${lot.id}</span>
+          <span class="marker-id">${lot.markerLabel || lot.id}</span>
           ${lot.area ? `<span class="marker-sub">${lot.area}</span>` : ''}
         </button>
       `;
@@ -2444,7 +2444,7 @@ function renderSitePlan(clusterKey) {
   if (pillsRow) {
     pillsRow.innerHTML = data.lots.map((lot) => `
       <button class="kavling-pill-btn" id="pill-${lot.id}" onclick="selectKavlingLot('${lot.id}')" type="button" title="Pilih Kavling ${lot.id}">
-        ${lot.id} · ${lot.area}
+        ${lot.markerLabel || lot.id} · ${lot.area}
       </button>
     `).join('');
   }
@@ -3506,21 +3506,21 @@ function reopenStoryTour() {
    -------------------------------------------------------------------------- */
 const CATALOG_INVENTORY = [
   // NAGOYA (15 Units) - T60 & T80
-  { id: 'A.01', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 699, status: 'Terjual', pos: 'gate' },
-  { id: 'A.02', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 699, status: 'Tersedia', pos: 'gate' },
-  { id: 'A.03', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 782, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.04', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 699, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.05', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 782, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.06', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 699, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.07', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 787, status: 'Tersedia', pos: 'hook' },
-  { id: 'A.08', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 708, status: 'Tersedia', pos: 'inner' },
-  { id: 'A.09', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 796, status: 'Tersedia', pos: 'hook' },
-  { id: 'B.02', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 498, status: 'Tersedia', pos: 'gate' },
-  { id: 'B.03', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 498, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.04', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 60, lb: 60, priceMillion: 498, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.05', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 862, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.06', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 857, status: 'Tersedia', pos: 'inner' },
-  { id: 'B.07', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 80, lb: 80, priceMillion: 857, status: 'Tersedia', pos: 'hook' },
+  { id: 'A.01', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 88, lb: 60, priceMillion: 699, status: 'Terjual', pos: 'gate' },
+  { id: 'A.02', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 88, lb: 60, priceMillion: 925, status: 'Tersedia', pos: 'gate' },
+  { id: 'A.03', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 88, lb: 80, priceMillion: 910, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.04', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 88, lb: 60, priceMillion: 890, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.05', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 88, lb: 80, priceMillion: 800, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.06', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 88, lb: 60, priceMillion: 800, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.07', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 88, lb: 80, priceMillion: 890, status: 'Tersedia', pos: 'hook' },
+  { id: 'A.08', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 88, lb: 60, priceMillion: 920, status: 'Tersedia', pos: 'inner' },
+  { id: 'A.09', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 88, lb: 80, priceMillion: 935, status: 'Tersedia', pos: 'hook' },
+  { id: 'B.02', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 63, lb: 60, priceMillion: 650, status: 'Tersedia', pos: 'gate' },
+  { id: 'B.03', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 63, lb: 60, priceMillion: 650, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.04', cluster: 'nagoya', type: 'T60', beds: 3, baths: 2, living: 1, kitchen: 1, carport: 2, lt: 63, lb: 60, priceMillion: 650, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.05', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 99, lb: 80, priceMillion: 795, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.06', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 99, lb: 80, priceMillion: 795, status: 'Tersedia', pos: 'inner' },
+  { id: 'B.07', cluster: 'nagoya', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 99, lb: 80, priceMillion: 825, status: 'Tersedia', pos: 'hook' },
 
   // TOKYO (7 Units) - T60 & T80
   { id: 'B.1', cluster: 'tokyo', type: 'T80', beds: 4, baths: 3, living: 2, kitchen: 1, carport: 2, lt: 90, lb: 80, priceMillion: 960, status: 'Tersedia', pos: 'gate' },
@@ -3566,21 +3566,21 @@ const SHOWCASE_CLUSTER_DATA = {
     floors: '2 Lantai',
     legal: 'SHM · AJB',
     units: [
-      { id: 'A.02', beds: 3, baths: 2, lt: 60, price: 'Rp 699 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
-      { id: 'A.03', beds: 4, baths: 3, lt: 80, price: 'Rp 782 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
-      { id: 'A.04', beds: 3, baths: 2, lt: 60, price: 'Rp 699 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
-      { id: 'A.05', beds: 4, baths: 3, lt: 80, price: 'Rp 782 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
-      { id: 'A.06', beds: 3, baths: 2, lt: 60, price: 'Rp 699 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
-      { id: 'A.07', beds: 4, baths: 3, lt: 80, price: 'Rp 787 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
-      { id: 'A.08', beds: 3, baths: 2, lt: 60, price: 'Rp 708 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
-      { id: 'A.09', beds: 4, baths: 3, lt: 80, price: 'Rp 796 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
-      { id: 'B.02', beds: 3, baths: 2, lt: 60, price: 'Rp 498 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
-      { id: 'B.03', beds: 3, baths: 2, lt: 60, price: 'Rp 498 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
-      { id: 'B.04', beds: 3, baths: 2, lt: 60, price: 'Rp 498 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
-      { id: 'B.05', beds: 4, baths: 3, lt: 80, price: 'Rp 862 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
-      { id: 'B.06', beds: 4, baths: 3, lt: 80, price: 'Rp 857 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
-      { id: 'B.07', beds: 4, baths: 3, lt: 80, price: 'Rp 857 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
-      { id: 'A.01', beds: 3, baths: 2, lt: 60, price: 'Terjual', status: 'Terjual', img: 'assets/drive/dalam-9.png' }
+      { id: 'A.02', beds: 3, baths: 2, lt: 88, price: 'Rp 925 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
+      { id: 'A.03', beds: 4, baths: 3, lt: 88, price: 'Rp 910 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
+      { id: 'A.04', beds: 3, baths: 2, lt: 88, price: 'Rp 890 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
+      { id: 'A.05', beds: 4, baths: 3, lt: 88, price: 'Rp 800 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
+      { id: 'A.06', beds: 3, baths: 2, lt: 88, price: 'Rp 800 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
+      { id: 'A.07', beds: 4, baths: 3, lt: 88, price: 'Rp 890 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
+      { id: 'A.08', beds: 3, baths: 2, lt: 88, price: 'Rp 920 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
+      { id: 'A.09', beds: 4, baths: 3, lt: 88, price: 'Rp 935 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
+      { id: 'B.02', beds: 3, baths: 2, lt: 63, price: 'Rp 650 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
+      { id: 'B.03', beds: 3, baths: 2, lt: 63, price: 'Rp 650 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
+      { id: 'B.04', beds: 3, baths: 2, lt: 63, price: 'Rp 650 Juta', status: 'Tersedia', img: 'assets/drive/dalam-9.png' },
+      { id: 'B.05', beds: 4, baths: 3, lt: 99, price: 'Rp 795 Juta', status: 'Tersedia', img: 'assets/drive/dalam-6.png' },
+      { id: 'B.06', beds: 4, baths: 3, lt: 99, price: 'Rp 795 Juta', status: 'Tersedia', img: 'assets/drive/house.jpeg' },
+      { id: 'B.07', beds: 4, baths: 3, lt: 99, price: 'Rp 825 Juta', status: 'Tersedia', img: 'assets/drive/housee.jpeg' },
+      { id: 'A.01', beds: 3, baths: 2, lt: 88, price: 'Terjual', status: 'Terjual', img: 'assets/drive/dalam-9.png' }
     ]
   },
   tokyo: {
@@ -7789,11 +7789,11 @@ function getUnitSitePlanData(unit) {
   // Coordinates percentages roughly mapped for pin placement
   const pinCoordinates = {
     // Nagoya
-    'A.01': { x: 22, y: 35 }, 'A.02': { x: 28, y: 36 }, 'A.03': { x: 34, y: 37 },
-    'A.04': { x: 40, y: 38 }, 'A.05': { x: 46, y: 39 }, 'A.06': { x: 52, y: 40 },
-    'A.07': { x: 58, y: 41 }, 'A.08': { x: 64, y: 42 }, 'A.09': { x: 72, y: 43 },
-    'B.02': { x: 30, y: 65 }, 'B.03': { x: 37, y: 66 }, 'B.04': { x: 44, y: 67 },
-    'B.05': { x: 54, y: 68 }, 'B.06': { x: 63, y: 69 }, 'B.07': { x: 72, y: 70 },
+    'A.01': { x: 9.9, y: 58.5 }, 'A.02': { x: 9.9, y: 58.5 }, 'A.03': { x: 14.9, y: 58.5 },
+    'A.04': { x: 20.0, y: 58.5 }, 'A.05': { x: 25.0, y: 58.5 }, 'A.06': { x: 29.9, y: 58.5 },
+    'A.07': { x: 34.8, y: 58.5 }, 'A.07b': { x: 39.8, y: 58.5 }, 'A.08': { x: 44.8, y: 58.5 }, 'A.09': { x: 49.9, y: 58.5 },
+    'B.02': { x: 69.2, y: 58.5 }, 'B.03': { x: 74.2, y: 58.5 }, 'B.04': { x: 79.1, y: 58.5 },
+    'B.05': { x: 84.2, y: 58.5 }, 'B.06': { x: 89.8, y: 58.5 }, 'B.07': { x: 95.2, y: 58.5 },
     // Osaka
     'A.1': { x: 27.7, y: 69.3 }, 'A.2': { x: 29.9, y: 55.2 }, 'A.3': { x: 31.3, y: 41.5 },
     'A.4': { x: 32.8, y: 27.8 }, 'A.5': { x: 33.9, y: 14.2 },
@@ -9544,7 +9544,7 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
         type="button"
         data-lot-id="${lot.id}"
         title="${lot.name} (${lot.status}) · ${lot.area}">
-        <span class="marker-id">${lot.id}</span>
+        <span class="marker-id">${lot.markerLabel || lot.id}</span>
         ${lot.area ? `<span class="marker-sub">${lot.area}</span>` : ''}
       </button>
     `;
@@ -9566,7 +9566,7 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
         onclick="handleSiteplanLotClick('${lot.id}', '${cluster}')"
         type="button"
         title="Buka Detail Unit ${lot.id}">
-        ${lot.id} · ${lot.area} ${isMatch ? '★' : ''}
+        ${lot.markerLabel || lot.id} · ${lot.area} ${isMatch ? '★' : ''}
       </button>
     `;
   }).join('');
@@ -11782,7 +11782,7 @@ let ecoSelectedLb = {};
 
 function normalizeLotId(rawId) {
   if (!rawId) return '';
-  const trimmed = rawId.trim().toUpperCase();
+  const trimmed = rawId.trim().toUpperCase().replace(/B$/, '');
   // If e.g. "A.1" normalize to "A.01" or match both
   const match = trimmed.match(/^([A-Z])\.?0?(\d+)$/);
   if (match) {
