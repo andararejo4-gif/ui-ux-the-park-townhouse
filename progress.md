@@ -7003,3 +7003,31 @@ ode -c app.js.
     - `hasArrowLiteral`: `false` (zero arrow characters in DOM text).
     - `elementsWithArrow`: `[]` (empty list confirmed).
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-30] Progress #154: Fix Opening Door Interaction and Fit Site Plan Lot Selection Buttons to Exact Land & Roof Dimensions
+- **Context & Objective**:
+  - Resolve opening door interaction failure where touching or clicking the door portal / screen on mobile or desktop did not trigger door opening sequence.
+  - Conform all interactive site plan lot selection buttons across Nagoya, Tokyo, and Osaka clusters to fit the exact 3D architectural land and roof footprint boundaries instead of tiny floating badges.
+- **Key Changes Implemented**:
+  - **Opening Door Interaction Restoration (`index.html`, `styles.css`, `app.js`)**:
+    - Fixed CSS syntax error in `styles.css` where orphaned properties broke subsequent styles.
+    - Added `pointer-events: none !important;` to `#sparkCanvas`, `.opening-ambient-glow`, `.opening-brand`, and `.opening-caption` so clicks and taps are never blocked or intercepted.
+    - Added direct `onclick="startDoorOpeningSequence()"` and `ontouchend="startDoorOpeningSequence()"` attributes to `#openingOverlay`.
+    - Added robust `click`, `touchend` (with `passive: false`), and `pointerup` event listeners in `app.js`.
+  - **Fitted Lot Boundary Buttons on Site Plan (`app.js`, `styles.css`)**:
+    - Updated `SITEPLAN_DATA` with exact percentage-based width (`w`) and height (`h`) for each lot matching the 3D site plan imagery:
+      - **Nagoya** (15 lots): `w: 4.9%` (A.02-A.09) and `w: 5.1%` (B.02-B.07), `h: 29.8%` fitting roof + front yard boundary down to the 7m road curb.
+      - **Tokyo** (7 lots): `w: 22.6%` (left: B.1-B.3, `h: 12.5%-19.5%`), `w: 21.9%` (right: B.4-B.7, `h: 13.2%-19.0%`) matching individual lot roof boundaries.
+      - **Osaka** (9 lots): `w: 20.0%-20.4%` (left pink: A.1-A.5, `h: 13.8%-14.0%`), `w: 20.4%` (right: A.6-A.9, `h: 14.3%-17.5%`) fitting roof boundaries.
+    - Updated `renderSitePlan` (Room 4) and `renderLandingSiteplanView` (Beranda) to inject `width: ${lot.w}%; height: ${lot.h}%;`.
+    - Redesigned `.siteplan-lot-marker` with architectural semi-transparent glass styling (`rgba(18, 34, 26, 0.45)`, gold border `rgba(229, 211, 175, 0.65)`), crisp typography with text-shadow, smooth active/hover glow, and pink lot styling.
+- **Verification**:
+  - Node syntax check: `node -c app.js` passed with zero errors.
+  - Chrome DevTools evaluation:
+    - Overlay click triggered stage transition from `waiting` to `spark` and subsequent `door-open`.
+    - Site plan markers verified across Nagoya (15 lots), Tokyo (7 lots), and Osaka (9 lots) with exact dimension styles (`w`, `h`, `left`, `top`).
+    - Interactive lot selection verified with dynamic title and detail updates.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

@@ -806,9 +806,15 @@ if (openDoorBtnEl) {
 }
 
 if (openingOverlay) {
-  openingOverlay.addEventListener('click', () => {
+  const triggerOpening = (e) => {
+    if (e && e.type === 'touchend') {
+      e.preventDefault();
+    }
     startDoorOpeningSequence();
-  });
+  };
+  openingOverlay.addEventListener('click', triggerOpening);
+  openingOverlay.addEventListener('touchend', triggerOpening, { passive: false });
+  openingOverlay.addEventListener('pointerup', triggerOpening);
   openingOverlay.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -2273,13 +2279,13 @@ const SITEPLAN_DATA = {
       rth: '60 m²'
     },
     lots: [
-      { id: 'B.1', name: 'Tokyo B.1', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Hook Gate', x: 35.7, y: 22.7, isPink: true },
-      { id: 'B.2', name: 'Tokyo B.2', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 940 Juta', status: 'Tersedia', x: 33.9, y: 36.1 },
-      { id: 'B.3', name: 'Tokyo B.3', type: 'Tokyo Gold (LB 60/75)', area: '93 m²', price: 'Rp 775 Juta', status: 'Tersedia · Hook 93 m²', x: 32.4, y: 51.5 },
-      { id: 'B.4', name: 'Tokyo B.4', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Depan Pos', x: 66.0, y: 34.2 },
-      { id: 'B.5', name: 'Tokyo B.5', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 940 Juta', status: 'Tersedia', x: 64.5, y: 47.6 },
-      { id: 'B.6', name: 'Tokyo B.6', type: 'Tokyo Platinum (LB 70/95)', area: '90 m²', price: 'Rp 850 Juta', status: 'Tersedia · Favorit', x: 62.3, y: 60.5 },
-      { id: 'B.7', name: 'Tokyo B.7', type: 'Tokyo Diamond (LB 95/110)', area: '125 m²', price: 'Rp 1,09 Milyar', status: 'Tersedia · Terbesar 125 m²', x: 60.5, y: 76.9 }
+      { id: 'B.1', name: 'Tokyo B.1', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Hook Gate', x: 36.5, y: 22.6, w: 22.6, h: 15.0, isPink: true },
+      { id: 'B.2', name: 'Tokyo B.2', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 940 Juta', status: 'Tersedia', x: 34.8, y: 36.3, w: 22.6, h: 12.5 },
+      { id: 'B.3', name: 'Tokyo B.3', type: 'Tokyo Gold (LB 60/75)', area: '93 m²', price: 'Rp 775 Juta', status: 'Tersedia · Hook 93 m²', x: 33.2, y: 52.8, w: 22.6, h: 19.5 },
+      { id: 'B.4', name: 'Tokyo B.4', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Depan Pos', x: 67.0, y: 33.7, w: 21.9, h: 14.6 },
+      { id: 'B.5', name: 'Tokyo B.5', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 940 Juta', status: 'Tersedia', x: 64.6, y: 47.6, w: 21.9, h: 13.2 },
+      { id: 'B.6', name: 'Tokyo B.6', type: 'Tokyo Platinum (LB 70/95)', area: '90 m²', price: 'Rp 850 Juta', status: 'Tersedia · Favorit', x: 62.2, y: 60.8, w: 21.9, h: 13.2 },
+      { id: 'B.7', name: 'Tokyo B.7', type: 'Tokyo Diamond (LB 95/110)', area: '125 m²', price: 'Rp 1,09 Milyar', status: 'Tersedia · Terbesar 125 m²', x: 60.2, y: 77.4, w: 21.8, h: 19.0 }
     ]
   },
   nagoya: {
@@ -2295,21 +2301,21 @@ const SITEPLAN_DATA = {
       rth: '119,60 m²'
     },
     lots: [
-      { id: 'A.02', markerLabel: 'A.02', name: 'Nagoya A.02', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 925 Juta', status: 'Tersedia · Hook Gate', x: 9.9, y: 58.5 },
-      { id: 'A.03', markerLabel: 'A.03', name: 'Nagoya A.03', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 910 Juta', status: 'Tersedia', x: 14.9, y: 58.5 },
-      { id: 'A.04', markerLabel: 'A.04', name: 'Nagoya A.04', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 20.0, y: 58.5 },
-      { id: 'A.05', markerLabel: 'A.05', name: 'Nagoya A.05', type: 'Nagoya Gold (LB 70/95)', area: '88 m²', price: 'Rp 800 Juta', status: 'Tersedia', x: 25.0, y: 58.5 },
-      { id: 'A.06', markerLabel: 'A.06', name: 'Nagoya A.06', type: 'Nagoya Gold (LB 70/95)', area: '88 m²', price: 'Rp 800 Juta', status: 'Tersedia', x: 29.9, y: 58.5 },
-      { id: 'A.07', markerLabel: 'A.07', name: 'Nagoya A.07', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 34.8, y: 58.5 },
-      { id: 'A.07b', markerLabel: 'A.07', name: 'Nagoya A.07 (Kavling 7)', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 39.8, y: 58.5 },
-      { id: 'A.08', markerLabel: 'A.08', name: 'Nagoya A.08', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 920 Juta', status: 'Tersedia', x: 44.8, y: 58.5 },
-      { id: 'A.09', markerLabel: 'A.09', name: 'Nagoya A.09', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 935 Juta', status: 'Tersedia · Hook Kolam', x: 49.9, y: 58.5 },
-      { id: 'B.02', markerLabel: 'B.02', name: 'Nagoya B.02', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Dekat Kolam', x: 69.2, y: 58.5 },
-      { id: 'B.03', markerLabel: 'B.03', name: 'Nagoya B.03', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia', x: 74.2, y: 58.5 },
-      { id: 'B.04', markerLabel: 'B.04', name: 'Nagoya B.04', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Entry', x: 79.1, y: 58.5 },
-      { id: 'B.05', markerLabel: 'B.05', name: 'Nagoya B.05', type: 'Nagoya Diamond (LB 80)', area: '99 m²', price: 'Rp 925 Juta', status: 'Tersedia · Hook 99 m²', x: 84.2, y: 58.5 },
-      { id: 'B.06', markerLabel: 'B.06', name: 'Nagoya B.06', type: 'Nagoya Diamond (LB 110)', area: '99 m²', price: 'Rp 1,045 Milyar', status: 'Tersedia · 99 m²', x: 89.8, y: 58.5 },
-      { id: 'B.07', markerLabel: 'B.07', name: 'Nagoya B.07', type: 'Nagoya Diamond (LB 110)', area: '99 m²', price: 'Rp 1,095 Milyar', status: 'Tersedia · Hook 99 m²', x: 95.2, y: 58.5 }
+      { id: 'A.02', markerLabel: 'A.02', name: 'Nagoya A.02', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 925 Juta', status: 'Tersedia · Hook Gate', x: 9.9, y: 64.2, w: 4.9, h: 29.8 },
+      { id: 'A.03', markerLabel: 'A.03', name: 'Nagoya A.03', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 910 Juta', status: 'Tersedia', x: 14.9, y: 64.2, w: 4.9, h: 29.8 },
+      { id: 'A.04', markerLabel: 'A.04', name: 'Nagoya A.04', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 19.9, y: 64.2, w: 4.9, h: 29.8 },
+      { id: 'A.05', markerLabel: 'A.05', name: 'Nagoya A.05', type: 'Nagoya Gold (LB 70/95)', area: '88 m²', price: 'Rp 800 Juta', status: 'Tersedia', x: 24.9, y: 64.2, w: 4.9, h: 29.8 },
+      { id: 'A.06', markerLabel: 'A.06', name: 'Nagoya A.06', type: 'Nagoya Gold (LB 70/95)', area: '88 m²', price: 'Rp 800 Juta', status: 'Tersedia', x: 29.9, y: 64.2, w: 4.9, h: 29.8 },
+      { id: 'A.07', markerLabel: 'A.07', name: 'Nagoya A.07', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 34.9, y: 64.2, w: 4.9, h: 29.8 },
+      { id: 'A.07b', markerLabel: 'A.07', name: 'Nagoya A.07 (Kavling 7)', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 39.9, y: 64.2, w: 4.9, h: 29.8 },
+      { id: 'A.08', markerLabel: 'A.08', name: 'Nagoya A.08', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 920 Juta', status: 'Tersedia', x: 44.9, y: 64.2, w: 4.9, h: 29.8 },
+      { id: 'A.09', markerLabel: 'A.09', name: 'Nagoya A.09', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 935 Juta', status: 'Tersedia · Hook Kolam', x: 49.9, y: 64.2, w: 4.9, h: 29.8 },
+      { id: 'B.02', markerLabel: 'B.02', name: 'Nagoya B.02', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Dekat Kolam', x: 69.4, y: 64.2, w: 5.1, h: 29.8 },
+      { id: 'B.03', markerLabel: 'B.03', name: 'Nagoya B.03', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia', x: 74.6, y: 64.2, w: 5.1, h: 29.8 },
+      { id: 'B.04', markerLabel: 'B.04', name: 'Nagoya B.04', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Entry', x: 79.8, y: 64.2, w: 5.1, h: 29.8 },
+      { id: 'B.05', markerLabel: 'B.05', name: 'Nagoya B.05', type: 'Nagoya Diamond (LB 80)', area: '99 m²', price: 'Rp 925 Juta', status: 'Tersedia · Hook 99 m²', x: 85.0, y: 64.2, w: 5.1, h: 29.8 },
+      { id: 'B.06', markerLabel: 'B.06', name: 'Nagoya B.06', type: 'Nagoya Diamond (LB 110)', area: '99 m²', price: 'Rp 1,045 Milyar', status: 'Tersedia · 99 m²', x: 90.2, y: 64.2, w: 5.1, h: 29.8 },
+      { id: 'B.07', markerLabel: 'B.07', name: 'Nagoya B.07', type: 'Nagoya Diamond (LB 110)', area: '99 m²', price: 'Rp 1,095 Milyar', status: 'Tersedia · Hook 99 m²', x: 95.4, y: 64.2, w: 5.1, h: 29.8 }
     ]
   },
   osaka: {
@@ -2325,15 +2331,15 @@ const SITEPLAN_DATA = {
       rth: '75 m²'
     },
     lots: [
-      { id: 'A.1', name: 'Osaka A.1', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Hook Gate', x: 27.7, y: 69.3, isPink: true },
-      { id: 'A.2', name: 'Osaka A.2', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 930 Juta', status: 'Tersedia', x: 29.9, y: 55.2, isPink: true },
-      { id: 'A.3', name: 'Osaka A.3', type: 'Osaka Platinum (LB 70/95)', area: '90 m²', price: 'Rp 840 Juta', status: 'Tersedia', x: 31.3, y: 41.5, isPink: true },
-      { id: 'A.4', name: 'Osaka A.4', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 930 Juta', status: 'Tersedia', x: 32.8, y: 27.8, isPink: true },
-      { id: 'A.5', name: 'Osaka A.5', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Ujung Cul-de-sac', x: 33.9, y: 14.2, isPink: true },
-      { id: 'A.6', name: 'Osaka A.6', type: 'Osaka Platinum (LB 95)', area: '100 m²', price: 'Rp 1,025 Milyar', status: 'Tersedia · Ujung Timur', x: 65.6, y: 14.6 },
-      { id: 'A.7', name: 'Osaka A.7', type: 'Osaka Platinum (LB 70/95)', area: '100 m²', price: 'Rp 905 Juta', status: 'Tersedia', x: 63.8, y: 29.1 },
-      { id: 'A.8', name: 'Osaka A.8', type: 'Osaka Diamond (LB 80/110)', area: '110 m²', price: 'Rp 1,005 Milyar', status: 'Tersedia · Hook', x: 62.0, y: 43.9 },
-      { id: 'A.9', name: 'Osaka A.9', type: 'Osaka Diamond (LB 110)', area: '110 m²', price: 'Rp 1,15 Milyar', status: 'Tersedia · Hook Gate', x: 59.4, y: 60.8 }
+      { id: 'A.1', name: 'Osaka A.1', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Hook Gate', x: 28.0, y: 69.6, w: 20.0, h: 14.0, isPink: true },
+      { id: 'A.2', name: 'Osaka A.2', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 930 Juta', status: 'Tersedia', x: 29.8, y: 55.6, w: 20.4, h: 13.8, isPink: true },
+      { id: 'A.3', name: 'Osaka A.3', type: 'Osaka Platinum (LB 70/95)', area: '90 m²', price: 'Rp 840 Juta', status: 'Tersedia', x: 31.3, y: 41.7, w: 20.4, h: 13.8, isPink: true },
+      { id: 'A.4', name: 'Osaka A.4', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 930 Juta', status: 'Tersedia', x: 32.8, y: 27.8, w: 20.4, h: 13.8, isPink: true },
+      { id: 'A.5', name: 'Osaka A.5', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Ujung Cul-de-sac', x: 34.2, y: 14.0, w: 20.4, h: 13.8, isPink: true },
+      { id: 'A.6', name: 'Osaka A.6', type: 'Osaka Platinum (LB 95)', area: '100 m²', price: 'Rp 1,025 Milyar', status: 'Tersedia · Ujung Timur', x: 67.0, y: 14.5, w: 20.4, h: 14.5 },
+      { id: 'A.7', name: 'Osaka A.7', type: 'Osaka Platinum (LB 70/95)', area: '100 m²', price: 'Rp 905 Juta', status: 'Tersedia', x: 64.8, y: 29.2, w: 20.4, h: 14.3 },
+      { id: 'A.8', name: 'Osaka A.8', type: 'Osaka Diamond (LB 80/110)', area: '110 m²', price: 'Rp 1,005 Milyar', status: 'Tersedia · Hook', x: 62.6, y: 44.5, w: 20.4, h: 16.2 },
+      { id: 'A.9', name: 'Osaka A.9', type: 'Osaka Diamond (LB 110)', area: '110 m²', price: 'Rp 1,15 Milyar', status: 'Tersedia · Hook Gate', x: 60.5, y: 61.5, w: 20.4, h: 17.5 }
     ]
   }
 };
@@ -2431,8 +2437,9 @@ function renderSitePlan(clusterKey) {
   if (overlay) {
     overlay.innerHTML = data.lots.map((lot) => {
       const isPink = !!lot.isPink;
+      const sizeStyle = (lot.w && lot.h) ? `width: ${lot.w}%; height: ${lot.h}%;` : '';
       return `
-        <button class="siteplan-lot-marker ${isPink ? 'is-pink-lot' : ''}" style="left: ${lot.x}%; top: ${lot.y}%;" onclick="selectKavlingLot('${lot.id}')" type="button" data-lot-id="${lot.id}" title="Pilih Kavling ${lot.name} (${lot.status})">
+        <button class="siteplan-lot-marker ${isPink ? 'is-pink-lot' : ''}" style="left: ${lot.x}%; top: ${lot.y}%; ${sizeStyle}" onclick="selectKavlingLot('${lot.id}')" type="button" data-lot-id="${lot.id}" title="Pilih Kavling ${lot.name} (${lot.status})">
           <span class="marker-id">${lot.markerLabel || lot.id}</span>
           ${lot.area ? `<span class="marker-sub">${lot.area}</span>` : ''}
         </button>
@@ -9561,10 +9568,11 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
     const matchClass = isMatch ? 'is-pkg-match' : (isDimmed ? 'is-pkg-dimmed' : '');
     const activeClass = lot.id === inspectedLotNumber ? 'is-active' : '';
     const clusterClass = (lot.isPink) ? 'is-pink-lot' : '';
+    const sizeStyle = (lot.w && lot.h) ? `width: ${lot.w}%; height: ${lot.h}%;` : '';
 
     return `
       <button class="siteplan-lot-marker ${clusterClass} ${activeClass} ${matchClass}"
-        style="left: ${lot.x}%; top: ${lot.y}%;"
+        style="left: ${lot.x}%; top: ${lot.y}%; ${sizeStyle}"
         onclick="handleSiteplanLotClick('${lot.id}', '${cluster}')"
         type="button"
         data-lot-id="${lot.id}"
