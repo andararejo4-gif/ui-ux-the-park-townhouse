@@ -25291,14 +25291,14 @@ body,
 
 .mrc-action-btn-group {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr !important;
   gap: 8px;
   margin-top: 4px;
 }
 
 @media (min-width: 480px) {
   .mrc-action-btn-group {
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: 1fr !important;
   }
 }
 

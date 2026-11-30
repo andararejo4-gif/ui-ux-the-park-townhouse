@@ -7166,3 +7166,25 @@ ode -c app.js.
     - Subpage switching (`openMitraRegisterSubpage` and `backToMitraHub`) verified operational.
     - Circular blue back buttons and bottom brand stamps verified present in both views.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-30] Progress #160: Remove Developer Sales OS Page and Associated Portal Login Buttons
+- **Context & Objective**:
+  - Remove the destination page navigated to by the portal login buttons (`panelSalesOS` / Developer Sales OS).
+  - Remove all 3 portal entry buttons (`.btn-mrc-login`) from the role action cards ("Masuk Referral Hub", "Masuk Sales Desk", "Masuk Creator Desk") in Halaman Mitra.
+  - Retain the single, primary registration action on each card with full-width button layout.
+- **Key Changes Implemented**:
+  - **HTML Cleanup (`index.html`)**:
+    - Completely deleted `<section class="landing-tab-panel" id="panelSalesOS"> ... </section>` (~280 lines).
+    - Removed the 3 portal buttons (`.btn-mrc-login`) across Referral Partner, Sales Partner, and Konten Kreator cards.
+    - Updated `mitraSuccessAlert` to replace portal login redirect with a clean return to Mitra Hub button and WhatsApp direct link.
+  - **JavaScript Updates (`app.js`)**:
+    - Replaced `openDeveloperSalesOS` body with safe fallback to `switchLandingTab('Mitra')`.
+    - Removed the 1200ms auto-redirect to SalesOS inside `handleMitraSubmit()`, keeping the user on the registration confirmation card.
+  - **CSS Responsive Layout (`styles.css`)**:
+    - Updated `.mrc-action-btn-group` to `grid-template-columns: 1fr !important;` so the primary registration buttons expand to full card width across all viewports without orphaned columns.
+- **Verification**:
+  - JavaScript syntax check: `node -c app.js` passed with zero errors.
+  - Chrome DevTools evaluation verified: `salesOsRemoved: true`, `loginBtnsCount: 0`, `regBtnsCount: 3`, and role registration navigation working smoothly.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
