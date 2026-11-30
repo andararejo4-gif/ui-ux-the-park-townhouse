@@ -7213,3 +7213,59 @@ ode -c app.js.
   - `node -c app.js` passed syntax check with zero errors.
   - Chrome DevTools evaluation confirmed correct lot counts, cluster toggling (Osaka $\leftrightarrow$ Nagoya $\leftrightarrow$ Tokyo), and lot details rendering accurately.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-30] Progress #162: Synchronize All Prices Across Showcase, Detail Calculator, and Surat Cinta to Official Pricelist
+- **Context & Objective**:
+  - Update all display prices, cluster showcase banners, unit detail calculators, and Surat Cinta payment simulators to match the official 30-unit pricelist (`PRICELIST_30_UNITS` / `PRICE_CATALOG`).
+  - Eliminate legacy placeholder prices (`Rp 498 Juta` / `Rp 498.278.753`) from Beranda Klaster Showcase, Unit Detail breakdown, Sticky Bottom Bar, Surat Cinta, and Hospitality simulation.
+- **Key Changes Implemented**:
+  - **Showcase Cluster Minimum Prices (`app.js`, `index.html`)**:
+    - Updated `SHOWCASE_CLUSTER_DATA` minimum starting prices to reflect exact pricelist:
+      - **Nagoya**: `Rp 650 Juta` (Kavling B.02, B.03, B.04 · LT 63 m² / LB 60–75 m²).
+      - **Tokyo**: `Rp 775 Juta` (Kavling B.03 · LT 93 m² / LB 60 m²).
+      - **Osaka**: `Rp 840 Juta` (Kavling A.03 · LT 90 m² / LB 70 m²).
+    - Updated `#showcaseClusterPrice` in `index.html` from `Rp 498 Juta` to `Rp 650 Juta`.
+  - **Unit Detail Payment Calculator (`app.js`, `index.html`)**:
+    - Fixed `recalculateDetailCalc()` unit resolution bug where it failed to run when `#detailCalcUnitSelect` was absent; now falls back directly to `currentDetailUnitObj.id`.
+    - Formatted `priceFormatted` dynamically in billions (`Rp 1,045 Milyar`, `Rp 1,15 Milyar`, etc.) for units $\ge 1.000$ Jt.
+    - Updated static fallback breakdown values (`#detailBreakdownHarga`, `#detailStickyPrice`, etc.) to `Rp 650.000.000` / `Rp 650 Juta`.
+  - **Surat Cinta & Hospitality Simulator Synchronization (`app.js`, `index.html`)**:
+    - Synchronized all 30 entries in `SURAT_CALC_UNITS` with exact base prices from `PRICELIST_30_UNITS`.
+    - Updated `#suratResHargaJual`, `#suratResTotalUnit`, and `#hospSimUnitPrice` defaults to `Rp 650.000.000`.
+    - Aligned `PERSONA_DATABASE` P6 entry to `B.04` (Gold / LB 75 m² / Rp 650 Juta).
+- **Verification**:
+  - `node -c app.js` passed syntax check with zero errors.
+  - HTTP server test verified `200 OK`, `Old498: false`, `Showcase650: true`.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-30] Progress #162: Synchronize All Displayed Unit and Cluster Prices with Official November 2026 Pricelist
+- **Context & Objective**:
+  - Eliminate outdated legacy placeholder prices (such as `Rp 498 Juta` / `Rp 498.278.753`) from the Beranda cluster showcase banner, Unit Detail payment simulator, Surat Cinta calculator, and Persona recommendation cards.
+  - Synchronize all cluster and unit entry prices strictly with the authoritative November 2026 Pricelist (`PRICELIST_30_UNITS`):
+    - **Nagoya**: Entry price starts from `Rp 650 Juta` (Kavling B.02, B.03, B.04 · LT 63 m² / LB 60–75 m²).
+    - **Tokyo**: Entry price starts from `Rp 775 Juta` (Kavling B.03 · LT 93 m² / LB 60–75 m²).
+    - **Osaka**: Entry price starts from `Rp 840 Juta` (Kavling A.03 · LT 90 m² / LB 70–95 m²).
+  - Fix Unit Detail calculator recalculation bug where the missing `detailCalcUnitSelect` in DOM caused simulation calculations to halt, leaving hardcoded placeholder numbers.
+- **Key Changes Implemented**:
+  - **Beranda Cluster Showcase (`app.js`, `index.html`)**:
+    - Updated `SHOWCASE_CLUSTER_DATA` in `app.js`: Nagoya `priceText: 'Rp 650 Juta'`, Tokyo `priceText: 'Rp 775 Juta'`, Osaka `priceText: 'Rp 840 Juta'`.
+    - Updated initial HTML `#showcaseClusterPrice` in `index.html` from `Rp 498 Juta` to `Rp 650 Juta`.
+  - **Unit Detail Payment Simulator (`app.js`, `index.html`)**:
+    - Updated `recalculateDetailCalc()` to resolve unit data from `currentDetailUnitObj` when `#detailCalcUnitSelect` is not rendered, ensuring instant, dynamic recalculation on opening any unit.
+    - Updated initial HTML table in `index.html` (`#detailBreakdownHarga`, `#detailBreakdownTotal`, `#detailStickyPrice`, `#detailStickyCicilan`) to reflect standard `Rp 650.000.000` base price.
+    - Formatted billion-rupiah unit values gracefully in `openUnitDetail()` (e.g. `Rp 1,045 Milyar`, `Rp 1,15 Milyar`).
+  - **Surat Cinta & Persona Synchronization (`app.js`, `index.html`)**:
+    - Synchronized all 30 entries in `SURAT_CALC_UNITS` to match exact cash keras prices from `PRICELIST_30_UNITS`.
+    - Updated initial breakdown values in `#suratPaymentCalculator` to `Rp 650.000.000`.
+    - Updated P6 persona recommendation in `PERSONA_DATABASE` from obsolete `B.06 @ Rp 498 Jt` to entry compact unit `B.04 @ Rp 650 Juta`.
+    - Updated hospitality Doctor/Professional investment simulation (`#hospSimUnitPrice`) to `Rp 650.000.000`.
+- **Verification**:
+  - Validated syntax via `node -c app.js` with zero errors.
+  - Verified HTTP server serving `index.html` and `app.js` with zero legacy `498 Juta` references.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

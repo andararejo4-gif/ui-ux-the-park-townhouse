@@ -1414,9 +1414,9 @@ const PERSONA_DATABASE = {
       'Harga presale perdana mulai Rp 400–600 Jutaan dengan potensi apresiasi tinggi'
     ],
     recommendedCluster: 'nagoya',
-    recommendedUnitId: 'B.06',
+    recommendedUnitId: 'B.04',
     recommendedUnitTitle: 'Nagoya B.06 · Tipe Kompak / LB 60 m²',
-    recommendedPrice: 'Rp 498 Juta (Cicilan Rp 3,7 Jt/bln)',
+    recommendedPrice: 'Rp 650 Juta (Cicilan Rp 4,9 Jt/bln)',
     relevantSuratKeunggulan: [
       { num: '06', title: 'Pilihan sekolah unggulan di koridor kota', desc: 'Sangat dekat dengan SMKN 1 dan SMAN 3 Sukoharjo.' },
       { num: '22', title: 'Dinding bata merah plester aci finishing rapi', desc: 'Peredam suhu dan suara optimal untuk istirahat keluarga muda.' },
@@ -3560,7 +3560,7 @@ const SHOWCASE_CLUSTER_DATA = {
   nagoya: {
     name: 'Nagoya',
     tagline: 'Tipe compact dengan rooftop pribadi.',
-    priceText: 'Rp 498 Juta',
+    priceText: 'Rp 650 Juta',
     bannerImg: 'assets/drive/gate.png',
     avail: 14,
     total: 15,
@@ -3591,7 +3591,7 @@ const SHOWCASE_CLUSTER_DATA = {
   tokyo: {
     name: 'Tokyo',
     tagline: 'Desain modern minimalis bernuansa Jepang.',
-    priceText: 'Rp 679 Juta',
+    priceText: 'Rp 775 Juta',
     bannerImg: 'assets/drive/housee.jpeg',
     avail: 7,
     total: 7,
@@ -3614,7 +3614,7 @@ const SHOWCASE_CLUSTER_DATA = {
   osaka: {
     name: 'Osaka',
     tagline: 'Hunian elegan dengan carport 2 mobil penuh.',
-    priceText: 'Rp 685 Juta',
+    priceText: 'Rp 840 Juta',
     bannerImg: 'assets/drive/house.jpeg',
     avail: 9,
     total: 9,
@@ -4436,8 +4436,6 @@ function recalculateDetailCalc() {
   const schemeSelect = document.getElementById('detailCalcSchemeSelect');
   const kprSlidersBox = document.getElementById('detailCalcKprSliders');
 
-  if (!unitSelect) return;
-  const unitVal = unitSelect.value;
   const stageVal = stageSelect ? stageSelect.value : 'pra';
   const schemeVal = schemeSelect ? schemeSelect.value : 'cash-keras';
 
@@ -4445,6 +4443,7 @@ function recalculateDetailCalc() {
     kprSlidersBox.classList.toggle('is-hidden', schemeVal !== 'kpr');
   }
 
+  const unitVal = unitSelect ? unitSelect.value : (currentDetailUnitObj ? currentDetailUnitObj.id : 'B.02');
   const unitObj = SURAT_CALC_UNITS.find(u => u.id === unitVal) ||
     SURAT_CALC_UNITS.find(u => u.id.replace('.0', '.') === unitVal.replace('.0', '.')) ||
     SURAT_CALC_UNITS[0];
@@ -4689,7 +4688,7 @@ function orderDetailCalculatedUnit() {
   const clusterNames = { nagoya: 'Klaster NAGOYA', tokyo1: 'Klaster TOKYO', tokyo: 'Klaster TOKYO', osaka: 'Klaster OSAKA' };
   const cName = clusterNames[unitObj.cluster] || 'Klaster NAGOYA';
   const elHarga = document.getElementById('detailBreakdownHarga');
-  const priceText = elHarga ? elHarga.textContent : 'Rp 498.278.753';
+  const priceText = elHarga ? elHarga.textContent : 'Rp 650.000.000';
   saveCurrentConfigToStorage();
   openOrderModal(cName, unitObj.id, priceText);
 }
@@ -6136,7 +6135,7 @@ function switchHospSimType(type) {
     if (totalProfit) totalProfit.textContent = 'Rp 899.300.000';
     if (profitBreakdown) profitBreakdown.textContent = 'Sewa Rp 270.000.000 + Capital Gain +Rp 629.300.000';
   } else {
-    if (unitPrice) unitPrice.textContent = 'Rp 498.278.753';
+    if (unitPrice) unitPrice.textContent = 'Rp 650.000.000';
     if (rentPerMonth) rentPerMonth.textContent = 'Rp 3.000.000';
     if (roiTotal) roiTotal.textContent = '111%';
     if (roiYear) roiYear.textContent = '22.2%';
@@ -10009,36 +10008,36 @@ function filterFaqCategory(category, btnEl) {
    SURAT CINTA KALKULATOR PEMBAYARAN & KPR (/antislop-layoutmobile)
    -------------------------------------------------------------------------- */
 const SURAT_CALC_UNITS = [
-  { id: 'B.02', area: '63 m²', cluster: 'nagoya', label: 'B.02 — 63 m² (nagoya)', basePrice: 498278753 },
-  { id: 'B.03', area: '63 m²', cluster: 'nagoya', label: 'B.03 — 63 m² (nagoya)', basePrice: 498278753 },
-  { id: 'B.04', area: '63 m²', cluster: 'nagoya', label: 'B.04 — 63 m² (nagoya)', basePrice: 498278753 },
-  { id: 'A.02', area: '88 m²', cluster: 'nagoya', label: 'A.02 — 88 m² (nagoya)', basePrice: 695827000 },
-  { id: 'A.03', area: '88 m²', cluster: 'nagoya', label: 'A.03 — 88 m² (nagoya)', basePrice: 695827000 },
-  { id: 'A.04', area: '88 m²', cluster: 'nagoya', label: 'A.04 — 88 m² (nagoya)', basePrice: 695827000 },
-  { id: 'A.05', area: '88 m²', cluster: 'nagoya', label: 'A.05 — 88 m² (nagoya)', basePrice: 695827000 },
-  { id: 'A.06', area: '88 m²', cluster: 'nagoya', label: 'A.06 — 88 m² (nagoya)', basePrice: 695827000 },
-  { id: 'A.07', area: '88 m²', cluster: 'nagoya', label: 'A.07 — 88 m² (nagoya)', basePrice: 695827000 },
-  { id: 'A.08', area: '88 m²', cluster: 'nagoya', label: 'A.08 — 88 m² (nagoya)', basePrice: 695827000 },
-  { id: 'A.09', area: '88 m²', cluster: 'nagoya', label: 'A.09 — 88 m² (nagoya)', basePrice: 695827000 },
-  { id: 'B.05', area: '99 m²', cluster: 'nagoya', label: 'B.05 — 99 m² (nagoya)', basePrice: 782990000 },
-  { id: 'B.06', area: '99 m²', cluster: 'nagoya', label: 'B.06 — 99 m² (nagoya)', basePrice: 782990000 },
-  { id: 'B.07', area: '99 m²', cluster: 'nagoya', label: 'B.07 — 99 m² (nagoya)', basePrice: 782990000 },
-  { id: 'A.2', area: '90 m²', cluster: 'osaka', label: 'A.2 — 90 m² (osaka)', basePrice: 895000000 },
-  { id: 'A.3', area: '90 m²', cluster: 'osaka', label: 'A.3 — 90 m² (osaka)', basePrice: 895000000 },
-  { id: 'A.1', area: '90 m²', cluster: 'osaka', label: 'A.1 — 90 m² (osaka)', basePrice: 895000000 },
-  { id: 'A.4', area: '90 m²', cluster: 'osaka', label: 'A.4 — 90 m² (osaka)', basePrice: 895000000 },
-  { id: 'A.5', area: '90 m²', cluster: 'osaka', label: 'A.5 — 90 m² (osaka)', basePrice: 895000000 },
-  { id: 'A.6', area: '100 m²', cluster: 'osaka', label: 'A.6 — 100 m² (osaka)', basePrice: 995000000 },
-  { id: 'A.7', area: '100 m²', cluster: 'osaka', label: 'A.7 — 100 m² (osaka)', basePrice: 995000000 },
-  { id: 'A.8', area: '110 m²', cluster: 'osaka', label: 'A.8 — 110 m² (osaka)', basePrice: 1120000000 },
-  { id: 'A.9', area: '110 m²', cluster: 'osaka', label: 'A.9 — 110 m² (osaka)', basePrice: 1120000000 },
-  { id: 'B.3', area: '93 m²', cluster: 'tokyo1', label: 'B.3 — 93 m² (tokyo1)', basePrice: 810000000 },
-  { id: 'B.5', area: '90 m²', cluster: 'tokyo1', label: 'B.5 — 90 m² (tokyo1)', basePrice: 775000000 },
-  { id: 'B.6', area: '90 m²', cluster: 'tokyo1', label: 'B.6 — 90 m² (tokyo1)', basePrice: 775000000 },
-  { id: 'B.1', area: '90 m²', cluster: 'tokyo1', label: 'B.1 — 90 m² (tokyo1)', basePrice: 775000000 },
-  { id: 'B.2', area: '90 m²', cluster: 'tokyo1', label: 'B.2 — 90 m² (tokyo1)', basePrice: 775000000 },
-  { id: 'B.4', area: '90 m²', cluster: 'tokyo1', label: 'B.4 — 90 m² (tokyo1)', basePrice: 775000000 },
-  { id: 'B.7', area: '125 m²', cluster: 'tokyo1', label: 'B.7 — 125 m² (tokyo1)', basePrice: 935000000 }
+  { id: 'A.02', area: '88 m²', cluster: 'nagoya', label: 'A.02 — 88 m² (nagoya)', basePrice: 925000000 },
+  { id: 'A.03', area: '88 m²', cluster: 'nagoya', label: 'A.03 — 88 m² (nagoya)', basePrice: 910000000 },
+  { id: 'A.04', area: '88 m²', cluster: 'nagoya', label: 'A.04 — 88 m² (nagoya)', basePrice: 890000000 },
+  { id: 'A.05', area: '88 m²', cluster: 'nagoya', label: 'A.05 — 88 m² (nagoya)', basePrice: 800000000 },
+  { id: 'A.06', area: '88 m²', cluster: 'nagoya', label: 'A.06 — 88 m² (nagoya)', basePrice: 800000000 },
+  { id: 'A.07', area: '88 m²', cluster: 'nagoya', label: 'A.07 — 88 m² (nagoya)', basePrice: 890000000 },
+  { id: 'A.08', area: '88 m²', cluster: 'nagoya', label: 'A.08 — 88 m² (nagoya)', basePrice: 920000000 },
+  { id: 'A.09', area: '88 m²', cluster: 'nagoya', label: 'A.09 — 88 m² (nagoya)', basePrice: 935000000 },
+  { id: 'B.02', area: '63 m²', cluster: 'nagoya', label: 'B.02 — 63 m² (nagoya)', basePrice: 650000000 },
+  { id: 'B.03', area: '63 m²', cluster: 'nagoya', label: 'B.03 — 63 m² (nagoya)', basePrice: 650000000 },
+  { id: 'B.04', area: '63 m²', cluster: 'nagoya', label: 'B.04 — 63 m² (nagoya)', basePrice: 650000000 },
+  { id: 'B.05', area: '99 m²', cluster: 'nagoya', label: 'B.05 — 99 m² (nagoya)', basePrice: 925000000 },
+  { id: 'B.06', area: '99 m²', cluster: 'nagoya', label: 'B.06 — 99 m² (nagoya)', basePrice: 1045000000 },
+  { id: 'B.07', area: '99 m²', cluster: 'nagoya', label: 'B.07 — 99 m² (nagoya)', basePrice: 1095000000 },
+  { id: 'A.01', area: '90 m²', cluster: 'osaka', label: 'A.01 — 90 m² (osaka)', basePrice: 960000000 },
+  { id: 'A.02', area: '90 m²', cluster: 'osaka', label: 'A.02 — 90 m² (osaka)', basePrice: 930000000 },
+  { id: 'A.03', area: '90 m²', cluster: 'osaka', label: 'A.03 — 90 m² (osaka)', basePrice: 840000000 },
+  { id: 'A.04', area: '90 m²', cluster: 'osaka', label: 'A.04 — 90 m² (osaka)', basePrice: 930000000 },
+  { id: 'A.05', area: '90 m²', cluster: 'osaka', label: 'A.05 — 90 m² (osaka)', basePrice: 960000000 },
+  { id: 'A.06', area: '100 m²', cluster: 'osaka', label: 'A.06 — 100 m² (osaka)', basePrice: 1025000000 },
+  { id: 'A.07', area: '100 m²', cluster: 'osaka', label: 'A.07 — 100 m² (osaka)', basePrice: 905000000 },
+  { id: 'A.08', area: '110 m²', cluster: 'osaka', label: 'A.08 — 110 m² (osaka)', basePrice: 1005000000 },
+  { id: 'A.09', area: '110 m²', cluster: 'osaka', label: 'A.09 — 110 m² (osaka)', basePrice: 1150000000 },
+  { id: 'B.01', area: '90 m²', cluster: 'tokyo', label: 'B.01 — 90 m² (tokyo)', basePrice: 960000000 },
+  { id: 'B.02', area: '90 m²', cluster: 'tokyo', label: 'B.02 — 90 m² (tokyo)', basePrice: 940000000 },
+  { id: 'B.03', area: '93 m²', cluster: 'tokyo', label: 'B.03 — 93 m² (tokyo)', basePrice: 775000000 },
+  { id: 'B.04', area: '90 m²', cluster: 'tokyo', label: 'B.04 — 90 m² (tokyo)', basePrice: 960000000 },
+  { id: 'B.05', area: '90 m²', cluster: 'tokyo', label: 'B.05 — 90 m² (tokyo)', basePrice: 940000000 },
+  { id: 'B.06', area: '90 m²', cluster: 'tokyo', label: 'B.06 — 90 m² (tokyo)', basePrice: 850000000 },
+  { id: 'B.07', area: '125 m²', cluster: 'tokyo', label: 'B.07 — 125 m² (tokyo)', basePrice: 1090000000 }
 ];
 
 let currentSuratCalcUnit = 'B.02';
@@ -10288,7 +10287,7 @@ function recalculateSuratPayment() {
 
 function orderSuratCalculatedUnit() {
   const unitObj = SURAT_CALC_UNITS.find(u => u.id === currentSuratCalcUnit) || SURAT_CALC_UNITS[0];
-  openOrderModal('Klaster ' + unitObj.cluster.toUpperCase(), unitObj.id, '498.278.753');
+  openOrderModal('Klaster ' + unitObj.cluster.toUpperCase(), unitObj.id, '650.000.000');
 }
 
 /* Responsive Window Resize Handler for Leaflet Maps */
