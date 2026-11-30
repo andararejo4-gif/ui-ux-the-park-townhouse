@@ -7031,3 +7031,26 @@ ode -c app.js.
     - Site plan markers verified across Nagoya (15 lots), Tokyo (7 lots), and Osaka (9 lots) with exact dimension styles (`w`, `h`, `left`, `top`).
     - Interactive lot selection verified with dynamic title and detail updates.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-30] Progress #155: Polish Package Match Inspector Pill and Eliminate Duplicated Phrasing
+- **Context & Objective**:
+  - Fix visual contrast and styling on the inspector package match pill where "OPSI LAHAN LAIN" had low contrast (dark text on dark background).
+  - Remove duplicate wording ("Bukan standar paket Paket Gold" -> "Bukan standar Paket Gold").
+  - Improve mobile flex layout and spacing so the badge and explanation wrap cleanly without awkward line breaking.
+- **Key Changes Implemented**:
+  - **Dynamic Phrasing Correction (`app.js`)**:
+    - Cleaned up package prefix repetition via `cfg.name.replace(/^paket\s+/i, '')`.
+    - Assigned `tier-opsi` class to `matchBadgeEl` for consistent styling.
+  - **Visual & Contrast Polish (`styles.css`)**:
+    - Added dedicated styling for `.pipm-badge.tier-opsi` with `rgba(223, 185, 109, 0.18)` background, `rgba(223, 185, 109, 0.5)` border, and `#f7ecd6` text.
+    - Added flex wrap and gap spacing on `.pipm-left` (`gap: 8px 10px; width: 100%;`) with `flex-shrink: 0;` on the badge and `flex: 1;` on the description.
+    - Elevated contrast across all tier badges (`tier-gold`, `tier-platinum`, `tier-diamond`, `tier-ekonomis`).
+- **Verification**:
+  - Node syntax check: `node -c app.js` passed with zero errors.
+  - Chrome DevTools evaluation:
+    - Non-standard lot (Nagoya A.02) verified: badge text "OPSI LAHAN LAIN", class `pipm-badge tier-opsi`, high contrast gold-cream `#f7ecd6`, description "Bukan standar Paket Gold (target LT 63 m²)".
+    - Standard matching lot (Nagoya B.02) verified: badge text "COCOK PAKET GOLD", class `pipm-badge tier-gold`.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

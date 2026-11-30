@@ -9834,9 +9834,10 @@ function selectBerandaLot(lotId, clusterKey) {
       matchBadgeEl.textContent = `COCOK ${cfg.name.toUpperCase()}`;
       matchDescEl.textContent = `Lahan ${ltVal} ideal untuk luas bangunan ${cfg.targetLb} m²`;
     } else {
-      matchBadgeEl.className = 'pipm-badge';
+      matchBadgeEl.className = 'pipm-badge tier-opsi';
       matchBadgeEl.textContent = 'OPSI LAHAN LAIN';
-      matchDescEl.textContent = `Bukan standar paket ${cfg.name} (target LT ${cfg.targetLt.join(', ')} m²)`;
+      const cleanPkgName = cfg.name.replace(/^paket\s+/i, '');
+      matchDescEl.textContent = `Bukan standar Paket ${cleanPkgName} (target LT ${cfg.targetLt.join(', ')} m²)`;
     }
   }
 
