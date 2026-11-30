@@ -7141,3 +7141,28 @@ ode -c app.js.
   - JavaScript syntax check: `node -c app.js` passed with zero errors.
   - HTML & CSS verification confirmed all 4 buttons share identical circular blue styling and 44x44px touch targets.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-30] Progress #159: Polish and Tidy Up Halaman Mitra Architecture, Grids, and Typography
+- **Context & Objective**:
+  - Tidy up Halaman Mitra (`#panelMitra`), including the main Mitra Hub (`#mitraHubView`) and dedicated Registration View (`#mitraRegisterView`).
+  - Fix grid imbalances (e.g. 4-step onboarding grid previously orphaned at 3+1), refine section spacing rhythm, standardize brand stamps, and elevate visual craftsmanship conforming to `/antislop-ui` and `/antislop-layoutmobile`.
+- **Key Changes Implemented**:
+  - **Section Spacing & Structure (`index.html`, `styles.css`)**:
+    - Added subtle section divider lines (`border-bottom: 1px solid #ebe4d6`) with 22px padding rhythm between `.landing-section-card` in `#panelMitra`.
+    - Integrated standardized bottom brand stamp (`.landing-bottom-brand-stamp`) at the end of both `#mitraHubView` and `#mitraRegisterView` for cohesive branding and safe bottom bar scroll clearance.
+  - **Grid & Typography Polish (`styles.css`)**:
+    - **4-Stat Metrics Grid**: Polished cards with white background, 1px border, 12px border radius, and centered bold serif figures (`count-up-stat`).
+    - **Model Imbalan Dua Kantong**: Enhanced Kantong A (green accent `#2e7d32`) and Kantong B (gold accent `#b3842c`) with responsive 2-column grid and clear checkmark list styling.
+    - **Peran Kemitraan (Action Cards)**: Refined 3 role cards (Referral Partner, Sales Partner, Konten Kreator) with distinct category tags, monospace code pills, benefit highlight boxes, and distinct primary ("Daftar") vs secondary ("Masuk Meja Kerja") buttons.
+    - **Tata Kelola & Integritas Grid**: Balanced 2-column grid with dedicated icon boxes and bold serif headers (`strong`).
+    - **4 Langkah Mudah Memulai (Onboarding)**: Fixed grid layout from broken 3+1 to a balanced 2x2 grid on mobile/tablet and 4x1 grid on desktop, with circular forest-gold step counters.
+    - **Formulir Pendaftaran Mitra (`#mitraRegisterView`)**: Cleaned up guidance card (`.reg-guidance-card`), role selector pills, and form field groups.
+- **Verification**:
+  - JavaScript syntax check: `node -c app.js` passed with zero errors.
+  - Browser DevTools evaluation:
+    - `#mitraHubView` verified visible with clean 2x2 rules and 2x2 steps columns.
+    - Subpage switching (`openMitraRegisterSubpage` and `backToMitraHub`) verified operational.
+    - Circular blue back buttons and bottom brand stamps verified present in both views.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

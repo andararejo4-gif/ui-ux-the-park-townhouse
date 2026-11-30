@@ -27942,3 +27942,300 @@ body,
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   POLISHED HALAMAN MITRA STYLING (CLEAN ARCHITECTURE & JAPANDI AESTHETICS)
+   ========================================================================== */
+
+#panelMitra .landing-section-card {
+  padding-top: 22px !important;
+  padding-bottom: 22px !important;
+  border-bottom: 1px solid #ebe4d6;
+  background: transparent !important;
+}
+
+#panelMitra .landing-section-card:last-of-type {
+  border-bottom: none;
+}
+
+/* Polished Mitra Hero Showcase & 4-Stat Metrics */
+#panelMitra .beranda-metrics-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+  margin-top: 16px !important;
+}
+
+@media (min-width: 600px) {
+  #panelMitra .beranda-metrics-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 12px !important;
+  }
+}
+
+#panelMitra .b-metric-cell {
+  background: #ffffff !important;
+  border: 1px solid #ebe4d6 !important;
+  border-radius: 12px !important;
+  padding: 14px 12px !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  box-shadow: 0 2px 8px rgba(17, 51, 42, 0.03) !important;
+}
+
+#panelMitra .b-metric-cell .count-up-stat {
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  color: #11332a !important;
+  line-height: 1.2 !important;
+}
+
+#panelMitra .b-metric-cell span {
+  font-size: 11px !important;
+  color: #63756d !important;
+  line-height: 1.35 !important;
+}
+
+/* Polished 2-Pocket Financial Cards */
+.mitra-pocket-card {
+  background: #ffffff !important;
+  border-radius: 14px !important;
+  padding: 18px 16px !important;
+  border: 1px solid #e5ded0 !important;
+  box-shadow: 0 4px 16px rgba(17, 51, 42, 0.04) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.mitra-pocket-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 22px rgba(17, 51, 42, 0.08) !important;
+}
+
+.mitra-pocket-card.pocket-a {
+  border-top: 3.5px solid #2e7d32 !important;
+}
+
+.mitra-pocket-card.pocket-b {
+  border-top: 3.5px solid #b3842c !important;
+}
+
+/* Polished Role Action Cards */
+.mitra-role-action-card {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  border: 1px solid #e2ddd3 !important;
+  padding: 20px 18px !important;
+  box-shadow: 0 4px 18px rgba(17, 51, 42, 0.05) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  transition: all 0.25s ease !important;
+}
+
+.mitra-role-action-card:hover {
+  border-color: #dfb96d !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 26px rgba(17, 51, 42, 0.1) !important;
+}
+
+.mrc-target {
+  font-size: 11.5px !important;
+  color: #728278 !important;
+  font-style: italic !important;
+  margin: 0 !important;
+}
+
+.mrc-desc {
+  font-size: 12.5px !important;
+  color: #3b4d44 !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+.mrc-benefit-box {
+  background: #fbf9f5 !important;
+  border: 1px solid #ebe4d6 !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.mrc-benefit-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 12px !important;
+  color: #27382f !important;
+}
+
+/* Polished Rules Grid (2x2 Balanced Grid) */
+.mitra-rules-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
+  margin-top: 14px !important;
+}
+
+@media (min-width: 600px) {
+  .mitra-rules-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 14px !important;
+  }
+}
+
+.mitra-rule-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  padding: 14px 15px !important;
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  border: 1px solid #ebe4d6 !important;
+  box-shadow: 0 2px 8px rgba(17, 51, 42, 0.03) !important;
+}
+
+.mitra-rule-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 8px !important;
+  background: #eef5f1 !important;
+  color: #11332a !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.mitra-rule-content strong {
+  display: block !important;
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #11332a !important;
+  margin-bottom: 3px !important;
+}
+
+.mitra-rule-content p {
+  font-size: 11.5px !important;
+  color: #556b60 !important;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+}
+
+/* Polished Steps Grid (Balanced 2x2 or 4x1, eliminating orphaned 3+1) */
+.mitra-steps-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
+  margin-top: 14px !important;
+}
+
+@media (min-width: 480px) {
+  .mitra-steps-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+}
+
+@media (min-width: 860px) {
+  .mitra-steps-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 14px !important;
+  }
+}
+
+.mitra-step-card {
+  background: #ffffff !important;
+  border: 1px solid #ebe4d6 !important;
+  border-radius: 12px !important;
+  padding: 16px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  box-shadow: 0 2px 8px rgba(17, 51, 42, 0.03) !important;
+}
+
+.mitra-step-num {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: #11332a !important;
+  color: #dfb96d !important;
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 2px !important;
+}
+
+.mitra-step-card h4 {
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #11332a !important;
+  margin: 0 !important;
+}
+
+.mitra-step-card p {
+  font-size: 11.5px !important;
+  color: #556b60 !important;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+}
+
+/* Polished Dedicated Registration Subpage */
+.reg-guidance-card {
+  background: #fbf9f5 !important;
+  border: 1px solid #ebd9b0 !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  margin-bottom: 14px !important;
+}
+
+.rgc-role-title {
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #11332a !important;
+  margin: 0 0 4px !important;
+}
+
+.rgc-role-desc {
+  font-size: 12px !important;
+  color: #556b60 !important;
+  line-height: 1.45 !important;
+  margin: 0 0 10px !important;
+}
+
+.rgc-benefits-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.rgc-benefits-list li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  font-size: 11.5px !important;
+  color: #16241c !important;
+  line-height: 1.4 !important;
+}
+
+.rgc-benefits-list li svg {
+  color: #2e7d32 !important;
+  flex-shrink: 0 !important;
+  margin-top: 2px !important;
+}
