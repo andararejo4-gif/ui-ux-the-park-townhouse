@@ -7120,3 +7120,24 @@ ode -c app.js.
   - Package order check verified: `Indices: { d: 145517, p: 150200, g: 155061, e: 159452 }` (`d < p < g < e = true`).
   - Catalog cleanup check verified: `unitClusterTabs: false`, `clusterSectionNagoya: false`, `landing-bottom-brand-stamp: true`.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-30] Progress #158: Update All Navigation Back Buttons to Circular Blue Chevron Button
+- **Context & Objective**:
+  - Replace all navbar back buttons across all subpages and views with the circular blue button containing a bold white chevron arrow `<` matching the user reference image.
+- **Key Changes Implemented**:
+  - **CSS Styling (`styles.css`)**:
+    - Updated `.btn-detail-nav-back`, `.btn-salesos-nav-back`, and `.btn-nav-back-circle` with circular geometry (`width: 44px; height: 44px; border-radius: 50%`).
+    - Styled with glossy blue vertical gradient (`#3aa8fc` to `#1f86e3` to `#0f5da9`), crisp outer border (`2.5px solid #0e5aa2`), inner inset highlight (`1.2px rgba(255, 255, 255, 0.4)`), and elevation drop-shadow.
+    - Added responsive hover and active click feedback (`scale(1.06)` and `scale(0.94)`).
+  - **HTML Markup Standardization (`index.html`)**:
+    - Replaced inner SVGs on all 4 navigation back buttons with bold white chevron `<` (`<path d="M14 6L8 12L14 18" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>`):
+      1. Detail Unit Navbar (`closeUnitDetail()`)
+      2. Mitra Hub Navbar (`switchLandingTab('Beranda')`)
+      3. Mitra Registration View Navbar (`backToMitraHub()`)
+      4. SalesOS Portal Navbar (`switchLandingTab('Mitra')`)
+- **Verification**:
+  - JavaScript syntax check: `node -c app.js` passed with zero errors.
+  - HTML & CSS verification confirmed all 4 buttons share identical circular blue styling and 44x44px touch targets.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

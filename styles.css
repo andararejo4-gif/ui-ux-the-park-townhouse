@@ -24694,40 +24694,52 @@ body,
   margin-top: 0 !important;
 }
 
-.btn-detail-nav-back {
-  background: rgba(255, 255, 255, 0.15) !important;
-  border: 1px solid rgba(223, 185, 109, 0.45) !important;
-  color: #f7ecd6 !important;
+/* Circular Blue Back Button (Exact Match to Reference Image) */
+.btn-detail-nav-back,
+.btn-salesos-nav-back,
+.btn-nav-back-circle {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: linear-gradient(180deg, #3aa8fc 0%, #1f86e3 55%, #0f5da9 100%) !important;
+  border: 2.5px solid #0e5aa2 !important;
+  box-shadow: 0 0 0 1.2px rgba(255, 255, 255, 0.4) inset, 0 3px 8px rgba(0, 0, 0, 0.35) !important;
+  color: #ffffff !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 6px !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  padding: 8px 14px !important;
-  border-radius: 999px !important;
   cursor: pointer !important;
-  min-width: 44px !important;
-  min-height: 44px !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
-  transition: all 0.2s ease !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease !important;
 }
 
 .btn-detail-nav-back:hover,
-.btn-detail-nav-back:active {
-  background: rgba(223, 185, 109, 0.3) !important;
+.btn-salesos-nav-back:hover,
+.btn-nav-back-circle:hover {
+  transform: scale(1.06) !important;
+  filter: brightness(1.08) !important;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55) inset, 0 5px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+.btn-detail-nav-back:active,
+.btn-salesos-nav-back:active,
+.btn-nav-back-circle:active {
+  transform: scale(0.94) !important;
+}
+
+.btn-detail-nav-back svg,
+.btn-salesos-nav-back svg,
+.btn-nav-back-circle svg {
+  stroke: #ffffff !important;
   color: #ffffff !important;
-  border-color: #dfb96d !important;
 }
 
-.btn-detail-nav-back svg {
-  stroke: #dfb96d !important;
-}
-
-.btn-detail-nav-back span {
-  color: #f7ecd6 !important;
-  font-weight: 600 !important;
-  font-size: 13px !important;
+.btn-detail-nav-back span,
+.btn-salesos-nav-back span {
+  display: none !important;
 }
 
 /* 17 Nearby Locations (Lokasi Terdekat) Grid Styles */
