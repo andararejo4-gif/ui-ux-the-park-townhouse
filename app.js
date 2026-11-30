@@ -12652,6 +12652,114 @@ function formatRupiahJuta(val) {
   return `Rp ${jt} Juta`;
 }
 
+const PACKAGE_TIER_LOTS = {
+  diamond: {
+    osaka: [
+      { code: 'A.08', lt: '110 m²', dim: '8.0m × 13.75m', lb: 'LB 80 & 110 m²', price: 'Rp 1,005 M – Rp 1,15 M', note: 'Hook Boulevard' },
+      { code: 'A.09', lt: '110 m²', dim: '8.0m × 13.75m', lb: 'LB 110 m²', price: 'Rp 1,150 Milyar', note: 'Boulevard Utama' }
+    ],
+    nagoya: [
+      { code: 'B.05', lt: '99 m²', dim: '6.0m × 16.5m', lb: 'LB 80 & 110 m²', price: 'Rp 925 Jt – Rp 1,045 M', note: 'Taman Samping' },
+      { code: 'B.06', lt: '99 m²', dim: '6.0m × 16.5m', lb: 'LB 110 m²', price: 'Rp 1,045 Milyar', note: 'Premium Tengah' },
+      { code: 'B.07', lt: '99 m²', dim: '6.0m × 16.5m', lb: 'LB 110 m²', price: 'Rp 1,095 Milyar', note: 'Hook Belakang' }
+    ]
+  },
+  platinum: {
+    tokyo: [
+      { code: 'B.1', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 80 m²', price: 'Rp 960 Juta', note: 'Dekat Main Gate' },
+      { code: 'B.2', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 80 m²', price: 'Rp 940 Juta', note: 'Sisi Timur' },
+      { code: 'B.3', lt: '93 m²', dim: '7.5m × 12.4m', lb: 'LB 60 & 75 m²', price: 'Rp 775 Juta', note: 'Lahan Segitiga Unik' },
+      { code: 'B.4', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 80 m²', price: 'Rp 960 Juta', note: 'Sisi Barat' },
+      { code: 'B.5', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 80 m²', price: 'Rp 940 Juta', note: 'Sisi Barat' },
+      { code: 'B.6', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 70 m²', price: 'Rp 850 Juta', note: 'Sisi Barat' },
+      { code: 'B.7', lt: '125 m²', dim: '10.0m × 12.5m', lb: 'LB 80 & 95 m²', price: 'Rp 1,090 Milyar', note: 'Lahan Terluas / Hook' }
+    ],
+    nagoya: [
+      { code: 'A.02', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 95 m²', price: 'Rp 925 Juta', note: 'Boulevard Row 10m' },
+      { code: 'A.03', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 95 m²', price: 'Rp 910 Juta', note: 'Sirkulasi Optimal' },
+      { code: 'A.04', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 95 m²', price: 'Rp 890 Juta', note: 'Kavling Favorit' },
+      { code: 'A.05', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 70 m²', price: 'Rp 800 Juta', note: 'Hemat 2 Lantai' },
+      { code: 'A.06', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 70 m²', price: 'Rp 800 Juta', note: 'Hemat 2 Lantai' },
+      { code: 'A.07', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 95 m²', price: 'Rp 890 Juta', note: 'Kavling Favorit' },
+      { code: 'A.08', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 95 m²', price: 'Rp 920 Juta', note: 'Dekat Clubhouse' },
+      { code: 'A.09', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 95 m²', price: 'Rp 935 Juta', note: 'Boulevard Utama' }
+    ],
+    osaka: [
+      { code: 'A.01', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 95 m²', price: 'Rp 960 Juta', note: 'Sisi Kiri Depan' },
+      { code: 'A.02', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 95 m²', price: 'Rp 930 Juta', note: 'Sisi Kiri' },
+      { code: 'A.03', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 70 m²', price: 'Rp 840 Juta', note: 'Opsi Compact' },
+      { code: 'A.04', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 95 m²', price: 'Rp 930 Juta', note: 'Sisi Kiri' },
+      { code: 'A.05', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 95 m²', price: 'Rp 960 Juta', note: 'Sisi Kiri Ujung' },
+      { code: 'A.06', lt: '100 m²', dim: '8.0m × 12.5m', lb: 'LB 95 m²', price: 'Rp 1,025 Milyar', note: 'Sisi Kanan Atas' },
+      { code: 'A.07', lt: '100 m²', dim: '8.0m × 12.5m', lb: 'LB 70 m²', price: 'Rp 905 Juta', note: 'Sisi Kanan Tengah' }
+    ]
+  },
+  gold: {
+    nagoya: [
+      { code: 'B.02', lt: '63 m²', dim: '6.0m × 10.5m', lb: 'LB 75 m²', price: 'Rp 650 Juta', note: 'Tersedia · Siap Bangun' },
+      { code: 'B.03', lt: '63 m²', dim: '6.0m × 10.5m', lb: 'LB 75 m²', price: 'Rp 650 Juta', note: 'Tersedia · Siap Bangun' },
+      { code: 'B.04', lt: '63 m²', dim: '6.0m × 10.5m', lb: 'LB 75 m²', price: 'Rp 650 Juta', note: 'Tersedia · Siap Bangun' }
+    ]
+  },
+  ekonomis: {
+    nagoya: [
+      { code: 'B.02 - B.04', lt: 'LT 63 m²', dim: '6.0m × 10.5m', lb: 'LB 60 & 75 m²', price: 'Rp 650 Juta', note: '3 Kavling Nagoya' },
+      { code: 'A.05 - A.06', lt: 'LT 88 m²', dim: '6.0m × 14.6m', lb: 'LB 70 & 95 m²', price: 'Mulai Rp 800 Juta', note: '2 Kavling Hemat' },
+      { code: 'B.05', lt: 'LT 99 m²', dim: '6.0m × 16.5m', lb: 'LB 80 & 110 m²', price: 'Mulai Rp 925 Juta', note: '1 Kavling Luas' }
+    ],
+    tokyo: [
+      { code: 'B.3', lt: 'LT 93 m²', dim: '7.5m × 12.4m', lb: 'LB 60 & 75 m²', price: 'Rp 775 Juta', note: 'Lahan Unik Segitiga' },
+      { code: 'B.6', lt: 'LT 90 m²', dim: '7.5m × 12.0m', lb: 'LB 70 & 80 m²', price: 'Rp 850 Juta', note: 'Opsi Compact Tokyo' }
+    ],
+    osaka: [
+      { code: 'A.03', lt: 'LT 90 m²', dim: '7.5m × 12.0m', lb: 'LB 70 & 95 m²', price: 'Rp 840 Juta', note: 'Opsi Hemat Osaka' },
+      { code: 'A.07', lt: 'LT 100 m²', dim: '8.0m × 12.5m', lb: 'LB 70 & 95 m²', price: 'Rp 905 Juta', note: 'Lahan 100m² Hemat' }
+    ]
+  }
+};
+
+function renderPackageDropdownLots(tier, clusterKey) {
+  const container = document.getElementById(`pkgSpLotList_${tier}`);
+  const countEl = document.getElementById(`pkgSpLotCount_${tier}`);
+  const bannerEl = document.getElementById(`pkgSpBanner_${tier}`);
+  if (!container) return;
+
+  const cluster = (clusterKey || 'nagoya').toLowerCase();
+  const lots = PACKAGE_TIER_LOTS[tier]?.[cluster] || [];
+
+  if (countEl) {
+    countEl.textContent = `${lots.length} Kavling`;
+  }
+
+  if (bannerEl) {
+    const clusterName = cluster === 'osaka' ? 'Klaster Osaka' : (cluster === 'tokyo' ? 'Klaster Tokyo' : 'Klaster Nagoya');
+    const lotCodes = lots.map(l => l.code).join(', ');
+    bannerEl.innerHTML = `
+      <span class="pshb-cluster">${clusterName.toUpperCase()}</span>
+      <span class="pshb-text">Lahan Paket ${tier.toUpperCase()}: <strong>${lotCodes || 'Semua Lahan'}</strong></span>
+    `;
+  }
+
+  if (lots.length === 0) {
+    container.innerHTML = `<p style="font-size: 11px; color: #728278; grid-column: 1 / -1; margin: 4px 0;">Tidak ada kavling di klaster ini untuk paket terpilih.</p>`;
+    return;
+  }
+
+  container.innerHTML = lots.map(item => `
+    <div class="pkg-lot-chip" onclick="goToSitePlanCluster('${cluster}', '${item.code}')" title="Klik untuk lihat kavling ${item.code} di Master Site Plan">
+      <div class="plc-header">
+        <span class="plc-code">${item.code}</span>
+        <span class="plc-lt">${item.lt}</span>
+      </div>
+      <div class="plc-body">
+        <span class="plc-dim">${item.dim}</span>
+        <strong class="plc-price">${item.price}</strong>
+        <span class="plc-note">${item.note}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
 function togglePackageSiteplanDropdown(tier, event) {
   if (event) {
     event.stopPropagation();
@@ -12674,6 +12782,11 @@ function togglePackageSiteplanDropdown(tier, event) {
   if (willOpen) {
     dropdown.classList.add('is-open');
     if (chevron) chevron.classList.add('is-open');
+    // Initialize lot chips for the active cluster pill
+    const activeBtn = dropdown.querySelector('.pscp-btn.is-active');
+    const imgBox = document.getElementById(`pkgSpImgBox_${tier}`);
+    const initialCluster = imgBox?.dataset.cluster || (tier === 'diamond' ? 'osaka' : (tier === 'platinum' ? 'tokyo' : 'nagoya'));
+    renderPackageDropdownLots(tier, initialCluster);
   }
 }
 
@@ -12694,9 +12807,10 @@ function switchPackageDropdownCluster(tier, clusterKey, imgSrc, btnEl, event) {
     btnEl.parentElement.querySelectorAll('.pscp-btn').forEach((b) => b.classList.remove('is-active'));
     btnEl.classList.add('is-active');
   }
+  renderPackageDropdownLots(tier, clusterKey);
 }
 
-function goToSitePlanCluster(clusterKey) {
+function goToSitePlanCluster(clusterKey, lotNum) {
   const cluster = clusterKey || 'nagoya';
   switchLandingTab('SitePlan');
   setTimeout(() => {
@@ -12704,11 +12818,15 @@ function goToSitePlanCluster(clusterKey) {
     if (typeof switchLandingSiteplan === 'function') {
       switchLandingSiteplan(cluster);
     }
+    if (lotNum && typeof selectBerandaLot === 'function') {
+      const cleanLot = lotNum.split(' ')[0].replace(/[^A-Za-z0-9.]/g, '');
+      selectBerandaLot(cleanLot, cluster);
+    }
     const mapEl = document.getElementById('pageMasterPlan') || document.getElementById('secMasterPlan');
     if (mapEl) {
       mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }, 120);
+  }, 140);
 }
 
 function selectPackageTier(tier) {

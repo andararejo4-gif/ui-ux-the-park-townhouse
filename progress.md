@@ -7188,3 +7188,28 @@ ode -c app.js.
   - JavaScript syntax check: `node -c app.js` passed with zero errors.
   - Chrome DevTools evaluation verified: `salesOsRemoved: true`, `loginBtnsCount: 0`, `regBtnsCount: 3`, and role registration navigation working smoothly.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-30] Progress #161: Display Package Lots with Codes, Land Sizes, and Dimensions in Site Plan Preview
+- **Context & Objective**:
+  - Tidy up Unit Catalog Hub (`#unitCatalogHub` / `.katalog-packages-grid`) with clean Japandi aesthetics and responsive layouts.
+  - Dynamically display which specific lots/lands belong to each package (Diamond, Platinum, Gold, Ekonomis) inside the expandable Site Plan Preview accordion.
+  - Display exact lot code, land size (LT), dimensions ($W \times L$), building size (LB), price range, and positioning notes for every lot.
+  - Allow interactive cluster filtering and direct navigation to the Master Site Plan for any selected lot.
+- **Key Changes Implemented**:
+  - **Dataset Architecture (`app.js`)**:
+    - Created `PACKAGE_TIER_LOTS` containing structured lot data for Diamond (Osaka A.08-A.09, Nagoya B.05-B.07), Platinum (Tokyo B.1-B.7, Nagoya A.02-A.09, Osaka A.01-A.07), Gold (Nagoya B.02-B.04), and Ekonomis (all flexible configurations).
+  - **Dynamic Renderer (`app.js`)**:
+    - Implemented `renderPackageDropdownLots(tier, clusterKey)` to build `.pkg-lot-chip` interactive cards.
+    - Updated `switchPackageDropdownCluster()` and `togglePackageSiteplanDropdown()` to refresh lot chips and highlight banner text dynamically on tab selection.
+    - Connected `goToSitePlanCluster(clusterKey, lotNum)` so clicking any lot chip or the site plan preview directly opens the Master Site Plan focused on that cluster and lot.
+  - **UI/UX & Accordion Structure (`index.html`)**:
+    - Embedded `.pkg-sp-lots-wrapper`, `.pkg-sp-lot-chips-grid`, and `.pkg-sp-highlight-banner` in all 4 package cards (Diamond, Platinum, Gold, Ekonomis).
+  - **Design & Typography (`styles.css`)**:
+    - Added styling for `.pkg-sp-lots-wrapper`, `.pslw-head`, `.pkg-lot-chip`, `.plc-code`, `.plc-lt`, `.plc-dim`, `.plc-price`, and responsive scrollable container.
+- **Verification**:
+  - `node -c app.js` passed syntax check with zero errors.
+  - Chrome DevTools evaluation confirmed correct lot counts, cluster toggling (Osaka $\leftrightarrow$ Nagoya $\leftrightarrow$ Tokyo), and lot details rendering accurately.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

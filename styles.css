@@ -28239,3 +28239,198 @@ body,
   flex-shrink: 0 !important;
   margin-top: 2px !important;
 }
+
+/* ==========================================================================
+   POLISHED PACKAGE SITE PLAN ACCORDION & KAVLING CHIPS (TIER INTEGRATION)
+   ========================================================================== */
+
+.pkg-sp-lots-wrapper {
+  background: #ffffff !important;
+  border: 1px solid #e5ded0 !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  margin-bottom: 12px !important;
+  box-shadow: 0 2px 8px rgba(17, 51, 42, 0.03) !important;
+}
+
+.pslw-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 8px !important;
+}
+
+.pslw-title {
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  color: #11332a !important;
+  text-transform: uppercase !important;
+}
+
+.pslw-count {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: #8b6b28 !important;
+  background: #fdfaf3 !important;
+  padding: 2px 8px !important;
+  border-radius: 4px !important;
+  border: 1px solid #ebd9b0 !important;
+}
+
+.pkg-sp-lot-chips-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.pkg-lot-chip {
+  background: #fbf9f5 !important;
+  border: 1px solid #e2ddd3 !important;
+  border-radius: 8px !important;
+  padding: 8px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.pkg-lot-chip:hover {
+  background: #ffffff !important;
+  border-color: #dfb96d !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(17, 51, 42, 0.08) !important;
+}
+
+.plc-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  border-bottom: 1px dashed rgba(17, 51, 42, 0.12) !important;
+  padding-bottom: 3px !important;
+  margin-bottom: 2px !important;
+}
+
+.plc-code {
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #11332a !important;
+}
+
+.plc-lt {
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  color: #8b6b28 !important;
+  background: #fdf6e7 !important;
+  padding: 1px 6px !important;
+  border-radius: 4px !important;
+}
+
+.plc-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.plc-dim {
+  font-size: 9.5px !important;
+  color: #63756d !important;
+}
+
+.plc-price {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #b3842c !important;
+}
+
+.plc-note {
+  font-size: 9px !important;
+  color: #52645b !important;
+  font-style: italic !important;
+}
+
+/* Site Plan Highlight Banner on Top of Preview */
+.pkg-sp-highlight-banner {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: rgba(17, 51, 42, 0.92) !important;
+  backdrop-filter: blur(4px) !important;
+  padding: 8px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  z-index: 5 !important;
+  border-bottom: 1px solid rgba(223, 185, 109, 0.4) !important;
+}
+
+.pshb-cluster {
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  color: #dfb96d !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+.pshb-text {
+  font-size: 10.5px !important;
+  color: #ffffff !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.pshb-text strong {
+  color: #f7ecd6 !important;
+}
+
+/* Polished Card Layout & Aesthetics */
+.katalog-pkg-card {
+  border: 1px solid #dfd8cc !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(17, 51, 42, 0.06) !important;
+  background: #ffffff !important;
+  transition: all 0.25s ease !important;
+}
+
+.katalog-pkg-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 8px 28px rgba(17, 51, 42, 0.12) !important;
+  border-color: #dfb96d !important;
+}
+
+.package-diamond {
+  border-top: 4px solid #bfa368 !important;
+}
+
+.package-platinum {
+  border-top: 4px solid #1565c0 !important;
+}
+
+.package-gold {
+  border-top: 4px solid #d4af37 !important;
+}
+
+.package-ekonomis {
+  border-top: 4px solid #2e7d32 !important;
+}
+
+.btn-pkg-siteplan-toggle {
+  background: #f7f3ec !important;
+  border: 1px solid #dfd8cc !important;
+  border-radius: 9px !important;
+  color: #11332a !important;
+  font-weight: 700 !important;
+  min-height: 44px !important;
+  padding: 10px 14px !important;
+}
+
+.btn-pkg-siteplan-toggle:hover {
+  background: #eee8dc !important;
+  border-color: #bfa368 !important;
+}

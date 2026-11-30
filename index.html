@@ -2561,17 +2561,37 @@
                     <!-- Inline Site Plan Dropdown (Expands on Click) -->
                     <div class="pkg-siteplan-dropdown" id="pkgDropdown_diamond">
                       <div class="pkg-sp-dropdown-header">
-                        <span class="psdh-eyebrow">SITE PLAN KAVLING PAKET DIAMOND</span>
-                        <span class="psdh-hint">🔍 Klik gambar site plan untuk membuka Master Site Plan</span>
+                        <span class="psdh-eyebrow">SITE PLAN &amp; KAVLING PAKET DIAMOND</span>
+                        <span class="psdh-hint">🔍 Pilih klaster &amp; klik kavling untuk meninjau di Master Site Plan</span>
                       </div>
                       <div class="pkg-sp-cluster-pills">
-                        <button type="button" class="pscp-btn is-active" onclick="switchPackageDropdownCluster('diamond', 'osaka', 'assets/drive/siteplan-osaka.jpg', this, event)">Klaster Osaka</button>
-                        <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('diamond', 'nagoya', 'assets/drive/siteplan-nagoya.webp', this, event)">Klaster Nagoya</button>
+                        <button type="button" class="pscp-btn is-active" onclick="switchPackageDropdownCluster('diamond', 'osaka', 'assets/drive/siteplan-osaka.jpg', this, event)">Klaster Osaka (2 Kavling)</button>
+                        <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('diamond', 'nagoya', 'assets/drive/siteplan-nagoya.webp', this, event)">Klaster Nagoya (3 Kavling)</button>
+                      </div>
+                      <div class="pkg-sp-lots-wrapper">
+                        <div class="pslw-head">
+                          <span class="pslw-title">📍 DAFTAR KAVLING PAKET DIAMOND:</span>
+                          <span class="pslw-count" id="pkgSpLotCount_diamond">2 Kavling</span>
+                        </div>
+                        <div class="pkg-sp-lot-chips-grid" id="pkgSpLotList_diamond">
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('osaka', 'A.08')">
+                            <div class="plc-header"><span class="plc-code">A.08</span><span class="plc-lt">110 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">8.0m × 13.75m</span><strong class="plc-price">Rp 1,005 M – Rp 1,15 M</strong><span class="plc-note">Hook Boulevard</span></div>
+                          </div>
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('osaka', 'A.09')">
+                            <div class="plc-header"><span class="plc-code">A.09</span><span class="plc-lt">110 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">8.0m × 13.75m</span><strong class="plc-price">Rp 1,150 Milyar</strong><span class="plc-note">Boulevard Utama</span></div>
+                          </div>
+                        </div>
                       </div>
                       <div class="pkg-sp-img-box" onclick="goToSitePlanCluster(this.dataset.cluster)" id="pkgSpImgBox_diamond" data-cluster="osaka" title="Klik untuk buka peta site plan interaktif">
+                        <div class="pkg-sp-highlight-banner" id="pkgSpBanner_diamond">
+                          <span class="pshb-cluster">KLASTER OSAKA</span>
+                          <span class="pshb-text">Lahan Paket Diamond: <strong>A.08, A.09 (LT 110 m²)</strong></span>
+                        </div>
                         <img src="assets/drive/siteplan-osaka.jpg" alt="Site Plan Paket Diamond" class="pkg-sp-preview-img" id="pkgSpImg_diamond" />
                         <div class="pkg-sp-overlay">
-                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Buka Master Site Plan</span>
+                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Buka Master Site Plan Interaktif</span>
                         </div>
                       </div>
                     </div>
@@ -2613,18 +2633,58 @@
                     <!-- Inline Site Plan Dropdown (Expands on Click) -->
                     <div class="pkg-siteplan-dropdown" id="pkgDropdown_platinum">
                       <div class="pkg-sp-dropdown-header">
-                        <span class="psdh-eyebrow">SITE PLAN KAVLING PAKET PLATINUM</span>
-                        <span class="psdh-hint">🔍 Klik gambar site plan untuk membuka Master Site Plan</span>
+                        <span class="psdh-eyebrow">SITE PLAN &amp; KAVLING PAKET PLATINUM</span>
+                        <span class="psdh-hint">🔍 Pilih klaster &amp; klik kavling untuk meninjau di Master Site Plan</span>
                       </div>
                       <div class="pkg-sp-cluster-pills">
-                        <button type="button" class="pscp-btn is-active" onclick="switchPackageDropdownCluster('platinum', 'tokyo', 'assets/drive/siteplan-tokyo.jpg', this, event)">Klaster Tokyo</button>
-                        <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('platinum', 'nagoya', 'assets/drive/siteplan-nagoya.webp', this, event)">Klaster Nagoya</button>
-                        <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('platinum', 'osaka', 'assets/drive/siteplan-osaka.jpg', this, event)">Klaster Osaka</button>
+                        <button type="button" class="pscp-btn is-active" onclick="switchPackageDropdownCluster('platinum', 'tokyo', 'assets/drive/siteplan-tokyo.jpg', this, event)">Klaster Tokyo (7 Kavling)</button>
+                        <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('platinum', 'nagoya', 'assets/drive/siteplan-nagoya.webp', this, event)">Klaster Nagoya (8 Kavling)</button>
+                        <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('platinum', 'osaka', 'assets/drive/siteplan-osaka.jpg', this, event)">Klaster Osaka (7 Kavling)</button>
+                      </div>
+                      <div class="pkg-sp-lots-wrapper">
+                        <div class="pslw-head">
+                          <span class="pslw-title">📍 DAFTAR KAVLING PAKET PLATINUM:</span>
+                          <span class="pslw-count" id="pkgSpLotCount_platinum">7 Kavling</span>
+                        </div>
+                        <div class="pkg-sp-lot-chips-grid" id="pkgSpLotList_platinum">
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.1')">
+                            <div class="plc-header"><span class="plc-code">B.1</span><span class="plc-lt">90 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">7.5m × 12.0m</span><strong class="plc-price">Rp 960 Juta</strong><span class="plc-note">Dekat Gate</span></div>
+                          </div>
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.2')">
+                            <div class="plc-header"><span class="plc-code">B.2</span><span class="plc-lt">90 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">7.5m × 12.0m</span><strong class="plc-price">Rp 940 Juta</strong><span class="plc-note">Sisi Timur</span></div>
+                          </div>
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.3')">
+                            <div class="plc-header"><span class="plc-code">B.3</span><span class="plc-lt">93 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">7.5m × 12.4m</span><strong class="plc-price">Rp 775 Juta</strong><span class="plc-note">Segitiga Unik</span></div>
+                          </div>
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.4')">
+                            <div class="plc-header"><span class="plc-code">B.4</span><span class="plc-lt">90 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">7.5m × 12.0m</span><strong class="plc-price">Rp 960 Juta</strong><span class="plc-note">Sisi Barat</span></div>
+                          </div>
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.5')">
+                            <div class="plc-header"><span class="plc-code">B.5</span><span class="plc-lt">90 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">7.5m × 12.0m</span><strong class="plc-price">Rp 940 Juta</strong><span class="plc-note">Sisi Barat</span></div>
+                          </div>
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.6')">
+                            <div class="plc-header"><span class="plc-code">B.6</span><span class="plc-lt">90 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">7.5m × 12.0m</span><strong class="plc-price">Rp 850 Juta</strong><span class="plc-note">Sisi Barat</span></div>
+                          </div>
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.7')">
+                            <div class="plc-header"><span class="plc-code">B.7</span><span class="plc-lt">125 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">10.0m × 12.5m</span><strong class="plc-price">Rp 1,090 M</strong><span class="plc-note">Hook Ujung</span></div>
+                          </div>
+                        </div>
                       </div>
                       <div class="pkg-sp-img-box" onclick="goToSitePlanCluster(this.dataset.cluster)" id="pkgSpImgBox_platinum" data-cluster="tokyo" title="Klik untuk buka peta site plan interaktif">
+                        <div class="pkg-sp-highlight-banner" id="pkgSpBanner_platinum">
+                          <span class="pshb-cluster">KLASTER TOKYO</span>
+                          <span class="pshb-text">Lahan Paket Platinum: <strong>B.1 – B.7 (LT 90–125 m²)</strong></span>
+                        </div>
                         <img src="assets/drive/siteplan-tokyo.jpg" alt="Site Plan Paket Platinum" class="pkg-sp-preview-img" id="pkgSpImg_platinum" />
                         <div class="pkg-sp-overlay">
-                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Buka Master Site Plan</span>
+                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Buka Master Site Plan Interaktif</span>
                         </div>
                       </div>
                     </div>
@@ -2666,16 +2726,40 @@
                     <!-- Inline Site Plan Dropdown (Expands on Click) -->
                     <div class="pkg-siteplan-dropdown" id="pkgDropdown_gold">
                       <div class="pkg-sp-dropdown-header">
-                        <span class="psdh-eyebrow">SITE PLAN KAVLING PAKET GOLD</span>
-                        <span class="psdh-hint">🔍 Klik gambar site plan untuk membuka Master Site Plan</span>
+                        <span class="psdh-eyebrow">SITE PLAN &amp; KAVLING PAKET GOLD</span>
+                        <span class="psdh-hint">🔍 Klik kavling untuk meninjau di Master Site Plan</span>
                       </div>
                       <div class="pkg-sp-cluster-pills">
-                        <button type="button" class="pscp-btn is-active" onclick="switchPackageDropdownCluster('gold', 'nagoya', 'assets/drive/siteplan-nagoya.webp', this, event)">Klaster Nagoya</button>
+                        <button type="button" class="pscp-btn is-active" onclick="switchPackageDropdownCluster('gold', 'nagoya', 'assets/drive/siteplan-nagoya.webp', this, event)">Klaster Nagoya (3 Kavling)</button>
+                      </div>
+                      <div class="pkg-sp-lots-wrapper">
+                        <div class="pslw-head">
+                          <span class="pslw-title">📍 DAFTAR KAVLING KHUSUS PAKET GOLD:</span>
+                          <span class="pslw-count" id="pkgSpLotCount_gold">3 Kavling</span>
+                        </div>
+                        <div class="pkg-sp-lot-chips-grid" id="pkgSpLotList_gold">
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('nagoya', 'B.02')">
+                            <div class="plc-header"><span class="plc-code">B.02</span><span class="plc-lt">63 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">6.0m × 10.5m</span><strong class="plc-price">Rp 650 Juta</strong><span class="plc-note">Tersedia · Siap Bangun</span></div>
+                          </div>
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('nagoya', 'B.03')">
+                            <div class="plc-header"><span class="plc-code">B.03</span><span class="plc-lt">63 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">6.0m × 10.5m</span><strong class="plc-price">Rp 650 Juta</strong><span class="plc-note">Tersedia · Siap Bangun</span></div>
+                          </div>
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('nagoya', 'B.04')">
+                            <div class="plc-header"><span class="plc-code">B.04</span><span class="plc-lt">63 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">6.0m × 10.5m</span><strong class="plc-price">Rp 650 Juta</strong><span class="plc-note">Tersedia · Siap Bangun</span></div>
+                          </div>
+                        </div>
                       </div>
                       <div class="pkg-sp-img-box" onclick="goToSitePlanCluster(this.dataset.cluster)" id="pkgSpImgBox_gold" data-cluster="nagoya" title="Klik untuk buka peta site plan interaktif">
+                        <div class="pkg-sp-highlight-banner" id="pkgSpBanner_gold">
+                          <span class="pshb-cluster">KLASTER NAGOYA</span>
+                          <span class="pshb-text">Lahan Khusus Paket Gold: <strong>B.02, B.03, B.04 (LT 63 m²)</strong></span>
+                        </div>
                         <img src="assets/drive/siteplan-nagoya.webp" alt="Site Plan Paket Gold" class="pkg-sp-preview-img" id="pkgSpImg_gold" />
                         <div class="pkg-sp-overlay">
-                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Buka Master Site Plan</span>
+                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Buka Master Site Plan Interaktif</span>
                         </div>
                       </div>
                     </div>
@@ -2717,18 +2801,42 @@
                     <!-- Inline Site Plan Dropdown (Expands on Click) -->
                     <div class="pkg-siteplan-dropdown" id="pkgDropdown_ekonomis">
                       <div class="pkg-sp-dropdown-header">
-                        <span class="psdh-eyebrow">SITE PLAN KAVLING PAKET EKONOMIS</span>
-                        <span class="psdh-hint">🔍 Klik gambar site plan untuk membuka Master Site Plan</span>
+                        <span class="psdh-eyebrow">SITE PLAN &amp; KAVLING PAKET EKONOMIS</span>
+                        <span class="psdh-hint">🔍 Pilih klaster &amp; klik kavling untuk meninjau di Master Site Plan</span>
                       </div>
                       <div class="pkg-sp-cluster-pills">
                         <button type="button" class="pscp-btn is-active" onclick="switchPackageDropdownCluster('ekonomis', 'nagoya', 'assets/drive/siteplan-nagoya.webp', this, event)">Klaster Nagoya</button>
                         <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('ekonomis', 'tokyo', 'assets/drive/siteplan-tokyo.jpg', this, event)">Klaster Tokyo</button>
                         <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('ekonomis', 'osaka', 'assets/drive/siteplan-osaka.jpg', this, event)">Klaster Osaka</button>
                       </div>
+                      <div class="pkg-sp-lots-wrapper">
+                        <div class="pslw-head">
+                          <span class="pslw-title">📍 PILIHAN KAVLING FLEKSIBEL (OPSI HEMAT):</span>
+                          <span class="pslw-count" id="pkgSpLotCount_ekonomis">Fleksibel LB</span>
+                        </div>
+                        <div class="pkg-sp-lot-chips-grid" id="pkgSpLotList_ekonomis">
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('nagoya', 'B.02')">
+                            <div class="plc-header"><span class="plc-code">B.02 - B.04</span><span class="plc-lt">63 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">6.0m × 10.5m</span><strong class="plc-price">Mulai Rp 650 Jt</strong><span class="plc-note">Opsi LB 60 &amp; 75 m²</span></div>
+                          </div>
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('nagoya', 'A.05')">
+                            <div class="plc-header"><span class="plc-code">A.05 - A.06</span><span class="plc-lt">88 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">6.0m × 14.6m</span><strong class="plc-price">Mulai Rp 800 Jt</strong><span class="plc-note">Opsi LB 70 &amp; 95 m²</span></div>
+                          </div>
+                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('nagoya', 'B.05')">
+                            <div class="plc-header"><span class="plc-code">B.05</span><span class="plc-lt">99 m²</span></div>
+                            <div class="plc-body"><span class="plc-dim">6.0m × 16.5m</span><strong class="plc-price">Mulai Rp 925 Jt</strong><span class="plc-note">Opsi LB 80 &amp; 110 m²</span></div>
+                          </div>
+                        </div>
+                      </div>
                       <div class="pkg-sp-img-box" onclick="goToSitePlanCluster(this.dataset.cluster)" id="pkgSpImgBox_ekonomis" data-cluster="nagoya" title="Klik untuk buka peta site plan interaktif">
+                        <div class="pkg-sp-highlight-banner" id="pkgSpBanner_ekonomis">
+                          <span class="pshb-cluster">KLASTER NAGOYA</span>
+                          <span class="pshb-text">Lahan Paket Ekonomis: <strong>Pilihan Fleksibel LB Hemat</strong></span>
+                        </div>
                         <img src="assets/drive/siteplan-nagoya.webp" alt="Site Plan Paket Ekonomis" class="pkg-sp-preview-img" id="pkgSpImg_ekonomis" />
                         <div class="pkg-sp-overlay">
-                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Buka Master Site Plan</span>
+                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Buka Master Site Plan Interaktif</span>
                         </div>
                       </div>
                     </div>
