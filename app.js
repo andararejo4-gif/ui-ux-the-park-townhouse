@@ -12694,6 +12694,65 @@ function formatRupiahJuta(val) {
   return `Rp ${jt} Juta`;
 }
 
+function togglePackageSiteplanDropdown(tier, event) {
+  if (event) {
+    event.stopPropagation();
+    event.preventDefault();
+  }
+  const dropdown = document.getElementById(`pkgDropdown_${tier}`);
+  const chevron = document.getElementById(`pcdbChevron_${tier}`);
+  if (!dropdown) return;
+
+  const willOpen = !dropdown.classList.contains('is-open');
+
+  // Close any other open dropdowns for a clean accordion effect
+  document.querySelectorAll('.pkg-siteplan-dropdown.is-open').forEach((el) => {
+    el.classList.remove('is-open');
+  });
+  document.querySelectorAll('.pcdb-chevron.is-open').forEach((el) => {
+    el.classList.remove('is-open');
+  });
+
+  if (willOpen) {
+    dropdown.classList.add('is-open');
+    if (chevron) chevron.classList.add('is-open');
+  }
+}
+
+function switchPackageDropdownCluster(tier, clusterKey, imgSrc, btnEl, event) {
+  if (event) {
+    event.stopPropagation();
+    event.preventDefault();
+  }
+  const imgBox = document.getElementById(`pkgSpImgBox_${tier}`);
+  const imgEl = document.getElementById(`pkgSpImg_${tier}`);
+  if (imgBox) {
+    imgBox.dataset.cluster = clusterKey;
+  }
+  if (imgEl) {
+    imgEl.src = imgSrc;
+  }
+  if (btnEl && btnEl.parentElement) {
+    btnEl.parentElement.querySelectorAll('.pscp-btn').forEach((b) => b.classList.remove('is-active'));
+    btnEl.classList.add('is-active');
+  }
+}
+
+function goToSitePlanCluster(clusterKey) {
+  const cluster = clusterKey || 'nagoya';
+  switchLandingTab('SitePlan');
+  setTimeout(() => {
+    switchBerandaLotCluster(cluster);
+    if (typeof switchLandingSiteplan === 'function') {
+      switchLandingSiteplan(cluster);
+    }
+    const mapEl = document.getElementById('pageMasterPlan') || document.getElementById('secMasterPlan');
+    if (mapEl) {
+      mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, 120);
+}
+
 function selectPackageTier(tier) {
   currentSelectedPackageTier = tier || 'gold';
   isSiteplanPkgFilterActive = true;

@@ -7089,3 +7089,34 @@ ode -c app.js.
     - Custom room addition verified on Floor 1 ("Studio Podcast", 2.0m × 1.0m) and Floor 2 ("Ruang Hobi Lantai 2", 2.0m × 1.5m).
     - Non-overlapping collision checks verified: `collisionDetected: true` when overlapping; `noCollisionAtDistant: true` when separated; `roomCollisionDetected: true`.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+---
+
+### [2026-11-30] Progress #157: Clean Catalog Hub, Reorder Packages High-to-Low, and Interactive Site Plan Dropdown Accordion
+- **Context & Objective**:
+  - Remove `#unitClusterTabs` and everything below it (cluster metrics, filters, and all cluster unit grids `#clusterSectionNagoya`, `#clusterSectionTokyo`, `#clusterSectionOsaka`) in `#unitCatalogHub`, while strictly preserving the bottom brand stamp `.landing-bottom-brand-stamp`.
+  - Reorder packages in `.katalog-packages-grid` strictly from highest price to lowest price:
+    1. **Paket Diamond** (Rp 1,045 M – Rp 1,15 Milyar)
+    2. **Paket Platinum** (Rp 890 Jt – Rp 1,09 Milyar)
+    3. **Paket Gold** (Rp 650 Juta)
+    4. **Paket Ekonomis** (Mulai Rp 650 Juta)
+  - Implement inline interactive site plan dropdown accordion for each package: clicking toggles preview of cluster site plans inline on the catalog page with cluster pills (Nagoya, Tokyo, Osaka) without leaving the catalog; clicking the site plan preview image itself navigates directly to the interactive Master Site Plan and switches to that cluster.
+- **Key Changes Implemented**:
+  - **Catalog Cleanup (`index.html`)**:
+    - Deleted cluster pills (`#unitClusterTabs`), metrics grid (`.beranda-metrics-grid`), filter card (`#unitFilterCard`), and cluster inventory sections (`#clusterSectionNagoya`, `#clusterSectionTokyo`, `#clusterSectionOsaka`).
+    - Retained `.landing-bottom-brand-stamp` immediately following the package grid.
+  - **Package Reordering & Accordion Dropdowns (`index.html`)**:
+    - Placed Diamond first, Platinum second, Gold third, Ekonomis fourth.
+    - Added `.pkg-card-actions-group` with `.btn-pkg-siteplan-toggle` and chevron.
+    - Embedded `.pkg-siteplan-dropdown` containing cluster selection pills (`.pscp-btn`) and preview image container (`.pkg-sp-img-box`).
+  - **JavaScript Dropdown & Navigation Handlers (`app.js`)**:
+    - Implemented `togglePackageSiteplanDropdown(tier, event)` to toggle `.is-open` accordion behavior.
+    - Implemented `switchPackageDropdownCluster(tier, clusterKey, imgSrc, btnEl, event)` to switch cluster site plan previews.
+    - Implemented `goToSitePlanCluster(clusterKey)` to navigate to Master Site Plan tab with smooth scrolling.
+  - **Responsive & Touch-Friendly Styles (`styles.css`)**:
+    - Added styles for `.btn-pkg-siteplan-toggle` (44px min touch target), `.pcdb-chevron`, `.pkg-siteplan-dropdown.is-open` (smooth max-height expansion), `.pkg-sp-cluster-pills`, and `.pkg-sp-img-box` with hover effects and overlay badge.
+- **Verification**:
+  - Node syntax check: `node -c app.js` passed with zero errors.
+  - Package order check verified: `Indices: { d: 145517, p: 150200, g: 155061, e: 159452 }` (`d < p < g < e = true`).
+  - Catalog cleanup check verified: `unitClusterTabs: false`, `clusterSectionNagoya: false`, `landing-bottom-brand-stamp: true`.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

@@ -2525,7 +2525,112 @@
                 </div>
 
                 <div class="katalog-packages-grid">
-                  <!-- PAKET 1: GOLD -->
+                  <!-- PAKET 1: DIAMOND (Rp 1.045 M - Rp 1.15 M) -->
+                  <div class="katalog-pkg-card package-diamond" id="pkgCardDiamond">
+                    <div class="pkg-card-badge-row">
+                      <span class="pkg-tier-badge tier-diamond">PAKET DIAMOND</span>
+                      <span class="pkg-status-pill">Mewah &amp; Eksklusif</span>
+                    </div>
+                    <div class="pkg-card-img-wrap">
+                      <img src="assets/drive/house.jpeg" alt="Paket Diamond The Park Townhouse" class="pkg-card-img" />
+                      <span class="pkg-area-pill">LB 95 &amp; 110 m² · Lahan LT 90–110 m²</span>
+                    </div>
+                    <div class="pkg-card-body">
+                      <h4 class="pkg-name">The Diamond Japandi</h4>
+                      <div class="pkg-price-row">
+                        <span class="pkg-price-val">Rp 1,045 M – Rp 1,15 M</span>
+                        <span class="pkg-price-note">Kavling Premium Hook / Boulevard</span>
+                      </div>
+                      <p class="pkg-desc">Paket hunian paling eksklusif dengan luas bangunan terbesar, tata ruang lega 4 KT, 3 KM, dan opsi private rooftop.</p>
+                      <div class="pkg-spec-mini-grid">
+                        <div class="psmg-col"><span class="psmg-k">Pilihan LB</span><strong class="psmg-v">95 &amp; 110 m²</strong></div>
+                        <div class="psmg-col"><span class="psmg-k">Lahan Ideal</span><strong class="psmg-v">LT 90–110 m²</strong></div>
+                        <div class="psmg-col"><span class="psmg-k">Kamar</span><strong class="psmg-v">3–4 KT · 2–3 KM</strong></div>
+                        <div class="psmg-col"><span class="psmg-k">Klaster</span><strong class="psmg-v">Osaka &amp; Nagoya</strong></div>
+                      </div>
+                      <div class="pkg-card-actions-group">
+                        <button type="button" class="btn-pkg-siteplan-toggle" onclick="togglePackageSiteplanDropdown('diamond', event)">
+                          <span class="pst-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg> <span>Site Plan Paket Diamond</span></span>
+                          <svg class="pcdb-chevron" id="pcdbChevron_diamond" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <button type="button" class="btn-primary-forest btn-select-pkg" onclick="selectPackageTier('diamond')">
+                          <span>Pilih Paket Diamond &amp; Kustomisasi</span>
+                        </button>
+                      </div>
+                    </div>
+                    <!-- Inline Site Plan Dropdown (Expands on Click) -->
+                    <div class="pkg-siteplan-dropdown" id="pkgDropdown_diamond">
+                      <div class="pkg-sp-dropdown-header">
+                        <span class="psdh-eyebrow">SITE PLAN KAVLING PAKET DIAMOND</span>
+                        <span class="psdh-hint">🔍 Klik gambar site plan untuk membuka Master Site Plan</span>
+                      </div>
+                      <div class="pkg-sp-cluster-pills">
+                        <button type="button" class="pscp-btn is-active" onclick="switchPackageDropdownCluster('diamond', 'osaka', 'assets/drive/siteplan-osaka.jpg', this, event)">Klaster Osaka</button>
+                        <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('diamond', 'nagoya', 'assets/drive/siteplan-nagoya.webp', this, event)">Klaster Nagoya</button>
+                      </div>
+                      <div class="pkg-sp-img-box" onclick="goToSitePlanCluster(this.dataset.cluster)" id="pkgSpImgBox_diamond" data-cluster="osaka" title="Klik untuk buka peta site plan interaktif">
+                        <img src="assets/drive/siteplan-osaka.jpg" alt="Site Plan Paket Diamond" class="pkg-sp-preview-img" id="pkgSpImg_diamond" />
+                        <div class="pkg-sp-overlay">
+                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Buka Master Site Plan</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PAKET 2: PLATINUM (Rp 890 Jt - Rp 1.09 M) -->
+                  <div class="katalog-pkg-card package-platinum" id="pkgCardPlatinum">
+                    <div class="pkg-card-badge-row">
+                      <span class="pkg-tier-badge tier-platinum">PAKET PLATINUM</span>
+                      <span class="pkg-status-pill">Favorit Keluarga</span>
+                    </div>
+                    <div class="pkg-card-img-wrap">
+                      <img src="assets/drive/house.jpeg" alt="Paket Platinum The Park Townhouse" class="pkg-card-img" />
+                      <span class="pkg-area-pill">LB 80 &amp; 95 m² · Lahan LT 90–125 m²</span>
+                    </div>
+                    <div class="pkg-card-body">
+                      <h4 class="pkg-name">The Platinum Japandi</h4>
+                      <div class="pkg-price-row">
+                        <span class="pkg-price-val">Rp 890 Jt – Rp 1,09 M</span>
+                        <span class="pkg-price-note">Ideal 3-4 Kamar Tidur</span>
+                      </div>
+                      <p class="pkg-desc">Keseimbangan sempurna antara estetika Japandi modern, ruang keluarga lapang, dan pencahayaan alami di seluruh penjuru.</p>
+                      <div class="pkg-spec-mini-grid">
+                        <div class="psmg-col"><span class="psmg-k">Pilihan LB</span><strong class="psmg-v">80 &amp; 95 m²</strong></div>
+                        <div class="psmg-col"><span class="psmg-k">Lahan Ideal</span><strong class="psmg-v">LT 90–125 m²</strong></div>
+                        <div class="psmg-col"><span class="psmg-k">Kamar</span><strong class="psmg-v">3–4 KT · 2 KM</strong></div>
+                        <div class="psmg-col"><span class="psmg-k">Klaster</span><strong class="psmg-v">Tokyo, Nagoya, Osaka</strong></div>
+                      </div>
+                      <div class="pkg-card-actions-group">
+                        <button type="button" class="btn-pkg-siteplan-toggle" onclick="togglePackageSiteplanDropdown('platinum', event)">
+                          <span class="pst-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg> <span>Site Plan Paket Platinum</span></span>
+                          <svg class="pcdb-chevron" id="pcdbChevron_platinum" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <button type="button" class="btn-primary-forest btn-select-pkg" onclick="selectPackageTier('platinum')">
+                          <span>Pilih Paket Platinum &amp; Kustomisasi</span>
+                        </button>
+                      </div>
+                    </div>
+                    <!-- Inline Site Plan Dropdown (Expands on Click) -->
+                    <div class="pkg-siteplan-dropdown" id="pkgDropdown_platinum">
+                      <div class="pkg-sp-dropdown-header">
+                        <span class="psdh-eyebrow">SITE PLAN KAVLING PAKET PLATINUM</span>
+                        <span class="psdh-hint">🔍 Klik gambar site plan untuk membuka Master Site Plan</span>
+                      </div>
+                      <div class="pkg-sp-cluster-pills">
+                        <button type="button" class="pscp-btn is-active" onclick="switchPackageDropdownCluster('platinum', 'tokyo', 'assets/drive/siteplan-tokyo.jpg', this, event)">Klaster Tokyo</button>
+                        <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('platinum', 'nagoya', 'assets/drive/siteplan-nagoya.webp', this, event)">Klaster Nagoya</button>
+                        <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('platinum', 'osaka', 'assets/drive/siteplan-osaka.jpg', this, event)">Klaster Osaka</button>
+                      </div>
+                      <div class="pkg-sp-img-box" onclick="goToSitePlanCluster(this.dataset.cluster)" id="pkgSpImgBox_platinum" data-cluster="tokyo" title="Klik untuk buka peta site plan interaktif">
+                        <img src="assets/drive/siteplan-tokyo.jpg" alt="Site Plan Paket Platinum" class="pkg-sp-preview-img" id="pkgSpImg_platinum" />
+                        <div class="pkg-sp-overlay">
+                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Buka Master Site Plan</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PAKET 3: GOLD (Rp 650 Juta) -->
                   <div class="katalog-pkg-card package-gold" id="pkgCardGold">
                     <div class="pkg-card-badge-row">
                       <span class="pkg-tier-badge tier-gold">PAKET GOLD</span>
@@ -2538,472 +2643,100 @@
                     <div class="pkg-card-body">
                       <h4 class="pkg-name">The Gold Japandi</h4>
                       <div class="pkg-price-row">
-                        <span class="pkg-price-lbl">Harga Cash Keras:</span>
-                        <strong class="pkg-price-val">Rp 650 Juta</strong>
+                        <span class="pkg-price-val">Rp 650 Juta</span>
+                        <span class="pkg-price-note">Khusus Lahan LT 63 m²</span>
                       </div>
-                      <div class="pkg-specs-summary">
-                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                          </svg> 2 Lantai</span>
-                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9" />
-                          </svg> 3 Kamar Tidur</span>
-                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <path d="M4 12h16a2 2 0 0 1 2 2v2a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-2a2 2 0 0 1 2-2z" />
-                          </svg> 2 Kamar Mandi</span>
-                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <rect x="1" y="3" width="15" height="13" />
-                            <polygon points="16 8 20 8 23 11 23 16 16 8" />
-                          </svg> Carport 1 Mobil</span>
+                      <p class="pkg-desc">Desain efisien 2 lantai dengan pemanfaatan ruang maksimal pada kavling 63 m² di Klaster Nagoya. Pilihan tepat untuk investasi cerdas.</p>
+                      <div class="pkg-spec-mini-grid">
+                        <div class="psmg-col"><span class="psmg-k">Luas Bangunan</span><strong class="psmg-v">75 m²</strong></div>
+                        <div class="psmg-col"><span class="psmg-k">Luas Tanah</span><strong class="psmg-v">63 m²</strong></div>
+                        <div class="psmg-col"><span class="psmg-k">Kamar</span><strong class="psmg-v">3 KT · 2 KM</strong></div>
+                        <div class="psmg-col"><span class="psmg-k">Klaster</span><strong class="psmg-v">Nagoya</strong></div>
                       </div>
-                      <div class="pkg-features-list">
-                        <div class="pkg-feature-item">
-                          <span class="pf-bullet">✓</span>
-                          <span><strong>LB 75 m²</strong> di lahan <strong>LT 63 m²</strong> (Nagoya B.02, B.03, B.04)</span>
-                        </div>
-                        <div class="pkg-feature-item">
-                          <span class="pf-bullet">✓</span>
-                          <span>Living room lapang &amp; dapur bersih efisien</span>
-                        </div>
-                        <div class="pkg-feature-item">
-                          <span class="pf-bullet">✓</span>
-                          <span>Sertifikat SHM IMB PBB pecah siap balik nama</span>
+                      <div class="pkg-card-actions-group">
+                        <button type="button" class="btn-pkg-siteplan-toggle" onclick="togglePackageSiteplanDropdown('gold', event)">
+                          <span class="pst-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg> <span>Site Plan Paket Gold</span></span>
+                          <svg class="pcdb-chevron" id="pcdbChevron_gold" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <button type="button" class="btn-primary-forest btn-select-pkg" onclick="selectPackageTier('gold')">
+                          <span>Pilih Paket Gold &amp; Kustomisasi</span>
+                        </button>
+                      </div>
+                    </div>
+                    <!-- Inline Site Plan Dropdown (Expands on Click) -->
+                    <div class="pkg-siteplan-dropdown" id="pkgDropdown_gold">
+                      <div class="pkg-sp-dropdown-header">
+                        <span class="psdh-eyebrow">SITE PLAN KAVLING PAKET GOLD</span>
+                        <span class="psdh-hint">🔍 Klik gambar site plan untuk membuka Master Site Plan</span>
+                      </div>
+                      <div class="pkg-sp-cluster-pills">
+                        <button type="button" class="pscp-btn is-active" onclick="switchPackageDropdownCluster('gold', 'nagoya', 'assets/drive/siteplan-nagoya.webp', this, event)">Klaster Nagoya</button>
+                      </div>
+                      <div class="pkg-sp-img-box" onclick="goToSitePlanCluster(this.dataset.cluster)" id="pkgSpImgBox_gold" data-cluster="nagoya" title="Klik untuk buka peta site plan interaktif">
+                        <img src="assets/drive/siteplan-nagoya.webp" alt="Site Plan Paket Gold" class="pkg-sp-preview-img" id="pkgSpImg_gold" />
+                        <div class="pkg-sp-overlay">
+                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Buka Master Site Plan</span>
                         </div>
                       </div>
-                      <button type="button" class="btn-primary-forest btn-select-pkg"
-                        onclick="selectPackageTier('gold')">
-                        <span>Pilih Paket Gold &amp; Pilih Lahan Site Plan</span>
-                      </button>
                     </div>
                   </div>
 
-                  <!-- PAKET 2: PLATINUM -->
-                  <div class="katalog-pkg-card package-platinum is-featured" id="pkgCardPlatinum">
-                    <div class="pkg-card-badge-row">
-                      <span class="pkg-tier-badge tier-platinum">PAKET PLATINUM</span>
-                      <span class="pkg-status-pill royal-pill">Paling Populer &amp; Favorit</span>
-                    </div>
-                    <div class="pkg-card-img-wrap">
-                      <img src="assets/drive/dalam-9.png" alt="Paket Platinum The Park Townhouse"
-                        class="pkg-card-img" />
-                      <span class="pkg-area-pill">LB 95 m² · Lahan LT 88, 90, 100, 125 m²</span>
-                    </div>
-                    <div class="pkg-card-body">
-                      <h4 class="pkg-name">The Platinum Royal</h4>
-                      <div class="pkg-price-row">
-                        <span class="pkg-price-lbl">Range Harga:</span>
-                        <strong class="pkg-price-val">Rp 890 Jt – Rp 1,09 Milyar</strong>
-                      </div>
-                      <div class="pkg-specs-summary">
-                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                          </svg> 2 Lantai Grand</span>
-                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9" />
-                          </svg> 3–4 Kamar Tidur</span>
-                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <path d="M4 12h16a2 2 0 0 1 2 2v2a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-2a2 2 0 0 1 2-2z" />
-                          </svg> 2–3 Kamar Mandi</span>
-                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <rect x="1" y="3" width="15" height="13" />
-                            <polygon points="16 8 20 8 23 11 23 16 16 8" />
-                          </svg> Carport 1–2 Mobil</span>
-                      </div>
-                      <div class="pkg-features-list">
-                        <div class="pkg-feature-item">
-                          <span class="pf-bullet">✓</span>
-                          <span><strong>LB 95 m²</strong> di lahan <strong>LT 88, 90, 100, 125 m²</strong></span>
-                        </div>
-                        <div class="pkg-feature-item">
-                          <span class="pf-bullet">✓</span>
-                          <span>Tersedia 21 unit di Klaster Nagoya, Osaka, dan Tokyo</span>
-                        </div>
-                        <div class="pkg-feature-item">
-                          <span class="pf-bullet">✓</span>
-                          <span>Master Suite, balkon privat &amp; inner courtyard</span>
-                        </div>
-                      </div>
-                      <button type="button" class="btn-primary-forest btn-select-pkg"
-                        onclick="selectPackageTier('platinum')">
-                        <span>Pilih Paket Platinum &amp; Pilih Lahan Site Plan</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- PAKET 3: DIAMOND -->
-                  <div class="katalog-pkg-card package-diamond" id="pkgCardDiamond">
-                    <div class="pkg-card-badge-row">
-                      <span class="pkg-tier-badge tier-diamond">PAKET DIAMOND</span>
-                      <span class="pkg-status-pill feat-pill">Grand Luxury Big Lot</span>
-                    </div>
-                    <div class="pkg-card-img-wrap">
-                      <img src="assets/drive/housee.jpeg" alt="Paket Diamond The Park Townhouse" class="pkg-card-img" />
-                      <span class="pkg-area-pill">LB 110 m² · Lahan LT 99 &amp; 110 m²</span>
-                    </div>
-                    <div class="pkg-card-body">
-                      <h4 class="pkg-name">The Diamond Prestige</h4>
-                      <div class="pkg-price-row">
-                        <span class="pkg-price-lbl">Range Harga:</span>
-                        <strong class="pkg-price-val">Rp 1,045 M – Rp 1,15 Milyar</strong>
-                      </div>
-                      <div class="pkg-specs-summary">
-                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                          </svg> 2 Lantai Mega</span>
-                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9" />
-                          </svg> 4 Kamar Tidur</span>
-                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <path d="M4 12h16a2 2 0 0 1 2 2v2a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-2a2 2 0 0 1 2-2z" />
-                          </svg> 3 Kamar Mandi</span>
-                        <span class="pkg-spec-item"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"
-                            stroke="currentColor" stroke-width="2">
-                            <rect x="1" y="3" width="15" height="13" />
-                            <polygon points="16 8 20 8 23 11 23 16 16 8" />
-                          </svg> 2 Garasi Dalam</span>
-                      </div>
-                      <div class="pkg-features-list">
-                        <div class="pkg-feature-item">
-                          <span class="pf-bullet">✓</span>
-                          <span><strong>LB 110 m²</strong> di lahan <strong>LT 99 &amp; 110 m²</strong></span>
-                        </div>
-                        <div class="pkg-feature-item">
-                          <span class="pf-bullet">✓</span>
-                          <span>Kavling hook &amp; big lot eksklusif di Nagoya &amp; Osaka</span>
-                        </div>
-                        <div class="pkg-feature-item">
-                          <span class="pf-bullet">✓</span>
-                          <span>2 garasi dalam tertutup &amp; mezzanine kerja privat</span>
-                        </div>
-                      </div>
-                      <button type="button" class="btn-primary-forest btn-select-pkg"
-                        onclick="selectPackageTier('diamond')">
-                        <span>Pilih Paket Diamond &amp; Pilih Lahan Site Plan</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- PAKET 4: EKONOMIS (Ukuran Frame Diperkecil / Compact) -->
-                  <div class="katalog-pkg-card package-ekonomis is-compact-pkg" id="pkgCardEkonomis">
+                  <!-- PAKET 4: EKONOMIS (Mulai Rp 650 Jt) -->
+                  <div class="katalog-pkg-card package-ekonomis" id="pkgCardEkonomis">
                     <div class="pkg-card-badge-row">
                       <span class="pkg-tier-badge tier-ekonomis">PAKET EKONOMIS</span>
-                      <span class="pkg-status-pill eco-pill">Desain Fleksibel &amp; Hemat</span>
+                      <span class="pkg-status-pill">Fleksibel Bangun</span>
                     </div>
-                    <div class="pkg-eco-compact-body">
-                      <div class="pkg-eco-head-row">
-                        <div>
-                          <h4 class="pkg-name">The Smart Eco-Flex</h4>
-                          <span class="pkg-eco-sub">Sesuaikan luas bangunan dengan kebutuhan &amp; anggaran Anda</span>
-                        </div>
-                        <strong class="pkg-price-val">Mulai Rp 650 Juta</strong>
+                    <div class="pkg-card-img-wrap">
+                      <img src="assets/drive/house.jpeg" alt="Paket Ekonomis The Park Townhouse" class="pkg-card-img" />
+                      <span class="pkg-area-pill">LB 60–110 m² · Lahan Fleksibel</span>
+                    </div>
+                    <div class="pkg-card-body">
+                      <h4 class="pkg-name">The Economic Choice</h4>
+                      <div class="pkg-price-row">
+                        <span class="pkg-price-val">Mulai Rp 650 Juta</span>
+                        <span class="pkg-price-note">Sesuai Ukuran LB Pilihan</span>
                       </div>
-                      <p class="pkg-eco-desc">Aturan opsi luas bangunan yang dapat dibangun per ukuran lahan:</p>
-                      <div class="pkg-eco-matrix-grid">
-                        <div class="pem-item">
-                          <span class="pem-lt">Lahan LT 63 m²</span>
-                          
-                          <strong class="pem-lb">LB 60 &amp; 75 m²</strong>
-                        </div>
-                        <div class="pem-item">
-                          <span class="pem-lt">Lahan LT 88 m²</span>
-                          
-                          <strong class="pem-lb">LB 70 &amp; 95 m²</strong>
-                        </div>
-                        <div class="pem-item">
-                          <span class="pem-lt">Lahan LT 90 m²</span>
-                          
-                          <strong class="pem-lb">LB 70 &amp; 95 m²</strong>
-                        </div>
-                        <div class="pem-item">
-                          <span class="pem-lt">Lahan LT 93 m²</span>
-                          
-                          <strong class="pem-lb">LB 60 &amp; 75 m²</strong>
-                        </div>
-                        <div class="pem-item">
-                          <span class="pem-lt">Lahan LT 99 m²</span>
-                          
-                          <strong class="pem-lb">LB 80 &amp; 110 m²</strong>
-                        </div>
-                        <div class="pem-item">
-                          <span class="pem-lt">Lahan LT 100 m²</span>
-                          
-                          <strong class="pem-lb">LB 70 &amp; 95 m²</strong>
-                        </div>
-                        <div class="pem-item">
-                          <span class="pem-lt">Lahan LT 110 m²</span>
-                          
-                          <strong class="pem-lb">LB 80 &amp; 110 m²</strong>
-                        </div>
-                        <div class="pem-item">
-                          <span class="pem-lt">Lahan LT 125 m²</span>
-                          
-                          <strong class="pem-lb">LB 70 &amp; 95 m²</strong>
+                      <p class="pkg-desc">Opsi terjangkau dengan kebebasan menentukan luas bangunan (LB 60, 70, 75, 80, 95, hingga 110 m²) sesuai kebutuhan dan anggaran keluarga.</p>
+                      <div class="pkg-spec-mini-grid">
+                        <div class="psmg-col"><span class="psmg-k">Pilihan LB</span><strong class="psmg-v">60–110 m²</strong></div>
+                        <div class="psmg-col"><span class="psmg-k">Luas Tanah</span><strong class="psmg-v">63–125 m²</strong></div>
+                        <div class="psmg-col"><span class="psmg-k">Kamar</span><strong class="psmg-v">2–4 KT · 1–3 KM</strong></div>
+                        <div class="psmg-col"><span class="psmg-k">Klaster</span><strong class="psmg-v">Nagoya, Tokyo, Osaka</strong></div>
+                      </div>
+                      <div class="pkg-card-actions-group">
+                        <button type="button" class="btn-pkg-siteplan-toggle" onclick="togglePackageSiteplanDropdown('ekonomis', event)">
+                          <span class="pst-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg> <span>Site Plan Paket Ekonomis</span></span>
+                          <svg class="pcdb-chevron" id="pcdbChevron_ekonomis" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <button type="button" class="btn-primary-forest btn-select-pkg" onclick="selectPackageTier('ekonomis')">
+                          <span>Pilih Paket Ekonomis &amp; Kustomisasi</span>
+                        </button>
+                      </div>
+                    </div>
+                    <!-- Inline Site Plan Dropdown (Expands on Click) -->
+                    <div class="pkg-siteplan-dropdown" id="pkgDropdown_ekonomis">
+                      <div class="pkg-sp-dropdown-header">
+                        <span class="psdh-eyebrow">SITE PLAN KAVLING PAKET EKONOMIS</span>
+                        <span class="psdh-hint">🔍 Klik gambar site plan untuk membuka Master Site Plan</span>
+                      </div>
+                      <div class="pkg-sp-cluster-pills">
+                        <button type="button" class="pscp-btn is-active" onclick="switchPackageDropdownCluster('ekonomis', 'nagoya', 'assets/drive/siteplan-nagoya.webp', this, event)">Klaster Nagoya</button>
+                        <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('ekonomis', 'tokyo', 'assets/drive/siteplan-tokyo.jpg', this, event)">Klaster Tokyo</button>
+                        <button type="button" class="pscp-btn" onclick="switchPackageDropdownCluster('ekonomis', 'osaka', 'assets/drive/siteplan-osaka.jpg', this, event)">Klaster Osaka</button>
+                      </div>
+                      <div class="pkg-sp-img-box" onclick="goToSitePlanCluster(this.dataset.cluster)" id="pkgSpImgBox_ekonomis" data-cluster="nagoya" title="Klik untuk buka peta site plan interaktif">
+                        <img src="assets/drive/siteplan-nagoya.webp" alt="Site Plan Paket Ekonomis" class="pkg-sp-preview-img" id="pkgSpImg_ekonomis" />
+                        <div class="pkg-sp-overlay">
+                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Buka Master Site Plan</span>
                         </div>
                       </div>
-                      <button type="button" class="btn-primary-forest btn-select-pkg btn-compact-action"
-                        onclick="selectPackageTier('ekonomis')">
-                        <span>Pilih Paket Ekonomis &amp; Pilih Lahan Site Plan</span>
-                      </button>
                     </div>
                   </div>
-                </div>
               </div>
+            </div>
 
-              <!-- Segmented Capsule Pills (Detached Below Navbar) -->
-              <div class="unit-cluster-bar-wrap">
-                <div class="fasilitas-subpage-pills" id="unitClusterTabs">
-                  <button type="button" class="f-sub-pill is-active" id="unitTabAll"
-                    onclick="filterUnitByCluster('all', this)">Semua (30)</button>
-                  <button type="button" class="f-sub-pill" id="unitTabNagoya"
-                    onclick="filterUnitByCluster('nagoya', this)">Nagoya (14)</button>
-                  <button type="button" class="f-sub-pill" id="unitTabTokyo"
-                    onclick="filterUnitByCluster('tokyo', this)">Tokyo (7)</button>
-                  <button type="button" class="f-sub-pill" id="unitTabOsaka"
-                    onclick="filterUnitByCluster('osaka', this)">Osaka (9)</button>
-                </div>
-              </div>
-
-              <!-- 4 Metrics Grid (Aligned with Beranda Metrics Card Style) -->
-              <div class="beranda-metrics-grid" style="margin-top: 2px;">
-                <div class="b-metric-cell">
-                  <strong class="count-up-stat">30 Unit</strong>
-                  <span>Keluarga Bertetangga</span>
-                </div>
-                <div class="b-metric-cell">
-                  <strong class="count-up-stat">3 Klaster</strong>
-                  <span>Nagoya · Tokyo · Osaka</span>
-                </div>
-                <div class="b-metric-cell">
-                  <strong class="count-up-stat">Rp 4,9 Jt</strong>
-                  <span>Cicilan Mulai/Bulan</span>
-                </div>
-                <div class="b-metric-cell">
-                  <strong class="count-up-stat">100% SHM</strong>
-                  <span>Siap Balik Nama</span>
-                </div>
-              </div>
-
-              <!-- Interactive Filters Card (Collapsible Drawer with Horizontal Swipe) -->
-              <div class="unit-filter-card" id="unitFilterCard">
-                <!-- Filter Header / Toggle Trigger -->
-                <button type="button" class="unit-filter-toggle-btn" id="unitFilterToggleBtn"
-                  onclick="toggleUnitFilterCard()" aria-expanded="false" aria-controls="filterControlsWrapper">
-                  <div class="filter-toggle-left">
-                    <span class="filter-icon-badge">
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-                      </svg>
-                    </span>
-                    <div class="filter-toggle-titles">
-                      <strong class="filter-main-title">Filter &amp; Urutkan Unit</strong>
-                      <span class="filter-active-summary" id="filterActiveSummary">Semua unit ditampilkan</span>
-                    </div>
-                  </div>
-                  <div class="filter-toggle-right">
-                    <span class="filter-badge-count" id="filterActiveCount" style="display: none;">0</span>
-                  </div>
-                </button>
-
-                <!-- Collapsible Filter Controls Body -->
-                <div class="filter-controls-wrapper" id="filterControlsWrapper" style="display: none;">
-                  <div class="filter-controls-grid">
-                    <!-- Tipe Unit (Horizontal Swipe) -->
-                    <div class="filter-control-group">
-                      <div class="filter-lbl-row">
-                        <label class="filter-lbl">Tipe Unit</label>
-                        <span class="filter-swipe-hint">geser</span>
-                      </div>
-                      <div class="filter-chips-scroller" id="filterGroupType">
-                        <button type="button" class="f-chip is-active"
-                          onclick="filterCatalog('type', 'all', this)">Semua</button>
-                        <button type="button" class="f-chip" onclick="filterCatalog('type', 'T60', this)">T60 (3KT · LT
-                          63m²)</button>
-                        <button type="button" class="f-chip" onclick="filterCatalog('type', 'T80', this)">T80 (4KT · LT
-                          88m²)</button>
-                      </div>
-                    </div>
-
-                    <!-- Luas Tanah (Horizontal Swipe) -->
-                    <div class="filter-control-group">
-                      <div class="filter-lbl-row">
-                        <label class="filter-lbl">Luas Tanah</label>
-                        <span class="filter-swipe-hint">geser</span>
-                      </div>
-                      <div class="filter-chips-scroller" id="filterGroupLot">
-                        <button type="button" class="f-chip is-active"
-                          onclick="filterCatalog('lot', 'all', this)">Semua</button>
-                        <button type="button" class="f-chip" onclick="filterCatalog('lot', 'under80', this)">&lt;
-                          80m²</button>
-                        <button type="button" class="f-chip"
-                          onclick="filterCatalog('lot', '80to90', this)">80–90m²</button>
-                        <button type="button" class="f-chip"
-                          onclick="filterCatalog('lot', '91to100', this)">91–100m²</button>
-                        <button type="button" class="f-chip" onclick="filterCatalog('lot', 'above100', this)">&gt;
-                          100m²</button>
-                      </div>
-                    </div>
-
-                    <!-- Range Harga (Horizontal Swipe) -->
-                    <div class="filter-control-group">
-                      <div class="filter-lbl-row">
-                        <label class="filter-lbl">Range Harga</label>
-                        <span class="filter-swipe-hint">geser</span>
-                      </div>
-                      <div class="filter-chips-scroller" id="filterGroupPrice">
-                        <button type="button" class="f-chip is-active"
-                          onclick="filterCatalog('price', 'all', this)">Semua</button>
-                        <button type="button" class="f-chip" onclick="filterCatalog('price', 'under600', this)">&lt;
-                          600jt</button>
-                        <button type="button" class="f-chip"
-                          onclick="filterCatalog('price', '600to750', this)">600–750jt</button>
-                        <button type="button" class="f-chip"
-                          onclick="filterCatalog('price', '750to900', this)">750–900jt</button>
-                        <button type="button" class="f-chip" onclick="filterCatalog('price', 'above900', this)">&gt;
-                          900jt</button>
-                      </div>
-                    </div>
-
-                    <!-- Posisi Kavling (Horizontal Swipe) -->
-                    <div class="filter-control-group">
-                      <div class="filter-lbl-row">
-                        <label class="filter-lbl">Posisi Kavling</label>
-                        <span class="filter-swipe-hint">geser</span>
-                      </div>
-                      <div class="filter-chips-scroller" id="filterGroupPos">
-                        <button type="button" class="f-chip is-active"
-                          onclick="filterCatalog('pos', 'all', this)">Semua</button>
-                        <button type="button" class="f-chip" onclick="filterCatalog('pos', 'hook', this)">Hook /
-                          Pojok</button>
-                        <button type="button" class="f-chip" onclick="filterCatalog('pos', 'gate', this)">Dekat
-                          Gerbang</button>
-                        <button type="button" class="f-chip" onclick="filterCatalog('pos', 'inner', this)">Posisi
-                          Dalam</button>
-                      </div>
-                    </div>
-
-                    <!-- Urutkan & Reset -->
-                    <div class="filter-sort-row">
-                      <div class="filter-control-group flex-1">
-                        <label class="filter-lbl">Urutkan</label>
-                        <select class="filter-select-input" id="catalogSortSelect" onchange="sortCatalog(this.value)">
-                          <option value="rec">Rekomendasi</option>
-                          <option value="price-asc">Harga Terendah</option>
-                          <option value="price-desc">Harga Tertinggi</option>
-                          <option value="lot-desc">Luas Tanah Terbesar</option>
-                        </select>
-                      </div>
-                      <button type="button" class="btn-reset-filters" onclick="resetCatalogFilters()">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                          stroke-width="2">
-                          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                          <polyline points="3 3 3 8 8 8" />
-                        </svg>
-                        <span>Reset</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- CLUSTER 1: NAGOYA -->
-              <div class="unit-cluster-block" id="clusterSectionNagoya">
-                <div class="cluster-block-card">
-                  <div class="section-card-head" style="margin-bottom: 6px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                      <span class="section-tag-gold">KLASTER NAGOYA · 14 UNIT</span>
-                      <span class="pillar-num-badge" style="position: static; font-size: 9.5px; padding: 2px 8px;">Mulai
-                        Rp 498 Jt</span>
-                    </div>
-                    <h3 class="section-card-title" style="margin: 2px 0 2px; font-size: 16px;">Nagoya · Compact Rooftop
-                    </h3>
-                    <p class="section-card-sub" style="margin: 0; font-size: 11px;">Tipe compact efisien dengan rooftop
-                      pribadi dan pencahayaan optimal.</p>
-                  </div>
-                  <div class="cb-stats-row" style="margin-top: 6px;">
-                    <div class="cb-stat-pill"><strong>14 Unit</strong><span>Tersedia</span></div>
-                    <div class="cb-stat-pill"><strong>LB 60–80m²</strong><span>LT 63–99m²</span></div>
-                    <div class="cb-stat-pill"><strong>3–4 KT</strong><span>2–3 KM</span></div>
-                    <button type="button" class="cb-detail-link"
-                      onclick="switchLandingTab('SitePlan'); switchLandingSiteplan('nagoya')">
-                      <span>Site Plan</span>
-                    </button>
-                  </div>
-                </div>
-                <div class="unit-inventory-grid" id="nagoyaUnitsGrid">
-                  <!-- Rendered dynamically -->
-                </div>
-              </div>
-
-              <!-- CLUSTER 2: TOKYO -->
-              <div class="unit-cluster-block" id="clusterSectionTokyo">
-                <div class="cluster-block-card">
-                  <div class="section-card-head" style="margin-bottom: 6px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                      <span class="section-tag-gold">KLASTER TOKYO · 7 UNIT</span>
-                      <span class="pillar-num-badge" style="position: static; font-size: 9.5px; padding: 2px 8px;">Mulai
-                        Rp 679 Jt</span>
-                    </div>
-                    <h3 class="section-card-title" style="margin: 2px 0 2px; font-size: 16px;">Tokyo · Minimalist Zen
-                    </h3>
-                    <p class="section-card-sub" style="margin: 0; font-size: 11px;">Desain modern minimalis bernuansa
-                      Jepang dengan inner courtyard asri.</p>
-                  </div>
-                  <div class="cb-stats-row" style="margin-top: 6px;">
-                    <div class="cb-stat-pill"><strong>7 Unit</strong><span>Tersedia</span></div>
-                    <div class="cb-stat-pill"><strong>LB 60–80m²</strong><span>LT 90–125m²</span></div>
-                    <div class="cb-stat-pill"><strong>3–4 KT</strong><span>2–3 KM</span></div>
-                    <button type="button" class="cb-detail-link"
-                      onclick="switchLandingTab('SitePlan'); switchLandingSiteplan('tokyo')">
-                      <span>Site Plan</span>
-                    </button>
-                  </div>
-                </div>
-                <div class="unit-inventory-grid" id="tokyoUnitsGrid">
-                  <!-- Rendered dynamically -->
-                </div>
-              </div>
-
-              <!-- CLUSTER 3: OSAKA -->
-              <div class="unit-cluster-block" id="clusterSectionOsaka">
-                <div class="cluster-block-card">
-                  <div class="section-card-head" style="margin-bottom: 6px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                      <span class="section-tag-gold">KLASTER OSAKA · 9 UNIT</span>
-                      <span class="pillar-num-badge" style="position: static; font-size: 9.5px; padding: 2px 8px;">Mulai
-                        Rp 685 Jt</span>
-                    </div>
-                    <h3 class="section-card-title" style="margin: 2px 0 2px; font-size: 16px;">Osaka · Grand Family</h3>
-                    <p class="section-card-sub" style="margin: 0; font-size: 11px;">Hunian elegan keluarga besar dengan
-                      carport 2 mobil penuh dan fasad lega.</p>
-                  </div>
-                  <div class="cb-stats-row" style="margin-top: 6px;">
-                    <div class="cb-stat-pill"><strong>9 Unit</strong><span>Tersedia</span></div>
-                    <div class="cb-stat-pill"><strong>LB 60–80m²</strong><span>LT 90–110m²</span></div>
-                    <div class="cb-stat-pill"><strong>3–4 KT</strong><span>2–3 KM</span></div>
-                    <button type="button" class="cb-detail-link"
-                      onclick="switchLandingTab('SitePlan'); switchLandingSiteplan('osaka')">
-                      <span>Site Plan</span>
-                    </button>
-                  </div>
-                </div>
-                <div class="unit-inventory-grid" id="osakaUnitsGrid">
-                  <!-- Rendered dynamically -->
-                </div>
-              </div>
-
-              <!-- Standardized Mobile Brand Stamp (Aligned with Other Pages) -->
+            <!-- Standardized Mobile Brand Stamp (Aligned with Other Pages) -->
               <div class="landing-bottom-brand-stamp" style="text-align: center; padding: 24px 0 16px;">
                 <p
                   style="font-family: var(--font-serif), Georgia, serif; font-size: 13px; color: #11332a; font-weight: 700; margin: 0 0 2px;">
