@@ -27333,3 +27333,419 @@ body,
   bottom: 24px !important;
   z-index: 99 !important;
 }
+
+
+/* ==========================================================================
+   SCALED LOT PERIMETER FRAME & LAND SETBACK MARGINS (DENAHKU ARCHITECTURE)
+   ========================================================================== */
+.lot-perimeter-frame {
+  position: relative;
+  background: #f7f5f0;
+  border: 2px dashed #b59b66;
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.lot-scale-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #11332a;
+  color: #f7ecd6;
+  padding: 6px 12px;
+  border-radius: 6px 6px 0 0;
+  margin-bottom: 4px;
+}
+
+.lot-scale-header-bar .lsh-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lot-scale-header-bar .lsh-badge {
+  background: #dfb96d;
+  color: #11332a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.lot-scale-header-bar .lsh-dim {
+  font-size: 11px;
+  font-weight: 700;
+  color: #f7ecd6;
+}
+
+.lot-scale-header-bar .lsh-scale-tag {
+  font-size: 10px;
+  font-weight: 800;
+  color: #dfb96d;
+  letter-spacing: 0.04em;
+  background: rgba(223, 185, 109, 0.15);
+  border: 1px solid rgba(223, 185, 109, 0.35);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.lot-setback-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.lot-setback-strip.rear {
+  background: repeating-linear-gradient(
+    45deg,
+    #edf7ec,
+    #edf7ec 8px,
+    #e2f0e0 8px,
+    #e2f0e0 16px
+  );
+  border: 1px dashed #79a66d;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.lot-setback-strip.front {
+  background: repeating-linear-gradient(
+    -45deg,
+    #f4efe4,
+    #f4efe4 8px,
+    #eae3d2 8px,
+    #eae3d2 16px
+  );
+  border: 1px dashed #c4ad83;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+.lot-setback-strip .lss-marker {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #2b5138;
+}
+
+.lot-setback-strip.front .lss-marker {
+  color: #5c4728;
+}
+
+.lot-setback-strip .lss-sub {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #7d6b4f;
+  margin-top: 1px;
+}
+
+.lot-canvas-middle-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+}
+
+.lot-boundary-wall {
+  width: 24px;
+  min-width: 24px;
+  background: #e9e4d8;
+  border-top: 1px dashed #b59b66;
+  border-bottom: 1px dashed #b59b66;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lot-boundary-wall.left {
+  border-left: 2px solid #5a4b32;
+  border-right: 1px dashed #ccc4b2;
+}
+
+.lot-boundary-wall.right {
+  border-right: 2px solid #5a4b32;
+  border-left: 1px dashed #ccc4b2;
+}
+
+.lot-boundary-wall .lbw-label {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #7d6b4f;
+  transform: rotate(-90deg);
+  white-space: nowrap;
+}
+
+.lot-road-curb {
+  margin-top: 5px;
+  background: #2b3036;
+  border-radius: 0 0 6px 6px;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+.lot-road-curb .lrc-curb-strip {
+  height: 3px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff,
+    #ffffff 18px,
+    #2b3036 18px,
+    #2b3036 28px
+  );
+  border-radius: 2px;
+  margin-bottom: 4px;
+}
+
+.lot-road-curb .lrc-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+  letter-spacing: 0.03em;
+}
+
+/* Placed Property / Furniture Canvas Items */
+.placed-properties-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.canvas-property-item {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1.5px solid #2b5138;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  z-index: 55;
+  box-sizing: border-box;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  user-select: none;
+}
+
+.canvas-property-item:active {
+  cursor: grabbing;
+  transform: scale(1.08);
+}
+
+.canvas-property-item.is-selected {
+  border-color: #dfb96d;
+  box-shadow: 0 0 0 2px #dfb96d, 0 6px 14px rgba(0, 0, 0, 0.25);
+  z-index: 58;
+}
+
+.canvas-property-item.is-collision {
+  border: 2px solid #ef4444 !important;
+  background: #fee2e2 !important;
+  box-shadow: 0 0 0 2.5px #ef4444, 0 6px 16px rgba(239, 68, 68, 0.4) !important;
+  z-index: 70 !important;
+}
+
+.canvas-property-item .cpi-icon {
+  font-size: 17px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.canvas-property-item .cpi-name-tag {
+  font-size: 7.5px;
+  font-weight: 700;
+  color: #11332a;
+  max-width: 34px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+.canvas-property-item .cpi-del-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.canvas-property-item:hover .cpi-del-btn,
+.canvas-property-item.is-selected .cpi-del-btn {
+  display: flex;
+}
+
+/* Custom Room Creator Box */
+.custom-room-creator-box {
+  background: #ffffff;
+  border: 1.5px solid rgba(17, 51, 42, 0.15);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.custom-room-creator-box .crc-header {
+  margin-bottom: 10px;
+}
+
+.custom-room-creator-box .crc-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #11332a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.custom-room-creator-box .crc-subtitle {
+  display: block;
+  font-size: 11px;
+  color: #6a7c71;
+  margin-top: 2px;
+}
+
+.crc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.crc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.crc-field label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.crc-field input[type="text"],
+.crc-field select {
+  height: 38px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #11332a;
+  background: #fbfbfb;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.crc-field input[type="text"]:focus,
+.crc-field select:focus {
+  border-color: #11332a;
+  background: #ffffff;
+}
+
+.crc-num-stepper {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.crc-num-stepper button {
+  width: 36px;
+  height: 100%;
+  background: #f3f4f6;
+  border: none;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2937;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s ease;
+}
+
+.crc-num-stepper button:hover {
+  background: #e5e7eb;
+}
+
+.crc-num-stepper input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #11332a;
+  outline: none;
+  background: transparent;
+  width: 40px;
+}
+
+.btn-add-custom-room-action {
+  width: 100%;
+  min-height: 44px;
+  background: #11332a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(17, 51, 42, 0.2);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-add-custom-room-action:hover {
+  background: #1a4d40;
+}
+
+.btn-add-custom-room-action:active {
+  transform: scale(0.99);
+}
+
+@media (max-width: 480px) {
+  .crc-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

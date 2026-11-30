@@ -7054,3 +7054,38 @@ ode -c app.js.
     - Non-standard lot (Nagoya A.02) verified: badge text "OPSI LAHAN LAIN", class `pipm-badge tier-opsi`, high contrast gold-cream `#f7ecd6`, description "Bukan standar Paket Gold (target LT 63 m²)".
     - Standard matching lot (Nagoya B.02) verified: badge text "COCOK PAKET GOLD", class `pipm-badge tier-gold`.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+
+
+---
+
+### [2026-11-30] Progress #156: Implement Free Room Builder, Draggable Properties with Collision Prevention, and Scaled Lot Margin Frame
+- **Context & Objective**:
+  - Enable free room additions on any floor with customizable dimensions (width, length) and expanded room catalog (16 presets).
+  - Enable independent draggable property elements (furniture, trees, sanitary, vehicles) on the canvas with touch/pointer drag-and-drop.
+  - Enforce strict non-overlapping collision checks for both Room vs Room and Property vs Property with collision rollback.
+  - Encase the canvas in a scaled architectural lot perimeter frame with setback margins (rear green setback, side boundary walls, front GSB/carport, cluster road curb) matching the land scale (50px = 1.0m).
+- **Key Changes Implemented**:
+  - **Free Room Builder & Expanded Palette (`app.js`)**:
+    - Expanded `ROOM_CATALOG_PALETTE` from 8 to 16 presets (Master Bed, Kid Bed, Guest Bed, Living, Foyer, Kitchen, Bath, Ensuite, Carport 1/2, Rear/Front Garden, Balcony, Office, Stairs, Laundry).
+    - Added interactive `custom-room-creator-box` with room name, category selector, and step-stepper inputs for width & length (meters).
+    - Implemented `addNewRoomToCanvas(name, type, w, l, containerId)` with non-overlapping slot scanning (`checkRoomsCollision`) and automatic child property placement.
+  - **Draggable Properties & Collision Prevention (`app.js`, `styles.css`)**:
+    - Created `customPropertiesByFloor = { 1: [], 2: [] }` state populated during initialization, room creation, or property addition.
+    - Implemented `checkPropertiesCollision(testId, testX, testY, testW, testH)` ensuring properties cannot overlap or be dropped onto one another.
+    - Injected `.placed-properties-wrapper` inside `.custom-land-canvas` rendering draggable `.canvas-property-item` chips.
+    - Added pointerdown, pointermove (with 4px snapping & `.is-collision` alert class), and pointerup collision rollback in `initCanvasDragHandlers`.
+    - Synchronized property coordinates when rooms are dragged so furniture moves with its room.
+  - **Scaled Lot Frame & Architectural Setback Margins (`app.js`, `styles.css`)**:
+    - Encased canvas in `.lot-perimeter-frame` scaled dynamically based on `lotLt` (e.g. 63m² -> 6.0m × 12.5m).
+    - Added `.lot-scale-header-bar` showing lot area, dimensions, and `SKALA 1:20 (50px = 1.0 METER)`.
+    - Added top `.lot-setback-strip.rear` (1.0m rear green buffer / resapan air).
+    - Added left & right `.lot-boundary-wall` with rotated boundary labels.
+    - Added bottom `.lot-setback-strip.front` (GSB & carport/halaman depan).
+    - Added bottom `.lot-road-curb` indicating cluster ROW road (7-10m).
+- **Verification**:
+  - Node syntax check: `node -c app.js` passed with zero errors.
+  - Chrome DevTools evaluation:
+    - Lot perimeter frame verified: `lotFrameWidth: 348px`, header `"KAVLING B.03 LT 63 m² (6.0m × 12.5m) SKALA 1:20 (50px = 1.0 M)"`.
+    - Custom room addition verified on Floor 1 ("Studio Podcast", 2.0m × 1.0m) and Floor 2 ("Ruang Hobi Lantai 2", 2.0m × 1.5m).
+    - Non-overlapping collision checks verified: `collisionDetected: true` when overlapping; `noCollisionAtDistant: true` when separated; `roomCollisionDetected: true`.
+- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).

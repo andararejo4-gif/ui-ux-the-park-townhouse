@@ -1,7 +1,5 @@
 
 let currentSelectedPackage = 'gold';
-// custom rooms initialized
-selectedCustomRoomId = null;
 let currentDetailMapRadiusFilter = 'all';
 let currentDetailMapFacilityFilter = 'all';
 
@@ -10511,8 +10509,10 @@ let currentCustomizerLb = 75;
 let currentCustomizerFloor = 1;
 let isCustomDenahStudioActive = true;
 let customRoomsByFloor = { 1: [], 2: [] };
-// custom rooms initialized
-selectedCustomRoomId = null;
+let customPropertiesByFloor = { 1: [], 2: [] };
+let activeCustomRoomsList = [];
+let selectedCustomRoomId = null;
+let selectedCustomPropertyId = null;
 
 const DENAHKU_LB_CONFIGS = {
   60: {
@@ -10789,13 +10789,85 @@ function switchPropertyCatalogCategory(catId, containerId) {
 const ROOM_CATALOG_PALETTE = [
   { type: 'master_bed', name: 'Kamar Tidur Utama', w: 3.5, l: 2.0, image: 'master-bedroom.svg', color: '#2d6a4f' },
   { type: 'kid_bed', name: 'Kamar Tidur Anak', w: 2.5, l: 2.0, image: 'kid-bedroom.svg', color: '#2b5f75' },
+  { type: 'guest_bed', name: 'Kamar Tidur Tamu/Lansia', w: 2.5, l: 2.5, image: 'master-bedroom.svg', color: '#386641' },
   { type: 'living', name: 'Ruang Keluarga & Tamu', w: 2.5, l: 2.0, image: 'living-room.svg', color: '#7a5a22' },
+  { type: 'foyer', name: 'Foyer / Ruang Tamu Depan', w: 2.0, l: 2.0, image: 'living-room.svg', color: '#8c6d3b' },
   { type: 'kitchen', name: 'Dapur & Ruang Makan', w: 2.0, l: 2.0, image: 'kitchen-dining.svg', color: '#556b2f' },
   { type: 'bathroom', name: 'Kamar Mandi / Toilet', w: 1.5, l: 1.3, image: 'master-bathroom.svg', color: '#206371' },
-  { type: 'carport', name: 'Carport & Garasi', w: 2.5, l: 4.5, image: 'carport.svg', color: '#3d4f45' },
+  { type: 'ensuite_bath', name: 'KM Dalam (Master Ensuite)', w: 2.0, l: 1.5, image: 'master-bathroom.svg', color: '#1a535c' },
+  { type: 'carport', name: 'Carport 1 Mobil', w: 2.5, l: 4.5, image: 'carport.svg', color: '#3d4f45' },
+  { type: 'carport_2', name: 'Carport 2 Mobil', w: 5.0, l: 4.5, image: 'carport.svg', color: '#2b3a32' },
   { type: 'garden', name: 'Taman Zen Belakang', w: 3.5, l: 1.0, image: 'zen-garden.svg', color: '#2e7d32' },
-  { type: 'office', name: 'Tangga & Void Akses', w: 1.5, l: 1.5, image: 'home-office.svg', color: '#4a4063' }
+  { type: 'front_garden', name: 'Taman Depan Asri', w: 2.5, l: 1.5, image: 'zen-garden.svg', color: '#386641' },
+  { type: 'balcony', name: 'Balkon Fasad Lantai 2', w: 2.6, l: 1.5, image: 'zen-garden.svg', color: '#2e7d32' },
+  { type: 'office', name: 'Ruang Kerja WFH / Studio', w: 2.0, l: 2.0, image: 'home-office.svg', color: '#4a4063' },
+  { type: 'stairs', name: 'Tangga & Void Akses', w: 1.5, l: 1.5, image: 'home-office.svg', color: '#5e503f' },
+  { type: 'laundry', name: 'Ruang Cuci & Jemur', w: 2.0, l: 1.5, image: 'zen-garden.svg', color: '#4361ee' }
 ];
+
+function checkPropertiesCollision(testId, testX, testY, testW = 38, testH = 38) {
+  const props = customPropertiesByFloor[currentCustomizerFloor] || [];
+  for (const p of props) {
+    if (p.id === testId) continue;
+    const pW = p.w || 38;
+    const pH = p.h || 38;
+    const isOverlapping = (
+      testX < p.x + pW - 2 &&
+      testX + testW > p.x + 2 &&
+      testY < p.y + pH - 2 &&
+      testY + testH > p.y + 2
+    );
+    if (isOverlapping) {
+      return p;
+    }
+  }
+  return null;
+}
+
+function renderPlacedPropertiesHtml() {
+  const props = customPropertiesByFloor[currentCustomizerFloor] || [];
+  return props.map(prop => {
+    const isSelected = (prop.id === selectedCustomPropertyId);
+    return `
+      <div class="canvas-property-item ${isSelected ? 'is-selected' : ''}"
+           id="canvasProp_${prop.id}"
+           data-prop-id="${prop.id}"
+           style="left: ${prop.x}px; top: ${prop.y}px; width: ${prop.w || 38}px; height: ${prop.h || 38}px;"
+           title="${prop.name} (Drag &amp; Drop Bebas)">
+        <span class="cpi-icon">${prop.icon}</span>
+        <span class="cpi-name-tag">${prop.name.split(' (')[0].split(' - ')[0]}</span>
+        <button type="button" class="cpi-del-btn" onclick="deleteCanvasProperty('${prop.id}', event)" title="Hapus properti">×</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function updatePlacedPropertiesDOM() {
+  document.querySelectorAll('.placed-properties-wrapper').forEach(el => {
+    el.innerHTML = renderPlacedPropertiesHtml();
+  });
+}
+
+function deleteCanvasProperty(propId, event) {
+  if (event) event.stopPropagation();
+  const floor = currentCustomizerFloor;
+  if (!customPropertiesByFloor[floor]) return;
+  const removed = customPropertiesByFloor[floor].find(p => p.id === propId);
+  customPropertiesByFloor[floor] = customPropertiesByFloor[floor].filter(p => p.id !== propId);
+  if (selectedCustomPropertyId === propId) selectedCustomPropertyId = null;
+
+  updatePlacedPropertiesDOM();
+  document.querySelectorAll('.room-inspector-box').forEach(insp => {
+    insp.innerHTML = renderRoomInspectorHtml();
+  });
+
+  const toast = document.getElementById('appToast');
+  if (toast && removed) {
+    toast.textContent = `Properti "${removed.name}" dihapus dari kanvas.`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 1600);
+  }
+}
 
 function addPropertyToRoom(roomId, propKey, containerId) {
   const room = activeCustomRoomsList.find(r => r.id === roomId);
@@ -10804,33 +10876,66 @@ function addPropertyToRoom(roomId, propKey, containerId) {
   if (!propDef) return;
 
   if (!room.properties) room.properties = [];
-  if (room.properties.length >= 8) {
+  if (room.properties.length >= 10) {
     const toast = document.getElementById('appToast');
     if (toast) {
-      toast.textContent = 'Maksimal 8 furnitur/tanaman per ruangan untuk menjaga sirkulasi udara!';
+      toast.textContent = 'Maksimal 10 furnitur/tanaman per ruangan untuk menjaga sirkulasi udara!';
       toast.classList.add('is-show');
       setTimeout(() => toast.classList.remove('is-show'), 2200);
     }
     return;
   }
 
+  const newPropId = 'prop_' + Date.now().toString().slice(-5);
   room.properties.push({
-    id: 'prop_' + Date.now().toString().slice(-4),
+    id: newPropId,
     type: propDef.type,
     name: propDef.name,
     icon: propDef.icon
   });
 
+  const rDim = getRoomPixelDimensions(room);
+  const pW = 38;
+  const pH = 38;
+  let px = room.x + 8;
+  let py = room.y + 8;
+  for (let dy = 6; dy <= rDim.h - pH - 6; dy += 10) {
+    for (let dx = 6; dx <= rDim.w - pW - 6; dx += 10) {
+      if (!checkPropertiesCollision(newPropId, room.x + dx, room.y + dy, pW, pH)) {
+        px = room.x + dx;
+        py = room.y + dy;
+        break;
+      }
+    }
+    if (px !== room.x + 8 || py !== room.y + 8) break;
+  }
+
+  if (!customPropertiesByFloor[currentCustomizerFloor]) customPropertiesByFloor[currentCustomizerFloor] = [];
+  customPropertiesByFloor[currentCustomizerFloor].push({
+    id: newPropId,
+    roomId: room.id,
+    floor: currentCustomizerFloor,
+    key: propKey,
+    name: propDef.name,
+    icon: propDef.icon,
+    type: propDef.category || 'furnitur',
+    x: px,
+    y: py,
+    w: pW,
+    h: pH
+  });
+
   document.querySelectorAll('.placed-rooms-wrapper, #placedRoomsWrapper').forEach(el => {
     el.innerHTML = renderPlacedRoomsHtml();
   });
+  updatePlacedPropertiesDOM();
   document.querySelectorAll('.room-inspector-box').forEach(insp => {
     insp.innerHTML = renderRoomInspectorHtml(containerId);
   });
 
   const toast = document.getElementById('appToast');
   if (toast) {
-    toast.textContent = `${propDef.icon} ${propDef.name} ditambahkan ke ${room.name}!`;
+    toast.textContent = `${propDef.icon} ${propDef.name} ditambahkan! Bisa digeser bebas di kanvas.`;
     toast.classList.add('is-show');
     setTimeout(() => toast.classList.remove('is-show'), 1800);
   }
@@ -10841,17 +10946,23 @@ function removeRoomProperty(roomId, propIndex, containerId) {
   if (!room || !room.properties) return;
 
   const removed = room.properties.splice(propIndex, 1);
+  if (removed[0] && removed[0].id) {
+    if (customPropertiesByFloor[currentCustomizerFloor]) {
+      customPropertiesByFloor[currentCustomizerFloor] = customPropertiesByFloor[currentCustomizerFloor].filter(p => p.id !== removed[0].id);
+    }
+  }
 
   document.querySelectorAll('.placed-rooms-wrapper, #placedRoomsWrapper').forEach(el => {
     el.innerHTML = renderPlacedRoomsHtml();
   });
+  updatePlacedPropertiesDOM();
   document.querySelectorAll('.room-inspector-box').forEach(insp => {
     insp.innerHTML = renderRoomInspectorHtml(containerId);
   });
 
   const toast = document.getElementById('appToast');
   if (toast && removed[0]) {
-    toast.textContent = `Properti "${removed[0].name}" dihapus dari ${room.name}.`;
+    toast.textContent = `Properti "${removed[0].name}" dihapus.`;
     toast.classList.add('is-show');
     setTimeout(() => toast.classList.remove('is-show'), 1600);
   }
@@ -10866,6 +10977,37 @@ function initDenahkuRoomsForLb(lb) {
     1: JSON.parse(JSON.stringify(cfg.floors[1].rooms)),
     2: JSON.parse(JSON.stringify(cfg.floors[2].rooms))
   };
+
+  customPropertiesByFloor = { 1: [], 2: [] };
+  [1, 2].forEach(fl => {
+    let propIdx = 1;
+    (customRoomsByFloor[fl] || []).forEach(r => {
+      const rDim = getRoomPixelDimensions(r);
+      const props = r.properties || [];
+      props.forEach((p, pOffset) => {
+        const propW = 38;
+        const propH = 38;
+        const offsetX = Math.min(Math.max(6, rDim.w - propW - 6), 8 + (pOffset * 36) % Math.max(1, rDim.w - propW));
+        const offsetY = Math.min(Math.max(6, rDim.h - propH - 6), 10 + Math.floor((pOffset * 36) / Math.max(1, rDim.w - propW)) * 36);
+        const px = Math.max(0, r.x + offsetX);
+        const py = Math.max(0, r.y + offsetY);
+        const pId = `prop_f${fl}_${propIdx++}`;
+        p.id = pId;
+        customPropertiesByFloor[fl].push({
+          id: pId,
+          roomId: r.id,
+          floor: fl,
+          name: p.name,
+          icon: p.icon,
+          type: p.type || 'furnitur',
+          x: px,
+          y: py,
+          w: propW,
+          h: propH
+        });
+      });
+    });
+  });
 
   currentCustomizerFloor = 1;
   activeCustomRoomsList = customRoomsByFloor[1];
@@ -10914,6 +11056,18 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
   const lotLt = activeLotLt;
   const totalArea = calculateTotalCustomArea();
   const isOverQuota = totalArea > cfg.lb;
+
+  const lotWidthM = cfg.lebar;
+  const calculatedLotLen = parseFloat((lotLt / lotWidthM).toFixed(1));
+  const lotLengthM = Math.max(cfg.panjang + 2.0, calculatedLotLen);
+  const rearSetbackM = 1.0;
+  const frontSetbackM = Math.max(2.0, parseFloat((lotLengthM - cfg.panjang).toFixed(1)));
+  const SCALE = 50;
+  const canvasW = Math.round(cfg.lebar * SCALE);
+  const canvasH = Math.round(cfg.panjang * SCALE);
+  const lotFrameW = canvasW + 48;
+  const rearMarginPx = 36;
+  const frontMarginPx = Math.max(68, Math.round(frontSetbackM * 18));
 
   container.innerHTML = `
     <div class="denahku-studio-wrapper" data-container-id="${targetContainerId}">
@@ -11014,28 +11168,69 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
         </div>
 
         <div class="custom-land-canvas-container">
-          <div class="land-boundary-header">
-            <span class="land-boundary-badge">BATAS LAHAN &amp; BANGUNAN: ${cfg.title.toUpperCase()} (LT ${lotLt} m²)</span>
-            <span class="land-boundary-lock">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span>Lantai ${currentCustomizerFloor}</span>
-            </span>
-          </div>
-
-          <!-- Responsive Viewport Wrapper with Metric Architecture Scaling -->
-          <div class="canvas-scroll-viewport" style="width: 100%; overflow-x: auto; padding: 4px 0 12px; display: flex; justify-content: center; -webkit-overflow-scrolling: touch;">
-            <div class="custom-land-canvas" id="${targetContainerId}_customLandCanvas"
-                 style="width: ${Math.round(cfg.lebar * 50)}px; min-width: ${Math.round(cfg.lebar * 50)}px; height: ${Math.round(cfg.panjang * 50)}px; min-height: ${Math.round(cfg.panjang * 50)}px; margin: 0 auto; position: relative;">
-              <span class="canvas-dimension-tag top">LEBAR: ${cfg.lebar.toFixed(1)} METER</span>
-              <span class="canvas-dimension-tag left">PANJANG: ${cfg.panjang.toFixed(1)} METER</span>
-
-              <!-- Placed Room Items Rendered Dynamically -->
-              <div id="${targetContainerId}_placedRoomsWrapper" class="placed-rooms-wrapper">
-                ${renderPlacedRoomsHtml()}
+          <!-- Responsive Viewport Wrapper with Metric Architecture Scaling & Lot Margin -->
+          <div class="canvas-scroll-viewport" style="width: 100%; overflow-x: auto; padding: 4px 0 14px; display: flex; justify-content: center; -webkit-overflow-scrolling: touch;">
+            
+            <!-- Scaled Lot Land Perimeter Frame (Batas Kavling & Sempadan Lahan) -->
+            <div class="lot-perimeter-frame" style="width: ${lotFrameW}px; min-width: ${lotFrameW}px; margin: 0 auto;">
+              <!-- Header Bar: Lot Area & Architectural Scale -->
+              <div class="lot-scale-header-bar">
+                <div class="lsh-left">
+                  <span class="lsh-badge">KAVLING ${options.unit?.id || currentDetailUnitObj?.id || 'PILIHAN'}</span>
+                  <span class="lsh-dim">LT ${lotLt} m² (${lotWidthM.toFixed(1)}m × ${lotLengthM.toFixed(1)}m)</span>
+                </div>
+                <div class="lsh-right">
+                  <span class="lsh-scale-tag">SKALA 1:20 (50px = 1.0 M)</span>
+                </div>
               </div>
 
-              <div class="canvas-road-indicator">
-                <span>${currentCustomizerFloor === 1 ? 'ROW JALAN KAWASAN KLASTER' : 'TAMPAK FASAD DEPAN LANTAI 2'}</span>
+              <!-- Rear Setback Zone (Sisa Lahan Belakang / Taman Resapan Air) -->
+              <div class="lot-setback-strip rear" style="height: ${rearMarginPx}px;">
+                <span class="lss-marker">▲ SISA LAHAN BELAKANG / RESAPAN HIJAU (${rearSetbackM.toFixed(1)}m) ▲</span>
+              </div>
+
+              <!-- Building Footprint Canvas with Left & Right Boundary Walls -->
+              <div class="lot-canvas-middle-row" style="display: flex; align-items: stretch; justify-content: center;">
+                <div class="lot-boundary-wall left" title="Batas Kavling Sisi Kiri">
+                  <span class="lbw-label">BATAS KAVLING</span>
+                </div>
+
+                <!-- The Interactive Customizer Canvas -->
+                <div class="custom-land-canvas" id="${targetContainerId}_customLandCanvas"
+                     style="width: ${canvasW}px; min-width: ${canvasW}px; height: ${canvasH}px; min-height: ${canvasH}px; position: relative;">
+                  <span class="canvas-dimension-tag top">LEBAR BANGUNAN: ${cfg.lebar.toFixed(1)} METER</span>
+                  <span class="canvas-dimension-tag left">PANJANG: ${cfg.panjang.toFixed(1)} METER</span>
+
+                  <!-- Placed Room Items Rendered Dynamically -->
+                  <div id="${targetContainerId}_placedRoomsWrapper" class="placed-rooms-wrapper">
+                    ${renderPlacedRoomsHtml()}
+                  </div>
+
+                  <!-- Placed Property / Furniture Items (Independent Draggable & Droppable) -->
+                  <div id="${targetContainerId}_placedPropertiesWrapper" class="placed-properties-wrapper">
+                    ${renderPlacedPropertiesHtml()}
+                  </div>
+
+                  <div class="canvas-road-indicator">
+                    <span>${currentCustomizerFloor === 1 ? 'ROW JALAN KAWASAN KLASTER' : 'TAMPAK FASAD DEPAN LANTAI 2'}</span>
+                  </div>
+                </div>
+
+                <div class="lot-boundary-wall right" title="Batas Kavling Sisi Kanan">
+                  <span class="lbw-label">BATAS KAVLING</span>
+                </div>
+              </div>
+
+              <!-- Front Setback Zone (GSB, Carport & Halaman Depan) -->
+              <div class="lot-setback-strip front" style="height: ${frontMarginPx}px;">
+                <span class="lss-marker">▼ GARIS SEMPADAN BANGUNAN (GSB) &amp; HALAMAN DEPAN (${frontSetbackM.toFixed(1)}m) ▼</span>
+                <span class="lss-sub">Area Carport &amp; Taman Terbuka Hijau</span>
+              </div>
+
+              <!-- Cluster Road Indicator Curb -->
+              <div class="lot-road-curb">
+                <div class="lrc-curb-strip"></div>
+                <span class="lrc-label">🛣️ ROW JALAN KAWASAN KLASTER NAGOYA / TOKYO (LEBAR 7.0 - 10.0 METER)</span>
               </div>
             </div>
           </div>
@@ -11046,6 +11241,58 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
         <!-- Selected Room Inspector & Resize Controls -->
         <div class="room-inspector-box" id="roomInspectorBox">
           ${renderRoomInspectorHtml(targetContainerId)}
+        </div>
+
+        <!-- Custom Free Room Builder Form (Tambah Ruangan Bebas Ukuran) -->
+        <div class="custom-room-creator-box">
+          <div class="crc-header">
+            <div class="crc-title-wrap">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <strong>TAMBAH RUANGAN BEBAS (KUSTOM UKURAN)</strong>
+            </div>
+            <span class="crc-subtitle">Tentukan nama &amp; dimensi (meter) sesuka Anda ke Lantai ${currentCustomizerFloor}</span>
+          </div>
+          <div class="crc-form-grid">
+            <div class="crc-field">
+              <label for="${targetContainerId}_newRoomName">Nama Ruangan:</label>
+              <input type="text" id="${targetContainerId}_newRoomName" placeholder="Contoh: R. Kerja, Musholla, Studio..." value="Ruang Kustom Baru" />
+            </div>
+            <div class="crc-field">
+              <label for="${targetContainerId}_newRoomType">Tipe / Kategori Ruangan:</label>
+              <select id="${targetContainerId}_newRoomType">
+                <option value="living">🛋️ Ruang Keluarga &amp; Tamu</option>
+                <option value="master_bed">🛏️ Kamar Tidur Utama</option>
+                <option value="kid_bed">🛏️ Kamar Tidur Anak / Tamu</option>
+                <option value="kitchen">🍳 Dapur &amp; Ruang Makan</option>
+                <option value="bathroom">🚿 Kamar Mandi &amp; Toilet</option>
+                <option value="office">💻 Ruang Kerja WFH / Studio</option>
+                <option value="garden">🌿 Taman &amp; Courtyard Zen</option>
+                <option value="terrace">🪴 Teras &amp; Balkon Fasad</option>
+                <option value="carport">🚗 Carport &amp; Garasi</option>
+                <option value="storage">📦 Gudang &amp; Ruang Cuci</option>
+              </select>
+            </div>
+            <div class="crc-field crc-dim-field">
+              <label for="${targetContainerId}_newRoomWidth">Lebar Ruangan (meter):</label>
+              <div class="crc-num-stepper">
+                <button type="button" onclick="stepInputNumber('${targetContainerId}_newRoomWidth', -0.5, 1.0, ${cfg.lebar})">−</button>
+                <input type="number" id="${targetContainerId}_newRoomWidth" value="2.5" min="1.0" max="${cfg.lebar}" step="0.5" />
+                <button type="button" onclick="stepInputNumber('${targetContainerId}_newRoomWidth', 0.5, 1.0, ${cfg.lebar})">+</button>
+              </div>
+            </div>
+            <div class="crc-field crc-dim-field">
+              <label for="${targetContainerId}_newRoomLength">Panjang Ruangan (meter):</label>
+              <div class="crc-num-stepper">
+                <button type="button" onclick="stepInputNumber('${targetContainerId}_newRoomLength', -0.5, 1.0, ${cfg.panjang})">−</button>
+                <input type="number" id="${targetContainerId}_newRoomLength" value="2.0" min="1.0" max="${cfg.panjang}" step="0.5" />
+                <button type="button" onclick="stepInputNumber('${targetContainerId}_newRoomLength', 0.5, 1.0, ${cfg.panjang})">+</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-add-custom-room-action" onclick="submitNewCustomRoom('${targetContainerId}')">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>+ Pasang Ruangan Bebas ke Denah Lantai ${currentCustomizerFloor}</span>
+          </button>
         </div>
 
         <!-- Room Assets Palette -->
@@ -11597,6 +11844,139 @@ function updateCustomTotalAreaUI() {
   }
 }
 
+function stepInputNumber(inputId, delta, min, max) {
+  const el = document.getElementById(inputId);
+  if (!el) return;
+  let val = parseFloat(el.value) || min;
+  val = Math.max(min, Math.min(max, parseFloat((val + delta).toFixed(1))));
+  el.value = val.toFixed(1);
+}
+
+function submitNewCustomRoom(containerId) {
+  const nameInput = document.getElementById(`${containerId}_newRoomName`);
+  const typeInput = document.getElementById(`${containerId}_newRoomType`);
+  const widthInput = document.getElementById(`${containerId}_newRoomWidth`);
+  const lengthInput = document.getElementById(`${containerId}_newRoomLength`);
+
+  const name = nameInput ? nameInput.value.trim() || 'Ruang Kustom Baru' : 'Ruang Kustom Baru';
+  const type = typeInput ? typeInput.value : 'living';
+  const w = widthInput ? parseFloat(widthInput.value) || 2.5 : 2.5;
+  const l = lengthInput ? parseFloat(lengthInput.value) || 2.0 : 2.0;
+
+  addNewRoomToCanvas(name, type, w, l, containerId);
+}
+
+function addNewRoomToCanvas(name, type, w, l, containerId) {
+  const newId = `f${currentCustomizerFloor}_r_` + Date.now().toString().slice(-4);
+  const SCALE = 50;
+  const cfg = DENAHKU_LB_CONFIGS[currentCustomizerLb] || DENAHKU_LB_CONFIGS[75];
+  const pixelW = Math.max(45, Math.round(w * SCALE));
+  const pixelH = Math.max(35, Math.round(l * SCALE));
+
+  const canvasW = Math.round(cfg.lebar * SCALE);
+  const canvasH = Math.round(cfg.panjang * SCALE);
+
+  let validPos = null;
+  // Scan canvas at 10px intervals for a non-overlapping slot
+  for (let y = 0; y <= canvasH - pixelH - 24; y += 10) {
+    for (let x = 0; x <= canvasW - pixelW; x += 10) {
+      if (!checkRoomsCollision(newId, x, y, pixelW, pixelH)) {
+        validPos = { x, y };
+        break;
+      }
+    }
+    if (validPos) break;
+  }
+
+  if (!validPos) {
+    const toast = document.getElementById('appToast');
+    if (toast) {
+      toast.textContent = 'Kanvas penuh atau ukuran terlalu besar! Ruangan tidak boleh bertumpuk. Atur atau hapus ruangan lain.';
+      toast.classList.add('is-show');
+      setTimeout(() => toast.classList.remove('is-show'), 2800);
+    }
+    return;
+  }
+
+  let defaultProp = [];
+  if (type === 'master_bed' || type === 'kid_bed' || type === 'guest_bed') defaultProp = [{ name: 'Kasur King', icon: '🛏️' }];
+  else if (type === 'living' || type === 'foyer') defaultProp = [{ name: 'Sofa Japandi', icon: '🛋️' }];
+  else if (type === 'kitchen') defaultProp = [{ name: 'Kitchen Set', icon: '🍳' }];
+  else if (type === 'bathroom' || type === 'ensuite_bath') defaultProp = [{ name: 'Kloset Sanitair', icon: '🚿' }];
+  else if (type === 'carport' || type === 'carport_2') defaultProp = [{ name: 'Mobil Keluarga', icon: '🚗' }];
+  else if (type === 'garden' || type === 'front_garden' || type === 'balcony') defaultProp = [{ name: 'Tanaman Zen', icon: '🌿' }];
+  else if (type === 'office') defaultProp = [{ name: 'Meja Kerja WFH', icon: '💻' }];
+  else defaultProp = [{ name: 'Interior', icon: '✨' }];
+
+  let roomImg = 'living-room.svg';
+  if (type.includes('bed')) roomImg = 'master-bedroom.svg';
+  else if (type.includes('bath')) roomImg = 'master-bathroom.svg';
+  else if (type.includes('kitchen')) roomImg = 'kitchen-dining.svg';
+  else if (type.includes('carport')) roomImg = 'carport.svg';
+  else if (type.includes('garden') || type === 'balcony') roomImg = 'zen-garden.svg';
+  else if (type.includes('office') || type === 'storage') roomImg = 'home-office.svg';
+
+  const newRoom = {
+    id: newId,
+    floor: currentCustomizerFloor,
+    name: name,
+    w: w,
+    l: l,
+    image: roomImg,
+    x: validPos.x,
+    y: validPos.y,
+    type: type,
+    color: '#3d4f45',
+    properties: defaultProp
+  };
+
+  activeCustomRoomsList.push(newRoom);
+  if (customRoomsByFloor[currentCustomizerFloor]) {
+    customRoomsByFloor[currentCustomizerFloor] = activeCustomRoomsList;
+  }
+  selectedCustomRoomId = newId;
+
+  // Add default property element to canvas
+  const propW = 38;
+  const propH = 38;
+  const propX = Math.max(0, validPos.x + 8);
+  const propY = Math.max(0, validPos.y + 8);
+  const pId = `prop_f${currentCustomizerFloor}_` + Date.now().toString().slice(-4);
+  defaultProp[0].id = pId;
+  if (!checkPropertiesCollision(pId, propX, propY, propW, propH)) {
+    if (!customPropertiesByFloor[currentCustomizerFloor]) customPropertiesByFloor[currentCustomizerFloor] = [];
+    customPropertiesByFloor[currentCustomizerFloor].push({
+      id: pId,
+      roomId: newId,
+      floor: currentCustomizerFloor,
+      name: defaultProp[0].name,
+      icon: defaultProp[0].icon,
+      type: type,
+      x: propX,
+      y: propY,
+      w: propW,
+      h: propH
+    });
+  }
+
+  document.querySelectorAll('.placed-rooms-wrapper, #placedRoomsWrapper').forEach(el => {
+    el.innerHTML = renderPlacedRoomsHtml();
+  });
+  updatePlacedPropertiesDOM();
+  document.querySelectorAll('.room-inspector-box, #roomInspectorBox').forEach(el => {
+    el.innerHTML = renderRoomInspectorHtml(containerId);
+  });
+
+  updateCustomTotalAreaUI();
+
+  const toast = document.getElementById('appToast');
+  if (toast) {
+    toast.textContent = `Ruangan "${name}" (${w}m × ${l}m) dipasang ke Lantai ${currentCustomizerFloor}!`;
+    toast.classList.add('is-show');
+    setTimeout(() => toast.classList.remove('is-show'), 2200);
+  }
+}
+
 function addRoomFromPalette(typeKey, containerId) {
   const sample = ROOM_CATALOG_PALETTE.find(p => p.type === typeKey);
   if (!sample) return;
@@ -11632,13 +12012,14 @@ function addRoomFromPalette(typeKey, containerId) {
   }
 
   let initialProp = [];
-  if (sample.type === 'master_bed' || sample.type === 'kid_bed') initialProp = [{ name: 'Kasur King', icon: '🛏️' }];
-  else if (sample.type === 'living') initialProp = [{ name: 'Sofa Japandi', icon: '🛋️' }];
+  if (sample.type === 'master_bed' || sample.type === 'kid_bed' || sample.type === 'guest_bed') initialProp = [{ name: 'Kasur King', icon: '🛏️' }];
+  else if (sample.type === 'living' || sample.type === 'foyer') initialProp = [{ name: 'Sofa Japandi', icon: '🛋️' }];
   else if (sample.type === 'kitchen') initialProp = [{ name: 'Kitchen Set', icon: '🍳' }];
-  else if (sample.type === 'bathroom') initialProp = [{ name: 'Kloset Sanitair', icon: '🚿' }];
-  else if (sample.type === 'carport') initialProp = [{ name: 'Mobil Keluarga', icon: '🚗' }];
-  else if (sample.type === 'garden') initialProp = [{ name: 'Pohon Tabebuya', icon: '🌸' }];
+  else if (sample.type === 'bathroom' || sample.type === 'ensuite_bath') initialProp = [{ name: 'Kloset Sanitair', icon: '🚿' }];
+  else if (sample.type === 'carport' || sample.type === 'carport_2') initialProp = [{ name: 'Mobil Keluarga', icon: '🚗' }];
+  else if (sample.type === 'garden' || sample.type === 'front_garden' || sample.type === 'balcony') initialProp = [{ name: 'Pohon Tabebuya', icon: '🌸' }];
   else if (sample.type === 'office') initialProp = [{ name: 'Meja Kerja WFH', icon: '💻' }];
+  else initialProp = [{ name: 'Interior', icon: '✨' }];
 
   const newRoom = {
     id: newId,
@@ -11660,9 +12041,33 @@ function addRoomFromPalette(typeKey, containerId) {
   }
   selectedCustomRoomId = newId;
 
+  // Add default property element to canvas
+  const propW = 38;
+  const propH = 38;
+  const propX = Math.max(0, validPos.x + 8);
+  const propY = Math.max(0, validPos.y + 8);
+  const pId = `prop_f${currentCustomizerFloor}_` + Date.now().toString().slice(-4);
+  initialProp[0].id = pId;
+  if (!checkPropertiesCollision(pId, propX, propY, propW, propH)) {
+    if (!customPropertiesByFloor[currentCustomizerFloor]) customPropertiesByFloor[currentCustomizerFloor] = [];
+    customPropertiesByFloor[currentCustomizerFloor].push({
+      id: pId,
+      roomId: newId,
+      floor: currentCustomizerFloor,
+      name: initialProp[0].name,
+      icon: initialProp[0].icon,
+      type: sample.type,
+      x: propX,
+      y: propY,
+      w: propW,
+      h: propH
+    });
+  }
+
   document.querySelectorAll('.placed-rooms-wrapper, #placedRoomsWrapper').forEach(el => {
     el.innerHTML = renderPlacedRoomsHtml();
   });
+  updatePlacedPropertiesDOM();
   document.querySelectorAll('.room-inspector-box, #roomInspectorBox').forEach(el => {
     el.innerHTML = renderRoomInspectorHtml(containerId);
   });
@@ -11684,12 +12089,18 @@ function deleteCustomRoom(roomId, event) {
     customRoomsByFloor[currentCustomizerFloor] = activeCustomRoomsList;
   }
 
+  // Remove attached properties for this room
+  if (customPropertiesByFloor[currentCustomizerFloor]) {
+    customPropertiesByFloor[currentCustomizerFloor] = customPropertiesByFloor[currentCustomizerFloor].filter(p => p.roomId !== roomId);
+  }
+
   if (selectedCustomRoomId === roomId) {
     selectedCustomRoomId = activeCustomRoomsList.length > 0 ? activeCustomRoomsList[0].id : null;
   }
 
   const wrapper = document.getElementById('placedRoomsWrapper');
   if (wrapper) wrapper.innerHTML = renderPlacedRoomsHtml();
+  updatePlacedPropertiesDOM();
   document.querySelectorAll('.room-inspector-box').forEach(insp => {
     insp.innerHTML = renderRoomInspectorHtml();
   });
@@ -11764,10 +12175,14 @@ function initCanvasDragHandlers(targetContainerId) {
   let activeMode = null;
   let activeRoomId = null;
   let activeRoomEl = null;
+  let activePropId = null;
+  let activePropEl = null;
   let startX = 0;
   let startY = 0;
   let startLeft = 0;
   let startTop = 0;
+  let startPropLeft = 0;
+  let startPropTop = 0;
   let startW = 0;
   let startL = 0;
   const SCALE = 50;
@@ -11775,7 +12190,29 @@ function initCanvasDragHandlers(targetContainerId) {
   canvas.onpointerdown = (e) => {
     const handle = e.target.closest('.cri-resize-handle');
     const roomEl = e.target.closest('.canvas-room-item');
-    if (e.target.closest('.cri-del-btn')) return;
+    const propEl = e.target.closest('.canvas-property-item');
+    if (e.target.closest('.cri-del-btn') || e.target.closest('.cpi-del-btn')) return;
+
+    if (propEl) {
+      activeMode = 'drag-prop';
+      activePropEl = propEl;
+      activePropId = propEl.getAttribute('data-prop-id');
+      selectedCustomPropertyId = activePropId;
+
+      document.querySelectorAll('.canvas-property-item').forEach(el => {
+        el.classList.toggle('is-selected', el.getAttribute('data-prop-id') === activePropId);
+      });
+
+      startPropLeft = parseInt(propEl.style.left, 10) || propEl.offsetLeft || 0;
+      startPropTop = parseInt(propEl.style.top, 10) || propEl.offsetTop || 0;
+      startX = e.clientX;
+      startY = e.clientY;
+
+      try { propEl.setPointerCapture(e.pointerId); } catch (_) {}
+      e.stopPropagation();
+      e.preventDefault();
+      return;
+    }
 
     if (handle) {
       activeMode = handle.getAttribute('data-action');
@@ -11820,13 +12257,66 @@ function initCanvasDragHandlers(targetContainerId) {
   };
 
   canvas.onpointermove = (e) => {
-    if (!activeMode || !activeRoomEl) return;
-    const room = activeCustomRoomsList.find(r => r.id === activeRoomId);
-    if (!room) return;
+    if (!activeMode) return;
 
     const cfg = DENAHKU_LB_CONFIGS[currentCustomizerLb] || DENAHKU_LB_CONFIGS[75];
     const canvasW = Math.round(cfg.lebar * SCALE);
     const canvasH = Math.round(cfg.panjang * SCALE);
+
+    if (activeMode === 'drag-prop') {
+      if (!activePropEl) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      let newLeft = startPropLeft + dx;
+      let newTop = startPropTop + dy;
+
+      const propW = activePropEl.offsetWidth || 38;
+      const propH = activePropEl.offsetHeight || 38;
+      const maxW = canvasW - propW;
+      const maxH = canvasH - propH - 24;
+
+      newLeft = Math.max(0, Math.min(maxW, newLeft));
+      newTop = Math.max(0, Math.min(maxH, newTop));
+
+      // 4px snapping
+      newLeft = Math.round(newLeft / 4) * 4;
+      newTop = Math.round(newTop / 4) * 4;
+
+      const collides = checkPropertiesCollision(activePropId, newLeft, newTop, propW, propH);
+
+      if (!collides) {
+        activePropEl.classList.remove('is-collision');
+        activePropEl.style.left = `${newLeft}px`;
+        activePropEl.style.top = `${newTop}px`;
+        const props = customPropertiesByFloor[currentCustomizerFloor] || [];
+        const p = props.find(item => item.id === activePropId);
+        if (p) {
+          p.x = newLeft;
+          p.y = newTop;
+        }
+      } else {
+        if (!checkPropertiesCollision(activePropId, newLeft, startPropTop, propW, propH)) {
+          activePropEl.classList.remove('is-collision');
+          activePropEl.style.left = `${newLeft}px`;
+          const props = customPropertiesByFloor[currentCustomizerFloor] || [];
+          const p = props.find(item => item.id === activePropId);
+          if (p) p.x = newLeft;
+        } else if (!checkPropertiesCollision(activePropId, startPropLeft, newTop, propW, propH)) {
+          activePropEl.classList.remove('is-collision');
+          activePropEl.style.top = `${newTop}px`;
+          const props = customPropertiesByFloor[currentCustomizerFloor] || [];
+          const p = props.find(item => item.id === activePropId);
+          if (p) p.y = newTop;
+        } else {
+          activePropEl.classList.add('is-collision');
+        }
+      }
+      return;
+    }
+
+    if (!activeRoomEl) return;
+    const room = activeCustomRoomsList.find(r => r.id === activeRoomId);
+    if (!room) return;
 
     if (activeMode === 'drag') {
       const dx = e.clientX - startX;
@@ -11849,10 +12339,30 @@ function initCanvasDragHandlers(targetContainerId) {
 
       if (!collides) {
         activeRoomEl.classList.remove('is-collision');
+        const diffX = newLeft - room.x;
+        const diffY = newTop - room.y;
         activeRoomEl.style.left = `${newLeft}px`;
         activeRoomEl.style.top = `${newTop}px`;
         room.x = newLeft;
         room.y = newTop;
+
+        // Move properties attached / inside this room
+        const props = customPropertiesByFloor[currentCustomizerFloor] || [];
+        props.forEach(p => {
+          if (p.roomId === room.id || (p.x >= startLeft && p.x <= startLeft + rDim.w && p.y >= startTop && p.y <= startTop + rDim.h)) {
+            const nextPx = Math.max(0, Math.min(canvasW - (p.w || 38), p.x + diffX));
+            const nextPy = Math.max(0, Math.min(canvasH - (p.h || 38) - 24, p.y + diffY));
+            if (!checkPropertiesCollision(p.id, nextPx, nextPy, p.w || 38, p.h || 38)) {
+              p.x = nextPx;
+              p.y = nextPy;
+              const pEl = document.getElementById(`canvasProp_${p.id}`);
+              if (pEl) {
+                pEl.style.left = `${nextPx}px`;
+                pEl.style.top = `${nextPy}px`;
+              }
+            }
+          }
+        });
       } else {
         // Try axis sliding
         if (!checkRoomsCollision(room.id, newLeft, room.y, rDim.w, rDim.h)) {
@@ -11961,6 +12471,32 @@ function initCanvasDragHandlers(targetContainerId) {
   };
 
   const endDragOrResize = (e) => {
+    if (activeMode === 'drag-prop' && activePropEl) {
+      activePropEl.classList.remove('is-collision');
+      const props = customPropertiesByFloor[currentCustomizerFloor] || [];
+      const p = props.find(item => item.id === activePropId);
+      if (p) {
+        const propW = p.w || 38;
+        const propH = p.h || 38;
+        if (checkPropertiesCollision(p.id, p.x, p.y, propW, propH)) {
+          p.x = startPropLeft;
+          p.y = startPropTop;
+          activePropEl.style.left = `${startPropLeft}px`;
+          activePropEl.style.top = `${startPropTop}px`;
+          const toast = document.getElementById('appToast');
+          if (toast) {
+            toast.textContent = 'Properti tidak boleh menimpa properti lain! Posisi dikembalikan.';
+            toast.classList.add('is-show');
+            setTimeout(() => toast.classList.remove('is-show'), 2000);
+          }
+        }
+      }
+      activeMode = null;
+      activePropEl = null;
+      activePropId = null;
+      return;
+    }
+
     if (activeMode && activeRoomEl) {
       activeRoomEl.classList.remove('is-collision');
       const room = activeCustomRoomsList.find(r => r.id === activeRoomId);
@@ -11988,27 +12524,6 @@ function initCanvasDragHandlers(targetContainerId) {
   canvas.onpointerup = endDragOrResize;
   canvas.onpointercancel = endDragOrResize;
   });
-}
-
-function saveCustomRoomLayout() {
-  const total = activeCustomRoomsList.reduce((acc, r) => acc + (r.w * r.l), 0);
-  const config = {
-    unitId: currentDetailUnitObj?.id || 'A.01',
-    cluster: currentDetailUnitObj?.cluster || 'nagoya',
-    customRooms: activeCustomRoomsList,
-    totalArea: total
-  };
-
-  try {
-    localStorage.setItem('theParkCustomDenah', JSON.stringify(config));
-  } catch (_) { }
-
-  const toast = document.getElementById('appToast');
-  if (toast) {
-    toast.textContent = `Desain ruangan kustom tersimpan! (${total.toFixed(1)} m²)`;
-    toast.classList.add('is-show');
-    setTimeout(() => toast.classList.remove('is-show'), 2200);
-  }
 }
 
 
