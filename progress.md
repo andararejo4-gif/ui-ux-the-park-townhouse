@@ -8738,3 +8738,13 @@ Di desktop kartu preview masih melayang di atas site plan. Selain itu, saat clus
   - `app.js`: Moved `.studio-toolbar` inside `.lot-scale-header-bar .lsh-right` in `renderDenahkuStudio()`. Added `shrinkOverlappedRoomsForDrag()` and wired it as fallback when `slideRoomWalls` cannot slide or opens gaps. Updated `clampPropertiesToRooms()` to scale properties proportionally using `baseW`/`baseH` and room bounds.
   - `styles.css`: Styled `.lot-scale-header-bar .lsh-right`, `.lot-scale-header-bar .studio-toolbar`, and `.lot-scale-header-bar .studio-menu-btn` for inline alignment.
 - **Verification**: `node -c app.js` passed; Chrome DevTools `PointerEvent` drag test confirmed `toolbarInHeader: true`, `overlaps: false`, neighbor room shrank (`3.8m` → `1.5m`), and property shrank proportionally (`160×120` → `71×53`, `propInside: true`).
+
+
+---
+
+### [2026-12-03] Progress #168: Restore Full `styles.css` Stylesheet Across All Pages
+- **Root Cause**: Commit `124c832` accidentally truncated 6,723 lines from `styles.css` (dropping from 30,637 lines in `309f170` to 23,914 lines).
+- **Fix (`styles.css`)**:
+  - Restored full `styles.css` from commit `309f170` (30,637 lines).
+  - Re-applied only the 25-line `.lot-scale-header-bar` toolbar alignment rules cleanly (total 30,662 lines).
+- **Verification**: Chrome DevTools verified `overflow: false` and proper layout/bottom-bar across `Beranda`, `SuratCinta`, `SitePlan`, `Fasilitas`, `Unit`, `Mitra`, and `unitDetail`.
