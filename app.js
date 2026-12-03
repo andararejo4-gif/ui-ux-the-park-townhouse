@@ -13349,42 +13349,101 @@ function roomsTileCanvasWithoutGaps(canvasW, canvasH) {
   return Math.abs(roomArea - canvasArea) <= canvasArea * 0.005;
 }
 
+function rectsOverlap(ax, ay, aw, ah, bx, by, bw, bh, tol = 1) {
+  return Math.min(ax + aw, bx + bw) - Math.max(ax, bx) > tol &&
+    Math.min(ay + ah, by + bh) - Math.max(ay, by) > tol;
+}
+
 function shrinkOverlappedRoomsForDrag(draggedRoom, targetX, targetY, dragW, dragH, canvasW, canvasH) {
   const MIN_ROOM_PX = 24;
   const clampedX = Math.max(0, Math.min(canvasW - dragW, Math.round(targetX)));
   const clampedY = Math.max(0, Math.min(canvasH - dragH, Math.round(targetY)));
   const dragRight = clampedX + dragW;
   const dragBottom = clampedY + dragH;
-  const adjustments = [];
 
+  const overlapped = [];
+  const staticRooms = [];
   for (const other of activeCustomRoomsList) {
     if (other.id === draggedRoom.id) continue;
     const od = getRoomPixelDimensions(other);
-    const oRight = other.x + od.w;
-    const oBottom = other.y + od.h;
-
-    if (!(clampedX < oRight && dragRight > other.x && clampedY < oBottom && dragBottom > other.y)) {
-      continue;
+    if (rectsOverlap(clampedX, clampedY, dragW, dragH, other.x, other.y, od.w, od.h, 0)) {
+      overlapped.push({ room: other, x: other.x, y: other.y, w: od.w, h: od.h });
+    } else {
+      staticRooms.push({ room: other, x: other.x, y: other.y, w: od.w, h: od.h });
     }
+  }
 
+  const adjustments = [];
+  const placedBoxes = [
+    { x: clampedX, y: clampedY, w: dragW, h: dragH },
+    ...staticRooms.map(s => ({ x: s.x, y: s.y, w: s.w, h: s.h }))
+  ];
+
+  const isFreeBox = (box) => box.w >= MIN_ROOM_PX && box.h >= MIN_ROOM_PX &&
+    box.x >= -1 && box.y >= -1 && box.x + box.w <= canvasW + 1 && box.y + box.h <= canvasH + 1 &&
+    !placedBoxes.some(p => rectsOverlap(box.x, box.y, box.w, box.h, p.x, p.y, p.w, p.h, 1));
+
+  for (const item of overlapped) {
+    const oRight = item.x + item.w;
+    const oBottom = item.y + item.h;
     const candidates = [];
-    if (clampedX - other.x >= MIN_ROOM_PX) {
-      candidates.push({ x: other.x, y: other.y, w: clampedX - other.x, h: od.h });
+
+    // 1. Shrink in-place along left, right, top, or bottom of draggedRoom
+    if (clampedX - item.x >= MIN_ROOM_PX) {
+      candidates.push({ x: item.x, y: item.y, w: clampedX - item.x, h: item.h });
     }
     if (oRight - dragRight >= MIN_ROOM_PX) {
-      candidates.push({ x: dragRight, y: other.y, w: oRight - dragRight, h: od.h });
+      candidates.push({ x: dragRight, y: item.y, w: oRight - dragRight, h: item.h });
     }
-    if (clampedY - other.y >= MIN_ROOM_PX) {
-      candidates.push({ x: other.x, y: other.y, w: od.w, h: clampedY - other.y });
+    if (clampedY - item.y >= MIN_ROOM_PX) {
+      candidates.push({ x: item.x, y: item.y, w: item.w, h: clampedY - item.y });
     }
     if (oBottom - dragBottom >= MIN_ROOM_PX) {
-      candidates.push({ x: other.x, y: dragBottom, w: od.w, h: oBottom - dragBottom });
+      candidates.push({ x: item.x, y: dragBottom, w: item.w, h: oBottom - dragBottom });
     }
 
-    if (!candidates.length) return false;
+    let valid = candidates.filter(isFreeBox);
 
-    candidates.sort((a, b) => (b.w * b.h) - (a.w * a.h));
-    adjustments.push({ room: other, rect: candidates[0] });
+    // 2. If completely covered (e.g. horizontal/vertical swap), relocate into free strip on opposite side of draggedRoom
+    if (!valid.length) {
+      const relocateCandidates = [];
+      let minLeft = 0;
+      let maxRight = canvasW;
+      let minTop = 0;
+      let maxBottom = canvasH;
+
+      placedBoxes.forEach((p) => {
+        if (item.y < p.y + p.h - 1 && item.y + item.h > p.y + 1) {
+          if (p.x + p.w <= clampedX + 1) minLeft = Math.max(minLeft, p.x + p.w);
+          if (p.x >= dragRight - 1) maxRight = Math.min(maxRight, p.x);
+        }
+        if (item.x < p.x + p.w - 1 && item.x + item.w > p.x + 1) {
+          if (p.y + p.h <= clampedY + 1) minTop = Math.max(minTop, p.y + p.h);
+          if (p.y >= dragBottom - 1) maxBottom = Math.min(maxBottom, p.y);
+        }
+      });
+
+      if (clampedX - minLeft >= MIN_ROOM_PX) {
+        relocateCandidates.push({ x: minLeft, y: item.y, w: clampedX - minLeft, h: item.h });
+      }
+      if (maxRight - dragRight >= MIN_ROOM_PX) {
+        relocateCandidates.push({ x: dragRight, y: item.y, w: maxRight - dragRight, h: item.h });
+      }
+      if (clampedY - minTop >= MIN_ROOM_PX) {
+        relocateCandidates.push({ x: item.x, y: minTop, w: item.w, h: clampedY - minTop });
+      }
+      if (maxBottom - dragBottom >= MIN_ROOM_PX) {
+        relocateCandidates.push({ x: item.x, y: dragBottom, w: item.w, h: maxBottom - dragBottom });
+      }
+      valid = relocateCandidates.filter(isFreeBox);
+    }
+
+    if (!valid.length) return false;
+
+    valid.sort((a, b) => (b.w * b.h) - (a.w * a.h));
+    const chosen = valid[0];
+    adjustments.push({ room: item.room, rect: chosen });
+    placedBoxes.push(chosen);
   }
 
   draggedRoom.x = clampedX;
@@ -13396,6 +13455,16 @@ function shrinkOverlappedRoomsForDrag(draggedRoom, targetX, targetY, dragW, drag
     target.l = parseFloat((rect.h / 50).toFixed(4));
   });
   sealCanvasGaps(canvasW, canvasH, draggedRoom.id);
+
+  for (let i = 0; i < activeCustomRoomsList.length; i += 1) {
+    const a = activeCustomRoomsList[i];
+    const da = getRoomPixelDimensions(a);
+    for (let j = i + 1; j < activeCustomRoomsList.length; j += 1) {
+      const b = activeCustomRoomsList[j];
+      const db = getRoomPixelDimensions(b);
+      if (rectsOverlap(a.x, a.y, da.w, da.h, b.x, b.y, db.w, db.h, 1)) return false;
+    }
+  }
   return true;
 }
 

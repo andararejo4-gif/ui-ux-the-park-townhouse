@@ -5941,3 +5941,14 @@
 - **Verification**:
   - `node -c app.js` exited with code 0.
   - Chrome DevTools on `nagoya B.07` (`440x408`): `sealCanvasGaps` healed the 4-room gapped layout (`beforeHealGapless: false` -> `afterHealGapless: true`, `overlapAfterHeal: null`); dragging `f1_r3` down and back up kept `roomsTileCanvasWithoutGaps(440, 408) === true` with zero overlaps.
+
+---
+
+### [2026-12-03] Progress #171: Multi-Directional Room Drag (Left, Right, Middle) Without Overlap (`app.js`)
+- **Objective**: Allow dragged rooms in the customizer studio to be placed on the left, right, or middle of other rooms (in addition to top/bottom) with zero overlap and zero blank gaps.
+- **Changes**:
+  - Added `rectsOverlap` helper and upgraded `shrinkOverlappedRoomsForDrag` in `app.js` to validate candidate rects against `placedBoxes` (preventing secondary overlaps with static or already-adjusted rooms) and fall back to relocating completely covered rooms into free strips on the opposite side of the dragged room (left, right, above, or below).
+  - Added final pairwise overlap invariant check in `shrinkOverlappedRoomsForDrag` after `sealCanvasGaps` so no drag can ever leave overlapping rooms.
+- **Verification**:
+  - `node -c app.js`: exit code `0`.
+  - Chrome DevTools `PointerEvent` drag tests on `nagoya B.07` (`440x408`) for Left (`f1_r3` `-250px`), Right (`f1_r3` `+250px`, `f1_r2` `+190px`), Middle (`f1_r3` `+125, -141`), Up (`f1_r2` `-141px`), and Down (`f1_r2` `+150px`): all returned `gapless: true`, `overlap: null`, `collision: false`.
