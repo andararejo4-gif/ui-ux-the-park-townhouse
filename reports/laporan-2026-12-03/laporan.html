@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Laporan Harian Divisi IT — 3 Desember 2026</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2f3a35;
+    font-size: 9.2pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #fff;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .ph {
+    position: absolute; top: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.1pt; font-weight: 700; letter-spacing: .5px;
+    color: #b08a3e; text-transform: uppercase;
+    border-bottom: 1.3px solid #16365c;
+    padding-bottom: 2.2mm;
+  }
+  .ph .ph-r { color: #16365c; letter-spacing: .4px; }
+  .pf {
+    position: absolute; bottom: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between;
+    font-size: 8pt; color: #6b746e;
+    border-top: 1px solid #d9d2c3;
+    padding-top: 2mm;
+  }
+  .pc {
+    position: absolute; top: 19mm; left: 15mm; right: 15mm; bottom: 17mm;
+  }
+
+  h2.sec {
+    margin: 0 0 4mm;
+    padding-left: 3mm;
+    border-left: 3.2px solid #c9a45c;
+    color: #16365c;
+    font-size: 14pt;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  h2.sec.upper { text-transform: uppercase; font-size: 14.5pt; letter-spacing: .3px; }
+  h3.sub {
+    margin: 3.6mm 0 2mm;
+    color: #16365c;
+    font-size: 10.6pt;
+    font-weight: 700;
+  }
+  p { margin: 0 0 2.8mm; }
+  .muted { color: #5c6860; }
+  .small { font-size: 8pt; }
+
+  table.data { width: 100%; border-collapse: collapse; }
+  table.data th, table.data td {
+    border: 1px solid #b9c4b2;
+    padding: 1.8mm 2.2mm;
+    text-align: left;
+    vertical-align: top;
+    font-size: 8.2pt;
+    line-height: 1.4;
+  }
+  table.data thead th {
+    background: #3c6b46;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 8.2pt;
+    font-weight: 700;
+    padding-top: 2.1mm; padding-bottom: 2.1mm;
+  }
+  table.data thead.navy th { background: #1f3864; }
+  table.data tbody tr:nth-child(even) td { background: #f7f9f3; }
+  table.data td.total { font-weight: 700; background: #eef4ea !important; }
+
+  .pill {
+    display: inline-block;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 6.9pt;
+    font-weight: 700;
+    letter-spacing: .4px;
+    padding: .6mm 1.7mm;
+    border-radius: 1.2px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .pill-selesai { color: #2f6b3e; border-color: #9cc0a1; background: #f2f8ef; }
+  .pill-tinggi  { color: #9c3b2e; border-color: #d9a79c; background: #fdf3f1; }
+  .pill-sedang  { color: #8a6a1f; border-color: #d8c290; background: #fbf5e6; }
+  .pill-rencana { color: #1f3864; border-color: #9fb0cc; background: #f4f6fb; }
+  .pill-pulih   { color: #1f5c3a; border-color: #8cc29f; background: #eaf7ef; }
+
+  .note {
+    border: 1px solid #e2cfa0;
+    background: #fbf3e0;
+    padding: 2.8mm 3.4mm;
+    font-size: 8.2pt;
+    line-height: 1.48;
+    margin-top: 3.5mm;
+  }
+  .note b { color: #7a5c1d; }
+  .note ol { margin: 1.4mm 0 0; padding-left: 4.5mm; }
+  .note li { margin-bottom: 1mm; }
+  .note .note-title { font-weight: 700; color: #6b5417; }
+
+  .cover-head { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 3mm; }
+  .cover-left { padding-top: 2mm; }
+  .cover-left img { width: 30mm; display: block; }
+  .cover-right { width: 108mm; text-align: right; }
+  .cover-conf {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.4pt; font-weight: 700; letter-spacing: 1px;
+    color: #8a6a1f;
+  }
+  .cover-title {
+    margin-top: 1.4mm;
+    font-size: 22pt; line-height: 1.1; font-weight: 700;
+    color: #16365c; letter-spacing: .3px;
+  }
+  .cover-sub {
+    margin-top: 1.5mm;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt; font-weight: 700; letter-spacing: .8px;
+    color: #1f4f7a;
+  }
+  .cover-summary { margin-top: 2.8mm; font-size: 8pt; line-height: 1.48; color: #3d4842; }
+  .cover-rule { margin-top: 5mm; height: 2.2px; background: #c9a45c; }
+  .cover-rule2 { margin-top: 1.1mm; height: 2.6px; background: #1f3864; }
+
+  .statusbox { display: flex; gap: 6mm; margin-top: 5.5mm; }
+  .statusbox .sb {
+    flex: 1; text-align: center; padding: 2.8mm 3mm;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8pt; font-weight: 700; line-height: 1.4;
+  }
+  .sb-draft { border: 1px solid #b9c6dd; background: #e9eef8; color: #2b4266; }
+  .sb-proses { border: 1px solid #b7cdb1; background: #e9f2e4; color: #31553a; }
+
+  .idtable { width: 100%; border-collapse: collapse; }
+  .idtable th {
+    background: #1f3864; color: #fff;
+    font-size: 8.6pt; font-weight: 700; text-align: left;
+    padding: 2mm 2.5mm; border: 1px solid #1f3864;
+  }
+  .idtable td {
+    border: 1px solid #c3cad6;
+    padding: 1.8mm 2.5mm;
+    font-size: 8.2pt; line-height: 1.4;
+    vertical-align: top;
+  }
+  .idtable td.k { width: 32%; background: #f0f2f5; font-weight: 700; }
+
+  table.toc { width: 100%; border-collapse: collapse; }
+  table.toc td { border: 1px solid #c3cad6; padding: 2mm 2.5mm; font-size: 8.8pt; }
+  table.toc td.n { width: 9mm; font-weight: 700; color: #1f3864; }
+  table.toc td.l { font-weight: 700; color: #22302a; }
+  table.toc td.p { width: 12mm; text-align: right; color: #5c6860; }
+  table.toc tr.lamp td { font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; font-weight: 600; color: #22302a; }
+
+  .statrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.4mm; margin: 4mm 0 3.4mm; }
+  .stat { border: 1px solid #1f3864; background: #fff; text-align: center; padding: 3.6mm 2mm 3mm; }
+  .stat .n { font-size: 17pt; font-weight: 700; color: #1f3864; line-height: 1; }
+  .stat .l { margin-top: 1.6mm; font-size: 7.5pt; color: #4a5550; line-height: 1.35; }
+
+  .task { display: flex; border: 1px solid #9fb0cc; margin-bottom: 3mm; background: #fff; }
+  .task .no {
+    flex: 0 0 17mm; background: #1f3864; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11.5pt; font-weight: 700;
+  }
+  .task .body { flex: 1; padding: 2.1mm 2.8mm; font-size: 8.1pt; line-height: 1.42; }
+  .task .body .t { font-weight: 700; color: #16365c; font-size: 9pt; }
+  .task .body .k { font-weight: 700; color: #22302a; }
+  .task .pillwrap { flex: 0 0 23mm; padding: 2.1mm 2.3mm 0 0; display: flex; justify-content: flex-end; align-items: flex-start; }
+
+  .sign { display: flex; justify-content: space-between; margin-top: 12mm; }
+  .sign .blk { width: 62mm; text-align: center; font-size: 8.8pt; color: #44504a; }
+  .sign .line { margin-top: 18mm; border-top: 1px solid #44504a; padding-top: 1.5mm; font-weight: 700; color: #22302a; }
+
+  .figrow { display: flex; gap: 6mm; margin-top: 2mm; }
+  .fig { width: 87mm; }
+  .fig img { width: 100%; max-height: 102mm; object-fit: contain; border: 1px solid #dcd4c3; display: block; background: #faf8f2; }
+  .fig .cap { margin-top: 2mm; font-size: 7.7pt; line-height: 1.4; color: #44504a; }
+  .fig .cap b { color: #22302a; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 : COVER + IDENTITAS ============ -->
+<div class="page">
+  <div class="pc" style="top:13mm;">
+    <div class="cover-head">
+      <div class="cover-left">
+        <img src="assets/logo-arm.jpg" alt="Logo PT Andara Rejo Makmur" />
+      </div>
+      <div class="cover-right">
+        <div class="cover-conf">CONFIDENTIAL INTERNAL</div>
+        <div class="cover-title">LAPORAN HARIAN</div>
+        <div class="cover-sub">DIVISI IT — THE PARK TOWNHOUSE</div>
+        <div class="cover-summary">
+          Visualisasi Denah &amp; Site Plan Pembayaran, Penataan Kartu Preview Site Plan, Penyeragaman Frame Unit Showcase Lintas Halaman, Simbolisasi Share/Referral, serta Penyempurnaan Customisasi Ruangan
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-rule"></div>
+    <div class="cover-rule2"></div>
+
+    <div class="statusbox">
+      <div class="sb sb-draft">STATUS LAPORAN<br/>DRAFT — MENUNGGU PEMERIKSAAN</div>
+      <div class="sb sb-proses">PEMBARUAN KODE<br/>SELESAI &amp; TERVERIFIKASI DEVTOOLS</div>
+    </div>
+
+    <h3 class="sub" style="margin-top:6mm;">Identitas Laporan</h3>
+    <table class="idtable">
+      <thead><tr><th colspan="2">Isian Laporan</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Perusahaan / Proyek</td><td>PT Andara Rejo Makmur • Web Aplikasi Interaktif The Park Townhouse (Sukoharjo)</td></tr>
+        <tr><td class="k">Divisi / Penyusun</td><td>IT / Taufika</td></tr>
+        <tr><td class="k">Tanggal Penyusunan</td><td>Kamis, 3 Desember 2026</td></tr>
+        <tr><td class="k">Periode Capaian</td><td>Kamis, 3 Desember 2026 (seluruh pembaruan sesi pagi, siang, dan sore)</td></tr>
+        <tr><td class="k">Nomor Laporan</td><td>IT-LH-03-DES-2026 — laporan harian, draft untuk pemeriksaan</td></tr>
+        <tr><td class="k">Referensi Format &amp; Data</td><td>Laporan Harian 2 Desember 2026 (IT-LH-02-DES-2026); <code>progress.md</code>; log commit lokal <code>8dd46f8</code> s/d <code>837ce5a</code></td></tr>
+        <tr><td class="k">Status Pengesahan</td><td><b>DRAFT</b> — menunggu review dan pengesahan</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note" style="margin-top:5mm;">
+      <div class="note-title">Ringkasan Lingkup Hari Ini (3 Desember 2026)</div>
+      Seluruh 9 paket pekerjaan hari ini telah selesai diimplementasikan dan diverifikasi melalui Chrome DevTools (viewport mobile &amp; desktop, 0 horizontal overflow) serta pengecekan sintaks <code>node -c app.js</code>. Perubahan mencakup: (1) visualisasi denah &amp; site plan di Halaman Pembayaran serta normalisasi kode unit; (2) penempatan kartu preview site plan di bawah peta dan penyembunyian otomatis saat pergantian klaster; (3) pemindahan frame <code>#secBerandaUnitShowcase</code> ke dasar Site Plan, Fasilitas, dan Detail Unit dengan margin konsisten; (4) navigasi CTA &amp; video Beranda ke Katalog Unit; (5) penyederhanaan <code>#unitShareSection</code> menjadi tombol simbol dan pemindahan klaim kode referal ke Halaman Pembayaran; (6) perbaikan tambah ruangan, drag saling menyesuaikan tanpa tumpang tindih, penyusutan properti proporsional, pemindahan tombol Menu ke header skala, serta pemulihan penuh <code>styles.css</code>.
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 1 / 8</span></div>
+</div>
+
+<!-- ============ PAGE 2 : DAFTAR ISI + FOKUS & REALISASI ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">3 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">Daftar Isi</h2>
+    <table class="toc">
+      <tr><td class="n">1.</td><td class="l">Fokus dan Realisasi Pengembangan (3 Desember 2026)</td><td class="p">2</td></tr>
+      <tr><td class="n">2.</td><td class="l">Rekapitulasi Progres dan Distribusi Commit Lokal</td><td class="p">3</td></tr>
+      <tr><td class="n">3.</td><td class="l">Detail Checklist Pengembangan — DEV-74 s/d DEV-82</td><td class="p">3–4</td></tr>
+      <tr><td class="n">4.</td><td class="l">Identifikasi Masalah, Akar Masalah, dan Pemulihan Teknis (M-01 s/d M-04)</td><td class="p">5</td></tr>
+      <tr><td class="n">5.</td><td class="l">Ringkasan Eksekutif &amp; Dampak Bisnis</td><td class="p">6</td></tr>
+      <tr><td class="n">6.</td><td class="l">Agenda Pekerjaan Besok (4 Desember 2026)</td><td class="p">6</td></tr>
+      <tr><td class="n">7.</td><td class="l">Penutup dan Pengesahan</td><td class="p">7</td></tr>
+      <tr class="lamp"><td class="n">A.</td><td class="l">Lampiran A — Pemetaan Commit Lokal &amp; Berkas Tersentuh (3 Desember 2026)</td><td class="p">7</td></tr>
+      <tr class="lamp"><td class="n">B.</td><td class="l">Lampiran B — Bukti Tampilan / Snapshot Chrome DevTools (3 Desember 2026)</td><td class="p">8</td></tr>
+    </table>
+
+    <h2 class="sec" style="margin-top:6mm;">1. Fokus dan Realisasi Pengembangan</h2>
+    <table class="data">
+      <thead class="navy">
+        <tr>
+          <th style="width:16%;">Bagian</th>
+          <th style="width:28%;">Target / Fokus</th>
+          <th style="width:42%;">Realisasi yang Dilaporkan</th>
+          <th style="width:14%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Pembayaran</b></td>
+          <td>Visualisasi Denah &amp; Site Plan + Normalisasi Kode</td>
+          <td>Penambahan kartu <b>DENAH UNIT</b> (resmi/SVG kustom) &amp; <b>POSISI KAVLING</b> dengan sorot emas pada <code>#paymentView</code>; normalisasi <code>A.01→A.1</code>, <code>B.01→B.1</code>.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Site Plan</b></td>
+          <td>Kartu Preview di Bawah Peta &amp; Reset Saat Ganti Klaster</td>
+          <td><code>.siteplan-unit-preview-card</code> dipindah ke bawah peta (mobile &amp; desktop), <code>aspect-ratio</code> overlay disinkronkan, kartu otomatis tertutup saat ganti klaster.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Tata Letak</b></td>
+          <td>Frame Unit Showcase di Dasar 3 Halaman + Margin Konsisten</td>
+          <td><code>unitShowcaseRelocator</code> memindahkan <code>#secBerandaUnitShowcase</code> ke dasar Site Plan, Fasilitas, &amp; Detail Unit dengan margin presisi (<code>16.72px</code> / <code>18px</code>).</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Beranda</b></td>
+          <td>Navigasi Video &amp; CTA Hero ke Katalog Unit</td>
+          <td>Klik pada <code>#landingVideoCard</code> (<code>#videoDisplayImg</code>) dan tombol <code>.hero-cta-action</code> langsung mengarahkan ke tab <code>#panelUnit</code>.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Detail Unit &amp; Referral</b></td>
+          <td>Share Simbol Saja &amp; Pindah Klaim Referal ke Pembayaran</td>
+          <td><code>#unitShareSection</code> disederhanakan menjadi 5 tombol simbol (44×44px); blok klaim kode referal dipindah ke <code>#paymentView</code> (<code>#paymentClaimReferralCard</code>).</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Customisasi Ruang</b></td>
+          <td>Fix Tambah Ruangan, Drag Adaptif, Properti Menyusut, Toolbar Header</td>
+          <td>Unified <code>placeCustomRoomOnFloor()</code>, <code>shrinkOverlappedRoomsForDrag()</code>, penyusutan properti proporsional via <code>baseW/baseH</code>, dan pemindahan <code>.studio-toolbar</code> ke <code>.lot-scale-header-bar</code>.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Stylesheet</b></td>
+          <td>Pemulihan Penuh <code>styles.css</code></td>
+          <td>Pemulihan 6.723 baris <code>styles.css</code> yang terpotong pada <code>124c832</code> kembali utuh (30.662 baris) sambil mempertahankan aturan toolbar header.</td>
+          <td><span class="pill pill-pulih">DIPULIHKAN</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 2 / 8</span></div>
+</div>
+
+<!-- ============ PAGE 3 : REKAP + DEV-74..77 ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">3 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">2. Rekapitulasi Progres — Capaian 3 Desember 2026</h2>
+    <div class="statrow">
+      <div class="stat"><div class="n">9</div><div class="l">Total Item Pekerjaan<br/>(DEV-74 s/d DEV-82)</div></div>
+      <div class="stat"><div class="n">9</div><div class="l">Selesai &amp; Terverifikasi<br/>(DevTools + Node Check)</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">Masalah Teknis<br/>Teridentifikasi &amp; Tuntas</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">Commit Lokal Tercatat<br/>(<code>8dd46f8</code> – <code>837ce5a</code>)</div></div>
+    </div>
+
+    <h2 class="sec" style="margin-top:4mm;">3. Detail Checklist Pengembangan — DEV-74 s/d DEV-82</h2>
+
+    <div class="task">
+      <div class="no">DEV-74</div>
+      <div class="body">
+        <div class="t">Visualisasi Denah Unit &amp; Posisi Kavling di Halaman Pembayaran (#246)</div>
+        <div><span class="k">Realisasi:</span> Menambahkan <code>renderPaymentVisuals(order)</code> pada <code>showPaymentPage()</code> untuk merender denah resmi atau SVG kustom tersimpan (<code>theParkDenahkuCustomLayout</code>) beserta site plan dengan kotak sorot emas. Menormalkan pencocokan ID lot (<code>A.01→A.1</code>, <code>B.01→B.1</code>).</div>
+        <div><span class="k">Verifikasi:</span> CDP 360/375/390/414/1024px <code>overflow: false</code>; uji SVG 7 rect &amp; normalisasi Osaka/Tokyo/Nagoya lolos.</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">DEV-75</div>
+      <div class="body">
+        <div class="t">Penataan Kartu Preview Site Plan di Bawah Peta &amp; Reset Klaster (#247–#248)</div>
+        <div><span class="k">Realisasi:</span> Memindahkan <code>.siteplan-unit-preview-card</code> ke bawah gambar peta baik di mobile maupun desktop agar tidak menutupi site plan; mengikat <code>aspect-ratio</code> ke <code>#pageSpLotsOverlay</code> agar marker tetap presisi; memanggil <code>hideSiteplanUnitPreview()</code> pada <code>switchBerandaLotCluster()</code> saat klaster diganti.</div>
+        <div><span class="k">Verifikasi:</span> Marker rasio 28% tetap tepat pada Site Plan &amp; Room 4 (390/1024px).</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">DEV-76</div>
+      <div class="body">
+        <div class="t">Pemindahan Frame #secBerandaUnitShowcase &amp; Penyelarasan Margin (#163–#164)</div>
+        <div><span class="k">Realisasi:</span> Menambahkan <code>unitShowcaseRelocator</code> untuk memindahkan node tunggal <code>#secBerandaUnitShowcase</code> ke anak terakhir <code>#panelSitePlan</code>, <code>#panelFasilitas</code>, dan <code>#unitDetailView</code> (menjaga ID carousel tetap unik) dengan margin horizontal konsisten (<code>16.72px</code> di Site Plan/Fasilitas, <code>18px</code> di Detail Unit) serta jarak aman bottom bar/sticky bar.</div>
+        <div><span class="k">Verifikasi:</span> DevTools memastikan posisi <code>lastChild</code>, 3 slide carousel aktif, <code>overflow: false</code>.</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">DEV-77</div>
+      <div class="body">
+        <div class="t">Navigasi Video Showcase &amp; CTA Hero Beranda ke Katalog Unit (#165)</div>
+        <div><span class="k">Realisasi:</span> Menghubungkan klik &amp; keyboard (<code>Enter</code>/<code>Space</code>) pada <code>#landingVideoCard</code> (<code>#videoDisplayImg</code>) dan tombol <code>.hero-cta-action</code> ke <code>switchLandingTab('Unit')</code>.</div>
+        <div><span class="k">Verifikasi:</span> Uji klik DevTools kedua elemen mengaktifkan <code>#panelUnit</code> (<code>display: flex</code>).</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 3 / 8</span></div>
+</div>
+
+<!-- ============ PAGE 4 : DEV-78..82 ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">3 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">3. Detail Checklist Pengembangan (Lanjutan)</h2>
+
+    <div class="task">
+      <div class="no">DEV-78</div>
+      <div class="body">
+        <div class="t">Simbolisasi Share &amp; Pemindahan Klaim Referal ke Halaman Pembayaran (#166)</div>
+        <div><span class="k">Realisasi:</span> Mengubah <code>#unitShareSection</code> pada Detail Unit menjadi baris 5 tombol ikon (44×44px, tanpa teks input/status); memindahkan blok klaim referal (<code>#paymentClaimReferralCard</code>) ke <code>#paymentView</code> dengan <code>resolveReferralUnitContext()</code> &amp; <code>refreshPaymentReferralSection()</code>.</div>
+        <div><span class="k">Verifikasi:</span> <code>btnCount: 5</code>, <code>textLen: 0</code>, <code>minTapH: 44px</code>; klaim referal sukses di <code>#paymentView</code>.</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">DEV-79</div>
+      <div class="body">
+        <div class="t">Perbaikan Tambah Ruangan Customisasi Ruang Tanpa Error &amp; Overflow (#166)</div>
+        <div><span class="k">Realisasi:</span> Menyatukan <code>addNewRoomToCanvas()</code> &amp; <code>addRoomFromPalette()</code> ke helper <code>placeCustomRoomOnFloor()</code>; mengadopsi dimensi hasil repack <code>placedRoom.w/l</code> agar tidak meluber keluar kanvas; memperbaiki <code>resolveStudioContainerId()</code> agar menerima string ID selain elemen DOM.</div>
+        <div><span class="k">Verifikasi:</span> Tambah ruangan dari palet dan form bebas sukses (4→5→6 ruang), <code>fitsInside: true</code>, <code>outOfBounds: []</code>.</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">DEV-80</div>
+      <div class="body">
+        <div class="t">Drag Ruangan Saling Menyesuaikan &amp; Penyusutan Properti Proporsional (#167)</div>
+        <div><span class="k">Realisasi:</span> Menambahkan <code>shrinkOverlappedRoomsForDrag()</code> saat <code>slideRoomWalls()</code> tidak dapat menggeser tanpa celah, sehingga ruangan yang tertimpa otomatis menyesuaikan lebar/panjang (min 24×24px) tanpa overlap; memperbarui <code>clampPropertiesToRooms()</code> dengan <code>baseW/baseH</code> agar properti ikut menyusut proporsional di dalam ruangan.</div>
+        <div><span class="k">Verifikasi:</span> Uji <code>PointerEvent</code> drag: ruang tetangga menyusut <code>3.8m→1.5m</code> (<code>overlaps: false</code>), properti menyusut <code>160×120→71×53</code> (<code>propInside: true</code>).</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">DEV-81</div>
+      <div class="body">
+        <div class="t">Pemindahan Tombol Menu Studio (.studio-toolbar) ke Header Skala (#167)</div>
+        <div><span class="k">Realisasi:</span> Memindahkan <code>.studio-toolbar</code> dari dalam <code>.custom-land-canvas</code> ke <code>.lot-scale-header-bar .lsh-right</code> sehingga tidak lagi mengambang menutupi area ruangan.</div>
+        <div><span class="k">Verifikasi:</span> DevTools mengonfirmasi <code>toolbarInHeader: true</code>, <code>toolbarInCanvas: false</code>, <code>position: static</code>.</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">DEV-82</div>
+      <div class="body">
+        <div class="t">Pemulihan Penuh Stylesheet styles.css (#168)</div>
+        <div><span class="k">Realisasi:</span> Mengembalikan 6.723 baris <code>styles.css</code> yang terpotong pada commit <code>124c832</code> dari baseline <code>309f170</code> (30.637 baris) dan menerapkan ulang 25 baris style <code>.lot-scale-header-bar</code> (total 30.662 baris).</div>
+        <div><span class="k">Verifikasi:</span> Semua 7 tampilan utama (Beranda, Surat Cinta, Site Plan, Fasilitas, Unit, Detail Unit, Mitra) tampil normal dengan <code>overflow: false</code>.</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-pulih">DIPULIHKAN</span></div>
+    </div>
+
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 4 / 8</span></div>
+</div>
+
+<!-- ============ PAGE 5 : IDENTIFIKASI MASALAH ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">3 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">4. Identifikasi Masalah dan Kendala Teknis</h2>
+    <p>Berikut empat kendala teknis yang ditemukan selama pengembangan pada 3 Desember 2026 beserta akar masalah dan status penanganannya:</p>
+
+    <table class="data">
+      <thead class="navy">
+        <tr>
+          <th style="width:9%;">Kode</th>
+          <th style="width:24%;">Masalah Teridentifikasi</th>
+          <th style="width:34%;">Akar Masalah Teknis</th>
+          <th style="width:21%;">Solusi / Mitigasi</th>
+          <th style="width:12%;">Dampak / Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>M-01</b></td>
+          <td>Penambahan ruangan gagal/meluber &amp; drag ruangan macet/overlap</td>
+          <td><code>addNewRoomToCanvas</code> tidak memiliki fallback repack saat lantai penuh; <code>addRoomFromPalette</code> mengabaikan ukuran <code>placedRoom.w/l</code>; <code>resolveStudioContainerId</code> gagal menerima string ID; <code>slideRoomWalls</code> mengunci drag di tepi dinding dan merevert bila muncul celah.</td>
+          <td>Disatukan ke <code>placeCustomRoomOnFloor()</code>, <code>shrinkOverlappedRoomsForDrag()</code>, dan penyusutan properti proporsional <code>baseW/baseH</code>.</td>
+          <td><span class="pill pill-tinggi">TINGGI</span><br/><span class="small muted">Tuntas</span></td>
+        </tr>
+        <tr>
+          <td><b>M-02</b></td>
+          <td>Tampilan CSS seluruh halaman rusak setelah commit <code>124c832</code></td>
+          <td>Operasi penulisan <code>styles.css</code> saat file terbuka menyebabkan 6.723 baris bagian bawah hilang (30.637 → 23.914 baris).</td>
+          <td><code>styles.css</code> dipulihkan penuh dari commit <code>309f170</code> dan hanya 25 baris style toolbar yang ditambahkan ulang (<code>837ce5a</code>).</td>
+          <td><span class="pill pill-tinggi">TINGGI</span><br/><span class="small muted">Dipulihkan</span></td>
+        </tr>
+        <tr>
+          <td><b>M-03</b></td>
+          <td>Kartu preview site plan menutupi peta &amp; sisa kartu muncul saat ganti klaster</td>
+          <td>Pada desktop kartu masih melayang absolut di atas peta, overlay <code>.siteplan-lots-overlay</code> ikut memanjang bila kartu masuk kontainer peta, dan <code>switchBerandaLotCluster()</code> belum menyembunyikan preview sebelumnya.</td>
+          <td>Kartu diposisikan di bawah peta pada semua lebar layar, rasio overlay dikunci ke <code>#pageSiteplanMapContainer</code>, dan <code>hideSiteplanUnitPreview()</code> dipanggil saat pindah klaster.</td>
+          <td><span class="pill pill-sedang">SEDANG</span><br/><span class="small muted">Tuntas</span></td>
+        </tr>
+        <tr>
+          <td><b>M-04</b></td>
+          <td>Ketidaksinkronan kode unit kalkulator vs Site Plan &amp; sisa berkas sementara di repo</td>
+          <td>Kode unit kalkulator memakai <code>A.01/B.01</code> sementara Osaka/Tokyo memakai <code>A.1/B.1</code>; di working tree masih terdapat berkas sementara (<code>check_classes*.js</code>, <code>css_check.js</code>, <code>.qoder/</code>) serta aset belum ter-commit.</td>
+          <td>Normalisasi ID lot diterapkan di Halaman Pembayaran; pembersihan working tree &amp; sinkronisasi git dijadwalkan pada agenda besok.</td>
+          <td><span class="pill pill-sedang">SEDANG</span><br/><span class="small muted">Agenda Besok</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note" style="margin-top:5mm;">
+      <div class="note-title">Catatan Penting Tata Kelola Perubahan Kode</div>
+      <ol>
+        <li><b>Proteksi Stylesheet Besar:</b> Penyuntingan berkas besar seperti <code>styles.css</code> (&gt;30.000 baris) dan <code>app.js</code> (&gt;15.000 baris) wajib selalu diperiksa dengan <code>git diff --stat</code> sebelum commit guna mencegah terpotongnya baris akibat sinkronisasi editor.</li>
+        <li><b>Uji Visual &amp; Interaksi Nyata:</b> Seluruh fitur drag, tambah ruangan, dan tata letak lintas halaman telah diuji via <i>synthetic pointer events</i> dan inspeksi DOM di Chrome DevTools, dan siap diuji ulang secara manual oleh pengguna pada perangkat sentuh nyata.</li>
+        <li><b>Kondisi Branch Lokal:</b> Seluruh perbaikan hari ini tersimpan pada 6 commit lokal (terakhir <code>837ce5a</code>), sementara remote repository belum di-push sambil menunggu pembersihan aset dan berkas sementara pada working tree.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 5 / 8</span></div>
+</div>
+
+<!-- ============ PAGE 6 : RINGKASAN + AGENDA BESOK ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">3 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">5. Ringkasan Eksekutif &amp; Dampak Bisnis</h2>
+    <p>Pekerjaan pada 3 Desember 2026 berfokus pada <b>kelengkapan alur pembelian (end-to-end)</b>, <b>stabilitas editor customisasi tata ruang</b>, serta <b>konsistensi visual antar halaman</b>. Pembeli kini dapat melihat langsung denah (resmi maupun kustom) dan posisi kavling pada Halaman Pembayaran sebelum mengonfirmasi booking fee, memasukkan kode referal langsung pada tahap pembayaran, serta menavigasi dari video/CTA Beranda maupun kartu Showcase Unit yang hadir konsisten di bagian bawah Site Plan, Fasilitas, dan Detail Unit.</p>
+
+    <table class="data" style="margin-top:2.5mm;">
+      <thead class="navy">
+        <tr><th style="width:24%;">Aspek</th><th style="width:36%;">Sebelum Pembaruan (2 Des)</th><th style="width:40%;">Setelah Pembaruan (3 Des)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Halaman Pembayaran</b></td>
+          <td>Hanya ringkasan teks unit, tanpa visual denah/kavling dan tanpa input klaim referal.</td>
+          <td>Menampilkan visual Denah Unit, Posisi Kavling tersorot di Site Plan, dan blok Klaim Kode Referal terhubung ke order aktif.</td>
+        </tr>
+        <tr>
+          <td><b>Site Plan Interaktif</b></td>
+          <td>Kartu preview menutupi area peta di desktop dan tetap muncul saat pindah klaster.</td>
+          <td>Kartu preview rapi di bawah peta pada mobile &amp; desktop serta otomatis hilang saat klaster diganti.</td>
+        </tr>
+        <tr>
+          <td><b>Customisasi Ruang</b></td>
+          <td>Tambah ruangan sering gagal/meluber, tombol Menu menutup ruangan, drag macet saat bertabrakan.</td>
+          <td>Tambah ruangan adaptif tanpa overflow, drag ruangan saling menyesuaikan ukuran, properti menyusut proporsional, Menu rapi di header.</td>
+        </tr>
+        <tr>
+          <td><b>Detail Unit &amp; Beranda</b></td>
+          <td>Blok share/referral penuh teks; klik video Beranda statis; showcase unit hanya di Beranda.</td>
+          <td>Share Detail Unit ringkas 5 simbol; video &amp; CTA Beranda menuju Katalog Unit; Showcase Unit tampil seragam di dasar 3 halaman.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec" style="margin-top:6mm;">6. Agenda Pekerjaan Besok (Kamis, 4 Desember 2026)</h2>
+    <table class="data">
+      <thead>
+        <tr><th style="width:16%;">Area</th><th style="width:36%;">Target Pekerjaan</th><th style="width:36%;">Output / Kriteria Penerimaan</th><th style="width:12%;">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Git &amp; Repo</b></td>
+          <td>Pembersihan working tree (<code>check_classes*.js</code>, <code>css_check.js</code>, berkas sementara) &amp; konsolidasi aset resmi.</td>
+          <td>Working tree bersih; seluruh aset terverifikasi dan siap sinkronisasi ke remote branch.</td>
+          <td><span class="pill pill-rencana">RENCANA</span></td>
+        </tr>
+        <tr>
+          <td><b>QA Customizer</b></td>
+          <td>Uji sentuh (touch drag) di perangkat mobile nyata untuk 4 skenario: tambah ruang, drag horizontal/vertikal, &amp; penyusutan properti.</td>
+          <td>Tidak ada tumpang tindih, ukuran ruangan minimum terjaga, dan properti tetap di dalam batas ruangan.</td>
+          <td><span class="pill pill-rencana">RENCANA</span></td>
+        </tr>
+        <tr>
+          <td><b>QA End-to-End</b></td>
+          <td>Uji alur lengkap: Beranda CTA → Katalog Unit → Detail Unit (simbol share) → Customisasi → Pembayaran (visual + klaim referal).</td>
+          <td>Semua data unit, denah kustom, dan kode referal terklaim terbawa hingga ringkasan WhatsApp booking.</td>
+          <td><span class="pill pill-rencana">RENCANA</span></td>
+        </tr>
+        <tr>
+          <td><b>Dokumen &amp; Integrasi</b></td>
+          <td>Sinkronisasi catatan <code>progress.md</code> dan persiapan integrasi backend Midtrans / API untuk fase produksi.</td>
+          <td><code>progress.md</code> utuh tanpa truncation; daftar kebutuhan endpoint Midtrans siap ditindaklanjuti.</td>
+          <td><span class="pill pill-rencana">RENCANA</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 6 / 8</span></div>
+</div>
+
+<!-- ============ PAGE 7 : PENUTUP + LAMPIRAN A ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">3 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">7. Penutup dan Pengesahan</h2>
+    <p>Demikian Laporan Harian Divisi IT untuk periode <b>Kamis, 3 Desember 2026</b> kami susun agar jajaran Direksi dan tim terkait memperoleh gambaran lengkap mengenai progres implementasi, kendala teknis beserta pemulihannya, serta rencana tindak lanjut untuk hari kerja berikutnya.</p>
+
+    <div class="sign">
+      <div class="blk">Disusun oleh,<div class="line">Taufika — Divisi IT</div></div>
+      <div class="blk">Diperiksa / Disahkan oleh,<div class="line">Pimpinan / Direksi</div></div>
+    </div>
+
+    <h2 class="sec" style="margin-top:9mm;">Lampiran A — Pemetaan Commit Lokal (3 Desember 2026)</h2>
+    <table class="data dense">
+      <thead class="navy">
+        <tr><th style="width:14%;">Commit</th><th style="width:46%;">Ringkasan Perubahan</th><th style="width:40%;">Berkas Tersentuh</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>8dd46f8</code></td><td>Memindahkan frame <code>#secBerandaUnitShowcase</code> ke paling bawah Site Plan, Fasilitas, &amp; Detail Unit.</td><td><code>app.js</code>, <code>progress.md</code></td></tr>
+        <tr><td><code>539c0e0</code></td><td>Menyamakan margin horizontal &amp; bawah <code>#secBerandaUnitShowcase</code> di ketiga halaman.</td><td><code>styles.css</code>, <code>progress.md</code></td></tr>
+        <tr><td><code>ab57022</code></td><td>Menghubungkan video showcase &amp; tombol CTA Beranda menuju Katalog Unit.</td><td><code>index.html</code>, <code>progress.md</code></td></tr>
+        <tr><td><code>309f170</code></td><td>Share Detail Unit simbol saja, klaim referal di Pembayaran, &amp; fix tambah ruangan customizer.</td><td><code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, <code>progress.md</code></td></tr>
+        <tr><td><code>124c832</code></td><td>Drag ruangan saling menyesuaikan, properti menyusut proporsional, &amp; tombol Menu di header skala.</td><td><code>app.js</code>, <code>styles.css</code>, <code>progress.md</code></td></tr>
+        <tr><td><code>837ce5a</code></td><td>Memulihkan penuh 6.723 baris <code>styles.css</code> yang terpotong sambil menjaga style toolbar header.</td><td><code>styles.css</code>, <code>progress.md</code></td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:2.5mm;">Catatan: Pekerjaan awal hari (DEV-74 &amp; DEV-75: visualisasi Halaman Pembayaran dan penataan kartu preview Site Plan) sudah terintegrasi ke basis kode sebelum rangkaian commit sore hari di atas.</p>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 7 / 8</span></div>
+</div>
+
+<!-- ============ PAGE 8 : LAMPIRAN B SNAPSHOTS ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">3 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">Lampiran B — Bukti Snapshot Chrome DevTools (3 Desember 2026)</h2>
+
+    <div class="figrow">
+      <div class="fig">
+        <img src="assets/01-beranda-cta.png" alt="Beranda video showcase dan CTA ke Katalog Unit" />
+        <div class="cap"><b>Gambar B.1 — Beranda Video &amp; CTA ke Katalog Unit:</b> Klik pada <code>#landingVideoCard</code> atau tombol CTA mengarahkan langsung ke <code>#panelUnit</code>.</div>
+      </div>
+      <div class="fig">
+        <img src="assets/02-siteplan-preview-below.png" alt="Site Plan kartu preview di bawah peta" />
+        <div class="cap"><b>Gambar B.2 — Site Plan &amp; Kartu Preview di Bawah Peta:</b> Kartu preview kavling B.04 tampil rapi di bawah peta tanpa menutupi marker kavling.</div>
+      </div>
+    </div>
+
+    <div class="figrow" style="margin-top:3.5mm;">
+      <div class="fig">
+        <img src="assets/03-unit-detail-share-symbols.png" alt="Detail Unit dengan 5 tombol simbol share" />
+        <div class="cap"><b>Gambar B.3 — Detail Unit Share Simbol Saja:</b> <code>#unitShareSection</code> tampil ringkas dengan 5 tombol ikon (44×44px) tanpa form teks.</div>
+      </div>
+      <div class="fig">
+        <img src="assets/04-customizer-header-toolbar.png" alt="Customisasi ruang dengan Menu di header skala" />
+        <div class="cap"><b>Gambar B.4 — Customizer &amp; Menu di Header Skala:</b> Tombol Menu berada di <code>.lot-scale-header-bar</code>; drag &amp; tambah ruang bebas dari overlap.</div>
+      </div>
+    </div>
+
+    <div class="figrow" style="margin-top:3.5mm; justify-content:center;">
+      <div class="fig" style="width:95mm;">
+        <img src="assets/05-payment-referral-claim.png" alt="Halaman Pembayaran dengan Klaim Kode Referal" style="max-height:56mm;" />
+        <div class="cap"><b>Gambar B.5 — Halaman Pembayaran &amp; Klaim Referal:</b> Blok <code>#paymentClaimReferralCard</code> terpasang rapi di <code>#paymentView</code> bersama visual denah &amp; site plan.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 8 / 8</span></div>
+</div>
+
+</body>
+</html>
