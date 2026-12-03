@@ -243,7 +243,7 @@
       Seluruh 9 paket pekerjaan hari ini telah selesai diimplementasikan dan diverifikasi melalui Chrome DevTools (viewport mobile &amp; desktop, 0 horizontal overflow) serta pengecekan sintaks <code>node -c app.js</code>. Perubahan mencakup: (1) visualisasi denah &amp; site plan di Halaman Pembayaran serta normalisasi kode unit; (2) penempatan kartu preview site plan di bawah peta dan penyembunyian otomatis saat pergantian klaster; (3) pemindahan frame <code>#secBerandaUnitShowcase</code> ke dasar Site Plan, Fasilitas, dan Detail Unit dengan margin konsisten; (4) navigasi CTA &amp; video Beranda ke Katalog Unit; (5) penyederhanaan <code>#unitShareSection</code> menjadi tombol simbol dan pemindahan klaim kode referal ke Halaman Pembayaran; (6) perbaikan tambah ruangan, drag saling menyesuaikan tanpa tumpang tindih, penyusutan properti proporsional, pemindahan tombol Menu ke header skala, serta pemulihan penuh <code>styles.css</code>.
     </div>
   </div>
-  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 1 / 8</span></div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 1 / 9</span></div>
 </div>
 
 <!-- ============ PAGE 2 : DAFTAR ISI + FOKUS & REALISASI ============ -->
@@ -260,7 +260,7 @@
       <tr><td class="n">6.</td><td class="l">Agenda Pekerjaan Besok (4 Desember 2026)</td><td class="p">6</td></tr>
       <tr><td class="n">7.</td><td class="l">Penutup dan Pengesahan</td><td class="p">7</td></tr>
       <tr class="lamp"><td class="n">A.</td><td class="l">Lampiran A — Pemetaan Commit Lokal &amp; Berkas Tersentuh (3 Desember 2026)</td><td class="p">7</td></tr>
-      <tr class="lamp"><td class="n">B.</td><td class="l">Lampiran B — Bukti Tampilan / Snapshot Chrome DevTools (3 Desember 2026)</td><td class="p">8</td></tr>
+      <tr class="lamp"><td class="n">B.</td><td class="l">Lampiran B — Bukti Tampilan / Snapshot Chrome DevTools (3 Desember 2026)</td><td class="p">8–9</td></tr>
     </table>
 
     <h2 class="sec" style="margin-top:6mm;">1. Fokus dan Realisasi Pengembangan</h2>
@@ -319,7 +319,7 @@
       </tbody>
     </table>
   </div>
-  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 2 / 8</span></div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 2 / 9</span></div>
 </div>
 
 <!-- ============ PAGE 3 : REKAP + DEV-74..77 ============ -->
@@ -339,9 +339,9 @@
     <div class="task">
       <div class="no">DEV-74</div>
       <div class="body">
-        <div class="t">Visualisasi Denah Unit &amp; Posisi Kavling di Halaman Pembayaran (#246)</div>
-        <div><span class="k">Realisasi:</span> Menambahkan <code>renderPaymentVisuals(order)</code> pada <code>showPaymentPage()</code> untuk merender denah resmi atau SVG kustom tersimpan (<code>theParkDenahkuCustomLayout</code>) beserta site plan dengan kotak sorot emas. Menormalkan pencocokan ID lot (<code>A.01→A.1</code>, <code>B.01→B.1</code>).</div>
-        <div><span class="k">Verifikasi:</span> CDP 360/375/390/414/1024px <code>overflow: false</code>; uji SVG 7 rect &amp; normalisasi Osaka/Tokyo/Nagoya lolos.</div>
+        <div class="t">Visualisasi Denah Unit &amp; Posisi Kavling di Halaman Pembayaran (#246 · Qoder CLI)</div>
+        <div><span class="k">Realisasi:</span> Menambahkan kartu <b>DENAH UNIT</b> (resmi Tipe 60/75/80/95/110 atau SVG kustom <code>theParkDenahkuCustomLayout</code> dengan label ruangan &amp; pill <code>KUSTOM</code>) dan <b>POSISI KAVLING</b> dengan kotak sorot emas di <code>#paymentView</code> lewat <code>renderPaymentVisuals(order)</code>. Menormalkan kode unit (<code>A.01→A.1</code>, <code>B.01→B.1</code>, <code>A.07b</code>) agar sinkron dengan <code>SITEPLAN_DATA</code>.</div>
+        <div><span class="k">Verifikasi:</span> CDP 360/375/390/414/1024px <code>pageOverflow: false</code>; uji kustom SVG 7 rect &amp; Tokyo B.3; Delivery Gate (UI) <b>PASS</b>.</div>
       </div>
       <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
     </div>
@@ -349,9 +349,9 @@
     <div class="task">
       <div class="no">DEV-75</div>
       <div class="body">
-        <div class="t">Penataan Kartu Preview Site Plan di Bawah Peta &amp; Reset Klaster (#247–#248)</div>
-        <div><span class="k">Realisasi:</span> Memindahkan <code>.siteplan-unit-preview-card</code> ke bawah gambar peta baik di mobile maupun desktop agar tidak menutupi site plan; mengikat <code>aspect-ratio</code> ke <code>#pageSpLotsOverlay</code> agar marker tetap presisi; memanggil <code>hideSiteplanUnitPreview()</code> pada <code>switchBerandaLotCluster()</code> saat klaster diganti.</div>
-        <div><span class="k">Verifikasi:</span> Marker rasio 28% tetap tepat pada Site Plan &amp; Room 4 (390/1024px).</div>
+        <div class="t">Kartu Preview Site Plan di Bawah Peta, Reset Klaster &amp; Proteksi Ruang 4 (#247–#248 · Qoder CLI)</div>
+        <div><span class="k">Realisasi:</span> Memperkecil dan memindahkan <code>.siteplan-unit-preview-card</code> ke bawah gambar peta baik di mobile (<code>&lt;= 640px</code>) maupun desktop agar tidak menutupi site plan; mengikat <code>aspect-ratio</code> hanya ke <code>#pageSiteplanMapContainer #pageSpLotsOverlay</code> agar <code>#siteplanLotsOverlay</code> Ruang 4 tetap utuh; memanggil <code>hideSiteplanUnitPreview()</code> di <code>switchBerandaLotCluster()</code> saat klaster diganti.</div>
+        <div><span class="k">Verifikasi:</span> CDP 360/375/390/414/1024px &amp; Ruang 4 (390/1024px): rasio marker 28%, nol overlap, Delivery Gate (UI) <b>PASS</b>.</div>
       </div>
       <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
     </div>
@@ -377,7 +377,7 @@
     </div>
 
   </div>
-  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 3 / 8</span></div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 3 / 9</span></div>
 </div>
 
 <!-- ============ PAGE 4 : DEV-78..82 ============ -->
@@ -437,7 +437,7 @@
     </div>
 
   </div>
-  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 4 / 8</span></div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 4 / 9</span></div>
 </div>
 
 <!-- ============ PAGE 5 : IDENTIFIKASI MASALAH ============ -->
@@ -498,7 +498,7 @@
       </ol>
     </div>
   </div>
-  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 5 / 8</span></div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 5 / 9</span></div>
 </div>
 
 <!-- ============ PAGE 6 : RINGKASAN + AGENDA BESOK ============ -->
@@ -569,7 +569,7 @@
       </tbody>
     </table>
   </div>
-  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 6 / 8</span></div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 6 / 9</span></div>
 </div>
 
 <!-- ============ PAGE 7 : PENUTUP + LAMPIRAN A ============ -->
@@ -600,10 +600,10 @@
     </table>
     <p class="small muted" style="margin-top:2.5mm;">Catatan: Pekerjaan awal hari (DEV-74 &amp; DEV-75: visualisasi Halaman Pembayaran dan penataan kartu preview Site Plan) sudah terintegrasi ke basis kode sebelum rangkaian commit sore hari di atas.</p>
   </div>
-  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 7 / 8</span></div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 7 / 9</span></div>
 </div>
 
-<!-- ============ PAGE 8 : LAMPIRAN B SNAPSHOTS ============ -->
+<!-- ============ PAGE 8 : LAMPIRAN B SNAPSHOTS (1/2) ============ -->
 <div class="page">
   <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">3 DESEMBER 2026</span></div>
   <div class="pc">
@@ -611,34 +611,47 @@
 
     <div class="figrow">
       <div class="fig">
-        <img src="assets/01-beranda-cta.png" alt="Beranda video showcase dan CTA ke Katalog Unit" />
+        <img src="assets/01-beranda-cta.png" alt="Beranda video showcase dan CTA ke Katalog Unit" style="max-height: 92mm;" />
         <div class="cap"><b>Gambar B.1 — Beranda Video &amp; CTA ke Katalog Unit:</b> Klik pada <code>#landingVideoCard</code> atau tombol CTA mengarahkan langsung ke <code>#panelUnit</code>.</div>
       </div>
       <div class="fig">
-        <img src="assets/02-siteplan-preview-below.png" alt="Site Plan kartu preview di bawah peta" />
-        <div class="cap"><b>Gambar B.2 — Site Plan &amp; Kartu Preview di Bawah Peta:</b> Kartu preview kavling B.04 tampil rapi di bawah peta tanpa menutupi marker kavling.</div>
+        <img src="assets/02-siteplan-preview-below.png" alt="Site Plan kartu preview di bawah peta" style="max-height: 92mm;" />
+        <div class="cap"><b>Gambar B.2 — Site Plan &amp; Kartu Preview di Bawah Peta:</b> Kartu preview kavling B.04 tampil rapi di bawah peta tanpa menutupi marker kavling, dan otomatis hilang saat ganti klaster.</div>
       </div>
     </div>
 
-    <div class="figrow" style="margin-top:3.5mm;">
+    <div class="figrow" style="margin-top:4mm;">
       <div class="fig">
-        <img src="assets/03-unit-detail-share-symbols.png" alt="Detail Unit dengan 5 tombol simbol share" />
+        <img src="assets/03-unit-detail-share-symbols.png" alt="Detail Unit dengan 5 tombol simbol share" style="max-height: 92mm;" />
         <div class="cap"><b>Gambar B.3 — Detail Unit Share Simbol Saja:</b> <code>#unitShareSection</code> tampil ringkas dengan 5 tombol ikon (44×44px) tanpa form teks.</div>
       </div>
       <div class="fig">
-        <img src="assets/04-customizer-header-toolbar.png" alt="Customisasi ruang dengan Menu di header skala" />
-        <div class="cap"><b>Gambar B.4 — Customizer &amp; Menu di Header Skala:</b> Tombol Menu berada di <code>.lot-scale-header-bar</code>; drag &amp; tambah ruang bebas dari overlap.</div>
-      </div>
-    </div>
-
-    <div class="figrow" style="margin-top:3.5mm; justify-content:center;">
-      <div class="fig" style="width:95mm;">
-        <img src="assets/05-payment-referral-claim.png" alt="Halaman Pembayaran dengan Klaim Kode Referal" style="max-height:56mm;" />
-        <div class="cap"><b>Gambar B.5 — Halaman Pembayaran &amp; Klaim Referal:</b> Blok <code>#paymentClaimReferralCard</code> terpasang rapi di <code>#paymentView</code> bersama visual denah &amp; site plan.</div>
+        <img src="assets/04-customizer-header-toolbar.png" alt="Customisasi ruang dengan Menu di header skala" style="max-height: 92mm;" />
+        <div class="cap"><b>Gambar B.4 — Customizer &amp; Menu di Header Skala:</b> Tombol Menu berada di <code>.lot-scale-header-bar</code>; tambah ruang &amp; drag saling menyesuaikan tanpa overlap.</div>
       </div>
     </div>
   </div>
-  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 8 / 8</span></div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 8 / 9</span></div>
+</div>
+
+<!-- ============ PAGE 9 : LAMPIRAN B SNAPSHOTS (2/2) ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">3 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">Lampiran B — Bukti Snapshot (Lanjutan)</h2>
+
+    <div class="figrow">
+      <div class="fig">
+        <img src="assets/06-payment-denah-siteplan.png" alt="Halaman Pembayaran dengan Denah Unit dan Posisi Kavling" style="max-height: 112mm;" />
+        <div class="cap"><b>Gambar B.5 — Halaman Pembayaran: Visual Denah &amp; Site Plan (#246):</b> Kartu <b>DENAH UNIT</b> dan <b>POSISI KAVLING</b> dengan sorot emas serta normalisasi kode unit.</div>
+      </div>
+      <div class="fig">
+        <img src="assets/05-payment-referral-claim.png" alt="Halaman Pembayaran dengan Klaim Kode Referal" style="max-height: 112mm;" />
+        <div class="cap"><b>Gambar B.6 — Halaman Pembayaran: Klaim Kode Referal (#166):</b> Blok <code>#paymentClaimReferralCard</code> terpasang rapi di <code>#paymentView</code> dan terhubung ke order aktif.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 9 / 9</span></div>
 </div>
 
 </body>
