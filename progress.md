@@ -7214,58 +7214,1481 @@ ode -c app.js.
   - Chrome DevTools evaluation confirmed correct lot counts, cluster toggling (Osaka $\leftrightarrow$ Nagoya $\leftrightarrow$ Tokyo), and lot details rendering accurately.
 - **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
 
+---
+
+### [2026-11-30] Progress #162: Template Consistency Pass — Structured Package Specs, FAQ, CTA, and Panel Icons
+- **Context & Objective**:
+  - Menyeragamkan gaya seluruh tampilan landing agar mengikuti template The Park Townhouse, bukan teks polos.
+  - Membereskan kartu paket Katalog Unit yang sebelumnya menampilkan spesifikasi sebagai baris teks tanpa grid dan terpotong oleh tinggi kartu.
+- **Key Changes Implemented**:
+  - **Katalog Paket (`styles.css`)**:
+    - Grid paket diubah dari 3 kolom (menyisakan 1 kartu orphan) menjadi 2x2 seimbang pada layar >= 640px dan 1 kolom di mobile.
+    - `.pkg-desc`, `.pkg-price-note`, `.pkg-price-row` diberi tipografi dan ritme spasi yang konsisten.
+    - `.pkg-spec-mini-grid` dan `.psmg-*` kini berupa grid 2x2 berisi ubin spesifikasi (label kecil + nilai serif) sehingga tidak lagi menjadi teks polos.
+    - Tombol aksi kartu dibuat full-width, sejajar, dan memiliki tinggi sentuh minimal 44px.
+    - Badge `PAKET EKONOMIS` diperbaiki kontrasnya untuk kartu putih.
+  - **Komponen Lintas Panel (`styles.css`)**:
+    - FAQ: `.faq-toggle-icon` menjadi tombol bulat dengan rotasi 45 derajat saat accordion terbuka.
+    - CTA: `.btn-block`, `.hero-cta-action`, `.showcase-cta-bar`, dan `.cta-banner-action` selalu selebar kartu.
+    - Ikon: `.f-icon`, `.hosp-icon`, `.lock-icon`, dan `.drag-hand-icon` memakai ubin/lingkaran lembut yang konsisten.
+    - Mitra: kartu peran Referral, Sales, dan Creator mendapat aksen garis atas berwarna sesuai kategori.
+    - Preview site plan: `.supc-spec-item` dirender sebagai chip spesifikasi yang rapi.
+    - Detail kecil: `.calc-hint`, `.customizer-title-wrap`, `.customizer-actions`, `.siteplan-success-banner`, `.share-header-left`, dan `.floating-btn-label` dirapikan.
+    - Surat Cinta: kartu tema diberi hover, ukuran judul, dan line-height yang lebih terbaca.
+  - **Cache Busting (`index.html`)**: versi stylesheet diperbarui menjadi `styles.css?v=20261130_template_polish`.
+- **Verification**:
+  - `node -c app.js` passed.
+  - CSSOM browser check: 3.300 rules parsed, tidak ada error stylesheet, dan aturan polish terakhir terpasang.
+  - Screenshot verifikasi: Katalog Unit 2x2 tanpa teks terpotong, spesifikasi menjadi ubin 2x2, FAQ memiliki ikon bulat, dan kartu Mitra memiliki aksen warna kategori.
+- **Status**: Completed & Verified (Local only; NO remote push).
 
 ---
 
-### [2026-11-30] Progress #162: Synchronize All Prices Across Showcase, Detail Calculator, and Surat Cinta to Official Pricelist
+### [2026-12-01] Progress #163: Global AI Agent Configuration (RTK, Antislop, Caveman, Unslop, Progress Protocol)
 - **Context & Objective**:
-  - Update all display prices, cluster showcase banners, unit detail calculators, and Surat Cinta payment simulators to match the official 30-unit pricelist (`PRICELIST_30_UNITS` / `PRICE_CATALOG`).
-  - Eliminate legacy placeholder prices (`Rp 498 Juta` / `Rp 498.278.753`) from Beranda Klaster Showcase, Unit Detail breakdown, Sticky Bottom Bar, Surat Cinta, and Hospitality simulation.
+  - Menyiapkan aturan global untuk semua sesi dan semua project: integrasi RTK, skill antislop (code, ui, layoutmobile), caveman mode medium, larangan emoji, protokol baca/tulis `progress.md`, dan standar verifikasi.
 - **Key Changes Implemented**:
-  - **Showcase Cluster Minimum Prices (`app.js`, `index.html`)**:
-    - Updated `SHOWCASE_CLUSTER_DATA` minimum starting prices to reflect exact pricelist:
-      - **Nagoya**: `Rp 650 Juta` (Kavling B.02, B.03, B.04 · LT 63 m² / LB 60–75 m²).
-      - **Tokyo**: `Rp 775 Juta` (Kavling B.03 · LT 93 m² / LB 60 m²).
-      - **Osaka**: `Rp 840 Juta` (Kavling A.03 · LT 90 m² / LB 70 m²).
-    - Updated `#showcaseClusterPrice` in `index.html` from `Rp 498 Juta` to `Rp 650 Juta`.
-  - **Unit Detail Payment Calculator (`app.js`, `index.html`)**:
-    - Fixed `recalculateDetailCalc()` unit resolution bug where it failed to run when `#detailCalcUnitSelect` was absent; now falls back directly to `currentDetailUnitObj.id`.
-    - Formatted `priceFormatted` dynamically in billions (`Rp 1,045 Milyar`, `Rp 1,15 Milyar`, etc.) for units $\ge 1.000$ Jt.
-    - Updated static fallback breakdown values (`#detailBreakdownHarga`, `#detailStickyPrice`, etc.) to `Rp 650.000.000` / `Rp 650 Juta`.
-  - **Surat Cinta & Hospitality Simulator Synchronization (`app.js`, `index.html`)**:
-    - Synchronized all 30 entries in `SURAT_CALC_UNITS` with exact base prices from `PRICELIST_30_UNITS`.
-    - Updated `#suratResHargaJual`, `#suratResTotalUnit`, and `#hospSimUnitPrice` defaults to `Rp 650.000.000`.
-    - Aligned `PERSONA_DATABASE` P6 entry to `B.04` (Gold / LB 75 m² / Rp 650 Juta).
+  - **Aturan global (`C:\Users\ASUS\.qoder\AGENTS.md`)**: dibuat baru. Isi: protokol sesi (baca 3-5 entri terakhir `progress.md`, baca entri lama sekali lalu cache), kewajiban `rtk` untuk git/gh/shell, kewajiban skill antislop, aturan navigasi mobile bottom bar (tanpa navbar/sidebar), larangan emoji, standar clean architecture, verifikasi wajib, caveman mode medium selalu aktif, dan format penulisan `progress.md`.
+  - **Skill global (`C:\Users\ASUS\.qoder\skills\`)**: `antislop`, `antislop-code`, `antislop-ui`, `antislop-layoutmobile` dari `miqdadbadjuber/anti-slop`; `caveman`, `ultracave`, `megacave` dari `JuliusBrussee/caveman`; `rtk` (skill wrapper lokal berisi panduan pemakaian `rtk`).
+  - **Preferensi antislop (`%APPDATA%\antislop\settings.json`)**: `{"mode": "during"}` agar aturan berjalan sambil membangun, tanpa bertanya mode tiap sesi.
+  - **RTK**: terverifikasi sudah terpasang (`rtk 1.2.1`, `rtk gain` aktif, 1654 perintah tercatat). RTK tidak punya hook native Qoder, jadi aktivasi lewat aturan global.
 - **Verification**:
-  - `node -c app.js` passed syntax check with zero errors.
-  - HTTP server test verified `200 OK`, `Old498: false`, `Showcase650: true`.
-- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+  - `find ~/.qoder/skills -name SKILL.md` menemukan 8 skill: antislop, antislop-code, antislop-ui, antislop-layoutmobile, caveman, ultracave, megacave, rtk.
+  - Qoder memuat antislop, antislop-code, antislop-ui, antislop-layoutmobile, caveman, dan rtk di daftar skill sesi.
+  - `rtk gain` menampilkan 23.7% penghematan token global.
+  - Tidak ada perubahan pada `index.html`, `app.js`, atau `styles.css`; tidak perlu build ulang.
+- **Status**: Completed & Verified (Global config only; NO remote push).
+
+---
+
+### [2026-12-01] Progress #164: Ganti Site Plan Osaka, Tokyo, Nagoya di Katalog Unit
+- **Context & Objective**:
+  - User menyediakan tiga gambar resmi site plan. Gambar dipakai sebagai site plan Osaka, Tokyo, dan Nagoya di halaman Katalog Unit, master Site Plan, dan preview Surat Cinta.
+- **Key Changes Implemented**:
+  - **Aset (`assets/drive/`)**: `siteplan-osaka.jpg`, `siteplan-tokyo.jpg`, `siteplan-nagoya.jpg` ditimpa dengan gambar sumber user (byte-identik, dicek `cmp`). Sumber:
+    - Osaka dari `assets/site plan/site lan osaka.jpg`.
+    - Tokyo dari `assets/site plan/tokyo site plan.jpg`.
+    - Nagoya dari `assets/site plan/WhatsApp Image 2026-11-28 at 21.53.36.jpeg` (terlihat label NAGOYA ROAD 7 M).
+  - **`app.js`**: path gambar di `SITEPLAN_DATA` (tokyo, nagoya, osaka), data tema Surat Cinta, dan map `getUnitSitePlanData` memakai `?v=20261201_official` sebagai cache buster. Logika dropdown dan marker lot tidak diubah.
+  - **`index.html`**: semua referensi `siteplan-*.jpg` diberi `?v=20261201_official`; 6 referensi lama `siteplan-nagoya.webp` (dropdown dan preview katalog) diarahkan ke `siteplan-nagoya.jpg?v=20261201_official`.
+  - **Marker lot**: koordinat `SITEPLAN_DATA` dipertahankan karena cocok dengan layout gambar baru (Osaka A.5 x34.2/y14, Tokyo B.1 x36.5/y22.6 dan B.7 x60.2/y77.4, Nagoya baris y64.2).
+- **Verification**:
+  - `node --check app.js` lulus.
+  - `grep -c "20261201_official"` = 7 di `app.js`, 15 di `index.html`; `grep -c "siteplan-nagoya.webp"` = 0 di keduanya.
+  - Screenshot headless Edge: preview Diamond (Osaka), Platinum (Tokyo), Gold/Ekonomis (Nagoya) di katalog menampilkan gambar baru; master Site Plan Nagoya marker B.02-B.04 dan A.02-A.09 sejajar dengan lot pada gambar baru; tampilan 496px tanpa overflow horizontal.
+  - Catatan: headless Edge memaksa lebar minimum 496px, jadi uji 360/375/390px murni tidak bisa dilakukan lewat headless. Gambar asli lama tetap bisa dipulihkan dari riwayat git.
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+---
+
+### [2026-12-01] Progress #165: Navigasi Paket dari Katalog ke Site Plan, Gambar Nagoya Baru, Frame Ekonomis Compact
+- **Context & Objective**:
+  - Klik frame site plan pada dropdown paket di Katalog Unit harus membuka halaman Site Plan dengan paket yang dipilih aktif (bukan paket default), sehingga luas bangunan mengikuti rule: Gold LB 75 m², Platinum LB 95 m², Diamond LB 110 m².
+  - Gambar site plan Nagoya diganti ke aset Gemini baru.
+  - Frame site plan paket Ekonomis dibuat lebih kecil dan tidak terlalu menonjol.
+- **Key Changes Implemented**:
+  - **`app.js`**: fungsi baru `goToPackageSitePlan(tier, clusterKey, lotNum)` yang menetapkan `currentSelectedPackageTier`, mengaktifkan filter paket, pindah tab Site Plan, memilih klaster, memperbarui banner paket, dan memilih lot tujuan dengan pencocokan `normalizeLotId` (memperbaiki kasus kode `A.08` vs id `A.8`). Chip kavling hasil `renderPackageDropdownLots` kini memanggil fungsi ini. `goToSitePlanCluster` juga memakai pencocokan lot ternormalisasi.
+  - **`index.html`**: onclick frame `pkgSpImgBox_diamond`, `_platinum`, `_gold`, `_ekonomis` diubah ke `goToPackageSitePlan('<tier>', this.dataset.cluster)`. Frame Ekonomis diberi kelas `is-compact`. Versi `styles.css` dan `app.js` di-bump.
+  - **Gambar Nagoya**: `assets/drive/siteplan-nagoya.jpg` ditimpa dari `assets/site plan/Gemini_Generated_Image_8aamqs8aamqs8aam.jpg` (byte-identik, cek `cmp`). Semua referensi nagoya memakai cache buster `?v=20261201_gemini_nagoya` (3 di `app.js`, 8 di `index.html`).
+  - **`styles.css`**: aturan `.pkg-sp-img-box.is-compact` membatasi lebar 340px, tinggi 250px, opacity 0.94, bayangan lebih tipis, banner dan badge overlay lebih redup, hover tanpa lift.
+- **Verification**:
+  - `node --check app.js` lulus.
+  - Headless Edge dump DOM untuk tiga alur: Diamond -> banner "PAKET DIAMOND", lot OSAKA A.8, LB=110 m²; Platinum -> banner "PAKET PLATINUM", lot TOKYO B.7, LB=95 m²; Gold -> banner "PAKET GOLD", lot NAGOYA B.04, LB=75 m².
+  - Screenshot 1280x1000: Site Plan Nagoya memakai gambar baru dan marker kavling tetap menutupi lot; frame Ekonomis tampil lebih kecil dan redup; navigasi frame Diamond menampilkan filter "Lahan Sesuai Paket Diamond (LT 99 & 110 m²)" dengan 2 kavling.
+  - Tidak ada sisa referensi `siteplan-nagoya.webp`.
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+---
+
+### [2026-12-01] Progress #166: Samakan Ukuran Frame Gambar Clubhouse & Hospitality dengan Smart Living Room
+- **Context & Objective**:
+  - Frame gambar di subpage Clubhouse dan Hospitality (grid di bawah frame hero) harus memakai proporsi gambar seperti kartu "Smart Living Room" di halaman Super App: tinggi tetap 160px, lebar 100%, `object-fit: cover`.
+- **Key Changes Implemented**:
+  - **`styles.css`**: `.ch-area-img-box` (grid Clubhouse: Marketing Gallery, Gym, Meeting & Lounge, Resort Pool) dan `.hosp-service-img-box` (grid Hospitality: 6 kartu layanan) diubah dari `height: 80px` menjadi `height: 160px`. Gambar sudah memakai `width/height: 100%` dan `object-fit: cover`, tidak diubah.
+  - **`index.html`**: versi stylesheet di-bump ke `styles.css?v=20261201_pkg_nav_eco_facimg`.
+- **Verification**:
+  - Headless Edge 1280x1100: screenshot subpage Clubhouse dan Hospitality menunjukkan frame gambar dua kali lebih tinggi, rapi, tanpa distorsi.
+  - Dump DOM: frame Clubhouse `h=160 w=555`, frame Hospitality `h=160 w=569`.
+  - Grid tetap 2 kolom desktop dan 1 kolom di bawah 600px (aturan lama tidak berubah).
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+---
+
+### [2026-12-01] Progress #167: Selaraskan Style Halaman Site Plan dan Batasi Pilihan Kavling Sesuai Paket
+- **Context & Objective**:
+  - Halaman Site Plan harus selaras dengan halaman lain (filter bar terang, judul klaster bertag) dan kavling yang bisa dipilih harus mengikuti paket aktif: Gold LB 75 m² (LT 63), Platinum LB 95 m², Diamond LB 110 m². Sebelumnya semua kavling tetap bisa diklik walau filter paket aktif.
+- **Key Changes Implemented**:
+  - **`app.js`**:
+    - Marker `.siteplan-lot-marker` dan pill `.kavling-pill-btn` mendapat atribut `disabled` + `aria-disabled="true"` saat filter paket aktif dan lot tidak cocok (`isLotMatchingPackage`).
+    - `handleSiteplanLotClick` mengembalikan early return + toast `Kavling X di luar Paket Y` untuk lot non-cocok saat filter aktif.
+    - `switchBerandaLotCluster` dan fallback di `renderBerandaMasterplanSiteplan` memilih lot pertama yang cocok dengan paket aktif, bukan `lots[0]`.
+  - **`index.html`**: judul klaster dibungkus `.siteplan-title-block` berisi eyebrow `SITE PLAN KLASTER` + `#pageSpClusterTitle`. Versi aset di-bump ke `styles.css?v=20261201_sp_align_pkgsel` dan `app.js?v=...20261201spalign`.
+  - **`styles.css`**: `.siteplan-pkg-filter-bar` dan `.sp-*` diubah ke tema terang (kartu putih, border `#e8e2d5`, teks hijau tua `#11332a`, pill `#f6f3ec`, state aktif hijau tua). Aturan baru `.sync-masterplan-card .siteplan-title-block` (flex column, gap 6px) dan judul klaster 19px. Cursor `not-allowed` untuk marker/pill `:disabled`.
+- **Verification**:
+  - `node --check app.js` lulus.
+  - Headless Edge dump DOM (scope `#panelSitePlan`):
+    - Gold: lot default `B.02`, `LB 75 m²`, tipe `LB 75/63 m²`, 15 marker, 12 disabled, 3 match.
+    - Diamond: lot default `B.05`, `LB 110 m²`, tipe `LB 110/99 m²`, 12 disabled, 3 match.
+    - Platinum: lot default `A.02`, `LB 95 m²`, tipe `LB 95/88 m²`, 6 disabled, 9 match.
+    - Tidak ada pill enabled di luar paket pada ketiga tier (`enabledNotMatch` kosong).
+    - Tombol `Semua Lahan (30)` menonaktifkan filter: 0 marker/pill disabled.
+  - Screenshot 1280x2600: filter bar putih menyatu dengan kartu lain, judul klaster bertag emas, kavling non-paket redup dan tidak bisa diklik.
+  - Catatan: headless Edge memaksa lebar minimum 496px, uji 360/375/390/414px tidak bisa direproduksi headless.
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+---
+
+### [2026-12-01] Progress #168: Kunci Luas Bangunan per Paket, Skala Nyata Kanvas, Perbaikan Tambah Ruangan, Catatan Ekonomis
+- **Context & Objective**:
+  - Halaman detail unit: Paket Gold, Platinum, Diamond tidak boleh mengubah ukuran bangunan; hanya Paket Ekonomis yang bisa memilih LB 60/75 m².
+  - Kanvas kustomisasi ruangan harus mengikuti skala properti asli (50px = 1 m, furnitur ukuran nyata seperti denahku.com) dan ukuran LB dari paket, bukan LB katalog.
+  - Penambahan ruangan yang dulu gagal tanpa pesan harus diperbaiki dan diberi umpan balik.
+  - Paket Ekonomis mendapat catatan kecil: LB 60 m² ada karena garasi tanpa dak beton, LB 75 m² memakai dak beton seperti Gold.
+- **Key Changes Implemented**:
+  - **`app.js`**:
+    - `getUnitPackageMeta(unit)` membaca `PRICELIST_30_UNITS` untuk tier, `lockedLb` (gold 75, platinum 95, diamond 110), `ecoLb`, dan `displayLb`.
+    - `openUnitDetail` dan `renderUnitDetailFloorplanAndCustomizer` memakai `displayLb` paket untuk hero LB dan target studio.
+    - `renderDenahkuStudio`: `allowedLbs` per paket; Gold/Platinum/Diamond menampilkan satu tombol LB terkunci + catatan `denah-lb-note`; Ekonomis menampilkan LB 60/75 + catatan dak beton garasi.
+    - `switchDenahkuBuildingSize` menolak LB di luar izin paket dengan `showAppToast`.
+    - `layoutRoomsInFootprint` merapikan posisi ruang tanpa tumpang tindih; `canvasPxByFloor` menyimpan tinggi kanvas hasil paket ruang per lantai, dipakai render, step dimensi, drag, dan tambah ruangan.
+    - `findFreeRoomSlot` (scan 5px) + pesan `Kanvas penuh` untuk penambahan ruangan; `ensureAppToast`/`showAppToast` membuat elemen toast yang sebelumnya tidak ada.
+    - Furnitur bawaan memakai ukuran nyata dari katalog (`getPropertyPixelSize`), bukan 38x38 px.
+    - `renderPlacedPropertiesHtml` menambah kelas `is-compact` untuk kartu furnitur kecil.
+  - **`styles.css`**:
+    - Style baru `.app-toast` / `.is-show`, `.denah-lb-grid.is-locked`, `.denah-lb-btn.is-locked`, `.denah-lb-note` (+ `.is-eco`, `.is-locked`).
+    - Kartu furnitur jadi translusen putus-putus, label nama full-width dengan ellipsis; label ruang (judul, footer, dimensi) di atas kartu furnitur; label kecil disembunyikan di kartu compact.
+  - **`index.html`**: versi aset di-bump ke `styles.css?v=20261201_unit_lb_lock_scale` dan `app.js?v=20261201_unit_lb_lock_scale`.
+- **Verification**:
+  - `node --check app.js` lulus.
+  - Headless Edge dump DOM (`_visual_check.html` lokal, sudah dihapus):
+    - Gold (Nagoya B.02, katalog LB 60): tombol `LB 75 m² Terkunci Paket` disabled + active, hero LB 75, note terkunci, 10 ruang, 0 tumpang tindih, tambah ruang kustom 10 ke 11 dengan toast, pindah LB 60 ditolak toast `Luas bangunan Paket Gold terkunci di 75 m².`
+    - Diamond (Nagoya B.06, katalog LB 80): tombol `LB 110 m² Terkunci Paket`, hero LB 110, note terkunci, 0 tumpang tindih, tambah kustom 4 ke 5 dan palette 5 ke 6.
+    - Ekonomis (Tokyo B.3): LB 60/75 aktif dan bisa dipilih, hero LB 60, note `Ekonomis 60 m² dibuat tanpa dak beton pada garasi...`, 0 tumpang tindih.
+    - Lantai 2: Gold 4 ruang 0 tumpang tindih (kanvas 325px), Diamond 4 ruang 0 tumpang tindih (kanvas 500px) setelah `switchDenahkuFloor`.
+    - `#appToast` ada di DOM; semua toast tampil.
+  - Screenshot headless 2x: judul ruang terbaca di atas kartu furnitur, label furnitur tidak terpotong di ruang besar, kartu kecil tanpa label, batas furnitur nyata terlihat (dashed).
+  - Catatan: headless Edge memaksa lebar minimum ~496px, uji 360/375/390/414px tidak bisa direproduksi headless (N/A).
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+---
+
+### [2026-12-01] Progress #169: Hapus Duplikasi ID Form/Elemen dan Lengkapi Label Aksesibilitas
+- **Context & Objective**:
+  - Chrome DevTools Issues menampilkan error `Duplicate form field id in the same form` (7) dan warning `No label associated with a form field` (8). Diminta perbaiki error, warning, dan redundansi di semua halaman.
+- **Key Changes Implemented**:
+  - **`app.js`**:
+    - `inputRoomName` (inspector studio dirender per kontainer) tidak lagi memakai id; rename input diakses lewat `.rib-rename-input`, `setRoomQuickName` mengisi semua input.
+    - ID duplikat lain dihapus: `canvasRoom_*`, `canvasProp_*`, `roomInspectorBox`, `customTotalAreaVal`, `customAreaStatusBadge`, `pill-*`. Semua update memakai `querySelectorAll` pada `data-room-id`/`data-prop-id`/`data-lot-id`/class, sehingga rename, drag properti, dan total luas meng-update kedua instans studio (dulu hanya yang pertama/hidden).
+  - **`index.html`**:
+    - Hapus id duplikat `detailStoryDesc` pada blok kedua.
+    - Tambah label/aria-label: slider DP & tenor kalkulator, slider & select KPR beranda, slider KPR detail & surat, input tautan referral. `<label>` beranda kini memakai `for` yang benar.
+  - **`index.html`**: versi aset di-bump ke `styles.css?v=20261201_a11y_ids` dan `app.js?v=20261201_a11y_ids`.
+- **Verification**:
+  - `node --check app.js` lulus.
+  - Audit runtime headless (landing + unit detail + siteplan): `fieldDups: {}`, `unlabeled: []`, seluruh `dups: {}` (0 duplikat ID elemen).
+  - Scan statis `index.html`: 0 id duplikat.
+  - Regresi fungsional: rename ruang mengubah judul di kedua kanvas dan kedua input inspector; `stepRoomDimension` memperbarui kedua badge total luas.
+  - Catatan: headless Edge minimum ~496px; uji viewport 360/375/390/414 px N/A.
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+### [2026-12-01] Progress #170: Bagikan Unit, Bagikan Kode Referal, dan Klaim Kode Referal di Detail Unit
+
+- **Context & Objective**: Setiap halaman detail unit harus punya fitur bagikan unit, bagikan kode referal, dan klaim kode referal per unit.
+- **Key Changes Implemented**:
+  - **`index.html`**: kartu baru `#unitShareSection` (Program Referral) di dalam `.unit-detail-dome-sheet` setelah deskripsi: tautan unit + tombol Salin, tombol Bagikan Unit ke WhatsApp dan Bagikan Lainnya, kode referal saya + Salin/Bagikan, input `#unitClaimRefInput` + tombol Klaim Kode + status `#unitClaimStatus` (role=status aria-live).
+  - **`app.js`**: fungsi `getUnitShareBaseUrl`, `getUnitShareLink` (URL `?page=unit-detail&cluster=…&unit=…&ref=…`), store `theParkClaimedReferrals` per `cluster:unitId` (`getClaimedReferralsStore`/`saveClaimedReferral`/`getClaimedReferral`), `refreshUnitShareSection(unit)` dipanggil di `openUnitDetail`, `copyTextToClipboard` (clipboard API + fallback toast), `copyUnitShareLink`, `shareUnitViaWhatsApp`, `shareUnitViaNative`, `copyUnitReferralCode`, `shareUnitReferralCodeWA`, `claimUnitReferralCode` (validasi regex `^[A-Z0-9_-]{3,24}$`, tolak kode sendiri, simpan per unit, prefill dari klaim tersimpan atau `?ref`).
+  - **`styles.css`**: blok `.unit-share-referral-card`, `.usr-*` (input/button min-height 44px, tombol WA #25d366, tombol gold, kode monospace, status `is-claimed`), media query 720px satu kolom.
+  - **`index.html`**: versi aset di-bump ke `?v=20261201_unit_share`.
+- **Verification**:
+  - `node --check app.js` lulus.
+  - Headless dump: link unit `https://theparktownhouse.com/?page=unit-detail&cluster=nagoya&unit=B.02&ref=TPT-REF-8821`; klaim kode sendiri ditolak; klaim `PARTNER-99` tersimpan `{"nagoya:B.02":"PARTNER-99"}`; unit lain kosong; saat kembali ke B.02 status dan input terisi ulang.
+  - Screenshot 2x unit B.02: kartu tampil rapi, tanpa overflow, tombol sejajar, label terbaca.
+  - Catatan: headless Edge minimum ~496px; uji viewport 360/375/390/414 px N/A.
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+### [2026-12-01] Progress #171: Kartu Bagikan/Referral Ringkas dan Deep Link Unit
+
+- **Context & Objective**: Kartu referral memakan ruang vertikal besar; tombol dan input diminta lebih ringkas. Tautan unit yang dibagikan juga belum membuka halaman detail unit.
+- **Key Changes Implemented**:
+  - **`index.html`**: `#unitShareSection` dirapatkan: subjudul dihapus, tautan + 3 tombol ikon (Salin/WA/Bagikan) dalam satu baris, kode referal jadi chip dengan 2 tombol ikon, klaim satu baris (input + tombol Klaim), status pindah ke bawah grid. Label tautan jadi sr-only. Ikon WhatsApp diganti glyph logo penuh; ukuran ikon baris 18, ikon chip 16.
+  - **`styles.css`**: blok `.usr-*` ditulis ulang padat (card padding 12, gap 10; blok grid padding 8 10; tambah `.usr-icon-btn`, `.usr-icon-btn--sm`, `.usr-label--sr`; hapus `.usr-sub/.usr-hint/.usr-btn-row/.usr-btn--wa/--ghost/--small`). Media 720px tetap satu kolom.
+  - **`app.js`**: `handleUnitDeepLink()` membaca `?page=unit-detail&cluster=…&unit=…` dan memanggil `openUnitDetail` saat load, diprioritaskan di atas persona/tour redirect.
+  - **`index.html`**: versi aset di-bump ke `?v=20261201_unit_share2`.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK.
+  - Screenshot headless via deep link (820x1500 dan 500x1600, 2x): tautan unit langsung membuka Nagoya B.02; kartu ringkas tanpa overflow, stack satu kolom di 500px, ikon WA terbaca.
+  - `git diff` diverifikasi: hanya 3 ikon baris kartu yang 18px, ikon lain tidak berubah (37 ikon sempat berubah tak sengaja lalu dipulihkan dari HEAD).
+  - Catatan: viewport 360/375/390/414 px N/A (headless Edge minimum ~496px).
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+### [2026-12-01] Progress #172: Kanvas Studio Menyesuaikan Lebar Layar Tanpa Memotong Skala
+
+- **Context & Objective**: Kanvas studio kustomisasi terpotong di layar sempit. Kanvas harus muat lebar layar, skala denah tetap 1:20 (50px = 1m), dan ukuran mengikuti luas bangunan (LB).
+- **Key Changes Implemented**:
+  - **`app.js`**: tambah `getDenahFrameZoom(canvasEl)` dan `fitDenahCanvasToViewport(containerId)`. Fit mengukur lebar intrinsik `.lot-perimeter-frame` (`style.width`) vs `clientWidth` `.canvas-scroll-viewport`, lalu menerapkan `zoom` CSS (rentang 0.5-1, tidak mengubah koordinat logis kanvas). Dipanggil di akhir `renderDenahkuStudio` (plus rAF), saat mode studio dibuka di `toggleDenahStudioMode`, dan debounce 150ms pada resize untuk semua `.denahku-studio-wrapper`.
+  - **`app.js`**: delta pointer di `onpointermove` dibagi `dragZoom` (`(e.clientX - startX) / dragZoom`) agar drag/resize tetap mengikuti jari saat kanvas di-zoom.
+  - **`index.html`**: versi aset di-bump ke `?v=20261201_canvas_fit`.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK.
+  - Harness deep link + studio: audit `{"normal":{"zoom":"1","avail":660,"frameW":348},"narrow320":{"zoom":"0.75","avail":262,"frameW":348},"restored":"1"}`.
+  - Screenshot 500x1600 (2x): frame kavling, batas kavling, GSB, dan row jalan tampil utuh tanpa potongan horizontal; header tetap menampilkan skala 1:20 dan ukuran bangunan 6.0m x 13.5m sesuai LB 75.
+  - Catatan: viewport 360/375/390/414 px N/A (headless Edge minimum ~496px); zoom sempit divalidasi lewat simulasi container 320px.
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+### [2026-12-01] Progress #173: Kunci Ukuran Bangunan per Paket, Skala Kanvas Sesuai Luas Bangunan, Tambah Ruangan Selalu Berhasil
+
+- **Context & Objective**: Paket Gold/Platinum/Diamond tidak boleh ubah ukuran bangunan; hanya Ekonomis yang bisa. Kanvas harus memakai skala sesuai luas bangunan dan ukuran properti asli (denahku.com). Penambahan ruangan kadang gagal. Ekonomis butuh catatan kecil soal selisih LB karena garasi tanpa dak beton.
+- **Key Changes Implemented**:
+  - **`app.js` `getUnitPackageMeta`**: aturan tier memakai konteks paket aktif (`currentSelectedPackageTier`) dan tier pricelist unit. Ekonomis (paket Ekonomis atau unit ber-tier ekonomis) mendapat opsi dari `PACKAGE_TIER_CONFIG.ekonomis.ecoMatrix[lt]`; paket lain mendapat `lockedLb` dari LB unit pricelist (perbaikan bug Platinum LB 70 yang tadinya terkunci 95).
+  - **`app.js` tampilan LB**: catatan terkunci baru: "Luas bangunan Paket X terkunci di N m² dan tidak dapat diubah. Kustomisasi ukuran bangunan hanya tersedia pada Paket Ekonomis." Catatan Ekonomis menjelaskan selisih LB karena garasi tanpa dak beton (opsi kecil vs opsi besar dengan dak beton).
+  - **`app.js` skala kanvas**: `initDenahkuRoomsForLb` memakai `canvasW = lebar×50` dan `canvasH = panjang×50` (footprint nyata, mis. 6.0m × 10.5m) bila tata ruang desain tidak tumpang tindih; packing hanya fallback. Total area mengecualikan area luar (taman, carport terbuka, balkon) kecuali Garasi Dalam.
+  - **`app.js` properti**: `fitPropertySizeToRoom` membalik orientasi properti sebelum clamp agar ukuran furnitur tetap skala asli (mis. SUV 1.8m × 4.5m tegak di garasi).
+  - **`app.js` tambah ruangan**: bila tidak ada slot kosong, ruangan baru ditempatkan dengan repack otomatis lantai tersebut (tinggi kanvas menyesuaikan) lalu studio dirender ulang; gagal hanya jika lebar ruangan melebihi lebar bangunan.
+  - **`index.html`**: versi aset di-bump ke `?v=20261201_scale_lock`.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK.
+  - Headless B.02 (Gold): 1 tombol LB 75 disabled, catatan terkunci, header `LT 63 m² · Bangunan 6.0m × 10.5m`, kanvas `300×525`, total `49.0 m² / LB 75 m²`, SUV `90×225` (orientasi asli), 14 tambah ruangan berhasil (10→24 ruang, kanvas 525→870).
+  - Headless tokyo B.3 (Ekonomis): 2 tombol aktif LB 60/75, catatan dak beton, default LB 60.
+  - Headless A.05 (Platinum): terkunci di LB 70 (bukan 95), sesuai pricelist unit.
+  - Screenshot 500x1600 (2x): tata ruang desain asli menempati footprint 6.0m × 10.5m tanpa potongan, LB terkunci + catatan tampil.
+  - Catatan: viewport 360/375/390/414 px N/A (headless Edge minimum ~496px).
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+### [2026-12-01] Progress #174: Halaman Login/Daftar Full Page, Popup Detail Booking, dan Redirect ke Pembayaran
+
+- **Context & Objective**: Login tidak boleh popup. Klik booking unit memunculkan popup detail unit; lanjut ke halaman login/daftar full page jika belum masuk, atau langsung ke halaman pembayaran (Midtrans-ready) jika sudah masuk.
+- **Key Changes Implemented**:
+  - **`index.html`**: `#authView` full page (mode Masuk, Daftar, Akun Saya) dan `#paymentView` full page, keduanya sibling `#landingPageView` (position absolute, z-index 95/96), bukan modal. Tombol akun baru `#landingAccountBtn` di navbar.
+  - **`app.js`**: `startUnitBooking()` membangun order dari pricelist resmi (`getUnitPricelistData` + `getUnitPackageMeta`) dan merender popup `#modalBackdrop` berisi unit, paket, LT, LB, harga, booking fee Rp 5.000.000. `proceedBooking()` menyimpan `theParkPendingOrder` lalu membuka auth page (belum login) atau payment page (sudah login).
+  - **`app.js` auth**: user disimpan di `theParkAuthUsers` dengan salt + hash kata sandi (SHA-256 via `crypto.subtle`, fallback hash demo untuk konteks file://). Sesi di `theParkAuthSession`. Validasi email, WhatsApp 9-15 digit, kata sandi minimal 6 karakter, konfirmasi sandi. Login/daftar sukses langsung melanjutkan order tertunda.
+  - **`app.js` payment**: `showPaymentPage()` mengisi ringkasan order + akun. Midtrans ditampilkan jujur sebagai "Menunggu konfigurasi" (tanpa client key/server token, tanpa klaim sukses palsu). Aksi nyata: konfirmasi via WhatsApp Marketing dan salin ringkasan booking. Tombol keluar akun tersedia di halaman pembayaran dan akun.
+  - **`app.js` rewire**: `orderDetailCalculatedUnit`, `orderCurrentDetailUnit`, `orderInspectedLot`, `orderSuratCalculatedUnit` sekarang memakai `startUnitBooking`; CTA marketing `openOrderModal` (WhatsApp konsultasi) dibiarkan.
+  - **`styles.css`**: gaya auth/payment (topbar forest, kartu cream, tombol 46-48px, status pill) dan aturan navbar <=420px agar tombol akun baru muat di 360px.
+  - **`index.html`**: versi aset di-bump ke `?v=20261201_auth_booking`.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK.
+  - Audit headless alur penuh: popup "Detail Booking Unit" 5 baris, harga Rp 925.000.000, booking fee Rp 5.000.000; tanpa sesi lanjut membuka `authView=flex`, `paymentView=none`, chip "Booking menunggu" tampil; daftar sukses langsung `paymentView=flex` (nama Budi Santoso, Rp 925.000.000, Rp 5.000.000); hash sandi tidak plaintext dan salt ada; logout kembali ke login; sandi salah menghasilkan "Kata sandi tidak sesuai."; login benar lanjut pembayaran; booking saat sudah login langsung ke pembayaran; `dupIds=none`.
+  - Screenshot 500x1000: login, daftar, akun, pembayaran, popup booking tampil tanpa overflow horizontal.
+  - Iframe 360px: `overflow=0`, navbar tanpa potongan dengan tombol akun.
+  - Catatan: viewport 360/375/390/414 px langsung N/A (headless Edge minimum ~496px); 360 diuji via iframe.
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+### [2026-12-01] Progress #175: Frame Kavling Beranda Diganti Kartu Sorotan Paket Diamond
+
+- **Context & Objective**: Frame "PILIHAN KAVLING TERSEDIA" di Beranda diganti kartu sorotan Paket Diamond. Klik kartu membuka tab Katalog Unit di posisi awal.
+- **Key Changes Implemented**:
+  - **`index.html`**: carousel kavling di panel kanan `#secBerandaUnitShowcase` diganti `button.showcase-diamond-card` (gambar `assets/drive/house.jpeg`, badge PAKET DIAMOND, judul The Diamond Japandi, LB 95 & 110 m², LT 90-110 m², 3-4 KT, mulai Rp 1,045 M, CTA "Buka Katalog Unit"). Header panel menjadi "SOROTAN PAKET". Klik memakai `switchLandingTab('Unit')` yang mereset `landingScrollContent.scrollTop` ke 0.
+  - **`app.js`**: render carousel `berandaUnitsCarousel` dan `scrollBerandaUnitsCarousel` dihapus karena elemennya sudah tidak ada; `switchBerandaShowcaseCluster` tetap mengurus kartu klaster kiri.
+  - **`styles.css`**: tambah `.showcase-diamond-card` dan elemen `.sdc-*` (scrim gradien, teks putih, focus-visible, hover zoom), tinggi kartu 220px mobile dan 300px desktop. CSS mati carousel lama (`.showcase-carousel-wrapper`, `.carousel-arrow-btn`, `.showcase-units-carousel`, `.b-unit-*`) dihapus.
+  - **`index.html`**: versi aset di-bump ke `?v=20261201_diamond_nav`.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK.
+  - Audit klik headless: `cardExists=true`, setelah klik `panelUnit=flex`, `panelUnitActive=true`, `scrollTop=0`, tanpa error dari handler.
+  - Screenshot 500x1200: kartu tampil penuh, teks tidak terpotong; screenshot 1200x900: kolom kanan sejajar dengan kolom klaster.
+  - Iframe 360px: `overflow=0`, kartu 332x222 tanpa overflow horizontal.
+  - Catatan: viewport 375/390/414 px langsung N/A (headless Edge minimum ~496px).
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+### [2026-12-01] Progress #176: Ganti Label Tombol CTA Showcase Beranda
+
+- **Context & Objective**: Teks tombol "Lihat Selengkapnya Katalog 30 Unit" diganti menjadi "Lihat Selengkapnya Paket Unit" sesuai permintaan.
+- **Key Changes Implemented**:
+  - **`index.html`**: label `.showcase-cta-bar` di `#secBerandaUnitShowcase` menjadi "Lihat Selengkapnya Paket Unit". Tidak ada perubahan handler (`switchLandingTab('Unit')`).
+- **Verification**:
+  - `grep` memastikan hanya 1 kemunculan lama dan kini 0; label baru ada di 1 tempat.
+  - Screenshot headless 500x1300: tombol tampil "Lihat Selengkapnya Paket Unit", teks utuh tanpa wrap.
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+### [2026-12-01] Progress #177: Tombol Simpan Pilihan Unit Jadi Bottom Bar Khusus Halaman Site Plan
+
+- **Context & Objective**: Tombol simpan pilihan unit dipindah dari dalam kartu inspektur kavling menjadi bottom bar yang hanya tampil di halaman Site Plan, dengan label baru "Simpan Pilihan Unit".
+- **Key Changes Implemented**:
+  - **`index.html`**: blok tombol `#btnSaveSiteplanChoice` dihapus dari kartu inspektur; ditambahkan `.siteplan-bottom-dock` sebagai anak terakhir `#panelSitePlan` berisi tombol yang sama dengan handler `saveSiteplanChoiceAndProceed()` dan label "Simpan Pilihan Unit". Versi aset naik ke `?v=20261201_siteplan_dock`.
+  - **`styles.css`**: `.siteplan-bottom-dock` fixed di atas bottom nav (mobile: `clamp(14px,2.5dvh,22px) + 64px + 10px`; desktop 768px: `24px + 64px + 12px`), lebar `calc(100% - 20px)` max 440px (desktop 480px), z-index 985; CTA 46px, radius pill, `pointer-events` hanya di tombol. `#panelSitePlan` diberi `padding-bottom: 96px` (desktop 104px) agar konten terakhir tetap bisa discroll di atas bar. Widget "Pintu Awal" dinaikkan lewat selector `:has(#panelSitePlan.is-active)` supaya tidak menabrak dock. Selector mati `.btn-save-siteplan` dihapus dari semua daftar.
+- **Verification**:
+  - Audit headless tervalidasi: label "Simpan Pilihan Unit", 1 id unik, dock 440x46 di atas nav (gap 10px), radius 9999px, mobile Beranda `getClientRects` dock = 0 (tersembunyi).
+  - Audit klik: toast "Pilihan Kavling B.02 (NAGOYA) tersimpan! Membuka Detail Unit..." tampil, localStorage `theParkSelectedSiteplanUnit` terisi, detail unit terbuka.
+  - Iframe 360/375/390/414 px: dock margin 10px, gap dock-nav 10px, widget 10px di atas dock, `noHOverflow=true`, tombol 46px.
+  - Screenshot 500x900, screenshot iframe 360px, dan 1280x900 desktop: bar tampil di atas bottom nav tanpa menutupi konten saat scroll maksimum. Catatan: transisi CSS tidak maju di headless virtual-time, jadi screenshot memakai `transition: none` pada widget; nilai layout akhir diaudit terpisah (widget bottom ±150px mobile, 156px desktop).
+  - Catatan: viewport 375/390/414 px langsung N/A (headless Edge minimum ~496px), diuji via iframe.
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+### [2026-12-01] Progress #178: Hapus Halaman Analisis Profil Buyer dan Label Persona di Ruang Cermin
+
+- **Context & Objective**: Hapus halaman analisis profil buyer (ROOM 00) dan hapus teks informasi user persona di Ruang Cermin, misal badge "P1 · KELUARGA MUDA PROFESIONAL", untuk semua hook.
+- **Key Changes Implemented**:
+  - **`index.html`**: section `#room-0` (badge "ANALISIS PROFIL BUYER · PROLOG", grid `#personaCardsGrid`, pill umur/harga/luas/klaster, kartu `#personaAnalysisCard`) dihapus total. Room 1 menjadi section aktif pertama dengan 7 step-dots (dot ke-0 dihapus, tanpa `goToRoom(0)`). Pane bottom bar Room 0 dihapus; pane Room 1 kini satu tombol "Mulai perjalanan pulang" menuju `goToRoom(2)`. Di Ruang Cermin, badge persona di `#cerminHookBox` dihapus, menyisakan kutipan hook `#chbHookQuote` saja. Tab persona (P1-P6 + Kuis Default) dan eyebrow "PILIH USER PERSONA & HOOK KAMPANYE" tetap.
+  - **`app.js`**: blok engine analisis persona dihapus (`PERSONA_DATABASE`, `currentPersona*`, `selectPersonaProfile`, `setPersonaCriterion`, `updateRoom2VisualStage`, `renderPersonaAnalysis`, `applyPersonaToHouseTour`). `revealRoomStagger` default menjadi room 1; `finishOpening` tidak lagi memanggil `renderPersonaAnalysis`; `let currentRoom = 2` dan fallback `updateRoomBottomBarUI` menjadi 2. `switchCerminPersona` tidak lagi menyentuh badge/visualTag (menghapus satu referensi `visualTagEl` yang sempat tertinggal di cabang default).
+  - **`styles.css`**: section CSS "RUANG CERMIN · USER PERSONA ANALYSIS & BUYER PROFILING SYSTEM" dan "ADAPTIVE 6-PERSONA HOOK & JOURNEY COMPONENT" dihapus (total ±14.500 karakter) plus rule `.chb-persona-badge`. Semua kelas pac/pci/criteria/chb-badge diverifikasi 0 pemakaian di HTML+JS sebelum dihapus.
+  - **`index.html`**: versi aset di-bump ke `?v=20261201_no_persona_analysis` pada tahap ini.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK setelah perbaikan referensi `visualTagEl`.
+  - Audit headless localhost: `room0Exists=false`, `badgeExists=false`, `room1Dots=7`, `room2Dots=7`, `pane0=false`, `pane1Buttons=1`, `activeRoom1=true`, `hookBox display=block`, kutipan hook benar, `visualTag` tetap "Ritme Pagi Anda", `tabs=7`, switching default/p2/p6 tanpa error, `window errors=[]`.
+  - Pencarian teks "ANALISIS PROFIL BUYER" dan "KELUARGA MUDA PROFESIONAL" tidak lagi ditemukan di konten render.
+  - Screenshot 500px: Ruang Cermin menampilkan kutipan tanpa badge persona.
+  - Catatan: imbalance brace CSS (3503 buka / 3504 tutup) sudah ada di HEAD sebelumnya, bukan dari perubahan ini.
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+### [2026-12-01] Progress #179: Halaman Unit Tersimpan Full Page Menggantikan Drawer Popup
+
+- **Context & Objective**: Unit tersimpan tidak lagi berupa popup/drawer; diubah menjadi halaman penuh dengan gaya konsisten dengan halaman lain (auth/payment).
+- **Key Changes Implemented**:
+  - **`index.html`**: markup drawer lama diganti halaman `.saved-units-page` (tetap id `#savedUnitsModal`, `display:none` default). Struktur: `.saved-page-topbar` forest berisi tombol kembali bulat biru (`.btn-detail-nav-back.btn-back-icon-only`, 44x44, ikon chevron kiri), judul serif "Unit Tersimpan (<span id="savedUnitsHeaderCount">)" dan spacer 44px, lalu `.saved-page-scroll` dengan hero eyebrow "UNIT PILIHAN ANDA", sub-teks, dan list `#savedUnitsListContainer`.
+  - **`styles.css`**: CSS drawer lama (backdrop, drawer, header, tag, title, close, body, keyframe `slideUpSaved`) dihapus diganti `.saved-units-page` (absolute inset 0, z-index 97, background `#fbf9f4`, flex column, fadeIn 0.25s), `.saved-page-topbar` (forest `#11332a`, safe-area top), `.saved-page-title` (serif), `.saved-page-scroll` (max-width 640, padding bawah + safe-area). Kartu `.saved-unit-card` diubah ke tema terang: kartu putih `#ffffff`, border `#e8e2d5`, teks `#11332a`, aksen gold `#9d7837`, tag spesifikasi `#5c6b61` di `#f4f1ea`. Komentar section diperbarui menjadi "HALAMAN UNIT TERSIMPAN".
+  - **`app.js`**: fungsi tidak berubah (`openSavedUnitsModal` set `display:flex`, `closeSavedUnitsModal`, `renderSavedUnitsDrawer`, `openUnitDetailFromSaved`, `toggleSaveUnit`, badge) karena id dan alur tetap kompatibel.
+  - **`index.html`**: versi aset di-bump ke `?v=20261201_saved_page`.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK.
+  - Audit headless isi 2 unit: `display=flex`, rect 500x900, topbar ada, tombol kembali 44x44, judul "Unit Tersimpan (2)", `cards=2`, `overflowX=false`, hit-test titik tengah = `saved-page-scroll`, `window errors=[]`. Klik kartu Detail menutup halaman (`display=none`) dan menjalankan `openUnitDetailFromSaved`.
+  - Audit headless kosong: "Unit Tersimpan (0)", `cards=0`, empty state tampil ("Belum Ada Unit Tersimpan" + tombol "Jelajahi Katalog Unit"), tanpa overflow.
+  - Iframe 360px dan 390px: kartu tetap 2, tombol kembali 44x44, `overflowX=false`.
+  - Screenshot 500px isi dan kosong: topbar forest konsisten dengan halaman auth, halaman tampil penuh tanpa potongan.
+  - Catatan: `src`/`app.js` di-cache-bust; transisi `fadeIn` tidak maju di headless virtual-time, jadi screenshot memakai animasi dimatikan (nilai layout diaudit terpisah). Viewport 375/390/414 px langsung N/A (headless Edge minimum ~496px), diuji via iframe.
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+### [2026-12-01] Progress #180: Rapikan Navbar dan Bottom Bar Lintas Halaman, Label Tidak Tertutup, Tombol Back Seragam
+
+- **Context & Objective**: Beberapa halaman menampilkan navbar/bottom bar ganda (header detail di bawah navbar landing, dock Site Plan bertumpuk di atas bottom nav), widget "Pintu Awal" menutupi label konten di Unit/Fasilitas/Mitra/Site Plan, dan tombol back tur ruang masih outline teks berbeda dari tombol back bulat biru di halaman lain.
+- **Key Changes Implemented**:
+  - **`index.html`**: CTA "Simpan Pilihan Unit" (`#btnSaveSiteplanChoice`) dipindah dari `.siteplan-bottom-dock` ke dalam `#landingBottomBar` sebagai `.bottom-bar-siteplan-action`; empat tab dibungkus `.bottom-bar-tabs`. Enam tombol back tur ruang 2-7 (`btn-back-outline` teks "Kembali") diganti `btn-detail-nav-back btn-back-icon-only` (lingkaran biru 44x44, chevron putih).
+  - **`styles.css`**: `.landing-bottom-bar` menjadi flex column (height auto, min-height 64px, radius 28px saat Site Plan aktif); `.bottom-bar-tabs` 64px; `.bottom-bar-siteplan-action` hanya tampil via `#phoneShell:has(#panelSitePlan.is-active)`. CSS `.siteplan-bottom-dock` dan clearance widget Site Plan dihapus; `#panelSitePlan` padding-bottom 150px (desktop 158px). Rule baru menyembunyikan `.floating-return-widget` saat `#phoneShell.has-landing-active` agar tidak menutupi label konten. Gaya `.siteplan-bottom-cta` dipindah ke dalam konteks action bar.
+  - **`app.js`**: `openUnitDetail` kini menyembunyikan `.landing-navbar` (display none important) sehingga header detail tidak lagi dobel dengan navbar landing.
+  - **`index.html`**: versi aset di-bump ke `?v=20261201_nav_cleanup`.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK.
+  - Audit headless DOM: Beranda 1 bottom bar, 4 tab, action hidden, widget `display:none`, tinggi 66px; Site Plan action `block`, tombol di dalam nav, tinggi bar 124px, `#panelSitePlan` padding 150px; Fasilitas dan kembali ke Beranda kembali 66px; Detail `landing-navbar` none, bottom bar none, header detail ada; tutup detail hub tampil dan navbar tetap none; Room 2 back `44x44` class `btn-detail-nav-back`, `btn-back-outline` di room bar 0.
+  - Audit iframe 360px: bar Site Plan 340px, tanpa overflow; screenshot 360px label tab utuh.
+  - Screenshot 500px: Beranda/Fasilitas/Mitra bebas widget (teks "Affiliator Clipper" dan badge Lantai 2 tidak tertutup lagi), Site Plan satu bar (CTA + 4 tab), Detail satu navbar, Room 2 back bulat biru, Surat Cinta prologue modal normal.
+  - Catatan: viewport 375/390/414 px langsung N/A (headless Edge minimum ~496px), diuji via iframe.
+- **Status**: Completed & Verified (Local only; NO remote push).
+
+### [2026-12-01] Progress #181: Laporan Harian Divisi IT 1 Desember 2026 (PDF, Template 30 November 2026)
+
+- **Context & Objective**: User meminta laporan harian berformat PDF dengan template sama seperti `Laporan_Harian_Divisi_IT_30_November_2026 (1).pdf`, disertai gambar bukti pekerjaan, identifikasi permasalahan hari ini berupa miskomunikasi dengan AI, dan daftar aset gambar fasilitas yang belum tersedia.
+- **Key Changes Implemented**:
+  - **`reports/build/laporan.html`** (baru): dokumen cetak A4 13 halaman meniru template: kop CONFIDENTIAL INTERNAL + logo Andara SVG gold, judul serif navy `#1f3864`, aksen gold `#b58b2a`, header tabel hijau `#3f6027`, badge SELESAI*/TINGGI/SEDANG/RENCANA/MENUNGGU, font Cambria (judul) dan Segoe UI (isi), footer "PT Andara Rejo Makmur - Halaman X / 13". Struktur: cover + Identitas Laporan, ISIAN LAPORAN (TOC) + Pernyataan Status, Fokus Realisasi (2 tabel), Rekapitulasi Progress + 4 stat box (9/9/0/0), Detail Checklist DEV-59 s/d DEV-67, Identifikasi Masalah (M-01 s/d M-05 miskomunikasi instruksi dengan AI) + 4.2/4.3/4.4, Ringkasan + Nilai Strategis sebelum/sesudah, Tugas Periode Berikutnya (6.1 s/d 6.6), Penutup + tanda tangan Direksi dan Taufika Retno Wulan, Lampiran A pemetaan progress/commit, Lampiran B 6 screenshot bukti, Lampiran C 7 aset fasilitas belum tersedia + 6 thumbnail + kriteria penerimaan.
+  - **`reports/build/img/`** (baru): screenshot `saved.png`, `saved_empty.png`, `siteplan.png`, `detail.png`, `mitra.png`, `cermin.png`; gambar pengganti `f_gallery.jpg`, `f_smart_living.jpg`, `f_smart_kitchen.jpg`, `f_housekeeping.jpg`, `f_estate.jpg`, `f_rental.jpg`.
+  - **`reports/Laporan_Harian_Divisi_IT_01_Desember_2026.pdf`**: hasil cetak Edge headless (`--no-pdf-header-footer --print-to-pdf`, @page A4 margin 0, `print-color-adjust: exact`), 19.353.253 byte, 13 halaman.
+  - Temp audit `_rep_*.png` dan `_rep_shot.html` dihapus setelah laporan selesai.
+- **Verification**:
+  - PDF dibaca halaman 1-13: cover, tabel identitas, TOC 12 baris, tabel 1/3/4.1/4.4/5.2, kartu tugas 6.1-6.6, blok tanda tangan, Lampiran A, screenshot B.1-B.6 beserta caption, Lampiran C (tabel 7 baris, 6 thumbnail, box kriteria) tampil utuh tanpa overflow atau teks terpotong.
+  - Footer tiap halaman konsisten "Halaman 1 / 13" s/d "Halaman 13 / 13".
+  - Screenshot sumber diambil dari app yang berjalan di `http://localhost:8000` (server lokal masih aktif).
+  - Catatan: laporan berstatus DRAFT-DALAM PROSES pada tatanan implementasi; penggantian aset fasilitas dan UAT belum selesai, tercantum eksplisit di Lampiran B/C.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-01] Progress #182: Logo Perusahaan Asli pada Laporan Harian 1 Desember 2026
+
+- **Context & Objective**: User meminta logo perusahaan seperti pada `d:\Andara\Laporan_Harian_Divisi_IT_23_November_2026.pdf` disertakan di laporan, menggantikan SVG tower aproksimasi.
+- **Key Changes Implemented**:
+  - Ekstrak gambar logo tertanam (XObject PNG 330x220) dari halaman 1 PDF 23 November via `pypdf`, simpan sebagai `reports/build/img/andara-logo.png`.
+  - **`reports/build/laporan.html`**: blok `.brandline` berisi SVG inline dan teks terpisah diganti `<img class="brand-logo" src="img/andara-logo.png">` (lebar 44mm); logo gambar sudah memuat teks "PT.ANDARA REJO MAKMUR".
+  - PDF dicetak ulang: `reports/Laporan_Harian_Divisi_IT_01_Desember_2026.pdf` (19.380.349 byte, 13 halaman).
+- **Verification**:
+  - Server lokal merespons 200 untuk `laporan.html` dan `andara-logo.png`.
+  - Halaman 1 PDF hasil cetak ulang dibaca: logo mark + "PT.ANDARA REJO MAKMUR" tampil sesuai laporan 23 November, garis gold tetap, tata letak cover tidak bergeser; footer tetap "Halaman 1 / 13".
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #183: Headline Persona Ruang Cermin Dipindah ke Frame Gambar, Judul Kuis Tetap
+
+- **Context & Objective**: User meminta judul "Pagi seperti apa yang ingin Anda bangun?" di Ruang Cermin tidak boleh hilang untuk hook/persona apa pun. Teks persona (headline hook) dipindahkan ke atas frame gambar cermin.
+- **Key Changes Implemented**:
+  - **`index.html`**: elemen baru `<p class="cermin-frame-headline" id="cerminFrameHeadline" hidden>` di dalam `.room-visual-overlay` Room 02. Versi aset naik ke `?v=20261202_cermin_frame_headline` untuk `styles.css` dan `app.js`.
+  - **`app.js`**: `switchCerminPersona` tidak lagi menimpa `#cerminRoomTitle`. Headline `data.heroJudul` diisi ke `#cerminFrameHeadline` dan `hidden=false`; mode default mengosongkan dan menyembunyikan headline. Referensi `titleEl` dihapus dari fungsi.
+  - **`styles.css`**: rule `#room-2 .cermin-frame-headline` (absolute, kiri/kanan 20px, bottom 44px, serif, `clamp(14px,3.6vw,17px)`, text shadow) dan `[hidden] { display:none }`. Area gradient overlay bawah sudah cukup gelap untuk kontras teks putih.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK.
+  - DOM dump 6 parameter (keluarga, usaha, profesional, perantau, upgrade, hadiah): judul "Pagi seperti apa..." ada tepat 1x di setiap persona; `#cerminFrameHeadline` berisi heroJudul persona masing-masing.
+  - Screenshot 500px `?keluarga` dan `?usaha`: judul kuis utuh, headline 2 baris di frame, hook quote tetap di bawah, tanpa tumpang tindih dengan label "60 detik".
+  - Uji balik mode default via iframe: headline dan hook box tersembunyi, judul serta kuis tetap tampil.
+  - Iframe 360px `?usaha`: headline 2 baris tanpa overflow horizontal, target tombol tetap 44px.
+  - Catatan: viewport 375/390/414 px langsung N/A (headless Edge minimum ~496px), diuji via iframe.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #184: Palet Navbar/Back Button, Bentuk Furnitur Kanvas, Dimensi Dinamis, Gate Paket Site Plan
+
+- **Context & Objective**: Delapan penyempurnaan UI diminta user: warna back button sesuai palet, furnitur kanvas mengikuti siluet asli (bukan kotak), dimensi `lsh-dim` dihitung dari luas ruangan terpasang, kapling non-paket tidak bisa diklik di site plan, hapus `product-showcase-section`, perbaikan bottom bar site plan, navbar semua halaman selebar beranda (full width), serta seragamkan warna navbar/bottom bar ke hijau-gold beranda.
+- **Key Changes Implemented**:
+  - **`styles.css`**:
+    - Back button (`.btn-detail-nav-back`, `.btn-salesos-nav-back`, `.btn-nav-back-circle`): gradient hutan `#1a4d3e -> #11332a -> #0b241c`, border/ikon `#dfb96d`.
+    - Semua header halaman (`top-header`, `unit-navbar-header`, `fasilitas-subpage-header`, `siteplan-navbar-header`, `surat-navbar-header`, `unit-detail-floating-header`, `mitra-subpage-header`, `salesos-subpage-header`, `saved-page-topbar`, `auth-topbar`, `persona-subpage-header`) diseragamkan ke `#0c2318` + border gold `rgba(223,185,109,0.28)`, full-bleed `width/max-width:100%`, tanpa radius samping.
+    - `room-bottom-bar`, `landing-bottom-bar`, `bottom-bar-siteplan-action`: bg `#0c2318`, full width; site plan bottom bar menumpuk CTA di atas tab dengan padding aman.
+    - `#panelSitePlan { padding-bottom:190px }` (desktop 200px) agar konten tidak tertutup bottom bar.
+    - Floating widget disembunyikan saat landing/bottom bar aktif (`display:none !important`).
+    - `.is-pkg-dimmed` untuk marker dan pill site plan: opacity turun, grayscale, `pointer-events:none`.
+    - Furnitur kanvas: `.canvas-property-item` tanpa kotak/dashed border; `.cpi-shape` berisi SVG siluet (fill hutan 8%, stroke `#11332a`), state `.is-selected` gold, `.is-collision` merah; label nama muncul saat hover/selected.
+    - Rule mati `.product-showcase-header` dihapus.
+  - **`app.js`**:
+    - Site plan: marker/pill non-paket diberi `is-pkg-dimmed` + `disabled`/`aria-disabled`; `handleSiteplanLotClick` dan `selectKavlingLot` menolak kapling di luar `currentSelectedPackageTier` dengan toast; seleksi awal memilih kapling pertama yang cocok.
+    - Denahku: `designedLenM = totalArea / lotWidthM` dipakai di `lsh-dim` dan label PANJANG kanvas (geometri kavling tetap pakai `buildingLenM`).
+    - `PROPERTY_SHAPES` + `getPropertyShapeKey`: 24 siluet SVG (bed, wardrobe, sofa, toilet, shower, dapur, taman, dst.) menggantikan ikon emoji/kotak; `renderPlacedPropertiesHtml` merender `<svg class="cpi-shape">`.
+    - `openProductTypeDetail` dihapus; `initDenahkuRoomsForLb` dan `addPropertyToRoom` kini menetapkan `type` properti.
+  - **`index.html`**: blok `product-showcase-section` (Tipologi Unit) dihapus; versi aset naik ke `?v=20261202_palette_shapes`.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK.
+  - Landing site plan 360px: `LOTS_DISABLED=24/30`, `PILLS_DISABLED=24/30`, `DOCW=360` (tanpa overflow horizontal), bottom bar di dalam viewport, floating widget `display:none`.
+  - Room 3 site plan: `ROOM3_DISABLED=12/15`, `PILLS=12/15`.
+  - Back button terhitung: gradient `rgb(26,77,62) -> rgb(17,51,42) -> rgb(11,36,28)`, border/color `rgb(223,185,109)`.
+  - Navbar beranda full width di 360px dan 900px (`DOCW == VW`), bg `rgba(12,35,24,0.96)`.
+  - Customizer: `lsh-dim` = "LT 63 m² · Bangunan 6.0m × 8.2m" (49.2 m² indoor / 6.0m), 22 elemen `.cpi-shape` tanpa kotak dashed.
+  - Catatan: viewport 375/390/414 px langsung N/A di headless Edge (minimum ~496px); diuji via iframe 360px.
+  - Scratch artifacts (`scratch/*.png`, `scratch/verify.html`) dihapus setelah verifikasi.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #185: Auto-Allow Semua Perintah Bash di Config Project
+
+- **Context & Objective**: User meminta semua perintah bash/terminal diizinkan otomatis tanpa prompt konfirmasi pada sesi mendatang untuk proyek ini.
+- **Key Changes Implemented**:
+  - **`.qoder/settings.local.json`**: `permissions.allow` diganti dari 4 pola command spesifik (`Bash(mkdir ...)`, `Bash(cd ...)`, dll.) menjadi satu rule level-tool `"Bash"` (setara `Bash(*)`).
+  - Config user `~/.qoder/settings.json` tidak diubah; trust directory `C:\Users\ASUS` sudah ada sehingga config project dimuat.
+- **Verification**:
+  - `JSON.parse` file lolos (`JSON_OK`).
+  - Sintaks dikonfirmasi dari dokumentasi Qoder CLI (permissions.md): rule `Bash` berlaku untuk seluruh perintah Bash; precedence layer: user settings < project settings.json < project settings.local.json < CLI flag/session.
+- **Status**: Completed (Local only; NO commit, NO push). Catatan: mode `bypass_permissions` masih diperlukan bila ingin melewati prompt keamanan untuk `rm` pada CWD/home/root.
+
+### [2026-12-02] Progress #186: Teks Hook/Persona Dipindah ke Frame Gambar, Judul Kuis Tetap di Kartu
+
+- **Context & Objective**: User menegaskan judul "Pagi seperti apa yang ingin Anda bangun?" tidak boleh hilang, dan teks hook/persona harus berada pada frame gambar, tidak dalam frame yang sama dengan judul kuis.
+- **Key Changes Implemented**:
+  - **`index.html`**: `.room-visual-overlay` Room 02 kini berisi `.cermin-frame-copy` (kutipan hook `#cerminFrameQuote` + headline `#cerminFrameHeadline`). Kotak hook `.cermin-hook-box`/`#chbHookQuote` dihapus dari kartu bawah. Versi aset naik ke `?v=20261202_cermin_frame_copy`.
+  - **`app.js`**: `switchCerminPersona` mengisi `frameQuoteEl` dengan `data.hookPertama`; mode default mengosongkan dan menyembunyikan kutipan + headline. Referensi `hookBox`/`quoteEl` dihapus.
+  - **`styles.css`**: rule baru `#room-2 .cermin-frame-copy` (absolute kiri/kanan 20px, bottom 42px, flex kolom, gap 7px), `#room-2 .cermin-frame-quote` (serif italic, clamp 11.5-13px, shadow), headline kini `position:static` di dalam wrapper. Rule mati `.cermin-hook-box` dan `.chb-hook-quote` dihapus.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK; tidak ada referensi tersisa ke `cerminHookBox`/`chbHookQuote`.
+  - Screenshot 500px `?keluarga`: kutipan italic + headline di dalam frame gambar; judul "Pagi seperti apa..." tetap di kartu bersama opsi kuis.
+  - Screenshot 500px `?usaha`: kutipan 1 baris, headline 2 baris, tanpa tumpang tindih dengan label "60 detik".
+  - Iframe 360px `?profesional`: VW=360, DOCW=360 (tanpa overflow); QUOTE_IN_FRAME=true; TITLE_IN_CARD=true; TITLE_SAME_FRAME_AS_QUOTE=false.
+  - Mode default (via `switchCerminPersona('default')`): QUOTE_HIDDEN=true, HEADLINE_HIDDEN=true, TITLE_VISIBLE=true.
+  - Scratch artifacts dihapus setelah verifikasi.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #187: Verifikasi Config Permission dan Wildcard Penuh Bash(*)
+
+- **Context & Objective**: User meminta isi config permission qodercli project dan global ditampilkan, lalu izin Tool Bash dibuat wildcard penuh agar semua variasi argumen (termasuk msedge.exe) auto-allow.
+- **Key Changes Implemented**:
+  - **`.qoder/settings.local.json`**: `permissions.allow` menjadi `["Bash", "Bash(*)"]`. `Bash(*)` adalah rule level-tool yang setara `Bash`; mencakup seluruh perintah dan argumen, termasuk `msedge.exe`, sehingga rule msedge khusus tidak diperlukan.
+  - **`~/.qoder/settings.json`**: tidak diubah. Isi tetap `enabledPlugins`, `security.auth`, `permissions.trustDirectories: ["C:\Users\ASUS"]`, `model.name`.
+- **Verification**:
+  - `JSON.parse` file project lolos; allow list terbaca `["Bash","Bash(*)"]`.
+  - Config dimuat saat sesi mulai; berlaku untuk sesi mendatang dalam direktori terpercaya `C:\Users\ASUS`.
+- **Status**: Completed (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #188: Tombol Back Tanpa Gold, Pakai Ivory dari Palet
+
+- **Context & Objective**: User meminta ulang 8 perbaikan UI dengan satu perubahan: tombol back semua halaman memakai warna palet tetapi tidak memakai gold. Tujuh item lain sudah terpasang di Progress #184 dan diverifikasi masih utuh.
+- **Key Changes Implemented**:
+  - **`styles.css`**:
+    - `.btn-detail-nav-back`, `.btn-salesos-nav-back`, `.btn-nav-back-circle`: gradient hutan tetap, border dan ikon diganti gold `#dfb96d` menjadi ivory `#f3efe6`; inset hover ring jadi `rgba(243,239,230,0.4)`.
+    - `.persona-subpage-header .btn-persona-nav-back` / `.btn-mitra-nav-back`: border gold menjadi `rgba(243,239,230,0.45)`, hover background `rgba(243,239,230,0.18)` + border `#f3efe6`.
+    - `.btn-cermin-back-quiz:hover`: warna gold menjadi `#f3efe6`.
+  - **`index.html`**: versi CSS naik ke `?v=20261202_back_ivory`.
+- **Verification**:
+  - Screenshot 500px halaman `?page=unit-detail&cluster=nagoya&unit=B.02`: tombol back lingkaran hijau gelap dengan chevron + border ivory, tanpa gold.
+  - Grep regresi: `product-showcase-section` 0 kemunculan; `designedLenM` dipakai di `lsh-dim` dan tag PANJANG; guard `isLotMatchingPackage` aktif; rule navbar full width ada; `PROPERTY_SHAPES` aktif.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #189: Tombol Back Tanpa Border Berwarna
+
+- **Context & Objective**: User meminta tombol back semua halaman mengikuti palet tanpa gold, dan frame/border tombol tidak perlu diberi warna.
+- **Key Changes Implemented**:
+  - **`styles.css`**:
+    - `.btn-detail-nav-back`, `.btn-salesos-nav-back`, `.btn-nav-back-circle`: `border: 2.5px solid transparent`; inset ring shadow dihapus, hanya drop shadow; background gradient hutan dan chevron ivory `#f3efe6` dipertahankan.
+    - `.persona-subpage-header` back buttons: border transparan (normal + hover).
+    - `.room-bar-pane .btn-back-outline` dan `.btn-back-outline`: border jadi transparan (sebelumnya gold/cream).
+    - `.btn-salesos-nav-back` base: border transparan.
+  - **`index.html`**: versi CSS naik ke `?v=20261202_back_noborder`.
+- **Verification**:
+  - Screenshot 500px halaman detail unit: tombol back lingkaran hijau hutan, chevron ivory, tanpa border/rim berwarna dan tanpa gold.
+  - Tujuh item lain (bentuk furnitur, lsh-dim dinamis, gate kapling non-paket, hapus product-showcase-section, bottom bar site plan, navbar full width, palet navbar/bottom bar) tidak disentuh dan terverifikasi masih ada.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #190: Verifikasi Ulang 8 Perbaikan UI (Tanpa Perubahan Kode)
+
+- **Context & Objective**: User mengirim ulang daftar 8 perbaikan. Semua sudah terpasang di Progress #184/#188/#189; sesi ini hanya memverifikasi ulang agar versi yang aktif di server terkonfirmasi.
+- **Verification**:
+  - Server menyajikan aset terbaru: `styles.css?v=20261202_back_noborder`, `app.js?v=20261202_cermin_frame_copy`, HTTP 200.
+  - Iframe 360px site plan: VW=360, DOCW=360; NAV={left:0,width:360,bg:rgba(12,35,24,0.96)}; LOTS_DISABLED=24/30; PILLS_DISABLED=24/30; bottom bar x=10,y=858,w=340,h=120 (di dalam 360x1000); floating widget display=none.
+  - Customizer: SHAPES=22, ITEMS=22 (semua properti punya SVG siluet, tanpa kotak); DIM="LT 63 m² · Bangunan 6.0m × 8.2m" (luas indoor 49.2 m² / lebar 6.0m).
+  - `product-showcase-section`: 0 kemunculan di `index.html`.
+  - Tombol back: halaman detail unit, lingkaran hijau hutan + chevron ivory, border transparan, tanpa gold.
+- **Status**: Verified (Local only; NO code change, NO commit, NO push). Catatan: 375/390/414 px langsung tidak didukung headless Edge; diuji via iframe 360px.
+
+### [2026-12-02] Progress #191: Permission Kembali ke Mode Default (Allow Once per Perintah)
+
+- **Context & Objective**: User meminta auto permission diganti menjadi "auto allow once".
+- **Key Changes Implemented**:
+  - **`.qoder/settings.local.json`**: rule permanen `["Bash","Bash(*)"]` dihapus; `permissions.allow` kosong. Ditambah `general.defaultPermissionMode: "default"`.
+  - Riset docs.qoder.com/cli/permissions.md: qodercli tidak punya field atau layer "allow once". Mode `default` meminta konfirmasi setiap perintah sensitif dan persetujuan tidak disimpan (single-use); opsi simpan hanya lewat `/allow` (layer 6) atau "allow for this session" (layer 7).
+- **Verification**:
+  - `JSON.parse` lolos; isi terbaca `{"general":{"defaultPermissionMode":"default"},"permissions":{"allow":[]}}`.
+  - Berlaku sesi mendatang (config dibaca saat start).
+- **Status**: Completed (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #192: Tombol Pintu Awal Ditampilkan Kembali di Atas Bottom Bar
+
+- **Context & Objective**: User meminta tombol akses pintu masuk dikembalikan. Tombol ini adalah FAB `#floatingReturnWidget` ("Pintu Awal") yang disembunyikan di Progress #184.
+- **Key Changes Implemented**:
+  - **`styles.css`**: rule hide dihapus; penggantinya `display:block` + `bottom: calc(150px + env(safe-area-inset-bottom, 16px))` untuk konteks landing, agar FAB duduk 8px di atas bottom bar (bar 120px).
+  - **`index.html`**: versi CSS naik ke `?v=20261202_pintu_awal_restore`.
+- **Verification**:
+  - Iframe 360px site plan: WIDGET_DISPLAY=block, BTN_TEXT="Pintu Awal", WIDGET_RECT=237,814,109,36, BAR_RECT=10,858,340,120, OVERLAP=false, DOCW=360.
+  - Screenshot: pill "Pintu Awal" terlihat, tidak menutupi baris pill kapling maupun bottom bar.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #193: Warna Realistis per Jenis Properti di Kanvas Customizer
+
+- **Context & Objective**: User meminta properti kanvas berbetuk sesuai jenisnya (bukan kotak) dan warnanya mengikuti warna properti asli.
+- **Key Changes Implemented**:
+  - **`app.js`**: `renderPlacedPropertiesHtml` menambahkan `data-shape="${shapeKey}"` pada `<svg class="cpi-shape">` sebagai kunci pewarnaan.
+  - **`styles.css`**: 23 rule `.cpi-shape[data-shape="..."]` dengan pasangan fill/stroke material asli: kasur linen + rangka kayu, lemari/meja/rak kayu, sofa fabric, TV hitam, kulkas steel, kloset/wastafel/bathtub porselen putih, shower kaca, tabebuya kuning, tanaman/bonsai hijau, koral abu, kolam biru, mobil silver, motor gelap, tangga beton. State selected (gold) dan collision (merah) tetap menimpa.
+  - **`index.html`**: versi aset `styles.css` dan `app.js` naik ke `?v=20261202_property_colors`.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK.
+  - Clone kanvas customizer (iframe 500px, dalam dokumen iframe agar CSS aktif): SHAPES=11; computed `bed=rgb(236,227,209)/rgb(138,106,74)`, `sofa=rgb(185,165,140)/rgb(122,103,81)`, `toilet=rgb(242,241,234)/rgb(154,161,162)`, `car=rgb(154,164,172)/rgb(95,104,111)`.
+  - Screenshot: kasur linen, lemari kayu, meja kayu, sanitair porselen, mobil silver, tabebuya kuning, tanaman hijau tampil di kanvas.
+  - `product-showcase-section` tetap 0 kemunculan; `lsh-dim` tetap dinamis "LT 63 m² · Bangunan 6.0m × 8.2m".
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #194: Backdrop Rumah Japandi (Atap, Dinding, Pintu, Jendela) di Kanvas Customizer
+
+- **Context & Objective**: User meminta kanvas denah customizer menyerupai rumah Japandi: atap miring (segitiga, `#8B6F47`), dinding luar, pintu tengah bawah 1.0m x 2.1m (`#6B4F2F`), dua jendela 1.2m x 1.5m (`#C8DCE6`), tanpa merusak drag-and-drop (`initCanvasDragHandlers`) dan tanpa mengubah `renderPlacedRoomsHtml()`.
+- **Key Changes Implemented**:
+  - **`app.js`** (`renderDenahkuStudio`, ~baris 11738): div `.custom-land-canvas` tetap dipertahankan (kontrak drag + child room/property layer). Di dalamnya ditambah `<svg class="canvas-house-bg">` sebagai layer latar: `<rect class="chb-wall">`, `<polygon class="chb-roof">` (tinggi 16% kanvas), 2 `<rect class="chb-window">` 60x75 px, `<rect class="chb-door">` 50x105 px. Skala 50px = 1.0m.
+  - **`styles.css`** (~baris 26680): rule `.custom-land-canvas .canvas-house-bg` absolute inset 0, 100% x 100%, `z-index:0`, `pointer-events:none`; warna `.chb-wall` stroke `#8b6f47`, `.chb-roof` fill `#8b6f47` opacity 0.92, `.chb-door` fill `#6b4f2f`, `.chb-window` fill `#c8dce6` stroke `#6b4f2f`.
+  - **`index.html`**: versi aset naik ke `?v=20261202_house_canvas` (`styles.css` dan `app.js`).
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK.
+  - Harness headless Edge (clone kanvas ke dokumen iframe, 350x625): `HOUSE_SVG=yes ROOF=1 DOOR=1 WINDOWS=2 ROOMS=10 POINTER=none ZSVG=0`.
+  - Screenshot `scratch/house-bg.png`: dinding luar coklat terlihat di tepi kanvas; room/properti tetap di atas layer latar dan tetap bisa drag (pointer-events latar none).
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #195: Label Panjang Bangunan Tetap (designedLenM = buildingLenM)
+
+- **Context & Objective**: `designedLenM` dihitung dari `totalArea / lotWidthM`, sehingga label "Bangunan 6.0m × 10.5m" ikut berubah saat ruangan ditambah (mis. totalArea 50 -> 8.3m). Label harus selalu ikut panjang bangunan dari konfigurasi LB.
+- **Key Changes Implemented**:
+  - **`app.js`** (~baris 11578): `const designedLenM = buildingLenM;` (sebelumnya `totalArea > 0 ? totalArea / lotWidthM : buildingLenM`). `buildingLenM` berasal dari `canvasH / SCALE` yang diinisialisasi dari `cfg.panjang`. Tidak menyentuh `calculateTotalCustomArea()` dan `isOverQuota`.
+  - **`index.html`**: versi aset `app.js` naik ke `?v=20261202_lb_label_fixed`.
+- **Verification**:
+  - `node --check app.js` SYNTAX_OK.
+  - `designedLenM` hanya dipakai di dua label: `.lsh-dim` (LT .. m² · Bangunan W × L) dan `.canvas-dimension-tag.left` (PANJANG). LB 60/63: `canvasH = 10.5 * 50 = 525` -> `designedLenM = 10.5`.
+  - `isOverQuota` tidak berubah; validasi "Melebihi Batas LB" tetap pakai `totalArea > cfg.lb`.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #196: Kavling Non-Paket Terlihat Disabled (Grayscale 100%, Opacity 0.35, Cursor)
+
+- **Context & Objective**: Kavling di luar paket aktif sudah `disabled` + `is-pkg-dimmed`, tetapi visual masih mirip kavling aktif. Target: grayscale 100%, opacity 0.35, cursor not-allowed, tanpa efek hover.
+- **Key Changes Implemented**:
+  - **`styles.css`** (~baris 25327): rule `.siteplan-lot-marker.is-pkg-dimmed` dan `.siteplan-lot-marker[disabled]` diubah menjadi `filter: grayscale(1)`, `opacity: 0.35`, `cursor: not-allowed`, `pointer-events: auto` (agar cursor tampil; klik tetap diblokir atribut `disabled`), border redup, tanpa shadow/scale/transition.
+  - Ditambah rule override state: `.is-pkg-dimmed:hover`, `.is-pkg-dimmed.is-active`, `.is-pkg-dimmed.is-pink-lot:hover`, `[disabled]:hover`, `[disabled].is-active` — background netral, border redup, tanpa shadow/scale, `z-index: auto`, supaya rule hover umum (baris 4709) dan pink hover tidak menimpa tampilan disabled.
+  - **`index.html`**: versi aset `styles.css` naik ke `?v=20261202_pkg_dimmed`.
+  - Tidak menyentuh `isLotMatchingPackage()` maupun `onclick`.
+- **Verification**:
+  - Harness headless Edge (file:// + styles.css): `dim: filter=grayscale(1) opacity=0.35 cursor=not-allowed pe=auto shadow=none transition=0s z=auto`; varian `is-active is-pink-lot` identik; `match` tetap glow emas + scale 1.15 + z 25; `DIM_HOVER_RULES=1`.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #197: Rapikan Bottom Bar Room 4 (Back Kiri, Hint Tengah, Next Kanan)
+
+- **Context & Objective**: Pane `#roomBarPane4` berisi back, hint lock panjang, dan tombol next. Layout harus rapi: back kiri 44px, hint tengah boleh wrap, next kanan saat muncul. Tanpa mengubah `checkUnlockProgress()` atau ID elemen.
+- **Key Changes Implemented**:
+  - **`styles.css`** (setelah rule `.room-bar-pane .nav-hint-locked`): tambah blok CSS `#roomBarPane4` (flex nowrap, gap 8px, min-width 0), back `flex: 0 0 44px`, hint `flex: 1 1 auto; width:auto; min-width:0; padding 7px 9px; font-size clamp(10px, 2.8vw, 11px); line-height 1.4; white-space normal; overflow-wrap break-word`, next `flex: 1 1 auto`. Rule lama `.nav-hint-locked { width:100% }` dan `flex:1` ditimpa oleh selector id.
+  - **`index.html`**: versi aset `styles.css` naik ke `?v=20261202_room4_bar`.
+  - `checkUnlockProgress()` tidak disentuh; ID `roomBarPane4`, `navHintLocked`, `btnNextToRoom5`, `goToRoom` tetap.
+- **Verification**:
+  - Harness headless Edge, pane dirender pada lebar 360/375/390/414: `back=16-60` (kiri), `hint 274-328px, 3 baris`, `nextRight == paneRight` (344/359/374/398), `overflowX=false`, bar height 69px.
+  - Screenshot state unlocked: tombol back bulat kiri, tombol "Intip Kehidupan Bersama" memenuhi sisa lebar dan rata kanan.
+  - Screenshot dari user tidak terbaca di sesi, verifikasi dilakukan lewat DOM + pengukuran.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #198: Seragamkan Navbar Beranda dan Navbar Room 1-7
+
+- **Context & Objective**: `.top-header` (Room 1-7) dan `.landing-navbar` (Beranda) berbeda lebar/padding/warna: landing pakai `rgba(12,35,24,0.96)` + blur + padding `10px 16px` (desktop `12px 48px`, mobile <=420px `12px`). Target: keduanya identik `#0c2318`, border-bottom gold `rgba(223,185,109,0.28)`, full width, padding `0 16px`, tinggi header tetap 52px.
+- **Key Changes Implemented**:
+  - **`styles.css`** (blok override di akhir file, setelah semua media query): `.top-header, .landing-navbar, .landing-navbar.is-scrolled` disamakan — `width/max-width 100%`, `margin 0`, `padding 0 16px`, `background #0c2318`, `border: none` lalu `border-bottom 1px solid rgba(223,185,109,0.28)`, `border-radius 0`, `backdrop-filter: none`, `box-shadow 0 4px 18px rgba(0,0,0,0.45)` (semua `!important`).
+  - Tinggi dikunci 52px (`height`, `min-height`, `max-height`) untuk `.top-header` dan `.landing-navbar`/`.is-scrolled`.
+  - Logo/brand, teks, dan warna aksen tidak diubah. `.room-bottom-bar` tetap `#0c2318` + border-top gold (sudah sesuai).
+  - **`index.html`**: versi aset `styles.css` naik ke `?v=20261202_navbar_unify`.
+- **Verification**:
+  - Harness headless Edge di viewport 496/774/1254: kedua navbar `h=52`, `bg=rgb(12,35,24)`, `borderBottom=1px rgba(223,185,109,0.28)`, `padding=0 16px`, `blur=none`, shadow sama, lebar sama dengan viewport penuh, `overflowX=false`.
+  - Override menang atas media query `12px 48px` (>=768) dan `12px` (<=420) karena blok berada paling akhir + `!important`.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #199: Marker Kavling Site Plan Nagoya/Osaka/Tokyo Tidak Overlap
+
+- **Context & Objective**: Screenshot site plan Nagoya menunjukkan marker kavling match (B.02-B.04) saling menimpa karena `.is-pkg-match` memakai `scale(1.15)`. Marker juga terasa terlalu besar. Berlaku untuk semua cluster yang memakai renderer yang sama (nagoya, osaka, tokyo).
+- **Key Changes Implemented**:
+  - **`styles.css`** (blok di akhir file): `.siteplan-lot-marker.is-pkg-match` + varian `:hover`, `.is-active`, `.is-pink-lot`, `.is-pink-lot:hover`, `.is-pink-lot.is-active` dipaksa `transform: translate(-50%,-50%) scale(0.94) !important`; `padding: 0 1px`; `animation: none`; shadow statis `0 0 8px rgba(223,185,109,0.65)`. Efek pulse yang melebar ke tetangga dimatikan.
+  - Font marker match diperkecil: `.marker-id` clamp(7.5px,1vw,10px), `.marker-sub` clamp(6.5px,0.8vw,8px).
+  - **`index.html`**: versi aset `styles.css` naik ke `?v=20261202_lot_marker_fit`.
+  - Logika `isLotMatchingPackage()`, `selectKavlingLot()`, dan data lot tidak diubah.
+- **Verification**:
+  - Harness headless Edge, overlay 600px dengan tiga lot 5% bersebelahan: `matchW=28` (lot 30px), `gap1=1.8px`, `gap2=1.8px` (positif = tidak overlap), `matchTransform=matrix(0.94,...)`, varian pink+active tetap 0.94.
+  - Marker dimmed tetap `scale(1)` + `grayscale(1)`; tidak terpengaruh.
+  - Screenshot: tiga blok hijau terpisah rapi, tanpa tumpang tindih; label lebih kecil.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #200: Hardening Navbar Beranda vs Header Room (Id-Level) + Diagnosa
+
+- **Context & Objective**: User melaporkan `.landing-navbar` masih terang/sempit setelah patch sebelumnya. Verifikasi live (iframe `index.html`, viewport 1254) menunjukkan patch lama sudah benar; ditambahkan override id-level untuk memastikan tidak kalah specificity di salinan lain.
+- **Key Changes Implemented**:
+  - **`styles.css`** (blok paling akhir): `#landingPageView` width/max-width/margin/padding dikunci; `#landingPageView > .landing-navbar` dan `.is-scrolled` dipaksa `background #0c2318`, `padding 0 16px`, `width/max-width 100%`, `border:0` + `border-bottom 1px solid rgba(223,185,109,0.28)`, tanpa backdrop-filter. Tidak menyetel `display` (logika `style.display` dari app.js tetap).
+  - `#roomBottomBar` background `#0c2318` + `border-top 1px solid rgba(223,185,109,0.28)`. Padding/tinggi bottom bar tidak diubah.
+  - **`index.html`**: versi aset `styles.css` naik ke `?v=20261202_nav_hardened`.
+- **Verification** (iframe app asli, viewport 1254):
+  - LANDING_NAV: `bg rgb(12,35,24)`, `1254x52`, `padding 0 16px`, `border-bottom 1px rgba(223,185,109,.28)`, `position sticky`, `display flex` (tidak dipaksa CSS).
+  - TOP_HEADER: bg/border/padding identik.
+  - BOTTOM_BAR: `bg rgb(12,35,24)`, `border-top 1px rgba(223,185,109,.28)`, padding `12px 16px` (tinggi aman-area tetap).
+  - Parent chain landing: `landingPageView[1254] <- phoneShell[1254] <- app-viewport[1254]` — tanpa margin/max-width sempit.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #201: Guard Inline Navbar di index.html (Beranda Tetap Hijau Penuh)
+
+- **Context & Objective**: User melaporkan `.landing-navbar` masih putih/sempit meski CSS sudah dipatch. Reproduksi alur nyata (Ruang -> Beranda) di localhost menunjukkan navbar sudah benar; guard inline dipasang agar tidak bisa kalah oleh cache/urutan stylesheet.
+- **Key Changes Implemented**:
+  - **`index.html`** (head, setelah link `styles.css`): `<style id="navbar-consistency-guard">` berisi aturan id-level yang sama dengan `styles.css`: `#landingPageView` full width tanpa margin/padding; `#landingPageView > .landing-navbar` (+`.is-scrolled`) `background-color #0c2318`, `padding 0 16px`, `width/max-width 100%`, `border-bottom 1px solid rgba(223,185,109,0.28)`, tanpa blur; `.top-header` dan `#roomBottomBar` warna/border disamakan.
+  - Tidak menyetel `display` pada elemen mana pun; logika `style.display = 'none'` di `app.js` tetap.
+  - Tinggi navbar 52px dan padding/tinggi bottom bar tidak diubah.
+- **Verification**:
+  - Headless Edge memuat `http://localhost:8000/index.html` lewat iframe, memanggil `finishTourAndExit()` (alur beranda asli), ukur setelah 4.5s: `NAV bg rgb(12,35,24) rect 496x52 x:0 pad 0 16px borderBottom 1px rgba(223,185,109,.28)`; `TOP` identik; `BOT` bg sama + `border-top` gold; chain `landing-navbar[496] <- landingPageView[496] <- phoneShell[496]`; viewport 496.
+  - Screenshot beranda: navbar hijau gelap penuh dengan logo, brand, dan tombol akun.
+  - Guard terpasang di head; tetap ada saat halaman dirender.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #202: Bottom Bar Beranda/Fasilitas Dibuat Full-Width + Diagnosa Tumpang Tindih CSS
+
+- **Context & Objective**: User melaporkan navbar & bottom bar masih terlihat hitam (gelap) dan beda lebar, termasuk di halaman Fasilitas. Diminta diagnosa: (1) ada file CSS lain yang menimpa? (2) rule mana yang menang? (3) kenapa Room 5 beda? Lalu patch final yang pasti berhasil. Tujuan: `.landing-navbar`, `.top-header`, `.landing-bottom-bar`, `#roomBottomBar` identik (bg #0c2318, full width, border gold rgba(223,185,109,0.28)), tanpa mengubah tinggi navbar 52px, tinggi bottom bar, dan logika `style.display` di `app.js`.
+- **Diagnosa**:
+  - Tidak ada file CSS lain yang menimpa. Hanya `styles.css` + `assets/leaflet/leaflet.css` (peta) + Google Fonts. `app.js` hanya menyetel `style.display` inline (tidak menyentuh warna/lebar).
+  - Pemenang cascade: guard inline `#navbar-consistency-guard` di `index.html` (id specificity, dimuat setelah link) untuk navbar; blok `!important` di akhir `styles.css` untuk kedua bar.
+  - Penyebab "beda lebar" di Beranda/Fasilitas: `.landing-bottom-bar` adalah dock pil mengambang (base `styles.css` ~10059 + media ~16795: inset 10px, `max-width:440px`, `left:50%`, `translateX(-50%)`, radius 9999, shadow hitam tebal, blur). Tour Room 5 memakai `#roomBottomBar` full-width. Karena itu lebarnya beda dan bayangan hitam tebal terlihat seperti "hitam".
+- **Key Changes Implemented**:
+  - **`styles.css`** (paling akhir): `.landing-bottom-bar` dan `.is-visible` dipaksa `position:absolute; left/right:0; bottom:0; width/max-width:100%; margin:0; padding:0 16px env(safe-area-inset-bottom,0); transform:none; background:#0c2318; border:0; border-top:1px solid rgba(223,185,109,0.28); border-radius:0; box-shadow:0 -4px 18px rgba(0,0,0,0.45); backdrop-filter:none; box-sizing:border-box`. `.landing-bottom-bar:not(.is-visible){display:none}`. `.bottom-bar-tabs{height:64px}`; siteplan action padding disesuaikan.
+  - **`index.html`**: guard inline `#navbar-consistency-guard` ditambah aturan `.landing-bottom-bar` yang sama; versi aset `styles.css` naik ke `?v=20261202_unified_bars`.
+  - Tidak mengubah tinggi `.top-header`/`.landing-navbar` (52px), tinggi bottom bar isi, maupun semua `style.display` di `app.js`.
+- **Verification** (headless Edge, iframe app asli di `http://127.0.0.1:8000`, alur `finishTourAndExit()` -> tab Beranda/Fasilitas, serta `goToRoomImmediate(5)`):
+  - ROOM 5: header `496x52 x:0 bg rgb(12,35,24) border-bottom 1px rgba(223,185,109,.28) pad 0 16px`; bottom bar `496 wide x:0 bg sama border-top 1px gold pad 12px 16px`.
+  - BERANDA: navbar `496x52 x:0 bg rgb(12,35,24) border-bottom 1px gold radius 0`; landing bottom bar `496x65 x:0 y:835 bg rgb(12,35,24) border-top 1px gold radius 0 transform none`; `scrollW=docW=496`.
+  - FASILITAS: header panel full width hijau + border gold; bottom bar `496x65 x:0 bg rgb(12,35,24) border-top 1px gold radius 0`; `tabsH=64`; `scrollW=docW=496`.
+  - Responsif 360/375/390/414 px: nav & bottom bar selalu = lebar viewport (360/375/390/414), radius 0, `scrollWidth == clientWidth` (tanpa scroll horizontal). Elemen "meluber" hanya layer dekoratif (glow) dan tile Leaflet di dalam kontainer ter-clip, bukan halaman.
+  - Screenshot Beranda & Fasilitas: navbar dan bottom bar hijau gelap penuh sampai tepi layar, border gold tipis, tab bottom bar utuh.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #203: Bentuk Navbar/Bottom Bar Dikembalikan, Background Hijau Gradient Button
+
+- **Context & Objective**: User minta bentuk bottom bar dan navbar kembali seperti semula (dock pil dan navbar asli), tetapi background diganti hijau untuk semua halaman. Hijau yang dipilih user: sama dengan tombol `.btn-castle-detail`.
+- **Key Changes Implemented**:
+  - **`styles.css`**: menghapus semua blok override bentuk dari #198/#200/#202 (full-width, padding, radius 0, transform none, tinggi 52px lock, blur off, shadow). Base CSS kembali mengatur bentuk asli: `.landing-navbar` sticky `padding 10px 16px` + blur, `.landing-bottom-bar` dock pil (`max-width 440`, `left 50%`, radius 9999, inset 10px), `#roomBottomBar` full-width `padding 12px 16px`, kolom site plan radius 28.
+  - Blok baru di akhir `styles.css` hanya menyetel background: `linear-gradient(135deg, #11332a 0%, #1e4d40 100%)` + fallback `#11332a` (persis gradient `.btn-castle-detail`) untuk `.top-header`, `.landing-navbar(.is-scrolled)`, `.landing-bottom-bar(.is-visible)`, `#roomBottomBar`, `.fasilitas-subpage-header`, `.siteplan-navbar-header`, `.unit-navbar-header`, `.surat-navbar-header`, `.unit-detail-floating-header`, `.mitra-subpage-header`, `.salesos-subpage-header`, `.persona-subpage-header`.
+  - **`index.html`**: guard inline `#navbar-consistency-guard` diringkas menjadi aturan background yang sama (tanpa aturan bentuk/display); versi aset `styles.css` naik ke `?v=20261202_bars_green_restored`.
+- **Verification** (headless Edge, iframe app asli):
+  - Beranda: navbar `496x59 x:0 pad 10px 16px sticky`; bottom bar `440x66 x:28 radius 9999 maxW 440 transform translateX(-50%) -> pill kembali`; `scrollW=docW`.
+  - Surat Cinta: header `496x52 radius 0 0 18px 18px`; Site Plan: dock `440x120 radius 28` (CTA Simpan Pilihan Unit); Fasilitas: header hijau, dock pil `440x66 radius 9999`.
+  - Room 5: header `496x52 pad 0 16px`; bottom bar `496 wide pad 12px 16px` — bentuk asli.
+  - Semua elemen di atas menghitung `background-image: linear-gradient(135deg, rgb(17,51,42) 0%, rgb(30,77,64) 100%)`.
+  - Lebar 360/414 px: pill `340`/`394` (viewport - 20), x=10, tanpa scroll horizontal.
+  - Screenshot Beranda/Fasilitas/SitePlan/Room5: bentuk asli kembali, semua bar hijau gradient.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #204: Bar Ruang 1-7 Kembali ke Skin Asli, Halaman Lain Tetap Hijau Gradient
+
+- **Context & Objective**: User minta navbar & bottom bar halaman sebelum simpan konfigurasi (Ruang 1-7) dikembalikan ke style asli; halaman lain tidak diubah (tetap hijau gradient tombol).
+- **Key Changes Implemented**:
+  - **`styles.css`** (blok akhir): `.top-header` dan `#roomBottomBar` dikeluarkan dari grup gradient. Keduanya kembali ke base `#0c2318` + blur/border asli (Ruang 1-7, termasuk Denahku).
+  - Grup gradient tetap: `.landing-navbar(.is-scrolled)`, `.landing-bottom-bar(.is-visible)`, `.fasilitas-subpage-header`, `.siteplan-navbar-header`, `.unit-navbar-header`, `.surat-navbar-header`, `.unit-detail-floating-header`, `.mitra-subpage-header`, `.salesos-subpage-header`, `.persona-subpage-header`.
+  - **`index.html`**: guard inline disamakan (`.top-header` & `#roomBottomBar` dihapus dari guard); versi `styles.css` naik ke `?v=20261202_room_bars_original`.
+- **Verification** (headless Edge, iframe app asli):
+  - Room 5: header `496x52 pad 0 16px bg rgb(12,35,24)` tanpa gradient; bottom bar `496x69 pad 12px 16px bg rgb(12,35,24)` tanpa gradient. Screenshot: bar kembali gelap asli.
+  - Beranda: navbar `496x59` + dock `440x66 radius 9999` tetap `linear-gradient(135deg, rgb(17,51,42), rgb(30,77,64))`.
+  - Fasilitas: header dan dock pil tetap gradient hijau.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #205: Ukuran Navbar Diseragamkan (Auto Layout) + Tombol Navbar Tanpa Frame
+
+- **Context & Objective**: Semua navbar halaman kecuali Ruang 1-7 harus berukuran sama dengan auto layout; tombol fitur di navbar (back, simpan, share, profile) tidak boleh punya frame (lingkaran/border/fill).
+- **Key Changes Implemented**:
+  - **`styles.css`** (blok akhir):
+    - Grup `.landing-navbar`, `.fasilitas-subpage-header`, `.siteplan-navbar-header`, `.unit-navbar-header`, `.surat-navbar-header`, `.unit-detail-floating-header`, `.mitra/salesos/persona-subpage-header` dipaksa `height:auto`, `min-height:61px`, `max-height:none`, `padding:8px 16px`, `display:flex`, `align-items:center`. `.top-header` (Ruang 1-7) tidak disentuh.
+    - Header di dalam kontainer ber-padding (`.fasilitas-subpage`, `.fasilitas-main-hub`, `.unit-catalog-page-container`, `.mitra-page-container`) diberi negative margin `clamp(14px,3.8vw,18px)` + `width:calc(100% + 2*clamp(...))` agar full-bleed.
+    - Tombol navbar tanpa frame: `.landing-bookmark-btn`, `.global-share-btn` (profile/share/simpan), `.btn-detail-nav-back`/`.btn-salesos-nav-back`/`.btn-nav-back-circle` di `.unit-detail-floating-header`: `background:transparent`, `border:0`, `border-radius:0`, `box-shadow:none`, hit area tetap `44x44`. Varian `:hover`, `:focus-visible`, `.is-active`, `.has-saved` juga netral.
+  - **`index.html`**: versi `styles.css` naik ke `?v=20261202_navbar_auto_frameless`.
+- **Verification** (headless Edge, iframe app asli, viewport 496 dan 360):
+  - Tinggi navbar: Beranda 61, Surat Cinta 61, Site Plan 61, Fasilitas 61, Unit 61, Unit Detail 61 — semua x=0 sampai tepi kanan (lebar 496/360). Ruang 5 tetap 52.
+  - Tombol Beranda: account/share/save `44x44`, `bg rgba(0,0,0,0)`, `border 0`, `radius 0`, `shadow none`; back Unit Detail `44x44` transparan di x=16.
+  - 360px: navbar 360x61 full-bleed, tiga tombol (196-344) tanpa tumpang tindih.
+  - Screenshot Beranda (ikon tanpa lingkaran), Fasilitas (navbar 61 full width), Unit Detail (back chevron tanpa bulatan).
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #206: Frame Hero Paling Atas Beranda Dipulihkan (Flex Collapse Fix)
+
+- **Context & Objective**: Hero banner paling atas Beranda ("Ada Rumah / Ada Rasa Pulang") tidak tampil lagi. Target: pulihkan frame hero terbaru sebelum terhapus, mirip Screenshot 2026-11-26 084126.png, hanya untuk Beranda.
+- **Root Cause**: `#panelBeranda` adalah `display:flex; flex-direction:column` dengan tinggi tetap + `overflow:auto`. `.beranda-top-hero-unit` (`flex: 0 1 auto`) ikut menyusut karena `overflow:hidden` membuat automatic min-height-nya 0, sehingga hero unit dan banner runtuh ke tinggi 0 dan anak 380px-nya ter-clip oleh `overflow:hidden`.
+- **Key Changes Implemented**:
+  - **`styles.css`** (blok akhir): `#panelBeranda .beranda-top-hero-unit { flex: 0 0 auto; min-height: auto; }` dan `#panelBeranda .beranda-top-video-banner { flex: 0 0 auto; }`. Diukur `.beranda-top-hero-unit` naik 0 -> 610px dan `.beranda-top-video-banner` 0 -> 203px (di 390px); banner 380px di 900px.
+  - **`index.html`**: versi `styles.css` naik ke `?v=20261202_beranda_hero_restore`.
+  - Tidak menyentuh navbar/bottom bar, Ruang 1-7, atau halaman lain.
+- **Verification** (headless Edge, iframe app asli, viewport iframe 360/390/414/900):
+  - Hero tampil dengan foto rumah, overlay hijau, eyebrow "THE PARK TOWNHOUSE", judul serif emas dua baris, subtitle, dan caption.
+  - `docScrollWidth == innerWidth` di 360, 390, 414, 900 (tidak ada overflow horizontal).
+  - Tinggi banner: 186.8px @360, 202.7px @390, 215.2px @414, 380px @900. Screenshot 390 dan 900 cocok dengan referensi.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #207: Kartu Invest Pillars Beranda Satu Baris (3 Kolom)
+
+- **Context & Objective**: `.invest-pillars-grid` di Beranda menampilkan 2 kolom sehingga kartu ketiga turun ke baris bawah. User minta semua kartu menyamping dalam satu baris.
+- **Key Changes Implemented**:
+  - **`styles.css`**: base `.invest-pillars-grid` diubah dari `repeat(2, 1fr)` + `gap:10px` menjadi `repeat(3, 1fr)` + `gap:8px`. `.invest-pillar-item` diberi `min-width: 0` agar kolom bisa menyusut tanpa overflow. Media `min-width:768px` sudah 3 kolom, tidak diubah.
+  - **`index.html`**: versi `styles.css` naik ke `?v=20261202_invest_pillars_row`.
+- **Verification** (headless Edge, iframe app asli):
+  - 360px: 3 kolom x 105px, 1 baris, docScrollW 360 = innerW.
+  - 390px: 3 kolom x 115px, 1 baris, docScrollW 390 = innerW. Screenshot: tiga kartu sejajar, tidak ada kartu di bawah.
+  - 900px: 3 kolom x 273px, 1 baris.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #208: Kartu Cluster Hero Beranda Menjadi Carousel (Nagoya, Osaka, Tokyo)
+
+- **Context & Objective**: `.cluster-castle-hero-card` (theme-nagoya) diminta menjadi carousel menarik berisi Nagoya, Osaka, dan Tokyo.
+- **Key Changes Implemented**:
+  - **`index.html`**: isi kartu diganti scaffold carousel: `.castle-carousel-viewport` > `#castleCarouselTrack`, tombol panah `#castleCarouselPrev/#castleCarouselNext` (44x44), dots `#castleCarouselDots`, lalu tombol CTA tetap. Kartu tetap `id="showcaseHeroCard"`.
+  - **`app.js`**: fungsi baru `buildClusterCarousel()` membangun 3 slide dari `SHOWCASE_CLUSTER_DATA` (judul, tagline, banner, harga, 6 stat). Tambah `applyShowcaseCarousel()`, `syncShowcaseClusterUI()`, swipe pointer, autoplay 6.5s (berhenti saat interaksi, pause hover/focus, hormati `prefers-reduced-motion`), serta sinkron pill klaster Beranda + Site Plan. `switchBerandaShowcaseCluster()` kini memindah track; `initLandingPage()` memanggil `buildClusterCarousel()`.
+  - **`styles.css`**: blok carousel (track flex + transform 0.55s, slide 100%, panah glass 44x44, dots 44px hit area dengan indikator emas, mode reduced-motion).
+  - **`index.html`**: versi `styles.css` naik ke `?v=20261202_cluster_carousel`.
+- **Verification** (headless Edge, iframe app asli):
+  - 3 slide bernama Nagoya, Osaka, Tokyo; tinggi slide sama 352px (390px), viewport 352px.
+  - Klik panah next: active 0->1, theme nagoya->osaka, dot 0->1, transform -360px; klik dot ke-3: active 2, theme tokyo, transform -721px. Tanpa error JS.
+  - 360/390: `docScrollWidth == innerWidth` (tidak ada overflow). Screenshot 390 (Tokyo slide, panah, dots emas, CTA) dan 900 rapi.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #209: Background Map Filter Dropdown Bar Menjadi Hijau
+
+- **Context & Objective**: `.map-filter-dropdown-bar` (Beranda dan Site Plan) diminta berlatar hijau, menggantikan hitam `#091712`.
+- **Key Changes Implemented**:
+  - **`styles.css`**: base `.map-filter-dropdown-bar` (baris 1702) dan override gabungan `#mapFilterDropdownBar, #berandaMapFilterDropdownBar, .map-filter-dropdown-bar` (baris 24360) diubah ke `linear-gradient(135deg, #11332a 0%, #1e4d40 100%)` + `background-color: #11332a`, sama dengan tombol `.btn-castle-detail`.
+  - **`index.html`**: versi `styles.css` naik ke `?v=20261202_mapfilter_green`.
+- **Verification** (headless Edge, iframe app asli, 390px):
+  - `berandaMapFilterDropdownBar`: `background-image: linear-gradient(135deg, rgb(17,51,42) 0%, rgb(30,77,64) 100%)`, tinggi 58px.
+  - `mapFilterDropdownBar` (Site Plan): gradient sama (computed), meski panel sedang tersembunyi.
+  - Screenshot 390: bar hijau dengan label emas "Radius"/"Fasilitas" dan select tetap terbaca. Tanpa overflow (`docScrollW == innerWidth`).
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #210: Dropdown Map Filter Dibuat Cerah Dalam Palet
+
+- **Context & Objective**: Select Radius/Fasilitas pada `.map-filter-dropdown-bar` (kini hijau) diminta memakai warna cerah namun tetap palet brand.
+- **Key Changes Implemented**:
+  - **`styles.css`**: `.map-filter-select` di base (baris 1737) dan override id-level (baris 24422) diubah dari hijau gelap/transparan menjadi cream `#f7ecd6` dengan teks forest `#11332a` dan border emas `#dfb96d`. Hover/focus memakai `#fffaf0` + border `#c59b48`. `option` ikut cream dengan teks forest agar dropdown native konsisten.
+  - **`index.html`**: versi `styles.css` naik ke `?v=20261202_mapfilter_bright_selects`.
+- **Verification** (headless Edge, iframe app asli, 390px):
+  - Computed select Beranda: `background rgb(247,236,214)`, `color rgb(17,51,42)`, `border rgb(223,185,109)`, tinggi 38px.
+  - Screenshot 390: dua dropdown cream cerah, teks hijau tua, border emas, bar hijau tetap kontras. `docScrollW == innerWidth` (tanpa overflow).
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #211: Canvas Studio Putih Tanpa Cela, Furnitur Resizable, Dinding Ruangan Saling Terhubung
+
+- **Context & Objective**: Pada studio kustomisasi tata ruang: (1) furnitur bisa diubah ukurannya, (2) satu canvas tidak boleh menyisakan ruang kosong, (3) canvas berlatar putih, (4) saat satu ruangan digeser ke arah tetangganya, outline/dinding ruangan tetangga ikut bergeser sehingga ruangan tetap saling terhubung.
+- **Key Changes Implemented**:
+  - **`app.js` — `layoutRoomsInFootprint`**: baris hasil packing diskalakan mengisi lebar canvas penuh dengan lebar proporsional berbasis luas (area-preserving), lalu dibulatkan memakai metode largest-remainder agar total lebar tiap baris tepat `canvasWpx` (tanpa overflow pembulatan). Room yang terlalu sempit diberi lebar minimum 24px dengan meminjam dari room terlebar di baris yang sama, sehingga jumlah lebar tetap tepat.
+  - **`app.js` — `roomsFillCanvasFootprint`**: kini mensyaratkan bounding box room benar-benar menyentuh dan tidak melewati canvas (`|maxX-canvasW|<=2`, `|maxY-canvasH|<=2`) serta coverage 0.99–1.01. Layout desain yang meluber tidak lagi dianggap pas, sehingga packing gap-free dipakai.
+  - **`app.js` — `renderPlacedRoomsHtml` & `getRoomPixelDimensions`**: floor ukuran minimum 45x35px dihapus (menjadi `Math.max(1, round(...))`). Floor lama memperbesar room sempit (mis. f1_r5 32px jadi 45px) sehingga DOM meluber ~1.3% dan coverage >100%.
+  - **`app.js` — `slideRoomWalls`**: ditulis ulang. Delta drag di-clamp ke sisa ruang tetangga (min 24px) dan batas canvas alih-alih langsung gagal; tetangga kiri/atas ikut melebar, tetangga kanan/bawah menyusut sehingga 100% area tetap tertutup. Gerakan yang akan membuka celah di tepi canvas (tanpa tetangga penyerap) di-nolkan.
+  - **`app.js` — `initCanvasDragHandlers`**: mode `resize-prop` (grip sudut) untuk mengubah ukuran furnitur, plus alur drag room memakai `slideRoomWalls` + `syncCanvasRoomsFromData` + `refreshRoomGeometryUI`.
+  - **`styles.css`**: canvas dan container studio dipaksa `background:#ffffff`, `background-image:none`, `.canvas-house-bg` disembunyikan; grip resize furnitur `.cpi-resize-handle` 44x44px muncul saat hover/selected.
+  - **`index.html`**: versi `styles.css` dan `app.js` naik ke `?v=20261202_customizer_white_connected`.
+- **Verification** (headless Edge, iframe app asli, `renderDenahkuStudio('room4DenahkuStudioContainer',{lb:75})`):
+  - `CANVAS_BG rgb(255,255,255)`, `BG_IMAGE none`; canvas 300x517 (offset 308x525 termasuk border 4px).
+  - `AREA_SUMMARY 49.0 m² / LB 75 m²`, status `Dalam Batas LB` (tidak over-quota).
+  - `ROOMS 10 COVERAGE_PCT 100.0` sebelum drag dan `COVERAGE_AFTER_PCT 100.0` sesudah drag; tidak ada space kosong.
+  - Furnitur resize: properti 75x75 -> 116x100 via `.cpi-resize-handle` (handle 40x40 terdeteksi, `HANDLE_LINK true`, tanpa kelas collision).
+  - Drag room f1_r4 ke kiri: A left 203->175, C width 203->175, B left 268->240 width 32->60; `ADJACENCY_A_B 0` (dinding tetap menempel), coverage tetap 100.0.
+  - `DOC_OVERFLOW 900/900` (tanpa scroll horizontal). Screenshot 900 dan 390px: room mengisi penuh footprint di atas canvas putih, layout mobile 390 tanpa overflow.
+  - `node --check app.js` lolos.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #212: Semua Foto Memakai Asset Terbaru Dari Google Drive (Site Plan & Denah Tetap)
+
+- **Context & Objective**: User meminta seluruh asset foto memakai file terbaru dari Drive folder `1Tba1x_isAW8qQqhZuTdbFTOol_AM1Xfa`, kecuali site plan. Pilihan user: "Semua foto, denah tetap" — foto diganti, denah cluster dan ikon SVG tetap.
+- **Key Changes Implemented**:
+  - Sumber terbaru yang dipakai: `ASET ARSITEK TPT/THE PARK TOWNHOUSE` (CLUSTER NAGOYA, CLUSTER OSAKA & TOKYO, INTERIOR 2-12-2026 & 30-11-2026), plus `Foto/DRONE VIEW LOKASI` dan render KAWASAN. File diunduh dari Drive lalu dikonversi (JPEG q85 maks 1920px; PNG maks 1600px) dan menimpa nama file lama di `assets/drive/` + `assets/` agar referensi kode tidak berubah.
+  - Pemetaan utama: `gate.png` (boulevard arch), `gate-nagoya.jpg`/`gate-senja.jpg` (gate Nagoya/Senja), `house.jpeg` (fasade Diamond), `housee.jpeg` (fasade Plat), `katalog_diamond/gold/plat` -> slot housee/view, `view-diamond.jpg` (fasade Diamond), `view-gold.jpg` (fasade Gold), `kawasan-aerial.jpg`/`kawasan-memanjang.jpg` (aerial + deret unit), `alun-alun.jpg`/`aerial-drone.jpeg` (drone map), `interior-living/kitchen/bedroom.jpg` (R.Tamu/Dapur/Kamar Tidur), `clubhouse.png`/`clubhousee.png`/`clubhouse-sunset.jpg`, `dalam-6/9/12.png` (R.Makan/Kamar/R.Makan nook), `assets/room-bersama.jpg`, `assets/room-veranda.jpg`, `assets/townhouse-hero.jpg`.
+  - Tidak diganti: site plan (`siteplan-nagoya/osaka/tokyo`), denah (`denah-tipe60/110`), logo, door-leaf, ikon SVG `assets/rooms/*`, leaflet, dan `clubhouse-gym/lounge-bar/pool-minigolf` (tidak ada file lebih baru yang cocok di Drive tree arsitek).
+  - **`index.html`**: semua ref foto diganti ditambah query `?v=20261202_drive_assets_newest`; versi `styles.css` & `app.js` naik ke `?v=20261202_drive_assets_newest`.
+  - **`app.js`**: ref foto (termasuk data kartu unit dan galeri kamar) diberi query versi yang sama. Tanpa perubahan logika.
+  - Backup file lama tersimpan di `scratch/backup-drive/` (scratch ter-gitignore).
+- **Verification**:
+  - Contact sheet kandidat dan hasil akhir diperiksa visual sebelum/sesudah penempatan; pemetaan sesuai konteks (landscape untuk bg-scene, interior untuk kartu).
+  - `curl` 23 URL asset baru di `http://127.0.0.1:8000/...` semuanya `200`.
+  - `node --check app.js` lolos.
+  - `git status` site plan hanya menampilkan perubahan lama (mtime 2026-12-01), bukan dari sesi ini; denah (mtime 2026-11-22) tidak tersentuh.
+  - Screenshot Beranda 900px: hero menampilkan fasade terbaru dengan benar.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #213: Lebar Kanvas Bisa Diubah, Luas Bangunan Tetap
+
+- **Context & Objective**: Pada studio kustomisasi tata ruang, lebar kanvas harus bisa diubah-ubah sementara luas bangunan tetap; memperbesar lebar otomatis memperpendek panjang (luas konstan).
+- **Key Changes Implemented**:
+  - **`app.js` — kontrol UI**: bar `LEBAR KANVAS` ditambahkan di studio (setelah tab lantai) berisi slider (`onchange`), tombol stepper `-`/`+` (44x44), dan readout `lebar × panjang`. Hint menampilkan luas terkunci dan arah perubahan.
+  - **`app.js` — `setDenahkuCanvasWidth(widthM, containerId)`**: menyimpan `areaPx = w*h` sebagai konstanta, menghitung `newW = round(widthM*50)` dan `newH = round(areaPx/newW)`, lalu menskalakan room secara anisotropik `sx=newW/oldW`, `sy=newH/oldH`. Sisi room dibulatkan dari koordinat absolut (bukan lebar per room) agar dinding bersama tetap rapat dan coverage tetap 100%. Furnitur di `customPropertiesByFloor` ikut diskalakan. `canvasPxByFloor[floor]` diperbarui, studio dirender ulang, lalu `fitDenahCanvasToViewport`.
+  - **`app.js` — `nudgeDenahkuCanvasWidth(deltaM)`**: stepper +/- 0.5 m memanggil setter.
+  - **`app.js` — `renderDenahkuStudio`**: `lotWidthM` kini diturunkan dari `canvasW/50` (bukan `cfg.lebar`) sehingga header `Bangunan W × H`, frame kavling, dan panjang kavling ikut lebar baru. Rentang slider dihitung dari luas: panjang dibatasi 4–14 m (lebar `area/14 .. area/4`, cap 16 m) dan selalu menyertakan lebar saat ini agar preset tinggi (LB 70/110) tidak keluar rentang.
+  - **`styles.css`**: gaya `.denah-canvas-size-bar`, `.dcs-step` (44x44), `.dcs-range` (accent hijau), `.dcs-readout`; readout turun baris penuh di <=520px.
+  - **`index.html`**: versi `styles.css` dan `app.js` naik ke `?v=20261202_canvas_area_lock`.
+  - Perubahan lebar bersifat per lantai (mengikuti `canvasPxByFloor[floor]`); ganti LB memanggil `initDenahkuRoomsForLb` dan mereset ke dimensi preset.
+- **Verification** (headless Edge, iframe app asli):
+  - LB75 (lt 63): awal `6.0 x 10.3 m` (62.0 m²) -> `8.0 x 7.8` (62.1) -> `11.0 x 5.6` (62.0); clamp `4.4 x 14.0` dan `15.5 x 4.0`. `COVERAGE 100.0%` di semua langkah; `AREA_SUMMARY 49.0/48.7 m² / LB 75`, status `Dalam Batas LB` tidak berubah.
+  - LB70 (lt 88): `7.0 x 6.5` -> `8.0 x 5.7`; slider `[3.5..11.4]`; coverage 100%; summary `60.1 m² / LB 70` tetap `Dalam Batas LB`.
+  - LB110 (lt 110): `8.8 x 8.2` -> `8.0 x 9.0`; clamp `5.1 x 14.0` dan `16.0 x 4.5`; slider `[5.1..16]`; coverage 100%; status `Melebihi Batas LB` tetap sama seperti sebelum resize (data preset, bukan efek fitur).
+  - Mobile 360/375/390/414: `docScrollWidth == innerWidth` (tanpa overflow horizontal); bar muat (mis. 390: `40..350`, tinggi 120px); target stepper computed `44x44`; readout berubah benar pada 6.0/8.0/11.0/5.5 m.
+  - Desktop `DOC_OVERFLOW 900/900`. Screenshot: `scratch/shot-canvas-init.png`, `scratch/shot-canvas-w8.png`, `scratch/shot-canvas-mobile-w8.png`.
+  - `node --check app.js` lolos.
+  - Catatan: app memiliki perilaku lama yang otomatis membuka halaman unit setelah ~2 detik; harness memanggil `goToRoomImmediate(4)` sebelum mengukur agar terukur saat terlihat. Tidak terkait fitur ini.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #214: Landing Nav Actions Lebih Rapat dan Bar Lebih Ramping
+
+- **Context & Objective**: `.landing-nav-actions` diminta jaraknya lebih dekat dan frame-nya tidak terlalu besar (bar landing terlalu tinggi).
+- **Key Changes Implemented**:
+  - **`styles.css`** (akhir file, menimpa aturan navbar bersama di baris 29019): `.landing-navbar`/`.is-scrolled` `min-height: 50px`, padding atas/bawah `3px`; `.landing-navbar .landing-nav-actions` `gap: 2px`; media `<=420px` padding kiri/kanan `12px`.
+  - Tombol akun/share/bookmark tetap target sentuh `44x44` (tidak diperkecil), hanya jarak antar tombol yang rapat.
+  - **`index.html`**: versi `styles.css` naik ke `?v=20261202_landing_nav_tight`.
+- **Verification** (headless Edge, iframe app asli):
+  - 360/390/414: `NAV_H 51`, padding `3px 12px`, actions `gap 2px`, tombol `44x44`, jarak antar pusat `46,46` (sebelumnya 52), right margin 12, `scrollWidth == innerWidth` (tanpa overflow).
+  - 900: `NAV_H 51`, padding `3px 16px`, gap 2, margin kanan 16, tanpa overflow.
+  - Screenshot `scratch/nav-900.png` dan `scratch/nav-390.png`: tiga ikon rapat di kanan, bar lebih tipis, bottom bar mobile tetap utuh.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #215: Tinggi Frame Distance Chips Auto Fit Konten
+
+- **Context & Objective**: `.distance-chips` diminta tingginya mengikuti konten (tanpa ruang vertikal ekstra).
+- **Key Changes Implemented**:
+  - **`styles.css`** — `.distance-chips`: tambah `height: auto`, `min-height: 0`; padding vertikal `2px/6px` -> `0`, padding samping tetap `2px`.
+  - `.landing-section-card .distance-chips`: padding `4px 2px 8px` -> `0 2px`.
+  - `#room-3 .distance-chips`: padding `2px 0 4px` -> `0`, plus `height: auto`, `min-height: 0` (grid tetap auto rows).
+  - Tinggi chip (`min-height: 46px` beranda, `44px` room 3) tidak diubah, jadi target sentuh tetap.
+  - **`index.html`**: versi `styles.css` naik ke `?v=20261202_distance_chips_fit`.
+- **Verification** (headless Edge, 390px):
+  - Beranda: container `H 46`, `scrollHeight/clientHeight 46`, chip `46,46,46`; sebelumnya `H 58`. Kartu induk menyusut 1379 -> 1367px.
+  - Room 3: container `H 192/194` (4 baris x 44 + 3 gap x 6), tanpa padding ekstra; sebelumnya tinggi 198/200.
+  - Screenshot `scratch/chips-beranda-fit-390.png` dan `scratch/chips-beranda-fit-900.png`: strip rapat, chip tidak terpotong, layout desktop tetap rapi.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #216: Halaman Profil Diselaraskan Dengan Gaya Halaman Lain
+
+- **Context & Objective**: Halaman Akun Pembeli/Akun Saya (`#authView`) dan Pembayaran (`#paymentView`) tampil beda dari halaman lain: latar putih polos, topbar hijau flat `#0c2318`, form tanpa kartu, tombol flat. Diselaraskan ke chrome situs: topbar gradient `#11332a -> #1e4d40` tinggi 61px, latar cream, kartu putih border `#e8e2d5` radius 14, CTA gradient forest.
+- **Key Changes Implemented**:
+  - **`styles.css`**:
+    - `.auth-page-view, .payment-page-view`: background `#ffffff` -> `#fbf9f4` (cream, sama dengan halaman saved units).
+    - `.auth-topbar`: background jadi `linear-gradient(135deg, #11332a 0%, #1e4d40 100%)`; `min-height: 61px`; padding `calc(8px + safe-area) 16px 8px` (sinkron dengan navbar halaman lain).
+    - `.auth-form`: kini kartu putih (padding 16, border `#e8e2d5`, radius 14, shadow halus).
+    - `.auth-account`: kartu putih radius 14; `.auth-account-card` jadi panel inset cream radius 10.
+    - `.auth-submit`: flat `#11332a` -> gradient forest + hover `filter: brightness(1.12)`; radius 12.
+    - `.auth-secondary-btn`, `.auth-logout-btn`: radius 12 + hover lembut; logout dalam `.auth-account` `margin-top: 0`.
+    - `.auth-input`: radius 10 -> 12. `.auth-tabs`: border `#e8e2d5`, radius 14, margin 14.
+  - **`index.html`**: versi `styles.css` naik ke `?v=20261202_profile_style_match` (app.js tidak berubah).
+- **Verification** (headless Edge, harness iframe `scratch/profile-shot.html`):
+  - 360/390/414/900: `scrollWidth == innerWidth`, 0 elemen overflow.
+  - Topbar 61px dengan gradient terhitung; form card radius 14; `.auth-scroll` max 640px dan center di 900.
+  - Screenshot: `scratch/profile-login-after.png`, `scratch/profile-account-after.png`, `scratch/profile-account-after-900.png` (login, akun mobile, akun desktop).
+  - Payment page memakai class yang sama; tanpa perubahan markup.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #217: Tombol Simpan Pilihan Unit Dipisah Dari Bottom Bar
+
+- **Context & Objective**: Tombol "Simpan Pilihan Unit" di panel Site Plan menempel langsung di atas tab bottom bar (gap 0) dan menyatu dengan kapsul nav. Diminta dipisah agar terbaca sebagai tombol tersendiri.
+- **Key Changes Implemented**:
+  - **`styles.css`**:
+    - `#phoneShell:has(#panelSitePlan.is-active) .bottom-bar-siteplan-action`: `position: absolute`, `left/right: 6px`, `bottom: calc(100% + 12px)`, `width: auto` (sebelumnya static, width 100%, nempel di dalam bar).
+    - Bottom bar saat Site Plan aktif kembali ke `border-radius: 9999px` (tabs saja di dalam kapsul).
+    - CTA diberi shadow `0 10px 26px rgba(0,0,0,0.42)` agar terangkat.
+    - Media `min-width: 768px`: inset CTA `10px` agar sejajar dengan padding bar desktop.
+    - Hapus `min-width: 400px` bottom bar khusus Site Plan (tidak perlu lagi karena CTA keluar dari bar).
+  - **`index.html`**: versi `styles.css` naik ke `?v=20261202_siteplan_cta_float`.
+- **Verification** (headless Edge, harness `scratch/bottombar-shot.html`):
+  - 360/375/390/414/900: `scrollWidth == innerWidth`, 0 overflow.
+  - 390: bar `370x66` radius 9999, CTA `356x46` di `y700-746`, bar mulai `y757`; gap tombol ke bar 11px, ke tabs 12px.
+  - 900: CTA `291..609` sejajar tabs `291..609`; gap 11/12px.
+  - Screenshot: `scratch/bottombar-before-390.png` (menempel), `scratch/bottombar-final-390.png`, `scratch/bottombar-final-900.png`.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #218: Halaman Site Plan Diselaraskan Dengan Color Palette Situs
+
+- **Context & Objective**: Halaman Site Plan masih memakai warna di luar palet brand (Material/Tailwind green, amber, slate, emerald, blue, mint). Semua warna permukaan Site Plan diselaraskan ke palet forest `#11332a/#1e4d40/#0c2318`, cream `#fbf9f4/#f1ece0/#f3efe6`, gold `#dfb96d/#e5d3af/#f6e3b0/#9d7837`, teks `#5c6860/#d8d2c4`.
+- **Key Changes Implemented**:
+  - **`styles.css`**:
+    - Badge marker map: `.siteplan-lot-marker:hover/.is-active` dan versi `.sync-masterplan-card` dari hijau Material `#2e7d32` + glow `#4caf50` menjadi forest `rgba(30,77,64,.9)` + border/glow gold `#dfb96d`.
+    - `.siteplan-lot-marker.is-pink-lot` (dua duplikat: base dan sync) dari pink `#d81b60` menjadi bronze-gold `rgba(180,110,52,.5)` border `#f0c192` (tetap terbedakan dari lot paket match).
+    - `.kavling-status-badge` base dari hijau `rgba(46,125,50,.25)/#81c784` menjadi gold `rgba(223,185,109,.15)/#e5d3af`.
+    - `.siteplan-shm-badge` (badge SHM di header site plan) disamakan ke gold/cream.
+    - `.kavling-pill-btn:hover/.is-active` border `#4caf50` + glow hijau menjadi gold `#dfb96d`.
+    - `.kavling-pill-btn.is-pkg-match` teks `#fef08a` menjadi `#f6e3b0`; keyframe `pulsePkgMatch` highlight `#fef08a` menjadi `#f6e3b0`.
+    - `.pipm-badge` tier: gold `#b45309` -> `#dfb96d` bg + forest text; platinum slate -> cream `#f1ece0`; diamond emerald -> forest `#1e4d40` + gold text; ekonomis blue -> forest `#11332a` + cream text.
+    - `.sapb-fit-summary` mint `#a7f3d0` -> `#e5d3af`.
+    - `.sync .kavling-status-badge.status-booked`: hapus border duplikat `#ffe082` (Material amber); `.status-sold` Material red `#ffebee/#c62828/#ffcdd2` -> muted `#fbeeec/#8a3b30/#eed3cc`.
+    - `.supc-status-badge`: green/amber/red Tailwind -> forest `#11332a`/gold `#dfb96d`/maroon `#8a3b30` dengan teks cream; `.supc-specs` slate `#cbd5e1` -> `#d8d2c4`.
+    - `.tier-ekonomis` card dan `.eco-pill` hijau -> forest/gold; `.eco-lb-hint`, `.pbc-lbl`, `.eco-lb-btn`, `.denah-floor-btn`, `.dfb-badge` slate/amber -> cream/gold; `.denah-floor-btn.is-active` `#2d6a4f/#a7f3d0` -> `#1e4d40/#dfb96d`.
+    - `.denah-lb-fit-hint` Tailwind green -> forest pada `#eef5f1`; `.denah-lb-btn` bg `#faf8f2`, teks kecil `#857b6f`.
+    - Section "Tipe Gold & Diamond": `.spec-title-tag` `#2e7d32` -> `#8a6a1f`; `.spec-feat-dot` `#2e7d32` -> `#9d7837`.
+  - **`index.html`**: versi `styles.css` naik ke `?v=20261202_siteplan_palette`.
+- **Verification** (headless Edge, harness iframe `scratch/siteplan-palette.html`):
+  - 360/375/390/414/900: `scrollWidth == innerWidth`, tanpa overflow horizontal.
+  - Computed: `.sapb-fit-summary` `rgb(229,211,175)`, `.pipm-badge.tier-gold` bg `rgb(223,185,109)` text `rgb(17,51,42)`, marker active border `rgb(223,185,109)`, badge SHM `rgba(223,185,109,.15)`, `.supc-status-badge` forest `rgba(17,51,42,.92)`, `.spec-title-tag` `rgb(138,106,31)`, `.spec-feat-dot` `rgb(157,120,55)`.
+  - Screenshot: `scratch/siteplan-palette-final.png` (390, full page).
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #219: Laporan Harian Divisi IT 2 Desember 2026 + Verifikasi Konektivitas Ruangan
+
+- **Context & Objective**: Menyusun laporan harian 2 Desember 2026 mengikuti template `Laporan_Harian_Divisi_IT_01_Desember_2026_Taufika.pdf` (13 halaman: cover, identitas, isian, fokus, rekap, checklist, identifikasi masalah, ringkasan, tugas berikutnya, penutup, Lampiran A/B/C) dengan lampiran snapshot. Masalah utama yang diidentifikasi: kustomisasi ruangan agar setiap ruangan tetap terhubung saat ruangan sampingnya digeser.
+- **Key Changes Implemented**:
+  - **`reports/laporan-2026-12-02/laporan.html`** (baru): dokumen A4 13 halaman bergaya template (navy `#16365c`, green `#3c6b46`, gold `#c9a45c`), header "CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT • 2 DESEMBER 2026", footer "Halaman X / 13", pill status SELESAI*/TINGGI/SEDANG/DRAFT.
+  - **Isi laporan**: identitas IT-LH-02-DEC-2026; Bagian 1 fokus (DEV-68 konektivitas ruangan, DEV-69 palet Site Plan, DEV-70 CTA, DEV-71 profil); Bagian 2 rekap (stat 4/4/1/18-18); Bagian 3 checklist DEV-68..71; Bagian 4 M-01 TINGGI "ruangan terputus saat tetangga digeser" (slideRoomWalls, snap 12px, min 24px) + M-02/M-03 + 4.2/4.3/4.4; Bagian 5 ringkasan + tabel sebelum/sesudah; Bagian 6 tugas (UAT, commit, aset, pengesahan); Bagian 7 penutup + tanda tangan.
+  - **Lampiran A**: pemetaan progress #216-#219 -> DEV-71/70/69/68 (belum di-commit).
+  - **Lampiran B**: B.1/B.2 denah sebelum/sesudah digeser +46 px; B.3 palet Site Plan; B.4 CTA Simpan Pilihan Unit + kotak keterbatasan bukti visual.
+  - **Lampiran C**: tabel verifikasi f1_r6/f1_r7/f1_r8 (Toilet 2 lebar 1,46->2,38 m; R. Tamu x 73->119 px; Tangga 1,56->0,64 m) dan metrik 18/18 tepi bersama rapat, 0 celah.
+  - **Aset** `reports/laporan-2026-12-02/assets/`: `logo-arm.jpg` (ekstrak dari PDF template), `ruang-before.png`, `ruang-after.png`, `siteplan-palette.png` (crop ulang 680x1404), `bottom-bar-cta.png` (crop ulang tanpa teks debug harness).
+  - **PDF** `reports/laporan-2026-12-02/Laporan_Harian_Divisi_IT_02_Desember_2026_Taufika.pdf` dirender via Edge `--print-to-pdf --no-pdf-header-footer`.
+- **Verification**:
+  - `pypdf`: 13 halaman, semua A4 (595x842 pt). Halaman 1-13 dibaca ulang secara visual; halaman 6 sempat overflow ke footer, diperbaiki dengan tabel dense + pemangkasan baris parameter; halaman 12 sempat memuat teks debug harness, diperbaiki dengan crop ulang `bottom-bar-cta.png`.
+  - Angka konektivitas dari pengukuran DOM harness `scratch/customizer-connect.html`: 18 pasangan tepi bersama unik sebelum dan sesudah drag, 0 celah, tidak ada ruangan < 24 px.
+  - Tidak ada file aplikasi (`index.html`, `app.js`, `styles.css`) yang diubah pada entri ini.
+- **Status**: Completed & Verified (Local only; NO commit, NO push). Laporan berstatus DRAFT sampai UAT perangkat nyata + pengesahan Direksi.
+
+### [2026-12-02] Progress #220: Format Laporan Disamakan dengan Template 1 Desember + Progress Harian Lebih Rinci
+
+- **Context & Objective**: Menindaklanjuti permintaan pengguna agar format laporan 2 Desember 2026 sama persis dengan template `Laporan_Harian_Divisi_IT_01_Desember_2026_Taufika.pdf` dan agar progress hari ini diuraikan lebih rinci. Entri #219 hanya mencatat versi awal; entri ini mencatat penulisan ulang format dan pendetailan isi.
+- **Key Changes Implemented**:
+  - **`reports/laporan-2026-12-02/laporan.html` ditulis ulang** mengikuti tata letak template: halaman 1 cover (logo kiri, blok judul kanan, dua kotak status biru draft + hijau dalam proses) sekaligus tabel Identitas Laporan berkepala navy; halaman 2 "ISIAN LAPORAN" berisi daftar isi + kotak pernyataan status kuning; Bagian 1 tabel hijau kolom Bagian/Target/Fokus/Realisasi/Status*/Acuan; Bagian 2 rekap + empat kotak statistik; Bagian 3 checklist DEV-68 s/d DEV-73; Bagian 4.1-4.4 dengan M-01 s/d M-04; Bagian 5.1-5.2; Bagian 6 kartu tugas bernomor navy; Bagian 7 tabel penutupan + tanda tangan; Lampiran A/B/C berjudul serif navy kapital.
+  - **Progress harian diperrinci**: Bagian 1 kini 10 butir (analisis drag lama, slideRoomWalls app.js 13050, snapRoomDragPosition 13015 + MIN_ROOM_PX 24, dua skenario drag, palet Site Plan 3 butir, CTA dock, profil, dokumentasi) dengan angka piksel, meter, dan hex warna; kode DEV diperluas DEV-68 s/d DEV-73; rekap 10/10 item (Kustomisasi Denah 4, Site Plan 3, Navigasi 1, Profil 1, Dokumentasi 1).
+  - **Tabel rinci baru**: 2.1 Distribusi Butir per Nomor Progress (#216-#219) di halaman 4; 3.1 Rincian Uji Konektivitas tiga skenario (S-1 +24 px, S-2 +46 px, S-3 responsif) di halaman 5; A.2 Berkas Utama yang Tersentuh per Butir di halaman 10; C.2 Hasil Uji terhadap Kriteria Penerimaan dan C.3 Langkah Reproduksi Pengukuran di halaman 13.
+  - **Lampiran**: A memetakan #216->DEV-72, #217->DEV-71, #218->DEV-70, #219->DEV-68/69/73; B menampilkan B.1/B.2 denah sebelum/sesudah, B.3 palet Site Plan, B.4 CTA bottom bar, plus kotak Keterbatasan Bukti Visual; C memuat pengukuran f1_r6/f1_r7/f1_r8 dan metrik 18/18 tepi, 0 celah, 0 ruangan < 24 px, luas tetap.
+- **Verification**:
+  - Render ulang Edge headless: `Laporan_Harian_Divisi_IT_02_Desember_2026_Taufika.pdf` = 13 halaman, 2.266.574 byte (pypdf).
+  - Halaman diperiksa visual: 1-8, 9-13; halaman yang diedit (2,3,4,5,6,7,10,13) dibaca ulang. Perbaikan yang dilakukan: blok 1.1 di halaman 2 dan tabel 4.2.1/5.1.1 di halaman 6-7 terpotong footer sehingga dihapus; detail dipindah ke Bagian 2.1, 3.1, A.2, C.2/C.3 yang masih memiliki ruang dan terverifikasi pas tanpa overflow.
+  - Tidak ada file aplikasi (`index.html`, `app.js`, `styles.css`) yang diubah pada entri ini.
+- **Status**: Completed & Verified (Local only; NO commit, NO push). Dokumen tetap DRAFT menunggu UAT perangkat nyata, commit lokal, dan pengesahan Direksi.
+
+### [2026-12-02] Progress #221: Tombol Pintu Awal Diturunkan Mendekati Bottom Bar
+
+- **Context & Objective**: Pengguna meminta tombol Pintu Awal (FAB `#floatingReturnBtn`) berada lebih ke bawah dan lebih dekat ke bottom bar, tetapi tetap memiliki jarak. Pengukuran baseline pada viewport 390x844: FAB berhenti di y=684, bar atas y=767, jarak 83 px.
+- **Key Changes Implemented**:
+  - **`styles.css`**: aturan FAB landing (sekitar baris 29017) `bottom` diturunkan dari `calc(150px + env(safe-area-inset-bottom, 16px))` menjadi `calc(90px + env(safe-area-inset-bottom, 16px))`; hasil ukur jarak FAB ke bottom bar 13 px.
+  - **`styles.css`**: aturan baru `#phoneShell:has(#panelSitePlan.is-active) .floating-return-widget` dengan `bottom: calc(158px + env(safe-area-inset-bottom, 16px))` agar FAB tetap 14 px di atas pill "Simpan Pilihan Unit" pada halaman Site Plan (sebelumnya menimpa 4 px saat dicoba 140 px).
+  - **`styles.css`**: `.floating-return-btn::before` dengan `inset: -4px` memperluas area sentuh menjadi 44 px tanpa mengubah tampilan chip 36 px.
+  - **`index.html`**: cache bust stylesheet `styles.css?v=20261202_fab_gap`.
+- **Verification**:
+  - Harness `scratch/fab-check.html` (iframe 390x844, overlay pembuka disembunyikan, landing aktif): FAB bottom 754, bar top 767, gap 13 px.
+  - Harness view=siteplan (klik tab Site Plan): FAB bottom 686, CTA top 700, gap 14 px; bar top 767, gap bar 71 px; tidak ada tumpang tindih.
+  - Tangkapan layar `scratch/fab-final-landing.png` dan `scratch/fab-final-siteplan.png` diperiksa visual; chip tidak menutupi konten maupun pill CTA.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #222: Frame Kanvas Kustomisasi Ruangan Diganti Hijau Brand
+
+- **Context & Objective**: Pengguna meminta frame fitur kustomisasi ruangan tidak lagi memakai warna hitam, melainkan hijau, agar selaras dengan identitas brand (masalah M-02 palet Site Plan keluar dari identitas brand).
+- **Key Changes Implemented**:
+  - **`styles.css`** (`.custom-land-canvas`, sekitar baris 26749): `border: 4px solid #1a1a1a` diganti `4px solid #1e4d40` (forest green); inset ring `#000000` diganti `#11332a`; garis grid `rgba(0,0,0,0.04)` diganti `rgba(30,77,64,0.06)`; komentar diperbarui menjadi "Outer lot perimeter wall in brand forest green".
+  - **`index.html`**: cache bust stylesheet menjadi `styles.css?v=20261202_canvas_green`.
+  - Border ruangan `.canvas-room-item` sudah hijau `#2d6a4f`; border terpilih tetap gold `#dfb96d`, tidak diubah.
+- **Verification**:
+  - Harness `scratch/canvas-frame-shot.html` (iframe 430x900, buka Unit Nagoya B.02 lalu Studio Kustomisasi): `getComputedStyle` menghasilkan `borderTop=3.125px color=rgb(30, 77, 64)` — hijau `#1e4d40`, bukan hitam.
+  - Tangkapan layar `scratch/canvas-frame-green.png` diperiksa visual: bingkai kanvas hijau, grid hijau samar, ruangan dan label tetap terbaca; tidak ada perubahan tata letak.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #223: Frame Halaman Site Plan Diganti Hijau Brand
+
+- **Context & Objective**: Pengguna meminta palet/frame halaman Site Plan tidak memakai warna hitam, melainkan hijau. Kotak kavling (lot marker) di atas masterplan tampil sebagai kotak gelap nyaris hitam, demikian pula bingkai peta pada detail unit dan pin kavling terpilih.
+- **Key Changes Implemented**:
+  - **`styles.css`** (`.siteplan-lot-marker` dan `.sync-masterplan-card .siteplan-lot-marker`, sekitar baris 4710 dan 12389): `background: rgba(18, 34, 26, 0.45)` diganti `rgba(30, 77, 64, 0.55)` (2 lokasi).
+  - **`styles.css`**: state `.siteplan-lot-marker.is-pkg-match` gradien `#2d5a42 -> #132b1f` diganti `#2d6a4f -> #134433`; marker yang diredupkan/di-disable `rgba(18, 34, 26, 0.45)` diganti `rgba(30, 77, 64, 0.45)`.
+  - **`styles.css`** (`.siteplan-frame`, bingkai peta di detail unit): background `#0f172a` diganti `#11332a`; border `1px solid #cbd5e1` diganti `rgba(30, 77, 64, 0.55)`. `.pin-badge` background `#091712` diganti `#11332a`.
+  - **`styles.css`** (`.siteplan-unit-preview-card`): background `rgba(17, 37, 30, 0.95)` diganti `rgba(19, 68, 51, 0.96)`; `.supc-img-wrap` background `#15221b` diganti `#11332a`. Border gold `#dfb96d` dipertahankan.
+  - **`index.html`**: cache bust stylesheet menjadi `styles.css?v=20261202_siteplan_green2`.
+- **Verification**:
+  - Harness `scratch/siteplan-frame-shot.html` (iframe 430x900, tab Site Plan, marker di-hover): `getComputedStyle` marker = `rgba(30, 77, 64, 0.55)`, preview card = `rgba(19, 68, 51, 0.96)`, border map container = `1px rgb(220, 212, 195)` (krem, bukan hitam), background map `#16241c` adalah token brand `--green-deep` di belakang gambar.
+  - Harness `scratch/detail-siteplan-frame.html` (buka Unit Nagoya B.02, `#detailSitePlanSec`): frame = `1px rgba(30, 77, 64, 0.55)`, frameBg = `rgb(17, 51, 42)` (#11332a), pinBg = `rgb(17, 51, 42)`.
+  - Tangkapan layar `scratch/shot-siteplan-green2.png` dan `scratch/shot-detail-siteplan-green.png` diperiksa visual: kotak kavling hijau, bingkai peta hijau, teks putih tetap terbaca; tidak ada frame hitam tersisa dan tata letak tidak berubah.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #224: Komponen Gelap di Halaman Site Plan & Fasilitas Diganti Hijau Brand
+
+- **Context & Objective**: Pengguna menandai komponen yang masih hitam di halaman Site Plan: `.pricelist-breakdown-card`, `.page-insp-pkg-match-box`, `.kavling-pills-scroll` (pill aktif), `.siteplan-active-package-banner`, `.sp-filter-btn-group` (tombol aktif), dan `.fasilitas-subpage-pills` (pill aktif). Semua memakai latar hijau sangat gelap (#11332a, rgba(10,20,15), rgba(13,34,24), #091712) sehingga terbaca hitam.
+- **Key Changes Implemented**:
+  - **`styles.css`** `.siteplan-active-package-banner` (dua definisi, baris ~23016 dan ~25223): gradien `#091712 -> #153326` dan `rgba(26,44,34,.95) -> rgba(13,26,19,.95)` diganti `#1e4d40 -> #134433`.
+  - **`styles.css`** `.sp-pkg-filter-btn.is-active`: background/border `#11332a` diganti `#1e4d40`, shadow hijau.
+  - **`styles.css`** `.page-insp-pkg-match-box`: `rgba(13,34,24,.92)` diganti `rgba(30,77,64,.94)`, shadow hijau. `.pipm-badge.tier-ekonomis` `#11332a`/`#0c2318` diganti `#1e4d40`/`#134433`.
+  - **`styles.css`** `.pricelist-breakdown-card`: `rgba(10,20,15,.85)` diganti gradien `#1e4d40 -> #134433`; `.pbc-item` dinaikkan ke `rgba(255,255,255,.06)` + border `.12`; `.pbc-lbl` dilightened ke `#dcd6c8`. `.page-insp-eco-lb-box` diganti `rgba(30,77,64,.85)`.
+  - **`styles.css`** pill aktif: `.fasilitas-subpage-pills`/`#unitClusterTabs`/`#siteplanClusterTabs` `.is-active` dan override `.siteplan-cluster-bar-wrap`/`.unit-cluster-bar-wrap`/`.fasilitas-cluster-bar-wrap` diganti `#1e4d40`; `.sync-masterplan-card .kavling-pill-btn.is-active` dan base `.kavling-pill-btn:hover/.is-active` diganti `#1e4d40`; `.kavling-pill-btn.is-pkg-match` gradien diganti `rgba(45,106,79,.95) -> rgba(30,77,64,.95)`.
+  - **`index.html`**: cache bust stylesheet menjadi `styles.css?v=20261202_siteplan_green3`.
+- **Verification**:
+  - Harness `scratch/siteplan-frame-shot.html?view=top` (430x900, tab Site Plan): computed banner = gradien rgba(30,77,64,.97); filter aktif = rgb(30,77,64); tab cluster aktif = rgb(30,77,64); pill aktif = gradien rgba(45,106,79,.95). Tangkapan `scratch/shot-sp-top-green.png` diperiksa visual.
+  - Harness `?view=insp`: pkg match box = rgba(30,77,64,.94); pricelist = gradien #1e4d40 -> #134433. Tangkapan `scratch/shot-sp-insp-green.png` diperiksa visual; label dan harga tetap terbaca.
+  - Harness `?view=fas` (tab Fasilitas): pill aktif = rgb(30,77,64). Tangkapan `scratch/shot-fas-pills-green.png` diperiksa visual.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #225: Hapus Tombol Navbar Mitra & Back Button Tanpa Frame
+
+- **Context & Objective**: Pengguna meminta tombol navbar di halaman Mitra dihapus, tombol back di semua halaman tanpa warna frame, dan simbol back berwarna sama dengan judul halaman di navbar (krem #f7ecd6).
+- **Key Changes Implemented**:
+  - **`index.html`** (header `mitraHubView`): tombol back `switchLandingTab(Beranda)` dihapus, diganti spacer 44px agar judul "Mitra" tetap di tengah. Tombol back di subpage Pendaftaran Mitra tetap ada.
+  - **`styles.css`** `.btn-detail-nav-back`, `.btn-salesos-nav-back`, `.btn-nav-back-circle`: background gradien hijau dihapus (`transparent`), border `0`, shadow `none`, warna ikon `#f7ecd6`. Selector `svg path` ditambahkan karena path inline memakai `stroke="#ffffff"`; kini stroke dipaksa `#f7ecd6` agar sama dengan judul navbar.
+  - **`styles.css`**: hover/active hanya transform scale, tanpa background/shadow.
+  - **`index.html`**: cache bust stylesheet menjadi `styles.css?v=20261202_back_frameless`.
+- **Verification**:
+  - Harness `scratch/back-nav-check.html?view=mitra`: header Mitra `headerButtons=0`, title color rgb(247, 236, 214) (#f7ecd6); tangkapan `scratch/shot-mitra-noback.png` menunjukkan header tanpa tombol dan judul tetap di tengah.
+  - Harness `?view=reg` (Pendaftaran Mitra): backBg `rgba(0,0,0,0)`, border `0px`, shadow none, iconStroke rgb(247, 236, 214) = title color. Tangkapan `scratch/shot-reg-back-frameless.png` diperiksa visual.
+  - Harness `?view=detail` (Unit Nagoya B.02): back button terukur sama (transparan, tanpa border/shadow, ikon krem). Tangkapan `scratch/shot-detail-back-frameless.png` diperiksa visual.
+  - Area sentuh tetap 44x44 px.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #226: Rapatkan Aksi Navbar Beranda (Akun, Bagikan, Simpan)
+
+- **Context & Objective**: Pengguna mengirim tangkapan navbar Beranda dan meminta jarak antar frame lebih rapat serta margin di dalam frame `landing-bookmark-btn has-saved`, `global-share-btn`, dan `landing-bookmark-btn landing-account-btn is-logged-in` diperkecil agar lebih rapi.
+- **Key Changes Implemented**:
+  - **`styles.css`**: ikon ketiga tombol navbar `.landing-navbar .landing-bookmark-btn svg` dan `.global-share-btn svg` diperbesar dari 18px ke 22px, sehingga margin dalam frame 44px mengecil dari 13px ke 11px per sisi.
+  - **`styles.css`**: padding ketiga tombol dipaksa `0`; indikator login `.landing-account-btn.is-logged-in::after` digeser dari 10px ke 7px agar tetap menempel rapi di ikon yang lebih besar.
+  - Gap `.landing-navbar .landing-nav-actions` dipertahankan 2px karena sudah nilai minimum tanpa membuat area sentuh 44x44 saling tumpang tindih.
+  - **`index.html`**: cache bust stylesheet menjadi `styles.css?v=20261202_nav_tight`.
+- **Verification**:
+  - Harness `scratch/nav-actions-check.html` (iframe 430x900): gap=2px, ketiga tombol 44x44, ikon 22px, measuredGaps=2px, navPad=16px/16px.
+  - Tangkapan `scratch/shot-nav-actions-before.png` vs `scratch/shot-nav-actions-after.png` dibandingkan: ikon membesar, jarak visual antar ikon menyempit, badge "2" tetap di sudut bookmark.
+  - Tangkapan `scratch/shot-nav-390.png` diperiksa: tidak ada tumpang tindih ikon/badge.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #227: Kembalikan Tombol Back Halaman Mitra & Samakan Warna Ikon SVG
+
+- **Context & Objective**: Pengguna meminta tombol back di halaman Mitra dikembalikan (setelah dihapus di #225) dan warna simbol SVG-nya disamakan dengan warna judul navbar `unit-detail-header-title` (krem #f7ecd6).
+- **Key Changes Implemented**:
+  - **`index.html`** (header `mitraHubView`): spacer 44px diganti tombol back `.btn-detail-nav-back.btn-back-icon-only` dengan `onclick="switchLandingTab('Beranda')"`, judul "Mitra" tetap di tengah. SVG path memakai `stroke="#f7ecd6"`.
+  - **`index.html`**: semua path chevron back inline (11 lokasi, baris ~1149-1207 rooms, 2563 unit detail, 4801 pendaftaran mitra, 5302 saved, 5392 auth, 5482 payment) diubah `stroke="#ffffff"` menjadi `stroke="#f7ecd6"`; ikon kompas di baris ~1294 tidak disentuh.
+  - **`styles.css`**: aturan frameless dari #225 dipertahankan (background transparan, tanpa border/shadow, ikon `#f7ecd6`).
+- **Verification**:
+  - Harness `scratch/back-nav-check.html?view=mitra`: `headerButtons=1`, titleColor `rgb(247, 236, 214)`, iconStroke `rgb(247, 236, 214)`.
+  - Tangkapan `scratch/shot-mitra-back-restored.png` diperiksa visual: tombol back tampil tanpa frame, ikon krem sama dengan judul.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #228: Massal Ganti Latar Komponen ke Gradien Brand
+
+- **Context & Objective**: Pengguna meminta semua komponen yang memakai warna `#2b3036`, `rgba(10, 24, 18, 0.8)`, `#11332a`, `#1c2820`, `#16241c`, `linear-gradient(135deg, #16241c 0%, #11332a 100%)`, dan `#000000` diganti dengan `linear-gradient(135deg, #11332a 0%, #1e4d40 100%)`, kecuali warna untuk bolder line (border/garis) dan font (warna teks).
+- **Key Changes Implemented**:
+  - **`styles.css`**: 71 deklarasi `background`/`background-color` dengan warna target diganti `linear-gradient(135deg, #11332a 0%, #1e4d40 100%)`, atribut `!important` dipertahankan.
+  - **`styles.css`**: gradien eksak `linear-gradient(135deg, #16241c 0%, #11332a 100%)` (baris ~15841) diganti gradien target.
+  - **`styles.css`**: 5 gradien divergen dinormalisasi ke gradien target (baris ~6709 `#11332a->#0d261f->#173d32`, ~8362 `#11332a->#194639`, ~23460 `145deg #0d2720->#11332a`, ~24824 `#11332a->#1a4d3e`, ~12137 `#16241c->#1c3226`).
+  - **`index.html`** (critical CSS baris ~28-29): `background-color: #11332a !important;` dihapus, `background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;` dipertahankan.
+  - **Tidak diubah (pengecualian sesuai permintaan)**: deklarasi `color` (font), `border`/`border-color` dan shadow (bolder line), serta stop `#2b3036` pada `repeating-linear-gradient` pola garis jalan (baris ~27220-27221, tekstur garis).
+  - **`index.html`**: cache bust stylesheet menjadi `styles.css?v=20261202_brand_gradient`.
+- **Verification**:
+  - `rtk grep -c "linear-gradient(135deg, #11332a 0%, #1e4d40 100%)" styles.css` = 124 kemunculan gradien target.
+  - `rtk grep -nc` pola `background(-color): #2b3036|#11332a|#1c2820|#16241c|#000000|#000|rgba(10,24,18,0.8)` pada `styles.css` = 0 dan `index.html` = 0 (tidak ada latar solid target tersisa; sisanya hanya bagian gradien target).
+  - Sisa `#2b3036` hanya di stop `repeating-linear-gradient` garis jalan (dianggap bolder line), bukan latar komponen.
+  - Integritas CSS: kurung dan brace seimbang mengikuti kondisi sebelum perubahan (imbalance pre-existing di HEAD, bukan akibat edit).
+  - File ditulis ulang dengan akhir baris CRLF (636221 byte).
+  - Tangkapan `scratch/shot-gradient-siteplan.png` dan `scratch/shot-gradient-detail.png` diperiksa visual: banner site plan, pill aktif, badge tipe kavling, pill filter, dan header detail unit memakai gradien hijau; teks tetap kontras dan tata letak tidak berubah.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #229: Ruangan Studio Tetap Terhubung Tanpa Celah Saat Digeser/Diubah Ukuran
+
+- **Context & Objective**: Pada Studio Kustomisasi Tata Ruang (detail unit), mengubah ukuran satu sisi ruangan tidak menyesuaikan ruangan tetangga: resize lebih kecil meninggalkan celah, resize lebih besar diblokir, dan drag/rotasi bisa memutus hubungan antar ruangan. Pengguna meminta setiap ruangan tetap saling terhubung tanpa celah saat ruangan samping digeser atau diatur ukurannya.
+- **Key Changes Implemented**:
+  - **`app.js`** helper baru: `getRoomEdgeNeighbors()` mendeteksi ruangan yang menempel tepat di sisi yang digeser (toleransi 1px + overlap), `applyRoomEdgeResize()` memindahkan sisi ruangan sekaligus menggeser/menyusutkan/memanjangkan tetangga sehingga dinding bersama tetap menempel; pertumbuhan dibatasi minimum 24px per ruangan dan batas kanvas, penyusutan tanpa tetangga ditolak agar tidak membuat celah.
+  - **`app.js`** `stepRoomSideDimension()` dan `stepRoomDimension()` (stepper inspéktor ±0,5 m) ditulis ulang memakai `applyRoomEdgeResize()`; toast lama berbasis benturan diganti pesan "ruangan harus tetap terhubung tanpa celah".
+  - **`app.js`** resize handle 8 arah pada pointermove (`canvas.onpointermove`) ditulis ulang: setiap event menghitung sisi absolut dari posisi awal lalu memanggil `applyRoomEdgeResize()` untuk sumbu yang aktif, lalu `refreshRoomGeometryUI()` + `updateCustomTotalAreaUI()`.
+  - **`app.js`** penjaga konektivitas: `captureRoomSnapshot()`, `restoreRoomSnapshot()`, `captureAdjacencyPairs()`, `adjacencyPairsIntact()`, `roomsShareWallPx()`. Snapshot geometri + daftar pasangan ruangan yang bersentuhan diambil saat pointerdown drag/resize; bila aksi memutus pasangan yang tadinya menempel, geometri dikembalikan (drag/resize tidak boleh memisahkan ruangan).
+  - **`app.js`** `rotateCustomRoom()`: rotasi 90° dibatalkan (dengan toast) bila hasilnya bertumpuk atau memutus tetangga.
+  - **`app.js`** `slideRoomWalls()`: pembulatan lebar/panjang tetangga dinaikkan dari 2 ke 4 desimal agar tidak muncul celah sub-piksel saat drag berulang.
+  - **`index.html`**: cache bust script menjadi `app.js?v=20261202_room_connect`.
+- **Verification**:
+  - `node --check app.js` = SYNTAX_OK.
+  - Harness `scratch/room-connectivity-check.html` (iframe 430x900, buka Unit Nagoya B.02, Studio Lantai 1):
+    - T1 resize sisi timur ruangan "Taman Belakang" dengan tetangga "Kamar 1": sebelum aW=2.48 / bW=3.52 / gap=0 / rightEdge=300. Setelah +0.5m: aW=2.98, bW=3.02, gap=0, rightEdge tetangga tetap 300, adjacent=true. Setelah -0.5m kembali aW=2.48 / bW=3.52 / gap=0.
+    - T2 slide dinding terkontrol A[0-100] B[100-200] C[200-300], B digeser +10px: A melebar ke 110px, B di 110-210, C menyusut 210-300; gapAB=0, gapBC=0.
+    - Jumlah pasangan ruangan yang bersentuhan sebelum/sesudah operasi tetap 19 (tidak ada pasangan yang hilang).
+  - Tangkapan `scratch/shot-studio-connect.png` diperiksa visual: kanvas Studio Lantai 1 tetap penuh tanpa celah antar ruangan, label dimensi dan layout tidak rusak.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #230: Perbaikan Error CSS, Gradien #0b1a15, dan Pembersihan Emoji
+
+- **Context & Objective**: Pengguna meminta tiga hal: (1) cari dan perbaiki error di `styles.css`, (2) ganti semua komponen berwarna `#0b1a15` menjadi `linear-gradient(135deg, rgba(17, 51, 42, 0.95) 0%, rgba(11, 29, 24, 0.98) 100%)`, dan (3) hapus semua emoji di semua halaman. Skill `/unslop` tidak terdaftar pada sesi ini, sehingga pembersihan emoji dijalankan manual mengikuti aturan antislop.
+- **Key Changes Implemented**:
+  - **`styles.css` error**: menghapus 4 baris deklarasi yatim setelah `.opening-skip-btn { display: none !important; }` (baris ~679-682) yang menghasilkan brace `}` berlebih. Pemindai brace kini melaporkan 0 masalah.
+  - **`styles.css` warna `#0b1a15`**: `.unit-detail-map-frame` (background solid) dan `.umcp-badge` (stop gradien lama) diganti `linear-gradient(135deg, rgba(17, 51, 42, 0.95) 0%, rgba(11, 29, 24, 0.98) 100%)`. Sisa `#0b1a15` = 0.
+  - **`styles.css` simbol**: `content: '✓'` pada `.pkg-fac-list li::before` diganti `content: '•'` (bullet netral, bukan emoji).
+  - **`index.html`**: emoji dihapus (4x kaca pembesar, 4x pin lokasi) tanpa menyisakan spasi awal; tombol tutup `✕` diganti `×` agar tetap berfungsi; simbol `↺` dan `●` dekoratif dihapus.
+  - **`app.js`**: 133 karakter emoji dihapus dari ikon properti, katalog furnitur, label kategori, opsi select, panah arah, label jalan, komentar, dan default properties. Simbol arah/dekoratif `▲ ▼ ↻` dihapus. Penanda `★` pada toast diganti teks "sesuai paket"; penanda bintang pada label kavling menjadi `*`.
+  - **`app.js` render guard**: chip furnitur, tag inspéktor, ikon kartu properti, dan ikon opsi puzzle hanya dirender bila `icon` tidak kosong, sehingga tidak ada kotak/ruang kosong bekas emoji. Nama input ruang dan toast furnitur tidak lagi menyisakan spasi/kurung kosong.
+  - **`index.html` cache bust**: `styles.css?v=20261202_emoji_clean` dan `app.js?v=20261202_emoji_clean`.
+- **Verification**:
+  - `node scratch/css-brace-check.js styles.css` = `problems: 0`.
+  - `node --check app.js` = lolos tanpa error sintaks.
+  - Pemindaian emoji (`U+1F000-1FAFF`, `U+2600-27BF`, `U+2B00-2BFF`, `U+2301-23FF`, `U+2190-21FF`, `U+25A0-25FF`) pada `index.html`, `app.js`, `styles.css` = 0 hasil. Tanda diameter teknis `⌀`/`Ø` tetap dipertahankan.
+  - `grep -c "#0b1a15" styles.css` = 0.
+  - Harness `scratch/emoji-clean-check.html` (Unit Nagoya B.02): info `emojiInUi=0 iconEmpties=0 blankIconEls=0`; tangkapan `scratch/shot-emoji-clean.png` bersih tanpa emoji/kotak kosong.
+  - Harness `scratch/emoji-pkg-check.html`: `emojiInDropdown=0`, teks hint "Pilih klaster & klik kavling..." dan judul "DAFTAR KAVLING PAKET DIAMOND" tampil normal tanpa spasi/emoji sisa.
+  - Tangkapan `scratch/shot-emoji-siteplan.png` pada detail unit: frame site plan hijau, badge pin, dan teks orientasi tetap rapi tanpa emoji.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-02] Progress #231: Tinggi, Jenis Font, dan Warna Font Navbar Disamakan dengan Surat Cinta
+
+- **Context & Objective**: Pengguna meminta tinggi navbar, jenis font navbar, dan warna font navbar di semua halaman sama dengan navbar halaman Surat Cinta.
+- **Key Changes Implemented**:
+  - **`styles.css`** blok baru di akhir file: `.landing-navbar`, `.landing-navbar.is-scrolled`, `.fasilitas-subpage-header`, `.siteplan-navbar-header`, `.unit-navbar-header`, `.surat-navbar-header`, `.unit-detail-floating-header`, `.mitra-subpage-header`, `.salesos-subpage-header`, `.persona-subpage-header` dikunci `height/min-height/max-height: 61px !important` dan `padding-top/bottom: 0`.
+  - **`styles.css`** tipografi: `.brand-name`, `.brand-loc`, serta seluruh judul navbar (`.surat-nav-title`, `.unit-nav-title`, `.siteplan-nav-title`, `.fasilitas-nav-title`, `.unit-detail-header-title`, `.persona-nav-title`, `.salesos-nav-title`) dipaksa `font-family: var(--font-serif)` (Cormorant Garamond) dan `color: #f7ecd6`.
+  - **`index.html`**: cache bust stylesheet menjadi `styles.css?v=20261202_navbar_parity`.
+- **Verification**:
+  - Audit runtime harness `scratch/navbar-audit.html` (iframe 430px): sebelum perbaikan LANDING h=51px; SURAT/FASILITAS/SITEPLAN/UNIT/MITRA/DETAIL h=61px. Sesudah perbaikan semua h=61px, `cssH=61px`.
+  - Font dan warna hasil audit seragam: `"Cormorant Garamond"` dengan warna `rgb(247, 236, 214)` (#f7ecd6) untuk brand dan semua judul navbar.
+  - `node scratch/css-brace-check.js styles.css` = `problems: 0`.
+  - Tangkapan `scratch/shot-nav-landing-360.png`, `shot-nav-Mitra.png`, `shot-nav-Fasilitas.png`, `shot-nav-SitePlan.png`, `shot-nav-Unit.png`, `shot-nav-SuratCinta5.png` diperiksa: judul serif champagne, tinggi bar konsisten, tidak ada teks terpotong.
+  - Pengukuran `scratch/nav-width.html` pada lebar 360px: `vw=360 bodySW=360 navSW=360`, brand 182px, actions 136px, `actionsRight=348` (tidak ada overflow horizontal).
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #232: Rapatkan Jarak Vertikal Antar Frame Halaman Beranda
+
+- **Context & Objective**: Pengguna meminta jarak antar frame di halaman Beranda dibuat lebih rendah. Interpretasi: jarak vertikal antar blok/frame editorial Beranda (hero, metrics, video, CTA, section card).
+- **Key Changes Implemented**:
+  - **`styles.css`** blok baru di akhir file: `#panelBeranda .landing-section-card` padding atas/bawah `24px` menjadi `14px`; gap konten antar section turun dari 48px ke 28px.
+  - **`styles.css`**: `#panelBeranda .beranda-top-hero-unit` margin-bottom `22px` menjadi `12px`; `#panelBeranda .beranda-hero-box` gap `16px` menjadi `10px` dan padding-bottom `20px` menjadi `12px`.
+  - **`styles.css`**: `#panelBeranda .beranda-metrics-grid` margin `18px 0 24px` menjadi `8px 0 0`, karena jarak ke video sudah ditangani gap flex.
+  - **`index.html`**: cache bust stylesheet menjadi `styles.css?v=20261203_beranda_tight`.
+  - Perubahan hanya di scope `#panelBeranda`, tidak menyentuh tab lain.
+- **Verification**:
+  - `node scratch/css-brace-check.js styles.css` = `problems: 0`.
+  - Harness `scratch/beranda-view-check.html` (iframe, lebar 430px): gap hero ke metrics 26px -> 16px; metrics ke video 40px -> 10px; video ke CTA 16px -> 10px; CTA ke section Nilai Lebih Investasi 42px -> 24px; konten antar section card 48px -> 28px.
+  - Cek overflow horizontal dengan harness `?w=` pada 360, 375, 390, 414 px: `docScrollWidth` dan `shellScrollWidth` selalu sama dengan lebar iframe (tidak ada overflow).
+  - Tangkapan `scratch/shot-beranda-after.png` diperiksa visual: hero, metrics, video, dan CTA lebih rapat, tidak ada tumpang tindih; isi section berikutnya naik ke viewport.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #233: Furnitur Pindah Ruangan dan Drawer Gabungan Furnitur & Ruangan
+
+- **Context & Objective**: Pada kustomisasi ruang, furnitur harus bisa dipindah antar ruangan tetapi tidak boleh menempel sekat atau keluar ruangan. Sekat harus bisa digeser selama masih di area bangunan dan denah tetap tanpa celah. Penambahan furnitur dan ruangan dipindah ke satu hamburger menu yang membuka sidebar dengan tab Furnitur dan Ruangan.
+- **Key Changes Implemented**:
+  - **`app.js`**: tambah `PROPERTY_WALL_INSET_PX`, `findRoomFullyContainingRect`, `movePropertyToRoom`, `syncPropertyDomGeometry`, dan `clampPropertiesToRooms`. Furnitur hanya boleh drop jika seluruh kotak berada dalam satu ruangan dengan inset 2px; drop di sekat, di luar ruangan, bertabrakan, atau ruangan penuh (10 furnitur) dikembalikan ke posisi awal dengan toast.
+  - **`app.js`**: clamp otomatis menjaga furnitur tetap di dalam ruangan setelah sekat digeser, edge resize, rotasi, dan perubahan lebar kanvas.
+  - **`app.js`**: ganti validasi `adjacencyPairsIntact` dengan `roomsTileCanvasWithoutGaps`. Validasi baru memeriksa batas kanvas, overlap, dan luas total, sehingga sekat boleh bergeser dan seam internal boleh berubah selama denah tetap menutup penuh tanpa celah.
+  - **`app.js`**: bangun drawer gabungan `renderStudioDrawerMarkup`, tab Furnitur dan Ruangan, kategori furnitur, daftar ruangan, form tambah ruangan, dan palette ruangan. Toolbar studio memakai tombol `studio-menu-btn` berlabel "Furnitur & Ruangan"; inspector tetap memuat aksi tambah furnitur dan kelola ruangan.
+  - **`app.js`**: drawer memakai backdrop, `aria-modal`, `aria-labelledby`, tab `aria-selected`, kunci scroll body, tombol tutup 44px, Escape untuk menutup, dan fokus kembali ke elemen pemicu. `openStudioDrawer` menerima elemen pemicu eksplisit dari tombol.
+  - **`styles.css`**: tambah gaya toolbar dan drawer hijau gelap dengan aksen emas, target sentuh minimal 44px, kartu furnitur 2 kolom, baris ruangan, form kreator, dan palette. Baris chip kategori dibuat `flex-wrap: wrap` agar label tidak terpotong di 360px.
+  - **`index.html`**: cache bust menjadi `styles.css?v=20261203_studio_rooms` dan `app.js?v=20261203_studio_rooms`.
+- **Verification**:
+  - `node --check app.js` lolos; `node scratch/css-brace-check.js styles.css` = `problems: 0`.
+  - CDP harness `scratch/studio-drawer-check.html`: furnitur berpindah dari Taman Belakang ke Kamar 1 (`roomId` `f1_r1` -> `f1_r2`, sumber tidak lagi memuat, target memuat). Drop di sekat bergerak saat drag lalu kembali ke posisi dan ruangan awal. Semua furnitur tetap di dalam ruangan sebelum dan sesudah drag.
+  - CDP input mouse pada ruangan Dapur & Dining: geser kiri `x 203 -> 24`, geser kanan `24 -> 211`, `inside: true` terhadap kanvas 300x517. Posisi dibatasi oleh tetangga minimum dan tepi kanvas.
+  - Drawer di 360, 375, 390, 414 px: `openClass: true`, `horizontalOverflow: false`, `docScrollWidth` sama dengan lebar viewport. Target sentuh: menu 44px tinggi, close 44x44, tab 44px, chip 44px, baris ruangan 58px, kartu palette 58px. Tidak ada error runtime.
+  - Tutup lewat tombol dan Escape menonaktifkan `is-open`, backdrop, dan body lock; fokus kembali ke tombol menu. Screenshot drawer Furnitur dan Ruangan pada 360 dan 390 px diperiksa visual.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #234: Ganti Asset Visual dengan Render Resmi Drive Sesuai Konteks
+
+- **Context & Objective**: Pengguna meminta asset visual memakai folder Drive resmi `1nyOdNAyssD_nRtwzxVQuxDdEhR9ewhfZ`, dipilih sesuai konteks section, dan tidak memakai gambar dari folder bahan mentah.
+- **Key Changes Implemented**:
+  - **`assets/drive`**: stage ulang asset kontekstual dari Drive resmi: `gate-official.jpg`, `clubhouse-official.jpg`, `clubhousee-official.jpg`, `house.jpeg`, `housee.jpeg`, `kawasan-aerial.jpg`, `kawasan-memanjang.jpg`, `kawasan-boulevard.jpg`, `alun-alun.jpg`, `interior-living.jpg`, `interior-kitchen.jpg`, `interior-bedroom.jpg`, `interior-bathroom.jpg`, `view-diamond.jpg`, `view-gold.jpg`, `view-plat.jpg`, `denah-tipe60.jpg`, `denah-tipe80.jpg`, `denah-tipe95.jpg`, `denah-tipe110.jpg`, `unit-b3.jpg`, `clubhouse-gym.jpg`, `clubhouse-gym-2.jpg`, `clubhouse-lounge-bar.jpg`, `clubhouse-sunset.jpg`, `courtyard.jpg`, `mini-golf.jpg`, `aerial-drone.jpeg`.
+  - **`index.html`**: scene latar memakai render resmi: scene 0 gate, scene 1 boulevard, scene 2 kamar tidur, scene 4 ruang tamu, scene 5 clubhouse. Hero pintu depan memakai fasad `house.jpeg` dan `clubhouse-official.jpg`; panorama dan preview pintu memakai `interior-living.jpg`.
+  - **`index.html`**: semua query cache asset diselaraskan ke `20261203_official_renders`; modal denah memakai `denah-tipe60.jpg`.
+  - **`app.js`**: `HOUSE_UNITS` memakai fasad sesuai tipe: Nagoya `view-gold.jpg`, Tokyo `unit-b3.jpg`, Osaka `view-diamond.jpg`.
+  - **`app.js`**: `FACILITIES_DATA` memakai foto fasilitas yang cocok: clubhouse lounge, gate senja, gym, dan taman/mini golf. Cerita Mini Golf tidak lagi memakai foto kamar mandi.
+  - **`app.js`**: pemetaan denah diperbaiki: Tipe 60/75 `denah-tipe60.jpg`, Tipe 80 `denah-tipe80.jpg`, Tipe 95 `denah-tipe95.jpg`, Tipe 110 `denah-tipe110.jpg`.
+  - Tidak ada referensi baru ke path yang mengandung `BAHAN MENTAH`.
+- **Verification**:
+  - Audit path: 38 asset direferensikan, 0 hilang. Tidak ada lagi referensi `gate.png`, `clubhouse.png`, `clubhousee.png`, `townhouse-hero.jpg`, `room-bersama.jpg`, atau `room-veranda.jpg`.
+  - `node --check app.js` lolos; `node scratch/css-brace-check.js styles.css` = `problems: 0`.
+  - CDP audit `scratch/cdp-asset-audit.js`: total gambar 42, termuat 42, `failures []`, `visibleBroken []`, `runtimeErrors []`, `failedRequests []`.
+  - Lebar 360, 375, 390, 414 px: `docScrollWidth`, `bodyScrollWidth`, dan `shellScrollWidth` sama dengan viewport; tidak ada overflow horizontal.
+  - Screenshot diperiksa: Beranda memakai fasad townhouse dan boulevard; Katalog Diamond memakai fasad Diamond; pintu depan memakai fasad Nagoya dan clubhouse; halaman Clubhouse memakai render clubhouse. Semua gambar tampil tanpa crop rusak.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #235: Menu Hamburger di Dalam Kanvas Lot
+
+- **Context & Objective**: Tombol menu hamburger pada Studio Kustomisasi Tata Ruang sebelumnya berada di baris toolbar penuh di atas kanvas. Pengguna meminta menu hanya berada di area kanvas, di dalam frame `lot-perimeter-frame`, bukan satu frame penuh.
+- **Key Changes Implemented**:
+  - **`app.js`**: pindahkan `.studio-toolbar` ke dalam `.custom-land-canvas` di dalam `.lot-perimeter-frame`; tombol memakai label "Menu" dan `aria-label="Buka menu furnitur dan ruangan"`.
+  - **`styles.css`**: `.studio-toolbar` menjadi overlay `position: absolute` di sudut kanan atas kanvas dengan `z-index: 40`; tombol memakai target sentuh minimal 44px dan border emas tipis.
+  - **`styles.css`**: hapus `.studio-toolbar-hint` yang memenuhi baris penuh. Pada lebar maksimal 480px tombol menjadi ikon 44px.
+  - **`app.js`**: `fitDenahCanvasToViewport` menyesuaikan ukuran tombol terhadap `zoom` frame agar target sentuh tetap minimal 44px setelah kanvas diskalakan.
+  - **`app.js`**: drawer dan backdrop dipindah ke `document.body` saat render. Sebelumnya elemen `position: fixed` berada di dalam ancestor ber-`transform` (`room-4` dan `customizerCard`), sehingga drawer tampil bergeser dan tingginya melebihi viewport.
+- **Verification**:
+  - `node --check app.js` lolos; `node scratch/css-brace-check.js styles.css` = `problems: 0`.
+  - CDP `scratch/cdp-canvas-menu.js` pada 390px: `insideFrame: true`, `insideCanvas: true`, `menuWithinCanvas: true`; menu 44x44 pada posisi `x 274, y 208` di dalam kanvas `x 62, y 198`.
+  - Setelah diklik, drawer `open: true`, `position: fixed`, rect `0,0,360x844`; head `0,0,360x68`; body `0,113,360x697`; tidak ada error runtime.
+  - CDP `scratch/cdp-canvas-menu-widths.js`: pada 360, 375, 390, 414 px menu tetap di dalam kanvas, ukuran 44-45px, `docOverflow: false`, `horizontalOverflow: false`.
+  - Screenshot `scratch/shot-canvas-menu-390.png` dan `scratch/shot-canvas-menu-drawer-390.png` diperiksa: tombol berada di pojok kanan atas kanvas dan drawer tampil penuh.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #236: Drag and Drop Furnitur dan Ruangan dari Drawer ke Kanvas
+
+- **Context & Objective**: Pengguna meminta kustomisasi ruangan mendukung drag and drop untuk properti/furnitur dan ruangan, termasuk menambahkan ruangan baru dengan cara menyeret kartu palette ke kanvas.
+- **Key Changes Implemented**:
+  - **`app.js`**: `addPropertyToRoom` menerima `dropPoint` opsional. Furnitur diposisikan di titik drop (dibulatkan 4px dan diklem di dalam ruangan); jika bertabrakan, dicari posisi bebas terdekat dari titik drop, lalu fallback ke slot pertama dari kiri atas. Fungsi mengembalikan `true` saat berhasil.
+  - **`app.js`**: `addRoomFromPalette` menerima `dropPoint` opsional. Ruangan baru dicoba dipasang di titik drop (dibulatkan 8px, diklem ke batas bangunan) bila tidak bertabrakan; jika penuh, jatuh ke `findFreeRoomSlot` lalu repack otomatis seperti sebelumnya. Fungsi mengembalikan status berhasil.
+  - **`app.js`**: tambah `findRoomAtPoint`, `bindPaletteDragHandlers`, `startPaletteDrag`, `getPaletteDropCanvas`, `highlightPaletteDropTarget`, `onPaletteDragMove`, dan `onPaletteDragEnd`. Drag dimulai setelah ambang 8px, memakai ghost `position: fixed`, menyembunyikan drawer, menandai kanvas target, dan menghitung koordinat kanvas dengan `getDenahFrameZoom`. Drop furnitur memakai ruangan di bawah pointer; drop gagal menampilkan toast dan drawer tetap terbuka; drop berhasil menutup drawer. Klik setelah drag ditekan agar tidak menambah dua kali.
+  - **`app.js`**: kartu furnitur memakai `data-prop-palette-key`; kartu palette ruangan memakai `data-room-palette-type`; drawer furnitur menampilkan hint "Seret kartu ke kanvas, atau klik untuk menambah ke ruangan aktif."
+  - **`styles.css`**: `touch-action: none` dan `user-select: none` pada kartu palette; drawer/backdrop disembunyikan saat `body.is-palette-dragging`; ghost `.palette-drag-ghost`; highlight `.custom-land-canvas.is-drop-target` (outline emas putus-putus); gaya `.studio-drawer-drag-hint`.
+  - **`index.html`**: cache bust menjadi `styles.css?v=20261203_palette_drag` dan `app.js?v=20261203_palette_drag`.
+- **Verification**:
+  - `node --check app.js` lolos; `node scratch/css-brace-check.js styles.css` = `problems: 0`.
+  - CDP `scratch/cdp-palette-drag.js` pada 390px: drag kartu "Kasur King" dari drawer ke Teras & Tabebuya. Saat drag: `is-palette-dragging: true`, ghost tampil, opasitas drawer 0, kanvas `is-drop-target: true`. Setelah drop: properti lantai 11 -> 12, properti ruangan 1 -> 2, furnitur di `x=188, y=384` (pusat 238,429) sedangkan titik drop kanvas 237,430, drawer tertutup, ghost dan class drag bersih, tanpa error runtime.
+  - CDP `scratch/cdp-palette-drag-room.js` pada 390px: drag kartu palette "Kamar Tidur Utama" ke kanvas. Saat drag ghost, highlight, dan class aktif; setelah drop jumlah ruangan 10 -> 11, ruangan baru ditambahkan dengan toast repack otomatis, drawer tertutup, tanpa error runtime.
+  - CDP `scratch/cdp-canvas-menu-widths.js` pada 360, 375, 390, 414 px: menu tetap di dalam kanvas, ukuran 44-45px, `docOverflow: false`, `horizontalOverflow: false`.
+  - CDP `scratch/cdp-drawer-hint.js` pada 360px: hint membungkus rapi (`314x14`), `drawerScrollWidth == drawerClientWidth == 338`, tidak ada overflow halaman.
+  - Screenshot `scratch/shot-palette-drag-mid-390.png` dan `scratch/shot-palette-drag-after-390.png` diperiksa: drawer tersembunyi, ghost mengikuti kursor, kanvas diberi outline emas, furnitur mendarat di ruangan target.
+- **Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #237: Skala Tipografi Berbeda per Persona Hook (P1 & P2)
+**Context & Objective**
+User meminta ukuran font berbeda per persona hook, default tidak berubah, semua halaman mengikuti otomatis, dan desain awal tetap utuh. Spesifikasi skala hanya diberikan untuk P1 (1,00) dan P2 (1,06); P3-P6 belum punya nilai sehingga tetap default.
+
+**Key Changes Implemented**
+- `app.js`: tambah `PERSONA_TYPOGRAPHY` (`p1: {scale:1.00}`, `p2: {scale:1.06}`), atribut `data-persona-hook`, dan generator stylesheet CSSOM `buildPersonaFontStylesheet`.
+  - Semua aturan `font-size` px (termasuk batas `clamp()`) digandakan dengan prefix `html[data-persona-hook]` dan nilai dikali skala, memakai `!important`, rekursi `@media`/`@supports`, lewati stylesheet Leaflet.
+  - Body base dan inline style di-scale terpisah dengan `!important`; `recordInlineFont`/`restoreInlineFonts` menjaga reset ke nilai asli. MutationObserver hanya memproses elemen inline baru (debounce 60ms).
+  - `applyPersonaTypography(key)` dipanggil di `switchCerminPersona`, `resetToDefaultBeranda`; `activeKey = conf ? key : 'default'` supaya P1 tetap melaporkan hook `p1` walau scale 1.
+- Desain awal tidak diubah: line-height tidak dipaksa (spesifikasi 1,55/1,60) karena akan menggeser layout fixed-height; nilai tetap disimpan di config untuk pemakaian lanjutan.
+- `index.html`: bump script ke `app.js?v=20261203_persona_type2`.
+
+**Verification**
+- `node --check app.js` OK; `node scratch/css-brace-check.js styles.css` -> `problems: 0`.
+- CDP `scratch/cdp-persona-type.js`: default 16px/override 0; P1 hook `p1`, semua ukuran identik default; P2 body 16.96 dan rasio semua sampel 1.06, room nav title 18.02; tanpa error runtime, tanpa overflow.
+- CDP `scratch/cdp-persona-reset.js`: setelah reset hook `default`, title 17, override 0.
+- Clamp run sebelumnya (390/900px): `.surat-banner-title` 16 -> 16.96 dan 18 -> 19.08; stylesheet hasil 1.164 rules / 87.409 chars, ~2ms.
+- Overflow P2 di 360/375/390/414: `scrollWidth == clientWidth`, `overflow: false`.
+- Catatan: P3-P6 belum punya skala dari user, masih default. Line-height spesifikasi belum diterapkan demi menjaga desain awal.
+
+**Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #238: Tambah Skala Tipografi P3 & P4
+**Context & Objective**
+User melengkapi spesifikasi: P3 Nakes & Akademisi skala 1,03; P4 Perantau & Pekerja Migran skala 1,00. Default, P1, dan P2 tetap seperti #237.
+
+**Key Changes Implemented**
+- `app.js`: `PERSONA_TYPOGRAPHY` ditambah `p3: {scale:1.03, lineHeight:1.60}` dan `p4: {scale:1.00, lineHeight:1.55}`. Generator CSSOM yang sama otomatis menangani alias (`?profesional`, `?nakes`, `?guru`, `?perantau`, `?migran`, dst).
+- P4 skala 1,00 sehingga tidak membuat stylesheet tambahan; atribut hook tetap `p4` (pembeda dari default/P1).
+- `index.html`: bump script ke `app.js?v=20261203_persona_type3`.
+
+**Verification**
+- `node --check app.js` OK.
+- CDP 390px: default 16/11.5 (tanpa CSS); P1 16/11.5; P2 16.96/12.19; P3 16.48/11.85 (×1,03); P4 16/11.5 (tanpa CSS). Hook attribute sesuai: default, p1, p2, p3, p4.
+- CDP alias & 360px: `?profesional` -> hook p3, body 16.48; `?nakes` -> p3; `?perantau` -> p4, body 16. Tanpa overflow di 360/390.
+- Generated CSS P3 (87.308 chars) memuat clamp hasil skala: 6,70 px, 8,24 px, 32,96 px.
+- Catatan: P5 (upgrade) dan P6 (hadiah) belum punya nilai skala, masih default. Line-height tetap tidak dipaksa.
+
+**Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #239: Skala Tipografi P5 & P6, Lantai Micro Label P6
+**Context & Objective**
+User melengkapi P5 Upgrader & Pra-Pensiun (1,12) dan P6 Orang Tua untuk Anak (1,18). Untuk P6 diminta lantai micro label minimal 9,5 px dasar (sekitar 11,2 px hasil render). Fokus ukuran font; default tidak berubah.
+
+**Key Changes Implemented**
+- `app.js`: `PERSONA_TYPOGRAPHY` ditambah `p5: {scale:1.12, lineHeight:1.65}` dan `p6: {scale:1.18, lineHeight:1.70, minBase:9.5}`.
+- `scalePxFontValue(value, conf)` kini menerima objek konfigurasi, bukan angka. Untuk P6, nilai `font-size` tunggal di bawah 9 px dinaikkan ke 9,5 px dasar lalu dikali skala (hasil 11,21 px). Batas `clamp()` tetap diskalakan proporsional, tidak ikut lantai.
+- `buildPersonaFontRulesCss`/`buildPersonaFontStylesheet`/inline scaling meneruskan `activePersonaTypographyConf` agar lantai berlaku juga pada inline font.
+- `index.html`: bump script ke `app.js?v=20261203_persona_type4`.
+
+**Verification**
+- `node --check app.js` OK.
+- CDP 390px semua hook: default/P1/P4 tanpa CSS (body 16, brand 11.5, loc 8.5, spec 11); P2 16.96/12.19/9.01/11.66; P3 16.48/11.85/8.76/11.33; P5 17.92/12.88/9.52/12.32; P6 18.88/13.57/11.21 (lantai bekerja)/12.98.
+- Clamp P6 memuat 7.67 px dan 49.56 px (proporsional, bukan hasil lantai).
+- Alias dicek: `?hadiah`, `?anak` -> p6; `?upgrade` -> p5. Deep room p6 `.unit-nav-title` 20.06 (17 x 1,18).
+- Overflow 360/390/414: `scrollWidth == clientWidth`, tanpa error runtime.
+- Catatan: line-height, letter-spacing 0,005em, dan target sentuh 44 px belum dipaksa karena permintaan difokuskan ke ukuran font dan desain awal harus tetap. Nilai disimpan di config bila diperlukan nanti.
+
+**Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #240: Site Plan Nagoya Baru + Tombol Kapling Sesuai Garis Lahan Cream
+**Context & Objective**
+User mengganti gambar site plan cluster Nagoya dengan `assets/site plan/WhatsApp Image 2026-11-28 at 21.53.36.jpeg` dan meminta tombol kapling mengikuti garis lahan cream saja. Default persona dan desain lain tidak boleh berubah.
+
+**Key Changes Implemented**
+- Gambar: file new disalin ke `assets/drive/siteplan-nagoya.jpg`, lalu ruang putih atas/bawah dipotong (1600x426). Semua referensi (10 tempat di `app.js` + `index.html`) memakai versi `?v=20261203_whatsapp2`.
+- `app.js`: koordinat 15 kapling Nagoya dikalibrasi ulang dari deteksi garis gambar:
+  - 9 kapling kiri A.02-A.09 (x 9,63%-49,84%), 6 kapling kanan B.02-B.07 (x 69,30%-95,38%).
+  - Semua `y: 28.87`, `h: 27.5` setelah crop, berada di dalam lahan cream (10,8%-47,0% tinggi gambar).
+  - `shortLabel` (A2-A9, B2-B7) dan `compact: true` agar label muat di kotak kapling sempit; area luas dipindah ke pill/detail.
+- `styles.css`: `.siteplan-lot-marker.is-compact-lot` memakai `overflow:hidden`, padding 0, radius 3px, letter-spacing 0. Tokyo/Osaka tidak terpengaruh.
+- `index.html`: cache bust `styles.css` dan `app.js` ke `20261203_nagoya_siteplan`.
+
+**Verification**
+- `node --check app.js` OK; `node scratch/css-brace-check.js styles.css` -> `problems: 0`.
+- CDP `scratch/cdp-siteplan-nagoya.js` pada 360/390/414/1024 px: 15 marker, semua di dalam area gambar, 0 overflow teks, tidak ada overflow halaman.
+- CDP `scratch/cdp-siteplan-shot.js` di 390 px: gambar tampil 327x87, marker center sesuai persentase, klik `B.04` -> `selectedLotId B.04`, judul `Nagoya B.04`.
+- Regresi: `renderSitePlan('tokyo')` 7 marker dan `osaka` 9 marker tetap di dalam gambar, tanpa error.
+- Screenshot `scratch/shot-siteplan-nagoya-390.png` diperiksa: tombol hanya di lahan cream, tidak menutup kolam/clubhouse/road.
+
+**Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #241: Site Plan Osaka & Tokyo Baru + Tombol Kapling Mengikuti Lahan Cream/Pink
+**Context & Objective**
+User mengganti site plan cluster Osaka dengan `assets/drive/siteplan_osaka_clean.webp` dan Tokyo dengan `assets/drive/siteplan_cluster_1row.webp`, lalu meminta tombol kapling mengikuti garis lahan dan hanya berada di dalam lahan cream/pink. Default persona dan desain lain tidak boleh berubah.
+
+**Key Changes Implemented**
+- `app.js`: `SITEPLAN_DATA.tokyo.img` -> `assets/drive/siteplan_cluster_1row.webp?v=20261203_clean`; `SITEPLAN_DATA.osaka.img` -> `assets/drive/siteplan_osaka_clean.webp?v=20261203_clean`.
+- Tokyo (7 kapling): koordinat dikalibrasi per baris mengikuti perspektif. Sisi kiri B.1 x 36.44 w 19.83; B.2 x 34.26 w 19.83; B.3 x 34.18 w 17.50 h 17.60. Sisi kanan bergeser kiri makin ke bawah: B.4 x 67.06, B.5 x 64.50, B.6 x 61.59, B.7 x 61.22, semua w 16.03-16.33.
+- Osaka (9 kapling): strip pink bergeser kanan makin ke atas (A.1 x 27.62 -> A.5 x 34.69, w 16.91-17.93); strip cream bergeser kiri makin ke bawah (A.6 x 65.60 -> A.9 x 60.50, w 16.80-19.24). Tinggi mengikuti batas garis tiap kapling.
+- Semua referensi gambar di `index.html` dan `app.js` memakai query `?v=20261203_clean`.
+- `index.html`: bump script ke `app.js?v=20261203_tokyo_osaka2`. Tidak ada perubahan CSS khusus Tokyo/Osaka.
+
+**Verification**
+- `node --check app.js` OK.
+- Kedua gambar via server: HTTP 200 (`siteplan_cluster_1row.webp` 149.346 byte, `siteplan_osaka_clean.webp` 110.180 byte).
+- CDP `scratch/cdp-tokyo-osaka.js` di 390 px: gambar natural 686x1024 tampil 327x488; 7 marker Tokyo + 9 marker Osaka, semua `insideImage`, 0 overflow teks, `pageOverflow false`, tanpa error runtime; titik tengah setiap marker jatuh di piksel warna pink/cream.
+- CDP `scratch/cdp-tokyo-osaka-widths.js` pada 360/390/414/1024 px: 16 kombinasi cluster-lebar, semua marker di dalam gambar, 0 overflow teks, `pageOverflow false`, tanpa error.
+- CDP `scratch/cdp-tokyo-osaka-click.js`: klik marker B.2 -> judul `Tokyo B.2`, marker/pill aktif B.2; klik A.2 -> judul `Osaka A.2`, marker/pill aktif A.2.
+- Screenshot `scratch/shot-siteplan-tokyo-390.png` dan `scratch/shot-siteplan-osaka-390.png` diperiksa: tombol hanya di lahan cream/pink, tidak masuk jalan, taman, atau vegetasi.
+
+**Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #242: Site Plan Tanpa Paket Default + Double-Click Pill ke Detail Unit
+**Context & Objective**
+Di halaman Site Plan, klik 2x pada pill kapling yang cocok paket (`kavling-pill-btn is-pkg-match`) harus membuka detail unit. Jika user masuk Site Plan langsung tanpa memilih paket, paket tidak boleh otomatis terpilih; semua lahan di klaster ditampilkan dan bisa dipilih.
+
+**Key Changes Implemented**
+- `app.js` state awal: `currentSelectedPackageTier = null`, `isSiteplanPkgFilterActive = false`.
+- `isLotMatchingPackage`: tanpa tier terpilih mengembalikan `true` (semua lahan cocok), bukan default Gold.
+- `selectKavlingLot` dan `handleSiteplanLotClick`: cek paket hanya jika tier sudah dipilih, sehingga semua kapling bisa dipilih saat paket kosong.
+- `renderSitePlan` dan `renderBerandaMasterplanSiteplan`: kelas `is-pkg-match`/`is-pkg-dimmed` hanya diberikan bila paket sudah dipilih. Tanpa paket, marker/pill memakai gaya normal, tidak menyala, tidak disabled; bintang penanda paket juga tidak ditampilkan.
+- Double-click: atribut `ondblclick="openSiteplanPillUnitDetail(...)"` ditambahkan pada pill kapling di room 4 dan halaman Site Plan landing. Helper `openSiteplanPillUnitDetail` membuka `openUnitDetail(cluster, lotId)` dan menolak kapling non-match saat paket aktif.
+- `selectBerandaLot`: konfigurasi paket `null` tidak lagi jatuh ke Gold. Badge inspector menampilkan `SEMUA LAHAN` dengan teks "Paket belum dipilih..." saat tier kosong; enforcement LB/eco hanya berjalan bila paket ada.
+- `updateSiteplanPackageBanner`: tanpa paket menyembunyikan banner paket dan bar filter; dengan paket menampilkan keduanya.
+- `openSiteplanFromClusterMap`: tidak lagi menampilkan label paket berdasarkan klaster; sinkron dengan paket yang benar-benar dipilih.
+- `index.html`: banner paket dan filter bar diberi `style="display: none;"` awal; bump script ke `app.js?v=20261203_siteplan_dbl3`.
+
+**Verification**
+- `node --check app.js` OK.
+- CDP 390 px, paket kosong: tier `null`, banner/filter `none`; pill Nagoya 15/15 enabled, Tokyo 7/7, Osaka 9/9; tidak ada kelas match/dimmed, opasitas 1, tanpa animasi glow.
+- CDP landing Site Plan tanpa paket: 15 pill aktif, 15 marker, `pageOverflow false`; inspector menampilkan `SEMUA LAHAN`.
+- Double-click tanpa paket: Nagoya `A.03` -> detail tampil; Tokyo `B.1` -> `Tokyo B.1`; Osaka room 4 `A.1` -> detail tampil.
+- Setelah `selectPackageTier('gold')`: banner/filter `flex`; Nagoya 3 cocok, 12 disabled; Tokyo 0 cocok, 7 disabled (perilaku filter paket tetap).
+- Double-click kapling dimmed (A.02, di luar Gold) diblokir; double-click kapling cocok B.02 membuka detail `Nagoya B.02`.
+- Regresi lebar 360/390/414/1024 px (Tokyo & Osaka): semua marker di dalam gambar, 0 overflow teks, `pageOverflow false`, tanpa error runtime.
+- Screenshot `scratch/shot-siteplan-nopkg-390.png` diperiksa: tanpa banner paket, tanpa bar filter, semua pill normal, badge inspector `SEMUA LAHAN`.
+
+**Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #243: Super App Satu Tampilan + Enam Fitur Bergaya Surat Cinta
+**Context & Objective**
+Gambar `mockup_beranda_smart_home (3).jpeg` harus menjadi satu-satunya tampilan Super App. Seluruh tampilan lama (mockup HP interaktif, hero gate-senja, statistik, galeri visual, kartu demo, CTA) dihapus. Fasilitas Super App dijelaskan dalam enam bagian bergaya surat cinta: face recognition, booking fasilitas, bayar IPL, guest pass, panic button, dan kontrol smart home.
+
+**Key Changes Implemented**
+- Asset baru: `assets/drive/superapp-smart-home.jpeg` (1200x896), disalin dari `C:\Users\ASUS\Downloads\mockup_beranda_smart_home (3).jpeg`.
+- `index.html` hub Fasilitas: `superapp-showcase-box` sekarang hanya berisi header singkat, gambar mockup, dan tombol `Lihat Selengkapnya`. Mockup HP interaktif 6 tombol dan `#appDemoFeedback` dihapus.
+- `index.html` subhalaman `#fasilitasDetail_superapp`: hero diganti satu gambar mockup dengan caption; kartu "Surat untuk Anda" sebagai pembuka; daftar enam fitur (tag + judul + paragraf hangat); kartu penutup bertanda tangan "Dengan hangat, The Park Townhouse Sukoharjo".
+- Gambar lama di subhalaman (gate-senja, interior-living, gate-nagoya, clubhouse-lounge-bar, interior-kitchen), metrik triptych, galeri visual, enam kartu demo interaktif, dan CTA "Rasakan Hidup Pintar" dihapus.
+- `styles.css`: tambah `.superapp-hero-figure`, `.superapp-hero-img`, `.superapp-letter-card`, `.superapp-letter-body`, `.superapp-letter-list`, `.superapp-letter-item`, `.superapp-letter-tag`, `.superapp-signature`.
+- `app.js`: hapus `demoAppAction()` dan `triggerAppFeature()` yang sudah tidak dipakai (tidak ada lagi elemen target).
+- `index.html`: bump cache ke `styles.css?v=20261203_superapp_single` dan `app.js?v=20261203_superapp_letter`. CSS demo lama dibiarkan (tidak dirender) agar tidak menyentuh media query bersama.
+
+**Verification**
+- `node --check app.js` OK; `scratch/css-brace-check.js` melaporkan `problems: 0`.
+- CDP (cache disabled) lebar 360/375/390/414/1024: `pageOverflow false`, `overflowCount 0`, tepat 1 gambar hero, 6 item surat, tag lengkap (Face Recognition, Booking Fasilitas, Bayar IPL, Guest Pass, Panic Button, Kontrol Smart Home), 0 node demo lama, tanpa error runtime.
+- Visual hero: natural 1200x896, tampil 328x245 (360), 358x267 (390), 452x337 (1024), rasio terjaga.
+- Screenshot diperiksa: `scratch/shot-superapp-hub-390.png` (hub hanya gambar mockup), `scratch/shot-superapp-letter-390.png` (pembuka surat), `scratch/shot-superapp-full-390.png` (enam fitur + tanda tangan, tanpa elemen lama).
+
+**Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #244: Rapikan Fasilitas, Jarak Frame Disamakan dengan Beranda
+**Context & Objective**
+Tampilan Fasilitas (hub dan subhalaman Clubhouse/Super App) masih memakai kartu putih berbingkai dengan jarak 14-30 px antar frame. User meminta dirapikan, jarak antar frame dipersempit, dan ritme visual disamakan dengan halaman Beranda.
+
+**Key Changes Implemented**
+- `styles.css` (blok baru di akhir file, khusus `#panelFasilitas`):
+  - `.fasilitas-subpage { gap: 0 }`.
+  - `.landing-section-card` di subhalaman: margin 0, padding 14px 0, background transparan, tanpa radius/box-shadow, hanya garis atas/bawah `1px rgba(22,36,28,0.06)`; sama seperti kartu editorial Beranda.
+  - Kartu hero ber-inline `padding: 0` dikecualikan agar gambar tetap full-bleed.
+  - Tiga kotak hub (`facility-showcase-box`, `superapp-showcase-box`, `hospitality-showcase-box`) memakai perlakuan sama (transparan, hairline, padding 14px 0, margin 0).
+  - `facility-hero-img-wrap` di hub diberi radius 16px agar hero tetap rapi seperti banner Beranda.
+- `index.html`: bump `styles.css?v=20261203_fasilitas_rhythm2`.
+
+**Verification**
+- CDP 390 px: gap antar kartu Beranda `[0,0,0,0,0,0]`; Fasilitas hub 0; subhalaman Super App `[0,0,0]`; Clubhouse `[0,0,0]`.
+- Gaya kartu subhalaman: `background rgba(0,0,0,0)`, `radius 0px`, `padding 14px 0px`, border hairline.
+- Regresi lebar 360/375/390/414/1024: hub, Clubhouse, dan Super App `pageOverflow false`, tanpa error runtime.
+- Screenshot diperiksa: `scratch/shot-fasilitas-hub-top-390.png`, `scratch/shot-fasilitas-clubhouse-390.png`, `scratch/shot-superapp-hub-390.png`, `scratch/shot-superapp-full-390.png`. Frame putih berjauhan hilang; section dipisah hairline tipis seperti Beranda; konten Fitur/Clubhouse tetap utuh.
+
+**Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #245: Super App Lebih Mewah (Hero Gelap, Mosaik Foto, Kartu Fitur Berwarna)
+**Context & Objective**
+Halaman Super App terasa datar setelah penyederhanaan. User meminta tampilan lebih menarik dan mewah, boleh memakai warna dan gambar yang sesuai.
+
+**Key Changes Implemented**
+- `index.html` subhalaman `#fasilitasDetail_superapp` dirombak:
+  - Hero gelap `sa-luxe-hero` (gradasi hijau hutan, bingkai emas, glow emas halus) berisi eyebrow, judul serif, subteks, mockup aplikasi berbingkai emas, dan enam chip fitur.
+  - Mosaik foto `sa-luxe-gallery`: gate-senja (lebar penuh), clubhouse-pool-minigolf, dan interior-living dengan caption di atas gradasi gelap.
+  - Surat penghuni memakai kartu krem `sa-luxe-letter` berbingkai emas.
+  - Enam fitur menjadi `sa-tile` berwarna: gold (Face Recognition), sapphire (Booking Fasilitas), jade (Bayar IPL), terracotta (Guest Pass), crimson (Panic Button), plum (Kontrol Smart Home), masing-masing dengan ikon SVG putih di medali warna.
+  - Penutup surat memakai kartu krem `sa-luxe-signoff`.
+- `styles.css`: blok baru Super App Luxe (hero, chip, galeri, kartu krem, tile grid 1 kolom di ponsel dan 2 kolom mulai 640px, aksen per fitur). `#panelFasilitas #fasilitasDetail_superapp { gap: 10px }` agar jarak antar seksi konsisten.
+- `index.html`: bump `styles.css?v=20261203_superapp_luxe`.
+
+**Verification**
+- CDP 360/375/390/414/1024: `pageOverflow false`, `overflowCount 0`, 4 gambar termuat (`naturalWidth > 0`), 6 tile dengan tag benar, warna aksen terbaca (`#a97b2f`, `#2b5c9e`, `#1f7a5a`, `#b4552d`, `#a53a3a`, `#6b4a8a`), tanpa error runtime.
+- `scratch/css-brace-check.js`: `problems: 0`.
+- Screenshot `scratch/shot-superapp-luxe-top-390.png` dan `scratch/shot-superapp-luxe-full-390.png` diperiksa: hero, chip, mosaik, surat, enam kartu warna, dan penutup tampil rapi; tidak ada teks terpotong.
+
+**Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #246: Denah dan Posisi Kavling di Halaman Pembayaran
+**Context & Objective**
+Halaman pembayaran hanya menampilkan teks ringkasan. User meminta gambar denah unit yang dipilih atau hasil kustomisasi, serta gambar kavling terpilih di site plan.
+
+**Key Changes Implemented**
+- `index.html` `#paymentView`: dua kartu visual baru setelah DETAIL UNIT, yaitu DENAH UNIT dan POSISI KAVLING, masing-masing dengan judul, pill status, figure, dan catatan/status.
+- `app.js` fungsi baru di dekat `showPaymentPage()`:
+  - `getSavedCustomDenahLayout()` membaca `theParkDenahkuCustomLayout` dari localStorage.
+  - `resolveDenahConfigForLb()` memilih konfigurasi denah terdekat dari `DENAHKU_LB_CONFIGS` berdasarkan LB order.
+  - `buildCustomDenahSvg()` menggambar denah kustom tersimpan (ruangan per lantai, warna tipe ruang, label nama) sebagai SVG inline.
+  - `findSiteplanLotForOrder()` mencocokkan `order.unitId` ke lot site plan, termasuk normalisasi kode (`B.01` ke `B.1`, `A.01` ke `A.1`).
+  - `renderPaymentVisuals(order)` mengisi denah (gambar resmi atau SVG kustom) dan site plan cluster dengan kotak sorot emas, tag kode kavling, status, dan luas.
+- `showPaymentPage()` memanggil `renderPaymentVisuals(order)`.
+- `styles.css`: blok gaya `.pay-visual-head`, `.pay-visual-pill`, `.pay-denah-frame`, `.pay-denah-svg`, `.pay-visual-note`, `.pay-siteplan-canvas` (mode `is-tall` untuk site plan vertikal Tokyo/Osaka), `.pay-lot-highlight`, `.pay-lot-tag`, `.pay-siteplan-meta`.
+- Cache bump: `styles.css?v=20261203_pay_visuals`, `app.js?v=20261203_pay_visuals`.
+
+**Verification**
+- `node --check app.js` lolos; brace CSS seimbang (3763/3763).
+- CDP 360/375/390/414/1024: payment view tampil, gambar denah dan site plan termuat, kotak sorot kavling terukur (misal B.04 di Nagoya), `pageOverflow false`, `scrollOverflow false`, tanpa error runtime.
+- Uji denah kustom di 390: SVG tampil (7 rect termasuk latar), pill KUSTOM, site plan Tokyo memakai mode vertikal dan tetap menyorot kavling B.3.
+- Uji pencocokan kode: Osaka `A.01` ke lot `A.1`, Tokyo `B.01` ke `B.1`, Nagoya `A.07b` tepat; semuanya tersorot benar.
+- Screenshot diperiksa: `scratch/shot-pay-denah-360.png`, `shot-pay-denah-390.png`, `shot-pay-denah-1024.png`, `shot-pay-custom-390.png`, `shot-pay-custom-siteplan-390.png`.
+
+**Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #247: Kartu Preview Kavling Diperkecil dan Tidak Menutupi Site Plan
+**Context & Objective**
+Kartu `siteplan-unit-preview-card.is-visible` menutupi hampir seluruh gambar site plan, terutama di ponsel. User meminta kartu diperkecil agar site plan tetap terlihat.
+
+**Key Changes Implemented**
+- `styles.css` `.siteplan-unit-preview-card`: tinggi dan lebar dipangkas. Card desktop kini `max-width: min(280px, calc(100% - 20px))`, padding `8px 30px 8px 10px`, radius 10px, bayangan lebih tipis, dan clearance bawah 10px (menggantikan 24px).
+- Ukuran teks isi kartu dikecilkan khusus di dalam kartu: cluster 8px, judul 12.5px, spesifikasi 9.5px, harga 11.5px, CTA 9px, tombol tutup 15px.
+- Media query maks 640px: kartu berubah menjadi `position: static`, tampil tepat di bawah peta dengan jarak 8px, sehingga tidak menutupi site plan sama sekali.
+- Agar marker kavling tetap sejajar, `app.js` menyimpan rasio asli gambar ke `#pageSpLotsOverlay` lewat `aspect-ratio` saat gambar site plan dimuat; media query yang sama mengubah overlay menjadi `inset: 0 0 auto 0; height: auto`.
+- Cache bump: `styles.css?v=20261203_supc_fix`, `app.js?v=20261203_supc_fix`.
+
+**Verification**
+- `node --check app.js` lolos.
+- CDP 360/375/390/414: `cardOverlapsImg false`, marker tetap `markerRatio 28` (sesuai tinggi kavling 27.5%), `markerInsideImg true`, `pageOverflow false`, tanpa error.
+- CDP 1024: kartu tetap melayang ringkas (233x93 px, sekitar 8% luas peta) di kiri bawah.
+- Tokyo 390: peta vertikal 535px, kartu di bawah peta (`overlap false`), marker B.1 tetap sejajar (`markerRatio 14` sesuai data 13.5%), `pageOverflow false`.
+- Screenshot diperiksa: `scratch/shot-supc-compact-360/390/414/1024.png`, `scratch/shot-supc-tokyo-390.png`.
+
+**Status**: Completed & Verified (Local only; NO commit, NO push).
+
+### [2026-12-03] Progress #248: Kartu Preview Selalu di Bawah Site Plan dan Reset Saat Ganti Cluster
+**Context & Objective**
+Di desktop kartu preview masih melayang di atas site plan. Selain itu, saat cluster site plan diganti, kartu cluster sebelumnya tetap terlihat.
+
+**Key Changes Implemented**
+- `styles.css` `.siteplan-unit-preview-card`: posisi `absolute` diganti `static` untuk semua lebar layar, margin atas 8px, lebar penuh mengikuti peta, bayangan tipis, `z-index`/aturan clearance lama dihapus. Kartu kini selalu duduk di bawah site plan di desktop maupun ponsel.
+- Overlay marker halaman site plan dipersempit ke `#pageSiteplanMapContainer .siteplan-lots-overlay` dengan `inset: 0 0 auto 0; height: auto`; `aspect-ratio` gambar tetap dipasang dari `app.js` agar marker tidak melar saat tinggi kontainer bertambah karena kartu.
+- `app.js` `switchBerandaLotCluster()` memanggil `hideSiteplanUnitPreview()` sehingga kartu cluster lama langsung hilang saat tab cluster diganti. Kartu baru hanya muncul setelah kavling di cluster baru diklik.
+- Cache bump: `styles.css?v=20261203_supc_below2`, `app.js?v=20261203_supc_below2`.
+
+**Verification**
+- `node --check app.js` lolos; brace CSS 3771/3771.
+- CDP 360/390/1024: `cardBelowImg true` dengan jarak 8px, `markerRatio 28` (sesuai 27.5%), `markerInside true`, `pageOverflow false`, tanpa error.
+- Ganti cluster Nagoya ke Osaka saat kartu tampil: kartu menjadi `display: none` dan `is-visible` hilang; klik kavling Osaka menampilkan kartu baru (`KLASTER OSAKA`, `Kavling A.2`).
+- Regresi room 4: overlay `#siteplanLotsOverlay` tetap sama tinggi dengan gambar (390: 87/87, 1024: 144/144), marker tetap rasio 28.
+- Screenshot diperiksa: `scratch/shot-supc-desktop-below.png`, `shot-supc-below-1024.png`.
+
+**Status**: Completed & Verified (Local only; NO commit, NO push).
 
 
 ---
 
-### [2026-11-30] Progress #162: Synchronize All Displayed Unit and Cluster Prices with Official November 2026 Pricelist
-- **Context & Objective**:
-  - Eliminate outdated legacy placeholder prices (such as `Rp 498 Juta` / `Rp 498.278.753`) from the Beranda cluster showcase banner, Unit Detail payment simulator, Surat Cinta calculator, and Persona recommendation cards.
-  - Synchronize all cluster and unit entry prices strictly with the authoritative November 2026 Pricelist (`PRICELIST_30_UNITS`):
-    - **Nagoya**: Entry price starts from `Rp 650 Juta` (Kavling B.02, B.03, B.04 · LT 63 m² / LB 60–75 m²).
-    - **Tokyo**: Entry price starts from `Rp 775 Juta` (Kavling B.03 · LT 93 m² / LB 60–75 m²).
-    - **Osaka**: Entry price starts from `Rp 840 Juta` (Kavling A.03 · LT 90 m² / LB 70–95 m²).
-  - Fix Unit Detail calculator recalculation bug where the missing `detailCalcUnitSelect` in DOM caused simulation calculations to halt, leaving hardcoded placeholder numbers.
-- **Key Changes Implemented**:
-  - **Beranda Cluster Showcase (`app.js`, `index.html`)**:
-    - Updated `SHOWCASE_CLUSTER_DATA` in `app.js`: Nagoya `priceText: 'Rp 650 Juta'`, Tokyo `priceText: 'Rp 775 Juta'`, Osaka `priceText: 'Rp 840 Juta'`.
-    - Updated initial HTML `#showcaseClusterPrice` in `index.html` from `Rp 498 Juta` to `Rp 650 Juta`.
-  - **Unit Detail Payment Simulator (`app.js`, `index.html`)**:
-    - Updated `recalculateDetailCalc()` to resolve unit data from `currentDetailUnitObj` when `#detailCalcUnitSelect` is not rendered, ensuring instant, dynamic recalculation on opening any unit.
-    - Updated initial HTML table in `index.html` (`#detailBreakdownHarga`, `#detailBreakdownTotal`, `#detailStickyPrice`, `#detailStickyCicilan`) to reflect standard `Rp 650.000.000` base price.
-    - Formatted billion-rupiah unit values gracefully in `openUnitDetail()` (e.g. `Rp 1,045 Milyar`, `Rp 1,15 Milyar`).
-  - **Surat Cinta & Persona Synchronization (`app.js`, `index.html`)**:
-    - Synchronized all 30 entries in `SURAT_CALC_UNITS` to match exact cash keras prices from `PRICELIST_30_UNITS`.
-    - Updated initial breakdown values in `#suratPaymentCalculator` to `Rp 650.000.000`.
-    - Updated P6 persona recommendation in `PERSONA_DATABASE` from obsolete `B.06 @ Rp 498 Jt` to entry compact unit `B.04 @ Rp 650 Juta`.
-    - Updated hospitality Doctor/Professional investment simulation (`#hospSimUnitPrice`) to `Rp 650.000.000`.
-- **Verification**:
-  - Validated syntax via `node -c app.js` with zero errors.
-  - Verified HTTP server serving `index.html` and `app.js` with zero legacy `498 Juta` references.
-- **Status**: Completed, Verified & Committed via RTK (Local commit only; NO remote push).
+### [2026-12-03] Progress #163: Unit Showcase Frame Relocated to Bottom of Site Plan, Fasilitas, and Unit Detail
+- **Objective**: Show frame `#secBerandaUnitShowcase` at the very bottom of Site Plan, Fasilitas, and Unit Detail pages.
+- **Changes (`app.js`)**:
+  - Added `unitShowcaseRelocator`: moves the single showcase node (keeps carousel IDs unique) to the last child of `#panelSitePlan`, `#panelFasilitas`, or `#unitDetailView` when visible; returns to Beranda slot otherwise.
+  - Hooked `switchLandingTab`, `openFasilitasDetail`, `openUnitDetail`, `closeUnitDetail`, `switchLandingSiteplan`.
+- **Verification**: `node -c app.js` OK; DevTools confirmed parent/last-child per page, one instance only, carousel slides (3) preserved.
+- **Note**: working tree holds unrelated pending edits (assets, index.html, styles.css); only `app.js` and `progress.md` committed.
