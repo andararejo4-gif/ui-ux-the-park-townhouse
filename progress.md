@@ -8692,3 +8692,13 @@ Di desktop kartu preview masih melayang di atas site plan. Selain itu, saat clus
   - Hooked `switchLandingTab`, `openFasilitasDetail`, `openUnitDetail`, `closeUnitDetail`, `switchLandingSiteplan`.
 - **Verification**: `node -c app.js` OK; DevTools confirmed parent/last-child per page, one instance only, carousel slides (3) preserved.
 - **Note**: working tree holds unrelated pending edits (assets, index.html, styles.css); only `app.js` and `progress.md` committed.
+
+
+---
+
+### [2026-12-03] Progress #164: Match `#secBerandaUnitShowcase` Margins to Site Plan, Fasilitas, and Unit Detail Pages
+- **Objective**: Align `#secBerandaUnitShowcase` horizontal and bottom margins with each host page (Site Plan, Fasilitas, Unit Detail).
+- **Changes (`styles.css`)**:
+  - Added `#panelSitePlan > #secBerandaUnitShowcase` and `#panelFasilitas > #secBerandaUnitShowcase` margin rules: `clamp(14px, 3.8vw, 18px)` horizontal margin on mobile (`1152px` max-width centered on `>= 768px`), plus bottom-bar clearance.
+  - Added `#unitDetailView > #secBerandaUnitShowcase` margin rules: `18px` horizontal margin matching `.unit-detail-dome-sheet`, plus sticky-bar bottom clearance.
+- **Verification**: Chrome DevTools `evaluate_script` confirmed exact alignment on all 3 pages (`siteplan` 17px/407px, `fasilitas` 17px/407px, `unitDetail` 18px/404px) with `overflow: false`.
