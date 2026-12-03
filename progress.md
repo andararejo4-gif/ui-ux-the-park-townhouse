@@ -8725,3 +8725,16 @@ Di desktop kartu preview masih melayang di atas site plan. Selain itu, saat clus
   - `index.html`, `styles.css`: Replaced `#unitShareSection` text/inputs with a 5-button symbol bar (`.unit-share-referral-card--symbols`, 44×44px tap targets). Moved referral claim UI into `#paymentView` as `#paymentClaimReferralCard`.
   - `app.js`: Added `resolveReferralUnitContext()` and `refreshPaymentReferralSection(order)` wired into `openPaymentPage()`. Unified `addNewRoomToCanvas` and `addRoomFromPalette` via `placeCustomRoomOnFloor()`, using repacked `placedRoom.w`/`l` dimensions, clamping properties with `clampPropertiesToRooms()`, and hardening `resolveStudioContainerId()` to accept string IDs.
 - **Verification**: `node -c app.js` passed; Chrome DevTools verified 5 symbol buttons (`textLen: 0`, `minTapH: 44`), referral claim inside `#paymentView`, and adding rooms from both palette and custom form (`fitsInside: true`, `outOfBounds: []`).
+
+
+---
+
+### [2026-12-03] Progress #167: Shrink-on-Overlap Room Drag, Proportional Property Scaling, and Toolbar in Scale Header
+- **Objective**:
+  - When dragging a room over another room, shrink/adjust the overlapped room's width/length so rooms remain connected and never overlap.
+  - Proportionally shrink properties inside a shrunk room so they remain inside the room bounds.
+  - Move `.studio-toolbar` ("Menu" button) into `.lot-scale-header-bar`.
+- **Changes**:
+  - `app.js`: Moved `.studio-toolbar` inside `.lot-scale-header-bar .lsh-right` in `renderDenahkuStudio()`. Added `shrinkOverlappedRoomsForDrag()` and wired it as fallback when `slideRoomWalls` cannot slide or opens gaps. Updated `clampPropertiesToRooms()` to scale properties proportionally using `baseW`/`baseH` and room bounds.
+  - `styles.css`: Styled `.lot-scale-header-bar .lsh-right`, `.lot-scale-header-bar .studio-toolbar`, and `.lot-scale-header-bar .studio-menu-btn` for inline alignment.
+- **Verification**: `node -c app.js` passed; Chrome DevTools `PointerEvent` drag test confirmed `toolbarInHeader: true`, `overlaps: false`, neighbor room shrank (`3.8m` → `1.5m`), and property shrank proportionally (`160×120` → `71×53`, `propInside: true`).

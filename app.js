@@ -3701,7 +3701,7 @@ function updateUnitFilterSummary() {
   }
   if (catalogFilterState.lot !== 'all') {
     activeCount++;
-    activeLabels.push('LT: '+ catalogFilterState.lot);
+    activeLabels.push('LT: ' + catalogFilterState.lot);
   }
   if (catalogFilterState.price !== 'all') {
     activeCount++;
@@ -8474,38 +8474,38 @@ function renderUnitDetailFullExtensions(unit) {
         <h3 class="detail-sec-title">Posisi Kavling ${unit.id} pada Masterplan</h3>
         <p class="detail-sec-desc">Orientasi kavling, lebar row jalan, dan zonasi lingkungan di sekitarnya.</p>
       </div>
-      <div class="unit-siteplan-card">
-        <div class="siteplan-frame">
-          <img src="${spData.img}" alt="Site Plan Klaster ${unit.cluster}" class="siteplan-img" />
-          <div class="siteplan-pin-marker" style="left: ${spData.pinX}%; top: ${spData.pinY}%;">
-            <div class="pin-pulse"></div>
-            <div class="pin-badge">
-              <span class="pin-dot"></span>
-              <span>Kavling ${unit.id}</span>
-            </div>
+      
+      <div class="siteplan-frame">
+        <img src="${spData.img}" alt="Site Plan Klaster ${unit.cluster}" class="siteplan-img" />
+        <div class="siteplan-pin-marker" style="left: ${spData.pinX}%; top: ${spData.pinY}%;">
+          <div class="pin-pulse"></div>
+          <div class="pin-badge">
+            <span class="pin-dot"></span>
+            <span>Kavling ${unit.id}</span>
           </div>
-        </div>
-        <div class="siteplan-meta-strip">
-          <div class="sp-meta-item">
-            <span class="sp-lbl">Orientasi Bangunan:</span>
-            <strong class="sp-val">${spData.facing}</strong>
-          </div>
-          <div class="sp-meta-item">
-            <span class="sp-lbl">Lebar Jalan Depan:</span>
-            <strong class="sp-val">${spData.roadRow}</strong>
-          </div>
-          <div class="sp-meta-item">
-            <span class="sp-lbl">Status Unit:</span>
-            <strong class="sp-val" style="color: ${unit.status === 'Tersedia' ? '#2d6a4f' : '#b91c1c'};">${unit.status}</strong>
-          </div>
-        </div>
-        <div class="siteplan-action-row">
-          <button type="button" class="btn-open-siteplan-tab" onclick="switchLandingTab('SitePlan'); closeUnitDetail();">
-            <span>Buka Master Site Plan Interaktif Lengkap</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </button>
         </div>
       </div>
+      <div class="siteplan-meta-strip">
+        <div class="sp-meta-item">
+          <span class="sp-lbl">Orientasi Bangunan:</span>
+          <strong class="sp-val">${spData.facing}</strong>
+        </div>
+        <div class="sp-meta-item">
+          <span class="sp-lbl">Lebar Jalan Depan:</span>
+          <strong class="sp-val">${spData.roadRow}</strong>
+        </div>
+        <div class="sp-meta-item">
+          <span class="sp-lbl">Status Unit:</span>
+          <strong class="sp-val" style="color: ${unit.status === 'Tersedia' ? '#2d6a4f' : '#b91c1c'};">${unit.status}</strong>
+        </div>
+      </div>
+      <div class="siteplan-action-row">
+        <button type="button" class="btn-open-siteplan-tab" onclick="switchLandingTab('SitePlan'); closeUnitDetail();">
+          <span>Buka Master Site Plan Interaktif Lengkap</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      
     `;
   }
 
@@ -11814,7 +11814,7 @@ function syncPropertyDomGeometry(prop) {
   el.classList.toggle('is-compact', (prop.w || 38) < 74 || (prop.h || 38) < 58);
 }
 
-// Wall slides and edge resizes can shrink a neighbouring room, so keep its furniture off the partition.
+// Wall slides, drags, and edge resizes can shrink a room, so scale and clamp its furniture proportionally inside.
 function clampPropertiesToRooms() {
   const props = customPropertiesByFloor[currentCustomizerFloor] || [];
   props.forEach((prop) => {
@@ -11825,13 +11825,18 @@ function clampPropertiesToRooms() {
     }
     if (!room) return;
 
+    if (!prop.baseW) prop.baseW = prop.w || 38;
+    if (!prop.baseH) prop.baseH = prop.h || 38;
+
     const dim = getRoomPixelDimensions(room);
-    const innerW = Math.max(8, dim.w - PROPERTY_WALL_INSET_PX * 2);
-    const innerH = Math.max(8, dim.h - PROPERTY_WALL_INSET_PX * 2);
-    prop.w = Math.min(Math.max(8, prop.w || 38), innerW);
-    prop.h = Math.min(Math.max(8, prop.h || 38), innerH);
-    prop.x = Math.max(room.x + PROPERTY_WALL_INSET_PX, Math.min(room.x + dim.w - PROPERTY_WALL_INSET_PX - prop.w, prop.x));
-    prop.y = Math.max(room.y + PROPERTY_WALL_INSET_PX, Math.min(room.y + dim.h - PROPERTY_WALL_INSET_PX - prop.h, prop.y));
+    const inset = Math.min(PROPERTY_WALL_INSET_PX, Math.floor(Math.min(dim.w, dim.h) * 0.12));
+    const innerW = Math.max(8, dim.w - inset * 2);
+    const innerH = Math.max(8, dim.h - inset * 2);
+    const scale = Math.min(1, innerW / prop.baseW, innerH / prop.baseH);
+    prop.w = Math.max(8, Math.round(prop.baseW * scale));
+    prop.h = Math.max(8, Math.round(prop.baseH * scale));
+    prop.x = Math.max(room.x + inset, Math.min(room.x + dim.w - inset - prop.w, prop.x));
+    prop.y = Math.max(room.y + inset, Math.min(room.y + dim.h - inset - prop.h, prop.y));
     syncPropertyDomGeometry(prop);
   });
 }
@@ -12096,15 +12101,15 @@ function renderPropertyCatalogHtml(room, containerId) {
     <p class="palette-hint studio-drawer-drag-hint">Seret kartu ke kanvas, atau klik untuk menambah ke ruangan aktif.</p>
     <div class="rib-prop-categories" role="tablist" aria-label="Kategori furnitur">
       ${[
-        { id: 'all', label: 'Semua' },
-        { id: 'bed', label: 'Tidur' },
-        { id: 'living', label: 'Tamu' },
-        { id: 'dining', label: 'Dapur' },
-        { id: 'bath', label: 'Sanitair' },
-        { id: 'nature', label: 'Tanaman/Zen' },
-        { id: 'car', label: 'Garasi' },
-        { id: 'work', label: 'Kerja' }
-      ].map(cat => `
+      { id: 'all', label: 'Semua' },
+      { id: 'bed', label: 'Tidur' },
+      { id: 'living', label: 'Tamu' },
+      { id: 'dining', label: 'Dapur' },
+      { id: 'bath', label: 'Sanitair' },
+      { id: 'nature', label: 'Tanaman/Zen' },
+      { id: 'car', label: 'Garasi' },
+      { id: 'work', label: 'Kerja' }
+    ].map(cat => `
         <button type="button" role="tab" aria-selected="${currentPropertyCategory === cat.id}"
           class="rib-prop-cat-chip ${currentPropertyCategory === cat.id ? 'is-active' : ''}"
           onclick="switchPropertyCatalogCategory('${cat.id}', '${containerId}')">${cat.label}</button>
@@ -12218,10 +12223,10 @@ function renderDrawerRoomListHtml(containerId) {
   return `
     <div class="studio-drawer-room-list">
       ${rooms.map(room => {
-        const selected = room.id === selectedCustomRoomId;
-        const propCount = (room.properties || []).length;
-        const swatchColor = /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(room.color || '') ? room.color : '#2d6a4f';
-        return `
+    const selected = room.id === selectedCustomRoomId;
+    const propCount = (room.properties || []).length;
+    const swatchColor = /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(room.color || '') ? room.color : '#2d6a4f';
+    return `
           <button type="button" class="studio-drawer-room-row ${selected ? 'is-active' : ''}" onclick="selectCustomRoomFromDrawer('${room.id}', '${containerId}')">
             <span class="studio-drawer-room-swatch" style="background:${swatchColor};"></span>
             <span class="studio-drawer-room-meta">
@@ -12231,7 +12236,7 @@ function renderDrawerRoomListHtml(containerId) {
             <span class="studio-drawer-room-count">${propCount}</span>
           </button>
         `;
-      }).join('')}
+  }).join('')}
     </div>
   `;
 }
@@ -12544,33 +12549,33 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
         </div>
         <p class="denah-lb-note ${pkgMeta.isEkonomis ? 'is-eco' : 'is-locked'}">
           ${pkgMeta.isEkonomis
-            ? `Selisih luas bangunan berasal dari garasi tanpa dak beton. Opsi ${ecoLbMin} m² lebih kecil, sedangkan opsi ${ecoLbMax} m² memakai dak beton garasi seperti paket reguler.`
-            : `Luas bangunan Paket ${pkgLabel} terkunci di ${pkgMeta.lockedLb} m² dan tidak dapat diubah. Kustomisasi ukuran bangunan hanya tersedia pada Paket Ekonomis.`}
+      ? `Selisih luas bangunan berasal dari garasi tanpa dak beton. Opsi ${ecoLbMin} m² lebih kecil, sedangkan opsi ${ecoLbMax} m² memakai dak beton garasi seperti paket reguler.`
+      : `Luas bangunan Paket ${pkgLabel} terkunci di ${pkgMeta.lockedLb} m² dan tidak dapat diubah. Kustomisasi ukuran bangunan hanya tersedia pada Paket Ekonomis.`}
         </p>
       `
     : `
         <div class="denah-lb-grid">
           ${[60, 70, 75, 80, 95, 110].map(size => {
-            const isAllowed = allowedLbs.includes(size);
-            const isAct = (size === currentCustomizerLb);
-            const subName = size === 60 ? 'Compact' : (size === 70 ? 'Smart' : (size === 75 ? 'Gold' : (size === 80 ? 'Tokyo' : (size === 95 ? 'Platinum' : 'Diamond'))));
-            if (!isAllowed) {
-              return `
+      const isAllowed = allowedLbs.includes(size);
+      const isAct = (size === currentCustomizerLb);
+      const subName = size === 60 ? 'Compact' : (size === 70 ? 'Smart' : (size === 75 ? 'Gold' : (size === 80 ? 'Tokyo' : (size === 95 ? 'Platinum' : 'Diamond'))));
+      if (!isAllowed) {
+        return `
                 <button type="button" class="denah-lb-btn is-disabled" disabled
                   title="Ukuran LB ${size} m² tidak tersedia untuk luas tanah ${lotLt} m²">
                   <strong>LB ${size} m²</strong>
                   <small>Tidak Tersedia</small>
                 </button>
               `;
-            }
-            return `
+      }
+      return `
               <button type="button" class="denah-lb-btn ${isAct ? 'is-active' : ''}"
                 onclick="switchDenahkuBuildingSize(${size}, '${targetContainerId}')">
                 <strong>LB ${size} m²</strong>
                 <small>${subName}</small>
               </button>
             `;
-          }).join('')}
+    }).join('')}
         </div>
       `;
 
@@ -12586,7 +12591,7 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
       <!-- 1. Pilihan Ukuran Bangunan (LB) Selector Sesuai Paket -->
       <div class="denah-lb-section">
         <div class="denah-lb-header">
-          <span class="denah-lb-eyebrow">${pkgMeta ? (pkgMeta.isEkonomis ? 'PILIHAN UKURAN BANGUNAN PAKET EKONOMIS:': `UKURAN BANGUNAN TERKUNCI PAKET ${pkgLabel.toUpperCase()}:`) : 'PILIHAN UKURAN BANGUNAN (LUAS BANGUNAN):'}</span>
+          <span class="denah-lb-eyebrow">${pkgMeta ? (pkgMeta.isEkonomis ? 'PILIHAN UKURAN BANGUNAN PAKET EKONOMIS:' : `UKURAN BANGUNAN TERKUNCI PAKET ${pkgLabel.toUpperCase()}:`) : 'PILIHAN UKURAN BANGUNAN (LUAS BANGUNAN):'}</span>
           <span class="denah-lb-fit-hint">Kavling ${options.unit?.id || currentDetailUnitObj?.id || 'Pilihan'} · LT ${lotLt} m²</span>
         </div>
         ${lbSectionMarkup}
@@ -12679,6 +12684,14 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
                 </div>
                 <div class="lsh-right">
                   <span class="lsh-scale-tag">SKALA 1:20 (50px = 1.0 M)</span>
+                  <div class="studio-toolbar">
+                    <button type="button" class="studio-menu-btn" onclick="openStudioDrawer('${targetContainerId}', 'furnitur', this)"
+                      aria-label="Buka menu furnitur dan ruangan"
+                      aria-haspopup="dialog" aria-controls="${targetContainerId}_studioDrawer">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                      <span>Menu</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -12705,15 +12718,6 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
                   </svg>
                   <span class="canvas-dimension-tag top">LEBAR BANGUNAN: ${cfg.lebar.toFixed(1)} METER</span>
                   <span class="canvas-dimension-tag left">PANJANG: ${designedLenM.toFixed(1)} METER</span>
-
-                  <div class="studio-toolbar">
-                    <button type="button" class="studio-menu-btn" onclick="openStudioDrawer('${targetContainerId}', 'furnitur', this)"
-                      aria-label="Buka menu furnitur dan ruangan"
-                      aria-haspopup="dialog" aria-controls="${targetContainerId}_studioDrawer">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-                      <span>Menu</span>
-                    </button>
-                  </div>
 
                   <!-- Placed Room Items Rendered Dynamically -->
                   <div id="${targetContainerId}_placedRoomsWrapper" class="placed-rooms-wrapper">
@@ -13350,8 +13354,8 @@ function stepRoomSideDimension(roomId, side, delta, containerId) {
   const stepPx = delta * SCALE;
   const proposedEdge = side === 'east' ? room.x + dim.w + stepPx
     : side === 'west' ? room.x - stepPx
-    : side === 'south' ? room.y + dim.h + stepPx
-    : room.y - stepPx;
+      : side === 'south' ? room.y + dim.h + stepPx
+        : room.y - stepPx;
 
   if (!applyRoomEdgeResize(room, side, proposedEdge)) {
     const sideLabel = { north: 'atas', south: 'bawah', west: 'kiri', east: 'kanan' }[side] || side;
@@ -13854,392 +13858,435 @@ function syncCanvasRoomsFromData(before, canvasW, canvasH) {
 function initCanvasDragHandlers(targetContainerId) {
   bindPaletteDragHandlers();
   const container = targetContainerId ? document.getElementById(targetContainerId) : null;
-  const canvases = container 
-    ? container.querySelectorAll('.custom-land-canvas') 
+  const canvases = container
+    ? container.querySelectorAll('.custom-land-canvas')
     : document.querySelectorAll('.custom-land-canvas');
   if (!canvases || canvases.length === 0) return;
 
   canvases.forEach(canvas => {
 
-  let activeMode = null;
-  let activeRoomId = null;
-  let activeRoomEl = null;
-  let activePropId = null;
-  let activePropEl = null;
-  let startX = 0;
-  let startY = 0;
-  let startLeft = 0;
-  let startTop = 0;
-  let startPropLeft = 0;
-  let startPropTop = 0;
-  let startPropW = 0;
-  let startPropH = 0;
-  let startW = 0;
-  let startL = 0;
-  let gestureSnapshot = null;
-  const SCALE = 50;
+    let activeMode = null;
+    let activeRoomId = null;
+    let activeRoomEl = null;
+    let activePropId = null;
+    let activePropEl = null;
+    let startX = 0;
+    let startY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+    let startPropLeft = 0;
+    let startPropTop = 0;
+    let startPropW = 0;
+    let startPropH = 0;
+    let startW = 0;
+    let startL = 0;
+    let gestureSnapshot = null;
+    const SCALE = 50;
 
-  canvas.onpointerdown = (e) => {
-    const handle = e.target.closest('.cri-resize-handle');
-    const propHandle = e.target.closest('.cpi-resize-handle');
-    const roomEl = e.target.closest('.canvas-room-item');
-    const propEl = e.target.closest('.canvas-property-item');
-    if (e.target.closest('.cri-del-btn') || e.target.closest('.cpi-del-btn')) return;
+    canvas.onpointerdown = (e) => {
+      const handle = e.target.closest('.cri-resize-handle');
+      const propHandle = e.target.closest('.cpi-resize-handle');
+      const roomEl = e.target.closest('.canvas-room-item');
+      const propEl = e.target.closest('.canvas-property-item');
+      if (e.target.closest('.cri-del-btn') || e.target.closest('.cpi-del-btn')) return;
 
-    if (propHandle && propEl) {
-      activeMode = 'resize-prop';
-      activePropEl = propEl;
-      activePropId = propEl.getAttribute('data-prop-id');
-      selectedCustomPropertyId = activePropId;
+      if (propHandle && propEl) {
+        activeMode = 'resize-prop';
+        activePropEl = propEl;
+        activePropId = propEl.getAttribute('data-prop-id');
+        selectedCustomPropertyId = activePropId;
 
-      document.querySelectorAll('.canvas-property-item').forEach(el => {
-        el.classList.toggle('is-selected', el.getAttribute('data-prop-id') === activePropId);
-      });
+        document.querySelectorAll('.canvas-property-item').forEach(el => {
+          el.classList.toggle('is-selected', el.getAttribute('data-prop-id') === activePropId);
+        });
 
-      startPropLeft = parseInt(propEl.style.left, 10) || propEl.offsetLeft || 0;
-      startPropTop = parseInt(propEl.style.top, 10) || propEl.offsetTop || 0;
-      startPropW = propEl.offsetWidth || 38;
-      startPropH = propEl.offsetHeight || 38;
-      startX = e.clientX;
-      startY = e.clientY;
+        startPropLeft = parseInt(propEl.style.left, 10) || propEl.offsetLeft || 0;
+        startPropTop = parseInt(propEl.style.top, 10) || propEl.offsetTop || 0;
+        startPropW = propEl.offsetWidth || 38;
+        startPropH = propEl.offsetHeight || 38;
+        startX = e.clientX;
+        startY = e.clientY;
 
-      try { propEl.setPointerCapture(e.pointerId); } catch (_) {}
-      e.stopPropagation();
-      e.preventDefault();
-      return;
-    }
-
-    if (propEl) {
-      activeMode = 'drag-prop';
-      activePropEl = propEl;
-      activePropId = propEl.getAttribute('data-prop-id');
-      selectedCustomPropertyId = activePropId;
-
-      document.querySelectorAll('.canvas-property-item').forEach(el => {
-        el.classList.toggle('is-selected', el.getAttribute('data-prop-id') === activePropId);
-      });
-
-      startPropLeft = parseInt(propEl.style.left, 10) || propEl.offsetLeft || 0;
-      startPropTop = parseInt(propEl.style.top, 10) || propEl.offsetTop || 0;
-      startX = e.clientX;
-      startY = e.clientY;
-
-      try { propEl.setPointerCapture(e.pointerId); } catch (_) {}
-      e.stopPropagation();
-      e.preventDefault();
-      return;
-    }
-
-    if (handle) {
-      activeMode = handle.getAttribute('data-action');
-      activeRoomEl = handle.closest('.canvas-room-item');
-      activeRoomId = activeRoomEl.getAttribute('data-room-id');
-      selectCustomRoom(activeRoomId, e);
-
-      const room = activeCustomRoomsList.find(r => r.id === activeRoomId);
-      if (!room) return;
-
-      startW = room.w;
-      startL = room.l;
-      startLeft = room.x;
-      startTop = room.y;
-      startX = e.clientX;
-      startY = e.clientY;
-      gestureSnapshot = captureRoomSnapshot();
-
-      try { handle.setPointerCapture(e.pointerId); } catch (_) {}
-      e.stopPropagation();
-      e.preventDefault();
-      return;
-    }
-
-    if (roomEl) {
-      activeMode = 'drag';
-      activeRoomEl = roomEl;
-      activeRoomId = roomEl.getAttribute('data-room-id');
-      selectCustomRoom(activeRoomId, e);
-
-      const room = activeCustomRoomsList.find(r => r.id === activeRoomId);
-      if (!room) return;
-
-      startLeft = parseInt(roomEl.style.left, 10) || roomEl.offsetLeft || 0;
-      startTop = parseInt(roomEl.style.top, 10) || roomEl.offsetTop || 0;
-      startX = e.clientX;
-      startY = e.clientY;
-      gestureSnapshot = captureRoomSnapshot();
-
-      try { roomEl.setPointerCapture(e.pointerId); } catch (_) {}
-      e.stopPropagation();
-      e.preventDefault();
-    }
-  };
-
-  canvas.onpointermove = (e) => {
-    if (!activeMode) return;
-
-    const dragZoom = getDenahFrameZoom(canvas);
-
-    const bounds = canvasPxByFloor[currentCustomizerFloor] || { w: 300, h: 525 };
-    const canvasW = bounds.w;
-    const canvasH = bounds.h;
-    const maxWm = parseFloat((canvasW / SCALE).toFixed(1));
-    const maxLm = parseFloat((canvasH / SCALE).toFixed(1));
-
-    if (activeMode === 'resize-prop') {
-      if (!activePropEl) return;
-      const dx = (e.clientX - startX) / dragZoom;
-      const dy = (e.clientY - startY) / dragZoom;
-      const props = customPropertiesByFloor[currentCustomizerFloor] || [];
-      const p = props.find(item => item.id === activePropId);
-      const ownerRoom = p ? activeCustomRoomsList.find(r => r.id === p.roomId) : null;
-      let maxW = canvasW - startPropLeft;
-      let maxH = canvasH - startPropTop - 24;
-      if (ownerRoom) {
-        const ownerDim = getRoomPixelDimensions(ownerRoom);
-        maxW = ownerRoom.x + ownerDim.w - PROPERTY_WALL_INSET_PX - startPropLeft;
-        maxH = ownerRoom.y + ownerDim.h - PROPERTY_WALL_INSET_PX - startPropTop;
+        try { propEl.setPointerCapture(e.pointerId); } catch (_) { }
+        e.stopPropagation();
+        e.preventDefault();
+        return;
       }
-      let newW = Math.max(20, Math.min(maxW, startPropW + dx));
-      let newH = Math.max(20, Math.min(maxH, startPropH + dy));
-      newW = Math.round(newW / 2) * 2;
-      newH = Math.round(newH / 2) * 2;
 
-      if (!checkPropertiesCollision(activePropId, startPropLeft, startPropTop, newW, newH)) {
-        activePropEl.classList.remove('is-collision');
-        activePropEl.style.width = `${newW}px`;
-        activePropEl.style.height = `${newH}px`;
-        activePropEl.classList.toggle('is-compact', newW < 74 || newH < 58);
-        if (p) {
-          p.w = newW;
-          p.h = newH;
+      if (propEl) {
+        activeMode = 'drag-prop';
+        activePropEl = propEl;
+        activePropId = propEl.getAttribute('data-prop-id');
+        selectedCustomPropertyId = activePropId;
+
+        document.querySelectorAll('.canvas-property-item').forEach(el => {
+          el.classList.toggle('is-selected', el.getAttribute('data-prop-id') === activePropId);
+        });
+
+        startPropLeft = parseInt(propEl.style.left, 10) || propEl.offsetLeft || 0;
+        startPropTop = parseInt(propEl.style.top, 10) || propEl.offsetTop || 0;
+        startX = e.clientX;
+        startY = e.clientY;
+
+        try { propEl.setPointerCapture(e.pointerId); } catch (_) { }
+        e.stopPropagation();
+        e.preventDefault();
+        return;
+      }
+
+      if (handle) {
+        activeMode = handle.getAttribute('data-action');
+        activeRoomEl = handle.closest('.canvas-room-item');
+        activeRoomId = activeRoomEl.getAttribute('data-room-id');
+        selectCustomRoom(activeRoomId, e);
+
+        const room = activeCustomRoomsList.find(r => r.id === activeRoomId);
+        if (!room) return;
+
+        startW = room.w;
+        startL = room.l;
+        startLeft = room.x;
+        startTop = room.y;
+        startX = e.clientX;
+        startY = e.clientY;
+        gestureSnapshot = captureRoomSnapshot();
+
+        try { handle.setPointerCapture(e.pointerId); } catch (_) { }
+        e.stopPropagation();
+        e.preventDefault();
+        return;
+      }
+
+      if (roomEl) {
+        activeMode = 'drag';
+        activeRoomEl = roomEl;
+        activeRoomId = roomEl.getAttribute('data-room-id');
+        selectCustomRoom(activeRoomId, e);
+
+        const room = activeCustomRoomsList.find(r => r.id === activeRoomId);
+        if (!room) return;
+
+        startLeft = parseInt(roomEl.style.left, 10) || roomEl.offsetLeft || 0;
+        startTop = parseInt(roomEl.style.top, 10) || roomEl.offsetTop || 0;
+        startX = e.clientX;
+        startY = e.clientY;
+        gestureSnapshot = captureRoomSnapshot();
+
+        try { roomEl.setPointerCapture(e.pointerId); } catch (_) { }
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    };
+
+    canvas.onpointermove = (e) => {
+      if (!activeMode) return;
+
+      const dragZoom = getDenahFrameZoom(canvas);
+
+      const bounds = canvasPxByFloor[currentCustomizerFloor] || { w: 300, h: 525 };
+      const canvasW = bounds.w;
+      const canvasH = bounds.h;
+      const maxWm = parseFloat((canvasW / SCALE).toFixed(1));
+      const maxLm = parseFloat((canvasH / SCALE).toFixed(1));
+
+      if (activeMode === 'resize-prop') {
+        if (!activePropEl) return;
+        const dx = (e.clientX - startX) / dragZoom;
+        const dy = (e.clientY - startY) / dragZoom;
+        const props = customPropertiesByFloor[currentCustomizerFloor] || [];
+        const p = props.find(item => item.id === activePropId);
+        const ownerRoom = p ? activeCustomRoomsList.find(r => r.id === p.roomId) : null;
+        let maxW = canvasW - startPropLeft;
+        let maxH = canvasH - startPropTop - 24;
+        if (ownerRoom) {
+          const ownerDim = getRoomPixelDimensions(ownerRoom);
+          maxW = ownerRoom.x + ownerDim.w - PROPERTY_WALL_INSET_PX - startPropLeft;
+          maxH = ownerRoom.y + ownerDim.h - PROPERTY_WALL_INSET_PX - startPropTop;
         }
-      } else {
-        activePropEl.classList.add('is-collision');
-      }
-      return;
-    }
+        let newW = Math.max(20, Math.min(maxW, startPropW + dx));
+        let newH = Math.max(20, Math.min(maxH, startPropH + dy));
+        newW = Math.round(newW / 2) * 2;
+        newH = Math.round(newH / 2) * 2;
 
-    if (activeMode === 'drag-prop') {
-      if (!activePropEl) return;
-      const dx = (e.clientX - startX) / dragZoom;
-      const dy = (e.clientY - startY) / dragZoom;
-      let newLeft = startPropLeft + dx;
-      let newTop = startPropTop + dy;
-
-      const propW = activePropEl.offsetWidth || 38;
-      const propH = activePropEl.offsetHeight || 38;
-      const maxW = canvasW - propW;
-      const maxH = canvasH - propH - 24;
-
-      newLeft = Math.max(0, Math.min(maxW, newLeft));
-      newTop = Math.max(0, Math.min(maxH, newTop));
-
-      // 4px snapping
-      newLeft = Math.round(newLeft / 4) * 4;
-      newTop = Math.round(newTop / 4) * 4;
-
-      const targetRoom = findRoomFullyContainingRect(newLeft, newTop, propW, propH);
-      const collides = checkPropertiesCollision(activePropId, newLeft, newTop, propW, propH);
-      activePropEl.classList.toggle('is-collision', collides || !targetRoom);
-      activePropEl.dataset.dropRoomId = targetRoom ? targetRoom.id : '';
-      activePropEl.style.left = `${newLeft}px`;
-      activePropEl.style.top = `${newTop}px`;
-
-      const props = customPropertiesByFloor[currentCustomizerFloor] || [];
-      const p = props.find(item => item.id === activePropId);
-      if (p) {
-        p.x = newLeft;
-        p.y = newTop;
-      }
-      return;
-    }
-
-    if (!activeRoomEl) return;
-    const room = activeCustomRoomsList.find(r => r.id === activeRoomId);
-    if (!room) return;
-
-    if (activeMode === 'drag') {
-      const dx = (e.clientX - startX) / dragZoom;
-      const dy = (e.clientY - startY) / dragZoom;
-      let newLeft = startLeft + dx;
-      let newTop = startTop + dy;
-
-      const maxW = canvasW - activeRoomEl.offsetWidth;
-      const maxH = canvasH - activeRoomEl.offsetHeight - 26;
-
-      newLeft = Math.max(0, Math.min(maxW, newLeft));
-      newTop = Math.max(0, Math.min(maxH, newTop));
-
-      // 5px snapping
-      newLeft = Math.round(newLeft / 5) * 5;
-      newTop = Math.round(newTop / 5) * 5;
-
-      const rDim = getRoomPixelDimensions(room);
-      const snapped = snapRoomDragPosition(room, newLeft, newTop, rDim.w, rDim.h, canvasW, canvasH);
-      newLeft = snapped.x;
-      newTop = snapped.y;
-
-      const before = activeCustomRoomsList.map(r => ({ id: r.id, x: r.x, y: r.y }));
-      const restoreSnapshot = () => before.forEach(snap => {
-        const target = activeCustomRoomsList.find(r => r.id === snap.id);
-        if (target) {
-          target.x = snap.x;
-          target.y = snap.y;
-        }
-      });
-
-      const moveX = newLeft - room.x;
-      const moveY = newTop - room.y;
-      const useX = Math.abs(moveX) >= Math.abs(moveY);
-      const slid = slideRoomWalls(room, useX ? moveX : 0, useX ? 0 : moveY, canvasW, canvasH);
-
-      if (!slid) {
-        restoreSnapshot();
-        if (!checkRoomsCollision(room.id, newLeft, newTop, rDim.w, rDim.h)) {
-          room.x = newLeft;
-          room.y = newTop;
-        } else if (!checkRoomsCollision(room.id, newLeft, room.y, rDim.w, rDim.h)) {
-          room.x = newLeft;
-        } else if (!checkRoomsCollision(room.id, room.x, newTop, rDim.w, rDim.h)) {
-          room.y = newTop;
+        if (!checkPropertiesCollision(activePropId, startPropLeft, startPropTop, newW, newH)) {
+          activePropEl.classList.remove('is-collision');
+          activePropEl.style.width = `${newW}px`;
+          activePropEl.style.height = `${newH}px`;
+          activePropEl.classList.toggle('is-compact', newW < 74 || newH < 58);
+          if (p) {
+            p.w = newW;
+            p.h = newH;
+          }
         } else {
+          activePropEl.classList.add('is-collision');
+        }
+        return;
+      }
+
+      if (activeMode === 'drag-prop') {
+        if (!activePropEl) return;
+        const dx = (e.clientX - startX) / dragZoom;
+        const dy = (e.clientY - startY) / dragZoom;
+        let newLeft = startPropLeft + dx;
+        let newTop = startPropTop + dy;
+
+        const propW = activePropEl.offsetWidth || 38;
+        const propH = activePropEl.offsetHeight || 38;
+        const maxW = canvasW - propW;
+        const maxH = canvasH - propH - 24;
+
+        newLeft = Math.max(0, Math.min(maxW, newLeft));
+        newTop = Math.max(0, Math.min(maxH, newTop));
+
+        // 4px snapping
+        newLeft = Math.round(newLeft / 4) * 4;
+        newTop = Math.round(newTop / 4) * 4;
+
+        const targetRoom = findRoomFullyContainingRect(newLeft, newTop, propW, propH);
+        const collides = checkPropertiesCollision(activePropId, newLeft, newTop, propW, propH);
+        activePropEl.classList.toggle('is-collision', collides || !targetRoom);
+        activePropEl.dataset.dropRoomId = targetRoom ? targetRoom.id : '';
+        activePropEl.style.left = `${newLeft}px`;
+        activePropEl.style.top = `${newTop}px`;
+
+        const props = customPropertiesByFloor[currentCustomizerFloor] || [];
+        const p = props.find(item => item.id === activePropId);
+        if (p) {
+          p.x = newLeft;
+          p.y = newTop;
+        }
+        return;
+      }
+
+      if (!activeRoomEl) return;
+      const room = activeCustomRoomsList.find(r => r.id === activeRoomId);
+      if (!room) return;
+
+      if (activeMode === 'drag') {
+        const dx = (e.clientX - startX) / dragZoom;
+        const dy = (e.clientY - startY) / dragZoom;
+        let newLeft = startLeft + dx;
+        let newTop = startTop + dy;
+
+function shrinkOverlappedRoomsForDrag(draggedRoom, targetX, targetY, dragW, dragH, canvasW, canvasH) {
+  const MIN_ROOM_PX = 24;
+  const clampedX = Math.max(0, Math.min(canvasW - dragW, Math.round(targetX)));
+  const clampedY = Math.max(0, Math.min(canvasH - dragH, Math.round(targetY)));
+  const dragRight = clampedX + dragW;
+  const dragBottom = clampedY + dragH;
+  const adjustments = [];
+
+  for (const other of activeCustomRoomsList) {
+    if (other.id === draggedRoom.id) continue;
+    const od = getRoomPixelDimensions(other);
+    const oRight = other.x + od.w;
+    const oBottom = other.y + od.h;
+
+    if (!(clampedX < oRight && dragRight > other.x && clampedY < oBottom && dragBottom > other.y)) {
+      continue;
+    }
+
+    const candidates = [];
+    if (clampedX - other.x >= MIN_ROOM_PX) {
+      candidates.push({ x: other.x, y: other.y, w: clampedX - other.x, h: od.h });
+    }
+    if (oRight - dragRight >= MIN_ROOM_PX) {
+      candidates.push({ x: dragRight, y: other.y, w: oRight - dragRight, h: od.h });
+    }
+    if (clampedY - other.y >= MIN_ROOM_PX) {
+      candidates.push({ x: other.x, y: other.y, w: od.w, h: clampedY - other.y });
+    }
+    if (oBottom - dragBottom >= MIN_ROOM_PX) {
+      candidates.push({ x: other.x, y: dragBottom, w: od.w, h: oBottom - dragBottom });
+    }
+
+    if (!candidates.length) return false;
+
+    candidates.sort((a, b) => (b.w * b.h) - (a.w * a.h));
+    adjustments.push({ room: other, rect: candidates[0] });
+  }
+
+  draggedRoom.x = clampedX;
+  draggedRoom.y = clampedY;
+  adjustments.forEach(({ room: target, rect }) => {
+    target.x = rect.x;
+    target.y = rect.y;
+    target.w = parseFloat((rect.w / 50).toFixed(4));
+    target.l = parseFloat((rect.h / 50).toFixed(4));
+  });
+  return true;
+}
+
+        const maxW = canvasW - activeRoomEl.offsetWidth;
+        const maxH = canvasH - activeRoomEl.offsetHeight;
+
+        newLeft = Math.max(0, Math.min(maxW, newLeft));
+        newTop = Math.max(0, Math.min(maxH, newTop));
+
+        // 5px snapping
+        newLeft = Math.round(newLeft / 5) * 5;
+        newTop = Math.round(newTop / 5) * 5;
+
+        const rDim = getRoomPixelDimensions(room);
+        const snapped = snapRoomDragPosition(room, newLeft, newTop, rDim.w, rDim.h, canvasW, canvasH);
+        newLeft = snapped.x;
+        newTop = snapped.y;
+
+        const before = activeCustomRoomsList.map(r => ({ id: r.id, x: r.x, y: r.y, w: r.w, l: r.l }));
+        const restoreBefore = () => before.forEach(snap => {
+          const target = activeCustomRoomsList.find(r => r.id === snap.id);
+          if (target) {
+            target.x = snap.x;
+            target.y = snap.y;
+            target.w = snap.w;
+            target.l = snap.l;
+          }
+        });
+
+        const prevX = room.x;
+        const prevY = room.y;
+        const moveX = newLeft - prevX;
+        const moveY = newTop - prevY;
+        const useX = Math.abs(moveX) >= Math.abs(moveY);
+        const slid = slideRoomWalls(room, useX ? moveX : 0, useX ? 0 : moveY, canvasW, canvasH);
+        const movedBySlide = room.x !== prevX || room.y !== prevY;
+        let applied = slid && movedBySlide && roomsTileCanvasWithoutGaps(canvasW, canvasH);
+
+        if (!applied) {
+          restoreBefore();
+          applied = shrinkOverlappedRoomsForDrag(room, newLeft, newTop, rDim.w, rDim.h, canvasW, canvasH);
+        }
+
+        if (!applied) {
+          restoreBefore();
           activeRoomEl.classList.add('is-collision');
           return;
         }
-      }
 
-      activeRoomEl.classList.remove('is-collision');
-      syncCanvasRoomsFromData(before, canvasW, canvasH);
-      clampPropertiesToRooms();
-
-      if (!roomsTileCanvasWithoutGaps(canvasW, canvasH)) {
-        restoreRoomSnapshot(gestureSnapshot);
+        activeRoomEl.classList.remove('is-collision');
+        syncCanvasRoomsFromData(before, canvasW, canvasH);
         clampPropertiesToRooms();
         activeCustomRoomsList.forEach(refreshRoomGeometryUI);
+        updateCustomTotalAreaUI();
+        return;
+      } else {
+        // 8-Direction Resize Actions: each edge drag also resizes the flush neighbour so no gap opens.
+        const isEast = activeMode === 'resize-e' || activeMode === 'resize-se' || activeMode === 'resize-ne';
+        const isWest = activeMode === 'resize-w' || activeMode === 'resize-sw' || activeMode === 'resize-nw';
+        const isSouth = activeMode === 'resize-s' || activeMode === 'resize-se' || activeMode === 'resize-sw';
+        const isNorth = activeMode === 'resize-n' || activeMode === 'resize-ne' || activeMode === 'resize-nw';
+        const dxPx = (e.clientX - startX) / dragZoom;
+        const dyPx = (e.clientY - startY) / dragZoom;
+
+        let changed = false;
+        if (isEast || isWest) {
+          const proposedEdge = isEast
+            ? startLeft + Math.round(startW * SCALE) + dxPx
+            : startLeft + dxPx;
+          changed = applyRoomEdgeResize(room, isEast ? 'east' : 'west', proposedEdge) || changed;
+        }
+        if (isSouth || isNorth) {
+          const proposedEdge = isSouth
+            ? startTop + Math.round(startL * SCALE) + dyPx
+            : startTop + dyPx;
+          changed = applyRoomEdgeResize(room, isSouth ? 'south' : 'north', proposedEdge) || changed;
+        }
+
+        if (!changed) return;
+
+        if (!roomsTileCanvasWithoutGaps(canvasW, canvasH)) {
+          restoreRoomSnapshot(gestureSnapshot);
+          clampPropertiesToRooms();
+          activeCustomRoomsList.forEach(refreshRoomGeometryUI);
+          return;
+        }
+
+        activeRoomEl.classList.remove('is-collision');
+        clampPropertiesToRooms();
+        activeCustomRoomsList.forEach(refreshRoomGeometryUI);
+        updateCustomTotalAreaUI();
+
+        const badge = activeRoomEl.querySelector('.cri-dim-badge');
+        if (badge) badge.textContent = `${room.w.toFixed(1)} × ${room.l.toFixed(1)}m`;
+        const areaTag = activeRoomEl.querySelector('.cri-area-tag');
+        if (areaTag) areaTag.textContent = `${(room.w * room.l).toFixed(1)} m²`;
+      }
+    };
+
+    const endDragOrResize = (e) => {
+      if (activeMode === 'resize-prop') {
+        if (activePropEl) activePropEl.classList.remove('is-collision');
+        activeMode = null;
+        activePropEl = null;
+        activePropId = null;
         return;
       }
 
-      activeCustomRoomsList.forEach(refreshRoomGeometryUI);
-      updateCustomTotalAreaUI();
-      return;
-    } else {
-      // 8-Direction Resize Actions: each edge drag also resizes the flush neighbour so no gap opens.
-      const isEast = activeMode === 'resize-e' || activeMode === 'resize-se' || activeMode === 'resize-ne';
-      const isWest = activeMode === 'resize-w' || activeMode === 'resize-sw' || activeMode === 'resize-nw';
-      const isSouth = activeMode === 'resize-s' || activeMode === 'resize-se' || activeMode === 'resize-sw';
-      const isNorth = activeMode === 'resize-n' || activeMode === 'resize-ne' || activeMode === 'resize-nw';
-      const dxPx = (e.clientX - startX) / dragZoom;
-      const dyPx = (e.clientY - startY) / dragZoom;
+      if (activeMode === 'drag-prop' && activePropEl) {
+        activePropEl.classList.remove('is-collision');
+        const props = customPropertiesByFloor[currentCustomizerFloor] || [];
+        const p = props.find(item => item.id === activePropId);
+        if (p) {
+          const propW = p.w || 38;
+          const propH = p.h || 38;
+          const targetRoom = findRoomFullyContainingRect(p.x, p.y, propW, propH);
+          let blockedMessage = '';
+          if (!targetRoom) {
+            blockedMessage = 'Properti tidak boleh berada di sekat atau di luar ruangan! Posisi dikembalikan.';
+          } else if (checkPropertiesCollision(p.id, p.x, p.y, propW, propH)) {
+            blockedMessage = 'Properti tidak boleh menimpa properti lain! Posisi dikembalikan.';
+          } else if (!movePropertyToRoom(p, targetRoom)) {
+            blockedMessage = `Ruangan "${targetRoom.name}" sudah berisi 10 furnitur. Posisi dikembalikan.`;
+          }
 
-      let changed = false;
-      if (isEast || isWest) {
-        const proposedEdge = isEast
-          ? startLeft + Math.round(startW * SCALE) + dxPx
-          : startLeft + dxPx;
-        changed = applyRoomEdgeResize(room, isEast ? 'east' : 'west', proposedEdge) || changed;
-      }
-      if (isSouth || isNorth) {
-        const proposedEdge = isSouth
-          ? startTop + Math.round(startL * SCALE) + dyPx
-          : startTop + dyPx;
-        changed = applyRoomEdgeResize(room, isSouth ? 'south' : 'north', proposedEdge) || changed;
-      }
-
-      if (!changed) return;
-
-      if (!roomsTileCanvasWithoutGaps(canvasW, canvasH)) {
-        restoreRoomSnapshot(gestureSnapshot);
-        clampPropertiesToRooms();
-        activeCustomRoomsList.forEach(refreshRoomGeometryUI);
+          if (blockedMessage) {
+            p.x = startPropLeft;
+            p.y = startPropTop;
+            activePropEl.style.left = `${startPropLeft}px`;
+            activePropEl.style.top = `${startPropTop}px`;
+            showAppToast(blockedMessage, 2200);
+          } else {
+            const containerId = activePropEl.closest('.denahku-studio-wrapper')?.dataset.containerId;
+            if (containerId) {
+              rerenderRoomsAndInspector(containerId);
+              refreshOpenStudioDrawer();
+            }
+            showAppToast(`Furnitur "${p.name.split(' (')[0]}" dipindah ke ${targetRoom.name}.`, 1800);
+          }
+        }
+        activeMode = null;
+        activePropEl = null;
+        activePropId = null;
         return;
       }
 
-      activeRoomEl.classList.remove('is-collision');
-      clampPropertiesToRooms();
-      activeCustomRoomsList.forEach(refreshRoomGeometryUI);
-      updateCustomTotalAreaUI();
-
-      const badge = activeRoomEl.querySelector('.cri-dim-badge');
-      if (badge) badge.textContent = `${room.w.toFixed(1)} × ${room.l.toFixed(1)}m`;
-      const areaTag = activeRoomEl.querySelector('.cri-area-tag');
-      if (areaTag) areaTag.textContent = `${(room.w * room.l).toFixed(1)} m²`;
-    }
-  };
-
-  const endDragOrResize = (e) => {
-    if (activeMode === 'resize-prop') {
-      if (activePropEl) activePropEl.classList.remove('is-collision');
-      activeMode = null;
-      activePropEl = null;
-      activePropId = null;
-      return;
-    }
-
-    if (activeMode === 'drag-prop' && activePropEl) {
-      activePropEl.classList.remove('is-collision');
-      const props = customPropertiesByFloor[currentCustomizerFloor] || [];
-      const p = props.find(item => item.id === activePropId);
-      if (p) {
-        const propW = p.w || 38;
-        const propH = p.h || 38;
-        const targetRoom = findRoomFullyContainingRect(p.x, p.y, propW, propH);
-        let blockedMessage = '';
-        if (!targetRoom) {
-          blockedMessage = 'Properti tidak boleh berada di sekat atau di luar ruangan! Posisi dikembalikan.';
-        } else if (checkPropertiesCollision(p.id, p.x, p.y, propW, propH)) {
-          blockedMessage = 'Properti tidak boleh menimpa properti lain! Posisi dikembalikan.';
-        } else if (!movePropertyToRoom(p, targetRoom)) {
-          blockedMessage = `Ruangan "${targetRoom.name}" sudah berisi 10 furnitur. Posisi dikembalikan.`;
-        }
-
-        if (blockedMessage) {
-          p.x = startPropLeft;
-          p.y = startPropTop;
-          activePropEl.style.left = `${startPropLeft}px`;
-          activePropEl.style.top = `${startPropTop}px`;
-          showAppToast(blockedMessage, 2200);
-        } else {
-          const containerId = activePropEl.closest('.denahku-studio-wrapper')?.dataset.containerId;
-          if (containerId) {
-            rerenderRoomsAndInspector(containerId);
-            refreshOpenStudioDrawer();
-          }
-          showAppToast(`Furnitur "${p.name.split(' (')[0]}" dipindah ke ${targetRoom.name}.`, 1800);
-        }
-      }
-      activeMode = null;
-      activePropEl = null;
-      activePropId = null;
-      return;
-    }
-
-    if (activeMode && activeRoomEl) {
-      activeRoomEl.classList.remove('is-collision');
-      const room = activeCustomRoomsList.find(r => r.id === activeRoomId);
-      if (room) {
-        const rDim = getRoomPixelDimensions(room);
-        if (checkRoomsCollision(room.id, room.x, room.y, rDim.w, rDim.h)) {
-          room.x = startLeft;
-          room.y = startTop;
-          activeRoomEl.style.left = `${startLeft}px`;
-          activeRoomEl.style.top = `${startTop}px`;
-          const toast = document.getElementById('appToast');
-          if (toast) {
-            toast.textContent = 'Ruangan tidak dapat tertumpuk! Posisi dikembalikan.';
-            toast.classList.add('is-show');
-            setTimeout(() => toast.classList.remove('is-show'), 2000);
+      if (activeMode && activeRoomEl) {
+        activeRoomEl.classList.remove('is-collision');
+        const room = activeCustomRoomsList.find(r => r.id === activeRoomId);
+        if (room) {
+          const rDim = getRoomPixelDimensions(room);
+          if (checkRoomsCollision(room.id, room.x, room.y, rDim.w, rDim.h)) {
+            room.x = startLeft;
+            room.y = startTop;
+            activeRoomEl.style.left = `${startLeft}px`;
+            activeRoomEl.style.top = `${startTop}px`;
+            const toast = document.getElementById('appToast');
+            if (toast) {
+              toast.textContent = 'Ruangan tidak dapat tertumpuk! Posisi dikembalikan.';
+              toast.classList.add('is-show');
+              setTimeout(() => toast.classList.remove('is-show'), 2000);
+            }
           }
         }
+        activeMode = null;
+        activeRoomEl = null;
+        activeRoomId = null;
+        gestureSnapshot = null;
       }
-      activeMode = null;
-      activeRoomEl = null;
-      activeRoomId = null;
-      gestureSnapshot = null;
-    }
-  };
+    };
 
-  canvas.onpointerup = endDragOrResize;
-  canvas.onpointercancel = endDragOrResize;
+    canvas.onpointerup = endDragOrResize;
+    canvas.onpointercancel = endDragOrResize;
   });
 }
 
