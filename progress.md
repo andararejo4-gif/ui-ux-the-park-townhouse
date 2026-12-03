@@ -8702,3 +8702,13 @@ Di desktop kartu preview masih melayang di atas site plan. Selain itu, saat clus
   - Added `#panelSitePlan > #secBerandaUnitShowcase` and `#panelFasilitas > #secBerandaUnitShowcase` margin rules: `clamp(14px, 3.8vw, 18px)` horizontal margin on mobile (`1152px` max-width centered on `>= 768px`), plus bottom-bar clearance.
   - Added `#unitDetailView > #secBerandaUnitShowcase` margin rules: `18px` horizontal margin matching `.unit-detail-dome-sheet`, plus sticky-bar bottom clearance.
 - **Verification**: Chrome DevTools `evaluate_script` confirmed exact alignment on all 3 pages (`siteplan` 17px/407px, `fasilitas` 17px/407px, `unitDetail` 18px/404px) with `overflow: false`.
+
+
+---
+
+### [2026-12-03] Progress #165: Route Beranda Video Showcase & Hero CTA to Unit Catalog
+- **Objective**: Clicking `#landingVideoCard` (containing `#videoDisplayImg`) or `.hero-cta-action` button navigates to the Unit Catalog page (`#panelUnit`).
+- **Changes (`index.html`)**:
+  - Added `onclick="switchLandingTab('Unit')"`, keyboard support, `role="button"`, and `cursor: pointer` to `#landingVideoCard`.
+  - Updated `.hero-cta-action` button `onclick` from `openOrderModal(...)` to `switchLandingTab('Unit')`.
+- **Verification**: Chrome DevTools click test confirmed both elements activate `#panelUnit` (`display: flex`).
