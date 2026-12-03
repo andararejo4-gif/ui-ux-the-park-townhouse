@@ -5930,3 +5930,14 @@
   - [laporan.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/reports/laporan-2026-12-03/laporan.html) and [Laporan_Harian_Divisi_IT_03_Desember_2026_Taufika.pdf](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/reports/laporan-2026-12-03/Laporan_Harian_Divisi_IT_03_Desember_2026_Taufika.pdf) (8 pages, A4).
   - 5 verified Chrome DevTools screenshots in `reports/laporan-2026-12-03/assets/`.
 - **Verification**: PDF generated via headless Chrome (803,526 bytes).
+
+---
+
+### [2026-12-03] Progress #170: Room Customizer Gap-Sealing & Connected Layout (`app.js`)
+- **Objective**: Keep all rooms on `#detailCustomDenahSec_customLandCanvas` flush-connected with zero blank gaps during render and drag/shrink interactions.
+- **Changes**:
+  - Moved `shrinkOverlappedRoomsForDrag` and `sealCanvasGaps` to top-level scope in `app.js` right after `roomsTileCanvasWithoutGaps` (was nested inside `pointermove`).
+  - `sealCanvasGaps(canvasW, canvasH, priorityExcludeId)` performs 2-pass E/W/S/N directional expansion into adjacent empty strips and is invoked after `shrinkOverlappedRoomsForDrag` and on gapped layouts inside `renderDenahkuStudio` (followed by `clampPropertiesToRooms()`).
+- **Verification**:
+  - `node -c app.js` exited with code 0.
+  - Chrome DevTools on `nagoya B.07` (`440x408`): `sealCanvasGaps` healed the 4-room gapped layout (`beforeHealGapless: false` -> `afterHealGapless: true`, `overlapAfterHeal: null`); dragging `f1_r3` down and back up kept `roomsTileCanvasWithoutGaps(440, 408) === true` with zero overlaps.

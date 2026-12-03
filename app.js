@@ -12517,6 +12517,10 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
   const floorBounds = canvasPxByFloor[currentCustomizerFloor] || { w: Math.round(cfg.lebar * SCALE), h: Math.round(cfg.panjang * SCALE) };
   const canvasW = floorBounds.w;
   const canvasH = floorBounds.h;
+  if (activeCustomRoomsList.length && !roomsTileCanvasWithoutGaps(canvasW, canvasH)) {
+    sealCanvasGaps(canvasW, canvasH);
+    if (typeof clampPropertiesToRooms === 'function') clampPropertiesToRooms();
+  }
   const buildingLenM = parseFloat((canvasH / SCALE).toFixed(1));
   const designedLenM = buildingLenM;
   const lotWidthM = parseFloat((canvasW / SCALE).toFixed(1));
@@ -13345,6 +13349,127 @@ function roomsTileCanvasWithoutGaps(canvasW, canvasH) {
   return Math.abs(roomArea - canvasArea) <= canvasArea * 0.005;
 }
 
+function shrinkOverlappedRoomsForDrag(draggedRoom, targetX, targetY, dragW, dragH, canvasW, canvasH) {
+  const MIN_ROOM_PX = 24;
+  const clampedX = Math.max(0, Math.min(canvasW - dragW, Math.round(targetX)));
+  const clampedY = Math.max(0, Math.min(canvasH - dragH, Math.round(targetY)));
+  const dragRight = clampedX + dragW;
+  const dragBottom = clampedY + dragH;
+  const adjustments = [];
+
+  for (const other of activeCustomRoomsList) {
+    if (other.id === draggedRoom.id) continue;
+    const od = getRoomPixelDimensions(other);
+    const oRight = other.x + od.w;
+    const oBottom = other.y + od.h;
+
+    if (!(clampedX < oRight && dragRight > other.x && clampedY < oBottom && dragBottom > other.y)) {
+      continue;
+    }
+
+    const candidates = [];
+    if (clampedX - other.x >= MIN_ROOM_PX) {
+      candidates.push({ x: other.x, y: other.y, w: clampedX - other.x, h: od.h });
+    }
+    if (oRight - dragRight >= MIN_ROOM_PX) {
+      candidates.push({ x: dragRight, y: other.y, w: oRight - dragRight, h: od.h });
+    }
+    if (clampedY - other.y >= MIN_ROOM_PX) {
+      candidates.push({ x: other.x, y: other.y, w: od.w, h: clampedY - other.y });
+    }
+    if (oBottom - dragBottom >= MIN_ROOM_PX) {
+      candidates.push({ x: other.x, y: dragBottom, w: od.w, h: oBottom - dragBottom });
+    }
+
+    if (!candidates.length) return false;
+
+    candidates.sort((a, b) => (b.w * b.h) - (a.w * a.h));
+    adjustments.push({ room: other, rect: candidates[0] });
+  }
+
+  draggedRoom.x = clampedX;
+  draggedRoom.y = clampedY;
+  adjustments.forEach(({ room: target, rect }) => {
+    target.x = rect.x;
+    target.y = rect.y;
+    target.w = parseFloat((rect.w / 50).toFixed(4));
+    target.l = parseFloat((rect.h / 50).toFixed(4));
+  });
+  sealCanvasGaps(canvasW, canvasH, draggedRoom.id);
+  return true;
+}
+
+// Expand neighbouring rooms into any empty strip so all rooms remain flush-connected with zero blank gaps.
+function sealCanvasGaps(canvasW, canvasH, priorityExcludeId = null) {
+  const SCALE = 50;
+  const ordered = [...activeCustomRoomsList].sort((a, b) => {
+    if (a.id === priorityExcludeId && b.id !== priorityExcludeId) return 1;
+    if (b.id === priorityExcludeId && a.id !== priorityExcludeId) return -1;
+    return (a.y - b.y) || (a.x - b.x);
+  });
+
+  for (let pass = 0; pass < 2; pass++) {
+    if (roomsTileCanvasWithoutGaps(canvasW, canvasH)) break;
+    ordered.forEach((room) => {
+      const d = getRoomPixelDimensions(room);
+      let maxRight = canvasW;
+      activeCustomRoomsList.forEach((other) => {
+        if (other.id === room.id) return;
+        const od = getRoomPixelDimensions(other);
+        if (room.y < other.y + od.h && room.y + d.h > other.y && other.x >= room.x + d.w - 1) {
+          maxRight = Math.min(maxRight, other.x);
+        }
+      });
+      if (maxRight > room.x + d.w + 1) {
+        room.w = parseFloat(((maxRight - room.x) / SCALE).toFixed(4));
+      }
+
+      const dAfterE = getRoomPixelDimensions(room);
+      let minLeft = 0;
+      activeCustomRoomsList.forEach((other) => {
+        if (other.id === room.id) return;
+        const od = getRoomPixelDimensions(other);
+        if (room.y < other.y + od.h && room.y + dAfterE.h > other.y && other.x + od.w <= room.x + 1) {
+          minLeft = Math.max(minLeft, other.x + od.w);
+        }
+      });
+      if (minLeft < room.x - 1) {
+        const right = room.x + dAfterE.w;
+        room.x = minLeft;
+        room.w = parseFloat(((right - minLeft) / SCALE).toFixed(4));
+      }
+
+      const dAfterW = getRoomPixelDimensions(room);
+      let maxBottom = canvasH;
+      activeCustomRoomsList.forEach((other) => {
+        if (other.id === room.id) return;
+        const od = getRoomPixelDimensions(other);
+        if (room.x < other.x + od.w && room.x + dAfterW.w > other.x && other.y >= room.y + dAfterW.h - 1) {
+          maxBottom = Math.min(maxBottom, other.y);
+        }
+      });
+      if (maxBottom > room.y + dAfterW.h + 1) {
+        room.l = parseFloat(((maxBottom - room.y) / SCALE).toFixed(4));
+      }
+
+      const dAfterS = getRoomPixelDimensions(room);
+      let minTop = 0;
+      activeCustomRoomsList.forEach((other) => {
+        if (other.id === room.id) return;
+        const od = getRoomPixelDimensions(other);
+        if (room.x < other.x + od.w && room.x + dAfterS.w > other.x && other.y + od.h <= room.y + 1) {
+          minTop = Math.max(minTop, other.y + od.h);
+        }
+      });
+      if (minTop < room.y - 1) {
+        const bottom = room.y + dAfterS.h;
+        room.y = minTop;
+        room.l = parseFloat(((bottom - minTop) / SCALE).toFixed(4));
+      }
+    });
+  }
+}
+
 function stepRoomSideDimension(roomId, side, delta, containerId) {
   const room = activeCustomRoomsList.find(r => r.id === roomId);
   if (!room) return;
@@ -14067,55 +14192,6 @@ function initCanvasDragHandlers(targetContainerId) {
         const dy = (e.clientY - startY) / dragZoom;
         let newLeft = startLeft + dx;
         let newTop = startTop + dy;
-
-function shrinkOverlappedRoomsForDrag(draggedRoom, targetX, targetY, dragW, dragH, canvasW, canvasH) {
-  const MIN_ROOM_PX = 24;
-  const clampedX = Math.max(0, Math.min(canvasW - dragW, Math.round(targetX)));
-  const clampedY = Math.max(0, Math.min(canvasH - dragH, Math.round(targetY)));
-  const dragRight = clampedX + dragW;
-  const dragBottom = clampedY + dragH;
-  const adjustments = [];
-
-  for (const other of activeCustomRoomsList) {
-    if (other.id === draggedRoom.id) continue;
-    const od = getRoomPixelDimensions(other);
-    const oRight = other.x + od.w;
-    const oBottom = other.y + od.h;
-
-    if (!(clampedX < oRight && dragRight > other.x && clampedY < oBottom && dragBottom > other.y)) {
-      continue;
-    }
-
-    const candidates = [];
-    if (clampedX - other.x >= MIN_ROOM_PX) {
-      candidates.push({ x: other.x, y: other.y, w: clampedX - other.x, h: od.h });
-    }
-    if (oRight - dragRight >= MIN_ROOM_PX) {
-      candidates.push({ x: dragRight, y: other.y, w: oRight - dragRight, h: od.h });
-    }
-    if (clampedY - other.y >= MIN_ROOM_PX) {
-      candidates.push({ x: other.x, y: other.y, w: od.w, h: clampedY - other.y });
-    }
-    if (oBottom - dragBottom >= MIN_ROOM_PX) {
-      candidates.push({ x: other.x, y: dragBottom, w: od.w, h: oBottom - dragBottom });
-    }
-
-    if (!candidates.length) return false;
-
-    candidates.sort((a, b) => (b.w * b.h) - (a.w * a.h));
-    adjustments.push({ room: other, rect: candidates[0] });
-  }
-
-  draggedRoom.x = clampedX;
-  draggedRoom.y = clampedY;
-  adjustments.forEach(({ room: target, rect }) => {
-    target.x = rect.x;
-    target.y = rect.y;
-    target.w = parseFloat((rect.w / 50).toFixed(4));
-    target.l = parseFloat((rect.h / 50).toFixed(4));
-  });
-  return true;
-}
 
         const maxW = canvasW - activeRoomEl.offsetWidth;
         const maxH = canvasH - activeRoomEl.offsetHeight;
