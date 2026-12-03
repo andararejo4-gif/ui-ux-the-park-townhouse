@@ -8712,3 +8712,16 @@ Di desktop kartu preview masih melayang di atas site plan. Selain itu, saat clus
   - Added `onclick="switchLandingTab('Unit')"`, keyboard support, `role="button"`, and `cursor: pointer` to `#landingVideoCard`.
   - Updated `.hero-cta-action` button `onclick` from `openOrderModal(...)` to `switchLandingTab('Unit')`.
 - **Verification**: Chrome DevTools click test confirmed both elements activate `#panelUnit` (`display: flex`).
+
+
+---
+
+### [2026-12-03] Progress #166: Symbol-Only Share Bar on Unit Detail, Referral Claim on Payment Page, and Room Customizer Add-Room Fix
+- **Objective**:
+  - Convert `#unitShareSection` on Unit Detail to symbol/icon buttons only.
+  - Move referral code claim (`#paymentClaimReferralCard` / `#unitClaimRefInput`) to `#paymentView` (Pembayaran).
+  - Fix room customizer room-addition errors and canvas overflow/clipping.
+- **Changes**:
+  - `index.html`, `styles.css`: Replaced `#unitShareSection` text/inputs with a 5-button symbol bar (`.unit-share-referral-card--symbols`, 44×44px tap targets). Moved referral claim UI into `#paymentView` as `#paymentClaimReferralCard`.
+  - `app.js`: Added `resolveReferralUnitContext()` and `refreshPaymentReferralSection(order)` wired into `openPaymentPage()`. Unified `addNewRoomToCanvas` and `addRoomFromPalette` via `placeCustomRoomOnFloor()`, using repacked `placedRoom.w`/`l` dimensions, clamping properties with `clampPropertiesToRooms()`, and hardening `resolveStudioContainerId()` to accept string IDs.
+- **Verification**: `node -c app.js` passed; Chrome DevTools verified 5 symbol buttons (`textLen: 0`, `minTapH: 44`), referral claim inside `#paymentView`, and adding rooms from both palette and custom form (`fitsInside: true`, `outOfBounds: []`).

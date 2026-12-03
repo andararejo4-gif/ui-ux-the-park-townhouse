@@ -5976,11 +5976,54 @@ function shareUnitReferralCodeWA() {
   window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
 }
 
+function resolveReferralUnitContext() {
+  const order = typeof getPendingOrder === 'function' ? getPendingOrder() : null;
+  if (order && order.unitId) {
+    return { cluster: order.cluster || 'nagoya', id: order.unitId };
+  }
+  if (currentDetailUnitObj && currentDetailUnitObj.id) {
+    return { cluster: currentDetailUnitObj.cluster || 'nagoya', id: currentDetailUnitObj.id };
+  }
+  return null;
+}
+
+function refreshPaymentReferralSection(order) {
+  const ctx = order && order.unitId
+    ? { cluster: order.cluster || 'nagoya', id: order.unitId }
+    : resolveReferralUnitContext();
+  const claimInput = document.getElementById('unitClaimRefInput');
+  const claimStatus = document.getElementById('unitClaimStatus');
+  if (!ctx) return;
+
+  const unitKey = `${ctx.cluster}:${ctx.id}`;
+  const ownRef = getUserReferralCode();
+  const claimed = getClaimedReferral(unitKey);
+
+  if (claimInput) {
+    let prefill = claimed;
+    if (!prefill) {
+      const urlRef = new URLSearchParams(window.location.search).get('ref') || '';
+      if (urlRef && urlRef !== ownRef) prefill = urlRef;
+    }
+    claimInput.value = prefill;
+  }
+
+  if (claimStatus) {
+    if (claimed) {
+      claimStatus.textContent = `Kode "${claimed}" terklaim untuk Kavling ${ctx.id}.`;
+      claimStatus.classList.add('is-claimed');
+    } else {
+      claimStatus.textContent = 'Belum ada kode referal diklaim untuk unit ini.';
+      claimStatus.classList.remove('is-claimed');
+    }
+  }
+}
+
 function claimUnitReferralCode() {
-  const unit = currentDetailUnitObj;
+  const ctx = resolveReferralUnitContext();
   const input = document.getElementById('unitClaimRefInput');
   const statusEl = document.getElementById('unitClaimStatus');
-  if (!unit || !input) return;
+  if (!ctx || !input) return;
 
   const code = input.value.trim().toUpperCase();
   const valid = /^[A-Z0-9_-]{3,24}$/.test(code);
@@ -5999,11 +6042,11 @@ function claimUnitReferralCode() {
     return;
   }
 
-  const unitKey = `${unit.cluster || 'nagoya'}:${unit.id || ''}`;
+  const unitKey = `${ctx.cluster}:${ctx.id}`;
   saveClaimedReferral(unitKey, code);
   input.value = code;
   if (statusEl) {
-    statusEl.textContent = `Kode "${code}" terklaim untuk Kavling ${unit.id}.`;
+    statusEl.textContent = `Kode "${code}" terklaim untuk Kavling ${ctx.id}.`;
     statusEl.classList.add('is-claimed');
   }
   showAppToast(`Kode referal ${code} berhasil diklaim.`);
@@ -9664,6 +9707,7 @@ function showPaymentPage() {
   setText('payAccountPhone', session.phone || '-');
   setText('payStatusLine', '');
   renderPaymentVisuals(order);
+  refreshPaymentReferralSection(order);
 
   view.style.display = 'flex';
   view.setAttribute('aria-hidden', 'false');
@@ -11671,7 +11715,10 @@ function escapeStudioHtml(value) {
 }
 
 function resolveStudioContainerId(el = null) {
-  const wrapper = el ? el.closest('.denahku-studio-wrapper') : document.querySelector('.denahku-studio-wrapper');
+  if (typeof el === 'string' && el.trim()) return el.trim();
+  const wrapper = (el && typeof el.closest === 'function')
+    ? el.closest('.denahku-studio-wrapper')
+    : document.querySelector('.denahku-studio-wrapper');
   return wrapper ? wrapper.getAttribute('data-container-id') : 'room4DenahkuStudioContainer';
 }
 
@@ -13371,125 +13418,47 @@ function submitNewCustomRoom(containerId) {
   addNewRoomToCanvas(name, type, w, l, containerId);
 }
 
-function addNewRoomToCanvas(name, type, w, l, containerId) {
-  const newId = `f${currentCustomizerFloor}_r_` + Date.now().toString().slice(-4);
-  const SCALE = 50;
-  const bounds = canvasPxByFloor[currentCustomizerFloor] || { w: 300, h: 525 };
-  const pixelW = Math.max(45, Math.round(w * SCALE));
-  const pixelH = Math.max(35, Math.round(l * SCALE));
-
-  if (pixelW > bounds.w || pixelH > bounds.h) {
-    showAppToast(`Ukuran ruangan ${w}m × ${l}m melebihi luas lantai. Kecilkan dimensi terlebih dahulu.`, 2800);
-    return;
-  }
-
-  const validPos = findFreeRoomSlot(pixelW, pixelH);
-
-  if (!validPos) {
-    showAppToast('Kanvas penuh atau ukuran terlalu besar! Ruangan tidak boleh bertumpuk. Atur atau hapus ruangan lain.', 2800);
-    return;
-  }
-
-  let defaultProp = [];
-  if (type === 'master_bed' || type === 'kid_bed' || type === 'guest_bed') defaultProp = [{ name: 'Kasur King', icon: '' }];
-  else if (type === 'living' || type === 'foyer') defaultProp = [{ name: 'Sofa Japandi', icon: '' }];
-  else if (type === 'kitchen') defaultProp = [{ name: 'Kitchen Set', icon: '' }];
-  else if (type === 'bathroom' || type === 'ensuite_bath') defaultProp = [{ name: 'Kloset Sanitair', icon: '' }];
-  else if (type === 'carport' || type === 'carport_2') defaultProp = [{ name: 'Mobil Keluarga', icon: '' }];
-  else if (type === 'garden' || type === 'front_garden' || type === 'balcony') defaultProp = [{ name: 'Tanaman Zen', icon: '' }];
-  else if (type === 'office') defaultProp = [{ name: 'Meja Kerja WFH', icon: '' }];
-  else defaultProp = [{ name: 'Interior', icon: '' }];
-
-  let roomImg = 'living-room.svg';
-  if (type.includes('bed')) roomImg = 'master-bedroom.svg';
-  else if (type.includes('bath')) roomImg = 'master-bathroom.svg';
-  else if (type.includes('kitchen')) roomImg = 'kitchen-dining.svg';
-  else if (type.includes('carport')) roomImg = 'carport.svg';
-  else if (type.includes('garden') || type === 'balcony') roomImg = 'zen-garden.svg';
-  else if (type.includes('office') || type === 'storage') roomImg = 'home-office.svg';
-
-  const newRoom = {
-    id: newId,
-    floor: currentCustomizerFloor,
-    name: name,
-    w: w,
-    l: l,
-    image: roomImg,
-    x: validPos.x,
-    y: validPos.y,
-    type: type,
-    color: '#3d4f45',
-    properties: defaultProp
-  };
-
-  activeCustomRoomsList.push(newRoom);
-  if (customRoomsByFloor[currentCustomizerFloor]) {
-    customRoomsByFloor[currentCustomizerFloor] = activeCustomRoomsList;
-  }
-  selectedCustomRoomId = newId;
-
-  // Add default property element to canvas
-  const defaultDef = findPropertyDefByName(defaultProp[0].name);
-  const propSize = defaultDef ? getPropertyPixelSize(defaultDef) : { w: 38, h: 38 };
-  const propW = propSize.w;
-  const propH = propSize.h;
-  const propX = Math.max(0, validPos.x + 8);
-  const propY = Math.max(0, validPos.y + 8);
-  const pId = `prop_f${currentCustomizerFloor}_` + Date.now().toString().slice(-4);
-  defaultProp[0].id = pId;
-  if (!checkPropertiesCollision(pId, propX, propY, propW, propH)) {
-    if (!customPropertiesByFloor[currentCustomizerFloor]) customPropertiesByFloor[currentCustomizerFloor] = [];
-    customPropertiesByFloor[currentCustomizerFloor].push({
-      id: pId,
-      roomId: newId,
-      floor: currentCustomizerFloor,
-      name: defaultProp[0].name,
-      icon: defaultProp[0].icon,
-      type: type,
-      x: propX,
-      y: propY,
-      w: propW,
-      h: propH
-    });
-  }
-
-  document.querySelectorAll('.placed-rooms-wrapper, #placedRoomsWrapper').forEach(el => {
-    el.innerHTML = renderPlacedRoomsHtml();
-  });
-  updatePlacedPropertiesDOM();
-  document.querySelectorAll('.room-inspector-box').forEach(el => {
-    el.innerHTML = renderRoomInspectorHtml(containerId);
-  });
-  refreshOpenStudioDrawer();
-
-  updateCustomTotalAreaUI();
-
-  const toast = document.getElementById('appToast');
-  if (toast) {
-    toast.textContent = `Ruangan "${name}" (${w}m × ${l}m) dipasang ke Lantai ${currentCustomizerFloor}!`;
-    toast.classList.add('is-show');
-    setTimeout(() => toast.classList.remove('is-show'), 2200);
-  }
+function defaultPropertyNameForRoomType(type) {
+  if (type === 'master_bed' || type === 'kid_bed' || type === 'guest_bed') return 'Kasur King';
+  if (type === 'living' || type === 'foyer') return 'Sofa Japandi';
+  if (type === 'kitchen') return 'Kitchen Set';
+  if (type === 'bathroom' || type === 'ensuite_bath') return 'Kloset Sanitair';
+  if (type === 'carport' || type === 'carport_2') return 'Mobil Keluarga';
+  if (type === 'garden' || type === 'front_garden' || type === 'balcony') return 'Pohon Tabebuya';
+  if (type === 'office') return 'Meja Kerja WFH';
+  return 'Interior';
 }
 
-function addRoomFromPalette(typeKey, containerId, dropPoint = null) {
-  const sample = ROOM_CATALOG_PALETTE.find(p => p.type === typeKey);
-  if (!sample) return false;
+function defaultImageForRoomType(type) {
+  if (type.includes('bed')) return 'master-bedroom.svg';
+  if (type.includes('bath')) return 'master-bathroom.svg';
+  if (type.includes('kitchen')) return 'kitchen-dining.svg';
+  if (type.includes('carport')) return 'carport.svg';
+  if (type.includes('garden') || type === 'balcony') return 'zen-garden.svg';
+  if (type.includes('office') || type === 'storage') return 'home-office.svg';
+  return 'living-room.svg';
+}
 
-  const newId = `f${currentCustomizerFloor}_r_` + Date.now().toString().slice(-4);
+function placeCustomRoomOnFloor(spec, containerId, dropPoint = null) {
   const SCALE = 50;
+  const resolvedContainerId = typeof resolveStudioContainerId === 'function'
+    ? resolveStudioContainerId(containerId)
+    : containerId;
   const bounds = canvasPxByFloor[currentCustomizerFloor] || { w: 300, h: 525 };
-  const tempDim = getRoomPixelDimensions({ w: sample.w, l: sample.l });
+  let finalW = Math.max(0.9, parseFloat(spec.w) || 2.0);
+  let finalL = Math.max(0.7, parseFloat(spec.l) || 2.0);
+  const newId = `f${currentCustomizerFloor}_r_` + Date.now().toString().slice(-4);
+  const tempDim = getRoomPixelDimensions({ w: finalW, l: finalL });
 
-  if (tempDim.w > bounds.w || tempDim.h > bounds.h) {
-    showAppToast(`Ukuran ruangan ${sample.w}m × ${sample.l}m melebihi luas lantai.`, 2600);
+  if (tempDim.w > bounds.w) {
+    showAppToast(`Lebar ruangan ${finalW}m melebihi lebar bangunan ${(bounds.w / SCALE).toFixed(1)}m.`, 2600);
     return false;
   }
 
   let validPos = null;
   let didRepack = false;
 
-  if (dropPoint) {
+  if (dropPoint && tempDim.h <= bounds.h) {
     const snap = (value) => Math.round(value / 8) * 8;
     const px = Math.max(0, Math.min(bounds.w - tempDim.w, snap(dropPoint.x - tempDim.w / 2)));
     const py = Math.max(0, Math.min(bounds.h - tempDim.h, snap(dropPoint.y - tempDim.h / 2)));
@@ -13498,42 +13467,35 @@ function addRoomFromPalette(typeKey, containerId, dropPoint = null) {
     }
   }
 
-  if (!validPos) validPos = findFreeRoomSlot(tempDim.w, tempDim.h);
+  if (!validPos && tempDim.h <= bounds.h) {
+    validPos = findFreeRoomSlot(tempDim.w, tempDim.h);
+  }
 
   if (!validPos) {
-    if (tempDim.w > bounds.w) {
-      showAppToast(`Lebar ruangan ${sample.w}m melebihi lebar bangunan ${(bounds.w / SCALE).toFixed(1)}m.`, 2600);
-      return false;
-    }
-    const prospective = [...activeCustomRoomsList, { id: '__new__', w: sample.w, l: sample.l, x: 0, y: 0 }];
+    // Repack all floor rooms when the footprint is already full so the new room fits without overlapping or clipping.
+    const prospective = [...activeCustomRoomsList, { id: '__new__', w: finalW, l: finalL, x: 0, y: 0 }];
     const packed = layoutRoomsInFootprint(prospective, bounds.w);
     const placedRoom = prospective[prospective.length - 1];
     validPos = { x: placedRoom.x, y: placedRoom.y };
+    finalW = placedRoom.w;
+    finalL = placedRoom.l;
     canvasPxByFloor[currentCustomizerFloor] = packed;
     didRepack = true;
   }
 
-  let initialProp = [];
-  if (sample.type === 'master_bed' || sample.type === 'kid_bed' || sample.type === 'guest_bed') initialProp = [{ name: 'Kasur King', icon: '' }];
-  else if (sample.type === 'living' || sample.type === 'foyer') initialProp = [{ name: 'Sofa Japandi', icon: '' }];
-  else if (sample.type === 'kitchen') initialProp = [{ name: 'Kitchen Set', icon: '' }];
-  else if (sample.type === 'bathroom' || sample.type === 'ensuite_bath') initialProp = [{ name: 'Kloset Sanitair', icon: '' }];
-  else if (sample.type === 'carport' || sample.type === 'carport_2') initialProp = [{ name: 'Mobil Keluarga', icon: '' }];
-  else if (sample.type === 'garden' || sample.type === 'front_garden' || sample.type === 'balcony') initialProp = [{ name: 'Pohon Tabebuya', icon: '' }];
-  else if (sample.type === 'office') initialProp = [{ name: 'Meja Kerja WFH', icon: '' }];
-  else initialProp = [{ name: 'Interior', icon: '' }];
-
+  const propName = defaultPropertyNameForRoomType(spec.type);
+  const initialProp = [{ name: propName, icon: '' }];
   const newRoom = {
     id: newId,
     floor: currentCustomizerFloor,
-    name: sample.name,
-    w: sample.w,
-    l: sample.l,
-    image: sample.image,
+    name: spec.name,
+    w: finalW,
+    l: finalL,
+    image: spec.image || defaultImageForRoomType(spec.type),
     x: validPos.x,
     y: validPos.y,
-    type: sample.type,
-    color: sample.color,
+    type: spec.type,
+    color: spec.color || '#3d4f45',
     properties: initialProp
   };
 
@@ -13543,24 +13505,25 @@ function addRoomFromPalette(typeKey, containerId, dropPoint = null) {
   }
   selectedCustomRoomId = newId;
 
-  // Add default property element to canvas
-  const initialDef = findPropertyDefByName(initialProp[0].name);
-  const propSize = initialDef ? getPropertyPixelSize(initialDef) : { w: 38, h: 38 };
-  const propW = propSize.w;
-  const propH = propSize.h;
-  const propX = Math.max(0, validPos.x + 8);
-  const propY = Math.max(0, validPos.y + 8);
+  const roomPx = getRoomPixelDimensions(newRoom);
+  const initialDef = findPropertyDefByName(propName);
+  const basePropSize = initialDef ? getPropertyPixelSize(initialDef) : { w: 38, h: 38 };
+  const propW = Math.min(basePropSize.w, Math.max(20, roomPx.w - 8));
+  const propH = Math.min(basePropSize.h, Math.max(20, roomPx.h - 8));
+  const propX = Math.max(validPos.x, validPos.x + Math.min(8, Math.max(0, roomPx.w - propW)));
+  const propY = Math.max(validPos.y, validPos.y + Math.min(8, Math.max(0, roomPx.h - propH)));
   const pId = `prop_f${currentCustomizerFloor}_` + Date.now().toString().slice(-4);
   initialProp[0].id = pId;
+
   if (!checkPropertiesCollision(pId, propX, propY, propW, propH)) {
     if (!customPropertiesByFloor[currentCustomizerFloor]) customPropertiesByFloor[currentCustomizerFloor] = [];
     customPropertiesByFloor[currentCustomizerFloor].push({
       id: pId,
       roomId: newId,
       floor: currentCustomizerFloor,
-      name: initialProp[0].name,
-      icon: initialProp[0].icon,
-      type: sample.type,
+      name: propName,
+      icon: '',
+      type: spec.type,
       x: propX,
       y: propY,
       w: propW,
@@ -13569,8 +13532,9 @@ function addRoomFromPalette(typeKey, containerId, dropPoint = null) {
   }
 
   if (didRepack) {
-    renderDenahkuStudio(containerId, { lb: currentCustomizerLb });
-    showAppToast(`Ruangan "${sample.name}" ditambahkan. Tata letak dirapikan otomatis agar muat.`, 2600);
+    if (typeof clampPropertiesToRooms === 'function') clampPropertiesToRooms();
+    renderDenahkuStudio(resolvedContainerId, { lb: currentCustomizerLb });
+    showAppToast(`Ruangan "${spec.name}" ditambahkan ke Lantai ${currentCustomizerFloor}.`, 2400);
     return true;
   }
 
@@ -13579,20 +13543,22 @@ function addRoomFromPalette(typeKey, containerId, dropPoint = null) {
   });
   updatePlacedPropertiesDOM();
   document.querySelectorAll('.room-inspector-box').forEach(el => {
-    el.innerHTML = renderRoomInspectorHtml(containerId);
+    el.innerHTML = renderRoomInspectorHtml(resolvedContainerId);
   });
   refreshOpenStudioDrawer();
-
   updateCustomTotalAreaUI();
-
-  const toast = document.getElementById('appToast');
-  if (toast) {
-    toast.textContent = `Ruangan "${sample.name}" berhasil ditambahkan ke Lantai ${currentCustomizerFloor}!`;
-    toast.classList.add('is-show');
-    setTimeout(() => toast.classList.remove('is-show'), 2000);
-  }
-
+  showAppToast(`Ruangan "${spec.name}" berhasil ditambahkan ke Lantai ${currentCustomizerFloor}!`, 2200);
   return true;
+}
+
+function addNewRoomToCanvas(name, type, w, l, containerId) {
+  return placeCustomRoomOnFloor({ name, type, w, l }, containerId, null);
+}
+
+function addRoomFromPalette(typeKey, containerId, dropPoint = null) {
+  const sample = ROOM_CATALOG_PALETTE.find(p => p.type === typeKey);
+  if (!sample) return false;
+  return placeCustomRoomOnFloor(sample, containerId, dropPoint);
 }
 
 function deleteCustomRoom(roomId, event) {

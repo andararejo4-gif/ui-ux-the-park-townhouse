@@ -30621,3 +30621,17 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
     margin-right: 18px !important;
   }
 }
+
+.unit-share-referral-card--symbols {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.unit-share-referral-card--symbols .usr-icon-btn {
+  flex: 1 1 0;
+  min-width: 44px;
+  height: 44px;
+}
