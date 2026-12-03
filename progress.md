@@ -5952,3 +5952,16 @@
 - **Verification**:
   - `node -c app.js`: exit code `0`.
   - Chrome DevTools `PointerEvent` drag tests on `nagoya B.07` (`440x408`) for Left (`f1_r3` `-250px`), Right (`f1_r3` `+250px`, `f1_r2` `+190px`), Middle (`f1_r3` `+125, -141`), Up (`f1_r2` `-141px`), and Down (`f1_r2` `+150px`): all returned `gapless: true`, `overlap: null`, `collision: false`.
+
+---
+
+### [2026-12-03] Progress #172: Disconnected ("Terputus") & Auto-Join ("Menyatu") Room Customizer (`app.js`, `styles.css`)
+- **Objective**: Allow rooms to be detached/separated ("terputus") when shrunk or moved into open space, while automatically snapping flush ("menyatu") with shared-wall alignment guides (`denahku.com` style) when placed next to another room.
+- **Changes**:
+  - `app.js` (`renderDenahkuStudio`): Removed forced `sealCanvasGaps` so separated/disconnected room layouts are preserved.
+  - `app.js` (`applyRoomEdgeResize`): Enabled shrinking edges without flush neighbors (`!growing && !neighbors.length`), clamped growing edges against distant rooms to prevent overlap, and added `14px` magnetic flush snap to adjacent rooms.
+  - `app.js` (`snapRoomDragPosition`, `pointermove`, `shrinkOverlappedRoomsForDrag`): Increased snap threshold to `14px` with collinear wall alignments + flush edge-to-edge joining; allowed non-overlapping drags into open space to move directly without stretching unrelated rooms; removed `sealCanvasGaps` from `shrinkOverlappedRoomsForDrag` and replaced the `roomsTileCanvasWithoutGaps` resize gate with a zero-overlap check.
+  - `styles.css` & `app.js`: Added `.canvas-wall-guide` and `renderWallAlignmentGuides` / `clearWallAlignmentGuides` for `denahku.com`-style blue collinear wall guides during drag/resize.
+- **Verification**:
+  - `node -c app.js`: exit code `0`.
+  - Chrome DevTools on `nagoya B.07` (`440x408`): Shrunk `f1_r3` to `120px` (`shrinkOk: true`, `tileAfterShrink: false`), dragged `f1_r3` into open space (`x: 320`, `overlap: null`, `collision: false`), and dragged back near `f1_r2` (`x: 250` flush join, `overlap: null`, `collision: false`).

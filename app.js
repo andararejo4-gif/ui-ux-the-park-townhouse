@@ -12517,9 +12517,8 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
   const floorBounds = canvasPxByFloor[currentCustomizerFloor] || { w: Math.round(cfg.lebar * SCALE), h: Math.round(cfg.panjang * SCALE) };
   const canvasW = floorBounds.w;
   const canvasH = floorBounds.h;
-  if (activeCustomRoomsList.length && !roomsTileCanvasWithoutGaps(canvasW, canvasH)) {
-    sealCanvasGaps(canvasW, canvasH);
-    if (typeof clampPropertiesToRooms === 'function') clampPropertiesToRooms();
+  if (activeCustomRoomsList.length && typeof clampPropertiesToRooms === 'function') {
+    clampPropertiesToRooms();
   }
   const buildingLenM = parseFloat((canvasH / SCALE).toFixed(1));
   const designedLenM = buildingLenM;
@@ -13260,12 +13259,29 @@ function applyRoomEdgeResize(room, side, proposedEdgePx) {
 
   let target = Math.round(proposedEdgePx);
   const growing = forward ? target > currentEdge : target < currentEdge;
-
-  // Shrinking with no flush neighbour would leave an empty strip inside the footprint.
-  if (!growing && !neighbors.length) return false;
+  const SNAP_PX = 14;
 
   if (!neighbors.length) {
-    target = Math.max(0, Math.min(axisMax, target));
+    let limitMin = 0;
+    let limitMax = axisMax;
+    activeCustomRoomsList.forEach((other) => {
+      if (other.id === room.id) return;
+      const d = getRoomPixelDimensions(other);
+      const perpOverlap = horizontal
+        ? (room.y < other.y + d.h - 1 && room.y + dim.h > other.y + 1)
+        : (room.x < other.x + d.w - 1 && room.x + dim.w > other.x + 1);
+      if (!perpOverlap) return;
+      if (horizontal) {
+        if (other.x >= far - 1) limitMax = Math.min(limitMax, other.x);
+        if (other.x + d.w <= origin + 1) limitMin = Math.max(limitMin, other.x + d.w);
+      } else {
+        if (other.y >= far - 1) limitMax = Math.min(limitMax, other.y);
+        if (other.y + d.h <= origin + 1) limitMin = Math.max(limitMin, other.y + d.h);
+      }
+    });
+    target = Math.max(limitMin, Math.min(limitMax, target));
+    if (forward && limitMax < axisMax && Math.abs(limitMax - target) <= SNAP_PX) target = limitMax;
+    if (!forward && limitMin > 0 && Math.abs(target - limitMin) <= SNAP_PX) target = limitMin;
   } else if (growing) {
     let capacity = Infinity;
     neighbors.forEach(({ dim: d }) => {
@@ -13454,7 +13470,6 @@ function shrinkOverlappedRoomsForDrag(draggedRoom, targetX, targetY, dragW, drag
     target.w = parseFloat((rect.w / 50).toFixed(4));
     target.l = parseFloat((rect.h / 50).toFixed(4));
   });
-  sealCanvasGaps(canvasW, canvasH, draggedRoom.id);
 
   for (let i = 0; i < activeCustomRoomsList.length; i += 1) {
     const a = activeCustomRoomsList[i];
@@ -13872,12 +13887,16 @@ function fitDenahCanvasToViewport(containerId) {
   }
 }
 
-function snapRoomDragPosition(room, x, y, w, h, canvasW, canvasH, threshold = 12) {
+function snapRoomDragPosition(room, x, y, w, h, canvasW, canvasH, threshold = 14) {
   const xCandidates = [0, canvasW - w];
   const yCandidates = [0, canvasH - h];
   activeCustomRoomsList.forEach((other) => {
     if (other.id === room.id) return;
     const d = getRoomPixelDimensions(other);
+    // Collinear wall alignments (denahku.com style)
+    xCandidates.push(other.x, other.x + d.w - w);
+    yCandidates.push(other.y, other.y + d.h - h);
+    // Flush edge-to-edge joining when overlapping on perpendicular axis
     if (y < other.y + d.h + threshold && y + h > other.y - threshold) {
       xCandidates.push(other.x - w, other.x + d.w);
     }
@@ -13904,6 +13923,66 @@ function snapRoomDragPosition(room, x, y, w, h, canvasW, canvasH, threshold = 12
     x: nearestEdge(x, xCandidates, canvasW - w),
     y: nearestEdge(y, yCandidates, canvasH - h)
   };
+}
+
+function clearWallAlignmentGuides(canvas) {
+  if (!canvas) return;
+  canvas.querySelectorAll('.canvas-wall-guide').forEach((el) => el.remove());
+}
+
+function renderWallAlignmentGuides(room, canvas) {
+  if (!room || !canvas) return;
+  clearWallAlignmentGuides(canvas);
+  const dim = getRoomPixelDimensions(room);
+  const EPS = 1.5;
+  const xEdges = [room.x, room.x + dim.w];
+  const yEdges = [room.y, room.y + dim.h];
+
+  xEdges.forEach((edgeX) => {
+    let minY = room.y;
+    let maxY = room.y + dim.h;
+    let hasMatch = false;
+    activeCustomRoomsList.forEach((other) => {
+      if (other.id === room.id) return;
+      const od = getRoomPixelDimensions(other);
+      if (Math.abs(other.x - edgeX) <= EPS || Math.abs(other.x + od.w - edgeX) <= EPS) {
+        hasMatch = true;
+        minY = Math.min(minY, other.y);
+        maxY = Math.max(maxY, other.y + od.h);
+      }
+    });
+    if (hasMatch && maxY > minY) {
+      const guide = document.createElement('div');
+      guide.className = 'canvas-wall-guide is-vertical';
+      guide.style.left = `${edgeX}px`;
+      guide.style.top = `${minY}px`;
+      guide.style.height = `${maxY - minY}px`;
+      canvas.appendChild(guide);
+    }
+  });
+
+  yEdges.forEach((edgeY) => {
+    let minX = room.x;
+    let maxX = room.x + dim.w;
+    let hasMatch = false;
+    activeCustomRoomsList.forEach((other) => {
+      if (other.id === room.id) return;
+      const od = getRoomPixelDimensions(other);
+      if (Math.abs(other.y - edgeY) <= EPS || Math.abs(other.y + od.h - edgeY) <= EPS) {
+        hasMatch = true;
+        minX = Math.min(minX, other.x);
+        maxX = Math.max(maxX, other.x + od.w);
+      }
+    });
+    if (hasMatch && maxX > minX) {
+      const guide = document.createElement('div');
+      guide.className = 'canvas-wall-guide is-horizontal';
+      guide.style.top = `${edgeY}px`;
+      guide.style.left = `${minX}px`;
+      guide.style.width = `${maxX - minX}px`;
+      canvas.appendChild(guide);
+    }
+  });
 }
 
 // Dragging a room slides the shared wall: the neighbour on the leading side gives way and the one behind expands, so the tiled floorplan never opens a gap.
@@ -14292,14 +14371,27 @@ function initCanvasDragHandlers(targetContainerId) {
         const prevY = room.y;
         const moveX = newLeft - prevX;
         const moveY = newTop - prevY;
-        const useX = Math.abs(moveX) >= Math.abs(moveY);
-        const slid = slideRoomWalls(room, useX ? moveX : 0, useX ? 0 : moveY, canvasW, canvasH);
-        const movedBySlide = room.x !== prevX || room.y !== prevY;
-        let applied = slid && movedBySlide && roomsTileCanvasWithoutGaps(canvasW, canvasH);
+        const hasOverlapAtTarget = activeCustomRoomsList.some((other) => {
+          if (other.id === room.id) return false;
+          const od = getRoomPixelDimensions(other);
+          return rectsOverlap(newLeft, newTop, rDim.w, rDim.h, other.x, other.y, od.w, od.h, 1);
+        });
 
-        if (!applied) {
-          restoreBefore();
-          applied = shrinkOverlappedRoomsForDrag(room, newLeft, newTop, rDim.w, rDim.h, canvasW, canvasH);
+        let applied = false;
+        if (!hasOverlapAtTarget) {
+          room.x = newLeft;
+          room.y = newTop;
+          applied = true;
+        } else {
+          const useX = Math.abs(moveX) >= Math.abs(moveY);
+          const slid = slideRoomWalls(room, useX ? moveX : 0, useX ? 0 : moveY, canvasW, canvasH);
+          const movedBySlide = room.x !== prevX || room.y !== prevY;
+          applied = slid && movedBySlide && roomsTileCanvasWithoutGaps(canvasW, canvasH);
+
+          if (!applied) {
+            restoreBefore();
+            applied = shrinkOverlappedRoomsForDrag(room, newLeft, newTop, rDim.w, rDim.h, canvasW, canvasH);
+          }
         }
 
         if (!applied) {
@@ -14312,6 +14404,7 @@ function initCanvasDragHandlers(targetContainerId) {
         syncCanvasRoomsFromData(before, canvasW, canvasH);
         clampPropertiesToRooms();
         activeCustomRoomsList.forEach(refreshRoomGeometryUI);
+        renderWallAlignmentGuides(room, canvas);
         updateCustomTotalAreaUI();
         return;
       } else {
@@ -14339,7 +14432,20 @@ function initCanvasDragHandlers(targetContainerId) {
 
         if (!changed) return;
 
-        if (!roomsTileCanvasWithoutGaps(canvasW, canvasH)) {
+        let hasAnyOverlap = false;
+        for (let i = 0; i < activeCustomRoomsList.length && !hasAnyOverlap; i += 1) {
+          const a = activeCustomRoomsList[i];
+          const da = getRoomPixelDimensions(a);
+          for (let j = i + 1; j < activeCustomRoomsList.length; j += 1) {
+            const b = activeCustomRoomsList[j];
+            const db = getRoomPixelDimensions(b);
+            if (rectsOverlap(a.x, a.y, da.w, da.h, b.x, b.y, db.w, db.h, 1)) {
+              hasAnyOverlap = true;
+              break;
+            }
+          }
+        }
+        if (hasAnyOverlap) {
           restoreRoomSnapshot(gestureSnapshot);
           clampPropertiesToRooms();
           activeCustomRoomsList.forEach(refreshRoomGeometryUI);
@@ -14349,6 +14455,7 @@ function initCanvasDragHandlers(targetContainerId) {
         activeRoomEl.classList.remove('is-collision');
         clampPropertiesToRooms();
         activeCustomRoomsList.forEach(refreshRoomGeometryUI);
+        renderWallAlignmentGuides(room, canvas);
         updateCustomTotalAreaUI();
 
         const badge = activeRoomEl.querySelector('.cri-dim-badge');
@@ -14423,6 +14530,7 @@ function initCanvasDragHandlers(targetContainerId) {
             }
           }
         }
+        clearWallAlignmentGuides(canvas);
         activeMode = null;
         activeRoomEl = null;
         activeRoomId = null;
