@@ -6176,3 +6176,14 @@
 - **Deliverables**:
   - [laporan.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/reports/laporan-2026-12-04/laporan.html) and [Laporan_Harian_Divisi_IT_04_Desember_2026_Taufika.pdf](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/reports/laporan-2026-12-04/Laporan_Harian_Divisi_IT_04_Desember_2026_Taufika.pdf) (9 pages, A4, 906,719 bytes).
   - 6 verified Chrome DevTools screenshots in `reports/laporan-2026-12-04/assets/`.
+
+---
+
+### [2026-12-04] Progress #186: Compact Unit Detail Page (`#unitShareSection`, `.usm-tags`, & Customizer Launcher Button)
+- **Objective**: Make `#unitDetailView` more compact by fixing vertical stacking in `#unitShareSection`, tidying `.usm-tags` into a compact grid, and collapsing `#detailCustomDenahSec` behind a launcher button until clicked.
+- **Changes**:
+  - `styles.css`: Added `.unit-share-referral-card.unit-share-referral-card--symbols` (`flex-direction: row`, centered, wrapped) so the 5 share buttons sit in a single horizontal row; converted `.usm-tags` to a 2-column grid (3-column at `>= 720px`) with compact `.usm-pill` styling; tightened `#unitDetailView .unit-detail-section-card` padding (`12px`).
+  - `app.js` & `styles.css` (`detailCustomDenahExpanded`, `toggleDetailCustomDenah`, `renderUnitDetailFloorplanAndCustomizer`): Unit detail now opens with `.detail-customizer-launcher` (`Buka Kustomisasi Ruang`); clicking expands the full Denahku studio with a `Tutup` toggle button.
+- **Verification**:
+  - `node -c app.js`: exit code `0`.
+  - Chrome DevTools at `390px` on `nagoya B.07`: `overflowX: 0`, `shareHeight: 66`, `shareSingleRow: true`, `usmCols: 2`, `initialLauncher: true`, `initialCanvas: false`, `afterClickCanvas: true`, `hasCloseBtn: true`, `afterCloseLauncher: true`.
