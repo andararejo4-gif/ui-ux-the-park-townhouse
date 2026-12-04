@@ -2525,7 +2525,7 @@ const PUZZLE_ROOM_DATA = {
     slotName: 'Carport & Halaman Depan',
     dim: '6,0 x 2,9 m',
     options: [
-      { key: 'car2', name: 'Carport 2 Mobil', shortName: '2 Mobil', icon: '', desc: 'Kapasitas 2 kendaraan keluarga berdampingan' },
+      { key: 'car2', name: 'Carport 2', shortName: '2 Mobil', icon: '', desc: 'Kapasitas 2 kendaraan keluarga berdampingan' },
       { key: 'car1garden', name: 'Carport 1 Mobil + Taman', shortName: '1 Mobil + Taman', icon: '', desc: 'Parkir 1 mobil dengan taman Tabebuya lebih luas' },
       { key: 'carhobby', name: 'Carport + Workshop Sepeda', shortName: 'Workshop Hobi', icon: '', desc: 'Parkir mobil ditambah rak display sepeda/hobi' }
     ]
@@ -2801,6 +2801,26 @@ function updateCustomizerTotal() {
 }
 
 function saveRoomCustomization() {
+  const emptyRooms = findEmptyCustomRooms();
+  if (emptyRooms.length) {
+    const studioWrapper = document.querySelector('.denahku-studio-wrapper');
+    if (studioWrapper) {
+      showCustomLayoutSaveError(resolveStudioContainerId(studioWrapper), emptyRooms);
+    }
+    showAppToast(`Simpan dibatalkan: ${emptyRooms.length} ruangan kosong perlu dilengkapi atau dihapus.`, 3600);
+    return;
+  }
+  const canvasGaps = findCanvasGaps();
+  if (canvasGaps.length) {
+    const studioWrapper = document.querySelector('.denahku-studio-wrapper');
+    if (studioWrapper) {
+      showCanvasGapSaveError(resolveStudioContainerId(studioWrapper), canvasGaps);
+    }
+    showAppToast(`Simpan dibatalkan: ${canvasGaps.length} kanvas belum penuh. Isi seluruh kanvas dengan ruangan tanpa celah.`, 3800);
+    return;
+  }
+  clearCustomLayoutSaveError(resolveStudioContainerId());
+
   hasSavedRoomCustomization = true;
   saveCurrentConfigToStorage();
 
@@ -4136,6 +4156,16 @@ function stepLightboxPhoto(delta) {
   stepDetailGallery(delta);
 }
 
+function resolveCatalogUnit(clusterKey, unitId) {
+  const cluster = (clusterKey || '').toLowerCase();
+  const targetId = normalizeLotId(unitId);
+  const clusterUnits = CATALOG_INVENTORY.filter(u => u.cluster === cluster);
+  const match = clusterUnits.find(u => normalizeLotId(u.id) === targetId);
+  if (match) return match;
+  if (clusterUnits.length) return clusterUnits.find(u => u.status === 'Tersedia') || clusterUnits[0];
+  return CATALOG_INVENTORY.find(u => normalizeLotId(u.id) === targetId) || CATALOG_INVENTORY[0];
+}
+
 function openUnitDetail(clusterKey, unitId) {
   const th = document.querySelector('.top-header'); if (th) th.style.display = 'none';
   const bgParallax = document.getElementById('parallaxBgStage'); if (bgParallax) bgParallax.style.display = 'none';
@@ -4168,10 +4198,7 @@ function openUnitDetail(clusterKey, unitId) {
   setTimeout(initDetailGallerySwipe, 40);
   setTimeout(initDetailGallerySwipe, 50);
   const psRoot = document.getElementById("phoneShell"); if (psRoot) psRoot.scrollLeft = 0;
-  const unit = CATALOG_INVENTORY.find(u => u.cluster === clusterKey && u.id === unitId) ||
-    CATALOG_INVENTORY.find(u => u.id === unitId) ||
-    CATALOG_INVENTORY.find(u => u.id === clusterKey) ||
-    CATALOG_INVENTORY[0];
+  const unit = resolveCatalogUnit(clusterKey, unitId);
   currentDetailUnitObj = unit;
 
   const hub = document.getElementById('unitCatalogHub');
@@ -4194,8 +4221,10 @@ function openUnitDetail(clusterKey, unitId) {
   // Populate Details
   const clusterNames = { nagoya: 'Klaster Nagoya', tokyo: 'Klaster Tokyo', osaka: 'Klaster Osaka' };
   const cName = clusterNames[unit.cluster] || 'Klaster Nagoya';
-  const priceFormatted = `Rp ${unit.priceMillion} Juta`;
-  const cicilanEst = `Rp ${(unit.priceMillion * 0.0076).toFixed(1).replace('.', ',')} Jt/bln`;
+  const detailPricing = getUnitActivePricing(unit.cluster, unit.id);
+  const detailPriceMillion = detailPricing ? Math.round(detailPricing.ck / 1000000) : unit.priceMillion;
+  const priceFormatted = detailPriceMillion > 0 ? `Rp ${detailPriceMillion} Juta` : 'Terjual';
+  const cicilanEst = detailPriceMillion > 0 ? `Rp ${(detailPriceMillion * 0.0076).toFixed(1).replace('.', ',')} Jt/bln` : 'Unit terjual';
 
   // Initialize Gallery
   currentDetailGalleryImages = DETAIL_GALLERY_DATABASE[unit.cluster] || DETAIL_GALLERY_DATABASE.nagoya;
@@ -4382,7 +4411,10 @@ function recalculateDetailCalc() {
 
   const stageMult = stageMultipliers[stageVal] || 1.0;
   const stageLabel = stageLabels[stageVal] || 'Pra-Launch';
-  const basePriceAtStage = Math.round(unitObj.basePrice * stageMult);
+  const activePricing = (typeof getUnitActivePricing === 'function' && currentDetailUnitObj)
+    ? getUnitActivePricing(currentDetailUnitObj.cluster, currentDetailUnitObj.id)
+    : null;
+  const basePriceAtStage = Math.round((activePricing ? activePricing.ck : unitObj.basePrice) * stageMult);
 
   let hargaJual = basePriceAtStage;
   let dpPercent = 0.40;
@@ -5607,10 +5639,10 @@ function openSavedConfigModal() {
   if (instEl) instEl.textContent = installmentText;
 
   // Custom room names
-  const r1 = document.getElementById('roomName1') ? document.getElementById('roomName1').value : 'Kamar Tidur Utama';
-  const r2 = document.getElementById('roomName2') ? document.getElementById('roomName2').value : 'Kamar Anak Montessori';
-  const r3 = document.getElementById('roomName3') ? document.getElementById('roomName3').value : 'Studio Kreatif & Library';
-  const rGarden = document.getElementById('roomNameGarden') ? document.getElementById('roomNameGarden').value : 'Taman Kering Zen & BBQ';
+  const r1 = document.getElementById('roomName1') ? document.getElementById('roomName1').value : 'Kamar Utama';
+  const r2 = document.getElementById('roomName2') ? document.getElementById('roomName2').value : 'Kamar Anak';
+  const r3 = document.getElementById('roomName3') ? document.getElementById('roomName3').value : 'Studio Kreatif';
+  const rGarden = document.getElementById('roomNameGarden') ? document.getElementById('roomNameGarden').value : 'Taman Kering';
 
   const roomsListEl = document.getElementById('savedRoomsList');
   if (roomsListEl) {
@@ -8608,9 +8640,9 @@ function renderUnitDetailFullExtensions(unit) {
       <!-- POI Distance Matrix Grid (Click to focus on Map) -->
       <div class="udm-poi-section-head">
         <span class="upsh-title">12 TITIK FASILITAS TERHUBUNG DENGAN KAVLING ${unit.id}:</span>
-        <span class="upsh-hint">Klik kartu untuk menyorot lokasi pada peta di atas</span>
+        <span class="upsh-hint">Klik kartu untuk menyorot lokasi di peta · Gulir daftar untuk melihat 12 titik</span>
       </div>
-      <div class="unit-poi-radius-grid">
+      <div class="unit-poi-radius-grid" tabindex="0" aria-label="Daftar 12 titik fasilitas terdekat, gulir untuk melihat semuanya">
         ${mapPois.map((poi, idx) => `
           <div class="poi-radius-card" onclick="focusDetailUnitPoiOnMap(${idx})" title="Klik untuk melihat lokasi ${poi.name} pada peta" style="cursor: pointer;">
             <div class="prc-icon">
@@ -9300,6 +9332,13 @@ function openOrderModal(clusterOrType, lotCode, price) {
    -------------------------------------------------------------------------- */
 const AUTH_USERS_KEY = 'theParkAuthUsers';
 const AUTH_SESSION_KEY = 'theParkAuthSession';
+const AUTH_REMEMBER_KEY = 'theParkAuthRemember';
+const AUTH_REMEMBER_SECRET_KEY = 'theParkAuthRememberSecret';
+const AUTH_CREDENTIALS_KEY = 'theParkAuthCredentials';
+const AUTH_CREDENTIAL_DB = 'theParkAuthSecureStore';
+const AUTH_CREDENTIAL_DB_STORE = 'cryptoKeys';
+const AUTH_CREDENTIAL_KEY_ID = 'deviceKey';
+const AUTH_MAX_SAVED_ACCOUNTS = 5;
 const PENDING_ORDER_KEY = 'theParkPendingOrder';
 const BOOKING_FEE_VALUE = 5000000;
 const BOOKING_CLUSTER_LABELS = { nagoya: 'Klaster NAGOYA', tokyo: 'Klaster TOKYO', osaka: 'Klaster OSAKA' };
@@ -9327,13 +9366,56 @@ function removeStorageKey(key) {
   try { localStorage.removeItem(key); } catch (_) { }
 }
 
-function getAuthUsers() {
-  const users = readJsonStorage(AUTH_USERS_KEY, []);
-  return Array.isArray(users) ? users : [];
+function readSessionJsonStorage(key, fallback) {
+  try {
+    const raw = sessionStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function writeSessionJsonStorage(key, value) {
+  try {
+    sessionStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function removeSessionStorageKey(key) {
+  try { sessionStorage.removeItem(key); } catch (_) { }
+}
+
+async function getAuthUsers() {
+  const raw = readJsonStorage(AUTH_USERS_KEY, null);
+  if (Array.isArray(raw)) {
+    if (raw.length) await saveAuthUsers(raw);
+    else removeStorageKey(AUTH_USERS_KEY);
+    return raw;
+  }
+  if (raw && raw.alg && raw.data) {
+    const users = await decryptCredentialBlob(raw);
+    return Array.isArray(users) ? users : [];
+  }
+  return [];
+}
+
+async function saveAuthUsers(users) {
+  return writeJsonStorage(AUTH_USERS_KEY, await encryptCredentialBlob(users));
 }
 
 function getAuthSession() {
-  return readJsonStorage(AUTH_SESSION_KEY, null);
+  const session = readSessionJsonStorage(AUTH_SESSION_KEY, null);
+  if (session) return session;
+  const legacy = readJsonStorage(AUTH_SESSION_KEY, null);
+  if (legacy) {
+    writeSessionJsonStorage(AUTH_SESSION_KEY, legacy);
+    removeStorageKey(AUTH_SESSION_KEY);
+    return legacy;
+  }
+  return null;
 }
 
 function getPendingOrder() {
@@ -9393,14 +9475,363 @@ async function hashPassword(password, salt) {
   return fallbackPasswordHash(payload);
 }
 
+function hexToBytes(hex) {
+  const clean = String(hex || '').replace(/[^0-9a-f]/gi, '');
+  const bytes = new Uint8Array(Math.floor(clean.length / 2));
+  for (let i = 0; i < bytes.length; i += 1) {
+    bytes[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  }
+  return bytes;
+}
+
+function textToBytes(text) {
+  if (typeof TextEncoder === 'function') return new TextEncoder().encode(text);
+  const bytes = new Uint8Array(text.length);
+  for (let i = 0; i < text.length; i += 1) bytes[i] = text.charCodeAt(i) & 0xff;
+  return bytes;
+}
+
+function bytesToText(bytes) {
+  if (typeof TextDecoder === 'function') return new TextDecoder().decode(bytes);
+  let text = '';
+  for (let i = 0; i < bytes.length; i += 1) text += String.fromCharCode(bytes[i]);
+  return text;
+}
+
+function bytesToBase64(bytes) {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
+}
+
+function base64ToBytes(text) {
+  const binary = atob(String(text || ''));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function getRememberSecretHex() {
+  let secret = '';
+  try { secret = localStorage.getItem(AUTH_REMEMBER_SECRET_KEY) || ''; } catch (_) { }
+  if (!/^[0-9a-f]{64}$/.test(secret)) {
+    secret = randomHex(32);
+    try { localStorage.setItem(AUTH_REMEMBER_SECRET_KEY, secret); } catch (_) { }
+  }
+  return secret;
+}
+
+function xorRememberBytes(bytes, secretHex, ivHex) {
+  const key = hexToBytes(secretHex + ivHex);
+  const out = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i += 1) out[i] = bytes[i] ^ key[i % key.length];
+  return out;
+}
+
+async function encryptRememberedProfile(profile) {
+  const ivHex = randomHex(12);
+  const secretHex = getRememberSecretHex();
+  const bytes = textToBytes(JSON.stringify(profile));
+  if (window.crypto && window.crypto.subtle) {
+    try {
+      const key = await window.crypto.subtle.importKey('raw', hexToBytes(secretHex), 'AES-GCM', false, ['encrypt']);
+      const cipher = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: hexToBytes(ivHex) }, key, bytes);
+      return { v: 1, alg: 'aes-gcm', iv: ivHex, data: bytesToBase64(new Uint8Array(cipher)) };
+    } catch (_) { }
+  }
+  // file:// has no crypto.subtle; XOR keeps the saved profile out of plain text there.
+  return { v: 1, alg: 'xor', iv: ivHex, data: bytesToBase64(xorRememberBytes(bytes, secretHex, ivHex)) };
+}
+
+async function decryptRememberedProfile(blob) {
+  if (!blob || !blob.iv || !blob.data) return null;
+  const secretHex = getRememberSecretHex();
+  try {
+    let plain;
+    if (blob.alg === 'xor') {
+      plain = xorRememberBytes(base64ToBytes(blob.data), secretHex, blob.iv);
+    } else {
+      if (!window.crypto || !window.crypto.subtle) return null;
+      const key = await window.crypto.subtle.importKey('raw', hexToBytes(secretHex), 'AES-GCM', false, ['decrypt']);
+      const decrypted = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: hexToBytes(blob.iv) }, key, base64ToBytes(blob.data));
+      plain = new Uint8Array(decrypted);
+    }
+    return JSON.parse(bytesToText(plain));
+  } catch (_) {
+    return null;
+  }
+}
+
+let authCredentialKeyPromise = null;
+let savedAccountsCache = [];
+let lastAutofilledSavedEmail = '';
+
+function openAuthCredentialDb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) {
+      reject(new Error('indexeddb-unavailable'));
+      return;
+    }
+    const req = indexedDB.open(AUTH_CREDENTIAL_DB, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(AUTH_CREDENTIAL_DB_STORE)) {
+        db.createObjectStore(AUTH_CREDENTIAL_DB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+    req.onblocked = () => reject(new Error('indexeddb-blocked'));
+  });
+}
+
+function getAuthCredentialKey() {
+  if (!authCredentialKeyPromise) {
+    authCredentialKeyPromise = (async () => {
+      if (!window.crypto || !window.crypto.subtle) return null;
+      try {
+        const db = await openAuthCredentialDb();
+        const existing = await new Promise((resolve, reject) => {
+          const tx = db.transaction(AUTH_CREDENTIAL_DB_STORE, 'readonly');
+          const req = tx.objectStore(AUTH_CREDENTIAL_DB_STORE).get(AUTH_CREDENTIAL_KEY_ID);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        if (existing) {
+          db.close();
+          return existing;
+        }
+        const key = await window.crypto.subtle.generateKey(
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(AUTH_CREDENTIAL_DB_STORE, 'readwrite');
+          tx.objectStore(AUTH_CREDENTIAL_DB_STORE).put(key, AUTH_CREDENTIAL_KEY_ID);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error);
+        });
+        db.close();
+        return key;
+      } catch (_) {
+        return null;
+      }
+    })().then((key) => {
+      if (!key) authCredentialKeyPromise = null;
+      return key;
+    });
+  }
+  return authCredentialKeyPromise;
+}
+
+async function encryptCredentialBlob(payload) {
+  const bytes = textToBytes(JSON.stringify(payload));
+  const ivHex = randomHex(12);
+  if (window.crypto && window.crypto.subtle) {
+    try {
+      const deviceKey = await getAuthCredentialKey();
+      const key = deviceKey || await window.crypto.subtle.importKey(
+        'raw', hexToBytes(getRememberSecretHex()), 'AES-GCM', false, ['encrypt']
+      );
+      const cipher = await window.crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv: hexToBytes(ivHex) }, key, bytes
+      );
+      return {
+        v: 2,
+        alg: deviceKey ? 'aes-256-gcm-device' : 'aes-256-gcm-local',
+        iv: ivHex,
+        data: bytesToBase64(new Uint8Array(cipher))
+      };
+    } catch (_) { }
+  }
+  // file:// has no crypto.subtle; XOR keeps credentials out of plain text there.
+  return { v: 2, alg: 'xor', iv: ivHex, data: bytesToBase64(xorRememberBytes(bytes, getRememberSecretHex(), ivHex)) };
+}
+
+async function decryptCredentialBlob(blob) {
+  if (!blob || !blob.iv || !blob.data) return null;
+  try {
+    let plain;
+    if (blob.alg === 'xor') {
+      plain = xorRememberBytes(base64ToBytes(blob.data), getRememberSecretHex(), blob.iv);
+    } else {
+      if (!window.crypto || !window.crypto.subtle) return null;
+      const key = blob.alg === 'aes-256-gcm-local'
+        ? await window.crypto.subtle.importKey(
+          'raw', hexToBytes(getRememberSecretHex()), 'AES-GCM', false, ['decrypt']
+        )
+        : await getAuthCredentialKey();
+      if (!key) return null;
+      const decrypted = await window.crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: hexToBytes(blob.iv) }, key, base64ToBytes(blob.data)
+      );
+      plain = new Uint8Array(decrypted);
+    }
+    return JSON.parse(bytesToText(plain));
+  } catch (_) {
+    return null;
+  }
+}
+
+function sortSavedAccounts(accounts) {
+  return accounts.slice().sort((a, b) => String(b.lastUsedAt || '').localeCompare(String(a.lastUsedAt || '')));
+}
+
+async function persistSavedAccounts(accounts) {
+  savedAccountsCache = sortSavedAccounts(accounts);
+  const blob = await encryptCredentialBlob({ accounts: savedAccountsCache });
+  return writeJsonStorage(AUTH_CREDENTIALS_KEY, blob);
+}
+
+async function loadSavedAccounts() {
+  const blob = readJsonStorage(AUTH_CREDENTIALS_KEY, null);
+  if (!blob) {
+    const legacy = await decryptRememberedProfile(readJsonStorage(AUTH_REMEMBER_KEY, null));
+    if (legacy && legacy.email) {
+      savedAccountsCache = sortSavedAccounts([{
+        name: legacy.name || '',
+        email: normalizeEmail(legacy.email),
+        phone: legacy.phone || '',
+        password: '',
+        savedAt: legacy.loginAt || '',
+        lastUsedAt: legacy.loginAt || ''
+      }]);
+      const migrated = await persistSavedAccounts(savedAccountsCache);
+      if (migrated) removeStorageKey(AUTH_REMEMBER_KEY);
+      return savedAccountsCache;
+    }
+    savedAccountsCache = [];
+    return savedAccountsCache;
+  }
+  const data = await decryptCredentialBlob(blob);
+  const accounts = data && Array.isArray(data.accounts) ? data.accounts : [];
+  savedAccountsCache = sortSavedAccounts(accounts
+    .filter(a => a && a.email)
+    .map(a => ({
+      name: String(a.name || ''),
+      email: normalizeEmail(a.email),
+      phone: String(a.phone || ''),
+      password: String(a.password || ''),
+      savedAt: a.savedAt || '',
+      lastUsedAt: a.lastUsedAt || a.savedAt || ''
+    })));
+  return savedAccountsCache;
+}
+
+async function rememberAuthCredential(session, password) {
+  if (!session || !session.email || !password) return;
+  try {
+    const email = normalizeEmail(session.email);
+    const now = new Date().toISOString();
+    const accounts = await loadSavedAccounts();
+    const previous = accounts.find(a => a.email === email);
+    const next = accounts.filter(a => a.email !== email);
+    next.unshift({
+      name: session.name || '',
+      email: email,
+      phone: session.phone || '',
+      password: password,
+      savedAt: (previous && previous.savedAt) || now,
+      lastUsedAt: now
+    });
+    await persistSavedAccounts(next.slice(0, AUTH_MAX_SAVED_ACCOUNTS));
+  } catch (_) { }
+}
+
+async function updateSavedAccountPassword(email, password) {
+  try {
+    const target = normalizeEmail(email);
+    const accounts = await loadSavedAccounts();
+    const account = accounts.find(a => a.email === target);
+    if (!account) return;
+    account.password = password;
+    account.lastUsedAt = new Date().toISOString();
+    await persistSavedAccounts(accounts);
+  } catch (_) { }
+}
+
+function savedAccountLabel(account) {
+  return account.name ? `${account.name} - ${account.email}` : account.email;
+}
+
+async function refreshSavedAccountControls() {
+  const accounts = savedAccountsCache.length ? savedAccountsCache : await loadSavedAccounts();
+  const row = document.getElementById('authSavedAccountsRow');
+  const select = document.getElementById('authSavedAccounts');
+  if (!row || !select) return accounts;
+  if (!accounts.length) {
+    row.hidden = true;
+    select.innerHTML = '<option value="">Pilih akun tersimpan</option>';
+    return accounts;
+  }
+  select.innerHTML = ['<option value="">Pilih akun tersimpan</option>']
+    .concat(accounts.map(a => `<option value="${escapeBookingText(a.email)}">${escapeBookingText(savedAccountLabel(a))}</option>`))
+    .join('');
+  row.hidden = false;
+  return accounts;
+}
+
+function fillSavedLoginFields(account) {
+  if (!account) return;
+  const emailInput = document.getElementById('authLoginEmail');
+  const passwordInput = document.getElementById('authLoginPassword');
+  if (emailInput) emailInput.value = account.email;
+  if (passwordInput && account.password) passwordInput.value = account.password;
+  lastAutofilledSavedEmail = account.email;
+  setAuthError('authLoginError', '');
+}
+
+async function fillRememberedLoginCredentials() {
+  const accounts = await refreshSavedAccountControls();
+  if (!accounts.length) return;
+  const emailInput = document.getElementById('authLoginEmail');
+  if (!emailInput) return;
+  if (emailInput.value && emailInput.value !== lastAutofilledSavedEmail) return;
+  const account = accounts[0];
+  const select = document.getElementById('authSavedAccounts');
+  if (select) select.value = account.email;
+  fillSavedLoginFields(account);
+}
+
+function applySavedAccount(email) {
+  const target = normalizeEmail(email);
+  if (!target) return;
+  const account = savedAccountsCache.find(a => a.email === target);
+  if (account) fillSavedLoginFields(account);
+}
+
+async function forgetSavedAccount() {
+  const select = document.getElementById('authSavedAccounts');
+  const email = normalizeEmail(select ? select.value : '');
+  if (!email) {
+    showAppToast('Pilih akun tersimpan yang ingin dilupakan.', 2600);
+    return;
+  }
+  const account = savedAccountsCache.find(a => a.email === email);
+  const label = account ? savedAccountLabel(account) : email;
+  if (!window.confirm(`Lupakan kredensial tersimpan untuk ${label}?`)) return;
+  const accounts = (await loadSavedAccounts()).filter(a => a.email !== email);
+  await persistSavedAccounts(accounts);
+  await refreshSavedAccountControls();
+  const emailInput = document.getElementById('authLoginEmail');
+  const passwordInput = document.getElementById('authLoginPassword');
+  if (emailInput && normalizeEmail(emailInput.value) === email) emailInput.value = '';
+  if (passwordInput) passwordInput.value = '';
+  if (lastAutofilledSavedEmail === email) lastAutofilledSavedEmail = '';
+  showAppToast('Kredensial tersimpan dihapus.', 2400);
+}
+
 function buildBookingOrder(unit, overridePriceText) {
   if (!unit || !unit.id) return null;
   const pl = typeof getUnitPricelistData === 'function' ? getUnitPricelistData(unit.cluster, unit.id) : null;
   const meta = typeof getUnitPackageMeta === 'function' ? getUnitPackageMeta(unit) : null;
+  const pricing = typeof getUnitActivePricing === 'function' ? getUnitActivePricing(unit.cluster, unit.id) : null;
   const lt = (pl && pl.lt) || parseFloat(unit.lt) || parseFloat(unit.area) || 0;
-  const lb = (pl && pl.lb) || (meta && meta.displayLb) || parseFloat(unit.lb) || 0;
-  const tier = (pl && pl.tier) || (meta && meta.tier) || 'gold';
-  const price = (pl && pl.ck) || unit.basePrice || (unit.priceMillion ? Math.round(unit.priceMillion * 1000000) : 0);
+  const lb = (pricing && pricing.lb) || (pl && pl.lb) || (meta && meta.displayLb) || parseFloat(unit.lb) || 0;
+  const tier = (meta && meta.tier) || (pl && pl.tier) || 'gold';
+  const price = (pricing && pricing.ck) || (pl && pl.ck) || unit.basePrice || (unit.priceMillion ? Math.round(unit.priceMillion * 1000000) : 0);
   return {
     unitId: unit.id,
     cluster: unit.cluster || 'nagoya',
@@ -9493,6 +9924,64 @@ function setAuthError(elementId, message) {
   el.style.display = message ? 'block' : 'none';
 }
 
+function handleForgotPassword() {
+  const email = normalizeEmail(document.getElementById('authLoginEmail')?.value);
+  const resetEmail = document.getElementById('authResetEmail');
+  if (resetEmail) resetEmail.value = email;
+  setAuthMode('reset');
+  setTimeout(() => {
+    const target = email
+      ? document.getElementById('authResetPassword')
+      : document.getElementById('authResetEmail');
+    if (target) target.focus({ preventScroll: true });
+  }, 180);
+}
+
+async function submitPasswordReset(event) {
+  event.preventDefault();
+  const email = normalizeEmail(document.getElementById('authResetEmail')?.value);
+  const password = document.getElementById('authResetPassword')?.value || '';
+  const confirm = document.getElementById('authResetConfirm')?.value || '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setAuthError('authResetError', 'Format email belum benar.');
+    return;
+  }
+  if (password.length < 6) {
+    setAuthError('authResetError', 'Kata sandi baru minimal 6 karakter.');
+    return;
+  }
+  if (password !== confirm) {
+    setAuthError('authResetError', 'Ulangi kata sandi baru belum sama.');
+    return;
+  }
+  const users = await getAuthUsers();
+  const user = users.find(u => normalizeEmail(u.email) === email);
+  if (!user) {
+    setAuthError('authResetError', 'Email belum terdaftar di perangkat ini. Silakan daftar akun baru.');
+    return;
+  }
+  const salt = randomHex(16);
+  const passHash = await hashPassword(password, salt);
+  user.salt = salt;
+  user.passHash = passHash;
+  user.passwordUpdatedAt = new Date().toISOString();
+  if (!await saveAuthUsers(users)) {
+    setAuthError('authResetError', 'Penyimpanan akun tidak tersedia di browser ini.');
+    return;
+  }
+  await updateSavedAccountPassword(email, password);
+  setAuthError('authResetError', '');
+  document.getElementById('authResetForm')?.reset();
+  setAuthMode('login');
+  const emailInput = document.getElementById('authLoginEmail');
+  if (emailInput) emailInput.value = email;
+  showAppToast('Kata sandi berhasil diperbarui. Silakan masuk dengan kata sandi baru.', 3400);
+}
+
+function handleSocialLogin(provider) {
+  showAppToast(`Masuk dengan ${provider} belum tersedia. Gunakan email dan kata sandi.`, 3200);
+}
+
 function setAuthMode(mode) {
   const view = document.getElementById('authView');
   if (!view) return;
@@ -9500,33 +9989,27 @@ function setAuthMode(mode) {
   const resolved = mode === 'account' && !session ? 'login' : (mode || 'login');
   const isLogin = resolved === 'login';
   const isRegister = resolved === 'register';
+  const isReset = resolved === 'reset';
   const isAccount = resolved === 'account';
 
   const loginForm = document.getElementById('authLoginForm');
   const registerForm = document.getElementById('authRegisterForm');
+  const resetForm = document.getElementById('authResetForm');
   const accountPanel = document.getElementById('authAccountPanel');
-  const tabs = document.getElementById('authTabs');
-  const tabLogin = document.getElementById('authTabLogin');
-  const tabRegister = document.getElementById('authTabRegister');
-  const title = document.getElementById('authTopbarTitle');
+  const extras = document.getElementById('authLoginExtras');
+  const note = document.getElementById('authNote');
   const heading = document.getElementById('authHeading');
   const sub = document.getElementById('authSubheading');
 
   if (loginForm) loginForm.style.display = isLogin ? 'flex' : 'none';
   if (registerForm) registerForm.style.display = isRegister ? 'flex' : 'none';
+  if (resetForm) resetForm.style.display = isReset ? 'flex' : 'none';
   if (accountPanel) accountPanel.style.display = isAccount ? 'block' : 'none';
-  if (tabs) tabs.style.display = isAccount ? 'none' : 'grid';
-  if (tabLogin) {
-    tabLogin.classList.toggle('is-active', isLogin);
-    tabLogin.setAttribute('aria-pressed', String(isLogin));
-  }
-  if (tabRegister) {
-    tabRegister.classList.toggle('is-active', isRegister);
-    tabRegister.setAttribute('aria-pressed', String(isRegister));
-  }
+  if (extras) extras.style.display = isLogin ? 'block' : 'none';
+  if (note) note.style.display = isLogin ? 'none' : 'block';
+  if (isLogin) fillRememberedLoginCredentials();
 
   if (isAccount && session) {
-    if (title) title.textContent = 'Akun Saya';
     if (heading) heading.textContent = `Halo, ${session.name.split(' ')[0] || 'Pembeli'}`;
     if (sub) sub.textContent = 'Kelola akun dan lanjutkan booking yang tertunda.';
     const nameEl = document.getElementById('authAccountName');
@@ -9536,17 +10019,19 @@ function setAuthMode(mode) {
     if (emailEl) emailEl.textContent = session.email || '-';
     if (phoneEl) phoneEl.textContent = session.phone || '-';
   } else if (isRegister) {
-    if (title) title.textContent = 'Daftar Akun';
     if (heading) heading.textContent = 'Buat Akun Pembeli';
     if (sub) sub.textContent = 'Satu akun untuk booking unit, kuitansi, dan status pembayaran.';
+  } else if (isReset) {
+    if (heading) heading.textContent = 'Atur Ulang Kata Sandi';
+    if (sub) sub.textContent = 'Buat kata sandi baru untuk akun yang terdaftar di perangkat ini.';
   } else {
-    if (title) title.textContent = 'Akun Pembeli';
-    if (heading) heading.textContent = 'Masuk ke Akun Anda';
-    if (sub) sub.textContent = 'Lanjutkan booking unit dan pantau proses pembayaran.';
+    if (heading) heading.textContent = 'Selamat Datang Kembali';
+    if (sub) sub.textContent = 'Masuk untuk melanjutkan booking unit dan memantau status pembayaran.';
   }
 
   setAuthError('authLoginError', '');
   setAuthError('authRegisterError', '');
+  setAuthError('authResetError', '');
   refreshAuthPendingUI();
 }
 
@@ -9558,7 +10043,7 @@ function openAuthPage(mode) {
   view.style.display = 'flex';
   view.setAttribute('aria-hidden', 'false');
   setAuthMode(mode || (getAuthSession() ? 'account' : 'login'));
-  const scroll = view.querySelector('.auth-scroll');
+  const scroll = view.querySelector('.auth-login-body');
   if (scroll) scroll.scrollTop = 0;
   setTimeout(() => {
     const target = mode === 'register' || mode === 'login'
@@ -9596,7 +10081,7 @@ async function submitLogin(event) {
     setAuthError('authLoginError', 'Format email belum benar.');
     return;
   }
-  const user = getAuthUsers().find(u => normalizeEmail(u.email) === email);
+  const user = (await getAuthUsers()).find(u => normalizeEmail(u.email) === email);
   if (!user) {
     setAuthError('authLoginError', 'Email belum terdaftar di perangkat ini. Silakan daftar akun baru.');
     return;
@@ -9607,10 +10092,11 @@ async function submitLogin(event) {
     return;
   }
   const session = { name: user.name, email: user.email, phone: user.phone, loginAt: new Date().toISOString() };
-  if (!writeJsonStorage(AUTH_SESSION_KEY, session)) {
+  if (!writeSessionJsonStorage(AUTH_SESSION_KEY, session)) {
     setAuthError('authLoginError', 'Penyimpanan sesi tidak tersedia di browser ini.');
     return;
   }
+  rememberAuthCredential(session, password);
   setAuthError('authLoginError', '');
   document.getElementById('authLoginForm')?.reset();
   refreshAccountButton();
@@ -9651,7 +10137,7 @@ async function submitRegister(event) {
     setAuthError('authRegisterError', 'Ulangi kata sandi belum sama.');
     return;
   }
-  const users = getAuthUsers();
+  const users = await getAuthUsers();
   if (users.some(u => normalizeEmail(u.email) === email)) {
     setAuthError('authRegisterError', 'Email sudah terdaftar. Silakan masuk dengan akun tersebut.');
     return;
@@ -9660,12 +10146,13 @@ async function submitRegister(event) {
   const passHash = await hashPassword(password, salt);
   const record = { name: name, email: email, phone: phone, salt: salt, passHash: passHash, createdAt: new Date().toISOString() };
   users.push(record);
-  if (!writeJsonStorage(AUTH_USERS_KEY, users)) {
+  if (!await saveAuthUsers(users)) {
     setAuthError('authRegisterError', 'Penyimpanan akun tidak tersedia di browser ini.');
     return;
   }
   const session = { name: record.name, email: record.email, phone: record.phone, loginAt: new Date().toISOString() };
-  writeJsonStorage(AUTH_SESSION_KEY, session);
+  writeSessionJsonStorage(AUTH_SESSION_KEY, session);
+  rememberAuthCredential(session, password);
   setAuthError('authRegisterError', '');
   document.getElementById('authRegisterForm')?.reset();
   refreshAccountButton();
@@ -9886,6 +10373,7 @@ function continuePendingOrder() {
 
 function logoutUser() {
   removeStorageKey(AUTH_SESSION_KEY);
+  removeSessionStorageKey(AUTH_SESSION_KEY);
   refreshAccountButton();
   const paymentVisible = document.getElementById('paymentView')?.style.display === 'flex';
   const authVisible = document.getElementById('authView')?.style.display === 'flex';
@@ -10409,9 +10897,10 @@ function showSiteplanUnitPreview(cluster, lotId) {
   if (clusterEl) clusterEl.textContent = `KLASTER ${cluster.toUpperCase()}`;
   if (titleEl) titleEl.textContent = `Kavling ${lotId}`;
 
-  const lbVal = plData ? plData.lb : (cluster === 'osaka' ? 95 : (cluster === 'tokyo' ? 80 : 75));
+  const pricing = typeof getUnitActivePricing === 'function' ? getUnitActivePricing(cluster, lotId) : null;
+  const lbVal = pricing ? pricing.lb : (plData ? plData.lb : (cluster === 'osaka' ? 95 : (cluster === 'tokyo' ? 80 : 75)));
   const ltVal = plData ? plData.lt : (lot ? parseInt(lot.area) : 75);
-  const priceVal = plData ? formatRupiahJuta(plData.ck) : (lot ? lot.price : 'Rp 650 Juta');
+  const priceVal = pricing ? formatRupiahJuta(pricing.ck) : (plData ? formatRupiahJuta(plData.ck) : (lot ? lot.price : 'Rp 650 Juta'));
 
   if (specsEl) specsEl.textContent = `Tipe LB ${lbVal} / LT ${ltVal} m² · 2 Lantai Japandi`;
   if (priceEl) priceEl.textContent = priceVal;
@@ -10478,7 +10967,7 @@ function selectBerandaLot(lotId, clusterKey) {
   });
 
   const plData = getUnitPricelistData(cluster, lot.id);
-  const lotKey = `${cluster}_${lot.id}`;
+  const lotKey = `${cluster}_${normalizeLotId(lot.id)}`;
   const cfg = currentSelectedPackageTier ? (PACKAGE_TIER_CONFIG[currentSelectedPackageTier] || null) : null;
 
   // Determine LB and Price
@@ -10496,24 +10985,13 @@ function selectBerandaLot(lotId, clusterKey) {
   } else if (cfg && cfg.tier === 'diamond') {
     activeLb = (plData && plData.lb >= 110) ? 110 : 110;
   } else if (cfg && cfg.isEco) {
-    // Check if user selected custom LB for this lot
-    if (ecoSelectedLb[lotKey]) {
-      activeLb = ecoSelectedLb[lotKey];
-    } else if (plData && plData.ecoLb && plData.ecoLb.length > 0) {
-      activeLb = plData.ecoLb[0]; // Default to first (hemat) option
-    }
-    // Dynamic price adjustment for eco LB
-    if (plData && plData.ecoLb && plData.ecoLb.length > 1) {
-      const lowerLb = plData.ecoLb[0];
-      const higherLb = plData.ecoLb[1];
-      if (activeLb === lowerLb) {
-        cashKerasVal = Math.round(plData.ck * 0.92);
-      } else {
-        cashKerasVal = plData.ck;
-      }
-      ct12Val = Math.round(cashKerasVal * 1.10);
-      ct24Val = Math.round(cashKerasVal * 1.20);
-      kprVal = Math.round(cashKerasVal * 1.25);
+    const pricing = getUnitActivePricing(cluster, lot.id);
+    if (pricing) {
+      activeLb = pricing.lb;
+      cashKerasVal = pricing.ck;
+      ct12Val = pricing.ct12;
+      ct24Val = pricing.ct24;
+      kprVal = pricing.kpr;
     }
   }
 
@@ -10570,13 +11048,14 @@ function selectBerandaLot(lotId, clusterKey) {
   const ecoBox = document.getElementById('pageInspEcoLbBox');
   const ecoOptionsRow = document.getElementById('pageInspEcoLbOptions');
   if (ecoBox && ecoOptionsRow) {
-    if (cfg && cfg.isEco && plData && plData.ecoLb && plData.ecoLb.length > 0) {
+    const ecoPricing = (cfg && cfg.isEco) ? getUnitActivePricing(cluster, lot.id) : null;
+    if (ecoPricing && ecoPricing.options.length > 0) {
       ecoBox.style.display = 'block';
-      ecoOptionsRow.innerHTML = plData.ecoLb.map(lb => {
+      const down = getUnitDowngradeData(cluster, lot.id);
+      ecoOptionsRow.innerHTML = ecoPricing.options.map(lb => {
         const isSelected = activeLb === lb;
-        const estPrice = lb === plData.ecoLb[0] && plData.ecoLb.length > 1
-          ? formatRupiahJuta(Math.round(plData.ck * 0.92))
-          : formatRupiahJuta(plData.ck);
+        const isLower = ecoPricing.options.length > 1 && lb === ecoPricing.options[0];
+        const estPrice = formatRupiahJuta(isLower && down ? down.ck : plData.ck);
         return `
           <button type="button" class="eco-lb-btn ${isSelected ? 'is-active' : ''}"
             onclick="setEcoSelectedLb('${lotKey}', ${lb})">
@@ -11264,13 +11743,15 @@ function getUnitPackageMeta(unit) {
     ? (ecoMatrix[lt] || (pl && pl.ecoLb) || [60, 75]).slice()
     : [];
   const lockedLb = isEkonomis ? null : ((pl && pl.lb) || unit.lb || activeCfg.targetLb || 75);
+  const ecoLotKey = `${(unit.cluster || '').toLowerCase()}_${normalizeLotId(unit.id)}`;
+  const ecoDisplayLb = isEkonomis ? (ecoSelectedLb[ecoLotKey] || ecoLb[0]) : null;
   return {
     pricelist: pl,
     tier: isEkonomis ? 'ekonomis' : plTier,
     isEkonomis,
     lockedLb,
     ecoLb,
-    displayLb: lockedLb || ecoLb[0] || unit.lb || 60
+    displayLb: lockedLb || ecoDisplayLb || unit.lb || 60
   };
 }
 
@@ -11334,7 +11815,7 @@ function layoutRoomsInFootprint(rooms, canvasWpx) {
     });
     cursorY += rowPixelHeight;
   });
-  return { w: canvasWpx, h: Math.max(300, cursorY) };
+  return { w: canvasWpx, h: Math.max(1, cursorY) };
 }
 
 function roomsFillCanvasFootprint(rooms, canvasWpx, canvasHpx) {
@@ -11460,29 +11941,29 @@ const DENAHKU_LB_CONFIGS = {
           { id: 'f1_r1', floor: 1, name: 'Taman Belakang', w: 3.5, l: 1.0, x: 0, y: 0, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Batu Koral Zen', icon: '' }] },
           { id: 'f1_r2', floor: 1, name: 'Kamar 1', w: 2.5, l: 2.0, x: 175, y: 0, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75', properties: [{ name: 'Kasur Single', icon: '' }] },
           { id: 'f1_r3', floor: 1, name: 'Garasi Dalam', w: 2.5, l: 5.0, x: 0, y: 50, image: 'carport.svg', type: 'carport', color: '#3d4f45', properties: [{ name: 'Mobil SUV', icon: '' }] },
-          { id: 'f1_r4', floor: 1, name: 'Dapur & Dining', w: 2.0, l: 2.0, x: 125, y: 100, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f', properties: [{ name: 'Kitchen Set', icon: '' }, { name: 'Meja Makan', icon: '' }] },
+          { id: 'f1_r4', floor: 1, name: 'Dapur Dining', w: 2.0, l: 2.0, x: 125, y: 100, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f', properties: [{ name: 'Kitchen Set', icon: '' }, { name: 'Meja Makan', icon: '' }] },
           { id: 'f1_r5', floor: 1, name: 'Toilet 1', w: 1.5, l: 1.3, x: 225, y: 100, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371', properties: [{ name: 'Kloset & Shower', icon: '' }] },
           { id: 'f1_r6', floor: 1, name: 'Toilet 2', w: 1.5, l: 1.3, x: 225, y: 165, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371', properties: [{ name: 'Kloset Sanitair', icon: '' }] },
-          { id: 'f1_r7', floor: 1, name: 'R. Tamu & Kel.', w: 2.0, l: 2.0, x: 125, y: 200, image: 'living-room.svg', type: 'living', color: '#7a5a22', properties: [{ name: 'Sofa Japandi', icon: '' }] },
-          { id: 'f1_r8', floor: 1, name: 'Tangga & Bordes', w: 1.5, l: 1.4, x: 225, y: 230, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Akses Lantai 2', icon: '' }] },
+          { id: 'f1_r7', floor: 1, name: 'Ruang Tamu', w: 2.0, l: 2.0, x: 125, y: 200, image: 'living-room.svg', type: 'living', color: '#7a5a22', properties: [{ name: 'Sofa Japandi', icon: '' }] },
+          { id: 'f1_r8', floor: 1, name: 'Tangga Bordes', w: 1.5, l: 1.4, x: 225, y: 230, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Akses Lantai 2', icon: '' }] },
           { id: 'f1_r9', floor: 1, name: 'Carport 1', w: 2.5, l: 4.5, x: 0, y: 300, image: 'carport.svg', type: 'carport', color: '#3d4f45', properties: [{ name: 'Mobil Sedan', icon: '' }] },
-          { id: 'f1_r10', floor: 1, name: 'Teras & Tabebuya', w: 3.5, l: 4.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Pohon Tabebuya', icon: '' }] }
+          { id: 'f1_r10', floor: 1, name: 'Teras Tabebuya', w: 3.5, l: 4.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Pohon Tabebuya', icon: '' }] }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Kamar 3 (Master)', w: 3.5, l: 2.0, x: 125, y: 50, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur King Size', icon: '' }, { name: 'Meja Kerja', icon: '' }] },
+          { id: 'f2_r1', floor: 2, name: 'Kamar Utama', w: 3.5, l: 2.0, x: 125, y: 50, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur King Size', icon: '' }, { name: 'Meja Kerja', icon: '' }] },
           { id: 'f2_r2', floor: 2, name: 'Kamar 2', w: 2.6, l: 3.0, x: 125, y: 150, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur Queen', icon: '' }, { name: 'Wardrobe', icon: '' }] },
-          { id: 'f2_r3', floor: 2, name: 'Tangga & Void', w: 0.9, l: 3.0, x: 255, y: 150, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Void Railing', icon: '' }] },
+          { id: 'f2_r3', floor: 2, name: 'Tangga Void', w: 0.9, l: 3.0, x: 255, y: 150, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Void Railing', icon: '' }] },
           { id: 'f2_r4', floor: 2, name: 'Balkon Fasad', w: 2.6, l: 1.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Area Santai', icon: '' }] }
         ]
       }
     },
     specs: [
-      { name: 'Kamar 1 (Lantai 1)', dim: '2.5m × 2.0m (5.0 m²)' },
-      { name: 'Kamar 2 (Lantai 2)', dim: '3.0m × 2.6m (7.8 m²)' },
-      { name: 'Kamar 3 (Lantai 2)', dim: '2.0m × 3.5m (7.0 m²)' },
-      { name: 'Garasi Mobil & Carport', dim: '2 Mobil (Dalam & Luar)' }
+      { name: 'Kamar 1', dim: '2.5m × 2.0m (5.0 m²)' },
+      { name: 'Kamar 2', dim: '3.0m × 2.6m (7.8 m²)' },
+      { name: 'Kamar Utama', dim: '2.0m × 3.5m (7.0 m²)' },
+      { name: 'Garasi Carport', dim: '2 Mobil (Dalam & Luar)' }
     ]
   },
   70: {
@@ -11496,25 +11977,25 @@ const DENAHKU_LB_CONFIGS = {
     floors: {
       1: {
         rooms: [
-          { id: 'f1_r1', floor: 1, name: 'Living Room Terbuka', w: 4.5, l: 3.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
-          { id: 'f1_r2', floor: 1, name: 'Dapur Bersih & Dining', w: 3.5, l: 2.5, x: 175, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
-          { id: 'f1_r3', floor: 1, name: 'Kamar Tamu Lt 1', w: 3.0, l: 2.5, x: 175, y: 120, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f1_r1', floor: 1, name: 'Living Room', w: 4.5, l: 3.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Dapur Dining', w: 3.5, l: 2.5, x: 175, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+          { id: 'f1_r3', floor: 1, name: 'Kamar Tamu', w: 3.0, l: 2.5, x: 175, y: 120, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
           { id: 'f1_r4', floor: 1, name: 'Carport Teduh', w: 4.5, l: 3.0, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Master Bedroom Ensuite', w: 4.0, l: 3.5, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f2_r1', floor: 2, name: 'Master Suite', w: 4.0, l: 3.5, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
           { id: 'f2_r2', floor: 2, name: 'Kamar Anak', w: 3.0, l: 3.0, x: 165, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-          { id: 'f2_r3', floor: 2, name: 'Kamar Mandi Keluarga', w: 2.5, l: 2.0, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
+          { id: 'f2_r3', floor: 2, name: 'Kamar Mandi', w: 2.5, l: 2.0, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
         ]
       }
     },
     specs: [
-      { name: 'Kamar Utama Ensuite', dim: 'Lt 2 · 4.0m × 3.5m (14 m²)' },
-      { name: 'Kamar Anak & Tamu', dim: 'Lt 1 & 2 · 3.0m × 3.0m (9 m²)' },
-      { name: 'Living Room Terbuka', dim: 'Lt 1 · 4.5m × 3.5m (15.8 m²)' },
-      { name: 'Dapur & Meja Makan', dim: 'Lt 1 · 3.5m × 2.5m (8.8 m²)' }
+      { name: 'Master Suite', dim: 'Lt 2 · 4.0m × 3.5m (14 m²)' },
+      { name: 'Kamar Anak', dim: 'Lt 1 & 2 · 3.0m × 3.0m (9 m²)' },
+      { name: 'Living Room', dim: 'Lt 1 · 4.5m × 3.5m (15.8 m²)' },
+      { name: 'Dapur Makan', dim: 'Lt 1 · 3.5m × 2.5m (8.8 m²)' }
     ]
   },
   75: {
@@ -11531,29 +12012,29 @@ const DENAHKU_LB_CONFIGS = {
           { id: 'f1_r1', floor: 1, name: 'Taman Belakang', w: 3.5, l: 1.0, x: 0, y: 0, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Batu Koral Zen', icon: '' }] },
           { id: 'f1_r2', floor: 1, name: 'Kamar 1', w: 2.5, l: 2.0, x: 175, y: 0, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75', properties: [{ name: 'Kasur Single', icon: '' }] },
           { id: 'f1_r3', floor: 1, name: 'Garasi Dalam', w: 2.5, l: 5.0, x: 0, y: 50, image: 'carport.svg', type: 'carport', color: '#3d4f45', properties: [{ name: 'Mobil SUV', icon: '' }] },
-          { id: 'f1_r4', floor: 1, name: 'Dapur & Dining', w: 2.0, l: 2.0, x: 125, y: 100, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f', properties: [{ name: 'Kitchen Set', icon: '' }, { name: 'Meja Makan', icon: '' }] },
+          { id: 'f1_r4', floor: 1, name: 'Dapur Dining', w: 2.0, l: 2.0, x: 125, y: 100, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f', properties: [{ name: 'Kitchen Set', icon: '' }, { name: 'Meja Makan', icon: '' }] },
           { id: 'f1_r5', floor: 1, name: 'Toilet 1', w: 1.5, l: 1.3, x: 225, y: 100, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371', properties: [{ name: 'Kloset & Shower', icon: '' }] },
           { id: 'f1_r6', floor: 1, name: 'Toilet 2', w: 1.5, l: 1.3, x: 225, y: 165, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371', properties: [{ name: 'Kloset Sanitair', icon: '' }] },
-          { id: 'f1_r7', floor: 1, name: 'R. Tamu & Kel.', w: 2.0, l: 2.0, x: 125, y: 200, image: 'living-room.svg', type: 'living', color: '#7a5a22', properties: [{ name: 'Sofa Japandi', icon: '' }] },
-          { id: 'f1_r8', floor: 1, name: 'Tangga & Bordes', w: 1.5, l: 1.4, x: 225, y: 230, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Akses Lantai 2', icon: '' }] },
+          { id: 'f1_r7', floor: 1, name: 'Ruang Tamu', w: 2.0, l: 2.0, x: 125, y: 200, image: 'living-room.svg', type: 'living', color: '#7a5a22', properties: [{ name: 'Sofa Japandi', icon: '' }] },
+          { id: 'f1_r8', floor: 1, name: 'Tangga Bordes', w: 1.5, l: 1.4, x: 225, y: 230, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Akses Lantai 2', icon: '' }] },
           { id: 'f1_r9', floor: 1, name: 'Carport 1', w: 2.5, l: 4.5, x: 0, y: 300, image: 'carport.svg', type: 'carport', color: '#3d4f45', properties: [{ name: 'Mobil Sedan', icon: '' }] },
-          { id: 'f1_r10', floor: 1, name: 'Teras & Tabebuya', w: 3.5, l: 4.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Pohon Tabebuya', icon: '' }] }
+          { id: 'f1_r10', floor: 1, name: 'Teras Tabebuya', w: 3.5, l: 4.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Pohon Tabebuya', icon: '' }] }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Kamar 3 (Master)', w: 3.5, l: 2.0, x: 125, y: 50, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur King Size', icon: '' }, { name: 'Meja Kerja', icon: '' }] },
+          { id: 'f2_r1', floor: 2, name: 'Kamar Utama', w: 3.5, l: 2.0, x: 125, y: 50, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur King Size', icon: '' }, { name: 'Meja Kerja', icon: '' }] },
           { id: 'f2_r2', floor: 2, name: 'Kamar 2', w: 2.6, l: 3.0, x: 125, y: 150, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur Queen', icon: '' }, { name: 'Wardrobe', icon: '' }] },
-          { id: 'f2_r3', floor: 2, name: 'Tangga & Void', w: 0.9, l: 3.0, x: 255, y: 150, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Void Railing', icon: '' }] },
+          { id: 'f2_r3', floor: 2, name: 'Tangga Void', w: 0.9, l: 3.0, x: 255, y: 150, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Void Railing', icon: '' }] },
           { id: 'f2_r4', floor: 2, name: 'Balkon Fasad', w: 2.6, l: 1.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Area Santai', icon: '' }] }
         ]
       }
     },
     specs: [
-      { name: 'Kamar 1 (Lantai 1)', dim: '2.5m × 2.0m (5.0 m²)' },
-      { name: 'Kamar 2 (Lantai 2)', dim: '3.0m × 2.6m (7.8 m²)' },
-      { name: 'Kamar 3 (Lantai 2)', dim: '2.0m × 3.5m (7.0 m²)' },
-      { name: 'Garasi Mobil & Carport', dim: '2 Mobil (Dalam & Luar)' }
+      { name: 'Kamar 1', dim: '2.5m × 2.0m (5.0 m²)' },
+      { name: 'Kamar 2', dim: '3.0m × 2.6m (7.8 m²)' },
+      { name: 'Kamar Utama', dim: '2.0m × 3.5m (7.0 m²)' },
+      { name: 'Garasi Carport', dim: '2 Mobil (Dalam & Luar)' }
     ]
   },
   80: {
@@ -11567,25 +12048,25 @@ const DENAHKU_LB_CONFIGS = {
     floors: {
       1: {
         rooms: [
-          { id: 'f1_r1', floor: 1, name: 'Ruang Keluarga Zen', w: 4.5, l: 3.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
-          { id: 'f1_r2', floor: 1, name: 'Dapur & Meja Bar', w: 3.5, l: 3.0, x: 175, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
-          { id: 'f1_r3', floor: 1, name: 'Taman Zen Belakang', w: 3.5, l: 2.0, x: 175, y: 130, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32' },
-          { id: 'f1_r4', floor: 1, name: 'Carport 2 Mobil', w: 5.0, l: 3.0, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
+          { id: 'f1_r1', floor: 1, name: 'Ruang Keluarga', w: 4.5, l: 3.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Dapur Bar', w: 3.5, l: 3.0, x: 175, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+          { id: 'f1_r3', floor: 1, name: 'Taman Belakang', w: 3.5, l: 2.0, x: 175, y: 130, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32' },
+          { id: 'f1_r4', floor: 1, name: 'Carport 2', w: 5.0, l: 3.0, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Kamar Utama King Size', w: 4.5, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
-          { id: 'f2_r2', floor: 2, name: 'Kamar Tidur Anak', w: 3.5, l: 3.0, x: 175, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-          { id: 'f2_r3', floor: 2, name: 'Kamar Mandi Lt 2', w: 2.5, l: 2.0, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
+          { id: 'f2_r1', floor: 2, name: 'Kamar Utama', w: 4.5, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f2_r2', floor: 2, name: 'Kamar Anak', w: 3.5, l: 3.0, x: 175, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f2_r3', floor: 2, name: 'Kamar Mandi', w: 2.5, l: 2.0, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
         ]
       }
     },
     specs: [
-      { name: 'Kamar Utama King Size', dim: 'Lt 2 · 4.5m × 4.0m (18.0 m²)' },
-      { name: 'Kamar Tidur Anak', dim: 'Lt 2 · 3.5m × 3.0m (10.5 m²)' },
-      { name: 'Ruang Keluarga Zen', dim: 'Lt 1 · 4.5m × 3.5m (15.8 m²)' },
-      { name: 'Dapur & Meja Bar', dim: 'Lt 1 · 3.5m × 3.0m (10.5 m²)' }
+      { name: 'Kamar Utama', dim: 'Lt 2 · 4.5m × 4.0m (18.0 m²)' },
+      { name: 'Kamar Anak', dim: 'Lt 2 · 3.5m × 3.0m (10.5 m²)' },
+      { name: 'Ruang Keluarga', dim: 'Lt 1 · 4.5m × 3.5m (15.8 m²)' },
+      { name: 'Dapur Bar', dim: 'Lt 1 · 3.5m × 3.0m (10.5 m²)' }
     ]
   },
   95: {
@@ -11599,26 +12080,26 @@ const DENAHKU_LB_CONFIGS = {
     floors: {
       1: {
         rooms: [
-          { id: 'f1_r1', floor: 1, name: 'Grand Living Area', w: 5.0, l: 4.0, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
-          { id: 'f1_r2', floor: 1, name: 'Dapur Island & Dining', w: 4.0, l: 3.0, x: 180, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
-          { id: 'f1_r3', floor: 1, name: 'Kamar Tidur Tamu Lt 1', w: 3.5, l: 3.0, x: 180, y: 130, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-          { id: 'f1_r4', floor: 1, name: 'Carport 2 Mobil Kanopi', w: 5.0, l: 3.5, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
+          { id: 'f1_r1', floor: 1, name: 'Grand Living', w: 5.0, l: 4.0, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Dapur Island', w: 4.0, l: 3.0, x: 180, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+          { id: 'f1_r3', floor: 1, name: 'Kamar Tamu', w: 3.5, l: 3.0, x: 180, y: 130, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f1_r4', floor: 1, name: 'Carport Kanopi', w: 5.0, l: 3.5, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Master Suite + Walk-in Closet', w: 5.0, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
-          { id: 'f2_r2', floor: 2, name: 'Kamar Anak 1', w: 3.5, l: 3.0, x: 180, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-          { id: 'f2_r3', floor: 2, name: 'Kamar Anak 2 / Studio', w: 3.0, l: 3.0, x: 180, y: 130, image: 'home-office.svg', type: 'office', color: '#4a4063' },
-          { id: 'f2_r4', floor: 2, name: 'Kamar Mandi Mewah Bathtub', w: 2.5, l: 2.5, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
+          { id: 'f2_r1', floor: 2, name: 'Master Suite', w: 5.0, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f2_r2', floor: 2, name: 'Kamar Anak', w: 3.5, l: 3.0, x: 180, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f2_r3', floor: 2, name: 'Kamar Studio', w: 3.0, l: 3.0, x: 180, y: 130, image: 'home-office.svg', type: 'office', color: '#4a4063' },
+          { id: 'f2_r4', floor: 2, name: 'Kamar Mandi', w: 2.5, l: 2.5, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
         ]
       }
     },
     specs: [
-      { name: 'Master Suite + Walk-in', dim: 'Lt 2 · 5.0m × 4.0m (20.0 m²)' },
-      { name: '2 Kamar Anak / Studio', dim: 'Lt 2 · 3.5m × 3.0m (10.5 m²)' },
-      { name: 'Grand Living Area', dim: 'Lt 1 · 5.0m × 4.0m (20.0 m²)' },
-      { name: 'Dapur Island & Dining', dim: 'Lt 1 · 4.0m × 3.0m (12.0 m²)' }
+      { name: 'Master Suite', dim: 'Lt 2 · 5.0m × 4.0m (20.0 m²)' },
+      { name: 'Kamar Anak', dim: 'Lt 2 · 3.5m × 3.0m (10.5 m²)' },
+      { name: 'Grand Living', dim: 'Lt 1 · 5.0m × 4.0m (20.0 m²)' },
+      { name: 'Dapur Island', dim: 'Lt 1 · 4.0m × 3.0m (12.0 m²)' }
     ]
   },
   110: {
@@ -11632,26 +12113,26 @@ const DENAHKU_LB_CONFIGS = {
     floors: {
       1: {
         rooms: [
-          { id: 'f1_r1', floor: 1, name: 'Mega Living Room & Foyer', w: 5.5, l: 4.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
-          { id: 'f1_r2', floor: 1, name: 'Gourmet Kitchen & Dining', w: 4.5, l: 3.5, x: 180, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
-          { id: 'f1_r3', floor: 1, name: 'Kamar Tamu VIP Lt 1', w: 4.0, l: 3.0, x: 180, y: 140, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
-          { id: 'f1_r4', floor: 1, name: '2 Garasi Dalam Tertutup', w: 5.5, l: 3.5, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
+          { id: 'f1_r1', floor: 1, name: 'Living Foyer', w: 5.5, l: 4.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Kitchen Dining', w: 4.5, l: 3.5, x: 180, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+          { id: 'f1_r3', floor: 1, name: 'Kamar VIP', w: 4.0, l: 3.0, x: 180, y: 140, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f1_r4', floor: 1, name: 'Garasi Dalam', w: 5.5, l: 3.5, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Presidential Master Suite', w: 5.5, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
-          { id: 'f2_r2', floor: 2, name: 'Kamar Anak 1 Ensuite', w: 4.0, l: 3.5, x: 180, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-          { id: 'f2_r3', floor: 2, name: 'Mezzanine Studio WFH', w: 3.5, l: 3.0, x: 180, y: 140, image: 'home-office.svg', type: 'office', color: '#4a4063' },
-          { id: 'f2_r4', floor: 2, name: 'Master Bathroom Spa', w: 3.0, l: 2.5, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
+          { id: 'f2_r1', floor: 2, name: 'Presidential Suite', w: 5.5, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f2_r2', floor: 2, name: 'Kamar Anak', w: 4.0, l: 3.5, x: 180, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
+          { id: 'f2_r3', floor: 2, name: 'Studio WFH', w: 3.5, l: 3.0, x: 180, y: 140, image: 'home-office.svg', type: 'office', color: '#4a4063' },
+          { id: 'f2_r4', floor: 2, name: 'Master Bath', w: 3.0, l: 2.5, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
         ]
       }
     },
     specs: [
-      { name: 'Presidential Master Suite', dim: 'Lt 2 · 5.5m × 4.0m (22.0 m²)' },
-      { name: 'Kamar Anak Ensuite & Mezzanine', dim: 'Lt 2 · 4.0m × 3.5m (14.0 m²)' },
-      { name: 'Mega Living Room & Foyer', dim: 'Lt 1 · 5.5m × 4.5m (24.7 m²)' },
-      { name: 'Gourmet Kitchen & Dining', dim: 'Lt 1 · 4.5m × 3.5m (15.8 m²)' }
+      { name: 'Presidential Suite', dim: 'Lt 2 · 5.5m × 4.0m (22.0 m²)' },
+      { name: 'Kamar Anak', dim: 'Lt 2 · 4.0m × 3.5m (14.0 m²)' },
+      { name: 'Living Foyer', dim: 'Lt 1 · 5.5m × 4.5m (24.7 m²)' },
+      { name: 'Kitchen Dining', dim: 'Lt 1 · 4.5m × 3.5m (15.8 m²)' }
     ]
   }
 };
@@ -11721,6 +12202,11 @@ function escapeStudioHtml(value) {
   }[ch]));
 }
 
+function shortenRoomName(rawName, maxWords = 2) {
+  const words = String(rawName ?? '').trim().split(/\s+/).filter(Boolean);
+  return words.slice(0, maxWords).join(' ');
+}
+
 function resolveStudioContainerId(el = null) {
   if (typeof el === 'string' && el.trim()) return el.trim();
   const wrapper = (el && typeof el.closest === 'function')
@@ -11735,22 +12221,22 @@ function switchPropertyCatalogCategory(catId, containerId) {
 }
 
 const ROOM_CATALOG_PALETTE = [
-  { type: 'master_bed', name: 'Kamar Tidur Utama', w: 3.5, l: 2.0, image: 'master-bedroom.svg', color: '#2d6a4f' },
-  { type: 'kid_bed', name: 'Kamar Tidur Anak', w: 2.5, l: 2.0, image: 'kid-bedroom.svg', color: '#2b5f75' },
-  { type: 'guest_bed', name: 'Kamar Tidur Tamu/Lansia', w: 2.5, l: 2.5, image: 'master-bedroom.svg', color: '#386641' },
-  { type: 'living', name: 'Ruang Keluarga & Tamu', w: 2.5, l: 2.0, image: 'living-room.svg', color: '#7a5a22' },
-  { type: 'foyer', name: 'Foyer / Ruang Tamu Depan', w: 2.0, l: 2.0, image: 'living-room.svg', color: '#8c6d3b' },
-  { type: 'kitchen', name: 'Dapur & Ruang Makan', w: 2.0, l: 2.0, image: 'kitchen-dining.svg', color: '#556b2f' },
-  { type: 'bathroom', name: 'Kamar Mandi / Toilet', w: 1.5, l: 1.3, image: 'master-bathroom.svg', color: '#206371' },
-  { type: 'ensuite_bath', name: 'KM Dalam (Master Ensuite)', w: 2.0, l: 1.5, image: 'master-bathroom.svg', color: '#1a535c' },
-  { type: 'carport', name: 'Carport 1 Mobil', w: 2.5, l: 4.5, image: 'carport.svg', color: '#3d4f45' },
-  { type: 'carport_2', name: 'Carport 2 Mobil', w: 5.0, l: 4.5, image: 'carport.svg', color: '#2b3a32' },
-  { type: 'garden', name: 'Taman Zen Belakang', w: 3.5, l: 1.0, image: 'zen-garden.svg', color: '#2e7d32' },
-  { type: 'front_garden', name: 'Taman Depan Asri', w: 2.5, l: 1.5, image: 'zen-garden.svg', color: '#386641' },
-  { type: 'balcony', name: 'Balkon Fasad Lantai 2', w: 2.6, l: 1.5, image: 'zen-garden.svg', color: '#2e7d32' },
-  { type: 'office', name: 'Ruang Kerja WFH / Studio', w: 2.0, l: 2.0, image: 'home-office.svg', color: '#4a4063' },
-  { type: 'stairs', name: 'Tangga & Void Akses', w: 1.5, l: 1.5, image: 'home-office.svg', color: '#5e503f' },
-  { type: 'laundry', name: 'Ruang Cuci & Jemur', w: 2.0, l: 1.5, image: 'zen-garden.svg', color: '#4361ee' }
+  { type: 'master_bed', name: 'Kamar Utama', w: 3.5, l: 2.0, image: 'master-bedroom.svg', color: '#2d6a4f' },
+  { type: 'kid_bed', name: 'Kamar Anak', w: 2.5, l: 2.0, image: 'kid-bedroom.svg', color: '#2b5f75' },
+  { type: 'guest_bed', name: 'Kamar Tamu', w: 2.5, l: 2.5, image: 'master-bedroom.svg', color: '#386641' },
+  { type: 'living', name: 'Ruang Keluarga', w: 2.5, l: 2.0, image: 'living-room.svg', color: '#7a5a22' },
+  { type: 'foyer', name: 'Foyer Depan', w: 2.0, l: 2.0, image: 'living-room.svg', color: '#8c6d3b' },
+  { type: 'kitchen', name: 'Dapur Makan', w: 2.0, l: 2.0, image: 'kitchen-dining.svg', color: '#556b2f' },
+  { type: 'bathroom', name: 'Kamar Mandi', w: 1.5, l: 1.3, image: 'master-bathroom.svg', color: '#206371' },
+  { type: 'ensuite_bath', name: 'KM Dalam', w: 2.0, l: 1.5, image: 'master-bathroom.svg', color: '#1a535c' },
+  { type: 'carport', name: 'Carport 1', w: 2.5, l: 4.5, image: 'carport.svg', color: '#3d4f45' },
+  { type: 'carport_2', name: 'Carport 2', w: 5.0, l: 4.5, image: 'carport.svg', color: '#2b3a32' },
+  { type: 'garden', name: 'Taman Belakang', w: 3.5, l: 1.0, image: 'zen-garden.svg', color: '#2e7d32' },
+  { type: 'front_garden', name: 'Taman Depan', w: 2.5, l: 1.5, image: 'zen-garden.svg', color: '#386641' },
+  { type: 'balcony', name: 'Balkon Fasad', w: 2.6, l: 1.5, image: 'zen-garden.svg', color: '#2e7d32' },
+  { type: 'office', name: 'Ruang Kerja', w: 2.0, l: 2.0, image: 'home-office.svg', color: '#4a4063' },
+  { type: 'stairs', name: 'Tangga Void', w: 1.5, l: 1.5, image: 'home-office.svg', color: '#5e503f' },
+  { type: 'laundry', name: 'Ruang Cuci', w: 2.0, l: 1.5, image: 'zen-garden.svg', color: '#4361ee' }
 ];
 
 const MM_TO_PX = 0.05;
@@ -12435,22 +12921,22 @@ function renderRoomCreatorFormHtml(containerId) {
       </div>
       <div class="crc-form-grid">
         <div class="crc-field">
-          <label for="${containerId}_newRoomName">Nama Ruangan</label>
-          <input type="text" id="${containerId}_newRoomName" placeholder="Contoh: R. Kerja, Musholla, Studio..." value="Ruang Kustom Baru" />
+          <label for="${containerId}_newRoomName">Nama Ruangan (maks. 2 kata)</label>
+          <input type="text" id="${containerId}_newRoomName" placeholder="Contoh: Ruang Kerja, Musholla, Studio..." value="Ruang Baru" />
         </div>
         <div class="crc-field">
           <label for="${containerId}_newRoomType">Tipe Ruangan</label>
           <select id="${containerId}_newRoomType">
-            <option value="living">Ruang Keluarga &amp; Tamu</option>
-            <option value="master_bed">Kamar Tidur Utama</option>
-            <option value="kid_bed">Kamar Tidur Anak / Tamu</option>
-            <option value="kitchen">Dapur &amp; Ruang Makan</option>
-            <option value="bathroom">Kamar Mandi &amp; Toilet</option>
-            <option value="office">Ruang Kerja WFH / Studio</option>
-            <option value="garden">Taman &amp; Courtyard Zen</option>
-            <option value="terrace">Teras &amp; Balkon Fasad</option>
-            <option value="carport">Carport &amp; Garasi</option>
-            <option value="storage">Gudang &amp; Ruang Cuci</option>
+            <option value="living">Ruang Keluarga</option>
+            <option value="master_bed">Kamar Utama</option>
+            <option value="kid_bed">Kamar Anak</option>
+            <option value="kitchen">Dapur Makan</option>
+            <option value="bathroom">Kamar Mandi</option>
+            <option value="office">Ruang Kerja</option>
+            <option value="garden">Taman Zen</option>
+            <option value="terrace">Teras Balkon</option>
+            <option value="carport">Carport</option>
+            <option value="storage">Gudang Cuci</option>
           </select>
         </div>
         <div class="crc-field crc-dim-field">
@@ -12691,9 +13177,13 @@ function initDenahkuRoomsForLb(lb) {
   currentCustomizerLb = cfg.lb;
 
   // Clone rooms for floor 1 and floor 2
+  const cloneFloorRooms = (rooms) => JSON.parse(JSON.stringify(rooms || [])).map((room) => ({
+    ...room,
+    name: shortenRoomName(room.name) || 'Ruangan'
+  }));
   customRoomsByFloor = {
-    1: JSON.parse(JSON.stringify(cfg.floors[1].rooms)),
-    2: JSON.parse(JSON.stringify(cfg.floors[2].rooms))
+    1: cloneFloorRooms(cfg.floors[1].rooms),
+    2: cloneFloorRooms(cfg.floors[2].rooms)
   };
 
   const canvasWpx = Math.round(cfg.lebar * 50);
@@ -12778,8 +13268,10 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
     125: [70, 95]
   };
 
-  const activeLotLt = options.unit?.lt || options.lt || currentDetailUnitObj?.lt || 63;
-  const pkgMeta = getUnitPackageMeta(options.unit || null);
+  const renderUnit = options.unit || (targetContainerId === 'detailCustomDenahSec' ? currentDetailUnitObj : null);
+  const isDetailSection = targetContainerId === 'detailCustomDenahSec';
+  const activeLotLt = renderUnit?.lt || options.lt || currentDetailUnitObj?.lt || 63;
+  const pkgMeta = getUnitPackageMeta(renderUnit || null);
   const pkgLabel = pkgMeta ? pkgMeta.tier.charAt(0).toUpperCase() + pkgMeta.tier.slice(1) : '';
   let allowedLbs = LT_LB_ALLOWED_MAP[activeLotLt] || [60, 70, 75, 80, 95, 110];
   if (pkgMeta) {
@@ -12830,20 +13322,20 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
 
   const lbSectionMarkup = pkgMeta
     ? `
-        <div class="denah-lb-grid ${pkgMeta.isEkonomis ? '' : 'is-locked'}">
+        <div class="denah-lb-grid ${pkgMeta.isEkonomis ? 'is-eco' : 'is-locked'}">
           ${allowedLbs.map(size => `
             <button type="button" class="denah-lb-btn ${size === currentCustomizerLb ? 'is-active' : ''} ${pkgMeta.isEkonomis ? '' : 'is-locked'}"
               ${pkgMeta.isEkonomis ? `onclick="switchDenahkuBuildingSize(${size}, '${targetContainerId}')"` : 'disabled'}
               title="${pkgMeta.isEkonomis ? `Pilih LB ${size} m²` : `Terkunci sesuai Paket ${pkgLabel}`}">
-              <small>LB ${size} m²</small>
-              <small>${pkgMeta.isEkonomis ? (size === 60 ? 'Ekonomis' : 'Gold') : 'Terkunci Paket'}</small>
+              <strong>LB ${size} m²</strong>
+              <small>${pkgMeta.isEkonomis ? (size === 60 ? 'Ekonomis' : 'Gold') : 'Terkunci'}</small>
             </button>
           `).join('')}
         </div>
         <p class="denah-lb-note ${pkgMeta.isEkonomis ? 'is-eco' : 'is-locked'}">
           ${pkgMeta.isEkonomis
-      ? `Selisih luas bangunan berasal dari garasi tanpa dak beton. Opsi ${ecoLbMin} m² lebih kecil, sedangkan opsi ${ecoLbMax} m² memakai dak beton garasi seperti paket reguler.`
-      : `Luas bangunan Paket ${pkgLabel} terkunci di ${pkgMeta.lockedLb} m² dan tidak dapat diubah. Kustomisasi ukuran bangunan hanya tersedia pada Paket Ekonomis.`}
+      ? `LB ${ecoLbMin} m² non-dak · LB ${ecoLbMax} m² dak beton.`
+      : `Terkunci di ${pkgMeta.lockedLb} m² (ubah LB hanya di Paket Ekonomis).`}
         </p>
       `
     : `
@@ -12851,13 +13343,11 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
           ${[60, 70, 75, 80, 95, 110].map(size => {
       const isAllowed = allowedLbs.includes(size);
       const isAct = (size === currentCustomizerLb);
-      const subName = size === 60 ? 'Compact' : (size === 70 ? 'Smart' : (size === 75 ? 'Gold' : (size === 80 ? 'Tokyo' : (size === 95 ? 'Platinum' : 'Diamond'))));
       if (!isAllowed) {
         return `
                 <button type="button" class="denah-lb-btn is-disabled" disabled
                   title="Ukuran LB ${size} m² tidak tersedia untuk luas tanah ${lotLt} m²">
                   <strong>LB ${size} m²</strong>
-                  <small>Tidak Tersedia</small>
                 </button>
               `;
       }
@@ -12865,7 +13355,6 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
               <button type="button" class="denah-lb-btn ${isAct ? 'is-active' : ''}"
                 onclick="switchDenahkuBuildingSize(${size}, '${targetContainerId}')">
                 <strong>LB ${size} m²</strong>
-                <small>${subName}</small>
               </button>
             `;
     }).join('')}
@@ -12878,16 +13367,18 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
       <div class="detail-sec-head">
         <span class="detail-sec-tag">DENAHKU.COM ARCHITECT STUDIO · 2 LANTAI</span>
         <h3 class="detail-sec-title">Kustomisasi Tata Ruang Denah Rumah</h3>
-        <p class="detail-sec-desc">Pilih ukuran luas bangunan (LB), tinjau denah arsitek 2 lantai resmi, atau kustomisasi tata letak ruangan Lantai 1 &amp; Lantai 2 menggunakan studio interaktif.</p>
+        <p class="detail-sec-desc">Pilih ukuran LB, lihat denah 2 lantai, atau atur tata ruang di studio interaktif.</p>
       </div>
 
       <!-- 1. Pilihan Ukuran Bangunan (LB) Selector Sesuai Paket -->
       <div class="denah-lb-section">
         <div class="denah-lb-header">
-          <span class="denah-lb-eyebrow">${pkgMeta ? (pkgMeta.isEkonomis ? 'PILIHAN UKURAN BANGUNAN PAKET EKONOMIS:' : `UKURAN BANGUNAN TERKUNCI PAKET ${pkgLabel.toUpperCase()}:`) : 'PILIHAN UKURAN BANGUNAN (LUAS BANGUNAN):'}</span>
+          <span class="denah-lb-eyebrow">${pkgMeta ? (pkgMeta.isEkonomis ? 'PILIH LB · EKONOMIS' : `LB · ${pkgLabel.toUpperCase()}`) : 'PILIH UKURAN LB'}</span>
           <span class="denah-lb-fit-hint">Kavling ${options.unit?.id || currentDetailUnitObj?.id || 'Pilihan'} · LT ${lotLt} m²</span>
         </div>
-        ${lbSectionMarkup}
+        <div class="denah-lb-body ${pkgMeta ? 'has-note' : ''}">
+          ${lbSectionMarkup}
+        </div>
       </div>
 
       <!-- 2. Mode Tabs: Default vs Studio Customizer -->
@@ -12936,12 +13427,12 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
           <span class="dft-label">PILIH TINGKAT LANTAI:</span>
           <div class="dft-btn-group">
             <button type="button" class="denah-floor-btn ${currentCustomizerFloor === 1 ? 'is-active' : ''}"
-              onclick="switchDenahkuFloor(1, '${targetContainerId}')">
+              data-floor="1" onclick="switchDenahkuFloor(1, '${targetContainerId}')">
               <span>Lantai 1 (Dasar)</span>
               <span class="dfb-badge">${(customRoomsByFloor[1] || []).length} Ruang</span>
             </button>
             <button type="button" class="denah-floor-btn ${currentCustomizerFloor === 2 ? 'is-active' : ''}"
-              onclick="switchDenahkuFloor(2, '${targetContainerId}')">
+              data-floor="2" onclick="switchDenahkuFloor(2, '${targetContainerId}')">
               <span>Lantai 2 (Atas)</span>
               <span class="dfb-badge">${(customRoomsByFloor[2] || []).length} Ruang</span>
             </button>
@@ -13084,6 +13575,8 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
             </strong>
           </div>
         </div>
+
+        <div class="custom-save-error" id="${targetContainerId}_saveError" role="alert" hidden></div>
 
         <button type="button" class="btn-primary-forest btn-save-custom-layout" onclick="saveCustomRoomLayout('${targetContainerId}')">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
@@ -13241,7 +13734,7 @@ function renderPlacedRoomsHtml() {
         <span class="cri-edge-dim dim-right">${room.l.toFixed(1)}</span>
 
         <div class="cri-header">
-          <span class="cri-title" title="${room.name}">${room.name}</span>
+          <span class="cri-title" title="${escapeStudioHtml(room.name)}">${escapeStudioHtml(room.name)}</span>
         </div>
         
         <!-- Placed Room Furniture / Properties Row -->
@@ -13283,21 +13776,6 @@ function renderRoomInspectorHtml(containerId = 'room4DenahkuStudioContainer') {
     <div class="rib-header">
       <span class="rib-title">PENGATURAN RUANGAN TERPILIH (LT. ${currentCustomizerFloor}):</span>
       <span style="font-size:10px; color:#2d6a4f; font-weight:700;">${(room.w * room.l).toFixed(1)} m²</span>
-    </div>
-
-    <!-- Rename Field -->
-    <div class="rib-rename-row">
-      <input type="text" class="rib-rename-input" aria-label="Nama ruangan" value="${room.name}"
-        oninput="updateRoomName('${room.id}', this.value)" placeholder="Nama Ruangan..." />
-    </div>
-
-    <!-- Quick Name Suggestions -->
-    <div class="rib-suggestions-row">
-      <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Studio Podcast & Musik')">+ Studio Podcast</span>
-      <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Kamar Anak Montessori')">+ Kamar Montessori</span>
-      <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Ruang Meditasi / Musholla')">+ Musholla Privat</span>
-      <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Walk-in Closet Mewah')">+ Walk-in Closet</span>
-      <span class="rib-sug-pill" onclick="setRoomQuickName('${room.id}', 'Ruang Kerja Mezzanine')">+ Mezzanine Kerja</span>
     </div>
 
     <!-- 4-Side Room Stepper Controls (Utara, Selatan, Barat, Timur) -->
@@ -13455,31 +13933,6 @@ function selectCustomRoom(roomId, event) {
     insp.innerHTML = renderRoomInspectorHtml(resolveStudioContainerId(insp));
   });
   refreshOpenStudioDrawer();
-}
-
-function updateRoomName(roomId, newName) {
-  const room = activeCustomRoomsList.find(r => r.id === roomId);
-  if (room) {
-    room.name = newName || 'Ruangan';
-    document.querySelectorAll(`.canvas-room-item[data-room-id="${roomId}"]`).forEach(itemEl => {
-      const titleEl = itemEl.querySelector('.cri-title');
-      if (titleEl) titleEl.textContent = room.name;
-    });
-  }
-}
-
-function setRoomQuickName(roomId, newName) {
-  const room = activeCustomRoomsList.find(r => r.id === roomId);
-  if (room) {
-    room.name = newName;
-    document.querySelectorAll('.rib-rename-input').forEach(input => {
-      if (input.value !== newName) input.value = newName;
-    });
-    document.querySelectorAll(`.canvas-room-item[data-room-id="${roomId}"]`).forEach(itemEl => {
-      const titleEl = itemEl.querySelector('.cri-title');
-      if (titleEl) titleEl.textContent = room.name;
-    });
-  }
 }
 
 function getRoomPixelDimensions(room) {
@@ -13648,6 +14101,49 @@ function restoreRoomSnapshot(snapshot) {
     room.w = snap.w;
     room.l = snap.l;
   });
+}
+
+function analyzeCanvasFill(rooms, canvasW, canvasH) {
+  const list = rooms || [];
+  const canvasArea = canvasW * canvasH;
+  if (!list.length) {
+    return { full: false, coverage: 0, roomArea: 0, gapArea: canvasArea, overlaps: 0, outOfBounds: 0 };
+  }
+  let area = 0;
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = 0;
+  let maxY = 0;
+  let overlaps = 0;
+  let outOfBounds = 0;
+  for (let i = 0; i < list.length; i += 1) {
+    const a = list[i];
+    const da = getRoomPixelDimensions(a);
+    if (a.x < -1 || a.y < -1 || a.x + da.w > canvasW + 1 || a.y + da.h > canvasH + 1) outOfBounds += 1;
+    minX = Math.min(minX, a.x);
+    minY = Math.min(minY, a.y);
+    maxX = Math.max(maxX, a.x + da.w);
+    maxY = Math.max(maxY, a.y + da.h);
+    area += da.w * da.h;
+    for (let j = i + 1; j < list.length; j += 1) {
+      const b = list[j];
+      const db = getRoomPixelDimensions(b);
+      if (Math.min(a.x + da.w, b.x + db.w) - Math.max(a.x, b.x) > 1 &&
+          Math.min(a.y + da.h, b.y + db.h) - Math.max(a.y, b.y) > 1) overlaps += 1;
+    }
+  }
+  const full = minX <= 1 && minY <= 1 &&
+    Math.abs(maxX - canvasW) <= 2 && Math.abs(maxY - canvasH) <= 2 &&
+    overlaps === 0 && outOfBounds === 0 &&
+    Math.abs(area - canvasArea) <= canvasArea * 0.005;
+  return {
+    full,
+    coverage: area / canvasArea,
+    roomArea: area,
+    gapArea: Math.max(0, canvasArea - area),
+    overlaps,
+    outOfBounds
+  };
 }
 
 // Area, bounds and overlaps together prove the rectangles still cover the canvas with no gap, even when internal seams realign.
@@ -13930,7 +14426,7 @@ function submitNewCustomRoom(containerId) {
   const widthInput = document.getElementById(`${containerId}_newRoomWidth`);
   const lengthInput = document.getElementById(`${containerId}_newRoomLength`);
 
-  const name = nameInput ? nameInput.value.trim() || 'Ruang Kustom Baru' : 'Ruang Kustom Baru';
+  const name = shortenRoomName(nameInput ? nameInput.value : '') || 'Ruang Baru';
   const type = typeInput ? typeInput.value : 'living';
   const w = widthInput ? parseFloat(widthInput.value) || 2.5 : 2.5;
   const l = lengthInput ? parseFloat(lengthInput.value) || 2.0 : 2.0;
@@ -14008,7 +14504,7 @@ function placeCustomRoomOnFloor(spec, containerId, dropPoint = null) {
   const newRoom = {
     id: newId,
     floor: currentCustomizerFloor,
-    name: spec.name,
+    name: shortenRoomName(spec.name) || 'Ruangan',
     w: finalW,
     l: finalL,
     image: spec.image || defaultImageForRoomType(spec.type),
@@ -14054,7 +14550,7 @@ function placeCustomRoomOnFloor(spec, containerId, dropPoint = null) {
   if (didRepack) {
     if (typeof clampPropertiesToRooms === 'function') clampPropertiesToRooms();
     renderDenahkuStudio(resolvedContainerId, { lb: currentCustomizerLb });
-    showAppToast(`Ruangan "${spec.name}" ditambahkan ke Lantai ${currentCustomizerFloor}.`, 2400);
+    showAppToast(`Ruangan "${newRoom.name}" ditambahkan ke Lantai ${currentCustomizerFloor}.`, 2400);
     return true;
   }
 
@@ -14067,7 +14563,7 @@ function placeCustomRoomOnFloor(spec, containerId, dropPoint = null) {
   });
   refreshOpenStudioDrawer();
   updateCustomTotalAreaUI();
-  showAppToast(`Ruangan "${spec.name}" berhasil ditambahkan ke Lantai ${currentCustomizerFloor}!`, 2200);
+  showAppToast(`Ruangan "${newRoom.name}" berhasil ditambahkan ke Lantai ${currentCustomizerFloor}!`, 2200);
   return true;
 }
 
@@ -14108,7 +14604,119 @@ function deleteCustomRoom(roomId, event) {
   updateCustomTotalAreaUI();
 }
 
+function findEmptyCustomRooms() {
+  const empties = [];
+  [1, 2].forEach((floor) => {
+    ((customRoomsByFloor && customRoomsByFloor[floor]) || []).forEach((room, idx) => {
+      const name = shortenRoomName(room.name);
+      const hasSize = Number(room.w) > 0 && Number(room.l) > 0;
+      if (!name || !hasSize) {
+        empties.push({ id: room.id, floor, position: idx + 1, name });
+      }
+    });
+  });
+  return empties;
+}
+
+function refreshEmptyRoomMarks(emptyRooms) {
+  const ids = new Set(emptyRooms.map((room) => room.id));
+  document.querySelectorAll('.canvas-room-item').forEach((el) => {
+    el.classList.toggle('is-invalid-room', ids.has(el.getAttribute('data-room-id')));
+  });
+}
+
+function showCustomLayoutSaveError(containerId, emptyRooms) {
+  refreshEmptyRoomMarks(emptyRooms);
+  const box = document.getElementById(`${containerId}_saveError`);
+  if (!box) return;
+  const details = emptyRooms.slice(0, 4).map((room) => (
+    `Lantai ${room.floor} #${room.position}${room.name ? ` (${room.name})` : ''}`
+  )).join(', ');
+  const rest = emptyRooms.length > 4 ? `, +${emptyRooms.length - 4} lainnya` : '';
+  box.textContent = `${emptyRooms.length} ruangan kosong: ${details}${rest}. Lengkapi nama dan ukuran atau hapus ruangan tersebut sebelum menyimpan.`;
+  box.hidden = false;
+}
+
+function clearCustomLayoutSaveError(containerId) {
+  const box = document.getElementById(`${containerId}_saveError`);
+  if (box) {
+    box.hidden = true;
+    box.textContent = '';
+  }
+  document.querySelectorAll('.canvas-room-item.is-invalid-room').forEach((el) => {
+    el.classList.remove('is-invalid-room');
+  });
+  document.querySelectorAll('.custom-land-canvas.has-canvas-gap').forEach((el) => {
+    el.classList.remove('has-canvas-gap');
+  });
+  document.querySelectorAll('.denah-floor-btn.has-gap').forEach((el) => {
+    el.classList.remove('has-gap');
+  });
+}
+
+function findCanvasGaps() {
+  const gaps = [];
+  const cfg = DENAHKU_LB_CONFIGS[currentCustomizerLb] || DENAHKU_LB_CONFIGS[75];
+  const fallbackBounds = { w: Math.round(cfg.lebar * 50), h: Math.round(cfg.panjang * 50) };
+  [1, 2].forEach((floor) => {
+    const rooms = (customRoomsByFloor && customRoomsByFloor[floor]) || [];
+    const bounds = canvasPxByFloor[floor] || fallbackBounds;
+    const stats = analyzeCanvasFill(rooms, bounds.w, bounds.h);
+    if (stats.full) return;
+    gaps.push({
+      floor,
+      roomCount: rooms.length,
+      coverage: stats.coverage,
+      gapM2: stats.gapArea / (50 * 50),
+      overlaps: stats.overlaps,
+      outOfBounds: stats.outOfBounds
+    });
+  });
+  return gaps;
+}
+
+function refreshCanvasGapMarks(gaps, containerId) {
+  const floorSet = new Set(gaps.map((gap) => String(gap.floor)));
+  const root = containerId ? document.getElementById(containerId) : null;
+  const scope = root || document;
+  scope.querySelectorAll('.custom-land-canvas').forEach((el) => {
+    el.classList.toggle('has-canvas-gap', floorSet.has(String(currentCustomizerFloor)));
+  });
+  scope.querySelectorAll('.denah-floor-btn').forEach((el) => {
+    el.classList.toggle('has-gap', floorSet.has(el.getAttribute('data-floor')));
+  });
+}
+
+function showCanvasGapSaveError(containerId, gaps) {
+  refreshCanvasGapMarks(gaps, containerId);
+  const box = document.getElementById(`${containerId}_saveError`);
+  if (!box) return;
+  const details = gaps.map((gap) => {
+    if (!gap.roomCount) return `Lantai ${gap.floor} kosong`;
+    const parts = [`terisi ${Math.round(gap.coverage * 100)}%`, `${gap.gapM2.toFixed(1)} m² kosong`];
+    if (gap.overlaps) parts.push(`${gap.overlaps} ruangan bertumpuk`);
+    if (gap.outOfBounds) parts.push(`${gap.outOfBounds} keluar kanvas`);
+    return `Lantai ${gap.floor} (${parts.join(', ')})`;
+  }).join('; ');
+  box.textContent = `Kanvas belum penuh: ${details}. Isi seluruh kanvas dengan ruangan tanpa celah sebelum menyimpan.`;
+  box.hidden = false;
+}
+
 function saveCustomRoomLayout(containerId) {
+  const emptyRooms = findEmptyCustomRooms();
+  if (emptyRooms.length) {
+    showCustomLayoutSaveError(containerId, emptyRooms);
+    showAppToast(`Simpan dibatalkan: ${emptyRooms.length} ruangan kosong perlu dilengkapi atau dihapus.`, 3600);
+    return;
+  }
+  const canvasGaps = findCanvasGaps();
+  if (canvasGaps.length) {
+    showCanvasGapSaveError(containerId, canvasGaps);
+    showAppToast(`Simpan dibatalkan: ${canvasGaps.length} kanvas belum penuh. Isi seluruh kanvas dengan ruangan tanpa celah.`, 3800);
+    return;
+  }
+  clearCustomLayoutSaveError(containerId);
+
   hasSavedRoomCustomization = true;
   saveCurrentConfigToStorage();
 
@@ -14595,7 +15203,7 @@ function initCanvasDragHandlers(targetContainerId) {
         const rot = p ? (p.rotation || 0) : 0;
 
         if (!checkPropertiesCollision(activePropId, startPropLeft, startPropTop, newW, newH, rot) &&
-            findRoomFullyContainingRect(startPropLeft, startPropTop, newW, newH, rot)) {
+          findRoomFullyContainingRect(startPropLeft, startPropTop, newW, newH, rot)) {
           activePropEl.classList.remove('is-collision');
           activePropEl.style.width = `${newW}px`;
           activePropEl.style.height = `${newH}px`;
@@ -15164,6 +15772,42 @@ const PRICELIST_30_UNITS = [
   { id: 'B.07', altId: 'B.7', cluster: 'tokyo', lt: 125, lb: 95, ck: 1090000000, ct12: 1145000000, ct24: 1254000000, kpr: 1145000000, tier: 'platinum', ecoLb: [70, 95] }
 ];
 
+const ECONOMY_DOWNGRADE_PRICES = [
+  // Desember 2026 - Opsi downgrade (Paket Ekonomis), sumber: PriceList permintaan Miss Fika
+  { id: 'A.02', cluster: 'nagoya', lb: 70, ck: 895000000, ct12: 940000000, ct24: 1030000000, kpr: 940000000 },
+  { id: 'A.03', cluster: 'nagoya', lb: 70, ck: 880000000, ct12: 924000000, ct24: 1012000000, kpr: 924000000 },
+  { id: 'A.04', cluster: 'nagoya', lb: 70, ck: 860000000, ct12: 903000000, ct24: 989000000, kpr: 903000000 },
+  { id: 'A.05', cluster: 'nagoya', lb: 70, ck: 860000000, ct12: 903000000, ct24: 989000000, kpr: 903000000 },
+  { id: 'A.06', cluster: 'nagoya', lb: 70, ck: 860000000, ct12: 903000000, ct24: 989000000, kpr: 903000000 },
+  { id: 'A.07', cluster: 'nagoya', lb: 70, ck: 860000000, ct12: 903000000, ct24: 989000000, kpr: 903000000 },
+  { id: 'A.08', cluster: 'nagoya', lb: 70, ck: 890000000, ct12: 935000000, ct24: 1024000000, kpr: 935000000 },
+  { id: 'A.09', cluster: 'nagoya', lb: 70, ck: 905000000, ct12: 951000000, ct24: 1041000000, kpr: 951000000 },
+  { id: 'B.02', cluster: 'nagoya', lb: 60, ck: 645000000, ct12: 678000000, ct24: 742000000, kpr: 678000000 },
+  { id: 'B.03', cluster: 'nagoya', lb: 60, ck: 645000000, ct12: 678000000, ct24: 742000000, kpr: 678000000 },
+  { id: 'B.04', cluster: 'nagoya', lb: 60, ck: 645000000, ct12: 678000000, ct24: 742000000, kpr: 678000000 },
+  { id: 'B.05', cluster: 'nagoya', lb: 80, ck: 990000000, ct12: 1040000000, ct24: 1139000000, kpr: 1040000000 },
+  { id: 'B.06', cluster: 'nagoya', lb: 80, ck: 1005000000, ct12: 1056000000, ct24: 1156000000, kpr: 1056000000 },
+  { id: 'B.07', cluster: 'nagoya', lb: 80, ck: 1055000000, ct12: 1108000000, ct24: 1214000000, kpr: 1108000000 },
+
+  { id: 'A.01', cluster: 'osaka', lb: 70, ck: 935000000, ct12: 982000000, ct24: 1076000000, kpr: 982000000 },
+  { id: 'A.02', cluster: 'osaka', lb: 70, ck: 900000000, ct12: 945000000, ct24: 1035000000, kpr: 945000000 },
+  { id: 'A.03', cluster: 'osaka', lb: 70, ck: 900000000, ct12: 945000000, ct24: 1035000000, kpr: 945000000 },
+  { id: 'A.04', cluster: 'osaka', lb: 70, ck: 900000000, ct12: 945000000, ct24: 1035000000, kpr: 945000000 },
+  { id: 'A.05', cluster: 'osaka', lb: 70, ck: 935000000, ct12: 982000000, ct24: 1076000000, kpr: 982000000 },
+  { id: 'A.06', cluster: 'osaka', lb: 70, ck: 1005000000, ct12: 1056000000, ct24: 1156000000, kpr: 1056000000 },
+  { id: 'A.07', cluster: 'osaka', lb: 70, ck: 970000000, ct12: 1019000000, ct24: 1116000000, kpr: 1019000000 },
+  { id: 'A.08', cluster: 'osaka', lb: 80, ck: 1080000000, ct12: 1134000000, ct24: 1242000000, kpr: 1134000000 },
+  { id: 'A.09', cluster: 'osaka', lb: 80, ck: 1115000000, ct12: 1171000000, ct24: 1283000000, kpr: 1171000000 },
+
+  { id: 'B.01', cluster: 'tokyo', lb: 70, ck: 935000000, ct12: 982000000, ct24: 1076000000, kpr: 982000000 },
+  { id: 'B.02', cluster: 'tokyo', lb: 70, ck: 910000000, ct12: 956000000, ct24: 1047000000, kpr: 956000000 },
+  { id: 'B.03', cluster: 'tokyo', lb: 60, ck: 835000000, ct12: 877000000, ct24: 961000000, kpr: 877000000 },
+  { id: 'B.04', cluster: 'tokyo', lb: 70, ck: 935000000, ct12: 982000000, ct24: 1076000000, kpr: 982000000 },
+  { id: 'B.05', cluster: 'tokyo', lb: 70, ck: 910000000, ct12: 956000000, ct24: 1047000000, kpr: 956000000 },
+  { id: 'B.06', cluster: 'tokyo', lb: 70, ck: 910000000, ct12: 956000000, ct24: 1047000000, kpr: 956000000 },
+  { id: 'B.07', cluster: 'tokyo', lb: 70, ck: 1070000000, ct12: 1124000000, ct24: 1231000000, kpr: 1124000000 }
+];
+
 const PACKAGE_TIER_CONFIG = {
   gold: {
     tier: 'gold',
@@ -15202,7 +15846,7 @@ const PACKAGE_TIER_CONFIG = {
     tier: 'ekonomis',
     name: 'Paket Ekonomis',
     isEco: true,
-    priceSummary: 'Mulai Rp 650 Juta',
+    priceSummary: 'Mulai Rp 645 Juta',
     desc: 'Fleksibel: Opsi LB Hemat vs Maksimal per Ukuran Lahan',
     filterTitle: 'Semua Lahan (Pilihan Luas Bangunan Fleksibel)',
     ecoMatrix: {
@@ -15241,6 +15885,31 @@ function getUnitPricelistData(cluster, lotId) {
   return PRICELIST_30_UNITS.find(u =>
     u.cluster === clusterLower && (normalizeLotId(u.id) === normId || normalizeLotId(u.altId) === normId)
   ) || null;
+}
+
+function getUnitDowngradeData(cluster, lotId) {
+  const normId = normalizeLotId(lotId);
+  const clusterLower = (cluster || 'nagoya').toLowerCase();
+  return ECONOMY_DOWNGRADE_PRICES.find(u => u.cluster === clusterLower && normalizeLotId(u.id) === normId) || null;
+}
+
+function getUnitActivePricing(cluster, lotId) {
+  const pl = getUnitPricelistData(cluster, lotId);
+  if (!pl) return null;
+  const cfg = currentSelectedPackageTier ? PACKAGE_TIER_CONFIG[currentSelectedPackageTier] : null;
+  if (!cfg || !cfg.isEco) {
+    return { lb: pl.lb, ck: pl.ck, ct12: pl.ct12, ct24: pl.ct24, kpr: pl.kpr, options: [], isDowngrade: false };
+  }
+
+  const down = getUnitDowngradeData(cluster, lotId);
+  const options = (pl.ecoLb && pl.ecoLb.length ? pl.ecoLb : (down ? [down.lb, pl.lb] : [])).slice();
+  const lotKey = `${(cluster || 'nagoya').toLowerCase()}_${normalizeLotId(lotId)}`;
+  const selectedLb = ecoSelectedLb[lotKey] || options[0] || pl.lb;
+
+  if (down && options.length > 1 && selectedLb === options[0]) {
+    return { lb: options[0], ck: down.ck, ct12: down.ct12, ct24: down.ct24, kpr: down.kpr, options, isDowngrade: true };
+  }
+  return { lb: selectedLb, ck: pl.ck, ct12: pl.ct12, ct24: pl.ct24, kpr: pl.kpr, options, isDowngrade: false };
 }
 
 function isLotMatchingPackage(cluster, lotId, packageTier) {
@@ -15342,17 +16011,17 @@ const PACKAGE_TIER_LOTS = {
   },
   ekonomis: {
     nagoya: [
-      { code: 'B.02 - B.04', lt: 'LT 63 m²', dim: '6.0m × 10.5m', lb: 'LB 60 & 75 m²', price: 'Rp 650 Juta', note: '3 Kavling Nagoya' },
-      { code: 'A.05 - A.06', lt: 'LT 88 m²', dim: '6.0m × 14.6m', lb: 'LB 70 & 95 m²', price: 'Mulai Rp 800 Juta', note: '2 Kavling Hemat' },
-      { code: 'B.05', lt: 'LT 99 m²', dim: '6.0m × 16.5m', lb: 'LB 80 & 110 m²', price: 'Mulai Rp 925 Juta', note: '1 Kavling Luas' }
+      { code: 'B.02 - B.04', lt: 'LT 63 m²', dim: '6.0m × 10.5m', lb: 'LB 60 & 75 m²', price: 'Rp 645 Juta', note: '3 Kavling Nagoya' },
+      { code: 'A.05 - A.06', lt: 'LT 88 m²', dim: '6.0m × 14.6m', lb: 'LB 70 & 95 m²', price: 'Rp 860 Juta', note: '2 Kavling Hemat' },
+      { code: 'B.05', lt: 'LT 99 m²', dim: '6.0m × 16.5m', lb: 'LB 80 & 110 m²', price: 'Rp 990 Juta', note: '1 Kavling Luas' }
     ],
     tokyo: [
-      { code: 'B.3', lt: 'LT 93 m²', dim: '7.5m × 12.4m', lb: 'LB 60 & 75 m²', price: 'Rp 775 Juta', note: 'Lahan Unik Segitiga' },
-      { code: 'B.6', lt: 'LT 90 m²', dim: '7.5m × 12.0m', lb: 'LB 70 & 80 m²', price: 'Rp 850 Juta', note: 'Opsi Compact Tokyo' }
+      { code: 'B.3', lt: 'LT 93 m²', dim: '7.5m × 12.4m', lb: 'LB 60 & 75 m²', price: 'Rp 835 Juta', note: 'Lahan Unik Segitiga' },
+      { code: 'B.6', lt: 'LT 90 m²', dim: '7.5m × 12.0m', lb: 'LB 70 & 95 m²', price: 'Rp 910 Juta', note: 'Opsi Compact Tokyo' }
     ],
     osaka: [
-      { code: 'A.03', lt: 'LT 90 m²', dim: '7.5m × 12.0m', lb: 'LB 70 & 95 m²', price: 'Rp 840 Juta', note: 'Opsi Hemat Osaka' },
-      { code: 'A.07', lt: 'LT 100 m²', dim: '8.0m × 12.5m', lb: 'LB 70 & 95 m²', price: 'Rp 905 Juta', note: 'Lahan 100m² Hemat' }
+      { code: 'A.03', lt: 'LT 90 m²', dim: '7.5m × 12.0m', lb: 'LB 70 & 95 m²', price: 'Rp 900 Juta', note: 'Opsi Hemat Osaka' },
+      { code: 'A.07', lt: 'LT 100 m²', dim: '8.0m × 12.5m', lb: 'LB 70 & 95 m²', price: 'Rp 970 Juta', note: 'Lahan 100m² Hemat' }
     ]
   }
 };
@@ -16007,7 +16676,11 @@ const unitShowcaseRelocator = (() => {
       section.parentNode.insertBefore(homeMarker, section);
     }
     const target = resolveTarget();
+    document.querySelectorAll('.has-unit-showcase').forEach((el) => {
+      if (el !== target) el.classList.remove('has-unit-showcase');
+    });
     if (target) {
+      target.classList.add('has-unit-showcase');
       if (target.lastElementChild !== section) target.appendChild(section);
     } else if (homeMarker.parentNode && homeMarker.nextSibling !== section) {
       homeMarker.parentNode.insertBefore(section, homeMarker.nextSibling);

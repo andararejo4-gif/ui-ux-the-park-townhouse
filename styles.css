@@ -23890,7 +23890,7 @@ body,
   margin: 0 0 12px !important;
 }
 
-.persona-unit-specs-row {
+... [truncated for diff preview] .persona-unit-specs-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 12px;
@@ -25747,13 +25747,13 @@ body,
   margin-top: 6px;
 }
 
-/* Building Size (LB) Selector Bar - Japandi High Contrast Card */
+/* Building Size (LB) Selector Bar - Compact Horizontal Japandi Card */
 .denah-lb-section {
   background: #ffffff !important;
   border: 1.5px solid rgba(17, 51, 42, 0.12) !important;
-  border-radius: 14px !important;
-  padding: 14px 16px !important;
-  box-shadow: 0 4px 16px rgba(17, 51, 42, 0.06) !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 3px 12px rgba(17, 51, 42, 0.05) !important;
 }
 
 .denah-lb-header {
@@ -25761,54 +25761,59 @@ body,
   align-items: center !important;
   justify-content: space-between !important;
   gap: 8px !important;
-  margin-bottom: 10px !important;
+  margin-bottom: 8px !important;
   flex-wrap: wrap !important;
 }
 
 .denah-lb-eyebrow {
-  font-size: 10px !important;
+  font-size: 9.5px !important;
   font-weight: 800 !important;
-  letter-spacing: 0.08em !important;
+  letter-spacing: 0.07em !important;
   color: #11332a !important;
   text-transform: uppercase !important;
 }
 
 .denah-lb-fit-hint {
-  font-size: 11px !important;
+  font-size: 10px !important;
   color: #11332a !important;
   font-weight: 700 !important;
   background: #eef5f1 !important;
-  border: 1px solid rgba(17, 51, 42, 0.2) !important;
-  padding: 2px 8px !important;
+  border: 1px solid rgba(17, 51, 42, 0.18) !important;
+  padding: 2px 7px !important;
   border-radius: 6px !important;
 }
 
-.denah-lb-grid {
-  display: grid !important;
-  grid-template-columns: repeat(3, 1fr) !important;
-  gap: 8px !important;
+.denah-lb-body {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px 12px !important;
+  flex-wrap: wrap !important;
 }
 
-@media (min-width: 600px) {
-  .denah-lb-grid {
-    grid-template-columns: repeat(6, 1fr) !important;
-  }
+.denah-lb-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
 }
 
 .denah-lb-btn {
   background: #faf8f2 !important;
   border: 1.5px solid rgba(17, 51, 42, 0.14) !important;
-  border-radius: 10px !important;
-  padding: 8px 6px !important;
+  border-radius: 9px !important;
+  padding: 6px 10px !important;
   color: #11332a !important;
   cursor: pointer !important;
-  display: flex !important;
-  flex-direction: column !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
   align-items: center !important;
-  gap: 2px !important;
+  gap: 5px !important;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  min-height: 48px !important;
+  min-height: 36px !important;
   justify-content: center !important;
+  white-space: nowrap !important;
 }
 
 .denah-lb-btn:hover:not(:disabled) {
@@ -25821,11 +25826,11 @@ body,
   background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
   border-color: #dfb96d !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(17, 51, 42, 0.25) !important;
+  box-shadow: 0 3px 10px rgba(17, 51, 42, 0.22) !important;
 }
 
 .denah-lb-btn strong {
-  font-size: 12.5px !important;
+  font-size: 11.5px !important;
   color: #11332a !important;
   font-weight: 700 !important;
 }
@@ -25835,7 +25840,7 @@ body,
 }
 
 .denah-lb-btn small {
-  font-size: 9.5px !important;
+  font-size: 9px !important;
   color: #857b6f !important;
   font-weight: 600 !important;
 }
@@ -25845,8 +25850,9 @@ body,
   font-weight: 700 !important;
 }
 
-.denah-lb-grid.is-locked {
-  grid-template-columns: minmax(0, 260px) !important;
+.denah-lb-grid.is-locked,
+.denah-lb-grid.is-eco {
+  flex: 0 0 auto !important;
 }
 
 .denah-lb-btn.is-locked {
@@ -25870,11 +25876,12 @@ body,
 }
 
 .denah-lb-note {
-  margin: 10px 0 0 !important;
-  padding: 8px 10px !important;
+  margin: 0 !important;
+  flex: 1 1 180px !important;
+  padding: 6px 9px !important;
   border-radius: 8px !important;
-  font-size: 10.5px !important;
-  line-height: 1.55 !important;
+  font-size: 10px !important;
+  line-height: 1.35 !important;
   background: #f5f1e6 !important;
   border: 1px solid rgba(138, 106, 31, 0.22) !important;
   color: #6b5416 !important;

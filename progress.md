@@ -5980,3 +5980,191 @@
 - **Verification**:
   - `node -c app.js`: exit code `0`.
   - Chrome DevTools on `nagoya B.07`: verified `catalogHasMm: true`, live `coordsText` (`Mouse: 2800 mm, 2240 mm`) & `zoomText` (`Zoom: 71%`), HTML5 DnD drop + red collision rejection (`previewCollisionRed: true`, `rejectedCollisionDrop: true`), real-time `widthMm`/`depthMm`/`rotation` (`70px x 40px`, `rotate(45deg)`), and Undo/Redo across edit, rotate, and delete.
+
+### [2026-12-04] Progress #174: Two-Word Room Names, Property Panel Rename Removal, Empty-Room Save Validation (`app.js`, `styles.css`, `index.html`)
+
+- **Context & Objective**: User asked for (1) all room names in the room customizer shortened to max 2 words, (2) room-name field removed from the properties panel, and (3) error handling so saving a customized layout is blocked while any room is empty (blank name or non-positive dimensions).
+- **Key Changes Implemented**:
+  - `app.js` (`shortenRoomName`): new helper trims and slices names to 2 words; applied when cloning `DENAHKU_LB_CONFIGS` rooms, creating a new room, and placing a catalog room.
+  - `app.js` (`DENAHKU_LB_CONFIGS`, `ROOM_CATALOG_PALETTE`, room-type labels, saved-config fallbacks): every room/spec name rewritten to max 2 words (e.g., `Kamar Utama`, `Dapur Makan`, `Carport 2`, `Master Bath`).
+  - `app.js` (`renderRoomInspectorHtml`): removed `.rib-rename-row` / `.rib-rename-input` and all quick-name suggestion pills; deleted `updateRoomName` and `setRoomQuickName`.
+  - `app.js` (`findEmptyCustomRooms`, `showCustomLayoutSaveError`, `clearCustomLayoutSaveError`, `refreshEmptyRoomMarks`): detects rooms with empty name or `w`/`l` <= 0 per floor, marks them `.is-invalid-room`, and fills the `#<cid>_saveError` alert with the floor/index list.
+  - `app.js` (`saveCustomRoomLayout`, `saveRoomCustomization`): both save paths now block on empty rooms with an error box plus toast; valid saves clear the error and marks.
+  - `app.js` (`renderPlacedRoomsHtml`): room names now escaped with `escapeStudioHtml` before rendering (XSS fix for user-typed names).
+  - `styles.css`: removed dead rename/suggestion styles; added `.custom-save-error` and `.canvas-room-item.is-invalid-room` (outline, so selected `box-shadow !important` cannot hide it).
+  - `index.html`: saved-config example list updated to the shortened names.
+- **Verification**:
+  - `node --check app.js`: exit code `0`; CSS brace balance `0`.
+  - Headless Chrome + CDP on `index.html`: `titlesOverTwoWords: []`, `renameInputs: 0`, `suggestionPills: 0`, blank name shortens to `""`.
+  - Save validation: injected empty room detected as `L1#11`, error text shown, `blockedSave: true` on both save paths; valid save writes `theParkDenahkuCustomLayout`, shows success banner, clears marks.
+  - Mobile emulation 360/375/390/414 px: error box visible, no horizontal overflow, `errTextLength: 102`.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-04] Progress #175: Split Login Screen with Rotating Property Art (`index.html`, `styles.css`, `app.js`)
+
+- **Context & Objective**: User asked to restyle the buyer login page to match a provided design: split card with the form on the left and a large image on the right, compact mobile layout with the image on top, plus automatic image change every 5 seconds using `assets/drive/kawasan-boulevard.jpg`, `assets/drive/gate-senja.jpg`, and `assets/drive/view-gold.jpg`.
+- **Key Changes Implemented**:
+  - `index.html`: rebuilt `#authView` into `.auth-login-shell` (left `.auth-login-panel`, right `.auth-login-art` with 3 images); removed the dark topbar and Masuk/Daftar tab pills; kept all existing form/account/pending IDs; added forgot-password link, social buttons, and legal footer.
+  - `styles.css`: added `.auth-login-*` layout, form restyle, social buttons, footer, and 900px breakpoint (image top with rounded panel overlap); implemented 15s crossfade cycle (`authArtCycle`) so each image shows about 5s, with `prefers-reduced-motion` fallback; removed dead `.auth-tabs`/`.auth-tab` styles.
+  - `app.js` (`setAuthMode`): removed tab handling, toggles login-only extras and demo note, updated login heading/subcopy; added `handleForgotPassword` and `handleSocialLogin` toast feedback; `openAuthPage` now resets scroll on `.auth-login-body`.
+- **Verification**:
+  - `node --check app.js`: exit `0`; CSS brace balance `0`.
+  - Headless Chrome + CDP at 1440x900: split panel rendered (`panel 666px`, `art 692px`), all 3 images loaded, no console-visible layout overflow.
+  - Rotation: opacity sequence at t0/t5/t10 = `[1,0,0]` -> `[0,1,0]` -> `[0,0,1]` (boulevard -> gate-senja -> view-gold).
+  - Responsive 360/375/390/414/768/900/1024/1440 px: `docOverflowX: 0`; register form fits at all widths; at 360x740 register page scrolls (`scrollHeight 992 / clientHeight 740`) with legal footer reachable.
+  - Interactions: forgot-password empty and filled toasts, Google toast, empty login submit shows inline error and fits, account mode hides extras and shows profile.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-04] Progress #176: Full-Canvas Save Validation (No Blank Canvas Area) (`app.js`, `styles.css`)
+
+- **Context & Objective**: User asked for error handling so a customized room layout cannot be saved while any floor canvas still has blank area; every canvas must be fully filled with rooms.
+- **Key Changes Implemented**:
+  - `app.js` (`layoutRoomsInFootprint`): canvas height now hugs the laid-out rooms (`Math.max(1, cursorY)`) instead of a forced 300px minimum, so default floor-2 layouts are truly full.
+  - `app.js` (`analyzeCanvasFill`): new validator counts room area vs canvas area, checks all four canvas edges are touched, and rejects overlaps/out-of-bounds with a 0.5% tolerance.
+  - `app.js` (`findCanvasGaps`, `refreshCanvasGapMarks`, `showCanvasGapSaveError`): per-floor gap report (coverage %, empty m², overlaps, out-of-bounds), marks the active canvas red and flags gap floors.
+  - `app.js` (`saveCustomRoomLayout`, `saveRoomCustomization`): both save paths block with an error box + toast when a canvas is not full; `clearCustomLayoutSaveError` clears gap marks.
+  - `app.js` (floor tabs): added `data-floor` attributes used for per-floor gap marking.
+  - `styles.css`: added `.custom-land-canvas.has-canvas-gap` and `.denah-floor-btn.has-gap` states.
+- **Verification**:
+  - `node --check app.js`: exit `0`.
+  - Headless Chrome + CDP: defaults for LB 60/70/75/80/95/110 are `full: true`, `coverage: 100`, `gapM2: 0`, `overlaps: 0`, `outOfBounds: 0` on both floors.
+  - Deleting one floor-1 room: `findCanvasGaps` reports Lantai 1 at 74.6% (15.75 m² empty), both save paths return blocked, error box shows `Kanvas belum penuh: Lantai 1 ...`.
+  - Valid layout: save succeeds, error hidden, canvas/floor marks cleared.
+  - Rendered studio UI: canvas border `rgb(179, 38, 30)`, floor-1 tab marked, floor-2 tab unmarked; widths 360/375/390/414 px have no horizontal overflow.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-04] Progress #177: Encrypted Remembered Login (Auto-Fill Email) (`app.js`)
+
+- **Context & Objective**: User asked the login feature to remember users who have logged in so the form fields fill automatically next time, with the stored data encrypted.
+- **Key Changes Implemented**:
+  - `app.js`: added `AUTH_REMEMBER_KEY` (`theParkAuthRemember`) and `AUTH_REMEMBER_SECRET_KEY` (`theParkAuthRememberSecret`).
+  - `app.js` (`hexToBytes`, `textToBytes`, `bytesToText`, `bytesToBase64`, `base64ToBytes`, `getRememberSecretHex`, `xorRememberBytes`): storage/crypto helpers; a random 256-bit local secret is created once per browser.
+  - `app.js` (`encryptRememberedProfile`, `decryptRememberedProfile`): AES-GCM with a random 12-byte IV and base64 payload; XOR fallback for `file://` where `crypto.subtle` is unavailable. Secret and ciphertext are stored separately.
+  - `app.js` (`rememberAuthProfile`): saves name/email/phone/loginAt after successful login or registration; the password is never stored.
+  - `app.js` (`fillRememberedLoginEmail`): decrypts the stored profile and fills the email field only when empty; called from `setAuthMode` when the login form opens (including after logout and full page reload).
+- **Verification**:
+  - `node --check app.js`: exit `0`.
+  - Headless Chrome + CDP: register saved remember blob with `alg: aes-gcm`; raw localStorage did not contain the plaintext email; decrypt returned `budi.uji@example.com` / `Budi Pembeli`; secret key 64 hex chars.
+  - Logout then open login: email auto-filled, password field empty; manually typed email is not overwritten.
+  - Re-login rotates IV/ciphertext and still decrypts the same email; tampered ciphertext returns `null`.
+  - Full page reload keeps the session and auto-fills email after logout; forced-XOR blob round-trip decodes correctly.
+- **Status**: Implemented and verified locally. Password is intentionally not remembered. Encryption is at-rest only (local secret), not protection against XSS or device access. Not committed; no push.
+
+### [2026-12-04] Progress #178: Tightened Unit Showcase Frame Spacing on Site Plan, Fasilitas, and Detail Unit (`app.js`, `styles.css`)
+
+- **Context & Objective**: User asked to reduce the oversized gap before and after the relocated `#secBerandaUnitShowcase` frame on the Site Plan, Fasilitas, and Detail Unit pages.
+- **Key Changes Implemented**:
+  - `app.js` (`unitShowcaseRelocator.place`): marks the active host (`panelSitePlan`, `panelFasilitas`, or `unitDetailView`) with `has-unit-showcase` and removes it from other hosts when the showcase moves.
+  - `styles.css`: showcase margins changed from `16px` top plus `104-115px` bottom to `4px` top and `0` bottom; the previous container bottom padding (`siteplanPageContainer`, fasilitas hub/subpage, unit detail dome sheet) is cut to `4px` while the showcase is hosted.
+  - `styles.css`: added page-level bottom clearance for the pinned bars (`#panelSitePlan.has-unit-showcase` 125px, `#panelFasilitas.has-unit-showcase` 81px); detail keeps its existing 76px view padding.
+- **Verification**:
+  - `node --check app.js`: exit `0`; CSS brace check: `problems: 0`.
+  - Headless Chrome 390px: visual gap above the frame dropped to 8px on all three pages (was 120px site plan/fasilitas, 131px detail); gap below is 125px site plan, 81px fasilitas, 76px detail (was 294/104/191).
+  - Relocation cycle: class follows Site Plan -> Fasilitas -> Detail Unit and is removed on Beranda; original site plan padding 190px returns when unhosted.
+  - Widths 360/375/390/414 and 768/1024/1440: no horizontal overflow; showcase width 1152px max at desktop.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-04] Progress #179: Multi-Account Encrypted Credential Autofill and Password Reset (`app.js`, `index.html`, `styles.css`)
+
+- **Context & Objective**: User asked login to remember email and password, keep stored data encrypted, support several accounts on one device with an account selector, provide a forget option, and add a working forgot-password flow.
+- **Key Changes Implemented**:
+  - `app.js`: new credential store `theParkAuthCredentials` (v2) encrypted with AES-256-GCM using a non-extractable `CryptoKey` generated once and kept in IndexedDB (`theParkAuthSecureStore`). Fallback: AES-GCM with a local secret, then XOR only when `crypto.subtle` is unavailable. No password or email is written as plaintext.
+  - `app.js` (`loadSavedAccounts`, `persistSavedAccounts`, `rememberAuthCredential`, `updateSavedAccountPassword`): per-user records `{name,email,phone,password,savedAt,lastUsedAt}`, max 5 accounts, newest first, upsert by email.
+  - `app.js` (`getAuthUsers`, `saveAuthUsers`): the account registry `theParkAuthUsers` is now encrypted with the same device key; legacy plaintext arrays are migrated on first read.
+  - `app.js`: active session moved from localStorage to sessionStorage so no session email stays in persistent storage; same-tab reload keeps the login, closing the tab ends it. Legacy localStorage session is migrated automatically.
+  - `app.js` (`fillRememberedLoginCredentials`, `applySavedAccount`, `forgetSavedAccount`): login form auto-fills the most recent account, the dropdown fills any chosen account, and "Lupakan akun" deletes only the selected credential.
+  - `app.js` (`handleForgotPassword`, `submitPasswordReset`, reset mode in `setAuthMode`): real local reset flow with email lookup, minimum length, confirmation match, new salt and passHash, and saved-credential password refresh.
+  - `index.html`: added `#authSavedAccountsRow` with `#authSavedAccounts` select and forget button, plus `#authResetForm`; updated the demo note.
+  - `styles.css`: added saved-account card, full-width select, footer hint, 44px forget target, and reset copy styles.
+- **Verification**:
+  - `node --check app.js`: exit `0`; CSS brace balance `3861/3861`.
+  - Headless Chrome + CDP, 40 checks passed: register, AES-256-GCM device blob (`alg: aes-256-gcm-device`), non-extractable 256-bit key, no plaintext email/password in localStorage, auto-fill both fields after logout, newest account wins, dropdown switches between two accounts, forget removes one only, forgot-password updates hash and saved credential, old password rejected, new password logs in, no horizontal overflow and 44px tap target at 360/375/390/414 px.
+  - 15 extra checks passed: session survives same-tab reload, logout from account panel autofills, legacy #177 email profile migrates with empty password, plaintext user registry migrates to encrypted blob, legacy remember blob removed, migrated user logs in, tampered ciphertext yields zero accounts, restored ciphertext decrypts again.
+  - Screenshots reviewed at 390px for login and reset layouts.
+- **Status**: Implemented and verified locally. Not committed; no push. Security limit: the device key lives in this browser profile, so encryption is at-rest only. It does not stop XSS or someone with access to the unlocked device; a real production app should use a backend and platform credential manager. The local reset is demo-only because there is no backend verification channel.
+
+### [2026-12-04] Progress #180: Compact Unit Detail Layout and Framed Calculator Inputs (`styles.css`)
+
+- **Context & Objective**: User asked to tidy and compact the Unit Detail page, improve visual neatness, and turn `.calc__inputs` into a distinct framed panel. CSS-only change; markup, IDs, forms, and interactions untouched.
+- **Key Changes Implemented**:
+  - `styles.css` (`.unit-detail-dome-sheet`): top padding 26px -> 24px and gap 16px -> 14px to tighten vertical rhythm.
+  - `styles.css` (`.unit-share-referral-card--symbols`): added horizontal centered row layout (`flex-direction: row`, `gap: 8px`, `padding: 10px 12px`); the five share buttons previously stacked with no rule.
+  - `styles.css` (`.detail-schemes-grid`, `max-width: 599px`): mobile payment schemes now a horizontal snap scroller (`flex`, `overflow-x: auto`, `scroll-snap-type: x mandatory`, edge bleed `margin: 0 -16px`), each card `flex: 0 0 82%` with a next-card peek.
+  - `styles.css` (`.calc__inputs`): framed panel (`background: #fffdf9`, `1.5px solid #d9cdb8`, `12px` radius, `0 14px 14px` padding, subtle shadow, hidden overflow) plus `.calc__inputs-title` header strip (`#f4eddf` background, uppercase label, bottom border) so the parameter block reads as one unit.
+  - `styles.css` (`.unit-detail-calc-wrapper .extra`, `.compare`): removed nested card chrome (transparent background, no border/radius/shadow, dashed top divider) so they sit inside the calculator section instead of looking like separate cards.
+  - `styles.css` (`min-width: 900px`): calculator becomes 2-column grid `minmax(280px, 340px) minmax(0, 1fr)` with sticky `.calc__inputs` at `top: 78px`; extra fees grid 4 columns; compare cards grid 2 columns.
+  - `styles.css` (`min-width: 1000px`): dome sheet children capped at `1120px` and centered; description paragraphs `78ch`; share symbols panel `max-width: 420px`.
+- **Verification**:
+  - `node --check app.js`: exit `0`; CSS brace balance depth `0`, 31,463 lines.
+  - Mobile 390px: total height 10,608 -> 10,108; share card 286 -> 66px one row; schemes section 442 -> 218px; calculator section 1,656 -> 1,623px; `.calc__inputs` 158px framed.
+  - Widths 360/375/390/414: no horizontal overflow; totals 10,387/10,171/10,108/9,925; share buttons one row with 44x44 tap targets; scheme scroller active internally.
+  - Interactions intact: cash headline `Rp 390.000.000`; KPR sliders visible with `Rp 4.634.846`; cash-12 `Rp 35.208.333`; KPR compare card active.
+  - Desktop 1440px: total 8,837 -> 8,080; content 1,120px centered; calc columns `340px 730px`; inputs sticky; compare `539px 539px`; extra 4 columns; no overflow.
+  - No console page errors in any run.
+- **Status**: Implemented and verified locally. CSS-only. Not committed; no push. Limitation: page still long on mobile because the customizer and nearby POI map content are inherently large; no content removed.
+
+### [2026-12-04] Progress #181: Intrinsic Auto Layout for Unit Detail (`styles.css`)
+
+- **Context & Objective**: User asked the Unit Detail page to use an auto layout. Fixed breakpoint grids and the mobile horizontal scheme scroller were replaced with content-driven, intrinsic layouts that reflow at any width.
+- **Key Changes Implemented**:
+  - `styles.css` (`.detail-schemes-grid`): removed the 1-column/3-column breakpoints and the max-599px flex scroller; now `repeat(auto-fit, minmax(min(100%, 150px), 1fr))`, cards wrap and stretch automatically.
+  - `styles.css` (`.extra__grid`, `.extra__item`, `.extra__item--total`): switched from a 2-column grid to `flex-wrap` with `flex: 1 1 130px`; the total row uses `flex: 1 1 100%`. Avoided a spanning grid item that previously forced empty tracks and shrank the fee cards.
+  - `styles.css` (`.detail-compare-card-grid`): flex column plus 900px 2-column override replaced with `repeat(auto-fit, minmax(min(100%, 240px), 1fr))`.
+  - `styles.css` (`.calc`): fixed 340px-plus-rest grid replaced with `repeat(auto-fit, minmax(min(100%, 300px), 1fr))`; columns form only when the container allows. Sticky `.calc__inputs` moved to a single 760px query (active only when two columns exist).
+  - `styles.css` (`.unit-detail-metrics-grid`, `.milestones`, `.unit-detail-quick-strip`, `.usr-grid`, `.detail-specs-circle-row`): all converted to `auto-fit`/`minmax`; removed the 600px metrics override and 720px `usr-grid` override. Spec badges capped at 520px and centered so they stay grouped on wide screens.
+  - `styles.css` (`.unit-detail-dome-sheet>*`): the 1000px-only max-width cap became unconditional `max-width: 1120px` with auto margins; share panel cap 420px and `78ch` description width are also unconditional.
+- **Verification**:
+  - `node --check app.js`: exit `0`; CSS brace balance depth `0`, 31,405 lines.
+  - Chrome CDP at widths 360/375/390/414/600/768/900/1024/1280/1440: `docOverflowX: 0` and `viewOverflowX: 0` at every width.
+  - Observed track changes: schemes 1 column at 360-375, 2 at 390-414, 3 at 600+, 3 stretched at 1440; extra fees 2 per row at mobile, 3 stretched at 1440 with total full width; compare 1 at 390, 2 at 600-768, 4 at 1280-1440; calc 1 column below 768, 2 columns from 768, sticky inputs from 760.
+  - Sheet child max width 1120 at 1280/1440; full width below that.
+  - Scheme interaction intact: KPR `Rp 4.634.846` with sliders, Cash 12 `Rp 35.208.333` with sliders hidden. No console errors.
+  - Screenshots reviewed at 390 and 1440 for schemes, calculator, extra fees, and compare sections.
+- **Status**: Implemented and verified locally. CSS-only. Not committed; no push. Trade-off: at 360-390px the scheme cards wrap into rows, so the page is about 190-300px taller than the previous horizontal-scroller version.
+
+### [2026-12-04] Progress #182: Compact Scrollable 12-POI Frame on Unit Detail (`styles.css`, `app.js`)
+
+- **Context & Objective**: User asked to restore the `unit-detail-section-card` frame for the 12 facility points to its original look and make the frame smaller but tidy by letting the 12 points scroll. Scope confirmed: only this frame; the auto layout from #181 stays for the rest of the page.
+- **Key Changes Implemented**:
+  - `styles.css` (`.unit-poi-radius-grid`): added a vertical scroll box with `max-height: 280px`, `overflow-y: auto`, `overscroll-behavior: contain`, thin scrollbar styling, iOS touch scrolling, and an inset bottom shadow as a scroll cue. The 1-column and 480px 2-column breakpoints are unchanged.
+  - `styles.css` (`.unit-poi-radius-grid:focus-visible`): added a gold focus ring for keyboard scrolling.
+  - `app.js` (nearby radius template): the grid is now `tabindex="0"` with an `aria-label`; the hint text now says the list can be scrolled to see all 12 points.
+  - The frame itself keeps its original `unit-detail-section-card` styling (14px 16px padding, 12px radius); #181 never changed this frame.
+- **Verification**:
+  - `node --check app.js`: exit `0`; CSS brace balance depth `0`, 31,429 lines.
+  - Chrome CDP at 360/390/480/768/1440: `docOverflowX: 0`; the grid is `overflowY: auto`, `maxHeight: 280px`, `scrollHeight` 1,308 / 1,241 / 982 / 572 / 483 versus `clientHeight` 280, so it scrolls at every width; `scrollTop` moves from 0 to 120; all 12 cards remain.
+  - Columns: 1 below 480px, 2 from 480px up. Section height at 390px is 1,167px (previously about 2,115px); page height 9,350px (was 10,299px).
+  - Screenshots reviewed at 390 and 1440 for the box, the scrolled state, and the bottom edge cue. No console errors.
+- **Status**: Implemented and verified locally. Not committed; no push. Note: the box intentionally clips a partial card at the bottom edge to signal more content.
+
+### [2026-12-04] Progress #183: Official Economy/Downgrade Prices and Rp 0 Fix (`app.js`, `index.html`)
+
+- **Context & Objective**: User reported economy-package unit prices still showing 0 and asked to replace them using `PriceList permintaan Miss Fika OK (1).xlsx` (30 units, "Opsi Downgrade"). The economy package previously used placeholder 8% discounts; the fix wires the official per-unit downgrade CK/CT12/CT24/KPR for the lower LB option and removes every Rp 0 price in economy flows.
+- **Key Changes Implemented**:
+  - `app.js`: added `ECONOMY_DOWNGRADE_PRICES` (30 rows, cluster + lot id + lower LB + downgrade CK/CT12/CT24/KPR) parsed from the Excel; higher LB option keeps the regular November pricelist.
+  - `app.js`: added `getUnitDowngradeData(cluster, lotId)` and `getUnitActivePricing(cluster, lotId)`; the active pricing honors the selected economy LB option (`ecoSelectedLb`) and reports `isDowngrade` plus available `options`.
+  - `app.js`: added `resolveCatalogUnit(clusterKey, unitId)` and used it in `openUnitDetail`; units are normalized per cluster instead of falling back across clusters, which was the root cause of Rp 0 on Osaka A.01 and Nagoya-sold prices leaking into Tokyo/Osaka detail pages.
+  - `app.js`: `getUnitPackageMeta` now shows the selected economy LB; `selectBerandaLot`, eco LB option buttons, `showSiteplanUnitPreview`, `buildBookingOrder`, and the unit-detail calculator all read `getUnitActivePricing` so inspector, preview, booking, hero price, sticky price, cicilan estimate, and calculator agree.
+  - `app.js`: sold units with price <= 0 now render "Terjual" / "Unit terjual" instead of "Rp 0 Juta".
+  - `app.js`: `PACKAGE_TIER_CONFIG.ekonomis.priceSummary` set to `Mulai Rp 645 Juta`; `PACKAGE_TIER_LOTS.ekonomis` chip prices updated from the Excel (e.g. Nagoya B.02-B.04 Rp 645 Juta, Tokyo B.3 Rp 835 Juta, Osaka A.07 Rp 970 Juta).
+  - `index.html`: economy package card price label changed from `Mulai Rp 650 Juta` to `Mulai Rp 645 Juta`; the remaining "Rp 0,-" at line 4175 is the free-registration stat, not a unit price.
+- **Verification**:
+  - `node --check app.js`: SYNTAX_OK.
+  - Price check via CDP (`scratch/economy-price-check.mjs`): 30 Excel downgrade rows all match the UI (31 siteplan lots checked; the only non-match is the nagoya/A.07b alias marker, which has no Excel row and resolves to A.07); 0 evaluation errors.
+  - Higher LB option check: Nagoya B.02 lower 60 m² / Rp 645 Juta, higher 75 m² / Rp 650 Juta; booking order under economy returns `tierLabel: Ekonomis`, `lb: 60`, `price: 645000000`, `priceText: Rp 645.000.000`.
+  - Unit detail under economy: Nagoya B.02 60 m² / Rp 645 Juta, Tokyo B.3 60 m² / Rp 835 Juta (correct cluster), Osaka A.1 70 m² / Rp 935 Juta (correct cluster), sold Nagoya A.01 shows "Terjual".
+  - Regression without package (`scratch/economy-regression-check.mjs`): regular prices unchanged (Nagoya B.02 75 / 650 / 683 / 748 / 683; Tokyo B.3 60 / 775 / 814 / 892 / 814); previews and chips show regular prices.
+  - Zero scan (`scratch/economy-zero-scan.mjs`): no Rp 0 in economy inspector or unit detail hero; the only matched zero text is the free-registration stat; no console errors.
+  - UI check (`scratch/economy-ui-check.mjs`) at 360/390/414/1440: horizontal overflow 0 and clipped eco-LB buttons 0 at every width; buttons read "Opsi LB 60 m² Rp 645 Juta" and "Opsi LB 75 m² Rp 650 Juta"; screenshots saved as `scratch/economy-eco-lb-<width>.png`.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+---
+
+### [2026-12-04] Progress #174: Compact Horizontal `.denah-lb-section` on Unit Detail (`app.js`, `styles.css`)
+- **Objective**: Reduce vertical stacking and verbose copy in `.denah-lb-section` on the unit detail page.
+- **Changes**:
+  - `app.js` (`renderDenahkuStudio`): Shortened `.denah-lb-eyebrow`, `.detail-sec-desc`, and `.denah-lb-note` copy; removed redundant `N/A` sublabels.
+  - `styles.css`: Styled `.denah-lb-body` as a horizontal flex row (`align-items: center`, `flex-wrap: wrap`) so LB chips and `.denah-lb-note` sit side-by-side; converted `.denah-lb-grid` to flex-wrap pills and `.denah-lb-btn` to compact horizontal chips (`min-height: 36px`, `flex-direction: row`).
+- **Verification**:
+  - `node -c app.js`: exit code `0`.
+  - Chrome DevTools on `nagoya B.07` (`secHeight: 89px`, `sideBySide: true`, `btnHeight: 36px`) and `tokyo B.03` (`secHeight: 119px`, `btnHeight: 36px`).
