@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Laporan Harian Divisi IT — 4 Desember 2026</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2f3a35;
+    font-size: 9.2pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #fff;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .ph {
+    position: absolute; top: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.1pt; font-weight: 700; letter-spacing: .5px;
+    color: #b08a3e; text-transform: uppercase;
+    border-bottom: 1.3px solid #16365c;
+    padding-bottom: 2.2mm;
+  }
+  .ph .ph-r { color: #16365c; letter-spacing: .4px; }
+  .pf {
+    position: absolute; bottom: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between;
+    font-size: 8pt; color: #6b746e;
+    border-top: 1px solid #d9d2c3;
+    padding-top: 2mm;
+  }
+  .pc {
+    position: absolute; top: 19mm; left: 15mm; right: 15mm; bottom: 17mm;
+  }
+
+  h2.sec {
+    margin: 0 0 4mm;
+    padding-left: 3mm;
+    border-left: 3.2px solid #c9a45c;
+    color: #16365c;
+    font-size: 14pt;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  h2.sec.upper { text-transform: uppercase; font-size: 14.5pt; letter-spacing: .3px; }
+  h3.sub {
+    margin: 3.6mm 0 2mm;
+    color: #16365c;
+    font-size: 10.6pt;
+    font-weight: 700;
+  }
+  p { margin: 0 0 2.8mm; }
+  .muted { color: #5c6860; }
+  .small { font-size: 8pt; }
+
+  table.data { width: 100%; border-collapse: collapse; }
+  table.data th, table.data td {
+    border: 1px solid #b9c4b2;
+    padding: 1.8mm 2.2mm;
+    text-align: left;
+    vertical-align: top;
+    font-size: 8.2pt;
+    line-height: 1.4;
+  }
+  table.data thead th {
+    background: #3c6b46;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 8.2pt;
+    font-weight: 700;
+    padding-top: 2.1mm; padding-bottom: 2.1mm;
+  }
+  table.data thead.navy th { background: #1f3864; }
+  table.data tbody tr:nth-child(even) td { background: #f7f9f3; }
+  table.data td.total { font-weight: 700; background: #eef4ea !important; }
+
+  .pill {
+    display: inline-block;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 6.9pt;
+    font-weight: 700;
+    letter-spacing: .4px;
+    padding: .6mm 1.7mm;
+    border-radius: 1.2px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .pill-selesai { color: #2f6b3e; border-color: #9cc0a1; background: #f2f8ef; }
+  .pill-tinggi  { color: #9c3b2e; border-color: #d9a79c; background: #fdf3f1; }
+  .pill-sedang  { color: #8a6a1f; border-color: #d8c290; background: #fbf5e6; }
+  .pill-rencana { color: #1f3864; border-color: #9fb0cc; background: #f4f6fb; }
+  .pill-pulih   { color: #1f5c3a; border-color: #8cc29f; background: #eaf7ef; }
+
+  .note {
+    border: 1px solid #e2cfa0;
+    background: #fbf3e0;
+    padding: 2.8mm 3.4mm;
+    font-size: 8.2pt;
+    line-height: 1.48;
+    margin-top: 3.5mm;
+  }
+  .note b { color: #7a5c1d; }
+  .note ol { margin: 1.4mm 0 0; padding-left: 4.5mm; }
+  .note li { margin-bottom: 1mm; }
+  .note .note-title { font-weight: 700; color: #6b5417; }
+
+  .cover-head { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 3mm; }
+  .cover-left { padding-top: 2mm; }
+  .cover-left img { width: 30mm; display: block; }
+  .cover-right { width: 108mm; text-align: right; }
+  .cover-conf {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.4pt; font-weight: 700; letter-spacing: 1px;
+    color: #8a6a1f;
+  }
+  .cover-title {
+    margin-top: 1.4mm;
+    font-size: 22pt; line-height: 1.1; font-weight: 700;
+    color: #16365c; letter-spacing: .3px;
+  }
+  .cover-sub {
+    margin-top: 1.5mm;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt; font-weight: 700; letter-spacing: .8px;
+    color: #1f4f7a;
+  }
+  .cover-summary { margin-top: 2.8mm; font-size: 8pt; line-height: 1.48; color: #3d4842; }
+  .cover-rule { margin-top: 5mm; height: 2.2px; background: #c9a45c; }
+  .cover-rule2 { margin-top: 1.1mm; height: 2.6px; background: #1f3864; }
+
+  .statusbox { display: flex; gap: 6mm; margin-top: 5.5mm; }
+  .statusbox .sb {
+    flex: 1; text-align: center; padding: 2.8mm 3mm;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8pt; font-weight: 700; line-height: 1.4;
+  }
+  .sb-draft { border: 1px solid #b9c6dd; background: #e9eef8; color: #2b4266; }
+  .sb-proses { border: 1px solid #b7cdb1; background: #e9f2e4; color: #31553a; }
+
+  .idtable { width: 100%; border-collapse: collapse; }
+  .idtable th {
+    background: #1f3864; color: #fff;
+    font-size: 8.6pt; font-weight: 700; text-align: left;
+    padding: 2mm 2.5mm; border: 1px solid #1f3864;
+  }
+  .idtable td {
+    border: 1px solid #c3cad6;
+    padding: 1.8mm 2.5mm;
+    font-size: 8.2pt; line-height: 1.4;
+    vertical-align: top;
+  }
+  .idtable td.k { width: 32%; background: #f0f2f5; font-weight: 700; }
+
+  table.toc { width: 100%; border-collapse: collapse; }
+  table.toc td { border: 1px solid #c3cad6; padding: 2mm 2.5mm; font-size: 8.8pt; }
+  table.toc td.n { width: 9mm; font-weight: 700; color: #1f3864; }
+  table.toc td.l { font-weight: 700; color: #22302a; }
+  table.toc td.p { width: 12mm; text-align: right; color: #5c6860; }
+  table.toc tr.lamp td { font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; font-weight: 600; color: #22302a; }
+
+  .statrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.4mm; margin: 4mm 0 3.4mm; }
+  .stat { border: 1px solid #1f3864; background: #fff; text-align: center; padding: 3.6mm 2mm 3mm; }
+  .stat .n { font-size: 17pt; font-weight: 700; color: #1f3864; line-height: 1; }
+  .stat .l { margin-top: 1.6mm; font-size: 7.5pt; color: #4a5550; line-height: 1.35; }
+
+  .task { display: flex; border: 1px solid #9fb0cc; margin-bottom: 3mm; background: #fff; }
+  .task .no {
+    flex: 0 0 17mm; background: #1f3864; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11.5pt; font-weight: 700;
+  }
+  .task .body { flex: 1; padding: 2.1mm 2.8mm; font-size: 8.1pt; line-height: 1.42; }
+  .task .body .t { font-weight: 700; color: #16365c; font-size: 9pt; }
+  .task .body .k { font-weight: 700; color: #22302a; }
+  .task .pillwrap { flex: 0 0 23mm; padding: 2.1mm 2.3mm 0 0; display: flex; justify-content: flex-end; align-items: flex-start; }
+
+  .sign { display: flex; justify-content: space-between; margin-top: 12mm; }
+  .sign .blk { width: 62mm; text-align: center; font-size: 8.8pt; color: #44504a; }
+  .sign .line { margin-top: 18mm; border-top: 1px solid #44504a; padding-top: 1.5mm; font-weight: 700; color: #22302a; }
+
+  .figrow { display: flex; gap: 6mm; margin-top: 2mm; }
+  .fig { width: 87mm; }
+  .fig img { width: 100%; max-height: 102mm; object-fit: contain; border: 1px solid #dcd4c3; display: block; background: #faf8f2; }
+  .fig .cap { margin-top: 2mm; font-size: 7.7pt; line-height: 1.4; color: #44504a; }
+  .fig .cap b { color: #22302a; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 : COVER + IDENTITAS ============ -->
+<div class="page">
+  <div class="pc" style="top:13mm;">
+    <div class="cover-head">
+      <div class="cover-left">
+        <img src="assets/logo-arm.jpg" alt="Logo PT Andara Rejo Makmur" />
+      </div>
+      <div class="cover-right">
+        <div class="cover-conf">CONFIDENTIAL INTERNAL</div>
+        <div class="cover-title">LAPORAN HARIAN</div>
+        <div class="cover-sub">DIVISI IT — THE PARK TOWNHOUSE</div>
+        <div class="cover-summary">
+          Integrasi Harga Paket Ekonomis Excel &amp; Eliminasi Rp 0, Studio Customizer Ruangan Terputus-Menyatu (Denahku Style), Furnitur Presisi Milimeter (`widthMm`/`depthMm`), Rotasi 0–360°, HTML5 DnD, Deteksi Tabrakan SAT, Undo/Redo, serta Pemadatan Layout `.denah-lb-section`
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-rule"></div>
+    <div class="cover-rule2"></div>
+
+    <div class="statusbox">
+      <div class="sb sb-draft">STATUS LAPORAN<br/>DRAFT — MENUNGGU PEMERIKSAAN</div>
+      <div class="sb sb-proses">PEMBARUAN KODE<br/>SELESAI &amp; TERVERIFIKASI DEVTOOLS</div>
+    </div>
+
+    <h3 class="sub" style="margin-top:6mm;">Identitas Laporan</h3>
+    <table class="idtable">
+      <thead><tr><th colspan="2">Isian Laporan</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Perusahaan / Proyek</td><td>PT Andara Rejo Makmur • Web Aplikasi Interaktif The Park Townhouse (Sukoharjo)</td></tr>
+        <tr><td class="k">Divisi / Penyusun</td><td>IT / Taufika</td></tr>
+        <tr><td class="k">Tanggal Penyusunan</td><td>Jumat, 4 Desember 2026</td></tr>
+        <tr><td class="k">Periode Capaian</td><td>Jumat, 4 Desember 2026 (seluruh pembaruan sesi pagi, siang, dan sore)</td></tr>
+        <tr><td class="k">Nomor Laporan</td><td>IT-LH-04-DES-2026 — laporan harian, draft untuk pemeriksaan</td></tr>
+        <tr><td class="k">Referensi Format &amp; Data</td><td>Laporan Harian 3 Desember 2026 (IT-LH-03-DES-2026); <code>progress.md</code> (#170–#183); log commit lokal <code>ef5ad90</code> &amp; <code>dbfe520</code></td></tr>
+        <tr><td class="k">Status Pengesahan</td><td><b>DRAFT</b> — menunggu review dan pengesahan</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note" style="margin-top:5mm;">
+      <div class="note-title">Ringkasan Lingkup Hari Ini (4 Desember 2026)</div>
+      Seluruh paket pekerjaan hari ini telah diimplementasikan dan diverifikasi melalui Chrome DevTools (viewport 360/390/414/720/768/1024/1440px, 0 horizontal overflow) serta pengecekan sintaks <code>node -c app.js</code> &amp; <code>node --check app.js</code>. Perubahan mencakup: (1) pembaruan harga resmi Paket Ekonomis dari Excel untuk 30 unit beserta penghapusan tampilan <code>Rp 0 Juta</code> pada unit terjual/duplikat ID antar-klaster; (2) dukungan ruangan terputus &amp; otomatis menyatu dengan garis dinding biru (gaya <code>denahku.com</code>); (3) dimensi furnitur presisi milimeter (<code>widthMm</code>, <code>depthMm</code>), rotasi bebas <code>0–360°</code>, HTML5 Drag-and-Drop, deteksi tabrakan SAT merah, telemetri koordinat mouse (mm) &amp; zoom, panel properti kanan real-time, dan Undo/Redo; serta (4) pemadatan layout horizontal <code>.denah-lb-section</code> pada Detail Unit dan perbaikan kontras label tombol terkunci.
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 1 / 9</span></div>
+</div>
+
+<!-- ============ PAGE 2 : DAFTAR ISI + FOKUS & REALISASI ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">4 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">Daftar Isi</h2>
+    <table class="toc">
+      <tr><td class="n">1.</td><td class="l">Fokus dan Realisasi Pengembangan (4 Desember 2026)</td><td class="p">2</td></tr>
+      <tr><td class="n">2.</td><td class="l">Rekapitulasi Progres dan Distribusi Commit Lokal</td><td class="p">3</td></tr>
+      <tr><td class="n">3.</td><td class="l">Detail Checklist Pengembangan — DEV-83 s/d DEV-88</td><td class="p">3–4</td></tr>
+      <tr><td class="n">4.</td><td class="l">Identifikasi Masalah, Akar Masalah, dan Pemulihan Teknis (M-01 s/d M-04)</td><td class="p">5</td></tr>
+      <tr><td class="n">5.</td><td class="l">Ringkasan Eksekutif &amp; Dampak Bisnis</td><td class="p">6</td></tr>
+      <tr><td class="n">6.</td><td class="l">Agenda Pekerjaan Besok (5 Desember 2026)</td><td class="p">6</td></tr>
+      <tr><td class="n">7.</td><td class="l">Penutup dan Pengesahan</td><td class="p">7</td></tr>
+      <tr class="lamp"><td class="n">A.</td><td class="l">Lampiran A — Pemetaan Commit Lokal &amp; Berkas Tersentuh (4 Desember 2026)</td><td class="p">7</td></tr>
+      <tr class="lamp"><td class="n">B.</td><td class="l">Lampiran B — Bukti Tampilan / Snapshot Chrome DevTools (4 Desember 2026)</td><td class="p">8–9</td></tr>
+    </table>
+
+    <h2 class="sec" style="margin-top:6mm;">1. Fokus dan Realisasi Pengembangan</h2>
+    <table class="data">
+      <thead class="navy">
+        <tr>
+          <th style="width:16%;">Bagian</th>
+          <th style="width:28%;">Target / Fokus</th>
+          <th style="width:42%;">Realisasi yang Dilaporkan</th>
+          <th style="width:14%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Paket Ekonomis &amp; Harga</b></td>
+          <td>Sinkronisasi Harga Resmi Excel &amp; Fix <code>Rp 0 Juta</code></td>
+          <td>Penambahan <code>DOWNGRADE_PRICE_UNITS</code> &amp; <code>getUnitActivePricing</code> untuk 30/30 unit (Nagoya B.02 Rp 645 Jt, Tokyo B.3 Rp 835 Jt, Osaka A.1 Rp 935 Jt); disambiguasi klaster agar unit terjual tampil <b>Terjual</b>, bukan <code>Rp 0 Juta</code>.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Customisasi Ruangan</b></td>
+          <td>Ruangan Terputus &amp; Otomatis Menyatu + Multi-Arah</td>
+          <td>Ruangan dapat diperkecil/dipisah ke ruang terbuka tanpa memaksa strech tetangga, lalu otomatis snap rata dinding (<code>14px</code>) dengan garis panduan biru saat didekatkan; drag kiri/kanan/tengah/atas/bawah bebas overlap.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Furnitur Presisi (mm)</b></td>
+          <td>Atribut <code>widthMm</code>/<code>depthMm</code> &amp; Panel Properti Kanan</td>
+          <td>Seluruh katalog &amp; item terpasang menyimpan <code>widthMm</code>/<code>depthMm</code> (<code>1 mm = 0.05 px</code>) dan <code>rotation</code> (0–360°); klik furnitur membuka panel kanan real-time (<code>propInputWidthMm</code>, <code>propInputDepthMm</code>, <code>propInputRotationDeg</code>).</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>HTML5 DnD &amp; Tabrakan</b></td>
+          <td>Seret Sidebar ke Titik Lepas + Deteksi Tabrakan SAT</td>
+          <td>Implementasi <code>draggable="true"</code> (<code>ondragstart</code>/<code>ondragover</code>/<code>ondrop</code>), preview drop, deteksi tabrakan SAT rotasi (<code>rotatedRectsOverlap</code>) berwarna merah dan menolak penempatan saat bertabrakan.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Telemetri &amp; Undo/Redo</b></td>
+          <td>Koordinat Mouse (mm), Zoom, &amp; Riwayat Aksi</td>
+          <td>Bar telemetri menampilkan <code>Mouse: X mm, Y mm</code> &amp; <code>Zoom: ...%</code>; tombol <code>↶</code>/<code>↷</code> dan shortcut <code>Ctrl+Z</code>/<code>Ctrl+Y</code> mendukung tambah, hapus, pindah, putar, &amp; ubah ukuran.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Detail Unit (LB)</b></td>
+          <td>Pemadatan <code>.denah-lb-section</code> &amp; Kontras Tombol</td>
+          <td>Layout <code>.denah-lb-body</code> dibuat horizontal sejajar (chip LB + catatan singkat), breakpoint 720px, fix warna label putih <code>.is-locked.is-active strong</code>, dan preservasi <code>options.unit</code> saat ganti LB.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 2 / 9</span></div>
+</div>
+
+<!-- ============ PAGE 3 : REKAPITULASI PROGRES + CHECKLIST (1/2) ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">4 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">2. Rekapitulasi Progres dan Distribusi Commit Lokal</h2>
+    <div class="statrow">
+      <div class="stat"><div class="n">6</div><div class="l">Paket Pengembangan<br/>(DEV-83 s/d DEV-88)</div></div>
+      <div class="stat"><div class="n">30 / 30</div><div class="l">Unit Harga Excel<br/>Cocok dengan UI</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">Kendala Teknis<br/>Berhasil Dipulihkan</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Error Konsol &amp;<br/>Overflow Horizontal</div></div>
+    </div>
+
+    <table class="data dense">
+      <thead>
+        <tr>
+          <th style="width:18%;">Kategori</th>
+          <th style="width:42%;">Ringkasan Cakupan</th>
+          <th style="width:14%;">Jumlah</th>
+          <th style="width:26%;">Berkas / Bukti</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Harga Paket Ekonomis</b></td><td>Sinkronisasi harga downgrade Excel 30 unit, fix <code>Rp 0 Juta</code>, &amp; konsistensi kalkulator/booking</td><td>1 paket</td><td><code>app.js</code>, <code>index.html</code>, <code>progress.md</code> (#183)</td></tr>
+        <tr><td><b>Studio Denah &amp; Furnitur</b></td><td>Ruangan terputus-menyatu, <code>widthMm</code>/<code>depthMm</code>, rotasi 0–360°, HTML5 DnD, SAT merah, panel kanan, Undo/Redo</td><td>3 paket</td><td><code>app.js</code>, <code>styles.css</code>, <code>progress.md</code> (#172–#173)</td></tr>
+        <tr><td><b>Detail Unit (.denah-lb)</b></td><td>Layout horizontal ringkas, minim teks, fix kontras tombol terkunci, &amp; fix ganti LB</td><td>2 paket</td><td><code>app.js</code>, <code>styles.css</code>, <code>progress.md</code> (#174)</td></tr>
+        <tr><td class="total"><b>Total Capaian</b></td><td class="total">Seluruh target fungsional &amp; visual 4 Desember 2026 selesai terverifikasi</td><td class="total"><b>6 paket</b></td><td class="total"><code>ef5ad90</code>, <code>dbfe520</code> + snapshot DevTools</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec" style="margin-top:5.5mm;">3. Detail Checklist Pengembangan</h2>
+
+    <div class="task">
+      <div class="no">DEV-83</div>
+      <div class="body">
+        <div class="t">Integrasi Harga Paket Ekonomis Resmi (Excel) &amp; Penghapusan Rp 0 Juta</div>
+        <div><span class="k">Hasil:</span> Menambahkan <code>DOWNGRADE_PRICE_UNITS</code> dan <code>getUnitActivePricing()</code> yang disinkronkan di Site Plan, Preview, Detail Unit, Kalkulator, dan <code>buildBookingOrder()</code>. Memperbaiki disambiguasi klaster untuk unit ber-ID sama (<code>A.01</code>/<code>B.03</code>) serta menampilkan status <b>Terjual</b> alih-alih <code>Rp 0 Juta</code>.</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">DEV-84</div>
+      <div class="body">
+        <div class="t">Ruangan Terputus &amp; Otomatis Menyatu + Drag Multi-Arah (Denahku Style)</div>
+        <div><span class="k">Hasil:</span> Menghapus pemaksaan <code>sealCanvasGaps()</code> saat render/resize sehingga ruangan dapat terpisah ke area terbuka, dan menambahkan snap magnetik <code>14px</code> + garis dinding biru (<code>.canvas-wall-guide</code>) agar otomatis menyatu saat bersebelahan tanpa overlap.</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">DEV-85</div>
+      <div class="body">
+        <div class="t">Atribut Furnitur <code>widthMm</code>/<code>depthMm</code>, Rotasi 0–360°, &amp; Panel Properti Kanan</div>
+        <div><span class="k">Hasil:</span> Setiap item di <code>ROOM_PROPERTY_CATALOG</code> dan kanvas menyimpan dimensi milimeter asli (<code>1 mm = 0.05 px</code>) dan rotasi bebas <code>0–360°</code>. Klik furnitur menampilkan panel <code>.studio-prop-panel</code> di kanan kanvas dengan pembaruan DOM real-time.</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 3 / 9</span></div>
+</div>
+
+<!-- ============ PAGE 4 : CHECKLIST (2/2) ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">4 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">3. Detail Checklist Pengembangan (Lanjutan)</h2>
+
+    <div class="task">
+      <div class="no">DEV-86</div>
+      <div class="body">
+        <div class="t">Native HTML5 Drag-and-Drop &amp; Deteksi Tabrakan SAT (Merah + Tolak Penempatan)</div>
+        <div><span class="k">Hasil:</span> Kartu furnitur di sidebar menggunakan <code>draggable="true"</code> dengan drop tepat di posisi pelepasan kanvas. Deteksi tabrakan memakai Separating Axis Theorem (<code>rotatedRectsOverlap</code>) dan <code>findRoomFullyContainingRect</code>: saat bertabrakan, preview/item tampil merah (<code>.is-collision</code>) dan penempatannya ditolak.</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">DEV-87</div>
+      <div class="body">
+        <div class="t">Telemetri Koordinat Mouse (mm), Zoom (%), &amp; Undo/Redo Lengkap</div>
+        <div><span class="k">Hasil:</span> Menambahkan <code>.studio-telemetry-bar</code> untuk membaca posisi kursor dalam mm dan rasio zoom kanvas secara live, serta <code>furnitureHistoryByFloor</code> (tombol <code>↶</code>/<code>↷</code> + <code>Ctrl+Z</code>/<code>Ctrl+Y</code>) untuk aksi <b>tambah, hapus, pindah, putar, dan ubah ukuran</b>.</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">DEV-88</div>
+      <div class="body">
+        <div class="t">Pemadatan Horizontal <code>.denah-lb-section</code>, Fix Kontras Tombol, &amp; Ganti LB</div>
+        <div><span class="k">Hasil:</span> Menyusun chip LB dan catatan sejajar horizontal di <code>.denah-lb-body</code>, memperpendek teks eyebrow/catatan, memaksa warna putih pada <code>.denah-lb-btn.is-locked.is-active strong</code>, dan mempertahankan <code>options.unit</code> saat klik ganti LB di Detail Unit.</div>
+      </div>
+      <div class="pillwrap"><span class="pill pill-selesai">SELESAI</span></div>
+    </div>
+
+    <div class="note" style="margin-top:4.5mm;">
+      <div class="note-title">Hasil Verifikasi Teknis &amp; Chrome DevTools (4 Desember 2026)</div>
+      <ol>
+        <li><b>Sintaks &amp; CSS:</b> <code>node -c app.js</code> dan <code>node --check app.js</code> lulus tanpa error (exit code <code>0</code>); keseimbangan kurung kurawal <code>styles.css</code> terverifikasi (brace depth <code>0</code>).</li>
+        <li><b>Validasi Harga Excel:</b> <code>30/30</code> unit cocok dengan tabel Excel; <code>Nagoya B.02</code> ekonomi menampilkan opsi LB <code>60 m² (Rp 645 Juta)</code> &amp; <code>75 m² (Rp 650 Juta)</code>; booking order membawa harga <code>645000000</code>; scan <code>Rp 0</code> bersih (hanya biaya pendaftaran gratis).</li>
+        <li><b>Validasi Studio &amp; Furnitur:</b> Drag ruangan terputus &amp; snap rata tepi <code>x=250</code> (0 overlap); HTML5 DnD + SAT merah menolak drop bertabrakan; edit <code>widthMm</code>/<code>depthMm</code>/<code>rotation</code> (<code>45°</code>/<code>30°</code>) dan Undo/Redo terverifikasi di Chrome DevTools.</li>
+        <li><b>Validasi UI Responsif:</b> Uji <code>360/390/414/720/768/1024/1440px</code> mencatat <code>0</code> horizontal overflow dan <code>0</code> tombol terpotong; tinggi <code>.denah-lb-section</code> menjadi <code>89px</code> (terkunci) / <code>119px</code> (ekonomi).</li>
+      </ol>
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 4 / 9</span></div>
+</div>
+
+<!-- ============ PAGE 5 : IDENTIFIKASI MASALAH ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">4 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">4. Identifikasi Masalah &amp; Pemulihan Teknis (M-01 s/d M-04)</h2>
+    <p>Selama implementasi dan verifikasi DevTools hari ini, ditemukan empat kendala teknis beserta perbaikan langsungnya:</p>
+
+    <table class="data dense">
+      <thead class="navy">
+        <tr>
+          <th style="width:7%;">ID</th>
+          <th style="width:24%;">Masalah Ditemukan</th>
+          <th style="width:27%;">Akar Masalah</th>
+          <th style="width:30%;">Langkah Pemulihan</th>
+          <th style="width:12%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>M-01</b></td>
+          <td>Unit terjual &amp; duplikat ID klaster menampilkan <code>Rp 0 Juta</code> pada Paket Ekonomis</td>
+          <td>Pencarian <code>CATALOG_INVENTORY.find()</code> hanya mencocokkan <code>id</code> tanpa <code>cluster</code>, dan harga <code>0</code> pada unit terjual tetap diformat sebagai angka rupiah.</td>
+          <td>Menambahkan resolver berbasis klaster + normalisasi ID lot (<code>A.01→A.1</code>) serta fallback label <b>Terjual</b> saat harga <code>0</code>.</td>
+          <td><span class="pill pill-pulih">PULIH</span></td>
+        </tr>
+        <tr>
+          <td><b>M-02</b></td>
+          <td>Error <code>ReferenceError: studioUserZoom is not defined</code> saat render studio</td>
+          <td>Template <code>.studio-telemetry-bar</code> sempat merujuk variabel <code>studioUserZoom</code> yang belum dideklarasikan pada scope global.</td>
+          <td>Mengganti readout awal menjadi <code>100%</code> dan menghitung zoom dinamis melalui <code>getDenahFrameZoom(canvas)</code> di <code>updateStudioMouseCoords</code>.</td>
+          <td><span class="pill pill-pulih">PULIH</span></td>
+        </tr>
+        <tr>
+          <td><b>M-03</b></td>
+          <td>Label <code>LB 75 m²</code> pada tombol terkunci aktif tampak gelap (low contrast)</td>
+          <td>Aturan global <code>:disabled strong { color: #475569 !important }</code> menimpa warna putih milik <code>.denah-lb-btn.is-active strong</code>.</td>
+          <td>Menambahkan selector dengan spesifisitas lebih tinggi <code>.denah-lb-btn.is-locked.is-active strong</code> berwarna putih (<code>#ffffff</code>) &amp; sublabel emas.</td>
+          <td><span class="pill pill-pulih">PULIH</span></td>
+        </tr>
+        <tr>
+          <td><b>M-04</b></td>
+          <td>Klik ganti LB di Detail Unit menghilangkan opsi Paket Ekonomis &amp; catatan</td>
+          <td><code>switchDenahkuBuildingSize()</code> memanggil <code>renderDenahkuStudio()</code> tanpa menyertakan <code>options.unit</code> sehingga <code>getUnitPackageMeta()</code> mengembalikan <code>null</code>.</td>
+          <td>Memastikan re-render pada container Detail Unit (<code>detailCustomDenahSec</code>) selalu meneruskan <code>currentDetailUnitObj</code>.</td>
+          <td><span class="pill pill-pulih">PULIH</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note" style="margin-top:5mm;">
+      <div class="note-title">Catatan Pengujian Tambahan</div>
+      Saat simulasi rotasi <code>45°</code> pada furnitur yang berada tepat di tepi bawah ruangan (<code>y = 99..139</code> pada ruangan setinggi <code>141px</code>), deteksi batas ruangan terotasi (<code>findRoomFullyContainingRect</code>) dengan tepat menolak rotasi karena sudut kotak melebihi dinding bawah ruangan. Ketika posisi digeser ke tengah ruangan, rotasi <code>45°</code>, Undo ke <code>0°</code>, dan Redo ke <code>45°</code> berjalan mulus tanpa error.
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 5 / 9</span></div>
+</div>
+
+<!-- ============ PAGE 6 : RINGKASAN EKSEKUTIF + AGENDA BESOK ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">4 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">5. Ringkasan Eksekutif &amp; Dampak Bisnis</h2>
+    <p>Pembaruan tanggal 4 Desember 2026 menyelaraskan akurasi data harga Paket Ekonomis dengan pricelist resmi sekaligus meningkatkan presisi studio tata ruang menuju standar aplikasi arsitektur konsumen (skala milimeter, rotasi penuh, dan riwayat aksi):</p>
+
+    <table class="data" style="margin-top:2.5mm;">
+      <thead class="navy">
+        <tr><th style="width:24%;">Aspek</th><th style="width:36%;">Sebelum Pembaruan (3 Des)</th><th style="width:40%;">Setelah Pembaruan (4 Des)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Harga Paket Ekonomis</b></td>
+          <td>Beberapa unit menampilkan harga generik/<code>Rp 0 Juta</code> dan belum terhubung ke tabel downgrade resmi.</td>
+          <td>30/30 unit sinkron dengan tabel Excel resmi di Site Plan, Detail Unit, Kalkulator, &amp; Booking; unit terjual tampil <b>Terjual</b>.</td>
+        </tr>
+        <tr>
+          <td><b>Tata Letak Ruangan</b></td>
+          <td>Ruangan wajib menutup seluruh kanvas tanpa celah dan sulit dipisah ke ruang terbuka.</td>
+          <td>Ruangan dapat terputus di area kosong dan otomatis menyatu (snap <code>14px</code> + garis dinding biru) saat didekatkan.</td>
+        </tr>
+        <tr>
+          <td><b>Kontrol Furnitur</b></td>
+          <td>Ukuran furnitur berbasis piksel kasar, tanpa rotasi bebas, tanpa HTML5 DnD, tanpa Undo/Redo.</td>
+          <td>Input <code>widthMm</code>/<code>depthMm</code> &amp; rotasi <code>0–360°</code> real-time di panel kanan, HTML5 DnD, deteksi tabrakan SAT merah, telemetri mm, &amp; Undo/Redo.</td>
+        </tr>
+        <tr>
+          <td><b>Halaman Detail Unit</b></td>
+          <td>Bagian <code>.denah-lb-section</code> menumpuk ke bawah dengan teks catatan panjang dan kontras tombol terkunci redup.</td>
+          <td>Layout horizontal ringkas (tinggi <code>89–119px</code>), teks padat, label putih kontras tinggi, dan ganti LB stabil.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec" style="margin-top:6mm;">6. Agenda Pekerjaan Besok (Sabtu, 5 Desember 2026)</h2>
+    <table class="data">
+      <thead>
+        <tr><th style="width:16%;">Area</th><th style="width:36%;">Target Pekerjaan</th><th style="width:36%;">Output / Kriteria Penerimaan</th><th style="width:12%;">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Git &amp; Repo</b></td>
+          <td>Commit perubahan Paket Ekonomis (<code>index.html</code>, <code>app.js</code>, <code>progress.md</code> #183) &amp; bersihkan skrip uji sementara di <code>scratch/</code>.</td>
+          <td>Seluruh perubahan 4 Desember tercatat rapi di riwayat Git dan working tree bersih.</td>
+          <td><span class="pill pill-rencana">RENCANA</span></td>
+        </tr>
+        <tr>
+          <td><b>QA Touch &amp; Mobile</b></td>
+          <td>Uji drag sentuh (touch pointer) furnitur &amp; ruangan pada perangkat mobile nyata serta validasi panel properti di bawah kanvas.</td>
+          <td>Tidak ada gesekan scroll vs drag dan seluruh input mm/rotasi mudah diakses sentuhan.</td>
+          <td><span class="pill pill-rencana">RENCANA</span></td>
+        </tr>
+        <tr>
+          <td><b>Ekspor &amp; Simpan Denah</b></td>
+          <td>Pastikan data <code>widthMm</code>, <code>depthMm</code>, dan <code>rotation</code> furnitur ikut tersimpan ke ringkasan pesanan / checkout pembayaran.</td>
+          <td>Data kustomisasi furnitur terbawa utuh dari Detail Unit ke Halaman Pembayaran.</td>
+          <td><span class="pill pill-rencana">RENCANA</span></td>
+        </tr>
+        <tr>
+          <td><b>Dokumen &amp; Integrasi</b></td>
+          <td>Sinkronisasi akhir <code>progress.md</code> dan persiapan integrasi backend Midtrans / API untuk fase produksi.</td>
+          <td>Daftar payload order &amp; kustomisasi denah siap dikirim ke endpoint API.</td>
+          <td><span class="pill pill-rencana">RENCANA</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 6 / 9</span></div>
+</div>
+
+<!-- ============ PAGE 7 : PENUTUP + LAMPIRAN A ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">4 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">7. Penutup dan Pengesahan</h2>
+    <p>Demikian Laporan Harian Divisi IT untuk periode <b>Jumat, 4 Desember 2026</b> kami susun agar jajaran Direksi dan tim terkait memperoleh gambaran lengkap mengenai progres implementasi, kendala teknis beserta pemulihannya, serta rencana tindak lanjut untuk hari kerja berikutnya.</p>
+
+    <div class="sign">
+      <div class="blk">Disusun oleh,<div class="line">Taufika — Divisi IT</div></div>
+      <div class="blk">Diperiksa / Disahkan oleh,<div class="line">Pimpinan / Direksi</div></div>
+    </div>
+
+    <h2 class="sec" style="margin-top:9mm;">Lampiran A — Pemetaan Commit Lokal &amp; Progres (4 Desember 2026)</h2>
+    <table class="data dense">
+      <thead class="navy">
+        <tr><th style="width:16%;">Referensi</th><th style="width:46%;">Ringkasan Perubahan</th><th style="width:38%;">Berkas Tersentuh</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>progress #183</code></td><td>Integrasi harga resmi Paket Ekonomis dari Excel (30/30 unit), disambiguasi klaster, &amp; eliminasi <code>Rp 0 Juta</code>.</td><td><code>app.js</code>, <code>index.html</code>, <code>progress.md</code></td></tr>
+        <tr><td><code>commit ef5ad90</code></td><td>Atribut furnitur <code>widthMm</code>/<code>depthMm</code>, rotasi <code>0–360°</code>, HTML5 DnD, deteksi tabrakan SAT merah, panel kanan, telemetri mm/zoom, &amp; Undo/Redo.</td><td><code>app.js</code>, <code>styles.css</code>, <code>progress.md</code></td></tr>
+        <tr><td><code>commit dbfe520</code></td><td>Pemadatan horizontal <code>.denah-lb-section</code>, pengurangan teks Detail Unit, &amp; layout chip LB sejajar catatan.</td><td><code>app.js</code>, <code>styles.css</code>, <code>progress.md</code></td></tr>
+        <tr><td><code>sesi #184</code></td><td>Perbaikan grid ekonomi, breakpoint 720px, fix kontras tombol <code>.is-locked.is-active strong</code>, &amp; preservasi <code>options.unit</code> saat ganti LB.</td><td><code>app.js</code>, <code>styles.css</code></td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:2.5mm;">Catatan: Seluruh verifikasi dijalankan pada server lokal dan Chrome DevTools tanpa push ke remote repository.</p>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 7 / 9</span></div>
+</div>
+
+<!-- ============ PAGE 8 : LAMPIRAN B SNAPSHOTS (1/2) ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">4 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">Lampiran B — Bukti Snapshot Chrome DevTools (4 Desember 2026)</h2>
+
+    <div class="figrow">
+      <div class="fig">
+        <img src="assets/01-customizer-studio-panel.png" alt="Studio Customizer dengan Panel Properti Kanan dan Rotasi Furnitur" style="max-height: 92mm;" />
+        <div class="cap"><b>Gambar B.1 — Studio Customizer &amp; Panel Properti Kanan:</b> Furnitur Sofa (<code>30°</code>) terseleksi di kanvas; bar telemetri menampilkan <code>Mouse (mm)</code> &amp; <code>Zoom</code>, tombol Undo/Redo di header, dan input <code>widthMm</code>/<code>depthMm</code>/<code>Rotasi</code> di kanan.</div>
+      </div>
+      <div class="fig">
+        <img src="assets/02-customizer-detached-rooms.png" alt="Ruangan Terputus pada Studio Customizer" style="max-height: 92mm;" />
+        <div class="cap"><b>Gambar B.2 — Ruangan Terputus (Detached) &amp; Snap Otomatis:</b> Ruangan <code>f1_r3</code> diperkecil ke <code>120px</code> dan dipindahkan terpisah ke kanan kanvas tanpa memaksa ruangan tetangga melar, namun tetap otomatis menyatu saat didekatkan.</div>
+      </div>
+    </div>
+
+    <div class="figrow" style="margin-top:4mm;">
+      <div class="fig">
+        <img src="assets/03-denah-lb-eco-compact.png" alt="Section denah-lb-section Paket Ekonomis Ringkas" style="max-height: 92mm;" />
+        <div class="cap"><b>Gambar B.3 — Section <code>.denah-lb-section</code> Paket Ekonomis (Tokyo B.03):</b> Opsi <code>LB 60 m²</code> &amp; <code>LB 75 m²</code> tampil ringkas sejajar horizontal dengan catatan singkat tanpa menumpuk vertikal berlebihan.</div>
+      </div>
+      <div class="fig">
+        <img src="assets/04-denah-lb-gold-locked.png" alt="Section denah-lb-section Terkunci dengan Kontras Putih" style="max-height: 92mm;" />
+        <div class="cap"><b>Gambar B.4 — Section <code>.denah-lb-section</code> Terkunci (Nagoya B.07):</b> Label <code>LB 110 m²</code> tampil putih kontras tinggi di atas tombol aktif gelap dengan catatan terkunci sejajar di sampingnya.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 8 / 9</span></div>
+</div>
+
+<!-- ============ PAGE 9 : LAMPIRAN B SNAPSHOTS (2/2) ============ -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN HARIAN DIVISI IT</span><span class="ph-r">4 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">Lampiran B — Bukti Snapshot (Lanjutan)</h2>
+
+    <div class="figrow">
+      <div class="fig">
+        <img src="assets/05-economy-siteplan-390.png" alt="Site Plan Paket Ekonomis 390px" style="max-height: 112mm;" />
+        <div class="cap"><b>Gambar B.5 — Site Plan Paket Ekonomis (Mobile 390px):</b> Pilihan opsi <code>LB 60 m² Rp 645 Juta</code> dan <code>LB 75 m² Rp 650 Juta</code> tampil rapi tanpa overflow horizontal atau tombol terpotong.</div>
+      </div>
+      <div class="fig">
+        <img src="assets/06-denah-lb-desktop-1440.png" alt="Detail Unit denah-lb-section Desktop 1440px" style="max-height: 112mm;" />
+        <div class="cap"><b>Gambar B.6 — Detail Unit Desktop 1440px:</b> Kartu <code>.denah-lb-section</code> tampil satu baris ringkas (<code>93px</code>) dengan tombol LB di kiri dan catatan di kanan.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 9 / 9</span></div>
+</div>
+
+</body>
+</html>

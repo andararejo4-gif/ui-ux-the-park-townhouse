@@ -6168,3 +6168,11 @@
 - **Verification**:
   - `node -c app.js`: exit code `0`.
   - Chrome DevTools on `nagoya B.07` (`secHeight: 89px`, `sideBySide: true`, `btnHeight: 36px`) and `tokyo B.03` (`secHeight: 119px`, `btnHeight: 36px`).
+
+---
+
+### [2026-12-04] Progress #185: Daily Report 04 December 2026 (`IT-LH-04-DES-2026`) with DevTools Snapshots
+- **Objective**: Generate daily report matching `Laporan_Harian_Divisi_IT_03_Desember_2026_Taufika.pdf` covering all 4 Dec 2026 work items (Paket Ekonomis Excel pricing + Rp 0 fix, detached/auto-join rooms, mm furniture + 0–360° rotation + HTML5 DnD + SAT collision + telemetry + Undo/Redo, and compact `.denah-lb-section`), technical issues (M-01..M-04), tomorrow's agenda, and 6 Chrome DevTools snapshots.
+- **Deliverables**:
+  - [laporan.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/reports/laporan-2026-12-04/laporan.html) and [Laporan_Harian_Divisi_IT_04_Desember_2026_Taufika.pdf](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/reports/laporan-2026-12-04/Laporan_Harian_Divisi_IT_04_Desember_2026_Taufika.pdf) (9 pages, A4, 906,719 bytes).
+  - 6 verified Chrome DevTools screenshots in `reports/laporan-2026-12-04/assets/`.
