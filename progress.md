@@ -5965,3 +5965,18 @@
 - **Verification**:
   - `node -c app.js`: exit code `0`.
   - Chrome DevTools on `nagoya B.07` (`440x408`): Shrunk `f1_r3` to `120px` (`shrinkOk: true`, `tileAfterShrink: false`), dragged `f1_r3` into open space (`x: 320`, `overlap: null`, `collision: false`), and dragged back near `f1_r2` (`x: 250` flush join, `overlap: null`, `collision: false`).
+
+---
+
+### [2026-12-04] Progress #173: Furniture Metric Dimensions (`widthMm`/`depthMm`), 0–360° Rotation, HTML5 DnD, Collision Rejection, Telemetry & Undo/Redo (`app.js`, `styles.css`)
+- **Objective**: Equip every furniture item with `widthMm`/`depthMm` and `0–360°` rotation, native HTML5 drag-and-drop from sidebar to canvas drop point, SAT rotated collision detection (red + reject), live mouse (mm) & zoom telemetry, right-side real-time properties panel, and Undo/Redo for add/delete/move/rotate/resize.
+- **Changes**:
+  - `app.js` (`ROOM_PROPERTY_CATALOG`, `getPropertyPixelSize`): Added explicit `widthMm` and `depthMm` (`MM_TO_PX = 0.05`, `PX_TO_MM = 20`) and `rotation` (`0–360`) to all catalog and placed furniture items.
+  - `app.js` (`getRotatedPropCorners`, `getRotatedPropAABB`, `rotatedRectsOverlap`, `checkPropertiesCollision`, `findRoomFullyContainingRect`): Added SAT rotated-rectangle collision detection and rotated AABB room containment.
+  - `app.js` (`onPropertyPaletteDragStart`, `onCanvasPropertyDragOver`, `onCanvasPropertyDrop`): Implemented native HTML5 drag-and-drop placing furniture at exact drop coordinates with red collision preview (`.canvas-drop-preview.is-collision`) and placement rejection on overlap.
+  - `app.js` (`renderDenahkuStudio`, `updateStudioMouseCoords`): Added `.studio-telemetry-bar` displaying live mouse coordinates in `mm` and current zoom `%`.
+  - `app.js` & `styles.css` (`.studio-canvas-workspace`, `.studio-prop-panel`, `renderFurniturePropertyPanelHtml`): Added right-side properties panel with real-time `widthMm`, `depthMm`, and `rotation` (0–360°) inputs + delete button.
+  - `app.js` (`furnitureHistoryByFloor`, `undoFurnitureAction`, `redoFurnitureAction`): Added Undo/Redo toolbar buttons and `Ctrl+Z` / `Ctrl+Y` (`Ctrl+Shift+Z`) shortcuts covering add, delete, move, rotate, and resize.
+- **Verification**:
+  - `node -c app.js`: exit code `0`.
+  - Chrome DevTools on `nagoya B.07`: verified `catalogHasMm: true`, live `coordsText` (`Mouse: 2800 mm, 2240 mm`) & `zoomText` (`Zoom: 71%`), HTML5 DnD drop + red collision rejection (`previewCollisionRed: true`, `rejectedCollisionDrop: true`), real-time `widthMm`/`depthMm`/`rotation` (`70px x 40px`, `rotate(45deg)`), and Undo/Redo across edit, rotate, and delete.
