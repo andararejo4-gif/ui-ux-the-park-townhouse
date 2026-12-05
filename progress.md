@@ -6199,3 +6199,13 @@
 - **Verification**:
   - `node -c app.js`: exit code `0`; `styles.css` brace depth `0`.
   - Chrome DevTools on `Beranda` & `nagoya B.07`: `bannerHeight: 229`, `heroUnitHeight: 610`, `flex: "0 0 auto"`, `overflowX: 0`, `detailHasStudioDirectly: true`, `detailHasLauncher: false`.
+
+---
+
+### [2026-12-05] Progress #188: Shorten Spacing Before `#secBerandaUnitShowcase` on Site Plan, Fasilitas & Detail Unit (`styles.css`)
+- **Objective**: Reduce the large blank gap (~120–131px) above `#secBerandaUnitShowcase` when relocated to the bottom of `#panelSitePlan`, `#panelFasilitas`, and `#unitDetailView`.
+- **Changes**:
+  - `styles.css`: Added `:has(> #secBerandaUnitShowcase)` rules setting `padding-bottom: 8px !important` on `.siteplan-page-container`, `.fasilitas-main-hub`, `.fasilitas-subpage`, and `.unit-detail-dome-sheet`, and tightened `#secBerandaUnitShowcase` `margin-top` from `16px` to `8px` on those 3 pages (total gap `16px`).
+- **Verification**:
+  - `styles.css` brace depth `0`.
+  - Chrome DevTools on `SitePlan`, `Fasilitas`, and `UnitDetail` (`nagoya B.07`): all 3 report `prevPaddingBottom: "8px"`, `scMarginTop: "8px"`, `overflowX: 0`.

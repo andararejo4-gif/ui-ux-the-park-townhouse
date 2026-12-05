@@ -30780,17 +30780,24 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
   margin: 0;
 }
 
+#panelSitePlan:has(> #secBerandaUnitShowcase) > .siteplan-page-container,
+#panelFasilitas:has(> #secBerandaUnitShowcase) > .fasilitas-main-hub,
+#panelFasilitas:has(> #secBerandaUnitShowcase) > .fasilitas-subpage,
+#unitDetailView:has(> #secBerandaUnitShowcase) > .unit-detail-dome-sheet {
+  padding-bottom: 8px !important;
+}
+
 #panelSitePlan>#secBerandaUnitShowcase,
 #panelFasilitas>#secBerandaUnitShowcase {
   width: auto !important;
   max-width: none !important;
-  margin: 16px clamp(14px, 3.8vw, 18px) calc(var(--bottom-bar-height, 72px) + env(safe-area-inset-bottom, 16px) + 32px) !important;
+  margin: 8px clamp(14px, 3.8vw, 18px) calc(var(--bottom-bar-height, 72px) + env(safe-area-inset-bottom, 16px) + 32px) !important;
 }
 
 #unitDetailView>#secBerandaUnitShowcase {
   width: auto !important;
   max-width: none !important;
-  margin: 16px 18px calc(115px + env(safe-area-inset-bottom, 24px)) !important;
+  margin: 8px 18px calc(115px + env(safe-area-inset-bottom, 24px)) !important;
 }
 
 @media (min-width: 768px) {
