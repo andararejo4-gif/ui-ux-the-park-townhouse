@@ -6187,3 +6187,15 @@
 - **Verification**:
   - `node -c app.js`: exit code `0`.
   - Chrome DevTools at `390px` on `nagoya B.07`: `overflowX: 0`, `shareHeight: 66`, `shareSingleRow: true`, `usmCols: 2`, `initialLauncher: true`, `initialCanvas: false`, `afterClickCanvas: true`, `hasCloseBtn: true`, `afterCloseLauncher: true`.
+
+---
+
+### [2026-12-05] Progress #187: Restore Previous Unit Detail Design & Fix Beranda Top Hero Frame (`styles.css`, `app.js`)
+- **Objective**: Revert the compact Unit Detail changes from `5d622ee` back to the previous design and restore the collapsed top hero frame on Beranda (`#berandaTopVideoBanner` / `.beranda-top-hero-unit`).
+- **Root Cause**: An unclosed `.persona-unit-info {` rule with truncated diff text at line 23892 of `styles.css` caused `brace depth: 1`, invalidating all subsequent rules including `#panelBeranda .beranda-top-hero-unit { flex: 0 0 auto !important; }` and collapsing Beranda's top frame to `0px` height.
+- **Changes**:
+  - `styles.css`: Restored `.persona-unit-info`, `.persona-unit-name`, `.persona-unit-desc` at line 23892 (`brace depth: 0`).
+  - `app.js` & `styles.css`: Reverted the `5d622ee` Unit Detail overrides (removed `.detail-customizer-launcher`, 2-col `.usm-tags`, `.unit-share-referral-card--symbols` row override, and `#unitDetailView .unit-detail-section-card` padding override).
+- **Verification**:
+  - `node -c app.js`: exit code `0`; `styles.css` brace depth `0`.
+  - Chrome DevTools on `Beranda` & `nagoya B.07`: `bannerHeight: 229`, `heroUnitHeight: 610`, `flex: "0 0 auto"`, `overflowX: 0`, `detailHasStudioDirectly: true`, `detailHasLauncher: false`.

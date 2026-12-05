@@ -8398,7 +8398,6 @@ function getUnitNearbyRadiusData(unit) {
 }
 
 function renderUnitDetailFullExtensions(unit) {
-  detailCustomDenahExpanded = false;
   renderUnitDetailFloorplanAndCustomizer(unit);
   // 1. Surat Cinta Unit Excerpt
   const scData = getSuratCintaExcerptForUnit(unit);
@@ -11373,8 +11372,6 @@ function recalculateSuratPayment() {
     statusHeadline = 'Cicilan per Bulan (24 Bulan)';
     sisaBayarDesc = 'Cicilan in-house 24x flat (Bunga 0%)';
   } else if (currentSuratCalcScheme === 'kpr') {
-    hargaJual = Math.round(basePriceAtStage * 1.05);
-    dpPercent = 0.30;
     dpLabel = 'DP 30% (H+14)';
     const dpVal = Math.round(hargaJual * 0.30);
     sisaAmount = hargaJual - dpVal; // Plafon KPR
@@ -14752,46 +14749,10 @@ function saveCustomRoomLayout(containerId) {
   }
 }
 
-let detailCustomDenahExpanded = false;
-
-function toggleDetailCustomDenah(expand) {
-  detailCustomDenahExpanded = typeof expand === 'boolean' ? expand : !detailCustomDenahExpanded;
-  if (currentDetailUnitObj) {
-    renderUnitDetailFloorplanAndCustomizer(currentDetailUnitObj);
-  }
-}
-
 function renderUnitDetailFloorplanAndCustomizer(unit) {
-  const container = document.getElementById('detailCustomDenahSec');
-  if (!container) return;
-  if (!detailCustomDenahExpanded) {
-    const meta = getUnitPackageMeta(unit);
-    const targetLb = meta ? meta.displayLb : (unit?.lb || 75);
-    container.innerHTML = `
-      <div class="detail-customizer-launcher">
-        <div class="dcl-info">
-          <span class="detail-sec-tag">DENAHKU.COM · 2 LANTAI · LB ${targetLb} m²</span>
-          <strong class="dcl-title">Denah &amp; Kustomisasi Ruangan</strong>
-        </div>
-        <button type="button" class="btn-primary-forest dcl-open-btn" onclick="toggleDetailCustomDenah(true)">
-          <span>Buka Kustomisasi Ruang</span>
-        </button>
-      </div>
-    `;
-    return;
-  }
   const meta = getUnitPackageMeta(unit);
   const targetLb = meta ? meta.displayLb : (unit?.lb || 75);
   renderDenahkuStudio('detailCustomDenahSec', { unit: unit, lb: targetLb });
-  const head = container.querySelector('.denahku-studio-wrapper > .detail-sec-head');
-  if (head && !head.querySelector('.dcl-close-btn')) {
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'dcl-close-btn';
-    closeBtn.textContent = 'Tutup';
-    closeBtn.setAttribute('onclick', 'toggleDetailCustomDenah(false)');
-    head.appendChild(closeBtn);
-  }
 }
 
 function updateRoomInspectorValues(room) {

@@ -14694,15 +14694,6 @@ body {
   gap: 10px;
 }
 
-.unit-share-referral-card.unit-share-referral-card--symbols {
-  flex-direction: row !important;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 10px 12px;
-}
-
 .usr-head {
   display: flex;
   flex-direction: column;
@@ -20702,34 +20693,25 @@ body,
 }
 
 .usm-tags {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px;
-}
-
-@media (min-width: 720px) {
-  .usm-tags {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .usm-pill {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 5px;
   background: #ffffff;
   border: 1px solid #dcd5c7;
-  padding: 5px 7px;
-  border-radius: 7px;
-  font-size: 10.5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
   font-weight: 600;
-  line-height: 1.25;
   color: #1e293b;
-  min-width: 0;
 }
 
 .usm-dot {
-  flex: 0 0 5px;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -23908,7 +23890,7 @@ body,
   margin: 0 0 12px !important;
 }
 
-... [truncated for diff preview] .persona-unit-specs-row {
+.persona-unit-specs-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 12px;
@@ -31001,56 +30983,4 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 .canvas-drop-preview.is-collision {
   border-color: #ef4444;
   background: rgba(239, 68, 68, 0.28);
-}
-
-.detail-customizer-launcher {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.dcl-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.dcl-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: #11332a;
-}
-
-.dcl-open-btn {
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.denahku-studio-wrapper > .detail-sec-head {
-  position: relative;
-}
-
-.dcl-close-btn {
-  position: absolute;
-  top: 0;
-  right: 0;
-  min-height: 32px;
-  padding: 4px 10px;
-  border-radius: 7px;
-  border: 1px solid rgba(17, 51, 42, 0.22);
-  background: #eef5f1;
-  color: #11332a;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-#unitDetailView .unit-detail-section-card {
-  padding: 12px;
 }
