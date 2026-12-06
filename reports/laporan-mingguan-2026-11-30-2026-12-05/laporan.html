@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Laporan Mingguan Divisi IT - 30 November s.d. 5 Desember 2026</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2f3a35;
+    font-size: 9pt;
+    line-height: 1.48;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+  .page:last-child { page-break-after: auto; }
+
+  .ph {
+    position: absolute; top: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7pt; font-weight: 700; letter-spacing: .5px;
+    color: #b08a3e; text-transform: uppercase;
+    border-bottom: 1.3px solid #16365c; padding-bottom: 2.2mm;
+  }
+  .ph .ph-r { color: #16365c; letter-spacing: .4px; }
+  .pf {
+    position: absolute; bottom: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.6pt; color: #6b746e;
+    border-top: 1px solid #d9d2c3; padding-top: 2mm;
+  }
+  .pc { position: absolute; top: 19mm; left: 15mm; right: 15mm; bottom: 17mm; }
+
+  .eyebrow {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.4pt; font-weight: 700; letter-spacing: 1.1px;
+    color: #b08a3e; text-transform: uppercase; margin-bottom: 1.4mm;
+  }
+  h2.sec {
+    margin: 0 0 3.6mm; padding-left: 3mm;
+    border-left: 3.2px solid #c9a45c;
+    color: #16365c; font-size: 14pt; line-height: 1.2; font-weight: 700;
+  }
+  h3.sub { margin: 3.4mm 0 1.8mm; color: #16365c; font-size: 10.2pt; font-weight: 700; }
+  h4.sub2 { margin: 2.8mm 0 1.4mm; color: #1f4f7a; font-size: 9.2pt; font-weight: 700; }
+  p { margin: 0 0 2.5mm; }
+  .muted { color: #5c6860; }
+  .small { font-size: 8pt; }
+  .tiny { font-size: 7.4pt; }
+  b { color: #22302a; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: .92em; }
+
+  table.data { width: 100%; border-collapse: collapse; }
+  table.data th, table.data td {
+    border: 1px solid #b9c4b2; padding: 1.55mm 2mm;
+    text-align: left; vertical-align: top;
+    font-size: 7.9pt; line-height: 1.38;
+  }
+  table.data thead th {
+    background: #3c6b46; color: #fff; font-family: Georgia, serif;
+    font-size: 7.9pt; font-weight: 700; padding-top: 1.9mm; padding-bottom: 1.9mm;
+  }
+  table.data thead.navy th { background: #1f3864; border-color: #1f3864; }
+  table.data tbody tr:nth-child(even) td { background: #f7f9f3; }
+  table.data.navy td { border-color: #c3cad6; }
+  table.data.navy tbody tr:nth-child(even) td { background: #f5f7fb; }
+  table.data td.total { font-weight: 700; background: #eef4ea !important; }
+  table.data.compact th, table.data.compact td { padding: 1.25mm 1.7mm; font-size: 7.35pt; line-height: 1.32; }
+  table.data.tinytext th, table.data.tinytext td { font-size: 7.15pt; line-height: 1.3; }
+
+  .pill {
+    display: inline-block; font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 6.6pt; font-weight: 700; letter-spacing: .3px;
+    padding: .5mm 1.5mm; border-radius: 1.2px; border: 1px solid; white-space: nowrap;
+  }
+  .p-live, .p-ok { color: #2f6b3e; border-color: #9cc0a1; background: #f2f8ef; }
+  .p-high { color: #9c3b2e; border-color: #d9a79c; background: #fdf3f1; }
+  .p-med { color: #8a6a1f; border-color: #d8c290; background: #fbf5e6; }
+  .p-navy { color: #1f3864; border-color: #9fb0cc; background: #f4f6fb; }
+  .p-kuning { color: #7a5c1d; border-color: #d8c290; background: #fbf3e0; }
+  .p-draft { color: #5a6470; border-color: #b9c1cc; background: #f2f4f7; }
+
+  .note {
+    border: 1px solid #e2cfa0; background: #fbf3e0;
+    padding: 2.5mm 3.2mm; font-size: 7.9pt; line-height: 1.44; margin-top: 3mm;
+  }
+  .note b { color: #7a5c1d; }
+  .note .note-title { font-weight: 700; color: #6b5417; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.6pt; letter-spacing: .4px; text-transform: uppercase; }
+
+  .bizbox {
+    border: 1px solid #1f3864; background: #f5f7fb;
+    padding: 3mm 3.4mm; font-size: 8.2pt; line-height: 1.46; margin-top: 3mm;
+  }
+  .bizbox .t { color: #16365c; font-weight: 700; font-size: 8.6pt; display: block; margin-bottom: 1mm; }
+
+  .kpi { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.6mm; margin: 3.4mm 0 3mm; }
+  .kpi .k { border: 1px solid #c9a45c; background: #fdfbf5; text-align: center; padding: 2.6mm 1.4mm 2.2mm; }
+  .kpi .n { font-size: 15pt; font-weight: 700; color: #16365c; line-height: 1; }
+  .kpi .l { margin-top: 1.3mm; font-family: "Segoe UI", Arial, sans-serif; font-size: 6.7pt; color: #5c6860; line-height: 1.3; }
+  .kpi .k.gold .n { color: #8a6a1f; }
+
+  .cover-head { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 2mm; }
+  .cover-left { padding-top: 2mm; }
+  .cover-left img { width: 31mm; display: block; }
+  .cover-right { width: 111mm; text-align: right; }
+  .cover-conf { font-family: "Segoe UI", Arial, sans-serif; font-size: 7.2pt; font-weight: 700; letter-spacing: 1px; color: #8a6a1f; }
+  .cover-title { margin-top: 1.4mm; font-size: 27pt; line-height: 1.02; font-weight: 700; color: #16365c; letter-spacing: .2px; }
+  .cover-sub { margin-top: 1.8mm; font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt; font-weight: 700; letter-spacing: .55px; color: #1f4f7a; line-height: 1.35; }
+  .cover-date { margin-top: 1.6mm; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.2pt; font-weight: 600; color: #6b5417; letter-spacing: .5px; }
+  .cover-summary { margin-top: 2.6mm; font-size: 8pt; line-height: 1.46; color: #3d4842; }
+  .cover-rule { margin-top: 4.4mm; height: 2.2px; background: #c9a45c; }
+  .cover-rule2 { margin-top: 1.1mm; height: 2.6px; background: #1f3864; }
+
+  .statusbox { display: flex; gap: 5mm; margin-top: 4.6mm; }
+  .statusbox .sb { flex: 1; text-align: center; padding: 2.4mm 3mm; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.8pt; font-weight: 700; line-height: 1.4; }
+  .sb-draft { border: 1px solid #b9c6dd; background: #e9eef8; color: #2b4266; }
+  .sb-kuning { border: 1px solid #dfc78f; background: #fbf3df; color: #7a5c1d; }
+
+  .idtable { width: 100%; border-collapse: collapse; }
+  .idtable th { background: #1f3864; color: #fff; font-size: 8.3pt; font-weight: 700; text-align: left; padding: 1.9mm 2.4mm; border: 1px solid #1f3864; }
+  .idtable td { border: 1px solid #c3cad6; padding: 1.55mm 2.4mm; font-size: 7.9pt; line-height: 1.38; vertical-align: top; }
+  .idtable td.k { width: 29%; background: #f0f2f5; font-weight: 700; }
+
+  table.toc { width: 100%; border-collapse: collapse; }
+  table.toc td { border: 1px solid #c3cad6; padding: 1.9mm 2.4mm; font-size: 8.4pt; }
+  table.toc td.n { width: 9mm; font-weight: 700; color: #1f3864; text-align: center; }
+  table.toc td.l { font-weight: 700; color: #22302a; }
+  table.toc td.d { color: #5c6860; font-size: 7.8pt; }
+  table.toc td.p { width: 11mm; text-align: right; color: #5c6860; font-weight: 700; }
+  table.toc tr.sec td { background: #eef1f6; }
+
+  .question { display: flex; border: 1px solid #c9d2df; background: #f8f9fc; margin-bottom: 2.2mm; }
+  .question .qn { flex: 0 0 12mm; background: #1f3864; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 10pt; }
+  .question .qb { flex: 1; padding: 2mm 2.6mm; font-size: 8pt; line-height: 1.42; }
+  .question .qb b { color: #16365c; }
+
+  .sign { display: flex; justify-content: space-between; margin-top: 4mm; }
+  .sign .blk { width: 54mm; border: 1px solid #d8cfba; background: #fdfbf5; padding: 2.6mm 3mm; font-size: 8pt; color: #44504a; min-height: 34mm; }
+  .sign .blk .role { font-family: "Segoe UI", Arial, sans-serif; font-size: 7.2pt; font-weight: 700; letter-spacing: .5px; color: #8a6a1f; text-transform: uppercase; }
+  .sign .blk .who { margin-top: 1.5mm; font-weight: 700; color: #22302a; }
+  .sign .blk .line { margin-top: 12mm; border-top: 1px solid #44504a; padding-top: 1.4mm; font-size: 7.4pt; }
+  .sign .blk .date { margin-top: 1mm; font-size: 7.2pt; color: #5c6860; }
+
+  .snapgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 5.5mm; margin-top: 3mm; }
+  .snap { border: 1px solid #dcd4c3; background: #faf8f2; padding: 2.2mm; }
+  .snap img { width: 100%; height: 56mm; object-fit: contain; display: block; background: #fff; border: 1px solid #eee7d8; }
+  .snap .cap { margin-top: 1.8mm; font-size: 7.4pt; line-height: 1.38; color: #44504a; }
+  .snap .cap b { color: #22302a; }
+  .snap .tag { float: right; font-family: "Segoe UI", Arial, sans-serif; font-size: 6.4pt; font-weight: 700; color: #8a6a1f; letter-spacing: .4px; }
+  .snapstack { display: flex; flex-direction: column; gap: 3mm; margin-top: 2.5mm; }
+  .snapstack .snap img { height: auto; max-height: 36mm; }
+
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; }
+  .feature-list { margin: 0; padding-left: 4.5mm; font-size: 8pt; line-height: 1.5; }
+  .feature-list li { margin-bottom: .8mm; }
+  .flatlist { margin: 0; padding-left: 4.2mm; font-size: 8pt; line-height: 1.48; }
+  .flatlist li { margin-bottom: 1.1mm; }
+  .phasebar { display: flex; gap: 1.4mm; margin: 2.8mm 0 3.2mm; }
+  .phasebar .phb { flex: 1; border: 1px solid #c3cad6; padding: 1.8mm 1.2mm; text-align: center; font-family: "Segoe UI", Arial, sans-serif; font-size: 6.7pt; line-height: 1.28; color: #4a5550; }
+  .phasebar .phb b { display: block; font-size: 8pt; color: #16365c; }
+  .phasebar .phb.active { border-color: #c9a45c; background: #fbf3e0; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 : COVER ================= -->
+<div class="page">
+  <div class="pc" style="top:12mm;">
+    <div class="cover-head">
+      <div class="cover-left">
+        <img src="assets/logo-arm.jpg" alt="Logo PT Andara Rejo Makmur" />
+      </div>
+      <div class="cover-right">
+        <div class="cover-conf">CONFIDENTIAL INTERNAL</div>
+        <div class="cover-title">LAPORAN<br/>MINGGUAN</div>
+        <div class="cover-sub">DIVISI IT: THE PARK TOWNHOUSE,<br/>SALES OS, INFRASTRUKTUR &amp; ANDARA ARCHITECT</div>
+        <div class="cover-date">30 NOVEMBER - 5 DESEMBER 2026 &nbsp;|&nbsp; PEKAN KE-49</div>
+      </div>
+    </div>
+
+    <div class="cover-rule"></div>
+    <div class="cover-rule2"></div>
+
+    <div class="statusbox">
+      <div class="sb sb-draft">STATUS DOKUMEN<br/>DRAFT - MENUNGGU PEMERIKSAAN DAN PENGESAHAN</div>
+      <div class="sb sb-kuning">STATUS DIVISI IT<br/>KUNING - 80-94% TARGET, MENUNGGU UAT BISNIS</div>
+    </div>
+
+    <h3 class="sub" style="margin-top:5.4mm;">Identitas Laporan</h3>
+    <table class="idtable">
+      <thead><tr><th colspan="2">Isian Laporan Mingguan</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Perusahaan / ekosistem</td><td>PT Andara Rejo Makmur: The Park Townhouse (Sukoharjo), Developer Sales OS (SaaS multi-tenant), Andara ERP, dan Andara OS.</td></tr>
+        <tr><td class="k">Divisi / penyusun</td><td>Divisi IT. Konsolidasi lintas pelapor: Taufika (Web The Park), Abiyyu Abdiffatir Al Majid (Sales OS, ERP, infrastruktur), dan pelapor IT-kantor.</td></tr>
+        <tr><td class="k">Periode pelaporan</td><td>Senin, 30 November 2026 sampai Sabtu, 5 Desember 2026 (pekan ke-49).</td></tr>
+        <tr><td class="k">Nomor dokumen</td><td>IT-LM-03-DES-2026 - laporan mingguan konsolidasi, versi 1.0.</td></tr>
+        <tr><td class="k">Cakupan pekerjaan</td><td>DEV-39 s.d. DEV-88 (aplikasi web) dan P-154 s.d. P-226 (platform, ERP, infrastruktur). Total 107 butir dan paket kerja terverifikasi.</td></tr>
+        <tr><td class="k">Dokumen sumber</td><td>(1) Laporan Mingguan Taufika, 43 halaman; (2) Laporan Mingguan Abbi, 54 halaman; (3) Laporan Mingguan IT-kantor, 16 halaman; (4) Roadmap Strategis PT ARM 2026-2031, 167 halaman; (5) Pedoman Induk GCG dan Operational ARM-GCG-PDM-001 Edisi 3.0, 30 November 2026.</td></tr>
+        <tr><td class="k">Klasifikasi</td><td><b>CONFIDENTIAL INTERNAL</b>. Tidak diedarkan ke luar perusahaan tanpa izin Direksi.</td></tr>
+        <tr><td class="k">Status pengesahan</td><td><b>DRAFT</b>. Menunggu pemeriksaan Lead IT/CTO dan pengesahan Direksi.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note" style="margin-top:4.6mm;">
+      <div class="note-title">Tesis laporan pekan ini</div>
+      Divisi IT tidak sekadar menambah fitur. Pekan ini tiga lapisan ekosistem ditata sekaligus: <b>etalase jual</b> yang membuat harga dan produk terlihat konsisten, <b>tata kelola penjualan</b> yang memisahkan data antar-SM dan mitra, serta <b>infrastruktur dan AI</b> yang menurunkan biaya per unit. Di atas fondasi itu, laporan ini menempatkan <b>Roadmap Andara Architect 2026-2031</b> sebagai jalur bisnis berikutnya, dengan gerbang GCG yang sudah disediakan perusahaan, bukan mekanisme baru buatan Divisi IT.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 1 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 2 : DAFTAR ISI ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Navigasi Dokumen</div>
+    <h2 class="sec">Daftar Isi dan Cara Membaca Laporan</h2>
+
+    <table class="toc">
+      <tr class="sec"><td class="n">-</td><td class="l">Ringkasan Eksekutif: Satu Pekan, Tiga Lapisan Ekosistem</td><td class="d">Angka kunci dan narasi untuk Direksi</td><td class="p">3</td></tr>
+      <tr><td class="n">1</td><td class="l">Kondisi Awal dan Kondisi Akhir Pekan</td><td class="d">Perbandingan keadaan, bukan daftar pekerjaan</td><td class="p">4</td></tr>
+      <tr><td class="n">2</td><td class="l">Nilai Bisnis yang Sudah Terlihat</td><td class="d">Manfaat per pemangku kepentingan dan ukurannya</td><td class="p">5</td></tr>
+      <tr><td class="n">3</td><td class="l">Etalase Jual: The Park Townhouse</td><td class="d">54 butir web, harga, denah, booking, pengalaman pembeli</td><td class="p">6</td></tr>
+      <tr><td class="n">4</td><td class="l">Tata Kelola Penjualan: Sales OS dan Andara ERP</td><td class="d">Isolasi data, komisi, portal mitra, ERP live satu hari</td><td class="p">8</td></tr>
+      <tr><td class="n">5</td><td class="l">Infrastruktur, AI, dan Efisiensi Biaya</td><td class="d">Kapasitas 3x, biaya rutin turun, mesin konten</td><td class="p">10</td></tr>
+      <tr><td class="n">6</td><td class="l">Masalah, Akar Masalah, dan Pemulihan</td><td class="d">24 kendala web dan 8 kelompok risiko platform</td><td class="p">12</td></tr>
+      <tr><td class="n">7</td><td class="l">Dampak Bisnis dan Agenda Investasi</td><td class="d">Delapan keputusan yang menunggu persetujuan</td><td class="p">13</td></tr>
+      <tr class="sec"><td class="n">8</td><td class="l">Roadmap Andara Architect 2026-2031 Berlandaskan GCG</td><td class="d">Lima pilar, tujuh fase, target korporat, kebutuhan sumber daya</td><td class="p">14</td></tr>
+      <tr><td class="n">9</td><td class="l">Matriks GCG atas Kinerja Divisi IT</td><td class="d">TARIF, peran A/R/C/I, uji silang CC-01 s.d. CC-06</td><td class="p">19</td></tr>
+      <tr><td class="n">10</td><td class="l">Register Risiko dan Rencana Tindak Lanjut</td><td class="d">12 risiko residual dan agenda 6-19 Desember 2026</td><td class="p">20</td></tr>
+      <tr><td class="n">11</td><td class="l">Penutup, Pernyataan, dan Pengesahan</td><td class="d">Rekapitulasi akhir dan tanda tangan</td><td class="p">22</td></tr>
+      <tr><td class="n">A</td><td class="l">Lampiran A: Metodologi, Definisi Status, dan Keterbatasan</td><td class="d">Cara angka dibaca dan sumber dokumen</td><td class="p">23</td></tr>
+      <tr><td class="n">B</td><td class="l">Lampiran B: Snapshot Bukti Visual Etalase Jual</td><td class="d">Delapan tangkapan layar terverifikasi DevTools</td><td class="p">24</td></tr>
+    </table>
+
+    <h3 class="sub" style="margin-top:6mm;">Empat pertanyaan yang dijawab laporan ini</h3>
+    <div class="question">
+      <div class="qn">Q1</div>
+      <div class="qb"><b>Apa yang berubah bagi bisnis?</b> Bukan jumlah commit, tetapi harga yang tidak lagi salah, pembeli yang bisa menyelesaikan booking, dan data penjualan yang tidak tercampur. Lihat Bab 1 dan Bab 2.</div>
+    </div>
+    <div class="question">
+      <div class="qn">Q2</div>
+      <div class="qb"><b>Berapa nilainya?</b> Efisiensi rutin lebih dari Rp7 juta per bulan, kredit video turun 44%, kapasitas cloudphone naik dari 1 menjadi 8-12 HP paralel, dan BEP turun dari 9 menjadi 2-3 unit per bulan. Lihat Bab 5 dan Bab 7.</div>
+    </div>
+    <div class="question">
+      <div class="qn">Q3</div>
+      <div class="qb"><b>Apa yang masih berisiko?</b> Dua belas risiko residual terbuka, termasuk UAT bisnis yang belum bertanda tangan dan empat item rilis 1 Desember yang status produksinya belum dikonfirmasi. Lihat Bab 6 dan Bab 10.</div>
+    </div>
+    <div class="question">
+      <div class="qn">Q4</div>
+      <div class="qb"><b>Ke mana arah berikutnya?</b> Andara Architect sebagai unit lima pilar dengan target komersial kuartal ketiga 2028, dijalankan lewat tujuh fase F0-F6 dan gerbang GCG yang sudah ada. Lihat Bab 8.</div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Prinsip konsolidasi</div>
+      Tiga pelapor memakai penomoran, satuan, dan definisi status yang berbeda. Laporan ini menyeragamkan semuanya lebih dulu, lalu menyebut perbedaan sebagai keterbatasan, bukan menghapusnya. Angka 107 adalah penjumlahan 54 butir web dan 53 paket platform; angka 443 adalah tiga rangkaian tes terpisah (362 + 41 + 40) dan tidak digabung menjadi klaim "semua sistem lulus". Setiap angka dapat ditelusuri ke dokumen sumber pada Lampiran A.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 2 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 3 : RINGKASAN EKSEKUTIF ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Ringkasan Eksekutif</div>
+    <h2 class="sec">Satu Pekan, Tiga Lapisan Ekosistem</h2>
+
+    <p>Pekan 30 November sampai 5 Desember 2026 adalah pekan ketika Divisi IT berhenti sekadar menambah fitur dan mulai menata tiga lapisan yang menopang seluruh rencana perusahaan: <b>lapisan penjualan</b> berupa etalase digital The Park Townhouse, <b>lapisan tata kelola penjualan</b> berupa Developer Sales OS dan Andara ERP, serta <b>lapisan infrastruktur</b> berupa migrasi penuh ke Contabo Cloud VPS 12. Ketiganya diselesaikan dalam enam hari kerja, dengan bukti yang dapat diperiksa ulang.</p>
+
+    <div class="kpi">
+      <div class="k"><div class="n">107</div><div class="l">BUTIR &amp; PAKET KERJA<br/>54 web + 53 platform</div></div>
+      <div class="k"><div class="n">443</div><div class="l">TES OTOMATIS LULUS<br/>362 + 41 + 40, nol gagal</div></div>
+      <div class="k gold"><div class="n">&gt;Rp7 jt</div><div class="l">HEMAT PER BULAN<br/>proyeksi 100 akun cloudphone</div></div>
+      <div class="k"><div class="n">0</div><div class="l">ERROR 503 WA AI<br/>nol pelanggaran guardrail</div></div>
+      <div class="k"><div class="n">91%</div><div class="l">HEADROOM SERVER<br/>42 GB RAM masih idle</div></div>
+    </div>
+
+    <h3 class="sub">Narasi pekan dalam satu paragraf untuk Direksi</h3>
+    <p>Yang paling menentukan bukan jumlah 107 butir, melainkan apa yang sudah tidak lagi menjadi risiko. Etalase digital sekarang menampilkan harga yang tidak sinkron dan halaman yang rusak akibat tag HTML tidak tertutup, memiliki <b>30 unit dengan harga resmi yang identik di seluruh modul</b> (site plan, katalog, detail unit, kalkulator, dan pesanan booking), serta nol overflow horizontal pada rentang layar 360-1440 px. Di sisi operasional, hierarki penjualan kini terisolasi di level basis data: seorang Sales Manager hanya melihat timnya sendiri, kode undangan tim bersifat unik per tenant, dan komisi dapat dihitung hingga desimal per skema pembayaran. Porta mitra diberikan dari kartu angka nol dan diberi Document Vault berpratinjau. Infrastruktur dipindahkan ke server dengan kapasitas <b>3x CPU dan 6x RAM</b> tanpa downtime panjang, dan biaya rutin proyek untuk 100 akun cloudphone turun dari <b>Rp10,24 juta</b> menjadi <b>Rp2,01-3,05 juta per bulan</b>. Laporan ini menempatkan semua itu sebagai risiko residual terbuka pada Bab 10, bukan sebagai catatan kaki.</p>
+
+    <h3 class="sub">Tiga lapisan yang ditata pekan ini</h3>
+    <table class="data navy compact">
+      <thead><tr><th style="width:16%">Lapisan</th><th style="width:28%">Sistem</th><th>Yang berubah pekan ini dan mengapa penting bagi bisnis</th><th style="width:14%">Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Etalase jual</b></td><td>Web interaktif The Park Townhouse, 30 unit, 3 klaster</td><td>Harga resmi 30 unit tersinkron di lima modul; studio kustomisasi ruangan presisi milimeter; alur booking-autentikasi-pembayaran utuh; dan tampilan yang tidak lagi rusak di layar kecil.</td><td><span class="pill p-ok">TERVERIFIKASI</span></td></tr>
+        <tr><td><b>Tata kelola jual</b></td><td>Developer Sales OS multi-tenant, Andara ERP</td><td>Isolasi data SM-SE, kode tim unik, komisi desimal per skema bayar, portal mitra, dan Document Vault; pembatasan paket SaaS, AI WhatsApp, dan pricelist resmi.</td><td><span class="pill p-ok">LIVE</span><br/><span class="pill p-med">UAT BELUM</span></td></tr>
+        <tr><td><b>Infrastruktur &amp; AI</b></td><td>Contabo VPS 12, Andara ERP, pabrik konten</td><td>Satu server menampung 100% stack (4 DB, 6 PM2, 7 domain SSL), ERP live dalam satu hari, biaya kredit video turun 44%, remote support Rp0.</td><td><span class="pill p-ok">ONLINE</span><br/><span class="pill p-med">MEDIA PAUSED</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="bizbox">
+      <span class="t">Kesimpulan satu kalimat</span>
+      Fondasi teknis untuk menjual, mengelola, dan mengukur sudah berdiri; yang belum ada adalah <b>tanda tangan penerimaan bisnis</b> atas fondasi itu. Karena itulah Divisi IT menilai dirinya <b>KUNING</b>, bukan hijau, dan menempatkan UAT serta konfirmasi status rilis sebagai prioritas pertama pada 6-19 Desember 2026.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 3 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 4 : BAB 1 ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 01</div>
+    <h2 class="sec">Kondisi Awal dan Kondisi Akhir Pekan</h2>
+
+    <p>Tabel berikut sengaja disusun sebagai perbandingan keadaan, bukan daftar pekerjaan. Inilah bentuk yang paling mudah dibaca Direksi: apa yang tadinya bermasalah, dan bagaimana keadaannya sekarang.</p>
+
+    <table class="data compact">
+      <thead><tr><th style="width:15%">Aspek</th><th style="width:28%">Sebelum (akhir November 2026)</th><th style="width:32%">Sesudah (5 Desember 2026)</th><th>Bukti</th></tr></thead>
+      <tbody>
+        <tr><td><b>Konsistensi harga</b></td><td>Harga tersebar di 4-5 modul tanpa satu sumber kebenaran; unit terjual tampil "Rp 0 juta" dan duplikasi ID klaster membingungkan.</td><td>Pricelist resmi 30 unit (CK, CT12, CT24, KPR) sinkron ke PRICE_CATALOG, CATALOG_INVENTORY, SITEPLAN_DATA, showcase, kalkulator, dan buildBookingOrder; 30/30 unit cocok dengan tabel Excel; unit terjual tampil "Terjual".</td><td class="tiny">DEV-48, DEV-58, DEV-83</td></tr>
+        <tr><td><b>Kualitas tampilan</b></td><td>Tag hero tidak tertutup, tag orphan, ID duplikat, overflow 522 px pada viewport 504 px.</td><td>DOM bersih, overflow-x hidden menyeluruh, 0 overflow horizontal pada 360/390/414/720/768/1024/1440 px dan 0 tombol terpotong.</td><td class="tiny">DEV-41, DEV-50, DEV-88</td></tr>
+        <tr><td><b>Navigasi</b></td><td>Bottom bar 6 tab tidak konsisten, tombol kembali bertumpuk, widget pintu awal menduplikasi navigasi dan menutupi label.</td><td>Satu navbar per halaman, bottom bar 4 menu final, tombol kembali biru 44x44 px seragam di seluruh mode, show-hide per mode.</td><td class="tiny">DEV-39, 42, 46, 55, 64, 65</td></tr>
+        <tr><td><b>Studio kustomisasi</b></td><td>Ruangan bergeser sendiri, dinding bersama tidak ikut, properti meluber keluar kanvas, tidak ada batas tabrakan.</td><td>Dinding bersama bergeser berantai, snap magnetik 14 px, penyusutan properti proporsional, 18/18 tepi bersama rapat, furniture presisi mm dengan undo/redo.</td><td class="tiny">DEV-68/69, 80, 84-87</td></tr>
+        <tr><td><b>Isolasi data penjualan</b></td><td>Identitas pengguna masih hardcode; data SM dan SE bercampur; tidak ada kode undangan tim.</td><td>authSession menggantikan identitas hardcode; migrasi 0044-0045 memberi supervisor_email, email dan kode SM-SE-XXXXXX; dashboard, laporan, field log, dan GPS terpisah per SM.</td><td class="tiny">P-166-P-169</td></tr>
+        <tr><td><b>Infrastruktur</b></td><td>Server lama hades 7,8 GB RAM, disk 64% terpakai, UFW mati, mentok 1 ponsel (OOM).</td><td>Contabo VPS 12: 12 vCPU, 47 GB RAM, 387 GB SSD, UFW aktif, RAM 4,1/47 GB, disk 32/387 GB (9%), load 0,71, uptime 15 jam 58 menit.</td><td class="tiny">P-206, P-208</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Angka kunci yang boleh dipakai dalam rapat</h3>
+    <table class="data navy compact">
+      <thead><tr><th style="width:52%">Volume kerja</th><th>Mutu, biaya, dan kepatuhan</th></tr></thead>
+      <tbody>
+        <tr><td>Butir pekerjaan web (DEV)</td><td><b>54 butir</b> dari 50 kode DEV-39 s.d. DEV-88</td></tr>
+        <tr><td>Paket kerja platform (P)</td><td><b>53 paket</b> P-154 s.d. P-208, termasuk 11 migrasi PostgreSQL</td></tr>
+        <tr><td>Tes otomatis lulus</td><td><b>443</b> (362 + 41 + 40) dari tiga rangkaian terpisah, 0 gagal</td></tr>
+        <tr><td>Rute Andara ERP merespons</td><td><b>50/50</b> rute, 0 error log, 200 di login dan 307 redirect</td></tr>
+        <tr><td>Render arsitek terverifikasi</td><td><b>66/66</b> titik impas, 1.062 kombinasi format x cluster x tipe</td></tr>
+        <tr><td>Risiko &amp; agenda</td><td><b>12 risiko residual</b> (R-01 s.d. R-12) dan <b>13 agenda</b> 6-19 Desember 2026</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-title">Cara membaca angka</div>
+      Angka 443 berasal dari tiga rangkaian berbeda (362 tes pada 61 berkas, 41 tes pabrik video, dan 40 tes AI WhatsApp) dan sengaja tidak digabung menjadi klaim "semua sistem lulus" karena cakupan tiap rangkaian berbeda. Angka 107 adalah penjumlahan butir web (54) dan paket kerja platform (53), dua satuan yang memang berbeda. Rekonsiliasi rincian, termasuk perbedaan antar pelapor, disajikan pada Lampiran A.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 4 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 5 : BAB 2 ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 02</div>
+    <h2 class="sec">Nilai Bisnis yang Sudah Terlihat</h2>
+
+    <p>Bagian ini menjawab pertanyaan yang paling sering diajukan pemilik usaha: apa manfaatnya, untuk siapa, dan bisa diukur dengan apa. Setiap baris menghubungkan satu hasil teknis dengan satu akibat bisnis yang dapat dirasakan.</p>
+
+    <table class="data compact">
+      <thead><tr><th style="width:19%">Dampak bisnis</th><th style="width:25%">Sebelum</th><th style="width:34%">Sesudah pekan ini</th><th>Ukuran</th></tr></thead>
+      <tbody>
+        <tr><td><b>Harga tidak lagi menjadi sumber sengketa</b></td><td>Calon pembeli dan sales melihat angka berbeda di halaman berbeda.</td><td>Satu pricelist resmi mengalir ke site plan, katalog, detail unit, kalkulator, dan booking. Unit terjual tidak lagi tampil Rp 0.</td><td>30/30 unit cocok dengan Excel; 5 modul tersinkron.</td></tr>
+        <tr><td><b>Pengalaman pembeli layak di ponsel</b></td><td>Halaman rusak, tombol terpotong, dan konten meluber di layar kecil.</td><td>Alur kavling, detail unit, booking, autentikasi, dan pembayaran berjalan pada 360-1440 px tanpa overflow.</td><td>7 rentang layar, 0 overflow, 0 tombol terpotong.</td></tr>
+        <tr><td><b>Penjualan bisa diawasi per tim</b></td><td>Data SM dan SE bercampur; setiap orang bisa melihat data yang bukan haknya.</td><td>Isolasi di level basis data, kode tim unik, dashboard dan laporan per SM, serta jejak audit untuk perubahan penting.</td><td>4 paket akun, 11 migrasi DB, 6 PM2 tervalidasi.</td></tr>
+        <tr><td><b>ERP menjadi tempat jejak audit</b></td><td>Keputusan dan persetujuan tersebar di percakapan dan berkas manual.</td><td>ERP live dalam satu hari: 16 fitur end-to-end, RBAC 6 peran, 2FA TOTP, LogAudit, dan 50/50 rute merespons.</td><td>0 error log; 200 login; 307 redirect.</td></tr>
+        <tr><td><b>Biaya infrastruktur turun, kapasitas naik</b></td><td>Server lama mentok satu ponsel, lisensi remote berbayar, dan biaya cloudphone membengkak.</td><td>Satu server menampung 100% stack; remote support Rp0; biaya 100 akun turun lebih dari 70%; headroom 91%.</td><td>&gt;Rp7 juta/bulan; BEP 9 menjadi 2-3 unit.</td></tr>
+        <tr><td><b>Produksi konten lebih murah dan cepat</b></td><td>Video 72 kredit, satu sudut, proses manual, dan kualitas audio tidak konsisten.</td><td>Video 40 kredit dengan 4 klip dan 8 POV; 35 template arsitek; 66/66 render terverifikasi; Agent Clipper 5 pekerjaan tanpa gagal.</td><td>Kredit -44%; 1.062 kombinasi; 3.500 ms respons WA.</td></tr>
+        <tr><td><b>Rilis lebih terkendali</b></td><td>Perbaikan menumpuk, stylesheet terpotong, dan regresi muncul setelah perubahan kecil.</td><td>443 tes lulus, audit DOM headless, 7 rentang layar, checkpoint per tahap, dan pemulihan stylesheet 6.723 baris.</td><td>0 kegagalan tes; 0 error konsol pada alur utama.</td></tr>
+        <tr><td><b>Fondasi Andara Architect siap</b></td><td>Ambisi lima pilar belum punya data, standar, dan jejak audit yang menyatu.</td><td>F0 penguncian data tercapai secara teknis: 30 unit satu sumber, studio 1:20, 66/66 render, ERP, 443 tes, dan gerbang GCG.</td><td>80-94% target F0; status KUNING.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Siapa mendapat manfaat dan dalam bentuk apa</h3>
+    <table class="data navy compact">
+      <thead><tr><th style="width:20%">Pemangku kepentingan</th><th>Manfaat langsung</th><th style="width:22%">Keputusan yang terbantu</th></tr></thead>
+      <tbody>
+        <tr><td><b>Direksi</b></td><td>Melihat kesiapan produk, risiko residual, dan kebutuhan investasi dalam satu dokumen yang bisa ditindaklanjuti.</td><td>Persetujuan investasi dan prioritas 2027.</td></tr>
+        <tr><td><b>Finance</b></td><td>Harga, komisi, dan skema pembayaran berasal dari satu sumber; selisih dapat direkonsiliasi per tenant.</td><td>Penetapan tarif dan batas komisi.</td></tr>
+        <tr><td><b>Sales &amp; Marketing</b></td><td>Materi jual konsisten, portal mitra, kartu kode tim, dan tautan referral yang bisa dilacak.</td><td>Peluncuran program mitra dan komisi.</td></tr>
+        <tr><td><b>Pembeli</b></td><td>Melihat harga, denah, fasilitas, dan simulasi KPR yang sama di setiap layar, lalu menyelesaikan booking tanpa berpindah aplikasi.</td><td>Kepercayaan sebelum transaksi.</td></tr>
+        <tr><td><b>Tim IT</b></td><td>Pekerjaan dapat diverifikasi ulang lewat kode, commit, tes, dan snapshot, bukan lewat klaim lisan.</td><td>Prioritas perbaikan dan rilis.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="bizbox">
+      <span class="t">Batas kejujuran angka</span>
+      Manfaat di atas adalah hasil verifikasi teknis dan proyeksi biaya yang tercatat pada dokumen sumber. Laporan ini tidak mengklaim kenaikan omzet, karena belum ada periode penjualan yang dibandingkan secara setara sebelum dan sesudah perubahan. Angka BEP 2-3 unit bergantung pada konversi penjualan aktual dengan komisi Rp1.250.000 per unit.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 5 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 6 : BAB 3 ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 03</div>
+    <h2 class="sec">Etalase Jual: The Park Townhouse</h2>
+
+    <p>Pertanyaan bisnisnya sederhana: ketika calon pembeli membuka tautan The Park Townhouse dari iklan, apakah ia melihat produk yang sama dengan yang dilihat sales di kantor? Pekan ini jawabannya berubah dari "belum tentu" menjadi "ya, pada 30 unit dan lima modul".</p>
+
+    <table class="data compact">
+      <thead><tr><th style="width:21%">Fokus pekerjaan</th><th style="width:9%">Butir</th><th>Hasil yang dirasakan bisnis</th><th style="width:20%">Bukti kode</th></tr></thead>
+      <tbody>
+        <tr><td><b>Identitas dan navigasi</b></td><td>8</td><td>Bottom bar 4 menu yang konsisten, tombol kembali 44x44 px, navbar fasilitas dan mitra, serta hero yang tidak lagi menutupi konten.</td><td class="tiny">DEV-39, 42, 46, 49, 55, 64, 65</td></tr>
+        <tr><td><b>Showcase dan video</b></td><td>5</td><td>Materi jual berupa video dan showcase pindah ke katalog, sehingga dapat dijangkau dari mana pun pengunjung berada.</td><td class="tiny">DEV-57, 67, 72, 76, 77</td></tr>
+        <tr><td><b>Site plan tiga klaster</b></td><td>8</td><td>Tokyo 7 kavling, Osaka 9 kavling, Nagoya 15 kavling dengan hotspot presisi, filter, kartu preview, dan penanda unit terjual.</td><td class="tiny">DEV-43, 44, 45, 51, 70, 75, 85-87</td></tr>
+        <tr><td><b>Denah dan kustomisasi ruangan</b></td><td>7</td><td>Studio skala 1:20, furniture presisi milimeter, dinding berantai, snap 14 px, undo/redo, dan denah per lantai tipe 75/95/110.</td><td class="tiny">DEV-46, 53, 68/69, 80, 84, 88</td></tr>
+        <tr><td><b>Harga dan skema pembayaran</b></td><td>4</td><td>30 unit satu harga, pill tabs skema CK/CT12/CT24/KPR, simulasi KPR gaya Rumah123, dan harga sticky yang ikut berubah.</td><td class="tiny">DEV-48, 58, 74, 83</td></tr>
+        <tr><td><b>Booking dan pembayaran</b></td><td>2</td><td>Login dan booking satu halaman penuh, popup detail menampilkan unit, LT/LB, harga, dan skema sebelum autentikasi.</td><td class="tiny">DEV-66, 78</td></tr>
+        <tr><td><b>Kualitas rilis</b></td><td>3</td><td>Pemulihan 6.723 baris stylesheet, 0 overflow pada 7 layar, dan audit DOM headless untuk mencegah regresi.</td><td class="tiny">DEV-41, 50, 82</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Perjalanan pembeli sebelum dan sesudah</h3>
+    <table class="data navy compact">
+      <thead><tr><th style="width:17%">Tahap</th><th style="width:33%">Sebelum</th><th>Setelah pekan ini</th></tr></thead>
+      <tbody>
+        <tr><td><b>Melihat</b></td><td>Halaman berat, tag rusak, dan gambar denah tidak ada.</td><td>Halaman ringkas, ikon fasilitas jelas, dan denah tiap lantai tersedia untuk tipe 75, 95, dan 110.</td></tr>
+        <tr><td><b>Memilih</b></td><td>Harga di site plan berbeda dari katalog dan detail unit.</td><td>Harga sama di lima modul; unit terjual ditandai "Terjual", bukan Rp 0.</td></tr>
+        <tr><td><b>Menghitung</b></td><td>Kalkulator sederhana, tidak mencerminkan skema bank.</td><td>Simulasi anuitas seperti Rumah123: DP, bunga, tenor, cicilan, dan total biaya.</td></tr>
+        <tr><td><b>Menyesuaikan</b></td><td>Studio ruangan bergeser sendiri dan tidak bisa diandalkan.</td><td>Ruangan bergerak presisi, dinding ikut, properti menyusut proporsional, dan hasil dapat diulang.</td></tr>
+        <tr><td><b>Memesan</b></td><td>Booking terputus dan data pembeli tidak terlacak.</td><td>Booking satu halaman, autentikasi jelas, dan ringkasan pesanan membawa denah serta skema yang dipilih.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="bizbox">
+      <span class="t">Mengapa ini urusan bisnis, bukan urusan kode</span>
+      Calon pembeli tidak menilai kualitas kode. Ia menilai apakah harga yang dilihatnya masuk akal, apakah denahnya dapat dipercaya, dan apakah ia bisa menyelesaikan langkah berikutnya tanpa bantuan. Perbaikan pekan ini menyentuh ketiga penilaian itu secara langsung. Karena itu, satu baris CSS yang terpotong diperlakukan sebagai risiko pendapatan, bukan sebagai pekerjaan rumah tangga IT.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 6 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 7 : BAB 3 LANJUTAN ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 03 &bull; Lanjutan</div>
+    <h2 class="sec">Sepuluh Perubahan yang Paling Terasa</h2>
+
+    <p>Dari 54 butir web, sepuluh perubahan berikut paling langsung memengaruhi kepercayaan pembeli, kecepatan sales, atau kredibilitas harga. Kode pekerjaan dicantumkan agar klaim dapat ditelusuri, tetapi alasan bisnisnya diletakkan lebih dulu.</p>
+
+    <table class="data compact">
+      <thead><tr><th style="width:20%">Perubahan</th><th style="width:37%">Apa yang berubah</th><th>Mengapa penting bagi bisnis</th><th style="width:12%">Kode</th></tr></thead>
+      <tbody>
+        <tr><td><b>Satu harga untuk 30 unit</b></td><td>Pricelist resmi November 2026 disinkronkan ke lima modul, termasuk skema CK, CT12, CT24, dan KPR.</td><td>Menutup celah "Rp 0 juta" yang paling merusak kredibilitas harga dan memicu pertanyaan berulang.</td><td class="tiny">DEV-48/58/83</td></tr>
+        <tr><td><b>Responsif tanpa overflow</b></td><td>Audit 7 rentang layar, perbaikan tag hero, penghapusan ID duplikat, dan overflow-x hidden menyeluruh.</td><td>Pembeli mobile tidak lagi menemui tombol terpotong atau halaman yang dapat digeser ke samping.</td><td class="tiny">DEV-41/50/88</td></tr>
+        <tr><td><b>Site plan tiga klaster</b></td><td>Tokyo, Osaka, dan Nagoya memiliki basis tanpa teks, LT, B-L, dan hotspot presisi; status SHM dan filter tampil.</td><td>Sales dapat menunjukkan kavling yang tepat di atap bangunan, bukan memilih dari daftar yang membingungkan.</td><td class="tiny">DEV-43/44/45/70</td></tr>
+        <tr><td><b>Studio ruangan presisi</b></td><td>Skala 1:20 (50 px = 1 m), furniture dalam milimeter, rotasi 0-360 derajat, deteksi tabrakan, dan telemetri koordinat.</td><td>Denah yang dibuat sales dapat dipakai sebagai bahan pesanan, bukan sekadar ilustrasi.</td><td class="tiny">DEV-46/68/69/80/84</td></tr>
+        <tr><td><b>Denah per lantai</b></td><td>Galeri denah tipe 75, 95, dan 110 untuk lantai 1 dan 2, dengan pemetaan gambar yang benar.</td><td>Pembeli dapat membayangkan ruang secara utuh sebelum datang ke lokasi.</td><td class="tiny">5 Des 2026</td></tr>
+        <tr><td><b>KPR gaya Rumah123</b></td><td>Simulasi anuitas dengan DP, bunga, tenor, cicilan, dan total biaya; gaya visual dipertahankan.</td><td>Calon pembeli membandingkan kemampuan bayar dengan cara yang sudah ia kenal.</td><td class="tiny">5 Des 2026</td></tr>
+        <tr><td><b>Pill tabs skema bayar</b></td><td>Tab CK, CT12, CT24, dan KPR menjadi pill yang lebarnya mengikuti teks di mobile maupun desktop.</td><td>Skema pembayaran tidak lagi memenuhi layar dan lebih cepat dipindai.</td><td class="tiny">5 Des 2026</td></tr>
+        <tr><td><b>Booking satu halaman</b></td><td>Login, daftar, akun, dan pembayaran tampil penuh; popup detail menampilkan unit, LT/LB, harga, dan skema.</td><td>Pembeli memahami apa yang dipesan sebelum membuat akun, sehingga mengurangi pembatalan.</td><td class="tiny">DEV-66/78</td></tr>
+        <tr><td><b>Share dan referral</b></td><td>Lima tombol 44x44 px dan kartu referral dipindah ke bagian pembayaran dengan konteks unit yang jelas.</td><td>Komisi mitra tercatat pada titik transaksi dan tidak lagi bergantung pada pesan di luar sistem.</td><td class="tiny">DEV-78</td></tr>
+        <tr><td><b>Pemulihan stylesheet</b></td><td>6.723 baris CSS yang terpotong dipulihkan dari baseline 30.637 baris; 25 baris lama dipertahankan.</td><td>Seluruh halaman utama kembali serentak, bukan satu per satu, dan risiko regresi visual menurun.</td><td class="tiny">DEV-82</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-title">Catatan verifikasi</div>
+      Seluruh butir di atas diperiksa melalui Chrome DevTools pada viewport 360, 390, 414, 601, 768, dan 1440 px. Snapshot layar untuk delapan perubahan utama tersedia pada <b>Lampiran B</b>. Butir tanggal 5 Desember 2026 masih berstatus <b>PERLU KONFIRMASI</b> untuk angka kalkulator, nav bar, aset denah, dan commit, sehingga tidak dihitung ke dalam angka 54 pada Bab 1.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 7 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 8 : BAB 4 ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 04</div>
+    <h2 class="sec">Tata Kelola Penjualan: Sales OS dan Andara ERP</h2>
+
+    <p>Etalase menjual. Lapisan kedua memastikan penjualannya dapat diawasi: siapa melihat data siapa, siapa berhak mengubah harga, dan di mana jejak keputusannya disimpan. Pekan ini lapisan itu berubah dari "aplikasi yang hidup" menjadi "sistem yang dapat diaudit".</p>
+
+    <h3 class="sub">Posisi akhir setiap sistem pada 5 Desember 2026</h3>
+    <table class="data compact">
+      <thead><tr><th style="width:21%">Sistem</th><th style="width:36%">Versi / kondisi</th><th>Bukti verifikasi terakhir</th><th style="width:14%">Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Contabo Cloud VPS 12</b></td><td>12 vCPU, 47 GB RAM, 387 GB SSD, UFW aktif</td><td>Uptime 15 jam 58 menit, load 0,71, RAM 4,1/47 GB, disk 32/387 GB (9%)</td><td><span class="pill p-ok">ONLINE</span></td></tr>
+        <tr><td><b>Developer Sales OS</b></td><td>dist-server.mjs 8.56 MB, 70+ rute, PM2 3040</td><td>/api/health 200, cbai=0, ERP_WIP=0, dist 2026-12-04 15:07</td><td><span class="pill p-ok">ONLINE</span></td></tr>
+        <tr><td><b>AI WhatsApp Sales-Brain</b></td><td>default andareajomakmurjosjs via 9Router :20128</td><td>Uji live 3 skenario: 0 pelanggaran, 0 error 503; 40/40 unit test lulus</td><td><span class="pill p-ok">TERVALIDASI</span></td></tr>
+        <tr><td><b>Pabrik Video Jualan</b></td><td>v6, selling.ts + video-composer.ts, Flow :8090</td><td>41 tes lulus, loudness 1,1 dB, Klip 1 pilot OK, Klip 2-3 tertahan limit Flow</td><td><span class="pill p-med">PAUSED / QC</span></td></tr>
+        <tr><td><b>Knowledge Base Kuis SE</b></td><td>the-park-facts, qa-engine, quiz-engine</td><td>55/55 unit test lulus, tsc 0 error, basis Pricelist Desember 2026</td><td><span class="pill p-ok">SIAP (lokal)</span></td></tr>
+        <tr><td><b>Andara ERP + RustDesk</b></td><td>andara-erp :3050, RustDesk :21115-21119</td><td>HTTP 307 login, 0 error log, 0 baris TCP 21116 OK</td><td><span class="pill p-ok">LIVE</span></td></tr>
+        <tr><td><b>Andara Sales OS (absensi/auth)</b></td><td>P-223-P-226, commit 3c2cb20</td><td>Halaman &amp; health 200; 6/6 endpoint terproteksi menjawab 401 tanpa login</td><td><span class="pill p-ok">LIVE</span></td></tr>
+        <tr><td><b>Pembayaran produksi (Midtrans)</b></td><td>Konfigurasi belum aktif saat audit</td><td>Terverifikasi PRODUCTION=false pada audit 5 Des</td><td><span class="pill p-high">BELUM AKTIF</span></td></tr>
+        <tr><td><b>Media worker (Hermes)</b></td><td>HERMES_MEDIA_PAUSED=true</td><td>Dipasang dan lulus uji; aktivasi ditahan atas kebijakan</td><td><span class="pill p-med">PAUSED</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Tata kelola penjualan: dari identitas sampai komisi</h3>
+    <table class="data navy compact">
+      <thead><tr><th style="width:9%">ID</th><th style="width:25%">Pekerjaan</th><th>Hasil</th><th style="width:25%">Nilai bisnis</th></tr></thead>
+      <tbody>
+        <tr><td>P-166</td><td>Persistensi akun personel</td><td>Tambah Akun Personel dan Tambah SE memakai POST /api/org/users, menyimpan akun ke PostgreSQL.</td><td>Akun tidak lagi hilang saat server restart.</td></tr>
+        <tr><td>P-167</td><td>Identitas sesi</td><td>Nama dan email memakai authSession, menggantikan identitas hardcode.</td><td>Setiap tindakan dapat diatribusikan ke orang yang benar.</td></tr>
+        <tr><td>P-168</td><td>Hierarki SM-SE</td><td>Migrasi 0044 menambahkan supervisor_email; dashboard, laporan, field log, dan GPS per SM.</td><td>Isolasi data di level basis data, bukan sekadar tampilan.</td></tr>
+        <tr><td>P-169</td><td>Kode unik tim</td><td>Migrasi 0045: format SM-XXXXXX/SE-XXXXXX, endpoint team-code, join-invite, SE.</td><td>Rekrutmen anggota tim terkendali dan dapat dilacak.</td></tr>
+        <tr><td>P-173</td><td>Akses mitra</td><td>Whitelist /api/referrals, /api/partner-config, /api/smart-links untuk Sales Partner.</td><td>Mitra mendapat akses secukupnya, tidak lebih.</td></tr>
+        <tr><td>P-174</td><td>Aturan komisi</td><td>Migrasi 0046; GET/PUT /api/commission-rules mendukung desimal dan tarif per cara bayar per tenant.</td><td>Komisi dapat disesuaikan per skema tanpa mengubah kode.</td></tr>
+        <tr><td>P-198-P-202</td><td>Jalur proyek, konteks aktif, dashboard PostgreSQL</td><td>Delapan Tahap, dropdown SM dari data PostgreSQL, konteks AI/WA mengikuti proyek aktif, dashboard real-time.</td><td>Direksi melihat keadaan nyata, bukan angka dummy.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 8 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 9 : BAB 4 LANJUTAN ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 04 &bull; Lanjutan</div>
+    <h2 class="sec">ERP Live dalam Satu Hari dan Gerbang Rilis</h2>
+
+    <p>Andara ERP dibangun penuh pada 2 Desember 2026 dan langsung melayani di https://erp.givepro.com. Ini pekerjaan paling padat pekan ini dan paling relevan bagi tata kelola, karena ERP adalah tempat jejak audit disimpan.</p>
+
+    <div class="twocol">
+      <div>
+        <h3 class="sub" style="margin-top:0;">Cakupan teknis ERP</h3>
+        <ul class="feature-list">
+          <li><b>16 fitur end-to-end</b> dari absensi, jadwal, persetujuan, hingga laporan divisi dan dashboard.</li>
+          <li><b>Model data Prisma</b> dan <b>rute Next.js 15</b> untuk seluruh alur bisnis.</li>
+          <li><b>Peran RBAC</b> 6 tingkat dengan pemisahan tugas.</li>
+          <li><b>2FA TOTP</b> dan <b>LogAudit</b> untuk tindakan sensitif.</li>
+          <li><b>Desain Neumorphism 60/30/10</b> yang konsisten dengan identitas visual.</li>
+          <li><b>Kanban, KPI 4 kelompok, dan OKR</b> untuk manajemen kinerja.</li>
+          <li><b>50/50 rute merespons</b>, 0 error log, 200 di login, 307 redirect.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub" style="margin-top:0;">Mengapa "satu hari" bukan klaim berlebihan</h3>
+        <p class="small">Yang dibangun dalam satu hari adalah kerangka ERP yang fungsional dan live, bukan seluruh kematangan organisasi. Bukti yang tercatat: 50/50 rute merespons, login berfungsi, 0 baris error log, UAT per alur (absensi, persetujuan, KPI) belum dilaksanakan, dan semua agenda Bab 10 masih berlaku.</p>
+        <p class="small">Nilai bisnisnya bukan pada kecepatan membangun, melainkan pada <b>satu tempat</b> yang mulai menyatukan data kehadiran, persetujuan, dan kinerja. Sebelumnya data itu tersebar di percakapan, spreadsheet, dan ingatan orang.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Pengujian dan gerbang rilis</h3>
+    <table class="data compact">
+      <thead><tr><th style="width:10%">Tanggal</th><th style="width:30%">Rangkaian uji / audit</th><th style="width:22%">Hasil</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td>1 Des</td><td>UAT/berita acara atas 18 entri P-166-P-183</td><td><b>0 dari 18</b> memiliki berita acara</td><td>Klaim bersandar pada catatan progress, log rilis, migrasi, backup, dan smoke test.</td></tr>
+        <tr><td>3 Des</td><td>Kelompok tes 8/8, 33/33, 7/7 + build</td><td><b>Lulus</b>, build exit 0</td><td>Push hingga f76c1d3; status produksi keseluruhan belum dinyatakan.</td></tr>
+        <tr><td>4 Des</td><td>Rangkaian tes otomatis penuh</td><td><b>362 pass</b>, 0 fail, 61 berkas</td><td>Build exit 0; tidak dijumlahkan dengan hari lain karena cakupan berbeda.</td></tr>
+        <tr><td>4 Des</td><td>Uji studio &amp; UI web The Park</td><td><b>7 rentang layar</b>, 0 overflow</td><td>Ditambah uji sintaksis dan keseimbangan CSS.</td></tr>
+        <tr><td>5 Des</td><td>Audit read-only sebelum rilis + smoke test pascarilis</td><td><b>6/6 endpoint</b> menjawab 401</td><td>UAT transaksi dan alur bisnis masih dalam rencana.</td></tr>
+        <tr><td>5 Des</td><td>Uji live AI WhatsApp</td><td><b>3/3 skenario</b>, 0 pelanggaran</td><td>0 error 503; 40/40 unit test lulus.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-title">Gerbang rilis yang belum dilewati</div>
+      GCG 7.1 menetapkan "fungsi siap UAT, pelatihan, dukungan" (H-08) dengan syarat UAT bertanda tangan sebelum rilis. Sampai berita acara UAT tersedia, Divisi IT secara tata kelola berada pada posisi <b>KUNING</b>, bukan karena pekerjaan teknis kurang, tetapi karena bukti penerimaan bisnis belum ada. Ini dinyatakan terbuka, bukan disembunyikan.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 9 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 10 : BAB 5 ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 05</div>
+    <h2 class="sec">Infrastruktur, AI, dan Efisiensi Biaya</h2>
+
+    <p>Lapisan ketiga adalah yang paling tidak terlihat pembeli, tetapi paling terasa di laporan keuangan: server, lisensi, kredit video, dan waktu kerja tim. Pekan ini biaya rutin turun sambil kapasitas naik.</p>
+
+    <table class="data compact">
+      <thead><tr><th style="width:17%">Area efisiensi</th><th style="width:24%">Baseline sebelumnya</th><th style="width:29%">Kondisi baru terverifikasi</th><th>Dampak finansial / operasional</th></tr></thead>
+      <tbody>
+        <tr><td><b>Infrastruktur 100 cloudphone</b></td><td>Cetak biru Geel.ark + API terpisah: Rp10.240.000/bulan (BEP 9 unit/bulan).</td><td>Contabo VPS 12 (Rp533 ribu) + proxy ID + 9Router terintegrasi: Rp2,01-3,05 juta/bulan.</td><td><b>Hemat &gt;Rp7,0 juta/bulan (&gt;70%)</b>; BEP turun 9 menjadi 2-3 unit/bulan dengan mobile proxy 4G.</td></tr>
+        <tr><td><b>Produksi video AI harian</b></td><td>Omni 1.2 Flash: 72 kredit/video (24 x 3 klip, 3 tanpa jualan).</td><td>Veo 3.1-Lite: 40 kredit/video (10 x 4 klip, v6 jualan aktif).</td><td><b>Hemat 44% kredit</b> sekaligus menambah satu klip dan meningkatkan daya jual.</td></tr>
+        <tr><td><b>Remote support &amp; monitoring IT</b></td><td>Risiko lisensi TeamViewer/AnyDesk Rp500 rb-1,5 jt/bulan tanpa jejak audit ERP.</td><td>RustDesk self-hosted di Contabo + LogAudit ERP: Rp0/bulan, enkripsi penuh, onboarding 1-klik.</td><td>Hemat lisensi 100%, enkripsi penuh, dan setiap koneksi tercatat.</td></tr>
+        <tr><td><b>Konsolidasi hosting</b></td><td>Risiko sewa dua VPS terpisah (hades lama + Contabo worker).</td><td>Satu server menampung 100% stack (pemakaian RAM 9%, disk 9%).</td><td>Biaya VPS lama dihapus setelah rollback 3-7 hari; latensi antar-layanan nol.</td></tr>
+        <tr><td><b>Reliabilitas konversi lead WA</b></td><td>Error 503 pada cbai/glm-5.2 memaksa WA jatuh ke draf fallback kaku.</td><td>Default andareajomakmurjos: 0% error 503, 0 pelanggaran guardrail.</td><td>Melindungi setiap lead masuk agar tidak hilang akibat balasan rusak atau lambat.</td></tr>
+        <tr><td><b>Waktu kerja konten</b></td><td>Rekaman lapangan diedit manual oleh tim.</td><td>Agent Clipper: reels siap dalam &plusmn;5,5 menit; 5 job sukses, 0 gagal.</td><td>Kapasitas konten harian tidak lagi bergantung pada ketersediaan editor.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="kpi">
+      <div class="k"><div class="n">&gt;Rp7 jt</div><div class="l">HEMAT / BULAN<br/>proyeksi rutin</div></div>
+      <div class="k"><div class="n">-44%</div><div class="l">KREDIT AI<br/>per video v6</div></div>
+      <div class="k"><div class="n">91%</div><div class="l">HEADROOM<br/>42 GB RAM &bull; 355 GB disk</div></div>
+      <div class="k"><div class="n">Rp0</div><div class="l">LISENSI REMOTE<br/>RustDesk self-hosted</div></div>
+      <div class="k"><div class="n">9 &rarr; 2-3</div><div class="l">UNIT BEP<br/>per bulan</div></div>
+    </div>
+
+    <div class="bizbox">
+      <span class="t">Cara angka ini harus dibaca</span>
+      Hemat server dan lisensi bersifat <b>pasti</b> karena merupakan biaya bulanan tetap. BEP 2-3 unit <b>bergantung pada konversi penjualan aktual</b> dengan komisi Rp1.250.000 per unit. Penghematan kredit AI (-44%) baru berdampak penuh setelah pabrik media diaktifkan; selama HERMES_MEDIA_PAUSED=true, konsumsi kredit mendekati nol dan penghematan berarti tambahan kapasitas saat aktif, bukan uang tunai yang sudah masuk. Laporan ini tidak mengklaim peningkatan omzet karena belum ada periode penjualan yang dibandingkan secara setara.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 10 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 11 : BAB 5 LANJUTAN ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 05 &bull; Lanjutan</div>
+    <h2 class="sec">Kapasitas Baru dan Mesin Konten</h2>
+
+    <p>Efisiensi tidak berarti mengurangi kemampuan. Pada beberapa indikator, biaya turun justru karena kapasitas naik dan proses manual digantikan otomasi yang terukur.</p>
+
+    <h3 class="sub">Peningkatan kapasitas dan kecepatan layanan</h3>
+    <table class="data compact">
+      <thead><tr><th style="width:25%">Indikator</th><th style="width:23%">Sebelum</th><th style="width:24%">Sesudah</th><th>Makna bagi bisnis</th></tr></thead>
+      <tbody>
+        <tr><td><b>Kapasitas cloudphone paralel</b></td><td>1 HP (mentok OOM)</td><td>8-12 HP</td><td>Kanal distribusi konten naik satu orde besaran.</td></tr>
+        <tr><td><b>RAM / disk server</b></td><td>7,8 GB / 58 GB (64%)</td><td>47 GB / 387 GB (9%)</td><td>Ruang ekspansi tanpa pembelian server baru.</td></tr>
+        <tr><td><b>Waktu aksi otomasi HP</b></td><td>&plusmn;33 detik (dump ADB)</td><td>10-15 detik</td><td>Lebih banyak aksi per jam pada beban yang sama.</td></tr>
+        <tr><td><b>Follow-up H0-H14</b></td><td>5 panggilan LLM</td><td>1 panggilan batch</td><td>Biaya AI per lead turun, respons lebih konsisten.</td></tr>
+        <tr><td><b>Burst wait AI closing</b></td><td>6.000 ms</td><td>3.500 ms</td><td>Balasan lebih cepat terasa di WhatsApp.</td></tr>
+        <tr><td><b>Sebaran loudness video</b></td><td>3,0 dB</td><td>1,1 dB</td><td>Kualitas audio konsisten antar-konten.</td></tr>
+        <tr><td><b>Variasi sudut carousel</b></td><td>1 (frontal)</td><td>8 POV</td><td>Konten tidak terdeteksi seragam oleh platform.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Mesin konten dan AI: dari biaya menjadi aset</h3>
+    <table class="data navy compact">
+      <thead><tr><th style="width:18%">Area</th><th style="width:46%">Capaian</th><th>Angka / bukti</th></tr></thead>
+      <tbody>
+        <tr><td><b>Stabilitas WhatsApp</b></td><td>Bug QR Baileys yang berputar tanpa henti diatasi dengan migrasi protokol WA Web; pool API key Zernio diperluas.</td><td>5 API key (10 slot global); koneksi kembali aktif setelah migrasi tanpa pemindaian QR ulang.</td></tr>
+        <tr><td><b>AI closing &amp; follow-up</b></td><td>Asisten AI mandu Booking Fee Rp5 juta menghasilkan follow-up H0-H14 dalam satu panggilan JSON batch (5 panggilan). Burst wait turun.</td><td>6.000 ms menjadi 3.500 ms; 40/40 unit test lulus.</td></tr>
+        <tr><td><b>WA-AI Sales-Brain</b></td><td>Pricelist Desember 2026 resmi, lampiran PDF per klaster, rekomendasi unit berbasis persona, Skor Chat 0-100.</td><td>Evaluasi 45 skenario: request 4,34; pelanggaran turun 25 menjadi 1; uji live 3/3 skenario, 0 pelanggaran.</td></tr>
+        <tr><td><b>Mesin carousel</b></td><td>Dirobak menjadi 5 slide multi-POV.</td><td>Variasi sudut 1 (frontal) menjadi 8 POV.</td></tr>
+        <tr><td><b>AI Video Director</b></td><td>Lahir dengan 35 format soft-selling terkunci arsitektur; v3 mewajibkan setiap klip berangkat dari render aset bergaya.</td><td>Skor soft-selling 1,4 &rarr; 5,0; konsistensi sinematografi 3,0 &rarr; 5,0; akurasi fakat 1,3 &rarr; 4,9; 66/66 render terverifikasi; 1.062 kombinasi.</td></tr>
+        <tr><td><b>Video Jualan v4 ke v6</b></td><td>Pivot ke Presenter AI + POV; Veo 3.1-Lite; 10 bank hook untuk 30 hari; bug SyncFromQueue diperbaiki.</td><td>72 menjadi 40 kredit (-44%); loudness 3,0 dB menjadi 1,1 dB; 41/41 tes lulus.</td></tr>
+        <tr><td><b>Agents Clipper</b></td><td>Rekaman mentah tim lapangan otomatis menjadi reels bergaya agensi; fakta harga terkunci dari Playbook; berbasis AGY CLI.</td><td>5 job sukses, 0 gagal, rata-rata &plusmn;5,5 menit/video; biaya &plusmn;US$0,016/video (estimasi).</td></tr>
+        <tr><td><b>Single Source of Truth</b></td><td>Audit silang KB lama vs Pricelist Desember 2026, brosur resmi, dan 99 kunjungan; klaim SHM/PBG/stasiun disaring.</td><td>55/55 unit test lulus; puluhan angka dibatasi; video, WA AI, KB, dan kuis SE 100% seragam.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-title">Efek berlipat dalam satu kalimat</div>
+      Satu video v6 yang diproduksi seharga 40 kredit dapat dipakai tiga kali: ditonton organik di 100 akun cloudphone, dibagikan mitra lewat Portal Clipper, dan menjadi bahan jawaban AI WhatsApp saat prospek bertanya. Ketika fakta harganya salah, kesalahan itu juga menyebar tiga kali lebih cepat. Itulah alasan audit Single Source of Truth ditempatkan sebelum pabrik konten dan distribusi.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 11 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 12 : BAB 6 ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 06</div>
+    <h2 class="sec">Masalah, Akar Masalah, dan Pemulihan</h2>
+
+    <p>Tercatat <b>24 kendala</b> pada aplikasi web (7 pada 30 November, 5 pada 1 Desember, 4 pada 2 Desember, 4 pada 3 Desember, 4 pada 4 Desember) dan <b>8 kelompok risiko</b> pada platform. Bab ini tidak hanya mendaftar masalah, tetapi menyatakan akar masalahnya, karena masalah yang sama akan dicabut kembali pada rilis berikutnya jika pola pemicunya tidak diubah.</p>
+
+    <h3 class="sub">Pola akar masalah yang berulang</h3>
+    <table class="data compact">
+      <thead><tr><th style="width:5%">#</th><th style="width:29%">Pola akar masalah</th><th style="width:33%">Kendala yang ditimbulkan</th><th>Kendali yang sudah dipasang</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>Brief tidak terstruktur ke AI</b></td><td>M-01 dan M-02 (30 Nov), M-01 dan M-02 (1 Des): hasil awal meleset, pekerjaan harus diulang, label persona hampir terhapus seluruhnya.</td><td>Brief visual berlabel (referensi gambar + ukuran + posisi) pada setiap permintaan; kriteria penerimaan terukur disepakati sebelum eksekusi.</td></tr>
+        <tr><td>2</td><td><b>Tidak ada satu sumber kebenaran data</b></td><td>M-04 (30 Nov) harga tidak sinkron; M-04 (3 Des) kode unit kalkulator vs Site Plan; M-01 (4 Des) unit terjual dan duplikat ID menampilkan Rp 0 juta.</td><td>Sinkronisasi seluruh modul dari Pricelist resmi + tabel Excel; getUnitActivePricing() dan disambiguasi klaster; audit silang KB vs Pricelist (P-204).</td></tr>
+        <tr><td>3</td><td><b>Perubahan bertumpuk tanpa checkpoint</b></td><td>M-07 (30 Nov) progress dalam satu hari tanpa konfirmasi visual per tahap; M-02 (3 Des) seluruh CSS rusak setelah commit 124c832.</td><td>Checkpoint visual per tahap; uji regresi sebelum pengepakan; pemulihan dari baseline 30.637 baris dan pemisahan commit per fokus.</td></tr>
+        <tr><td>4</td><td><b>Verifikasi tidak mengukur keadaan sebenarnya</b></td><td>M-03 (1 Des) harness memutus halaman sebelum tangkapan layar; M-04 (1 Des) referensi DOM tertinggal lolos dari cek sintaksis.</td><td>Prosedur uji: status boleh ditutup sebelum tangkapan; audit DOM dipisah dari tangkapan layar; audit runtime error setiap kali elemen dihapus.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Delapan kendala berdampak tertinggi</h3>
+    <table class="data navy compact">
+      <thead><tr><th style="width:11%">Kode</th><th style="width:20%">Kendala</th><th style="width:25%">Akar masalah</th><th style="width:23%">Dampak</th><th>Pemulihan</th></tr></thead>
+      <tbody>
+        <tr><td>M-02<br/>3 Des</td><td>Seluruh tampilan CSS rusak setelah commit 124c832</td><td>Stylesheet terpotong dari 30.637 baris menjadi lebih pendek; commit dilakukan tanpa uji tampilan menyeluruh.</td><td>7 tampilan utama rusak serentak; kegagalan paling luas pekan ini.</td><td>Pemulihan 6.723 baris dari baseline 30.662 baris; pemisahan 25 baris; verifikasi 7 tampilan tanpa overflow.</td></tr>
+        <tr><td>M-01<br/>2 Des</td><td>Ruangan terpotong / bercelah saat ruangan samping digeser</td><td>Handler drag lama hanya memindahkan satu kotak; dinding dan tetangga tidak menyesuaikan.</td><td>Denah tampak bolong dan luas ruangan berubah tanpa kendali.</td><td>slideRoomWalls() + snapRoomDragPosition() 12 px + MIN_ROOM_PX 24; 18/18 tepi bersama rapat.</td></tr>
+        <tr><td>M-01<br/>4 Des</td><td>Unit terjual dan duplikat ID klaster menampilkan "Rp 0 juta"</td><td>Harga paket ekonomi belum terintegrasi; ID unit sama pada klaster berbeda tidak didisambiguasi.</td><td>Kredibilitas harga rusak tepat pada titik transaksi.</td><td>DOWNGRADE_PRICE_UNITS + getUnitActivePricing() + disambiguasi klaster; status "Terjual" (DEV-83).</td></tr>
+        <tr><td>M-02<br/>4 Des</td><td>ReferenceError: studioUserZoom is not defined</td><td>Variabel dideklarasikan pada scope yang salah saat render studio.</td><td>Studio gagal dirender untuk sebagian pengguna.</td><td>Readout awal menjadi 100%; zoom dihitung dinamis melalui getDenahFrameZoom() dan updateStudioMouseCoords.</td></tr>
+        <tr><td>M-03<br/>4 Des</td><td>Label LB 75 m&sup2; pada tombol terkunci tampak gelap</td><td>Aturan global .disabled strong { color:#475569 !important } menimpa warna tombol aktif.</td><td>Pilihan LB (keputusan harga) tidak terbaca.</td><td>Selector lebih spesifik .denah-lb-btn.is-locked.is-active strong berwarna putih + sublabel emas.</td></tr>
+        <tr><td>M-04<br/>4 Des</td><td>Klik ganti LB menghilangkan opsi Paket Ekonomis &amp; catatan</td><td>switchDenahLB() memanggil renderPackageMeta() mengembalikan null.</td><td>Informasi harga hilang saat membandingkan LB.</td><td>Re-render pada updateUnitDenahCustomizerSec() sebelum currentDetailUnitOb.</td></tr>
+        <tr><td>M-01<br/>30 Nov</td><td>Miskomunikasi instruksi dengan AI</td><td>Brief tidak terstruktur; AI kurang memahami maksud sehingga hasil awal meleset.</td><td>Revisi berulang dalam hari yang sama; 20 progress bertumpuk.</td><td>Brief visual berlabel + checkpoint visual per tahap.</td></tr>
+        <tr><td>M-03<br/>30 Nov</td><td>Aset site plan tercampur versi</td><td>Gambar bertulisan tanpa teks, vertikal/horizontal tertukar tanpa penamaan versi baku.</td><td>Hotspot kavling tidak tepat di atap; hasil dasar salah.</td><td>Aset bersih tanpa teks + cache buster versi; validasi ulang 31 hotspot.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 12 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 13 : BAB 7 ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 07</div>
+    <h2 class="sec">Dampak Bisnis dan Agenda Investasi</h2>
+
+    <p>Bab ini menjawab pertanyaan Finance dan Direksi: berapa nilai rupiah dari pekerjaan pekan ini, dan keputusan apa yang menunggu diambil. Seluruh angka biaya dikutip dari dokumen sumber; tanda proyeksi dipakai bila angka adalah perhitungan, bukan realisasi.</p>
+
+    <table class="data compact">
+      <thead><tr><th style="width:4%">#</th><th style="width:24%">Keputusan</th><th style="width:24%">Angka acuan</th><th style="width:24%">Efek jika disetujui</th><th>Efek jika ditunda</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>Buka HERMES_MEDIA_PAUSED=false</b> bertahap 1-2 slot/hari</td><td>40 kredit per video v6 (turun dari 72)</td><td>Produksi konten harian berjalan otomatis, kualitas v6 yang lolos QC mulai menghasilkan arus.</td><td>Pabrik video tetap idle; kualitas v6 belum menghasilkan apa pun.</td></tr>
+        <tr><td>2</td><td><b>Tambah akun Google Flow ke-2</b> untuk rotasi</td><td>Biaya tidak tercantum pada dokumen sumber; nilai utama adalah menghilangkan single point of failure.</td><td>Produksi tidak berhenti saat satu akun kena limit/flag.</td><td>Klip 2-3 berisiko tertahan berulang seperti pada pilot.</td></tr>
+        <tr><td>3</td><td><b>Pengadaan proxy Indonesia</b></td><td>Residential Rp1,6-2,64 jt/bulan; mobile 4G Rp600 rb-1 jt/bulan</td><td>Pilot 2 HP Headless-Lite berjalan; syarat utama sebelum skala 10 menjadi 100.</td><td>Skala tertahan di 1-2 HP; 100 akun tidak mungkin dari 1 IP.</td></tr>
+        <tr><td>4</td><td><b>Kebijakan akun &amp; ruang lingkup fitur otomasi interaksi</b></td><td>Tanpa biaya; butuh keputusan tertulis</td><td>Lapisan otomasi boleh dibangun dengan batas frekuensi dan saklar darurat.</td><td>Infrastruktur siap tetapi fitur tidak boleh dipakai; nilai investasi cloudphone belum terealisasi.</td></tr>
+        <tr><td>5</td><td><b>Pertahankan Contabo VPS 12 vs VPS 8</b></td><td>VPS 12 US$33,30/bulan vs VPS 8 US$18,65/bulan; selisih Rp235 rb/bulan</td><td>Headroom 42 GB RAM dan 355 GB disk untuk ekspansi 100-200 akun.</td><td>Hemat kecil, tetapi konsolidasi penuh tidak tersedia di satu host.</td></tr>
+        <tr><td>6</td><td><b>Aktifkan RustDesk untuk seluruh PC karyawan</b></td><td>Rp0/bulan (self-hosted)</td><td>Dukungan IT 1-klik dengan jejak audit ERP.</td><td>Support tetap manual; biaya peluang waktu IT berlanjut.</td></tr>
+        <tr><td>7</td><td><b>Aktivasi pembayaran produksi (Midtrans) &amp; media worker</b></td><td>Konfigurasi aktif saat audit</td><td>Monetisasi SaaS dapat diuji end-to-end; paket, ubah paket, dan top-up.</td><td>Pendapatan berulang (target DSOS Rp22,5 miliar pada 2027) tidak punya jalur penagihan.</td></tr>
+        <tr><td>8</td><td><b>Penetapan tarif &amp; basis komisi mitra</b></td><td>Referral 0,5%; Sales Partner 1,75% per cara bayar 2-2,5%</td><td>Pencairan dapat dijalankan tanpa sengketa; rekonsiliasi dapat dimulai.</td><td>Setiap pencairan menunda dan berpotensi salah hitung.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="bizbox">
+      <span class="t">Membaca efek berlipat dalam satu kalimat</span>
+      Satu video v6 yang diproduksi seharga 40 kredit dapat dipakai tiga kali: ditonton organik di 100 akun cloudphone, dibagikan mitra lewat Portal Clipper, dan menjadi bahan jawaban AI WhatsApp saat prospek bertanya. Ketika fakta harganya salah, kesalahan itu juga menyebar tiga kali lebih cepat.
+    </div>
+
+    <div class="note">
+      <div class="note-title">Batas tanggung jawab laporan</div>
+      Seluruh angka biaya di atas sudah tercantum pada dokumen sumber; yang belum ada adalah persetujuan. Tabel ini disusun agar keputusan dapat diambil dalam satu rapat, bukan satu bulan. Divisi IT tidak menetapkan tarif atau komisi; rekomendasi teknis diserahkan kepada Finance dan Direksi.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 13 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 14 : BAB 8 ROADMAP ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 08</div>
+    <h2 class="sec">Roadmap Andara Architect 2026-2031 Berlandaskan GCG</h2>
+
+    <p>Andara Architect adalah brand ekosistem PT ARM yang didefinisikan sebagai <b>unit lima pilar</b> (desain, teknik, legal, konstruksi, dan properti) sekaligus <b>platform desain berbasis AI</b>, dengan target rilis komersial <b>kuartal ketiga 2028</b>. Bab ini menempatkan definisi itu sebagai bisnis yang dapat diuji, dengan gerbang tata kelola yang sudah ada di Pedoman Induk GCG dan Roadmap Strategis, bukan sebagai target yang dibuat-buat oleh Divisi IT.</p>
+
+    <h3 class="sub">Mengapa Andara Architect harus berlandaskan GCG sejak awal</h3>
+    <p><b>Pertama,</b> Andara Architect bukan produk terpisah: ia menyentuh lima fungsi yang di GCG dipisahkan secara tegas, yaitu desain dan konstruksi di bawah CPO, legalitas di bawah Legal, harga dan biaya di bawah CFO, penjualan di bawah CMO, dan platform di bawah CTO. Platform yang menyatukan lima fungsi sekaligus adalah tempat paling mudah terjadinya tabrakan kepentingan; karena itu ia harus dibangun dengan pemisahan peran, bukan sebaliknya.</p>
+    <p><b>Kedua,</b> GCG menempatkan Andara Architect di dalam target korporat, bukan di luar: peta jalan tahunan GCG mencantumkan GIVEPRO dan Andara Architect (H2) pada 2027, SaaS komersial, ITGC, portal (H3) pada 2028, ISO 27001 pada 2029, dan COBIT level 3 pada 2030. Artinya setiap fase produk ini otomatis menjadi bagian dari due diligence pra-IPO, bukan proyek sampingan.</p>
+    <p><b>Ketiga,</b> GCG sudah menyediakan mekanisme yang tepat untuk produk seperti ini: two-person change approval untuk perubahan harga dan status unit, uji silang CC-01 hingga CC-06, jejak audit ber-hash SHA-256, dan protokol status HIJAU/KUNING/MERAH. Membangun Andara Architect di atas mekanisme tersebut jauh lebih murah daripada memasukkannya pada 2029.</p>
+
+    <h3 class="sub">Lima pilar TARIF sebagai kriteria desain</h3>
+    <table class="data compact">
+      <thead><tr><th style="width:14%">Pilar TARIF</th><th style="width:33%">Esensi GCG</th><th>Penerapan konkret pada Andara Architect</th></tr></thead>
+      <tbody>
+        <tr><td><b>Transparansi</b></td><td>Keterbukaan informasi material yang tepat waktu, memadai, akurat, dan tidak ada pembukaan ganda.</td><td>Satu sumber data desain-harga-status untuk kelima pilar; setiap render, revisi gambar, dan persetujuan tercatat dengan waktu dan pelaku; laporan PDF ber-hash SHA-256.</td></tr>
+        <tr><td><b>Akuntabilitas</b></td><td>Setiap tindakan material memiliki maker, checker, approver sesuai matriks materialitas.</td><td>Two-person change approval untuk perubahan katalog, harga, dan DED; Kartu Jabatan menempel pada setiap gerbang (H-01, H-05, H-08); log persetujuan tidak dapat diubah.</td></tr>
+        <tr><td><b>Responsibilitas</b></td><td>Patuh pada UU PDP, OSS-RBA, SIMBG/PBG, SLF, K3 konstruksi, lingkungan, perpajakan, dan ketentuan KPR.</td><td>Paket DED PBG 22 item dihasilkan dari satu templat tervalidasi; register izin per kavling; DPIA untuk data pembeli; kontrol versi gambar agar yang dibangun sama dengan yang disetujui.</td></tr>
+        <tr><td><b>Independensi</b></td><td>Pemisahan fungsi eksekutif dan pengawasan; SPI 2027; Komite Audit 2028; Komisaris Independen &ge;30% (2029).</td><td>Divisi desain, pelaksana, dan pengawas tidak memakai akun yang sama; SPI memeriksa akses baca penuh atas arsip desain dan persetujuan.</td></tr>
+        <tr><td><b>Fairness</b></td><td>Perlakuan setara pembeli subsidi dan komersial; transparansi komisi agen; SLA pembayaran vendor &le;7 hari kerja.</td><td>Templat desain tipe standar tersedia untuk pita FLPP maupun premium; harga jasa desain terbuka; SLA penyerahan gambar ke vendor diukur otomatis.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Posisi dalam arsitektur brand: delapan produk, enam brand ekosistem</h3>
+    <table class="data navy compact tinytext">
+      <thead><tr><th style="width:20%">Brand ekosistem</th><th style="width:43%">Fungsi menurut Roadmap Strategis</th><th>Kaitan dengan Andara Architect</th></tr></thead>
+      <tbody>
+        <tr><td><b>GIVEPRO</b></td><td>Platform ekosistem properti multi-tenant (SaaS, agen, vendor).</td><td>Wadah komersial; Andara Architect menjadi salah satu layanan di dalamnya.</td></tr>
+        <tr><td><b>Developer Sales OS</b></td><td>Aplikasi pemasaran dan penjualan: 124 fitur, 19 modul, 22 layanan, 64 agen, 210 SKU.</td><td>Penyuplai data: katalog unit, harga, kuota, dan status ketersediaan (M01 Project Truth, M12 Inventory).</td></tr>
+        <tr><td><b>Andara Architect</b></td><td><b>Unit 5 pilar</b> (desain, teknik, legal, konstruksi, properti) dan platform desain berbasis AI.</td><td>Objek roadmap ini; rilis Q3 2028; terintegrasi dengan katalog unit digital.</td></tr>
+        <tr><td><b>Andara Academy</b></td><td>Pelatihan dan sertifikasi tenaga penjualan, agen, serta pengelola.</td><td>Kanal pelatihan pengguna internal dan mitra atas alur kerja lima pilar.</td></tr>
+        <tr><td><b>Andara Agent</b></td><td>Jaringan agen warga bersertifikat (BM-7).</td><td>Distribusi: agen memasarkan unit yang desainnya sudah tervalidasi lima pilar.</td></tr>
+        <tr><td><b>Andara Media Network</b></td><td>Owned media: kanal resmi, newsletter, komunitas, slot sponsor.</td><td>Distribusi konten desain (render arsitek bertag) yang dipakai pabrik konten.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 14 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 15 : BAB 8 LIMA PILAR ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 08 &bull; Lanjutan</div>
+    <h2 class="sec">Lima Pilar, Satu Rantai Data</h2>
+
+    <p>Andara Architect dirancang sebagai satu rantai data: keputusan desain menghasilkan gambar, gambar menghasilkan kebutuhan biaya, biaya dan legalitas menentukan kelayakan, kelayakan menentukan apa yang boleh dijual, dan penjualan mengembalikan data ke desain. Urutan lapisan di bawah ini sengaja dimulai dari data, bukan dari fitur desain yang paling terlihat.</p>
+
+    <table class="data compact">
+      <thead><tr><th style="width:23%">Lapisan / pilar</th><th style="width:50%">Isi</th><th>Status pada akhir pekan</th></tr></thead>
+      <tbody>
+        <tr><td><b>Lapisan 0: Sumber kebenaran</b></td><td>Master data proyek, tipe unit, harga, dan status legal.</td><td><span class="pill p-ok">ADA</span> Sudah berjalan: PRICE CATALOG, SITEPLAN DATA, PACKAGE TIER LOTS, modul M01 Project Truth dan M12 Inventory di DSOS, serta Pricelist resmi sebagai acuan tunggal.</td></tr>
+        <tr><td><b>Pilar 1: Desain</b></td><td>Studio desain parametrik berbasis AI: ruangan skala 1:20, dinding bersama, furniture presisi milimeter, rotasi, deteksi tabrakan, undo/redo, dan telemetri koordinat.</td><td><span class="pill p-med">SEBAGIAN ADA</span> Fondasi sudah ada; tahap berikutnya adalah templat tipe standar per pita harga, generator varian denah, dan pustaka render arsitek bertag (66 render sudah terverifikasi pekan ini).</td></tr>
+        <tr><td><b>Pilar 2: Teknik</b></td><td>Gambar kerja, struktur, dan MEP.</td><td><span class="pill p-navy">DIRENCANAKAN</span> Dibangun di atas keluaran desain: paket DED PBG 22 item per tipe. Gold 19 Des 2026, Platinum Januari, Diamond Januari III 2027 (target GCG).</td></tr>
+        <tr><td><b>Pilar 3: Legal</b></td><td>Kelayakan legal per kavling dan perizinan.</td><td><span class="pill p-navy">DIRENCANAKAN</span> Terhubung ke daftar unit clean &amp; clear (H-02, diperbarui setiap Kamis) dan gerbang tertulis H-06 sebelum mobilisasi. Uji silang CC-05: unit hanya tampil "tersedia" bila status legal clean &amp; clear. Mekanisme GCG sudah ada.</td></tr>
+        <tr><td><b>Pilar 4: Konstruksi</b></td><td>RAB, opname, dan 7 Hold Point.</td><td><span class="pill p-navy">DIRENCANAKAN</span> Berita acara opname dengan foto geotag, diverifikasi 2 CPI, dan termin dibayar &le;7 hari kerja (H-09); uji silang CC-02 menolak pengajuan bayar tanpa lampiran geotag. Disiplin sudah ditetapkan GCG.</td></tr>
+        <tr><td><b>Pilar 5: Properti</b></td><td>Katalog digital, penjualan, serah terima, purnajual.</td><td><span class="pill p-med">SEBAGIAN ADA</span> Sudah berjalan: katalog unit digital dengan denah, spesifikasi, harga, dan skema pembayaran dari satu sumber; kartu DENAH UNIT dan POSISI KAVLING di halaman pembayaran; portal layanan pascaserah terima masuk roadmap H3.</td></tr>
+        <tr><td><b>Lapisan pengendalian: GCG</b></td><td>Persetujuan berjenjang, jejak audit, status HIJAU/KUNING/MERAH.</td><td><span class="pill p-med">ADA SEBAGIAN, DIPERLUAS BERTAHAP</span> Maker-checker-approver, two-person change approval atas harga dan status unit, log audit tidak dapat diubah, uji silang CC-01-CC-06, arsip ber-hash SHA-256, protokol pemulihan 48 jam untuk status MERAH. Target SPI berdiri 2027.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-title">Mengapa urutan lapisan ini penting</div>
+      Divisi IT tidak boleh membangun pilar teknik dan konstruksi sebelum lapisan 0 stabil, karena gambar kerja yang lahir dari data harga yang salah akan menghasilkan RAB yang salah, dan RAB yang salah menghasilkan keputusan investasi yang salah. Pekan ini Lapisan 0 baru saja ditutup (30/30 harga cocok, unit terjual tampil benar). Itulah alasan urutan roadmap dimulai dari penguncian data, bukan dari fitur desain yang paling terlihat.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 15 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 16 : BAB 8 PRASYARAT ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 08 &bull; Lanjutan</div>
+    <h2 class="sec">Prasyarat yang Sudah Dibangun Pekan Ini</h2>
+
+    <p>Bagian ini penting agar roadmap tidak dibaca sebagai rencana di atas kertas kosong. Sebagian besar prasyarat Andara Architect justru sudah dibangun pada pekan yang dilaporkan ini; yang tersisa adalah pekerjaan fase berikutnya, bukan fondasi dari nol.</p>
+
+    <table class="data navy compact">
+      <thead><tr><th style="width:23%">Prasyarat Andara Architect</th><th style="width:37%">Yang sudah ada (bukti pekan ini)</th><th style="width:16%">Kode / sistem</th><th>Yang masih kurang</th></tr></thead>
+      <tbody>
+        <tr><td><b>Desain terukur, bukan gambar hiasan</b></td><td>Studio kanvas 1:20 (50 px = 1 m); furniture dalam milimeter (widthMm/depthMm, 1 mm = 0,05 px); rotasi 0-360 derajat; deteksi tabrakan SAT; undo/redo; telemetri koordinat.</td><td class="tiny">DEV-46, 85, 86, 87</td><td>Ekspor ke format gambar kerja (DWG/DXF/PDF) berlapis dan penomoran gambar.</td></tr>
+        <tr><td><b>Geometri bangunan konsisten</b></td><td>Dinding bersama bergerak berantai (slideRoomWalls), snap magnetik 14 px, batas minimum 24 px, 18/18 tepi bersama rapat, properti menyesuaikan proporsional.</td><td class="tiny">DEV-68, 69, 80, 84</td><td>Validasi struktur (bentang, kolom) dan pengenalan KDB/KLB/GSB otomatis.</td></tr>
+        <tr><td><b>Satu sumber data tipe, harga, status</b></td><td>Pricelist 30 unit tersinkron ke lima modul; PACKAGE TIER LOTS; getUnitActivePricing(); disambiguasi klaster; status Terjual; 30/30 cocok dengan Excel.</td><td class="tiny">DEV-48, 58, 83</td><td>Penautan tipe unit ke paket DED PBG 22 item per tipe.</td></tr>
+        <tr><td><b>Pustaka render dan aset bertag</b></td><td>66/66 render arsitek bertag terverifikasi (Nagoya 34, Osaka/Tokyo 21, interior 11); 1.062 kombinasi format x cluster x tipe; render yang sama dipakai pabrik konten.</td><td class="tiny">P-194-P-198</td><td>Tagging per elemen desain (material, dimensi) agar dapat dipakai ulang lintas proyek.</td></tr>
+        <tr><td><b>Denah per unit sampai ke halaman pembayaran</b></td><td>Kartu DENAH UNIT (tipe 60/75/80/95/110 m&sup2; atau SVG kustom) dan POSISI KAVLING bercorak emas pada #paymentView; normalisasi kode unit.</td><td class="tiny">DEV-74</td><td>Penarikan balik: perubahan desain pasca-booking harus tercatat sebagai revisi.</td></tr>
+        <tr><td><b>Jejak audit dan persetujuan berjenjang</b></td><td>ERP dengan LogAudit, 6 peran RBAC, 2FA TOTP, 50/50 rute; RustDesk dengan Persetujuan dan LogAudit; 6/6 endpoint terproteksi.</td><td class="tiny">P-183-P-193, P-208</td><td>Alur maker-checker-approver khusus untuk perubahan desain dan DED.</td></tr>
+        <tr><td><b>Disiplin kualitas rilis</b></td><td>443 tes otomatis lulus; audit DOM headless; 0 overflow 360-1440 px; pemulihan stylesheet dari baseline; checkpoint visual per tahap.</td><td class="tiny">DEV-41, 82, 88</td><td>UAT bertanda tangan sebagai gerbang rilis H-08, belum ada.</td></tr>
+        <tr><td><b>Data legal per kavling</b></td><td>Normalisasi kode unit (A.01&rarr;A.1, A.07b&rarr;A.07) memungkinkan penautan ke daftar clean &amp; clear; palet brand Site Plan bersih dari warna luar identitas.</td><td class="tiny">DEV-45, 70, 74</td><td>Field status legal per kavling di CMS dan penguncian status unit (CC-05).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-title">Bacaan untuk Direksi</div>
+      Tujuh dari delapan prasyarat sudah memiliki bukti pada pekan ini; hanya data legal per kavling yang masih menunggu field dan penguncian status. Artinya keputusan yang diminta pada Bab 8 bukan "mulai membangun", melainkan "menjaga momentum": mengesahkan standar, menambah kapasitas, dan menetapkan product owner lima pilar sebelum Q1 2027.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 16 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 16 : BAB 8 FASE ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 08 &bull; Lanjutan</div>
+    <h2 class="sec">Tujuh Fase 2026-2031 dengan Gerbang GCG</h2>
+
+    <div class="phasebar">
+      <div class="phb active"><b>F0</b>2026<br/>Kunci data</div>
+      <div class="phb"><b>F1</b>Q1-Q2 2027<br/>Standar desain</div>
+      <div class="phb"><b>F2</b>H2 2027<br/>MVP 5 pilar</div>
+      <div class="phb"><b>F3</b>Q3 2028<br/>Rilis komersial</div>
+      <div class="phb"><b>F4</b>2029<br/>Lintas wilayah</div>
+      <div class="phb"><b>F5</b>2030<br/>Pra-IPO</div>
+      <div class="phb"><b>F6</b>2031<br/>Nasional &amp; IPO</div>
+    </div>
+
+    <p>Setiap fase memiliki keluaran, gerbang GCG yang harus dilewati sebelum fase berikutnya dimulai, dan bukti yang disimpan. Kolom PIC mengikuti pembagian yang sudah ditetapkan GCG 6.1: CPO untuk produk/desain/konstruksi, CTO untuk platform, Legal untuk legalitas, CFO untuk biaya dan pendanaan, CMO untuk penjualan.</p>
+
+    <table class="data tinytext">
+      <thead><tr><th style="width:6%">Fase</th><th style="width:9%">Periode</th><th style="width:25%">Keluaran utama</th><th style="width:28%">Gerbang GCG yang harus dilewati</th><th>Bukti yang disimpan</th><th style="width:11%">PIC</th></tr></thead>
+      <tbody>
+        <tr><td><b>F0</b><br/>Penguncian data</td><td>Des 2026</td><td>Katalog unit digital dengan denah, spesifikasi, harga, dan skema pembayaran dari satu sumber; harga 30 unit The Park identik di seluruh modul; unit terjual tampil benar; studio desain presisi milimeter berjalan.</td><td>Persetujuan dua orang (two-person change approval) atas katalog, kuota, dan harga sebelum ditayangkan; kewenangan produk owner, finance, dan sales dinyatakan tertulis.</td><td>Audit 30/30 harga, tangkapan layar katalog, log persetujuan.</td><td>CTO + CPO + CFO</td></tr>
+        <tr><td><b>F1</b><br/>Standarisasi desain</td><td>Q1-Q2 2027</td><td>Templat tipe standar per pita harga (FLPP, Rp750 jt-1 M, Rp1-2 M, Rp2-5 M); pustaka komponen dan material; aturan penamaan aset dan versi gambar; katalog tipe lintas wilayah versi pertama.</td><td>H-01 (CPO &rarr; CMO): katalog tipe, denah final, spesifikasi, render, dan harga per unit. Checklist kelengkapan ruang bertanda tangan; checklist material; H-08 (CTO &rarr; semua): fitur lulus QA dan UAT bertanda tangan sebelum rilis.</td><td>Checklist kelengkapan ruang bertanda tangan; catatan rilis; hasil UAT.</td><td>CPO + CTO</td></tr>
+        <tr><td><b>F2</b><br/>MVP lima pilar</td><td>H2 2027</td><td>MVP Andara Architect sesuai peta jalan GCG: penautan alur desain &rarr; teknik &rarr; legal &rarr; konstruksi &rarr; properti untuk satu tipe dan satu proyek percontohan (The Park Nagoya); paket DED PBG 22 item dihasilkan dari templat.</td><td>Penetapan pejabat definitif dan pembentukan SPI (2027); H-05 (CPO &rarr; Legal): paket DED 22 item per tipe diserahkan lengkap; H-02 (Legal &rarr; CMO): daftar unit clean &amp; clear diperbarui setiap Kamis.</td><td>DED 22 item per tipe; register izin; berita acara serah terima paket.</td><td>CPO + Legal</td></tr>
+        <tr><td><b>F3</b><br/>Rilis komersial</td><td>Q3 2028</td><td>Rilis Andara Architect sebagai platform desain berbasis AI; integrasi penuh dengan katalog unit digital; pemakaian pada proyek DIY dan Jawa Tengah lain; dua kawasan B2B.</td><td>ITGC diterapkan (2028) dan Komite Audit + KAP ditunjuk (2028); uji penetrasi multi-tenant tanpa temuan kritis (target 2028); dua-person approval diberlakukan pada seluruh perubahan desain material.</td><td>Laporan ITGC; hasil uji penetrasi; register temuan dan penutupnya; LHP KAP pertama.</td><td>CTO + CFO + Komite Audit</td></tr>
+        <tr><td><b>F4</b><br/>Skala lintas wilayah</td><td>2029</td><td>Andara Architect dipakai di Jawa Timur dan kota-kota Jawa Tengah; katalog tipe terstandar lintas wilayah; 420 tenant aktif GIVEPRO (target GCG 2030 mulai dibangun); Komisaris Independen &ge;30%.</td><td>Sertifikasi ISO/IEC 27001 (2029); ITGC diuji KAP (2029); pemisahan fungsi eksekutif-pengawasan berjalan dengan Komisaris Independen &ge;30%.</td><td>Sertifikat ISO 27001; laporan audit KAP; risalah pengawasan.</td><td>CTO + SPI</td></tr>
+        <tr><td><b>F5</b><br/>Pra-IPO</td><td>2030</td><td>Kapabilitas proses kunci mencapai COBIT level 3; uptime &ge;99,9%; 1.800 tenant; Annual Report pertama; laporan konsolidasi grup; data room disiapkan.</td><td>COBIT level 3 (2030); uptime &ge;99,9% terukur sepanjang tahun; pra-IPO disclosure memadai bagi calon investor.</td><td>Hasil asesmen COBIT; laporan uptime 12 bulan; Annual Report.</td><td>CTO + Sekretaris Perusahaan</td></tr>
+        <tr><td><b>F6</b><br/>Nasional &amp; IPO</td><td>2031</td><td>Andara Architect sebagai platform desain nasional untuk &gt;20 kawasan; katalog tipe terstandar lintas wilayah; integrasi dengan 250.000 agen ekosistem.</td><td>Platform siap audit emiten: ITGC efektif sepanjang periode audit (2031); pernyataan pendaftaran OJK dan pencatatan BEI November 2031.</td><td>Laporan ITGC periode audit; pernyataan pendaftaran; dokumen pencatatan.</td><td>Dirut + CTO + CFO</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-title">Cara membaca tabel fase</div>
+      F0-F6 bukan janji serentak. Setiap fase hanya dimulai bila gerbang GCG sebelumnya terpenuhi, dan setiap gerbang membutuhkan bukti tertulis, bukan status lisan. F0 sudah tercapai secara teknis pada pekan ini; F1 belum dimulai karena formasi dan standar desain belum disahkan. Tabel ini harus dibaca sebagai urutan keputusan, bukan kalender otomatis.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 17 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 17 : BAB 8 TARGET & SDM ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 08 &bull; Lanjutan</div>
+    <h2 class="sec">Target Korporat, Teknologi, dan Kebutuhan Sumber Daya</h2>
+
+    <table class="data compact">
+      <thead><tr><th style="width:7%">Fase</th><th style="width:26%">Target korporat terkait (GCG 5.2.a)</th><th style="width:25%">Target teknologi terkait</th><th style="width:22%">Target tata kelola</th><th>Indikator keberhasilan Andara Architect</th></tr></thead>
+      <tbody>
+        <tr><td><b>F0 2026</b></td><td>Pendapatan Rp6,52 M; 12 unit terjual</td><td>Sales OS rilis 16 Des; ERP AI 15 Des</td><td>Struktur C-level; Manual Induk Edisi 3.0</td><td>Katalog digital berjalan; 0 selisih harga antar modul.</td></tr>
+        <tr><td><b>F1 2027</b></td><td>Rp42,40 M; The Park 25 unit, sold out Juli</td><td>GIVEPRO dan Andara Architect (H2)</td><td>SPI terbentuk; pejabat definitif</td><td>Templat tipe standar terkunci; waktu penyusunan katalog tipe turun.</td></tr>
+        <tr><td><b>F2 2027</b></td><td>Seed Extension Rp30 M</td><td>MVP lima pilar pada satu proyek percontohan</td><td>H-01, H-02, H-05 berjalan terdokumentasi</td><td>DED 22 item dihasilkan dari templat; 0 revisi akibat data tidak sinkron.</td></tr>
+        <tr><td><b>F3 2028</b></td><td>Rp165,0 M; Seri A Rp300 M</td><td>SaaS komersial; ITGC; portal H3</td><td>Komite Audit; Sekretaris Perusahaan; KAP</td><td>Rilis Q3 2028 tepat waktu; uji penetrasi tanpa temuan kritis.</td></tr>
+        <tr><td><b>F4 2029</b></td><td>Rp495,4 M; EBITDA Rp24,96 M; Seri B Rp500 M</td><td>ISO 27001</td><td>Komisaris Independen &ge;30%</td><td>Dipakai di &ge;3 wilayah; kepatuhan data pembeli (UU PDP) terverifikasi.</td></tr>
+        <tr><td><b>F5 2030</b></td><td>Rp1.249,4 M; Seri C Rp990 M; 420 tenant</td><td>COBIT level 3</td><td>Annual Report; laporan konsolidasi</td><td>Uptime &ge;99,9%; asesmen COBIT level 3 lulus.</td></tr>
+        <tr><td><b>F6 2031</b></td><td>Rp2.763,0 M; EBITDA Rp582,12 M; 1.800 tenant</td><td>Platform siap audit emiten</td><td>IPO BEI November 2031</td><td>Andara Architect menjadi platform desain lintas wilayah; ITGC efektif sepanjang periode audit.</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny muted" style="margin-top:1.2mm;">Sumber target: Roadmap Strategis Bab 17.2 (Tabel 47), Bab 17.7 (Tabel 52), dan Bab 26.1 (Tabel 89) yang bersumber dari Pedoman Induk GCG 5.2.a, 9.1, dan 2.2. Divisi IT tidak mengubah angka tersebut; yang ditambahkan hanyalah kolom indikator keberhasilan sebagai usulan pengukuran.</p>
+
+    <h3 class="sub">Kebutuhan sumber daya, anggaran, dan keputusan yang diminta</h3>
+    <table class="data navy compact">
+      <thead><tr><th style="width:8%">Fase</th><th style="width:30%">Kapasitas yang dibutuhkan</th><th style="width:30%">Sumber daya finansial terkait (dokumen sumber)</th><th>Keputusan yang diminta</th></tr></thead>
+      <tbody>
+        <tr><td><b>F0 2026</b></td><td>Tim IT yang ada (8 orang pada struktur awal perusahaan); tidak ada penambahan.</td><td>OPEX &plusmn;Rp52,15 jt/bulan (2026); dana talangan Rp35 jt untuk Desember The Park.</td><td>Pengesahan laporan mingguan ini dan persetujuan commit lokal (Bab 11).</td></tr>
+        <tr><td><b>F1 2027</b></td><td>1 arsitek/desainer produk (penuh waktu) + 1 analis data katalog.</td><td>OPEX &plusmn;Rp60 jt/bulan (2027); Seed Extension Rp30 M (Q2 2027).</td><td>Persetujuan formasi dan rekrutmen sebelum Q1 2027.</td></tr>
+        <tr><td><b>F2 2027</b></td><td>1 engineer platform tambahan; kolaborasi CPO-Legal untuk paket DED.</td><td>Bagian dari Seed Extension; belum ada anggaran khusus MVP Andara Architect.</td><td>Penetapan anggaran MVP dan penunjukan product owner lima pilar.</td></tr>
+        <tr><td><b>F3 2028</b></td><td>Tim produk SaaS terpisah; QA dan keamanan; dukungan KAP untuk ITGC.</td><td>Pendapatan Rp165,0 M; Seri A Rp300 M.</td><td>Persetujuan model komersial (paket, harga, kanal) dan penunjukan KAP.</td></tr>
+        <tr><td><b>F4-F6 2029-2031</b></td><td>Organisasi TI skala emiten; fungsi keamanan informasi; sekretaris perusahaan; SPI.</td><td>Seri B Rp500 M (2029); Seri C Rp990 M (2030); pendapatan 2031 Rp2.763,0 M.</td><td>Keputusan struktur entitas, anggaran sertifikasi, dan kesiapan pra-IPO.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-title">Posisi Divisi IT terhadap roadmap pada akhir pekan</div>
+      Fondasi F0 tercapai pada tataran teknis, tetapi belum ada UAT bertanda tangan dan empat item rilis masih menunggu konfirmasi status produksi. Sesuai protokol GCG 7.4, konsekuensinya adalah rencana koreksi tertulis dalam 2 hari kerja, yang disusun pada Bab 10 sebagai agenda 6-19 Desember 2026. Ini contoh penerapan protokol pada diri sendiri, bukan penilaian yang hanya dikenakan pada divisi lain.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 18 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 18 : BAB 9 MATRIKS GCG ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 09</div>
+    <h2 class="sec">Matriks GCG: Lima Pilar TARIF atas Kinerja Divisi IT</h2>
+
+    <p>Bab ini menguji pekerjaan pekan ini terhadap lima pilar GCG (TARIF) yang ditetapkan perusahaan, lalu memetakan Divisi IT ke matriks peran GCG 6.1 dan uji silang CC-01 s.d. CC-06. Tujuannya satu: memastikan laporan mingguan IT dapat dibaca oleh mekanisme tata kelola yang sudah ada, tanpa membuat mekanisme baru.</p>
+
+    <table class="data compact tinytext">
+      <thead><tr><th style="width:11%">Pilar</th><th style="width:25%">Esensi GCG</th><th style="width:40%">Bukti dari pekerjaan pekan ini</th><th>Kesenjangan yang masih terbuka</th></tr></thead>
+      <tbody>
+        <tr><td><b>Transparansi</b></td><td>Keterbukaan informasi material yang tepat waktu, memadai, akurat; penjualan, stok unit, progress fisik, dan arus kas tercatat di platform; tidak ada pembukaan ganda.</td><td>Harga 30 unit identik di lima modul (30/30 cocok Excel); unit terjual tampil "Terjual"; dashboard ERP Hijau/Kuning/Merah; Asisten AI bertaut bukti; laporan harian dikunci PDF ber-SHA-256; audit SSOT (55/55 tes lulus).</td><td>Laporan keuangan bulanan pertama (jatuh tempo 5 Des 2026, kewenangan CFO) belum ada; transparansi baru berlaku pada lapisan produk.</td></tr>
+        <tr><td><b>Akuntabilitas</b></td><td>Kejelasan fungsi dan pertanggungjawaban organ; setiap tindakan material memiliki maker, checker, approver sesuai matriks materialitas.</td><td>Hierarki SM-SE terisolasi di basis data (migrasi 0044); 6 peran RBAC; LogAudit RustDesk; Kartu Jabatan di ERP; pemisahan tugas pada alur booking, autentikasi, dan pembayaran.</td><td>Two-person change approval formal untuk perubahan harga/status unit di luar proses manual belum ada.</td></tr>
+        <tr><td><b>Responsibilitas</b></td><td>Patuh pada UU PDP, OSS-RBA, SIMBG/PBG, SLF, K3 konstruksi, lingkungan, perpajakan, ketentuan KPR.</td><td>Hardening P-208: lima temuan ditutup, n8n :5678 dikunci, permission 755, 6/6 endpoint menjawab 401, kata sandi hash bersalt, klaim SHM/PBG disaring.</td><td>DPIA formal untuk alur data pembeli belum disusun; status legal per kavling belum menjadi field terkunci (CC-05 belum otomatis).</td></tr>
+        <tr><td><b>Independensi</b></td><td>Pengelolaan profesional tanpa benturan kepentingan; pemisahan fungsi eksekutif dan pengawasan; SPI 2027; Komite Audit 2028; Komisaris Independen &ge;30% (2029).</td><td>Audit read-only sebelum rilis dan audit stok produksi (6/6 endpoint); 3 dari 18 entri 1 Desember berasal dari tim lain dan dinyatakan belum sinkron.</td><td>SPI belum berdiri (target 2027); fungsi pengawasan teknis masih dijalankan Divisi IT sendiri sehingga bersifat self-assessment.</td></tr>
+        <tr><td><b>Fairness</b></td><td>Perlakuan setara pembeli subsidi dan komersial; transparansi komisi agen; SLA pembayaran vendor &le;7 hari kerja; kuitansi money-back guarantee booking fee; saluran WBS.</td><td>Paket Ekonomis (pita terjangkau) mendapat data yang sama dengan Diamond; komisi desimal per skema bayar; klaim referral tercatat pada titik transaksi; harga per paket terbuka.</td><td>Tarif komisi berubah dalam dua hari tanpa berita acara rekonsiliasi (R-03); saluran WBS belum tercantum pada antarmuka.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Uji silang otomatis CC-01 s.d. CC-06 dan kesiapan Divisi IT</h3>
+    <table class="data navy compact tinytext">
+      <thead><tr><th style="width:10%">Kode</th><th style="width:22%">Uji silang</th><th style="width:30%">Aturan</th><th>Kesiapan pada sistem pekan ini</th></tr></thead>
+      <tbody>
+        <tr><td>CC-01</td><td><b>Penjualan &harr; kas</b></td><td>Closing diakui setelah dana masuk terkonfirmasi dan SPK sah.</td><td><span class="pill p-med">PARSIAL</span> Halaman pembayaran dan pesanan booking sudah membawa nominal yang benar, tetapi webhook Midtrans produksi belum aktif.</td></tr>
+        <tr><td>CC-02</td><td><b>Progress fisik &harr; pembayaran vendor</b></td><td>Tagihan kontraktor cocok dengan opname dan foto geotag.</td><td><span class="pill p-navy">FONDASI ADA</span> Field log geotag dan ERP tersedia; alur penolakan otomatis belum diuji.</td></tr>
+        <tr><td>CC-03</td><td><b>Dual authorization kas</b></td><td>Setiap mutasi dana: maker &rarr; checker &rarr; approver dengan log tidak dapat diubah.</td><td><span class="pill p-high">BELUM DIUJI</span> RBAC 6 peran dan LogAudit tersedia; alur persetujuan keuangan belum diuji end-to-end.</td></tr>
+        <tr><td>CC-04</td><td><b>Laporan harian &harr; aktivitas sistem</b></td><td>Klaim pekerjaan harus memiliki jejak ke kode DEV atau tiket P dan nomor progress/commit.</td><td><span class="pill p-ok">BERJALAN</span> Laporan ini menautkan setiap butir ke kode DEV atau tiket P dan nomor progress/commit.</td></tr>
+        <tr><td>CC-05</td><td><b>Stok unit &harr; legal</b></td><td>Unit hanya tampil "tersedia" bila status legal clean &amp; clear.</td><td><span class="pill p-med">PARSIAL</span> Status "Terjual" sudah benar; penguncian berbasis status legal per kavling belum otomatis.</td></tr>
+        <tr><td>CC-06</td><td><b>KPI &harr; XP</b></td><td>XP hanya diberikan atas KPI terverifikasi; batas 100 XP/hari.</td><td><span class="pill p-navy">BARU DIBANGUN</span> Gamifikasi poin ada di ERP; aturan batas dan perhitungan otomatis belum diverifikasi.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-title">Kesimpulan matriks GCG</div>
+      Divisi IT pekan ini menghasilkan bukti nyata pada pilar <b>Transparansi</b> dan <b>Akuntabilitas</b> (satu sumber data, jejak audit, isolasi peran), sebagian pada <b>Responsibilitas</b> dan <b>Fairness</b>, dan paling lemah pada <b>Independensi</b> karena pengawasan masih bersifat self-assessment sebelum SPI berdiri pada 2027. Karena itu laporan mingguan ini disusun untuk dapat diperiksa pihak lain: setiap klaim menunjukkan kode, setiap angka menunjukkan sumber, dan setiap risiko terbuka dinyatakan sebagai risiko.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 19 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 19 : BAB 10 RISIKO ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 10</div>
+    <h2 class="sec">Register Risiko Gabungan</h2>
+
+    <p>Bagian ini membuat laporan dapat ditindaklanjuti: setiap risiko diberi PIC, mitigasi, dan bukti penutupan. Prioritas di bawah adalah penilaian konsolidasi untuk membantu urutan tindak lanjut, bukan hasil pengukuran risiko formal.</p>
+
+    <table class="data tinytext">
+      <thead><tr><th style="width:5%">ID</th><th style="width:32%">Risiko dan dampak</th><th style="width:9%">Tingkat</th><th style="width:12%">PIC usulan</th><th>Mitigasi / bukti penutupan</th></tr></thead>
+      <tbody>
+        <tr><td>R-01</td><td>UAT bisnis tidak ada; deploy/smoke test dianggap UAT sehingga transaksi bermasalah baru ditemukan setelah rilis.</td><td><span class="pill p-high">TINGGI</span></td><td>IT + QA</td><td>Eksekusi matriks UAT (Butir 11.2), lampirkan bukti, terbitkan berita acara bertanda tangan sebelum rilis berikutnya.</td></tr>
+        <tr><td>R-02</td><td>Mitra atau SM mengakses data pihak/tenant lain; eskalasi peran saat pembuatan akun.</td><td><span class="pill p-high">TINGGI</span></td><td>IT + QA</td><td>Uji negatif lintas role/tenant, filter kepemilikan server-side, simpan log hasil uji.</td></tr>
+        <tr><td>R-03</td><td>Perubahan default/basis komisi menyebabkan salah hitung dan salah pencairan.</td><td><span class="pill p-high">TINGGI</span></td><td>Finance + IT</td><td>Sahkan tarif dan dasar; uji desimal dan nilai batas; rekonsiliasi per tenant dan saldo historis; berita acara perubahan tarif.</td></tr>
+        <tr><td>R-04</td><td>Hapus proyek berdampak pada lead/unit atau menghapus data tanpa sengaja.</td><td><span class="pill p-high">TINGGI</span></td><td>IT + Lead</td><td>Pastikan izin, perlindungan proyek terakhir, dialog konfirmasi, audit log, backup; putuskan soft vs hard delete dan retensi.</td></tr>
+        <tr><td>R-05</td><td>Status produksi P-180-P-183 tidak jelas; commit dan migrasi tidak dapat dicocokkan.</td><td><span class="pill p-high">TINGGI</span></td><td>IT + Lead</td><td>Verifikasi commit aktual di server, log PM2, tabel migrasi 0044-0047; konfirmasi status empat item tersebut.</td></tr>
+        <tr><td>R-06</td><td>Pembayaran produksi belum aktif; worker media dijeda; data demo/preview berpotensi membingungkan.</td><td><span class="pill p-med">SEDANG</span></td><td>IT + Manajemen</td><td>Pisahkan data simulasi; putuskan aktivasi Midtrans dan media worker; kelola secret dan verifikasi konfigurasi.</td></tr>
+        <tr><td>R-07</td><td>Gangguan 9Router (503/timeout) menurunkan kualitas dan ketepatan waktu proses WA.</td><td><span class="pill p-med">SEDANG</span></td><td>IT / Ops</td><td>Investigasi log 503/timeout, verifikasi fallback, pasang pemantauan, dokumentasikan prosedur pemulihan.</td></tr>
+        <tr><td>R-08</td><td>Backup/migrasi tidak dapat diaudit atau dipulihkan.</td><td><span class="pill p-med">SEDANG</span></td><td>IT / Ops</td><td>Arsipkan log cutover, jadwalkan uji restore di lingkungan aman, simpan nama backup (dist-server.mjs.pre-p226, www-backup-pre-p226.tgz, native-auth.ts.bak-authfix, client.ts.bak-authfix) beserta verifikasi keberadaannya.</td></tr>
+        <tr><td>R-09</td><td>Akun tunggal Google Flow menghentikan produksi video massal.</td><td><span class="pill p-high">TINGGI</span></td><td>IT / Produksi</td><td>Rotasi 2-3 akun Flow; cooldown 2-5 menit antar-job sebelum membuka saklar media.</td></tr>
+        <tr><td>R-10</td><td>Proxy residential belum aktif sehingga skala cloudphone tertahan.</td><td><span class="pill p-high">TINGGI</span></td><td>IT + Manajemen</td><td>Pengadaan proxy sesuai Butir 8.3 nomor 3; pilot 2 HP sebelum scale.</td></tr>
+        <tr><td>R-11</td><td>Kode tim tersebar/ditebak; API key dan dependensi WA menjadi sumber gangguan.</td><td><span class="pill p-med">SEDANG</span></td><td>IT + Tim main</td><td>Rate-limit dan validasi tenant; opsi rotasi kode tim; simpan secret di environment; siapkan prosedur gangguan WA.</td></tr>
+        <tr><td>R-12</td><td>Audit hanya bersifat self-assessment sebelum SPI berdiri (2027).</td><td><span class="pill p-med">SEDANG</span></td><td>Direksi</td><td>Penunjukan penguji independen atau reviewer internal di luar Divisi IT untuk uji petik atas laporan mingguan ini.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-title">Prinsip yang dipegang: risiko yang tidak dicatat tidak akan pernah dikelola</div>
+      Delapan risiko platform dan empat risiko konsolidasi di atas adalah risiko yang <b>tetap terbuka</b> pada akhir pekan. Laporan ini tidak menutupnya dengan kalimat "di luar lingkup". Sebagian membutuhkan keputusan manajemen (pembayaran produksi, kebijakan akun buzzer), sebagian membutuhkan pengadaan (proxy, akun Flow), dan sebagian membutuhkan pengujian (isolasi tenant, hapus proyek, komisi).
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 20 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 20 : BAB 10 AGENDA ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 10 &bull; Lanjutan</div>
+    <h2 class="sec">Rencana Tindak Lanjut 6-19 Desember 2026</h2>
+
+    <p>Tiga belas agenda berikut menjadi rencana koreksi tertulis yang dijanjikan protokol GCG 7.4. Urutannya menurut prioritas, bukan menurut departemen. Setiap agenda memiliki tanggal, PIC, dan keluaran yang dapat diterima.</p>
+
+    <table class="data tinytext">
+      <thead><tr><th style="width:6%">Prioritas</th><th style="width:39%">Tindakan</th><th style="width:10%">Tanggal</th><th style="width:11%">PIC usulan</th><th>Keluaran / kriteria penerimaan</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill p-high">P1</span></td><td>Eksekusi matriks UAT kasus 1-10 dan terbitkan berita acara.</td><td>12 Des 2026</td><td>IT + QA</td><td>Matriks hasil terisi, bukti terlampir, berita acara bertanda tangan.</td></tr>
+        <tr><td><span class="pill p-high">P1</span></td><td>Konfirmasi status produksi P-180-P-183 dan verifikasi commit/migrasi di server.</td><td>10 Des 2026</td><td>IT + Lead</td><td>Inventaris versi dan status per item, bukan asumsi.</td></tr>
+        <tr><td><span class="pill p-high">P1</span></td><td>Finance menetapkan tarif, basis, tanggal berlaku komisi, dan rekonsiliasi transaksi lama.</td><td>12 Des 2026</td><td>Finance + IT</td><td>Berita acara tarif komisi; hasil rekonsiliasi 0 selisih atau daftar selisih dengan penjelasan.</td></tr>
+        <tr><td><span class="pill p-high">P1</span></td><td>Tangani 9Router 503/timeout; verifikasi WA dan audit follow-up.</td><td>12 Des 2026</td><td>IT / Ops</td><td>Log diagnosis, pemantauan aktif, hasil uji pemulihan.</td></tr>
+        <tr><td><span class="pill p-med">P2</span></td><td>Commit perubahan web 30 November-4 Desember per fokus (navigasi, studio, katalog, site plan, harga, dokumentasi); bersihkan scratch/.</td><td>9 Des 2026</td><td>IT Web</td><td>Riwayat Git rapi per fokus; working tree bersih.</td></tr>
+        <tr><td><span class="pill p-med">P2</span></td><td>Uji drag sentuh furniture dan ruangan pada perangkat nyata Android dan iOS; validasi panel properti di bawah kanvas.</td><td>15 Des 2026</td><td>IT Web + QA</td><td>Tidak ada gesekan scroll vs drag; seluruh input mm/rotasi mudah diakses sentuhan.</td></tr>
+        <tr><td><span class="pill p-med">P2</span></td><td>Pastikan widthMm, depthMm, dan rotation tersimpan sampai ringkasan pesanan/checkout.</td><td>15 Des 2026</td><td>IT Web + CTO</td><td>Data kustomisasi terbawa utuh dari Detail Unit ke pembayaran.</td></tr>
+        <tr><td><span class="pill p-med">P2</span></td><td>Uji restore backup di lingkungan aman; arsipkan log cutover migrasi Contabo.</td><td>15 Des 2026</td><td>IT / Ops</td><td>Hasil uji restore; arsip log dengan waktu dan penanggung jawab.</td></tr>
+        <tr><td><span class="pill p-med">P2</span></td><td>Susun DPIA awal untuk alur data pembeli dan alur booking.</td><td>19 Des 2026</td><td>Legal + IT</td><td>Dokumen DPIA versi pertama; daftar alur dan data pribadi yang diproses.</td></tr>
+        <tr><td><span class="pill p-navy">P3</span></td><td>Sinkronisasi akhir progress.md; persiapan integrasi backend Midtrans/API fase produksi.</td><td>19 Des 2026</td><td>IT Platform</td><td>Daftar payload order dan kustomisasi denah siap dikirim ke endpoint API.</td></tr>
+        <tr><td><span class="pill p-navy">P3</span></td><td>Audit hardcode, akun helper, dan data preview/simulasi; uji views Clipper per platform.</td><td>19 Des 2026</td><td>IT + QA</td><td>Daftar kesenjangan dan hasil uji per platform; tidak ada data demo di produksi.</td></tr>
+        <tr><td><span class="pill p-navy">P3</span></td><td>Terbitkan laporan deviasi kurva-S lingkup IT dan format L.4 untuk akhir Desember.</td><td>19 Des 2026</td><td>Divisi IT</td><td>Rencana vs realisasi + penyebab + rencana percepatan dalam satu halaman.</td></tr>
+        <tr><td><span class="pill p-draft">P4</span></td><td>Lengkapi rincian progress 5 Desember (kalkulator simulasi, navbar, aset denah rumah) dengan angka, item, commit, dan bukti.</td><td>8 Des 2026</td><td>Pelapor Web</td><td>Tiga fokus berubah status dari PERLU KONFIRMASI menjadi terverifikasi.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-title">Protokol status atas diri sendiri</div>
+      Sesuai GCG 7.4, Divisi IT berada pada status <b>KUNING</b> (80-94% target terpenuhi) karena fondasi teknis tercapai tetapi bukti penerimaan belum ada. Konsekuensinya adalah rencana koreksi tertulis dalam 2 hari kerja, dan tabel di atas memenuhi kewajiban tersebut. Status akan berubah menjadi HIJAU setelah: (1) berita acara UAT terbit, (2) status empat item rilis dikonfirmasi, dan (3) tarif komisi disahkan Finance. Bila ketiganya tidak tercapai sampai 19 Desember, status menjadi MERAH dan memicu pemulihan 48 jam lintas divisi.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 21 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 21 : BAB 11 PENUTUP ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Bab 11</div>
+    <h2 class="sec">Penutup, Pernyataan, dan Pengesahan</h2>
+
+    <p>Laporan ini menghimpun pekerjaan Divisi IT PT Andara Rejo Makmur pada pekan 30 November sampai 5 Desember 2026 dari tiga sumber pelaporan yang sebelumnya berdiri sendiri, dan menempatkannya dalam kerangka tata kelola yang berlaku di perusahaan.</p>
+
+    <h3 class="sub">Rekapitulasi akhir</h3>
+    <table class="data compact">
+      <thead><tr><th style="width:55%">Butir yang dilaporkan</th><th style="width:14%">Jumlah</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td>Butir pekerjaan web The Park Townhouse</td><td><b>54</b></td><td>Terverifikasi 30 Nov-4 Des 2026; 50 kode DEV-39 s.d. DEV-88.</td></tr>
+        <tr><td>Paket kerja platform (Sales OS, ERP, infrastruktur)</td><td><b>53</b></td><td>P-154 s.d. P-208; termasuk 11 migrasi PostgreSQL.</td></tr>
+        <tr><td>Entri progress &amp; commit lokal web</td><td><b>41</b></td><td>Termasuk entri berstatus belum di-commit (working tree) pada 1-2 Desember.</td></tr>
+        <tr><td>Kendala teridentifikasi (web)</td><td><b>24</b></td><td>7 (30 Nov), 5 (1 Des), 4 (2 Des), 4 (3 Des), 4 (4 Des); empat kendala 4 Des berstatus PULIH.</td></tr>
+        <tr><td>Risiko residual terbuka (gabungan)</td><td><b>12</b></td><td>R-01 s.d. R-12 pada Bab 10, masing-masing dengan PIC dan mitigasi.</td></tr>
+        <tr><td>Tes otomatis lulus</td><td><b>443</b></td><td>362 + 41 + 40 dari tiga rangkaian terpisah; 0 gagal.</td></tr>
+        <tr><td>Agenda tindak lanjut</td><td><b>13</b></td><td>P1-P4 dengan tenggat 8-19 Desember 2026.</td></tr>
+        <tr><td>Fase roadmap Andara Architect</td><td><b>7</b></td><td>F0 (2026) s.d. F6 (2031), masing-masing dengan gerbang GCG dan bukti.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Pernyataan penyusun</h3>
+    <p>Kami menyatakan bahwa laporan ini disusun berdasarkan dokumen sumber yang tercantum pada Lampiran A, tanpa menambahkan klaim yang tidak tercatat pada dokumen tersebut. Angka yang merupakan proyeksi, estimasi, atau asumsi dinyatakan sebagai demikian. Status <b>SELESAI</b> berarti implementasi dan verifikasi teknis tuntas, <b>bukan</b> hasil uji penerimaan pengguna. Status <b>LIVE</b> berarti sistem melayani permintaan pada lingkungan produksi pada tanggal yang disebut, tidak otomatis berarti lulus UAT bisnis.</p>
+    <p>Kami juga menyatakan bahwa pekerjaan yang belum dapat dibuktikan, rincian progress 5 Desember pada pelapor web, status produksi P-180-P-183, UAT bisnis, hasil uji restore backup, dan rekonsiliasi komisi, telah dicatat sebagai risiko terbuka atau agenda, bukan dihilangkan dari laporan. Bagian Roadmap Andara Architect adalah usulan perencanaan yang diturunkan dari Roadmap Strategis 2026-2031 dan Pedoman Induk GCG Edisi 3.0; angka target di dalamnya tetap milik dokumen sumber dan belum menjadi komitmen Divisi IT sampai disahkan Direksi.</p>
+
+    <h3 class="sub">Pengesahan</h3>
+    <div class="sign">
+      <div class="blk">
+        <div class="role">Disusun &amp; Dikonsolidasikan</div>
+        <div class="who">Divisi IT</div>
+        <div class="line">Nama: ______________________<br/>Jabatan: ____________________<br/>Tanggal: ___ / ___ / 2026</div>
+      </div>
+      <div class="blk">
+        <div class="role">Diperiksa</div>
+        <div class="who">Lead IT / CTO</div>
+        <div class="line">Nama: ______________________<br/>Jabatan: ____________________<br/>Tanggal: ___ / ___ / 2026</div>
+      </div>
+      <div class="blk">
+        <div class="role">Disetujui</div>
+        <div class="who">Direksi</div>
+        <div class="line">Nama: ______________________<br/>Jabatan: ____________________<br/>Tanggal: ___ / ___ / 2026</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Catatan pengesahan</div>
+      Laporan ini berstatus <b>DRAFT</b> menunggu pemeriksaan dan pengesahan. Berita acara UAT, berita acara perubahan tarif komisi, hasil uji restore backup, dan keputusan atas agenda investasi (Butir 7) akan dilampirkan sebagai dokumen terpisah setelah tersedia. Sesuai ketentuan jejak audit GCG 7.2, versi final laporan ini akan dikunci sebagai PDF dengan hash SHA-256.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 22 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 22 : LAMPIRAN A ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Lampiran A</div>
+    <h2 class="sec">Metodologi, Definisi Status, dan Keterbatasan</h2>
+
+    <h3 class="sub">Definisi status yang dipakai secara konsisten</h3>
+    <table class="data compact">
+      <thead><tr><th style="width:15%">Label</th><th style="width:42%">Arti</th><th>Konsekuensi tata kelola</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill p-ok">LIVE</span></td><td>Sistem melayani permintaan nyata pada lingkungan produksi pada tanggal yang disebut, diverifikasi melalui HTTP/TCP/uptime.</td><td>Wajib punya bukti waktu dan endpoint. Tidak otomatis berarti lulus UAT.</td></tr>
+        <tr><td><span class="pill p-ok">SELESAI</span></td><td>Implementasi tuntas dan lolos verifikasi teknis (uji sintaksis, audit DOM headless, Chrome DevTools, atau unit test).</td><td>Menunggu UAT pengguna sebelum dapat disebut diterima.</td></tr>
+        <tr><td><span class="pill p-ok">TERVERIFIKASI</span></td><td>Klaim telah diperiksa ulang terhadap angka resmi (mis. 30/30 harga cocok, 66/66 render).</td><td>Bukti wajib dilampirkan pada Lampiran B.</td></tr>
+        <tr><td><span class="pill p-med">PAUSED / QC</span></td><td>Terpasang dan lulus uji, tetapi aktivasi produksi ditahan atas kebijakan (HERMES_MEDIA_PAUSED=true).</td><td>Butuh keputusan manajemen tertulis untuk mengaktifkan.</td></tr>
+        <tr><td><span class="pill p-med">PARSIAL</span></td><td>Sebagian lingkup belum tuntas; ada klip/skenario atau unit yang tertahan.</td><td>Harus dicantumkan sisa lingkup dan penyebabnya.</td></tr>
+        <tr><td><span class="pill p-high">PERLU KONFIRMASI</span></td><td>Sumber tidak melampirkan bukti angka, commit, atau status akhir.</td><td>Tidak dihitung dalam total terverifikasi sampai bukti diberikan.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Keterbatasan data yang dinyatakan lebih dulu</h3>
+    <table class="data navy compact">
+      <thead><tr><th style="width:5%">No</th><th>Keterbatasan</th><th style="width:44%">Dampak terhadap pembacaan laporan</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Rincian progress 5 Desember pada pelapor web belum diberikan (angka, daftar item, nomor commit, bukti visual).</td><td>Tiga fokus berstatus PERLU KONFIRMASI dan tidak dihitung dalam 54 butir.</td></tr>
+        <tr><td>2</td><td>Laporan harian 2 Desember untuk Sales OS tidak tersedia pada rangkaian dokumen konsolidasi; P-184-P-197 tidak muncul.</td><td>Ketidakadaan bukan bukti tidak ada kegiatan; rantai bukti 2 Desember untuk Sales OS bersandar pada laporan Abbi.</td></tr>
+        <tr><td>3</td><td>Tidak ada berita acara UAT bisnis untuk pekerjaan pekan ini.</td><td>Semua status SELESAI dan LIVE dibaca sebagai kesiapan teknis, bukan penerimaan bisnis. Matriks UAT disusun pada Bab 10.</td></tr>
+        <tr><td>4</td><td>Status produksi empat item rilis 1 Desember (P-180-P-183) tidak dinyatakan terpisah setelah 5 Desember.</td><td>Dicatat sebagai PERLU KONFIRMASI; tidak boleh diasumsikan live.</td></tr>
+        <tr><td>5</td><td>Penilaian kesiapan bisnis (88%) adalah estimasi sumber 4 Desember, bukan hasil pengukuran penerimaan pengguna.</td><td>Tidak diperbarui otomatis oleh deploy 5 Desember dan tidak boleh dipakai sebagai dasar persetujuan go-live.</td></tr>
+        <tr><td>6</td><td>Sumber tidak menyertakan kredensial, token, API key, atau kata sandi.</td><td>Sesuai GCG 7.2 dan praktik kepatuhan, seluruh verifikasi dilakukan tanpa membuka rahasia; tidak ada rahasia dalam laporan ini.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Dokumen sumber dan pemetaan</h3>
+    <table class="data compact">
+      <thead><tr><th style="width:41%">Dokumen</th><th style="width:13%">Halaman</th><th>Peran dalam laporan</th></tr></thead>
+      <tbody>
+        <tr><td>Laporan Mingguan Divisi IT 30Nov-5Des2026, Taufika</td><td>43</td><td>Sumber utama web The Park: 54 butir, 24 kendala, 41 progress, snapshot, dan format laporan.</td></tr>
+        <tr><td>Laporan Mingguan Divisi IT 30Nov-5Des2026, Abbi</td><td>54</td><td>Sumber utama Sales OS, ERP, infrastruktur, AI, 53 paket kerja, dan 8 kelompok risiko.</td></tr>
+        <tr><td>Laporan Mingguan IT Lengkap 1-5 Desember 2026</td><td>16</td><td>Verifikasi independen atas Sales OS, akses, isolasi, komisi, kesiapan bisnis, dan matriks UAT.</td></tr>
+        <tr><td>Roadmap Strategis PT ARM 2026-2031</td><td>167</td><td>Landasan sasaran korporat, brand ekosistem, target teknologi, dan target tata kelola Andara Architect.</td></tr>
+        <tr><td>Pedoman Induk GCG dan Operational ARM-GCG-PDM-001 Edisi 3.0, 30 November 2026</td><td>-</td><td>Landasan TARIF, peran GCG 6.1, matriks pelaporan 7.1, jejak audit 7.2, uji silang CC-01-CC-06, dan protokol status 7.4.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 23 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 23 : LAMPIRAN B SNAPSHOT 1 ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Lampiran B</div>
+    <h2 class="sec">Snapshot Bukti Visual Etalase Jual (1/2)</h2>
+
+    <p class="small">Empat tangkapan layar berikut diambil dari aplikasi web The Park Townhouse pada 5 Desember 2026 melalui Chrome DevTools. Semua gambar berasal dari lingkungan lokal yang sama dengan yang dipakai verifikasi Bab 3.</p>
+
+    <div class="snapgrid">
+      <div class="snap">
+        <span class="tag">390 px</span>
+        <img src="assets/01-poi-facility-icons-390.png" alt="Ikon fasilitas POI pada halaman detail unit" />
+        <div class="cap"><b>Ikon fasilitas POI.</b> Simbol fasilitas pada radius unit terbaca sebagai bangunan, bukan kode C1-C3. Titik minat muncul dengan ikon yang sesuai konteks.</div>
+      </div>
+      <div class="snap">
+        <span class="tag">1440 px</span>
+        <img src="assets/02-floorplan-95-1440.png" alt="Galeri denah tipe 95 pada desktop" />
+        <div class="cap"><b>Galeri denah tipe 95.</b> Lantai 1 dan lantai 2 tampil berurutan, dengan pemetaan gambar yang benar dan tanpa overflow pada desktop.</div>
+      </div>
+      <div class="snap">
+        <span class="tag">390 px</span>
+        <img src="assets/09-customizer-launcher-390.png" alt="Tombol dan panel kustomisasi ruangan" />
+        <div class="cap"><b>Kustomisasi ruangan bertahap.</b> Fitur dibuka lewat tombol; setelah diaktifkan, kanvas dan panel properti muncul tanpa memenuhi halaman.</div>
+      </div>
+      <div class="snap">
+        <span class="tag">390 px</span>
+        <img src="assets/05-scheme-pills-390.png" alt="Pill tabs skema pembayaran pada mobile" />
+        <div class="cap"><b>Pill tabs pada mobile.</b> Skema yang sama tetap terbaca pada 390 px; tab tidak terpotong dan tidak memaksa pengguna menggeser layar.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Keterangan bukti</div>
+      Snapshot ini membuktikan keadaan tampilan, bukan hasil UAT pengguna. Tangkapan layar Sales OS, ERP, dan infrastruktur tidak disertakan karena memuat data operasional dan akses terbatas; bukti untuk lapisan tersebut disajikan sebagai angka verifikasi pada Bab 4, Bab 5, dan Lampiran A.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 24 / 25</span></div>
+</div>
+
+<!-- ================= PAGE 24 : LAMPIRAN B SNAPSHOT 2 ================= -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal &bull; Laporan Mingguan Divisi IT</span><span class="ph-r">30 Nov - 5 Des 2026</span></div>
+  <div class="pc">
+    <div class="eyebrow">Lampiran B</div>
+    <h2 class="sec">Snapshot Bukti Visual Etalase Jual (2/2)</h2>
+
+    <p class="small">Empat tangkapan layar berikut melengkapi bukti alur pembeli: simulasi KPR, material strip, baris share/referral, dan sticky bar tunggal pada halaman detail unit.</p>
+
+    <div class="snapstack">
+      <div class="snap">
+        <span class="tag">1440 px</span>
+        <img src="assets/06-kpr-r123-1440.png" alt="Simulasi KPR gaya Rumah123" />
+        <div class="cap"><b>Simulasi KPR gaya Rumah123.</b> DP, bunga, tenor, cicilan, dan total biaya dihitung dengan anuitas, sementara gaya visual halaman tetap dipertahankan.</div>
+      </div>
+      <div class="snap">
+        <span class="tag">390 px</span>
+        <img src="assets/07-material-strip-390.png" alt="Material strip pada halaman detail unit" />
+        <div class="cap"><b>Material strip.</b> Spesifikasi material dipadatkan agar hemat tempat tanpa menghilangkan informasi yang dibutuhkan pembeli.</div>
+      </div>
+      <div class="snap">
+        <span class="tag">1440 px</span>
+        <img src="assets/08-share-row-1440.png" alt="Baris share dan referral" />
+        <div class="cap"><b>Share dan referral.</b> Lima tombol berukuran 44x44 px dan kartu referral tersusun menyamping, mengikuti lebar deretan tombol.</div>
+      </div>
+      <div class="snap">
+        <span class="tag">390 px</span>
+        <img src="assets/11-sticky-single-bar-390.png" alt="Sticky bar tunggal pada halaman detail unit" />
+        <div class="cap"><b>Sticky bar tunggal.</b> Bottom bar ganda dihapus; harga pada sticky bar mengikuti skema pembayaran yang dipilih.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Akses bukti dan keberlanjutan</div>
+      Berkas aset disimpan di <code>reports/laporan-mingguan-2026-11-30-2026-12-05/assets/</code>. Snapshot dibuat pada viewport 390 px dan 1440 px dengan skala 2x untuk keterbacaan cetak. Bila laporan ini disahkan, versi PDF final dikunci dengan hash SHA-256 dan disimpan bersama dokumen sumber pada arsip Divisi IT.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur &bull; IT-LM-03-DES-2026</span><span>Halaman 25 / 25</span></div>
+</div>
+
+</body>
+</html>

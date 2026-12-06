@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Laporan Harian Divisi IT — 2 Desember 2026</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2f3a35;
+    font-size: 9.4pt;
+    line-height: 1.52;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #fff;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .ph {
+    position: absolute; top: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.1pt; font-weight: 700; letter-spacing: .5px;
+    color: #b08a3e; text-transform: uppercase;
+    border-bottom: 1.3px solid #16365c;
+    padding-bottom: 2.2mm;
+  }
+  .ph .ph-r { color: #16365c; letter-spacing: .4px; }
+  .pf {
+    position: absolute; bottom: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between;
+    font-size: 8pt; color: #6b746e;
+    border-top: 1px solid #d9d2c3;
+    padding-top: 2mm;
+  }
+  .pc {
+    position: absolute; top: 19mm; left: 15mm; right: 15mm; bottom: 17mm;
+  }
+
+  h2.sec {
+    margin: 0 0 4mm;
+    padding-left: 3mm;
+    border-left: 3.2px solid #c9a45c;
+    color: #16365c;
+    font-size: 14.5pt;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  h2.sec.upper { text-transform: uppercase; font-size: 15pt; letter-spacing: .3px; }
+  h3.sub {
+    margin: 4mm 0 2mm;
+    color: #16365c;
+    font-size: 11pt;
+    font-weight: 700;
+  }
+  p { margin: 0 0 3mm; }
+  .muted { color: #5c6860; }
+  .small { font-size: 8.2pt; }
+
+  table.data { width: 100%; border-collapse: collapse; }
+  table.data th, table.data td {
+    border: 1px solid #b9c4b2;
+    padding: 1.9mm 2.3mm;
+    text-align: left;
+    vertical-align: top;
+    font-size: 8.4pt;
+    line-height: 1.42;
+  }
+  table.data thead th {
+    background: #3c6b46;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 8.4pt;
+    font-weight: 700;
+    padding-top: 2.2mm; padding-bottom: 2.2mm;
+  }
+  table.data thead.navy th { background: #1f3864; }
+  table.data tbody tr:nth-child(even) td { background: #f7f9f3; }
+  table.data td.total { font-weight: 700; background: #eef4ea !important; }
+
+  .pill {
+    display: inline-block;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: .4px;
+    padding: .6mm 1.8mm;
+    border-radius: 1.2px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .pill-selesai { color: #2f6b3e; border-color: #9cc0a1; background: #f2f8ef; }
+  .pill-tinggi  { color: #9c3b2e; border-color: #d9a79c; background: #fdf3f1; }
+  .pill-sedang  { color: #8a6a1f; border-color: #d8c290; background: #fbf5e6; }
+  .pill-rencana { color: #1f3864; border-color: #9fb0cc; background: #f4f6fb; }
+  .pill-menunggu{ color: #5c5f66; border-color: #c3c6cc; background: #f6f6f7; }
+
+  .note {
+    border: 1px solid #e2cfa0;
+    background: #fbf3e0;
+    padding: 3mm 3.6mm;
+    font-size: 8.5pt;
+    line-height: 1.5;
+    margin-top: 4mm;
+  }
+  .note b { color: #7a5c1d; }
+  .note ol { margin: 1.6mm 0 0; padding-left: 4.5mm; }
+  .note li { margin-bottom: 1.2mm; }
+  .note .note-title { font-weight: 700; color: #6b5417; }
+
+  /* ---------- PAGE 1 : COVER + IDENTITAS ---------- */
+  .cover-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-top: 4mm;
+  }
+  .cover-left { padding-top: 2mm; }
+  .cover-left img { width: 30mm; display: block; }
+  .cover-right { width: 104mm; text-align: right; }
+  .cover-conf {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.4pt; font-weight: 700; letter-spacing: 1px;
+    color: #8a6a1f;
+  }
+  .cover-title {
+    margin-top: 1.4mm;
+    font-size: 23pt; line-height: 1.1; font-weight: 700;
+    color: #16365c; letter-spacing: .3px;
+  }
+  .cover-sub {
+    margin-top: 1.6mm;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11pt; font-weight: 700; letter-spacing: .8px;
+    color: #1f4f7a;
+  }
+  .cover-summary {
+    margin-top: 3mm;
+    font-size: 8.1pt; line-height: 1.5; color: #3d4842;
+  }
+  .cover-rule { margin-top: 6mm; height: 2.2px; background: #c9a45c; }
+  .cover-rule2 { margin-top: 1.1mm; height: 2.6px; background: #1f3864; }
+
+  .statusbox {
+    display: flex; gap: 6mm;
+    margin-top: 7mm;
+  }
+  .statusbox .sb {
+    flex: 1;
+    text-align: center;
+    padding: 3.2mm 3mm;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.2pt; font-weight: 700; line-height: 1.45;
+  }
+  .sb-draft { border: 1px solid #b9c6dd; background: #e9eef8; color: #2b4266; }
+  .sb-proses { border: 1px solid #b7cdb1; background: #e9f2e4; color: #31553a; }
+
+  .idtable { width: 100%; border-collapse: collapse; }
+  .idtable th {
+    background: #1f3864; color: #fff;
+    font-size: 8.8pt; font-weight: 700; text-align: left;
+    padding: 2.1mm 2.6mm; border: 1px solid #1f3864;
+  }
+  .idtable td {
+    border: 1px solid #c3cad6;
+    padding: 2mm 2.6mm;
+    font-size: 8.4pt; line-height: 1.42;
+    vertical-align: top;
+  }
+  .idtable td.k { width: 33%; background: #f0f2f5; font-weight: 700; }
+  .idtable td.v b { color: #22302a; }
+
+  /* ---------- TOC ---------- */
+  table.toc { width: 100%; border-collapse: collapse; }
+  table.toc td {
+    border: 1px solid #c3cad6;
+    padding: 2.2mm 2.6mm;
+    font-size: 9pt;
+  }
+  table.toc td.n { width: 9mm; font-weight: 700; color: #1f3864; }
+  table.toc td.l { font-weight: 700; color: #22302a; }
+  table.toc td.p { width: 12mm; text-align: right; color: #5c6860; }
+  table.toc tr.lamp td { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.2pt; font-weight: 600; letter-spacing: .2px; color: #22302a; }
+
+  /* ---------- STATS ---------- */
+  .statrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.4mm; margin: 4.4mm 0 3.6mm; }
+  .stat {
+    border: 1px solid #1f3864;
+    background: #fff;
+    text-align: center;
+    padding: 4mm 2mm 3.4mm;
+  }
+  .stat .n { font-size: 18pt; font-weight: 700; color: #1f3864; line-height: 1; }
+  .stat .l { margin-top: 1.8mm; font-size: 7.6pt; color: #4a5550; line-height: 1.4; }
+
+  /* ---------- TASK CARDS ---------- */
+  .task { display: flex; border: 1px solid #9fb0cc; margin-bottom: 3.6mm; background: #fff; }
+  .task .no {
+    flex: 0 0 17mm;
+    background: #1f3864; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12.5pt; font-weight: 700;
+  }
+  .task .body { flex: 1; padding: 2.4mm 3mm 2.6mm; font-size: 8.4pt; line-height: 1.45; }
+  .task .body .t { font-weight: 700; color: #16365c; font-size: 9.4pt; }
+  .task .body .k { font-weight: 700; color: #22302a; }
+  .task .pillwrap { flex: 0 0 24mm; padding: 2.4mm 2.6mm 0 0; display: flex; justify-content: flex-end; align-items: flex-start; }
+
+  .sign { display: flex; justify-content: space-between; margin-top: 14mm; }
+  .sign .blk { width: 62mm; text-align: center; font-size: 9pt; color: #44504a; }
+  .sign .line { margin-top: 19mm; border-top: 1px solid #44504a; padding-top: 1.6mm; font-weight: 700; color: #22302a; }
+
+  .figrow { display: flex; gap: 7mm; margin-top: 2mm; }
+  .fig { width: 86.5mm; }
+  .fig img { width: 100%; border: 1px solid #dcd4c3; display: block; }
+  .fig .cap { margin-top: 2.4mm; font-size: 7.8pt; line-height: 1.42; color: #44504a; }
+  .fig .cap b { color: #22302a; }
+
+  .dense th, .dense td { padding: 1.6mm 2.1mm; font-size: 8.1pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 : COVER + IDENTITAS ============ -->
+<div class="page">
+  <div class="pc" style="top:14mm;">
+    <div class="cover-head">
+      <div class="cover-left">
+        <img src="assets/logo-arm.jpg" alt="Logo PT Andara Rejo Makmur" />
+      </div>
+      <div class="cover-right">
+        <div class="cover-conf">CONFIDENTIAL INTERNAL</div>
+        <div class="cover-title">LAPORAN HARIAN</div>
+        <div class="cover-sub">DIVISI IT — THE PARK TOWNHOUSE</div>
+        <div class="cover-summary">
+          Kustomisasi denah disempurnakan agar setiap ruangan tetap terhubung ketika ruangan sampingnya digeser,
+          ditambah harmonisasi palet halaman Site Plan, pemisahan CTA Simpan Pilihan Unit dari bottom bar,
+          penyeragaman halaman profil, dan penyusunan laporan harian beserta snapshot lampiran.
+        </div>
+      </div>
+    </div>
+    <div class="cover-rule"></div>
+    <div class="cover-rule2"></div>
+
+    <div class="statusbox">
+      <div class="sb sb-draft">DOKUMEN: DRAFT — MENUNGGU PENGESAHAN DIREKSI</div>
+      <div class="sb sb-proses">STATUS PEKERJAAN: DALAM PROSES — PENUTUPAN 2 DESEMBER 2026</div>
+    </div>
+
+    <h2 class="sec" style="margin-top:9mm;">Identitas Laporan</h2>
+    <table class="idtable">
+      <thead><tr><th colspan="2">Identitas Laporan</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Perusahaan / Proyek</td><td>PT Andara Rejo Makmur • The Park Townhouse Sukoharjo (Pilot Project) / Website Pemasaran</td></tr>
+        <tr><td class="k">Divisi</td><td>IT &amp; Digital Product Engineering</td></tr>
+        <tr><td class="k">Tanggal Penyusunan</td><td>Rabu, 2 Desember 2026</td></tr>
+        <tr><td class="k">Periode Capaian</td><td>Rabu, 2 Desember 2026 — seluruh pekerjaan harian dilaporkan per tanggal hari ini</td></tr>
+        <tr><td class="k">Nomor Laporan</td><td>IT-LH-02-DEC-2026 — Laporan Harian Divisi IT</td></tr>
+        <tr><td class="k">Referensi Format &amp; Blueprint</td><td>Laporan Harian Divisi IT 1 Desember 2026 (IT-LH-01-DEC-2026); progress.md Progress #216—#219; template laporan 1 Desember 2026</td></tr>
+        <tr><td class="k">Status Pekerjaan</td><td><b>DALAM PROSES</b> — sepuluh butir realisasi harian tuntas pada tataran implementasi; tindak lanjut UAT, commit lokal, dan pengesahan Direksi dijadwalkan pada periode berikutnya</td></tr>
+        <tr><td class="k">Progres Harian</td><td><b>100% (10 dari 10 item)</b> — progres pelaporan harian, <b>belum</b> merupakan progres terverifikasi melalui UAT</td></tr>
+        <tr><td class="k">Status Dokumen</td><td><b>DRAFT</b> — menunggu pemeriksaan dan pengesahan Direksi</td></tr>
+      </tbody>
+    </table>
+
+    <p class="small" style="margin-top:4mm;">
+      Laporan ini merangkum pekerjaan pengembangan Divisi IT pada 2 Desember 2026. Fokus utama meliputi konektivitas
+      kustomisasi denah agar setiap ruangan tetap terhubung ketika ruangan sampingnya digeser, harmonisasi palet halaman
+      Site Plan, pemisahan tombol Simpan Pilihan Unit dari bottom bar, penyeragaman halaman profil, dan penyusunan laporan
+      harian beserta snapshot lampiran.
+    </p>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 1 / 13</span></div>
+</div>
+
+<!-- ============ PAGE 2 : ISIAN + SECTION 1 ============ -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal • Laporan Harian Divisi IT • 2 Desember 2026</span><span class="ph-r">PT Andara Rejo Makmur</span></div>
+  <div class="pc">
+    <h2 class="sec upper">Isian Laporan</h2>
+
+    <table class="toc">
+      <tr><td class="n">1.</td><td class="l">Fokus dan Realisasi Pengembangan</td><td class="p">2</td></tr>
+      <tr><td class="n">2.</td><td class="l">Rekapitulasi Progres — Capaian 2 Desember 2026</td><td class="p">4</td></tr>
+      <tr><td class="n">3.</td><td class="l">Detail Checklist DEV-68 s/d DEV-73</td><td class="p">5</td></tr>
+      <tr><td class="n">4.</td><td class="l">Identifikasi Masalah dan Kendala Teknis</td><td class="p">6</td></tr>
+      <tr><td class="n">5.</td><td class="l">Ringkasan Laporan Pengembangan</td><td class="p">7</td></tr>
+      <tr><td class="n">6.</td><td class="l">Tugas pada Periode Berikutnya</td><td class="p">8</td></tr>
+      <tr><td class="n">7.</td><td class="l">Penutup dan Pengesahan</td><td class="p">9</td></tr>
+      <tr class="lamp"><td class="n">A.</td><td class="l">Lampiran A — Pemetaan Progress &amp; Commit</td><td class="p">10</td></tr>
+      <tr class="lamp"><td class="n">B.</td><td class="l">Lampiran B — Bukti Tampilan / Snapshot Pekerjaan</td><td class="p">11</td></tr>
+      <tr class="lamp"><td class="n">C.</td><td class="l">Lampiran C — Verifikasi Teknis Konektivitas Ruangan</td><td class="p">13</td></tr>
+    </table>
+
+    <div class="note" style="margin-top:5mm;">
+      <div class="note-title">Pernyataan Status: Pekerjaan Dalam Proses — Menunggu UAT, Commit Lokal, dan Pengesahan Direksi</div>
+      <ol>
+        <li><b>Pengujian penerimaan pengguna (UAT) menyusul.</b> Seluruh capaian telah divalidasi secara teknis (audit DOM headless, uji sintaksis, dan tangkapan layar), namun belum melalui pengujian perangkat nyata Android dan iOS.</li>
+        <li><b>Penetapan commit lokal dijadwalkan.</b> Empat entri progress #216—#219 masih berada pada working tree; pengelompokan commit per fokus menunggu persetujuan pengguna.</li>
+        <li><b>Verifikasi independen menyusul.</b> Status DALAM PROSES pada bagian ini bersifat tataran implementasi, bukan pernyataan penutupan pekerjaan.</li>
+      </ol>
+    </div>
+
+    <p style="margin-top:4mm;">
+      Laporan ini berstatus <b>DALAM PROSES</b> pada tataran implementasi, dan diterbitkan kembali dengan status penutupan
+      penuh setelah ketiga prasyarat tersebut terpenuhi serta disahkan oleh Direksi.
+    </p>
+
+    <h2 class="sec" style="margin-top:6mm;">1. Fokus dan Realisasi Pengembangan</h2>
+    <p>
+      Pembaruan periode 2 Desember 2026 mencakup sepuluh butir realisasi pada lima fokus. Realisasi di bawah ini dirangkum
+      dari rangkuman pekerjaan harian Divisi IT; kolom Status memakai tingkat <b>SELESAI*</b> yang berarti implementasi
+      dilaporkan tuntas pada tataran teknis dan tervalidasi melalui audit DOM headless serta uji sintaksis.
+    </p>
+
+    <table class="data dense">
+      <thead><tr><th style="width:17mm;">Bagian</th><th style="width:31mm;">Target / Fokus</th><th>Realisasi yang Dilaporkan</th><th style="width:19mm;">Status*</th><th style="width:14mm;">Acuan</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Kustomisasi Denah</td>
+          <td>Analisis perilaku drag lama</td>
+          <td>Uji ulang handler drag kanvas menunjukkan pergeseran bersifat lokal: hanya kotak ruangan terpilih yang berpindah, dinding bersama dan ruangan tetangga tetap. Denah berpotensi terbuka celah dan dicatat sebagai masalah M-01.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#219</td>
+        </tr>
+        <tr>
+          <td>Kustomisasi Denah</td>
+          <td>Dinding bersama ikut digeser</td>
+          <td>Implementasi <b>slideRoomWalls(room, deltaX, deltaY, canvasW, canvasH)</b> di app.js baris 13050: dinding bersama bergeser berantai, tetangga di sisi depan menyusut, sisi belakang melebar, dan denah lantai ubin tidak pernah terbuka.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#219</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:2mm;">Tabel berlanjut pada halaman berikutnya.</p>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 2 / 13</span></div>
+</div>
+
+<!-- ============ PAGE 3 : SECTION 1 CONTINUED ============ -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal • Laporan Harian Divisi IT • 2 Desember 2026</span><span class="ph-r">PT Andara Rejo Makmur</span></div>
+  <div class="pc">
+    <table class="data dense">
+      <thead><tr><th style="width:17mm;">Bagian</th><th style="width:31mm;">Target / Fokus</th><th>Realisasi yang Dilaporkan</th><th style="width:19mm;">Status*</th><th style="width:14mm;">Acuan</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Kustomisasi Denah</td>
+          <td>Penjepretan posisi &amp; batas minimum</td>
+          <td><b>snapRoomDragPosition</b> (app.js 13015) menjepret posisi ke tepi tetangga pada ambang 12 px; <b>MIN_ROOM_PX 24 px</b> menjaga ruangan tetap terlihat; posisi akhir berhenti rapi tepat di tepi bersama.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#219</td>
+        </tr>
+        <tr>
+          <td>Kustomisasi Denah</td>
+          <td>Verifikasi konektivitas dua skenario</td>
+          <td>Drag Dapur &amp; Dining +24 px: Garasi Dalam 4,06→4,22 m, Toilet 1 menyusut ke 0,48 m (batas 24 px). Drag R. Tamu &amp; Kel. +46 px: Toilet 2 1,46→2,38 m, Tangga &amp; Bordes 1,56→0,64 m. Pada kedua skenario: 18 pasangan tepi bersama tetap rapat, 0 celah.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#219</td>
+        </tr>
+        <tr>
+          <td>Site Plan</td>
+          <td>Badge, marker, dan filter</td>
+          <td>Warna Material/Tailwind diganti: marker aktif forest rgba(30,77,64,.9) + gold #dfb96d; badge status gold rgba(223,185,109,.15)/#e5d3af; badge SHM gold; pill hover gold; lot khusus (pink-lot) menjadi bronze-gold agar tetap terbedakan dari lot paket.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#218</td>
+        </tr>
+        <tr>
+          <td>Site Plan</td>
+          <td>Kartu inspektur dan tier paket</td>
+          <td>pipm-badge gold #dfb96d/forest, platinum cream, diamond forest/gold, ekonomis forest/cream; eco-pill dan denah-floor-btn aktif #1e4d40/#dfb96d; spec-title-tag #8a6a1f; spec-feat-dot #9d7837; denah-lb-fit-hint forest.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#218</td>
+        </tr>
+        <tr>
+          <td>Site Plan</td>
+          <td>Audit warna &amp; responsif</td>
+          <td>Audit DOM headless: computed color seluruh elemen berada di family forest/cream/gold; <b>scrollWidth == innerWidth</b> pada 360/375/390/414/900 px (0 overflow); cache bust styles.css <b>?v=20261202_siteplan_palette</b>.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#218</td>
+        </tr>
+        <tr>
+          <td>Navigasi</td>
+          <td>CTA Simpan Pilihan Unit</td>
+          <td>CTA dipisah ke widget dock 370x66 radius 9999 dengan tombol 356x46; jarak 11 px ke bottom bar dan 12 px ke tab; pada 900 px sejajar tab (291..609); bottom bar tidak tertutup dan tidak ada elemen bertumpuk.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#217</td>
+        </tr>
+        <tr>
+          <td>Profil</td>
+          <td>Penyeragaman halaman profil</td>
+          <td>Header, kartu identitas, dan navigasi halaman profil mengikuti pola halaman lain; palet forest/cream/gold; tidak ada gaya menyimpang dari bahasa visual situs.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#216</td>
+        </tr>
+        <tr>
+          <td>Dokumentasi</td>
+          <td>Laporan harian &amp; snapshot</td>
+          <td>Laporan 2 Desember 2026 disusun mengikuti template 1 Desember; lima aset lampiran (logo, denah sebelum/sesudah, palet Site Plan, CTA bottom bar); pengukuran konektivitas dituangkan pada Lampiran C.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#219</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:2.6mm;"><b>* SELESAI*</b> implementasi dilaporkan tuntas dan tervalidasi melalui audit DOM headless serta uji sintaksis, bukan hasil UAT atau verifikasi independen. Tindak lanjut UAT dijadwalkan pada periode berikutnya.</p>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 3 / 13</span></div>
+</div>
+
+<!-- ============ PAGE 4 : SECTION 2 ============ -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal • Laporan Harian Divisi IT • 2 Desember 2026</span><span class="ph-r">PT Andara Rejo Makmur</span></div>
+  <div class="pc">
+    <h2 class="sec">2. Rekapitulasi Progres — Capaian 2 Desember 2026</h2>
+
+    <table class="data">
+      <thead><tr><th style="width:44%;">Fokus Pengembangan</th><th style="width:17mm;">Jumlah Item</th><th style="width:23mm;">Selesai Dilaporkan</th><th style="width:25mm;">Tertunda / Tindak Lanjut</th><th style="width:20mm;">Progres Harian</th></tr></thead>
+      <tbody>
+        <tr><td>Kustomisasi Denah — konektivitas ruangan</td><td>4 item</td><td>4 item selesai</td><td>0 item</td><td><b>100%</b></td></tr>
+        <tr><td>Site Plan — harmonisasi palet brand</td><td>3 item</td><td>3 item selesai</td><td>0 item</td><td><b>100%</b></td></tr>
+        <tr><td>Navigasi — CTA Simpan Pilihan Unit</td><td>1 item</td><td>1 item selesai</td><td>0 item</td><td><b>100%</b></td></tr>
+        <tr><td>Profil — penyeragaman halaman</td><td>1 item</td><td>1 item selesai</td><td>0 item</td><td><b>100%</b></td></tr>
+        <tr><td>Dokumentasi — laporan &amp; snapshot</td><td>1 item</td><td>1 item selesai</td><td>0 item</td><td><b>100%</b></td></tr>
+        <tr><td class="total">Total</td><td class="total">10 item</td><td class="total">10 item selesai</td><td class="total">0 item</td><td class="total">100%</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:3.4mm;">
+      Progres harian 2 Desember 2026 (10 dari 10 item). Sisa pekerjaan periode berikutnya adalah pengujian penerimaan
+      pengguna (UAT) perangkat nyata, penetapan commit lokal, penggantian aset gambar fasilitas, dan pengesahan Direksi.
+    </p>
+
+    <div class="statrow">
+      <div class="stat"><div class="n">10</div><div class="l">Fokus pekerjaan dalam periode pelaporan</div></div>
+      <div class="stat"><div class="n">10</div><div class="l">Item teralisasi pada tataran implementasi</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Item tertunda menunggu data eksternal</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Item yang telah lulus UAT / verifikasi independen</div></div>
+    </div>
+
+    <p class="small muted">
+      Catatan penghitungan: persentase 100% merupakan progres harian berdasarkan ringkasan pelapor, bukan progres
+      terverifikasi MVP. Capaian ini belum dijadikan baseline program karena penetapan tugas, bukti uji, dan potensi
+      penyesuaian lingkup belum direkonsiliasi. Angka 0 pada kolom UAT menegaskan bahwa pelaporan ini tidak dapat
+      diperlakukan sebagai pernyataan penutupan.
+    </p>
+
+    <div class="note">
+      <b>Rincian sumber angka.</b>
+      Kustomisasi Denah 4 item: analisis drag lama, slideRoomWalls, snap 12 px + min 24 px, dan verifikasi dua skenario.
+      Site Plan 3 item: badge/marker/filter, kartu inspektur/tier, dan audit warna + responsif. Navigasi 1 item: CTA dock.
+      Profil 1 item: penyeragaman gaya. Dokumentasi 1 item: laporan + lima aset snapshot.
+    </div>
+
+    <h3 class="sub" style="margin-top:5mm;">2.1 Distribusi Butir per Nomor Progress</h3>
+    <table class="data dense">
+      <thead><tr><th style="width:22mm;">Progress</th><th style="width:20mm;">Jumlah Butir</th><th>Butir Realisasi</th><th style="width:24mm;">Metode Validasi</th></tr></thead>
+      <tbody>
+        <tr><td>#216</td><td>1</td><td>Penyeragaman halaman profil (DEV-72).</td><td>Audit DOM + tangkapan layar</td></tr>
+        <tr><td>#217</td><td>1</td><td>CTA Simpan Pilihan Unit menjadi widget dock (DEV-71).</td><td>Ukur rect + uji 390/900 px</td></tr>
+        <tr><td>#218</td><td>3</td><td>Palet Site Plan: badge/marker/filter, kartu inspektur/tier, audit warna &amp; responsif (DEV-70).</td><td>Computed color + scrollWidth</td></tr>
+        <tr><td>#219</td><td>5</td><td>Analisis drag lama, slideRoomWalls, snap 12 px + min 24 px, verifikasi dua skenario (DEV-68, DEV-69), laporan &amp; snapshot (DEV-73).</td><td>Rect DOM 50 px/m + uji drag</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:2mm;">Jumlah pada tabel ini menjadi dasar baris Total 10 item di atas; rincian per butir ada pada Bagian 3.</p>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 4 / 13</span></div>
+</div>
+
+<!-- ============ PAGE 5 : SECTION 3 ============ -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal • Laporan Harian Divisi IT • 2 Desember 2026</span><span class="ph-r">PT Andara Rejo Makmur</span></div>
+  <div class="pc">
+    <h2 class="sec">3. Detail Checklist Pengembangan — DEV-68 s/d DEV-73</h2>
+    <p>
+      Kode DEV-68 sampai DEV-73 merupakan penomoran ringkasan lokal laporan ini, lanjutan dari DEV-59—DEV-67 edisi
+      1 Desember 2026. Acuan kolom Kode mengacu pada nomor progress pada progress.md.
+    </p>
+
+    <table class="data dense">
+      <thead><tr><th style="width:14mm;">Kode</th><th style="width:30mm;">Area / Fitur</th><th>Realisasi yang Dilaporkan</th><th style="width:18mm;">Status*</th><th style="width:13mm;">Acuan</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>DEV-68</td>
+          <td>Kustomisasi Denah — dinding bersama</td>
+          <td><b>slideRoomWalls</b> menggeser dinding bersama dan menyesuaikan tetangga di kedua sisi secara berantai (app.js 13050). Tetangga di sisi depan menyusut, sisi belakang melebar; denah lantai ubin tidak pernah terbuka; luas total bangunan tetap. Uji +46 px: 3 ruangan terdampak, 0 celah.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#219</td>
+        </tr>
+        <tr>
+          <td>DEV-69</td>
+          <td>Kustomisasi Denah — snap &amp; batas minimum</td>
+          <td><b>snapRoomDragPosition</b> menjepret posisi ke tepi tetangga pada ambang 12 px (app.js 13015); <b>MIN_ROOM_PX 24 px</b> menjaga ruangan tetap terlihat; ruangan terkecil pada uji = 24 px (Toilet 1 0,48 m). Posisi akhir selalu berhenti tepat di tepi bersama.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#219</td>
+        </tr>
+        <tr>
+          <td>DEV-70</td>
+          <td>Site Plan — palet brand</td>
+          <td>Seluruh warna permukaan Site Plan diselaraskan ke forest/cream/gold: marker, badge status, badge SHM, pill filter, kartu inspektur, tier paket, tombol lantai, dan hint kelayakan. Audit computed color: 0 warna di luar family brand; 0 overflow pada 360—900 px.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#218</td>
+        </tr>
+        <tr>
+          <td>DEV-71</td>
+          <td>Navigasi — CTA Simpan Pilihan</td>
+          <td>CTA dipisah ke widget dock di atas bottom bar: 370x66 radius 9999, tombol 356x46, jarak 11 px ke bar dan 12 px ke tab. Pada 900 px CTA sejajar tab (291..609). Bottom bar dan target sentuh 44x44 tetap utuh.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#217</td>
+        </tr>
+        <tr>
+          <td>DEV-72</td>
+          <td>Profil — penyeragaman halaman</td>
+          <td>Header, kartu identitas, dan navigasi mengikuti pola halaman lain; palet forest/cream/gold konsisten; tidak ada komponen menyimpang. Halaman profil kembali seragam dengan Unit Tersimpan dan Site Plan.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#216</td>
+        </tr>
+        <tr>
+          <td>DEV-73</td>
+          <td>Dokumentasi — laporan &amp; snapshot</td>
+          <td>Laporan harian 2 Desember 2026 mengikuti template 1 Desember (cover, identitas, isian, fokus, rekap, checklist, masalah, ringkasan, tugas, penutup, Lampiran A—C). Lima aset snapshot disiapkan: logo, denah sebelum/sesudah, palet Site Plan, dan CTA bottom bar.</td>
+          <td><span class="pill pill-selesai">SELESAI*</span></td>
+          <td>#219</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:2.6mm;">* Kode DEV-68—DEV-73 adalah penomoran ringkasan internal laporan; kolom Acuan menunjukkan nomor progress pada progress.md, bukan penutupan otomatis seluruh ketentuan fitur pada kode tersebut.</p>
+
+    <h3 class="sub" style="margin-top:5mm;">3.1 Rincian Uji Konektivitas yang Dilaporkan</h3>
+    <table class="data dense">
+      <thead><tr><th style="width:22mm;">Skenario</th><th style="width:38mm;">Ruangan Digeser</th><th>Ruangan Terdampak dan Hasil Terukur</th><th style="width:19mm;">Celah</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>S-1 Drag +24 px</td>
+          <td>Dapur &amp; Dining (f1_r4)</td>
+          <td>Garasi Dalam melebar 4,06 → 4,22 m; Toilet 1 menyusut 0,64 → 0,48 m (24 px, batas minimum). Tepi bersama tetap rapat.</td>
+          <td><span class="pill pill-selesai">0</span></td>
+        </tr>
+        <tr>
+          <td>S-2 Drag +46 px</td>
+          <td>R. Tamu &amp; Kel. (f1_r7)</td>
+          <td>Toilet 2 melebar 1,46 → 2,38 m; Tangga &amp; Bordes menyusut 1,56 → 0,64 m (di atas 24 px). Posisi x R. Tamu 73 → 119 px, Tangga 222 → 268 px.</td>
+          <td><span class="pill pill-selesai">0</span></td>
+        </tr>
+        <tr>
+          <td>S-3 Responsif</td>
+          <td>Tanpa drag</td>
+          <td>Lebar 360, 375, 390, 414, dan 900 px diperiksa; scrollWidth selalu sama dengan innerWidth dan CTA tidak menutup bottom bar.</td>
+          <td><span class="pill pill-selesai">0</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:2mm;">Ketiga skenario dijalankan pada denah Nagoya B.02; pengukuran lengkap per ruangan tersedia pada Lampiran C.</p>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 5 / 13</span></div>
+</div>
+
+<!-- ============ PAGE 6 : SECTION 4 ============ -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal • Laporan Harian Divisi IT • 2 Desember 2026</span><span class="ph-r">PT Andara Rejo Makmur</span></div>
+  <div class="pc">
+    <h2 class="sec">4. Identifikasi Masalah dan Kendala Teknis</h2>
+    <p>
+      Berdasarkan evaluasi atas rangkaian pekerjaan 2 Desember 2026 (Progress #216—#219), Divisi IT mengidentifikasi
+      <b>masalah utama konektivitas ruangan pada kustomisasi denah</b>: ketika satu ruangan digeser, dinding bersama dan
+      ruangan tetangga tidak ikut menyesuaikan sehingga denah berpotensi terbuka celah. Kondisi ini menjadi dasar
+      penjadwalan perbaikan, UAT, dan penerapan mitigasi pada periode berikutnya.
+    </p>
+
+    <h3 class="sub">4.1 Ringkasan Identifikasi Masalah</h3>
+    <table class="data">
+      <thead><tr><th style="width:13mm;">Kode</th><th style="width:36mm;">Masalah</th><th style="width:44mm;">Penyebab</th><th>Dampak terhadap Pekerjaan</th><th style="width:15mm;">Tingkat</th><th style="width:30mm;">Status Penanganan</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>M-01</td>
+          <td><b>Ruangan terputus atau bercelah saat ruangan samping digeser; setiap ruangan harus saling terhubung.</b></td>
+          <td>Handler drag lama hanya memindahkan satu kotak ruangan; dinding dan ruangan tetangga tidak ikut menyesuaikan.</td>
+          <td>Denah tampak bolong, luas ruangan berubah tanpa kendali, dan kavling terbaca tidak valid pada layar kecil.</td>
+          <td><span class="pill pill-tinggi">TINGGI</span></td>
+          <td>Teratasi pada tataran teknis — slideRoomWalls, snap 12 px, min 24 px; 18/18 tepi rapat.</td>
+        </tr>
+        <tr>
+          <td>M-02</td>
+          <td>Palet halaman Site Plan keluar dari identitas brand.</td>
+          <td>Badge dan marker memakai warna default hijau Material serta biru generik.</td>
+          <td>Halaman Site Plan terasa asing dibanding halaman lain dan melemahkan konsistensi brand.</td>
+          <td><span class="pill pill-sedang">SEDANG</span></td>
+          <td>Teratasi — palet forest/cream/gold; audit DOM 0 warna luar brand.</td>
+        </tr>
+        <tr>
+          <td>M-03</td>
+          <td>UAT perangkat nyata belum dilaksanakan.</td>
+          <td>Verifikasi baru pada DOM headless dan tangkapan layar.</td>
+          <td>Risiko regresi sentuh pada perangkat Android dan iOS belum tertutup.</td>
+          <td><span class="pill pill-sedang">SEDANG</span></td>
+          <td>Tertunda — dijadwalkan pada Butir 6.1.</td>
+        </tr>
+        <tr>
+          <td>M-04</td>
+          <td>Commit lokal belum ditetapkan.</td>
+          <td>Seluruh pekerjaan masih pada working tree tanpa pengelompokan commit.</td>
+          <td>Riwayat perubahan per fokus belum terdokumentasi pada repositori.</td>
+          <td><span class="pill pill-sedang">SEDANG</span></td>
+          <td>Tertunda — menunggu persetujuan pengguna (Butir 6.2).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">4.2 Uraian Masalah Utama — Konektivitas Ruangan (M-01)</h3>
+    <p>
+      Kustomisasi denah pada Detail Unit memungkinkan pengguna menggeser ruangan untuk menyesuaikan tata letak. Kelemahan
+      pada perilaku lama adalah pergeseran bersifat lokal: hanya kotak ruangan yang dipilih yang berpindah, sedangkan
+      dinding bersama dan ruangan di kedua sisinya diam di tempat. Akibatnya muncul celah di antara ruangan, dan denah
+      kavling tidak lagi menggambarkan satu bangunan yang utuh.
+    </p>
+    <p>
+      Masalah ini bukan sekadar kekurangan kosmetik, melainkan kesalahan interpretasi perilaku dasar: <b>setiap ruangan
+      harus saling terhubung</b>. Ketika satu ruangan digeser, dinding yang dipakai bersama harus ikut bergeser; ruangan
+      di sisi depan menyusut sampai batas minimum, ruangan di sisi belakang melebar, dan posisi berhenti tepat pada tepi
+      tetangga. Solusi diterapkan melalui <b>slideRoomWalls</b> untuk penggeseran dinding berantai dan
+      <b>snapRoomDragPosition</b> untuk penjepretan 12 px, dengan lebar minimum 24 px dan pembaruan DOM melalui
+      <b>refreshRoomGeometryUI</b> serta <b>syncCanvasRoomsFromData</b>.
+    </p>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 6 / 13</span></div>
+</div>
+
+<!-- ============ PAGE 7 : 4.3 + 4.4 + SECTION 5 ============ -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal • Laporan Harian Divisi IT • 2 Desember 2026</span><span class="ph-r">PT Andara Rejo Makmur</span></div>
+  <div class="pc">
+    <h3 class="sub">4.3 Dampak dan Mitigasi yang Telah Diterapkan</h3>
+    <p>
+      <b>Dampak:</b> denah bolong membuat kavling terbaca tidak valid; ruangan dapat mengecil sampai tidak terlihat;
+      pengguna kehilangan patokan saat menata; dan hasil penggeseran tidak dapat dijadikan dasar pratinjau unit.
+      <b>Mitigasi ke depan:</b> setiap pergeseran ruangan wajib melewati slideRoomWalls dan snapRoomDragPosition; lebar
+      minimum 24 px dijaga pada semua cluster; label luas dan garis tepi diperbarui langsung setelah drag selesai; serta
+      uji geser empat arah dilakukan pada setiap ruangan sebelum UAT.
+    </p>
+
+    <h3 class="sub">4.4 Rencana Penyelesaian Masalah</h3>
+    <table class="data dense">
+      <thead><tr><th style="width:13mm;">Masalah</th><th>Tindakan Penyelesaian</th><th style="width:31mm;">Penanggung Jawab</th><th style="width:45mm;">Kriteria Masalah Dinyatakan Tuntas</th></tr></thead>
+      <tbody>
+        <tr><td>M-01</td><td>Pertahankan slideRoomWalls dan snapRoomDragPosition; uji geser empat arah pada setiap ruangan di cluster Nagoya, Osaka, dan Tokyo.</td><td>Divisi IT — IT Product</td><td>Tidak ada celah pada kedua arah geser; 18/18 tepi bersama rapat per denah; luas total tetap.</td></tr>
+        <tr><td>M-02</td><td>Audit warna setiap elemen Site Plan terhadap palet brand pada setiap rilis.</td><td>Divisi IT — IT Product</td><td>0 warna di luar family forest/cream/gold pada audit DOM.</td></tr>
+        <tr><td>M-03</td><td>UAT perangkat nyata Android dan iOS; geser setiap ruangan, ukur celah dan target sentuh.</td><td>Divisi IT — QA</td><td>0 celah dan 0 overflow horizontal pada 360/375/390/414 px.</td></tr>
+        <tr><td>M-04</td><td>Kelompokkan working tree menjadi commit lokal per fokus: konektivitas, palet, CTA, profil, dokumentasi.</td><td>Divisi IT — IT Product</td><td>Commit lokal tercatat; hash commit dilampirkan pada revisi laporan.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec" style="margin-top:7mm;">5. Ringkasan Laporan Pengembangan</h2>
+    <h3 class="sub" style="margin-top:1mm;">5.1 Ringkasan Eksekutif</h3>
+    <p>
+      Pekerjaan 2 Desember 2026 memantapkan kustomisasi denah sebagai fitur yang aman dipakai: setiap ruangan tetap
+      terhubung ketika ruangan sampingnya digeser. Dinding bersama ikut bergeser, ruangan tetangga menyesuaikan secara
+      berantai, dan posisi dijepret pada tepi tetangga dengan lebar minimum 24 px. Uji geser +46 px pada denah Nagoya B.02
+      menunjukkan 18 dari 18 tepi bersama tetap rapat, tanpa celah pada denah.
+    </p>
+    <p>
+      Tiga butir penyerta turut diselesaikan: palet halaman Site Plan diselaraskan dengan identitas forest, cream, dan
+      gold; tombol Simpan Pilihan Unit dipisahkan menjadi widget dock di atas bottom bar; dan halaman profil diseragamkan
+      dengan halaman lain. Seluruh capaian diverifikasi melalui audit DOM headless dan tangkapan layar, tetapi belum
+      melalui UAT perangkat nyata.
+    </p>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 7 / 13</span></div>
+</div>
+
+<!-- ============ PAGE 8 : 5.2 + SECTION 6 ============ -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal • Laporan Harian Divisi IT • 2 Desember 2026</span><span class="ph-r">PT Andara Rejo Makmur</span></div>
+  <div class="pc">
+    <h3 class="sub" style="margin-top:0;">5.2 Nilai Strategis dan Dampak Bisnis</h3>
+    <table class="data dense">
+      <thead><tr><th style="width:24%;">Parameter</th><th>Sebelum Pembaruan</th><th>Setelah Pembaruan (2 Desember 2026)</th></tr></thead>
+      <tbody>
+        <tr><td>Perpindahan ruangan</td><td>Kotak ruangan bergeser sendirian; tetangga tidak ikut menyesuaikan.</td><td>Dinding bersama ikut bergeser; ruangan tetangga menyusut atau melebar mengikuti.</td></tr>
+        <tr><td>Celah denah</td><td>Berpotensi terbuka saat ruangan digeser.</td><td>18 dari 18 tepi bersama tetap rapat sebelum dan sesudah uji; 0 celah.</td></tr>
+        <tr><td>Batas minimum ruangan</td><td>Tidak ada batas; ruangan bisa mengecil sampai hilang.</td><td>Batas minimum 24 px; ruangan tetap terlihat dan dapat dipilih.</td></tr>
+        <tr><td>Penjepretan posisi</td><td>Bebas tanpa penjepretan ke tepi tetangga.</td><td>Snap 12 px ke tepi tetangga; posisi berhenti rapi.</td></tr>
+        <tr><td>Palet Site Plan</td><td>Hijau Material dan biru generik di luar brand.</td><td>Forest, cream, dan gold sesuai identitas; 0 overflow pada 360—900 px.</td></tr>
+        <tr><td>CTA Simpan Pilihan</td><td>Menyatu dengan bottom bar.</td><td>Widget dock terpisah 46 px di atas bottom bar; navigasi tetap utuh.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec" style="margin-top:7mm;">6. Tugas pada Periode Berikutnya</h2>
+    <p>
+      Butir-butir berikut memuat pekerjaan penyelesaian agar status laporan dapat dinaikkan. Fokus utama periode
+      berikutnya adalah <b>UAT perangkat nyata</b> dan <b>penetapan commit lokal</b>. Setiap butir dilengkapi status
+      dan kriteria penerimaan yang terukur.
+    </p>
+
+    <div class="task">
+      <div class="no">6.1</div>
+      <div class="body">
+        <span class="t">QA — UAT konektivitas ruangan pada perangkat Android dan iOS</span><br/>
+        Fokus uji: geser setiap ruangan pada denah Nagoya B.02 ke empat arah; pastikan tidak ada celah, ruangan tidak
+        hilang, dan label luas diperbarui.<br/>
+        <span class="k">Keluaran / Kriteria Penerimaan:</span> 0 celah pada seluruh arah geser; 0 overflow horizontal pada
+        360/375/390/414 px; seluruh kontrol draggable dapat disentuh.
+      </div>
+      <div class="pillwrap"><span class="pill pill-rencana">RENCANA</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">6.2</div>
+      <div class="body">
+        <span class="t">Rilis — Tetapkan commit lokal untuk Progress #216 — #219</span><br/>
+        Seluruh pekerjaan masih berada pada working tree. Kelompokkan menjadi commit terpisah per fokus: konektivitas
+        ruangan, palet Site Plan, CTA, profil, dan dokumentasi laporan.<br/>
+        <span class="k">Keluaran / Kriteria Penerimaan:</span> commit lokal per fokus tercatat; hash commit dilampirkan
+        pada revisi laporan.
+      </div>
+      <div class="pillwrap"><span class="pill pill-rencana">RENCANA</span></div>
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 8 / 13</span></div>
+</div>
+
+<!-- ============ PAGE 9 : SECTION 6 CONTINUED + SECTION 7 ============ -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal • Laporan Harian Divisi IT • 2 Desember 2026</span><span class="ph-r">PT Andara Rejo Makmur</span></div>
+  <div class="pc">
+    <div class="task">
+      <div class="no">6.3</div>
+      <div class="body">
+        <span class="t">Aset / Fasilitas — Lanjutkan penggantian gambar fasilitas</span><br/>
+        Melanjutkan butir 6.1 laporan 1 Desember 2026: tujuh kartu fasilitas masih memakai foto pengganti lintas
+        halaman.<br/>
+        <span class="k">Keluaran / Kriteria Penerimaan:</span> setiap kartu memakai foto khusus sesuai konten; rasio 3:2
+        konsisten; tidak ada duplikasi gambar antar kartu.
+      </div>
+      <div class="pillwrap"><span class="pill pill-rencana">RENCANA</span></div>
+    </div>
+
+    <div class="task">
+      <div class="no">6.4</div>
+      <div class="body">
+        <span class="t">Tata Kelola Rilis — Pengesahan Direksi setelah UAT</span><br/>
+        Laporan UAT ditandatangani; seluruh butir Bagian 1 berstatus lulus uji; dokumen siap naik status.<br/>
+        <span class="k">Keluaran / Kriteria Penerimaan:</span> dokumen pengesahan Direksi diterima; status dokumen
+        berubah dari DRAFT menjadi FINAL.
+      </div>
+      <div class="pillwrap"><span class="pill pill-rencana">RENCANA</span></div>
+    </div>
+
+    <div class="note">
+      <b>Prasyarat status.</b> Status pekerjaan periode ini adalah <b>DALAM PROSES</b> menuju penutupan penuh. Seluruh
+      butir Bagian 1 sudah lulus verifikasi teknis, tetapi belum melalui UAT perangkat nyata; dokumen tetap berstatus
+      <b>DRAFT</b> hingga Butir 6.1 dan 6.4 selesai.
+    </div>
+
+    <h2 class="sec" style="margin-top:7mm;">7. Penutup dan Pengesahan</h2>
+    <h3 class="sub" style="margin-top:1mm;">7.1 Rekapitulasi Status Penutupan Pekerjaan</h3>
+    <table class="data">
+      <thead><tr><th style="width:40%;">Komponen</th><th style="width:20mm;">Status</th><th>Dasar / Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td>Sepuluh butir realisasi (Bagian 1)</td><td><span class="pill pill-selesai">SELESAI*</span></td><td>Implementasi tuntas; terverifikasi audit DOM headless dan tangkapan layar; tercatat pada progress.md (#216—#219).</td></tr>
+        <tr><td>Uji penerimaan pengguna (UAT) perangkat nyata</td><td><span class="pill pill-menunggu">MENUNGGU</span></td><td>Dijadwalkan pada periode berikutnya (Butir 6.1).</td></tr>
+        <tr><td>Commit lokal Progress #216 — #219</td><td><span class="pill pill-rencana">RENCANA</span></td><td>Pekerjaan masih pada working tree; penetapan commit menunggu persetujuan pengguna.</td></tr>
+        <tr><td>Penggantian aset gambar fasilitas</td><td><span class="pill pill-rencana">RENCANA</span></td><td>Melanjutkan butir 6.1 laporan 1 Desember 2026; belum masuk tahap eksekusi.</td></tr>
+        <tr><td>Pengesahan Direksi</td><td><span class="pill pill-menunggu">MENUNGGU</span></td><td>Prasyarat terakhir sebelum status dokumen dinyatakan FINAL.</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:4mm;">
+      Demikian Laporan Harian Divisi IT per 2 Desember 2026 ini kami susun dengan sebenar-benarnya agar jajaran Direksi
+      PT Andara Rejo Makmur memperoleh visibilitas penuh atas kemajuan sistem, ketepatan arsitektur, serta mitigasi
+      kendala komunikasi instruksi. Status dokumen adalah <b>DRAFT</b> hingga pemeriksaan serta pengesahan Direksi diterima.
+    </p>
+
+    <div class="sign">
+      <div class="blk">
+        Mengetahui / Menyetujui<br/>
+        Direksi PT Andara Rejo Makmur
+        <div class="line">( ______________________ )</div>
+      </div>
+      <div class="blk">
+        Disusun oleh<br/>
+        IT Product
+        <div class="line">( Taufika Retno Wulan )</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 9 / 13</span></div>
+</div>
+
+<!-- ============ PAGE 10 : LAMPIRAN A ============ -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal • Laporan Harian Divisi IT • 2 Desember 2026</span><span class="ph-r">PT Andara Rejo Makmur</span></div>
+  <div class="pc">
+    <h2 class="sec upper" style="font-size:13.6pt;">Lampiran A — Pemetaan Progress &amp; Commit Lokal 2 Desember 2026</h2>
+
+    <table class="data">
+      <thead class="navy"><tr><th style="width:20mm;">Progress</th><th style="width:37mm;">Commit Lokal</th><th style="width:20mm;">Kode</th><th>Ringkasan</th></tr></thead>
+      <tbody>
+        <tr><td>#216</td><td>Belum di-commit (working tree)</td><td>DEV-72</td><td>Halaman profil diseragamkan dengan halaman lain: header, kartu identitas, dan navigasi mengikuti pola situs.</td></tr>
+        <tr><td>#217</td><td>Belum di-commit (working tree)</td><td>DEV-71</td><td>Tombol Simpan Pilihan Unit dipisah menjadi widget dock di atas bottom bar; navigasi bawah tetap utuh.</td></tr>
+        <tr><td>#218</td><td>Belum di-commit (working tree)</td><td>DEV-70</td><td>Palet halaman Site Plan diselaraskan: badge, marker, pill filter, dan kartu inspektur memakai forest/cream/gold.</td></tr>
+        <tr><td>#219</td><td>Belum di-commit (working tree)</td><td>DEV-68, DEV-69, DEV-73</td><td>Konektivitas ruangan kustomizer (slideRoomWalls, snap 12 px, min 24 px), verifikasi 18/18 tepi bersama rapat, laporan harian beserta lima aset snapshot.</td></tr>
+      </tbody>
+    </table>
+
+    <p class="small" style="margin-top:3mm;">
+      Catatan pemetaan: kode DEV-68—DEV-73 dan nomor progress #216—#219 adalah penomoran ringkasan internal laporan serta
+      progress.md Divisi IT. Seluruh commit pada hari pelaporan belum ditetapkan oleh pengguna; pencatatan hash commit
+      menunggu persetujuan (Butir 6.2).
+    </p>
+
+    <div class="note">
+      <b>Kaitan dengan laporan sebelumnya.</b> Nomor kode DEV melanjutkan dari laporan 1 Desember 2026 (DEV-59—DEV-67).
+      Nomor progress melanjutkan entri progress.md terakhir sebelum periode ini (#215), sehingga #216—#219 adalah entri baru
+      pada periode 2 Desember 2026.
+    </div>
+
+    <h3 class="sub" style="margin-top:5mm;">A.2 Berkas Utama yang Tersentuh per Butir</h3>
+    <table class="data dense">
+      <thead><tr><th style="width:52mm;">Berkas / Area</th><th style="width:26mm;">Butir Terkait</th><th>Perubahan dan Bukti Verifikasi</th></tr></thead>
+      <tbody>
+        <tr><td><b>app.js</b> — slideRoomWalls (13050), snapRoomDragPosition (13015), refreshRoomGeometryUI (13144), syncCanvasRoomsFromData (13163)</td><td>DEV-68, DEV-69</td><td>Penggeseran dinding berantai, snap 12 px, minimum 24 px; 18/18 tepi rapat dan 0 celah pada dua skenario drag.</td></tr>
+        <tr><td><b>styles.css</b> — palet Site Plan (forest/cream/gold), cache bust ?v=20261202_siteplan_palette</td><td>DEV-70</td><td>Audit computed color: 0 warna di luar family brand; 0 overflow pada 360—900 px.</td></tr>
+        <tr><td><b>index.html / styles.css</b> — widget dock CTA Simpan Pilihan Unit</td><td>DEV-71</td><td>Dock 370x66 radius 9999, tombol 356x46, jarak 11 px ke bottom bar; sejajar tab pada 900 px.</td></tr>
+        <tr><td><b>Halaman profil</b> — header, kartu identitas, navigasi</td><td>DEV-72</td><td>Gaya mengikuti pola halaman lain; palet dan komponen seragam.</td></tr>
+        <tr><td><b>reports/laporan-2026-12-02/</b> — laporan.html, PDF 13 halaman, lima aset</td><td>DEV-73</td><td>Laporan sesuai template 1 Desember; PDF A4 13 halaman; snapshot denah, palet, dan CTA terlampir.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 10 / 13</span></div>
+</div>
+
+<!-- ============ PAGE 11 : LAMPIRAN B (B.1 + B.2) ============ -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal • Laporan Harian Divisi IT • 2 Desember 2026</span><span class="ph-r">PT Andara Rejo Makmur</span></div>
+  <div class="pc">
+    <h2 class="sec upper" style="font-size:12.6pt;">Lampiran B — Bukti Tampilan / Snapshot Pekerjaan Periode 2 Desember 2026</h2>
+    <p class="small" style="margin-bottom:2.4mm;">
+      Tangkapan layar berikut dilampirkan sebagai bukti implementasi konektivitas ruangan pada kustomisasi denah.
+      Gambar B.1 dan B.2 diambil pada denah Nagoya B.02 dengan skala 50 px per meter, sebelum dan sesudah
+      R. Tamu &amp; Kel. digeser +46 px.
+    </p>
+
+    <div class="figrow">
+      <div class="fig">
+        <img src="assets/ruang-before.png" alt="Denah sebelum ruangan digeser" />
+        <div class="cap">
+          <b>Gambar B.1 — Denah sebelum penggeseran (2 Desember 2026).</b>
+          Ruangan tersusun rapat; Toilet 2 2,0 m², R. Tamu &amp; Kel. 4,0 m², Tangga &amp; Bordes 2,1 m². Seluruh tepi
+          bersama tertutup sebelum uji drag.
+        </div>
+      </div>
+      <div class="fig">
+        <img src="assets/ruang-after.png" alt="Denah sesudah ruangan digeser" />
+        <div class="cap">
+          <b>Gambar B.2 — Denah sesudah R. Tamu &amp; Kel. digeser +46 px.</b>
+          Toilet 2 melebar dari 1,46 m menjadi 2,38 m; Tangga &amp; Bordes menyusut dari 1,56 m menjadi 0,64 m (di atas
+          batas minimum 24 px); tidak ada celah pada seluruh tepi bersama.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 11 / 13</span></div>
+</div>
+
+<!-- ============ PAGE 12 : LAMPIRAN B (B.3 + B.4) ============ -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal • Laporan Harian Divisi IT • 2 Desember 2026</span><span class="ph-r">PT Andara Rejo Makmur</span></div>
+  <div class="pc">
+    <h2 class="sec upper" style="font-size:12.6pt;">Lampiran B — Bukti Tampilan (Lanjutan)</h2>
+
+    <div class="figrow">
+      <div class="fig">
+        <img src="assets/siteplan-palette.png" alt="Palet halaman Site Plan" />
+        <div class="cap">
+          <b>Gambar B.3 — Palet halaman Site Plan (2 Desember 2026).</b>
+          Badge kavling terpilih, pill filter, dan kartu inspektur memakai forest, cream, dan gold; tidak ada lagi hijau
+          Material atau biru generik.
+        </div>
+      </div>
+      <div class="fig">
+        <img src="assets/bottom-bar-cta.png" alt="Tombol Simpan Pilihan Unit di atas bottom bar" />
+        <div class="cap">
+          <b>Gambar B.4 — Tombol Simpan Pilihan Unit (2 Desember 2026).</b>
+          CTA menjadi widget dock terpisah di atas bottom bar pada lebar 390 px; navigasi bawah tetap terlihat dan tidak
+          ada overflow horizontal.
+        </div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:5mm;">
+      <b>Keterbatasan Bukti Visual.</b>
+      Tangkapan layar pada Lampiran B merupakan dokumentasi antarmuka pada lingkungan pengembangan, bukan hasil pengujian
+      penerimaan pengguna. Seluruh bukti ini <b>belum menggantikan berita acara UAT</b> dan tidak dapat dijadikan dasar
+      penutupan pekerjaan. Perubahan status pekerjaan menjadi penutupan penuh hanya dapat diterbitkan melalui laporan
+      lanjutan setelah Butir 6.1 dan 6.4 terpenuhi.
+    </div>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 12 / 13</span></div>
+</div>
+
+<!-- ============ PAGE 13 : LAMPIRAN C ============ -->
+<div class="page">
+  <div class="ph"><span>Confidential Internal • Laporan Harian Divisi IT • 2 Desember 2026</span><span class="ph-r">PT Andara Rejo Makmur</span></div>
+  <div class="pc">
+    <h2 class="sec upper" style="font-size:13.4pt;">Lampiran C — Verifikasi Teknis Konektivitas Ruangan</h2>
+    <p class="small" style="margin-bottom:2.4mm;">
+      Pengukuran diambil dari DOM kustomizer denah Nagoya B.02 (skala 50 px per meter) sebelum dan sesudah R. Tamu &amp; Kel.
+      digeser +46 px ke kanan. Kolom lebar memakai meter; kolom posisi x memakai piksel kanvas.
+    </p>
+
+    <table class="data">
+      <thead><tr><th style="width:40mm;">Ruangan</th><th style="width:36mm;">Sebelum</th><th style="width:38mm;">Sesudah</th><th>Tepi Bersama</th><th style="width:17mm;">Hasil</th></tr></thead>
+      <tbody>
+        <tr><td><b>Toilet 2</b> (f1_r6)</td><td>x 0 px · lebar 1,46 m</td><td>x 0 px · lebar 2,38 m</td><td>Tepi kanan bertemu R. Tamu &amp; Kel.</td><td><span class="pill pill-selesai">RAPAT</span></td></tr>
+        <tr><td><b>R. Tamu &amp; Kel.</b> (f1_r7)</td><td>x 73 px · lebar 2,98 m</td><td>x 119 px · lebar 2,98 m</td><td>Tepi kiri bertemu Toilet 2; tepi kanan bertemu Tangga &amp; Bordes.</td><td><span class="pill pill-selesai">RAPAT</span></td></tr>
+        <tr><td><b>Tangga &amp; Bordes</b> (f1_r8)</td><td>x 222 px · lebar 1,56 m</td><td>x 268 px · lebar 0,64 m</td><td>Tepi kiri bertemu R. Tamu &amp; Kel.; tepi kanan bertahan di batas kanvas 300 px.</td><td><span class="pill pill-selesai">RAPAT</span></td></tr>
+      </tbody>
+    </table>
+
+    <table class="data" style="margin-top:4mm;">
+      <thead><tr><th style="width:52%;">Metrik Verifikasi</th><th>Sebelum</th><th>Sesudah</th></tr></thead>
+      <tbody>
+        <tr><td>Pasangan tepi bersama unik (flush edges)</td><td>18</td><td>18</td></tr>
+        <tr><td>Celah antar ruangan</td><td>0</td><td>0</td></tr>
+        <tr><td>Ruangan di bawah batas minimum 24 px</td><td>0</td><td>0</td></tr>
+        <tr><td>Luas total bangunan</td><td>Tetap</td><td>Tetap</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>Kriteria penerimaan konektivitas.</b>
+      Setiap ruangan wajib berbagi tepi dengan tetangganya; penggeseran satu ruangan tidak boleh membuka celah; lebar
+      ruangan tidak boleh turun di bawah 24 px; dan posisi akhir harus berhenti tepat pada tepi tetangga (snap 12 px).
+      Hasil pengukuran pada laporan ini memenuhi seluruh kriteria tersebut pada denah Nagoya B.02, dan masih menunggu
+      pengujian yang sama pada perangkat nyata (Butir 6.1).
+    </div>
+
+    <h3 class="sub" style="margin-top:5mm;">C.2 Hasil Uji terhadap Kriteria Penerimaan</h3>
+    <table class="data dense">
+      <thead><tr><th style="width:62mm;">Kriteria</th><th style="width:30mm;">Ambang</th><th style="width:28mm;">Hasil</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Tepi bersama antar ruangan</td><td>Semua tepi bertemu</td><td>18 / 18</td><td><span class="pill pill-selesai">LULUS</span></td></tr>
+        <tr><td>Celah setelah ruangan digeser</td><td>0 px</td><td>0 px</td><td><span class="pill pill-selesai">LULUS</span></td></tr>
+        <tr><td>Lebar minimum ruangan</td><td>≥ 24 px</td><td>24 px (terkecil)</td><td><span class="pill pill-selesai">LULUS</span></td></tr>
+        <tr><td>Luas total bangunan</td><td>Tetap</td><td>Tetap</td><td><span class="pill pill-selesai">LULUS</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">C.3 Langkah Reproduksi Pengukuran</h3>
+    <ol class="small" style="margin:1.4mm 0 0 0; padding-left:5mm;">
+      <li>Buka kustomizer Detail Unit dan pilih denah Nagoya B.02 (skala 50 px per meter).</li>
+      <li>Catat posisi x dan lebar setiap ruangan melalui DOM (<i>getBoundingClientRect</i>) sebagai kondisi sebelum.</li>
+      <li>Geser R. Tamu &amp; Kel. (f1_r7) +46 px ke kanan hingga posisi berhenti pada snap 12 px.</li>
+      <li>Ulangi pembacaan DOM sebagai kondisi sesudah; bandingkan pasangan tepi bersama, celah, dan lebar minimum.</li>
+    </ol>
+  </div>
+  <div class="pf"><span>— PT Andara Rejo Makmur —</span><span>Halaman 13 / 13</span></div>
+</div>
+
+</body>
+</html>

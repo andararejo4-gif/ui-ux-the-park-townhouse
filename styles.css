@@ -12087,7 +12087,9 @@ body {
 
 .kpr-res-meta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 6px 12px;
   font-family: var(--font-sans) !important;
   font-size: 10px;
   color: rgba(245, 242, 235, 0.85);
@@ -14694,6 +14696,23 @@ body {
   gap: 10px;
 }
 
+.unit-share-referral-card--symbols {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+@media (min-width: 600px) {
+  .unit-share-referral-card--symbols {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
+
 .usr-head {
   display: flex;
   flex-direction: column;
@@ -15857,6 +15876,80 @@ body {
 .field select:focus {
   border-color: #9d7837;
   box-shadow: 0 0 0 2px rgba(157, 120, 55, 0.15);
+}
+
+.calc-scheme-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.calc-scheme-pill {
+  position: relative;
+  flex: 1 1 120px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.calc-scheme-pill input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.calc-scheme-pill span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #d4cbba;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #4f473c;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.calc-scheme-pill:hover span {
+  border-color: #b7a98f;
+  background: #fbf9f5;
+}
+
+.calc-scheme-pill input:checked + span {
+  border-color: #11332a;
+  background: #11332a;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(17, 51, 42, 0.14);
+}
+
+.calc-scheme-pill input:focus-visible + span {
+  outline: 2px solid #9d7837;
+  outline-offset: 2px;
+}
+
+@media (min-width: 601px) {
+  .calc-scheme-pill {
+    flex: 0 0 auto;
+  }
+
+  .calc-scheme-pill span {
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calc-scheme-pill span {
+    transition: none;
+  }
 }
 
 /* KPR Slider Box */
@@ -20680,42 +20773,81 @@ body,
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-top: 6px;
+  padding-top: 9px;
   border-top: 1px dashed #e2dbce;
 }
 
+.usm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .usm-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   color: #64748b;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
+}
+
+.usm-count {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #1e4d40;
+  background: rgba(30, 77, 64, 0.08);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .usm-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
 }
 
 .usm-pill {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  align-items: flex-start;
   gap: 5px;
-  background: #ffffff;
-  border: 1px solid #dcd5c7;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 11px;
+  min-width: 0;
+  background: #fbf8f1;
+  border: 1px solid #e8e1d3;
+  padding: 5px 7px;
+  border-radius: 7px;
+  font-size: 10.5px;
   font-weight: 600;
-  color: #1e293b;
+  line-height: 1.25;
+  color: #334155;
 }
 
-.usm-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #2d6a4f;
+.usm-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: rgba(30, 77, 64, 0.09);
+  color: #1e4d40;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.usm-icon svg {
+  display: block;
+}
+
+.usm-text {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .usm-tags {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .unit-surat-action {
@@ -21075,6 +21207,27 @@ body,
   display: grid;
   grid-template-columns: 1fr;
   gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(17, 51, 42, 0.28) transparent;
+}
+
+.unit-poi-radius-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.unit-poi-radius-grid::-webkit-scrollbar-thumb {
+  background: rgba(17, 51, 42, 0.28);
+  border-radius: 999px;
+}
+
+.unit-poi-radius-grid:focus-visible {
+  outline: 2px solid #dfb96d;
+  outline-offset: 3px;
 }
 
 @media (min-width: 480px) {
@@ -21600,33 +21753,22 @@ body,
   color: #94a3b8;
 }
 
-.prc-circle-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  font-size: 10.5px;
-  font-weight: 800;
+.prc-icon.circle-1 {
+  background: rgba(223, 185, 109, 0.16);
+  color: #9a6b12;
+  border: 1px solid rgba(223, 185, 109, 0.38);
 }
 
-.prc-circle-badge.c-1 {
-  background: rgba(223, 185, 109, 0.2);
-  color: #dfb96d;
-  border: 1px solid rgba(223, 185, 109, 0.4);
+.prc-icon.circle-2 {
+  background: rgba(46, 125, 50, 0.1);
+  color: #2e7d32;
+  border: 1px solid rgba(46, 125, 50, 0.28);
 }
 
-.prc-circle-badge.c-2 {
-  background: rgba(46, 125, 50, 0.2);
-  color: #4ade80;
-  border: 1px solid rgba(46, 125, 50, 0.4);
-}
-
-.prc-circle-badge.c-3 {
-  background: rgba(29, 81, 56, 0.3);
-  color: #38bdf8;
-  border: 1px solid rgba(29, 81, 56, 0.5);
+.prc-icon.circle-3 {
+  background: rgba(29, 81, 56, 0.1);
+  color: #1d5138;
+  border: 1px solid rgba(29, 81, 56, 0.28);
 }
 
 .prc-cat-pill {
@@ -25738,6 +25880,103 @@ body,
 
 
 /* ==========================================================================
+   UNIT FLOORPLAN GALLERY
+   ========================================================================== */
+.unit-detail-section-card[hidden] {
+  display: none;
+}
+
+.ufg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ufg-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid #e8e2d5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ufg-card:hover {
+  border-color: #cfc4ac;
+  box-shadow: 0 2px 8px rgba(22, 36, 28, 0.06);
+}
+
+.ufg-card:focus-visible {
+  outline: 2px solid #1d5138;
+  outline-offset: 2px;
+}
+
+.ufg-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: #fbfaf6;
+  border-bottom: 1px solid #eee8dc;
+}
+
+.ufg-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ufg-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.ufg-floor {
+  font-size: 11px;
+  font-weight: 700;
+  color: #16241c;
+}
+
+.ufg-hint {
+  font-size: 10px;
+  font-weight: 600;
+  color: #7a5a1f;
+}
+
+.ufg-unavailable {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px dashed #c9a45c;
+  border-radius: 10px;
+  background: #fbf7ee;
+  color: #5c4a1f;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ufg-unavailable strong {
+  color: #3d3218;
+  font-size: 12.5px;
+}
+
+#detailFloorplanGallerySec .detail-sec-tag {
+  color: #7a5a1f;
+}
+
+@media (max-width: 600px) {
+  .ufg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    DENAHKU.COM ARCHITECT STUDIO & BUILDING SIZE (LB) SELECTOR STYLES
    ========================================================================== */
 .denahku-studio-wrapper {
@@ -25745,6 +25984,56 @@ body,
   flex-direction: column;
   gap: 14px;
   margin-top: 6px;
+}
+
+.detail-customizer-launcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.detail-customizer-launcher .dcl-copy {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.detail-customizer-launcher-btn {
+  flex: 0 1 auto;
+  width: auto;
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+.detail-customizer-close-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.detail-customizer-close-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(17, 51, 42, 0.2);
+  background: #ffffff;
+  color: #11332a;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.detail-customizer-close-btn:hover {
+  background: #eef5f1;
+  border-color: #11332a;
+}
+
+@media (max-width: 520px) {
+  .detail-customizer-launcher-btn {
+    width: 100%;
+  }
 }
 
 /* Building Size (LB) Selector Bar - Compact Horizontal Japandi Card */
@@ -25873,6 +26162,10 @@ body,
 
 .denah-lb-btn.is-locked.is-active small {
   color: #dfb96d !important;
+}
+
+.denah-lb-btn.is-locked.is-active strong {
+  color: #ffffff !important;
 }
 
 .denah-lb-note {

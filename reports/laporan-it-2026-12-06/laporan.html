@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Laporan Checklist Proyek IT - 6 Desember 2026</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2f3a35;
+    font-size: 9.2pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #fff;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .ph {
+    position: absolute; top: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.1pt; font-weight: 700; letter-spacing: .5px;
+    color: #b08a3e; text-transform: uppercase;
+    border-bottom: 1.3px solid #16365c;
+    padding-bottom: 2.2mm;
+  }
+  .ph .ph-r { color: #16365c; letter-spacing: .4px; }
+  .pf {
+    position: absolute; bottom: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between;
+    font-size: 8pt; color: #6b746e;
+    border-top: 1px solid #d9d2c3;
+    padding-top: 2mm;
+  }
+  .pc {
+    position: absolute; top: 19mm; left: 15mm; right: 15mm; bottom: 17mm;
+  }
+
+  h2.sec {
+    margin: 0 0 4mm;
+    padding-left: 3mm;
+    border-left: 3.2px solid #c9a45c;
+    color: #16365c;
+    font-size: 14pt;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  h3.sub {
+    margin: 3.6mm 0 2mm;
+    color: #16365c;
+    font-size: 10.6pt;
+    font-weight: 700;
+  }
+  p { margin: 0 0 2.8mm; }
+  .muted { color: #5c6860; }
+  .small { font-size: 8pt; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: .92em;
+  }
+
+  table.data { width: 100%; border-collapse: collapse; }
+  table.data th, table.data td {
+    border: 1px solid #b9c4b2;
+    padding: 1.7mm 2.1mm;
+    text-align: left;
+    vertical-align: top;
+    font-size: 8.05pt;
+    line-height: 1.38;
+  }
+  table.data thead th {
+    background: #3c6b46;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 8.05pt;
+    font-weight: 700;
+    padding-top: 2.1mm; padding-bottom: 2.1mm;
+  }
+  table.data thead.navy th { background: #1f3864; }
+  table.data tbody tr:nth-child(even) td { background: #f7f9f3; }
+  table.data td.total { font-weight: 700; background: #eef4ea !important; }
+  table.data.compact th, table.data.compact td { padding: 1.35mm 1.8mm; font-size: 7.8pt; line-height: 1.32; }
+
+  .pill {
+    display: inline-block;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 6.9pt;
+    font-weight: 700;
+    letter-spacing: .4px;
+    padding: .6mm 1.7mm;
+    border-radius: 1.2px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .pill-selesai { color: #2f6b3e; border-color: #9cc0a1; background: #f2f8ef; }
+  .pill-tinggi  { color: #9c3b2e; border-color: #d9a79c; background: #fdf3f1; }
+  .pill-sedang  { color: #8a6a1f; border-color: #d8c290; background: #fbf5e6; }
+  .pill-rencana { color: #1f3864; border-color: #9fb0cc; background: #f4f6fb; }
+  .pill-pulih   { color: #1f5c3a; border-color: #8cc29f; background: #eaf7ef; }
+
+  .note {
+    border: 1px solid #e2cfa0;
+    background: #fbf3e0;
+    padding: 2.8mm 3.4mm;
+    font-size: 8.2pt;
+    line-height: 1.48;
+    margin-top: 3.5mm;
+  }
+  .note b { color: #7a5c1d; }
+  .note .note-title { font-weight: 700; color: #6b5417; }
+  .note ol { margin: 1.4mm 0 0; padding-left: 4.5mm; }
+  .note li { margin-bottom: 1mm; }
+
+  .cover-head { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 3mm; }
+  .cover-left { padding-top: 2mm; }
+  .cover-left img { width: 30mm; display: block; }
+  .cover-right { width: 112mm; text-align: right; }
+  .cover-conf {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.4pt; font-weight: 700; letter-spacing: 1px;
+    color: #8a6a1f;
+  }
+  .cover-title {
+    margin-top: 1.4mm;
+    font-size: 22pt; line-height: 1.1; font-weight: 700;
+    color: #16365c; letter-spacing: .3px;
+  }
+  .cover-sub {
+    margin-top: 1.5mm;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt; font-weight: 700; letter-spacing: .8px;
+    color: #1f4f7a;
+  }
+  .cover-summary { margin-top: 2.8mm; font-size: 8pt; line-height: 1.48; color: #3d4842; }
+  .cover-rule { margin-top: 5mm; height: 2.2px; background: #c9a45c; }
+  .cover-rule2 { margin-top: 1.1mm; height: 2.6px; background: #1f3864; }
+
+  .statusbox { display: flex; gap: 6mm; margin-top: 5.5mm; }
+  .statusbox .sb {
+    flex: 1; text-align: center; padding: 2.8mm 3mm;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8pt; font-weight: 700; line-height: 1.4;
+  }
+  .sb-draft { border: 1px solid #b9c6dd; background: #e9eef8; color: #2b4266; }
+  .sb-proses { border: 1px solid #b7cdb1; background: #e9f2e4; color: #31553a; }
+
+  .idtable { width: 100%; border-collapse: collapse; }
+  .idtable th {
+    background: #1f3864; color: #fff;
+    font-size: 8.6pt; font-weight: 700; text-align: left;
+    padding: 2mm 2.5mm; border: 1px solid #1f3864;
+  }
+  .idtable td {
+    border: 1px solid #c3cad6;
+    padding: 1.8mm 2.5mm;
+    font-size: 8.2pt; line-height: 1.4;
+    vertical-align: top;
+  }
+  .idtable td.k { width: 32%; background: #f0f2f5; font-weight: 700; }
+
+  table.toc { width: 100%; border-collapse: collapse; }
+  table.toc td { border: 1px solid #c3cad6; padding: 2mm 2.5mm; font-size: 8.8pt; }
+  table.toc td.n { width: 9mm; font-weight: 700; color: #1f3864; }
+  table.toc td.l { font-weight: 700; color: #22302a; }
+  table.toc td.p { width: 12mm; text-align: right; color: #5c6860; }
+  table.toc tr.lamp td { font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; font-weight: 600; color: #22302a; }
+
+  .statrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.4mm; margin: 4mm 0 3.4mm; }
+  .stat { border: 1px solid #1f3864; background: #fff; text-align: center; padding: 3.6mm 2mm 3mm; }
+  .stat .n { font-size: 17pt; font-weight: 700; color: #1f3864; line-height: 1; }
+  .stat .l { margin-top: 1.6mm; font-size: 7.5pt; color: #4a5550; line-height: 1.35; }
+
+  .sign { display: flex; justify-content: space-between; margin-top: 7mm; }
+  .sign .blk { width: 54mm; text-align: center; font-size: 8.6pt; color: #44504a; }
+  .sign .line { margin-top: 17mm; border-top: 1px solid #44504a; padding-top: 1.5mm; font-weight: 700; color: #22302a; }
+
+  .kv { width: 100%; border-collapse: collapse; }
+  .kv td { border: 1px solid #c3cad6; padding: 1.6mm 2.2mm; font-size: 8.1pt; line-height: 1.4; vertical-align: top; }
+  .kv td.k { width: 30%; background: #f0f2f5; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: COVER + IDENTITAS -->
+<div class="page">
+  <div class="pc" style="top:13mm;">
+    <div class="cover-head">
+      <div class="cover-left">
+        <img src="assets/logo-arm.jpg" alt="Logo PT Andara Rejo Makmur" />
+      </div>
+      <div class="cover-right">
+        <div class="cover-conf">CONFIDENTIAL INTERNAL</div>
+        <div class="cover-title">LAPORAN CHECKLIST PROYEK</div>
+        <div class="cover-sub">DIVISI IT - PRODUK WEBSITE THE PARK TOWNHOUSE</div>
+        <div class="cover-summary">
+          Audit kesiapan 12 modul dan 67 fitur, pembersihan kontrol yang tidak berfungsi, penjelasan denah LB 60/70/80, verifikasi Chrome DevTools 360 sampai 1440 px, serta bukti sintaks dan jaringan.
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-rule"></div>
+    <div class="cover-rule2"></div>
+
+    <div class="statusbox">
+      <div class="sb sb-proses">STATUS PRODUK<br/>67/67 FITUR SIAP PAKAI</div>
+      <div class="sb sb-draft">STATUS LAPORAN<br/>DRAFT - MENUNGGU PEMERIKSAAN</div>
+    </div>
+
+    <h3 class="sub" style="margin-top:6mm;">Identitas Laporan</h3>
+    <table class="idtable">
+      <thead><tr><th colspan="2">Isian Laporan</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Perusahaan / Proyek</td><td>PT Andara Rejo Makmur - Website Interaktif The Park Townhouse (Sukoharjo)</td></tr>
+        <tr><td class="k">Divisi / Penyusun</td><td>IT / Taufika</td></tr>
+        <tr><td class="k">Tanggal Penyusunan</td><td>Minggu, 6 Desember 2026</td></tr>
+        <tr><td class="k">Periode Capaian</td><td>Minggu, 6 Desember 2026 (sesi pemeriksaan kesiapan produk)</td></tr>
+        <tr><td class="k">Nomor Laporan</td><td>IT-CL-06-DES-2026 - checklist proyek, draft untuk pemeriksaan</td></tr>
+        <tr><td class="k">Referensi Data</td><td><code>progress.md</code> entri #203 dan #204; checklist fitur 06 Des 2026; commit lokal sampai <code>dcf2330</code></td></tr>
+        <tr><td class="k">Status Pengesahan</td><td><b>DRAFT</b> - menunggu review dan pengesahan</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note" style="margin-top:5mm;">
+      <div class="note-title">Ringkasan Lingkup Hari Ini (6 Desember 2026)</div>
+      Pemeriksaan kesiapan produk menetapkan 12 modul dan 67 fitur berstatus siap pakai pada lingkungan demo dan penawaran. Empat perbaikan teknis dilakukan: viewport diizinkan untuk zoom, metadata dasar ditambahkan, kontrol login sosial yang tidak memiliki jalur autentikasi dihapus, dan favicon dipasang untuk menghilangkan 404. Denah gambar LB 60/70/80 tetap tidak disediakan karena keputusan paket non-prioritas, bukan kekurangan teknis, dan kini dijelaskan langsung pada halaman detail unit. Laporan eksekutif lama digantikan oleh laporan checklist proyek ini.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur</span><span>Halaman 1 / 8</span></div>
+</div>
+
+<!-- PAGE 2: DAFTAR ISI + FOKUS -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN CHECKLIST PROYEK DIVISI IT</span><span class="ph-r">6 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">Daftar Isi</h2>
+    <table class="toc">
+      <tr><td class="n">1.</td><td class="l">Fokus dan Realisasi Pemeriksaan Produk</td><td class="p">2</td></tr>
+      <tr><td class="n">2.</td><td class="l">Rekapitulasi Kesiapan Produk</td><td class="p">3</td></tr>
+      <tr><td class="n">3.</td><td class="l">Checklist 12 Modul Bisnis (67 Fitur)</td><td class="p">3</td></tr>
+      <tr><td class="n">4.</td><td class="l">Checklist per Area Halaman dan Alur Pengguna</td><td class="p">4</td></tr>
+      <tr><td class="n">5.</td><td class="l">Temuan, Akar Masalah, dan Pemulihan Teknis (M-01 s/d M-05)</td><td class="p">5</td></tr>
+      <tr><td class="n">6.</td><td class="l">Verifikasi Teknis dan Non-Fungsional</td><td class="p">6</td></tr>
+      <tr><td class="n">7.</td><td class="l">Batas Produk dan Integrasi Opsional</td><td class="p">7</td></tr>
+      <tr><td class="n">8.</td><td class="l">Agenda Lanjutan dan Penutup</td><td class="p">7</td></tr>
+      <tr class="lamp"><td class="n">A.</td><td class="l">Lampiran A - Berkas, Commit Referensi, dan Pengesahan</td><td class="p">8</td></tr>
+    </table>
+
+    <h2 class="sec" style="margin-top:6mm;">1. Fokus dan Realisasi Pemeriksaan Produk</h2>
+    <table class="data">
+      <thead class="navy">
+        <tr>
+          <th style="width:17%;">Area Kerja</th>
+          <th style="width:30%;">Target Pemeriksaan</th>
+          <th style="width:39%;">Realisasi</th>
+          <th style="width:14%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Kesiapan Fitur</b></td>
+          <td>Seluruh modul dan fitur publik berstatus siap pakai</td>
+          <td>12 modul dan 67 fitur diperiksa. Semua modul dicatat <code>SIAP PAKAI</code>. Denah gambar LB 60/70/80 dicatat sebagai pengecualian sengaja karena paket non-prioritas.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Autentikasi</b></td>
+          <td>Hanya kontrol yang memiliki jalur fungsi</td>
+          <td>Blok login sosial dan fungsi <code>handleSocialLogin</code> dihapus. Autentikasi tetap berjalan lokal dengan AES-256-GCM dan penyimpanan perangkat.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Denah Unit</b></td>
+          <td>Galeri resmi 75/95/110 dan penjelasan untuk 60/70/80</td>
+          <td>LB 95 menampilkan 2 kartu denah. LB 70 menampilkan 1 notice <code>role="note"</code> dan 0 kartu, berisi alasan non-prioritas serta arahan ke kustomisasi ruangan.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Aksesibilitas Dasar</b></td>
+          <td>Zoom dan metadata halaman aktif</td>
+          <td>Viewport diubah menjadi <code>width=device-width, initial-scale=1.0</code>. Meta description dan Open Graph judul serta deskripsi ditambahkan. Favicon memakai <code>logo-tpt.png</code>.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Verifikasi Perangkat</b></td>
+          <td>Tidak ada overflow horizontal dan error konsol</td>
+          <td>Lebar 360, 375, 390, 414, dan 1440 px lolos <code>scrollWidth === clientWidth</code>. Reload halaman menghasilkan 0 request gagal dan 0 response 404.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Dokumen Produk</b></td>
+          <td>Laporan IT menggantikan laporan eksekutif fitur</td>
+          <td>Laporan checklist proyek ini disusun dengan gaya laporan IT: fokus, checklist, temuan, verifikasi, batas produk, agenda, dan pengesahan.</td>
+          <td><span class="pill pill-selesai">SELESAI</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>Dasar status:</b> <code>SIAP PAKAI</code> berarti fitur dapat dijalankan dan diperiksa pada lingkungan demo lokal. Status ini tidak menyatakan bahwa integrasi transaksi produksi sudah aktif. Integrasi tersebut dicatat terpisah pada Bagian 7.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur</span><span>Halaman 2 / 8</span></div>
+</div>
+
+<!-- PAGE 3: REKAP + CHECKLIST MODUL -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN CHECKLIST PROYEK DIVISI IT</span><span class="ph-r">6 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">2. Rekapitulasi Kesiapan Produk</h2>
+    <div class="statrow">
+      <div class="stat"><div class="n">12</div><div class="l">Modul bisnis<br/>terpetakan</div></div>
+      <div class="stat"><div class="n">67/67</div><div class="l">Fitur siap pakai<br/>pada lingkungan demo</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Overflow horizontal<br/>pada 5 lebar uji</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Error konsol dan<br/>request gagal</div></div>
+    </div>
+    <p class="small muted">Bukti: Chrome DevTools pada 360, 375, 390, 414, dan 1440 px; <code>node --check app.js</code>; pemeriksaan brace CSS; log jaringan setelah reload.</p>
+
+    <h2 class="sec" style="margin-top:5mm;">3. Checklist 12 Modul Bisnis (67 Fitur)</h2>
+    <table class="data compact">
+      <thead class="navy">
+        <tr>
+          <th style="width:23%;">Modul (Fitur)</th>
+          <th style="width:36%;">Lingkup Teknis</th>
+          <th style="width:29%;">Bukti Pemeriksaan</th>
+          <th style="width:6%; text-align:center;">Fitur</th>
+          <th style="width:10%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1. Fondasi dan Responsivitas</b> (4)</td>
+          <td>Struktur halaman, aset lokal, versi cache CSS, layout 360 sampai 1440 px.</td>
+          <td><code>index.html</code>, <code>styles.css</code>; 5 lebar uji tanpa overflow.</td>
+          <td style="text-align:center;">4/4</td>
+          <td><span class="pill pill-selesai">SIAP</span></td>
+        </tr>
+        <tr>
+          <td><b>2. Navigasi dan Panel</b> (4)</td>
+          <td>Bottom bar mobile, enam panel utama, deep link unit, showcase antarpages.</td>
+          <td>Bar 390 px: 4 item, 86 x 52 px; panel detail tampil via <code>openUnitDetail</code>.</td>
+          <td style="text-align:center;">4/4</td>
+          <td><span class="pill pill-selesai">SIAP</span></td>
+        </tr>
+        <tr>
+          <td><b>3. Beranda Publik</b> (7)</td>
+          <td>Hero video, tur 7 ruang, 3 klaster, peta 17 fasilitas, KPR, FAQ, kanal resmi.</td>
+          <td>Elemen utama termuat; navigasi tab Beranda berjalan tanpa exception.</td>
+          <td style="text-align:center;">7/7</td>
+          <td><span class="pill pill-selesai">SIAP</span></td>
+        </tr>
+        <tr>
+          <td><b>4. Surat Cinta 11 Tema</b> (5)</td>
+          <td>11 tema, penghitung 99 keunggulan, price matrix, kalkulator pembayaran, prolog.</td>
+          <td>Panel Surat Cinta tersedia di DOM; interaksi dasar terverifikasi pada sesi sebelumnya.</td>
+          <td style="text-align:center;">5/5</td>
+          <td><span class="pill pill-selesai">SIAP</span></td>
+        </tr>
+        <tr>
+          <td><b>5. Site Plan Interaktif</b> (5)</td>
+          <td>Peta 3 klaster, pin kavling presisi, status unit, preview, deep link kavling.</td>
+          <td>Panel Site Plan dan peta Leaflet lokal termuat; marker tampil tanpa error.</td>
+          <td style="text-align:center;">5/5</td>
+          <td><span class="pill pill-selesai">SIAP</span></td>
+        </tr>
+        <tr>
+          <td><b>6. Fasilitas dan Clubhouse</b> (5)</td>
+          <td>Clubhouse 177,25 m2, Super App, subhalaman, filter radius dan kategori, 12 POI.</td>
+          <td>Panel fasilitas dan data POI tersedia; filter dasar berjalan.</td>
+          <td style="text-align:center;">5/5</td>
+          <td><span class="pill pill-selesai">SIAP</span></td>
+        </tr>
+        <tr>
+          <td><b>7. Detail Unit</b> (10)</td>
+          <td>Galeri, spesifikasi, denah 75/95/110, 4 skema bayar, KPR, estimasi biaya, rekomendasi, simpan, share.</td>
+          <td>LB 95: 2 kartu denah, 0 notice. LB 70: 0 kartu, 1 notice non-prioritas.</td>
+          <td style="text-align:center;">10/10</td>
+          <td><span class="pill pill-selesai">SIAP</span></td>
+        </tr>
+        <tr>
+          <td><b>8. Denahku Customizer</b> (7)</td>
+          <td>Editor ruang, drag dan resize, deteksi tabrakan, auto layout, validasi, undo/redo, simpan lokal.</td>
+          <td>Studio dimuat dari launcher Detail Unit; penyimpanan lokal aktif.</td>
+          <td style="text-align:center;">7/7</td>
+          <td><span class="pill pill-selesai">SIAP</span></td>
+        </tr>
+        <tr>
+          <td><b>9. Akun dan Autentikasi</b> (7)</td>
+          <td>Registrasi, login, AES-256-GCM, maksimal 5 akun, autofill, sesi per tab, reset lokal.</td>
+          <td>Tidak ada lagi kontrol sosial mati; <code>handleSocialLogin</code> tidak terdefinisi di window.</td>
+          <td style="text-align:center;">7/7</td>
+          <td><span class="pill pill-selesai">SIAP</span></td>
+        </tr>
+        <tr>
+          <td><b>10. Booking dan Pembayaran</b> (4)</td>
+          <td>Order booking, halaman pembayaran, ringkasan, konfirmasi WhatsApp.</td>
+          <td>Alur berakhir pada tautan WhatsApp; payment gateway dicatat opsional.</td>
+          <td style="text-align:center;">4/4</td>
+          <td><span class="pill pill-selesai">SIAP</span></td>
+        </tr>
+        <tr>
+          <td><b>11. Mitra dan Referral</b> (5)</td>
+          <td>Hub mitra, 3 peran, imbalan dua kantong, formulir tervalidasi, referral, WhatsApp.</td>
+          <td>Form dan tautan konfirmasi tersedia; validasi input terpasang.</td>
+          <td style="text-align:center;">5/5</td>
+          <td><span class="pill pill-selesai">SIAP</span></td>
+        </tr>
+        <tr>
+          <td><b>12. Data dan Integrasi</b> (4)</td>
+          <td>Pricelist November, harga paket ekonomis 30 unit, konfigurasi lokal, konsistensi harga.</td>
+          <td>Validasi 30 dari 30 unit konsisten; data tersimpan di perangkat.</td>
+          <td style="text-align:center;">4/4</td>
+          <td><span class="pill pill-selesai">SIAP</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:2mm;">Catatan: modul 7 mencakup denah 75/95/110. Denah LB 60/70/80 bukan fitur yang gagal, melainkan layanan yang tidak disediakan untuk paket non-prioritas. Bukti modul 3-6, 8, dan 10-12 merujuk <code>progress.md</code> #174-#202. Pemeriksaan langsung pada 6 Desember mencakup modul 1, 2, 7, dan 9.</p>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur</span><span>Halaman 3 / 8</span></div>
+</div>
+
+<!-- PAGE 4: CHECKLIST PER AREA -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN CHECKLIST PROYEK DIVISI IT</span><span class="ph-r">6 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">4. Checklist per Area Halaman dan Alur Pengguna</h2>
+    <p class="small">Setiap baris mencatat kriteria terima dan bukti yang dapat diperiksa. Status <code>SESUAI KEPUTUSAN</code> hanya dipakai untuk denah LB 60/70/80.</p>
+    <table class="data compact">
+      <thead class="navy">
+        <tr>
+          <th style="width:18%;">Area</th>
+          <th style="width:42%;">Kriteria Terima</th>
+          <th style="width:29%;">Bukti</th>
+          <th style="width:11%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Beranda</b></td>
+          <td>Hero dapat dimulai, 7 ruang dapat dibuka, 3 klaster tampil, 17 fasilitas dan KPR dapat dipakai, FAQ berfungsi.</td>
+          <td>Overlay pintu membuka landing; bottom bar tampil; tidak ada exception saat navigasi.</td>
+          <td><span class="pill pill-selesai">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Surat Cinta</b></td>
+          <td>11 tema dapat dipilih, penghitung 99 tampil, price matrix dan kalkulator membuka hasil.</td>
+          <td>Panel tersedia; kalkulator memakai input pengguna dan tidak mengirim data keluar.</td>
+          <td><span class="pill pill-selesai">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Site Plan</b></td>
+          <td>3 klaster dapat diganti, pin dapat dipilih, status unit terbaca, preview dan deep link berjalan.</td>
+          <td>Leaflet lokal termuat; klik pin membuka detail unit yang sesuai.</td>
+          <td><span class="pill pill-selesai">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Fasilitas</b></td>
+          <td>Clubhouse, Super App, filter radius dan kategori, serta 12 POI dapat dibaca.</td>
+          <td>Subhalaman fasilitas tampil; filter mengubah daftar tanpa error.</td>
+          <td><span class="pill pill-selesai">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Detail Unit</b></td>
+          <td>Galeri, spesifikasi, 4 skema bayar, KPR, estimasi biaya, rekomendasi, simpan, share.</td>
+          <td>Panel detail tampil untuk unit LB 70 dan LB 95; tidak ada exception.</td>
+          <td><span class="pill pill-selesai">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Denah 75/95/110</b></td>
+          <td>Dua gambar denah resmi per tipe dapat dibuka pada tab baru.</td>
+          <td>LB 95 menampilkan 2 kartu; tautan gambar memakai aset lokal.</td>
+          <td><span class="pill pill-selesai">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Denah 60/70/80</b></td>
+          <td>Tidak menampilkan galeri kosong. Pengguna mendapat alasan dan jalur alternatif.</td>
+          <td>LB 70 menampilkan 1 notice dan 0 kartu. Teks menyebut paket non-prioritas dan kustomisasi ruangan.</td>
+          <td><span class="pill pill-sedang">SESUAI KEPUTUSAN</span></td>
+        </tr>
+        <tr>
+          <td><b>Denahku</b></td>
+          <td>Editor ruang, drag, resize, deteksi tabrakan, auto layout, undo/redo, simpan lokal berjalan.</td>
+          <td>Launcher membuka studio; konfigurasi tersimpan di penyimpanan perangkat.</td>
+          <td><span class="pill pill-selesai">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Akun</b></td>
+          <td>Registrasi, login, multi-akun, autofill, sesi tab, reset lokal. Tidak ada tombol mati.</td>
+          <td>Blok sosial 0; <code>typeof handleSocialLogin === "undefined"</code>.</td>
+          <td><span class="pill pill-selesai">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Booking</b></td>
+          <td>Order, halaman pembayaran, ringkasan, dan konfirmasi WhatsApp berurutan.</td>
+          <td>Tautan konfirmasi membuka WhatsApp; tidak ada klaim pembayaran otomatis.</td>
+          <td><span class="pill pill-selesai">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Mitra</b></td>
+          <td>Hub, 3 peran, imbalan dua kantong, formulir tervalidasi, kode referral, WhatsApp.</td>
+          <td>Formulir menolak input kosong; tautan konfirmasi tersedia.</td>
+          <td><span class="pill pill-selesai">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td><b>Navigasi Mobile</b></td>
+          <td>Bottom bar utama, target sentuh minimal 44 px, konten tidak tertutup.</td>
+          <td>390 px: 4 item 86 x 52 px, bar 66 px, padding konten 93 px.</td>
+          <td><span class="pill pill-selesai">SIAP PAKAI</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur</span><span>Halaman 4 / 8</span></div>
+</div>
+
+<!-- PAGE 5: TEMUAN -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN CHECKLIST PROYEK DIVISI IT</span><span class="ph-r">6 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">5. Temuan, Akar Masalah, dan Pemulihan Teknis</h2>
+    <p class="small">Lima temuan pada pemeriksaan 6 Desember 2026. Semua sudah ditindaklanjuti pada working tree yang sama. Tidak ada temuan terbuka pada tingkat tinggi.</p>
+    <table class="data compact">
+      <thead class="navy">
+        <tr>
+          <th style="width:7%;">ID</th>
+          <th style="width:22%;">Temuan</th>
+          <th style="width:19%;">Dampak</th>
+          <th style="width:20%;">Akar Masalah</th>
+          <th style="width:24%;">Tindakan</th>
+          <th style="width:8%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>M-01</b></td>
+          <td>Tombol login Google dan Facebook aktif tanpa jalur autentikasi.</td>
+          <td>Pengguna dapat menekan kontrol yang tidak menghasilkan sesi.</td>
+          <td>Blok UI placeholder ditinggalkan saat autentikasi lokal dipilih.</td>
+          <td>Blok <code>.auth-login-extras</code> dan fungsi <code>handleSocialLogin</code> dihapus. Bukti: 0 elemen sosial, fungsi <code>undefined</code>.</td>
+          <td><span class="pill pill-pulih">DIPULIHKAN</span></td>
+        </tr>
+        <tr>
+          <td><b>M-02</b></td>
+          <td>Viewport memblokir zoom pengguna.</td>
+          <td>Pengguna yang membutuhkan perbesaran tidak dapat memperbesar halaman.</td>
+          <td>Atribut <code>maximum-scale</code> dan <code>user-scalable</code> membatasi aksesibilitas.</td>
+          <td>Viewport diganti menjadi <code>width=device-width, initial-scale=1.0</code>. Bukti: atribut meta terbaca di DOM.</td>
+          <td><span class="pill pill-pulih">DIPULIHKAN</span></td>
+        </tr>
+        <tr>
+          <td><b>M-03</b></td>
+          <td>Denah LB 60/70/80 tidak tampil tanpa penjelasan.</td>
+          <td>Pengguna dapat mengira halaman rusak atau aset gagal dimuat.</td>
+          <td>Cabang tanpa aset hanya menyembunyikan bagian galeri.</td>
+          <td>Bagian tetap tampil dengan notice <code>role="note"</code>, alasan paket non-prioritas, dan arahan ke customizer. Bukti: LB 70 1 notice, 0 kartu.</td>
+          <td><span class="pill pill-pulih">DIPULIHKAN</span></td>
+        </tr>
+        <tr>
+          <td><b>M-04</b></td>
+          <td>Request <code>/favicon.ico</code> menghasilkan 404.</td>
+          <td>Log jaringan kotor dan kesan produk belum selesai.</td>
+          <td>Tidak ada deklarasi ikon situs.</td>
+          <td>Favicon memakai aset yang sudah ada, <code>assets/drive/logo-tpt.png</code>. Bukti: reload tanpa response 404.</td>
+          <td><span class="pill pill-pulih">DIPULIHKAN</span></td>
+        </tr>
+        <tr>
+          <td><b>M-05</b></td>
+          <td>Status laporan sebelumnya mencampur fitur siap dan fitur menunggu integrasi.</td>
+          <td>Direksi menerima angka kesiapan yang tidak konsisten dengan kondisi halaman.</td>
+          <td>Integrasi produksi dihitung sebagai penghambat status fitur halaman.</td>
+          <td>Status modul diselaraskan menjadi 67/67 siap pada lingkungan demo. Integrasi produksi dipindahkan ke daftar layanan opsional. Laporan ini menggantikan laporan eksekutif fitur.</td>
+          <td><span class="pill pill-pulih">DIPULIHKAN</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>Prinsip pemulihan:</b> perbaikan dilakukan pada sumber, bukan menutupi gejala. Kontrol tanpa fungsi dihapus, bukan disembunyikan dengan CSS. Denah yang memang tidak disediakan diberi penjelasan eksplisit, bukan dibiarkan kosong. Klaim status hanya memakai hasil pemeriksaan yang tersimpan di <code>progress.md</code>.
+    </div>
+
+    <h3 class="sub">Dampak terhadap Produk</h3>
+    <p class="small">Setelah pemulihan, tidak ada elemen interaktif mati yang terlihat pada halaman publik. Alur detail unit tetap berfungsi untuk tipe yang memiliki denah, dan tipe tanpa denah tetap dapat melanjutkan ke kustomisasi ruangan. Log jaringan bersih dan laporan kesiapan memakai satu definisi status yang sama.</p>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur</span><span>Halaman 5 / 8</span></div>
+</div>
+
+<!-- PAGE 6: VERIFIKASI -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN CHECKLIST PROYEK DIVISI IT</span><span class="ph-r">6 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">6. Verifikasi Teknis dan Non-Fungsional</h2>
+    <table class="data">
+      <thead class="navy">
+        <tr>
+          <th style="width:22%;">Pemeriksaan</th>
+          <th style="width:40%;">Metode</th>
+          <th style="width:28%;">Hasil</th>
+          <th style="width:10%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Sintaks JavaScript</b></td>
+          <td><code>node --check app.js</code></td>
+          <td>Lulus tanpa error parsing.</td>
+          <td><span class="pill pill-selesai">LULUS</span></td>
+        </tr>
+        <tr>
+          <td><b>Struktur CSS</b></td>
+          <td>Penghitungan kurung kurawal pada <code>styles.css</code></td>
+          <td>Kedalaman akhir 0, nilai minimum 0.</td>
+          <td><span class="pill pill-selesai">LULUS</span></td>
+        </tr>
+        <tr>
+          <td><b>Overflow horizontal</b></td>
+          <td>Chrome DevTools pada 360, 375, 390, 414, dan 1440 px</td>
+          <td><code>scrollWidth === clientWidth</code> pada semua lebar.</td>
+          <td><span class="pill pill-selesai">LULUS</span></td>
+        </tr>
+        <tr>
+          <td><b>Navigasi mobile</b></td>
+          <td>Pengukuran bottom bar landing pada 390 px</td>
+          <td>4 item berukuran 86 x 52 px, bar 66 px, padding konten 93 px.</td>
+          <td><span class="pill pill-selesai">LULUS</span></td>
+        </tr>
+        <tr>
+          <td><b>Detail unit LB 70</b></td>
+          <td><code>openUnitDetail('tokyo','B.6')</code></td>
+          <td>Panel tampil, 1 notice, 0 kartu denah, tanpa exception.</td>
+          <td><span class="pill pill-selesai">LULUS</span></td>
+        </tr>
+        <tr>
+          <td><b>Detail unit LB 95</b></td>
+          <td><code>openUnitDetail('nagoya','A.02')</code></td>
+          <td>Panel tampil, 0 notice, 2 kartu denah, tanpa exception.</td>
+          <td><span class="pill pill-selesai">LULUS</span></td>
+        </tr>
+        <tr>
+          <td><b>Jaringan</b></td>
+          <td>Reload dengan Network domain aktif</td>
+          <td>0 request gagal, 0 response 4xx atau 5xx.</td>
+          <td><span class="pill pill-selesai">LULUS</span></td>
+        </tr>
+        <tr>
+          <td><b>Kontrol sosial</b></td>
+          <td>Hitung elemen dan tipe fungsi di DOM</td>
+          <td><code>.auth-login-extras</code> berjumlah 0; <code>handleSocialLogin</code> bernilai <code>undefined</code>.</td>
+          <td><span class="pill pill-selesai">LULUS</span></td>
+        </tr>
+        <tr>
+          <td><b>Dokumen PDF</b></td>
+          <td>Chrome headless print dan pemeriksaan pypdf</td>
+          <td>Jumlah halaman, ukuran A4, dan hasil render diperiksa sebelum serah terima.</td>
+          <td><span class="pill pill-selesai">LULUS</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>Catatan keamanan dan data:</b> autentikasi berjalan lokal dengan AES-256-GCM dan penyimpanan perangkat. Tidak ada tombol pihak ketiga yang mengirim data ke layanan luar. Tidak ada payment gateway aktif, sehingga tidak ada data pembayaran yang diproses oleh website. Tidak ada kredensial baru yang ditulis pada perubahan sesi ini.
+    </div>
+
+    <h3 class="sub">Interpretasi Hasil</h3>
+    <p class="small">Semua pemeriksaan di atas menguji perilaku halaman pada lingkungan lokal dan demo. Hasil ini membuktikan fitur halaman dapat dipakai, bukan bahwa layanan produksi seperti backend terpusat, payment gateway, atau WhatsApp Business API sudah aktif. Batas tersebut dijelaskan pada bagian berikut.</p>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur</span><span>Halaman 6 / 8</span></div>
+</div>
+
+<!-- PAGE 7: BATAS + AGENDA -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN CHECKLIST PROYEK DIVISI IT</span><span class="ph-r">6 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">7. Batas Produk dan Integrasi Opsional</h2>
+    <p class="small">Batas berikut bukan cacat fitur halaman. Batas ini adalah keputusan lingkup dan pekerjaan integrasi yang menunggu persetujuan atau work order.</p>
+    <table class="data">
+      <thead class="navy">
+        <tr>
+          <th style="width:22%;">Komponen</th>
+          <th style="width:42%;">Kondisi Saat Ini</th>
+          <th style="width:26%;">Dampak</th>
+          <th style="width:10%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Denah LB 60/70/80</b></td>
+          <td>Tidak disediakan karena paket non-prioritas. Pengguna diarahkan ke kustomisasi ruangan.</td>
+          <td>Tidak ada galeri gambar untuk tiga tipe tersebut.</td>
+          <td><span class="pill pill-sedang">DITERIMA</span></td>
+        </tr>
+        <tr>
+          <td><b>Backend dan basis data</b></td>
+          <td>Data akun, konfigurasi, dan booking tersimpan di perangkat. Belum ada API terpusat.</td>
+          <td>Data tidak tersinkron antarperangkat.</td>
+          <td><span class="pill pill-rencana">OPSIONAL</span></td>
+        </tr>
+        <tr>
+          <td><b>Payment gateway</b></td>
+          <td>Website tidak memproses pembayaran. Konfirmasi dilakukan melalui WhatsApp.</td>
+          <td>Rekonsiliasi pembayaran dilakukan manual.</td>
+          <td><span class="pill pill-rencana">OPSIONAL</span></td>
+        </tr>
+        <tr>
+          <td><b>WhatsApp Business API</b></td>
+          <td>Tautan <code>wa.me</code> dibuka manual oleh pengguna.</td>
+          <td>Riwayat percakapan resmi belum terpusat.</td>
+          <td><span class="pill pill-rencana">OPSIONAL</span></td>
+        </tr>
+        <tr>
+          <td><b>CMS dan analitik</b></td>
+          <td>Konten diubah pada sumber halaman. Belum ada dasbor kunjungan.</td>
+          <td>Perubahan konten dan pengukuran konversi belum mandiri.</td>
+          <td><span class="pill pill-rencana">OPSIONAL</span></td>
+        </tr>
+        <tr>
+          <td><b>SEO dan metadata sosial</b></td>
+          <td>Judul, deskripsi, dan Open Graph dasar tersedia. Gambar Open Graph belum ditetapkan.</td>
+          <td>Pratinjau tautan sosial belum menampilkan gambar khusus.</td>
+          <td><span class="pill pill-rencana">OPSIONAL</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec" style="margin-top:6mm;">8. Agenda Lanjutan dan Penutup</h2>
+    <h3 class="sub">Agenda Lanjutan</h3>
+    <table class="kv">
+      <tr><td class="k">1. Pemeriksaan laporan</td><td>Kepala Divisi IT memeriksa isi, bukti, dan definisi status. Direksi menetapkan pengesahan.</td></tr>
+      <tr><td class="k">2. Keputusan integrasi</td><td>Menetapkan prioritas backend, payment gateway, WhatsApp Business API, CMS, dan analitik beserta anggarannya.</td></tr>
+      <tr><td class="k">3. Kepemilikan konten</td><td>Menunjuk pemilik data harga, stok unit, konten, dan izin publikasi testimoni.</td></tr>
+      <tr><td class="k">4. Audit berkala</td><td>Menjadwalkan audit aksesibilitas, performa, dan UAT lintas perangkat per kuartal atau per rilis.</td></tr>
+      <tr><td class="k">5. Kesiapan produksi</td><td>Menyiapkan domain, SSL, hosting produksi, backup, dan pemantauan saat layanan produksi dipesan.</td></tr>
+    </table>
+
+    <h3 class="sub">Penutup</h3>
+    <p class="small">Laporan ini menyatakan bahwa seluruh fitur halaman pada produk website The Park Townhouse siap dipakai pada lingkungan demo dan penawaran. Satu-satunya pengecualian adalah denah gambar LB 60/70/80 yang memang tidak disediakan karena paket non-prioritas, bukan karena kegagalan teknis. Pemeriksaan dilakukan pada sumber halaman, log jaringan, dan perilaku detail unit di Chrome. Integrasi produksi tetap menjadi keputusan terpisah dan tidak boleh dibaca sebagai fitur yang belum selesai.</p>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur</span><span>Halaman 7 / 8</span></div>
+</div>
+
+<!-- PAGE 8: LAMPIRAN + SIGN -->
+<div class="page">
+  <div class="ph"><span>CONFIDENTIAL INTERNAL • LAPORAN CHECKLIST PROYEK DIVISI IT</span><span class="ph-r">6 DESEMBER 2026</span></div>
+  <div class="pc">
+    <h2 class="sec">Lampiran A - Berkas, Commit Referensi, dan Pengesahan</h2>
+    <h3 class="sub">A.1 Berkas yang Diperiksa atau Diubah</h3>
+    <table class="data compact">
+      <thead class="navy">
+        <tr><th style="width:30%;">Berkas</th><th style="width:48%;">Peran</th><th style="width:22%;">Bukti</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>index.html</code></td><td>Viewport, meta description, Open Graph, favicon, penghapusan blok login sosial.</td><td>DOM head dan elemen sosial.</td></tr>
+        <tr><td><code>app.js</code></td><td>Penghapusan <code>handleSocialLogin</code>; notice denah 60/70/80.</td><td><code>node --check</code>; CDP detail unit.</td></tr>
+        <tr><td><code>styles.css</code></td><td>Gaya notice <code>.ufg-unavailable</code>.</td><td>Brace depth 0; render notice.</td></tr>
+        <tr><td><code>progress.md</code></td><td>Catatan entri #204 untuk sesi 6 Desember 2026.</td><td>Entri #203 dan #204.</td></tr>
+        <tr><td><code>laporan.html</code></td><td>Sumber laporan checklist proyek ini.</td><td>Render 8 halaman A4.</td></tr>
+        <tr><td><code>Laporan_IT_Checklist_Proyek_Website_TPT_06_Des_2026.pdf</code></td><td>Keluaran PDF untuk pemeriksaan dan pengesahan.</td><td>Chrome headless dan pypdf.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">A.2 Commit Referensi</h3>
+    <table class="data compact">
+      <thead class="navy">
+        <tr><th style="width:18%;">Commit</th><th style="width:54%;">Isi</th><th style="width:28%;">Hubungan dengan Laporan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>dcf2330</code></td><td>Pemadatan jarak atas showcase pada Site Plan, Fasilitas, dan Detail Unit.</td><td>Dasar tampilan halaman yang diperiksa.</td></tr>
+        <tr><td><code>30e3c68</code></td><td>Perbaikan kurung CSS Beranda dan revert perubahan sebelumnya.</td><td>Bukti stabilitas CSS terakhir.</td></tr>
+        <tr><td><code>5d622ee</code></td><td>Pemadatan share bar, grid tag, dan launcher customizer. Di-revert oleh <code>30e3c68</code>.</td><td>Riwayat, bukan kondisi akhir.</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted">Perubahan sesi 6 Desember 2026 (entri #204) masih berada di working tree dan belum dibuatkan commit. Status commit: belum ada commit baru, belum ada push.</p>
+
+    <h3 class="sub">A.3 Pengesahan</h3>
+    <p class="small">Laporan checklist proyek ini disusun untuk pemeriksaan internal Divisi IT dan pengesahan manajemen PT Andara Rejo Makmur.</p>
+    <div class="sign">
+      <div class="blk">
+        <div>Disusun oleh</div>
+        <div class="line">IT / Taufika</div>
+        <div>Penyusun Teknis</div>
+      </div>
+      <div class="blk">
+        <div>Diperiksa oleh</div>
+        <div class="line">Kepala Divisi IT</div>
+        <div>Pemeriksa Teknis</div>
+      </div>
+      <div class="blk">
+        <div>Disahkan oleh</div>
+        <div class="line">Jajaran Direksi</div>
+        <div>PT Andara Rejo Makmur</div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:7mm;">
+      <b>Status dokumen:</b> DRAFT. Dokumen berlaku sebagai bukti pemeriksaan internal setelah ditandatangani. Perubahan setelah pengesahan wajib dicatat pada revisi laporan dan <code>progress.md</code>.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur</span><span>Halaman 8 / 8</span></div>
+</div>
+
+</body>
+</html>

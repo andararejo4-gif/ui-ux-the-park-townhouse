@@ -3,8 +3,15 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="The Park Townhouse Sukoharjo: 30 unit hunian Japandi modern di klaster Nagoya, Osaka, dan Tokyo. Lihat site plan, detail unit, simulasi KPR, dan kustomisasi denah." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Park Townhouse — Jalan Pulang" />
+  <meta property="og:description"
+    content="Hunian Japandi modern 30 unit di Sukoharjo. Site plan interaktif, simulasi KPR, dan kustomisasi denah." />
   <title>The Park Townhouse — Jalan Pulang</title>
+  <link rel="icon" type="image/png" href="assets/drive/logo-tpt.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -1979,6 +1986,9 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   <div class="kpr-res-meta">
                     <span>Plafon Kredit: <strong id="kprLoanPrincipal">Rp 520.000.000</strong></span>
                     <span>Total Tenor: <strong id="kprTenorMonths">180 Bulan</strong></span>
+                    <span>Total Bunga: <strong id="kprTotalInterest">Rp 347.683.569 (66,9%)</strong></span>
+                    <span title="DP + angsuran pertama + estimasi BPHTB &amp; notaris">Estimasi Pembayaran
+                      Pertama: <strong id="kprFirstPayment">Rp 179.320.464</strong></span>
                   </div>
                 </div>
               </div>
@@ -2646,7 +2656,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     </div>
                   </div>
 
-                  <!-- PAKET 4: EKONOMIS (Mulai Rp 650 Jt) -->
+                  <!-- PAKET 4: EKONOMIS (Mulai Rp 645 Jt) -->
                   <div class="katalog-pkg-card package-ekonomis" id="pkgCardEkonomis">
                     <div class="pkg-card-badge-row">
                       <span class="pkg-tier-badge tier-ekonomis">PAKET EKONOMIS</span>
@@ -2660,7 +2670,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <div class="pkg-card-body">
                       <h4 class="pkg-name">The Economic Choice</h4>
                       <div class="pkg-price-row">
-                        <span class="pkg-price-val">Mulai Rp 650 Juta</span>
+                        <span class="pkg-price-val">Mulai Rp 645 Juta</span>
                         <span class="pkg-price-note">Sesuai Ukuran LB Pilihan</span>
                       </div>
                       <p class="pkg-desc">Opsi terjangkau dengan kebebasan menentukan luas bangunan (LB 60, 70, 75, 80,
@@ -2829,7 +2839,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <span class="spec-tag-dot">•</span>
                     <span class="spec-tag-item" id="detailFloorsVal">2 Lantai</span>
                     <span class="spec-tag-dot">•</span>
-                    <span class="spec-tag-item highlight-boulevard">Akses Boulevard Row 10m</span>
+                    <span class="spec-tag-item highlight-boulevard" id="detailAccessTag">Akses Boulevard Row 10m</span>
                     <span class="spec-tag-dot">•</span>
                     <span class="spec-tag-item">KM Basah & Kering</span>
                     <span class="spec-tag-dot">•</span>
@@ -2844,6 +2854,13 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     Kavling B.02 di Klaster Nagoya menghadirkan hunian 2 lantai T80 (LT 63m² / LB 60m²) dengan sirkulasi
                     udara alami dan pencahayaan matahari pagi berkonsep Japandi Modern.
                   </p>
+
+                  <!-- ============================================================
+                       2. KEUNGGULAN KOMPARATIF VS UNIT LAIN DALAM SATU KLASTER
+                       ============================================================ -->
+                  <div class="unit-detail-section-card" id="detailClusterComparisonSec">
+                    <!-- Populated via renderUnitDetailFullExtensions() -->
+                  </div>
                 </div>
 
                 <!-- Bagikan Unit & Kode Referal (Simbol) -->
@@ -2942,7 +2959,14 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 </div>
 
                 <!-- ============================================================
-                     0. DENAH ARSITEKTUR & STUDIO KUSTOMISASI RUANGAN INTERAKTIF
+                     0. GAMBAR DENAH UNIT PER LANTAI
+                     ============================================================ -->
+                <div class="unit-detail-section-card" id="detailFloorplanGallerySec">
+                  <!-- Populated via renderUnitDetailFloorplanAndCustomizer() in app.js -->
+                </div>
+
+                <!-- ============================================================
+                     0b. STUDIO KUSTOMISASI RUANGAN INTERAKTIF
                      ============================================================ -->
                 <div class="unit-detail-section-card" id="detailCustomDenahSec">
                   <!-- Populated via renderUnitDetailFloorplanAndCustomizer() in app.js -->
@@ -2952,13 +2976,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                      1. ISI DARI SURAT CINTA TERKAIT UNIT TERSEBUT
                      ============================================================ -->
                 <div class="unit-detail-section-card" id="detailSuratCintaSec">
-                  <!-- Populated via renderUnitDetailFullExtensions() -->
-                </div>
-
-                <!-- ============================================================
-                     2. KEUNGGULAN KOMPARATIF VS UNIT LAIN DALAM SATU KLASTER
-                     ============================================================ -->
-                <div class="unit-detail-section-card" id="detailClusterComparisonSec">
                   <!-- Populated via renderUnitDetailFullExtensions() -->
                 </div>
 
@@ -3102,15 +3119,27 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   <div class="calc">
                     <div class="calc__inputs">
                       <h3 class="calc__inputs-title">Parameter</h3>
-                      <label class="field">
-                        <span>Skema Pembayaran</span>
-                        <select id="detailCalcSchemeSelect" onchange="recalculateDetailCalc()">
-                          <option value="cash-keras">Cash Keras</option>
-                          <option value="cash-12">Cash Bertahap 12 Bulan</option>
-                          <option value="cash-24">Cash Bertahap 24 Bulan</option>
-                          <option value="kpr">KPR Bank Mitra</option>
-                        </select>
-                      </label>
+                      <div class="field">
+                        <span id="detailCalcSchemeLabel">Skema Pembayaran</span>
+                        <div class="calc-scheme-tabs" id="detailCalcSchemeSelect" role="radiogroup" aria-labelledby="detailCalcSchemeLabel">
+                          <label class="calc-scheme-pill">
+                            <input type="radio" name="detailCalcScheme" value="cash-keras" checked onchange="recalculateDetailCalc()" />
+                            <span>Cash Keras</span>
+                          </label>
+                          <label class="calc-scheme-pill">
+                            <input type="radio" name="detailCalcScheme" value="cash-12" onchange="recalculateDetailCalc()" />
+                            <span>Cash Bertahap 12 Bln</span>
+                          </label>
+                          <label class="calc-scheme-pill">
+                            <input type="radio" name="detailCalcScheme" value="cash-24" onchange="recalculateDetailCalc()" />
+                            <span>Cash Bertahap 24 Bln</span>
+                          </label>
+                          <label class="calc-scheme-pill">
+                            <input type="radio" name="detailCalcScheme" value="kpr" onchange="recalculateDetailCalc()" />
+                            <span>KPR Bank Mitra</span>
+                          </label>
+                        </div>
+                      </div>
 
                       <!-- Conditional Slider for KPR -->
                       <div class="calc-kpr-sliders-box is-hidden" id="detailCalcKprSliders">
@@ -3193,12 +3222,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                         </div>
                       </div>
 
-                      <div class="calc__actions">
-                        <button type="button" class="btn btn--gold" onclick="orderCurrentDetailUnit()">Pesan Unit
-                          Ini</button>
-                        <button type="button" class="btn btn--outline" onclick="switchLandingTab('SitePlan')">Pilih
-                          Kavling</button>
-                      </div>
                     </div>
                   </div>
 
@@ -3209,10 +3232,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       <h2>Estimasi Biaya Tambahan</h2>
                     </div>
                     <div class="extra__grid">
-                      <div class="extra__item">
-                        <span>PPN (11%)</span>
-                        <b id="detailExtraPpn">Rp 54.810.663</b>
-                      </div>
                       <div class="extra__item">
                         <span>BPHTB (5%)</span>
                         <b id="detailExtraBphtb">Rp 21.913.938</b>
@@ -3264,8 +3283,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       <p class="disclaimer-copy">
                         Simulasi bersifat <b>estimasi</b> dan bukan penawaran resmi bank. Cicilan In-House 12×/24× tanpa
                         bunga (0% flat, sisa + premium dibagi rata). KPR via bank mitra secara anuitas, tenor s.d 25
-                        tahun. Booking Fee <b>Rp 5.000.000</b> mengurangi DP. Harga <b>belum termasuk PPN 11%</b>,
-                        BPHTB, notaris &amp; biaya KPR. Bank mitra: BCA, Mandiri, BRI, BNI, BSI Syariah. <b>Promo
+                        tahun. Booking Fee <b>Rp 5.000.000</b> mengurangi DP. Harga <b>belum termasuk BPHTB, notaris
+                          &amp; biaya KPR</b>. Bank mitra: BCA, Mandiri, BRI, BNI, BSI Syariah. <b>Promo
                           bunga:</b> BNI 5,00% (fix 2th), BCA 5,15% (fix 3th), BRI 5,25% (fix 3th), Mandiri 5,50% (fix
                         3th). <b>Instant Approval</b> khusus Cluster Nagoya (SHM pecah sempurna). Pembayaran resmi hanya
                         melalui rekening perusahaan.
@@ -3310,7 +3329,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
               <!-- KLASIFIKASI KONSEP & KEUNGGULAN BANGUNAN FILTER BAR -->
               <div class="surat-concept-filter-wrap">
-                <span class="concept-filter-title">KLASIFIKASI KEUNGGULAN BANGUNAN (SURAT CINTA):</span>
+                
                 <div class="surat-concept-filter-bar" id="suratConceptFilterBar">
                   <button type="button" class="concept-filter-pill is-active" data-cat="all"
                     onclick="switchSuratConceptCategory('all')">
@@ -4968,10 +4987,10 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
             <div class="saved-rooms-box">
               <span class="saved-rooms-title">Denah &amp; Nama Ruangan Kustom:</span>
               <ul class="saved-rooms-list" id="savedRoomsList">
-                <li>Ruangan 01: Kamar Tidur Utama</li>
-                <li>Ruangan 02: Kamar Anak Montessori</li>
-                <li>Ruangan 03: Studio Kreatif &amp; Library</li>
-                <li>Taman: Taman Kering Zen &amp; BBQ</li>
+                <li>Ruangan 01: Kamar Utama</li>
+                <li>Ruangan 02: Kamar Anak</li>
+                <li>Ruangan 03: Studio Kreatif</li>
+                <li>Taman: Taman Kering</li>
               </ul>
             </div>
 
@@ -5155,95 +5174,136 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
       <!-- ================================================================
            BUYER AUTH PAGE (Login, Daftar, Akun) - Full Page, Not A Popup
            ================================================================ -->
-      <div class="auth-page-view" id="authView" style="display: none;" aria-hidden="true">
-        <div class="auth-topbar">
-          <button type="button" class="btn-detail-nav-back btn-back-icon-only" onclick="closeAuthPage()" title="Kembali"
-            aria-label="Kembali">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-              <path d="M14 6L8 12L14 18" stroke="#f7ecd6" stroke-width="3.8" stroke-linecap="round"
+      <div class="auth-page-view auth-login-view" id="authView" style="display: none;" aria-hidden="true">
+        <div class="auth-login-shell">
+          <button type="button" class="auth-login-back" onclick="closeAuthPage()" title="Kembali" aria-label="Kembali">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+              <path d="M14 6L8 12L14 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
                 stroke-linejoin="round" />
             </svg>
           </button>
-          <h2 class="auth-topbar-title" id="authTopbarTitle">Akun Pembeli</h2>
-          <div style="width: 44px; flex-shrink: 0;"></div>
-        </div>
 
-        <div class="auth-scroll">
-          <div class="auth-hero">
-            <span class="auth-eyebrow">THE PARK TOWNHOUSE</span>
-            <h3 class="auth-heading" id="authHeading">Masuk ke Akun Anda</h3>
-            <p class="auth-sub" id="authSubheading">Lanjutkan booking unit dan pantau proses pembayaran.</p>
-          </div>
+          <section class="auth-login-panel" aria-label="Form akun pembeli">
+            <div class="auth-login-body">
+              <div class="auth-login-inner">
+                <header class="auth-login-head">
+                  <h3 class="auth-heading auth-login-title" id="authHeading">Selamat Datang Kembali</h3>
+                  <p class="auth-sub auth-login-sub" id="authSubheading">Masuk untuk melanjutkan booking unit dan
+                    memantau status pembayaran.</p>
+                </header>
 
-          <div class="auth-pending" id="authPendingChip" style="display: none;">
-            <span class="auth-pending-label">Booking menunggu</span>
-            <strong id="authPendingText"></strong>
-          </div>
+                <div class="auth-pending" id="authPendingChip" style="display: none;">
+                  <span class="auth-pending-label">Booking menunggu</span>
+                  <strong id="authPendingText"></strong>
+                </div>
 
-          <div class="auth-tabs" id="authTabs" role="group" aria-label="Mode akun">
-            <button type="button" class="auth-tab is-active" id="authTabLogin" aria-pressed="true"
-              onclick="setAuthMode('login')">Masuk</button>
-            <button type="button" class="auth-tab" id="authTabRegister" aria-pressed="false"
-              onclick="setAuthMode('register')">Daftar</button>
-          </div>
+                <form class="auth-form" id="authLoginForm" onsubmit="submitLogin(event)" novalidate>
+                  <div class="auth-saved-accounts" id="authSavedAccountsRow" hidden>
+                    <label class="auth-label" for="authSavedAccounts">Akun tersimpan</label>
+                    <div class="auth-saved-control">
+                      <select class="auth-input auth-saved-select" id="authSavedAccounts"
+                        onchange="applySavedAccount(this.value)">
+                        <option value="">Pilih akun tersimpan</option>
+                      </select>
+                    </div>
+                    <div class="auth-saved-foot">
+                      <p class="auth-saved-hint">Kredensial terenkripsi di perangkat ini.</p>
+                      <button type="button" class="auth-saved-forget" onclick="forgetSavedAccount()">Lupakan akun</button>
+                    </div>
+                  </div>
 
-          <form class="auth-form" id="authLoginForm" onsubmit="submitLogin(event)" novalidate>
-            <label class="auth-label" for="authLoginEmail">Email</label>
-            <input class="auth-input" type="email" id="authLoginEmail" autocomplete="email" inputmode="email"
-              placeholder="nama@email.com" required />
-            <label class="auth-label" for="authLoginPassword">Kata Sandi</label>
-            <input class="auth-input" type="password" id="authLoginPassword" autocomplete="current-password"
-              placeholder="Minimal 6 karakter" required />
-            <p class="auth-error" id="authLoginError" role="alert" style="display: none;"></p>
-            <button type="submit" class="auth-submit">Masuk</button>
-            <p class="auth-switch">Belum punya akun?
-              <button type="button" class="auth-switch-btn" onclick="setAuthMode('register')">Daftar sekarang</button>
-            </p>
-          </form>
+                  <label class="auth-label" for="authLoginEmail">Email</label>
+                  <input class="auth-input" type="email" id="authLoginEmail" autocomplete="email" inputmode="email"
+                    placeholder="nama@email.com" required />
 
-          <form class="auth-form" id="authRegisterForm" onsubmit="submitRegister(event)" novalidate
-            style="display: none;">
-            <label class="auth-label" for="authRegName">Nama Lengkap</label>
-            <input class="auth-input" type="text" id="authRegName" autocomplete="name" placeholder="Nama sesuai KTP"
-              required />
-            <label class="auth-label" for="authRegEmail">Email</label>
-            <input class="auth-input" type="email" id="authRegEmail" autocomplete="email" inputmode="email"
-              placeholder="nama@email.com" required />
-            <label class="auth-label" for="authRegPhone">Nomor WhatsApp</label>
-            <input class="auth-input" type="tel" id="authRegPhone" autocomplete="tel" inputmode="tel"
-              placeholder="08xxxxxxxxxx" required />
-            <label class="auth-label" for="authRegPassword">Kata Sandi</label>
-            <input class="auth-input" type="password" id="authRegPassword" autocomplete="new-password"
-              placeholder="Minimal 6 karakter" required />
-            <label class="auth-label" for="authRegConfirm">Ulangi Kata Sandi</label>
-            <input class="auth-input" type="password" id="authRegConfirm" autocomplete="new-password"
-              placeholder="Ulangi kata sandi" required />
-            <p class="auth-error" id="authRegisterError" role="alert" style="display: none;"></p>
-            <button type="submit" class="auth-submit">Buat Akun</button>
-            <p class="auth-switch">Sudah punya akun?
-              <button type="button" class="auth-switch-btn" onclick="setAuthMode('login')">Masuk di sini</button>
-            </p>
-          </form>
+                  <div class="auth-label-row">
+                    <label class="auth-label" for="authLoginPassword">Kata Sandi</label>
+                    <button type="button" class="auth-forgot-btn" onclick="handleForgotPassword()">Lupa kata
+                      sandi?</button>
+                  </div>
+                  <input class="auth-input" type="password" id="authLoginPassword" autocomplete="current-password"
+                    placeholder="Minimal 6 karakter" required />
 
-          <div class="auth-account" id="authAccountPanel" style="display: none;">
-            <div class="auth-account-card">
-              <span class="auth-account-label">Nama</span>
-              <strong id="authAccountName">-</strong>
-              <span class="auth-account-label">Email</span>
-              <strong id="authAccountEmail">-</strong>
-              <span class="auth-account-label">Nomor WhatsApp</span>
-              <strong id="authAccountPhone">-</strong>
+                  <p class="auth-error" id="authLoginError" role="alert" style="display: none;"></p>
+                  <button type="submit" class="auth-submit">Masuk</button>
+
+                  <p class="auth-switch">Belum punya akun?
+                    <button type="button" class="auth-switch-btn" onclick="setAuthMode('register')">Daftar
+                      sekarang</button>
+                  </p>
+                </form>
+
+                <form class="auth-form" id="authResetForm" onsubmit="submitPasswordReset(event)" novalidate
+                  style="display: none;">
+                  <p class="auth-reset-copy">Reset hanya berlaku untuk akun demo yang tersimpan di perangkat ini.</p>
+                  <label class="auth-label" for="authResetEmail">Email</label>
+                  <input class="auth-input" type="email" id="authResetEmail" autocomplete="username" inputmode="email"
+                    placeholder="nama@email.com" required />
+                  <label class="auth-label" for="authResetPassword">Kata Sandi Baru</label>
+                  <input class="auth-input" type="password" id="authResetPassword" autocomplete="new-password"
+                    placeholder="Minimal 6 karakter" required />
+                  <label class="auth-label" for="authResetConfirm">Ulangi Kata Sandi Baru</label>
+                  <input class="auth-input" type="password" id="authResetConfirm" autocomplete="new-password"
+                    placeholder="Ulangi kata sandi baru" required />
+                  <p class="auth-error" id="authResetError" role="alert" style="display: none;"></p>
+                  <button type="submit" class="auth-submit">Simpan Kata Sandi Baru</button>
+                  <button type="button" class="auth-forgot-btn auth-back-login" onclick="setAuthMode('login')">Kembali ke
+                    halaman masuk</button>
+                </form>
+
+                <form class="auth-form" id="authRegisterForm" onsubmit="submitRegister(event)" novalidate
+                  style="display: none;">
+                  <label class="auth-label" for="authRegName">Nama Lengkap</label>
+                  <input class="auth-input" type="text" id="authRegName" autocomplete="name"
+                    placeholder="Nama sesuai KTP" required />
+                  <label class="auth-label" for="authRegEmail">Email</label>
+                  <input class="auth-input" type="email" id="authRegEmail" autocomplete="email" inputmode="email"
+                    placeholder="nama@email.com" required />
+                  <label class="auth-label" for="authRegPhone">Nomor WhatsApp</label>
+                  <input class="auth-input" type="tel" id="authRegPhone" autocomplete="tel" inputmode="tel"
+                    placeholder="08xxxxxxxxxx" required />
+                  <label class="auth-label" for="authRegPassword">Kata Sandi</label>
+                  <input class="auth-input" type="password" id="authRegPassword" autocomplete="new-password"
+                    placeholder="Minimal 6 karakter" required />
+                  <label class="auth-label" for="authRegConfirm">Ulangi Kata Sandi</label>
+                  <input class="auth-input" type="password" id="authRegConfirm" autocomplete="new-password"
+                    placeholder="Ulangi kata sandi" required />
+                  <p class="auth-error" id="authRegisterError" role="alert" style="display: none;"></p>
+                  <button type="submit" class="auth-submit">Buat Akun</button>
+                  <p class="auth-switch">Sudah punya akun?
+                    <button type="button" class="auth-switch-btn" onclick="setAuthMode('login')">Masuk di sini</button>
+                  </p>
+                </form>
+
+                <div class="auth-account" id="authAccountPanel" style="display: none;">
+                  <div class="auth-account-card">
+                    <span class="auth-account-label">Nama</span>
+                    <strong id="authAccountName">-</strong>
+                    <span class="auth-account-label">Email</span>
+                    <strong id="authAccountEmail">-</strong>
+                    <span class="auth-account-label">Nomor WhatsApp</span>
+                    <strong id="authAccountPhone">-</strong>
+                  </div>
+                  <button type="button" class="auth-submit" id="authContinuePendingBtn" onclick="continuePendingOrder()"
+                    style="display: none;">Lanjutkan ke Pembayaran</button>
+                  <button type="button" class="auth-secondary-btn" onclick="startNewBookingFromAccount()">Lihat
+                    Katalog Unit</button>
+                  <button type="button" class="auth-logout-btn" onclick="logoutUser()">Keluar Akun</button>
+                </div>
+
+                <p class="auth-note" id="authNote">Akun ini disimpan di perangkat Anda untuk keperluan demo. Kata sandi
+                  akun disimpan terenkripsi di perangkat ini agar dapat diisikan otomatis. Jangan gunakan kata sandi
+                  akun penting Anda.</p>
+              </div>
             </div>
-            <button type="button" class="auth-submit" id="authContinuePendingBtn" onclick="continuePendingOrder()"
-              style="display: none;">Lanjutkan ke Pembayaran</button>
-            <button type="button" class="auth-secondary-btn" onclick="startNewBookingFromAccount()">Lihat Katalog
-              Unit</button>
-            <button type="button" class="auth-logout-btn" onclick="logoutUser()">Keluar Akun</button>
-          </div>
+            <p class="auth-login-legal">&copy; 2026 The Park Townhouse</p>
+          </section>
 
-          <p class="auth-note">Akun ini disimpan di perangkat Anda untuk keperluan demo. Kata sandi disimpan sebagai
-            hash,
-            bukan teks asli. Jangan gunakan kata sandi akun penting Anda.</p>
+          <aside class="auth-login-art" aria-hidden="true">
+            <img class="auth-art-img" src="assets/drive/kawasan-boulevard.jpg" alt="" />
+            <img class="auth-art-img" src="assets/drive/gate-senja.jpg" alt="" />
+            <img class="auth-art-img" src="assets/drive/view-gold.jpg" alt="" />
+          </aside>
         </div>
       </div>
 

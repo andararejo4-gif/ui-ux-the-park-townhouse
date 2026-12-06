@@ -25,13 +25,28 @@ function updateBottomBarVisibility() {
   const bottomBar = document.getElementById('landingBottomBar');
   const landingView = document.getElementById('landingPageView');
   const returnWidget = document.getElementById('floatingReturnWidget');
+  const detailView = document.getElementById('unitDetailView');
+  const isUnitDetailOpen = !!detailView && getComputedStyle(detailView).display !== 'none';
+
+  if (landingView) {
+    landingView.classList.add('has-saved-config');
+  }
+
+  if (isUnitDetailOpen) {
+    // Keep the saved state, but do not stack the landing bar or Pintu Awal on the unit detail sticky bar.
+    if (bottomBar) {
+      bottomBar.classList.add('is-visible');
+      bottomBar.style.setProperty('display', 'none', 'important');
+    }
+    if (returnWidget) {
+      returnWidget.style.setProperty('display', 'none', 'important');
+    }
+    return;
+  }
 
   if (bottomBar) {
     bottomBar.classList.add('is-visible');
     bottomBar.style.display = 'flex';
-  }
-  if (landingView) {
-    landingView.classList.add('has-saved-config');
   }
   if (returnWidget) {
     returnWidget.style.display = 'block';
@@ -3884,7 +3899,7 @@ function renderLandingUnits() {
               <span class="uic-sep">·</span>
               <span>${u.baths} KM (Basah/Kering)</span>
               <span class="uic-sep">·</span>
-              <span class="uic-spec-pill highlight-boulevard">Boulevard</span>
+              <span class="uic-spec-pill highlight-boulevard">${clusterKey === 'nagoya' ? 'Clubhouse' : 'Boulevard'}</span>
             </div>
             <div class="uic-price-box">
               <span class="uic-price-lbl">${isAvail ? 'Mulai' : 'Status'}</span>
@@ -3907,6 +3922,7 @@ function renderLandingUnits() {
 }
 
 let currentDetailUnitObj = null;
+let detailCustomDenahExpanded = false;
 let currentDetailGalleryImages = [];
 let currentDetailGalleryIndex = 0;
 
@@ -4200,6 +4216,7 @@ function openUnitDetail(clusterKey, unitId) {
   const psRoot = document.getElementById("phoneShell"); if (psRoot) psRoot.scrollLeft = 0;
   const unit = resolveCatalogUnit(clusterKey, unitId);
   currentDetailUnitObj = unit;
+  detailCustomDenahExpanded = false;
 
   const hub = document.getElementById('unitCatalogHub');
   const detail = document.getElementById('unitDetailView');
@@ -4221,6 +4238,7 @@ function openUnitDetail(clusterKey, unitId) {
   // Populate Details
   const clusterNames = { nagoya: 'Klaster Nagoya', tokyo: 'Klaster Tokyo', osaka: 'Klaster Osaka' };
   const cName = clusterNames[unit.cluster] || 'Klaster Nagoya';
+  const accessLabel = unit.cluster === 'nagoya' ? 'Akses dekat Clubhouse Utama' : 'Akses Boulevard Utama';
   const detailPricing = getUnitActivePricing(unit.cluster, unit.id);
   const detailPriceMillion = detailPricing ? Math.round(detailPricing.ck / 1000000) : unit.priceMillion;
   const priceFormatted = detailPriceMillion > 0 ? `Rp ${detailPriceMillion} Juta` : 'Terjual';
@@ -4264,6 +4282,8 @@ function openUnitDetail(clusterKey, unitId) {
     heroStatusEl.className = 'unit-detail-status-pill ' + (unit.status === 'Tersedia' ? 'status-avail' : 'status-sold');
   }
   if (heroTypeEl) heroTypeEl.textContent = `${unit.type} · 2 Lantai · Japandi Modern`;
+  const accessTagEl = document.getElementById('detailAccessTag');
+  if (accessTagEl) accessTagEl.textContent = unit.cluster === 'nagoya' ? 'Akses Clubhouse' : 'Akses Boulevard Row 10m';
   if (heroTitleEl) heroTitleEl.textContent = `${cName.replace('Klaster ', '')} ${unit.id}`;
   if (heroPriceEl) heroPriceEl.textContent = priceFormatted;
   if (heroCicilanEl) heroCicilanEl.textContent = cicilanEst;
@@ -4279,7 +4299,7 @@ function openUnitDetail(clusterKey, unitId) {
   if (ltVal) ltVal.textContent = unit.lt;
 
   if (storyDesc) {
-    storyDesc.textContent = `Kavling ${unit.id} di ${cName} menghadirkan hunian 2 lantai ${unit.type} (LT ${unit.lt}m² / LB ${displayLb}m²) dengan ${unit.beds} Kamar Tidur, ${unit.baths} Kamar Mandi (Basah & Kering), Akses Boulevard Utama, ${unit.living || 1} Ruang Keluarga, dan 1 Dapur terintegrasi (${unit.pos === 'hook' ? 'Posisi Hook / Pojok lapang' : unit.pos === 'gate' ? 'Dekat Gerbang Utama' : 'Kawasan tenang dan asri'}). Sirkulasi cahaya dan udara alami berpadu harmonis dalam kehangatan kayu Japandi.`;
+    storyDesc.textContent = `Kavling ${unit.id} di ${cName} menghadirkan hunian 2 lantai ${unit.type} (LT ${unit.lt}m² / LB ${displayLb}m²) dengan ${unit.beds} Kamar Tidur, ${unit.baths} Kamar Mandi (Basah & Kering), ${accessLabel}, ${unit.living || 1} Ruang Keluarga, dan 1 Dapur terintegrasi (${unit.pos === 'hook' ? 'Posisi Hook / Pojok lapang' : unit.pos === 'gate' ? 'Dekat Gerbang Utama' : 'Kawasan tenang dan asri'}). Sirkulasi cahaya dan udara alami berpadu harmonis dalam kehangatan kayu Japandi.`;
   }
 
   updateDetailBookmarkBtnUI();
@@ -4391,11 +4411,13 @@ function onDetailKprSliderChange() {
 function recalculateDetailCalc() {
   const unitSelect = document.getElementById('detailCalcUnitSelect');
   const stageSelect = document.getElementById('detailCalcStageSelect');
-  const schemeSelect = document.getElementById('detailCalcSchemeSelect');
+  const schemeGroup = document.getElementById('detailCalcSchemeSelect');
   const kprSlidersBox = document.getElementById('detailCalcKprSliders');
 
   const stageVal = stageSelect ? stageSelect.value : 'pra';
-  const schemeVal = schemeSelect ? schemeSelect.value : 'cash-keras';
+  const schemeVal = schemeGroup
+    ? (schemeGroup.querySelector('input[name="detailCalcScheme"]:checked')?.value || 'cash-keras')
+    : 'cash-keras';
 
   if (kprSlidersBox) {
     kprSlidersBox.classList.toggle('is-hidden', schemeVal !== 'kpr');
@@ -4472,12 +4494,24 @@ function recalculateDetailCalc() {
     : hargaJual * dpPercent);
   const dpNetto = Math.max(0, dpAmount - bookingFee);
 
-  const ppn = Math.round(hargaJual * 0.11);
   const npoptkp = 60000000;
   const bphtb = Math.round(Math.max(0, hargaJual - npoptkp) * 0.05);
   const notaris = 15000000;
-  const totalTambahan = ppn + bphtb + notaris;
+  const totalTambahan = bphtb + notaris;
   const grandTotal = hargaJual + totalTambahan;
+
+  const stickyPriceEl = document.getElementById('detailStickyPrice');
+  const stickyCicilanEl = document.getElementById('detailStickyCicilan');
+  if (stickyPriceEl) {
+    stickyPriceEl.textContent = hargaJual >= 1000000 ? `Rp ${Math.round(hargaJual / 1000000)} Juta` : 'Terjual';
+  }
+  if (stickyCicilanEl) {
+    const subJuta = `Rp ${(headlineAmount / 1000000).toFixed(1).replace('.', ',')} Jt`;
+    if (schemeVal === 'cash-12') stickyCicilanEl.textContent = `Cicilan ${subJuta} × 12`;
+    else if (schemeVal === 'cash-24') stickyCicilanEl.textContent = `Cicilan ${subJuta} × 24`;
+    else if (schemeVal === 'kpr') stickyCicilanEl.textContent = `KPR ${subJuta}/bln`;
+    else stickyCicilanEl.textContent = `Cicilan Rp ${(hargaJual / 1000000 * 0.0076).toFixed(1).replace('.', ',')} Jt/bln`;
+  }
 
   const elHeadlineLabel = document.getElementById('detailHeadlineLabel');
   const elHeadlineValue = document.getElementById('detailHeadlineValue');
@@ -4513,12 +4547,10 @@ function recalculateDetailCalc() {
   if (elMilestoneDp) elMilestoneDp.textContent = `${dpPercent * 100}% · ${schemeVal === 'kpr' ? 'H+14' : 'H+7'}`;
   if (elMilestoneSisa) elMilestoneSisa.textContent = sisaBayarDesc;
 
-  const elPpn = document.getElementById('detailExtraPpn');
   const elBphtb = document.getElementById('detailExtraBphtb');
   const elTotalTambahan = document.getElementById('detailExtraTotal');
   const elGrandTotal = document.getElementById('detailExtraGrandTotal');
 
-  if (elPpn) elPpn.textContent = formatRupiahCur(ppn);
   if (elBphtb) elBphtb.textContent = formatRupiahCur(bphtb);
   if (elTotalTambahan) elTotalTambahan.textContent = formatRupiahCur(totalTambahan);
   if (elGrandTotal) elGrandTotal.textContent = formatRupiahCur(grandTotal);
@@ -4634,9 +4666,10 @@ function recalculateDetailCalc() {
 
 
 function selectDetailCompareScheme(scheme) {
-  const schemeSelect = document.getElementById('detailCalcSchemeSelect');
-  if (schemeSelect) {
-    schemeSelect.value = scheme;
+  const schemeGroup = document.getElementById('detailCalcSchemeSelect');
+  const target = schemeGroup ? schemeGroup.querySelector(`input[value="${scheme}"]`) : null;
+  if (target) {
+    target.checked = true;
     recalculateDetailCalc();
   }
 }
@@ -5833,7 +5866,7 @@ function renderSavedUnitsDrawer() {
           <div class="suc-specs">
             <span class="suc-spec-tag">${unit.beds} KT</span>
             <span class="suc-spec-tag">${unit.baths} KM (Basah/Kering)</span>
-            <span class="suc-spec-tag boulevard">Boulevard</span>
+            <span class="suc-spec-tag boulevard">${unit.cluster === 'nagoya' ? 'Clubhouse' : 'Boulevard'}</span>
             <span class="suc-spec-tag">${unit.lt} m² LT</span>
           </div>
           <div class="suc-bottom">
@@ -7773,12 +7806,12 @@ function getSuratCintaExcerptForUnit(unit) {
   };
 
   const materialPoints = [
-    { title: 'Mutu Beton K-225 & Footplat', desc: 'Struktur rangka kolom bertulang dengan fondasi footplat dan batu kali kokoh tahan gempa (Poin 73-75).' },
-    { title: 'Dinding Bata Merah & Plester Aci', desc: 'Bata merah alami berdaya redam suara tinggi, dilapisi cat eksterior weathershield tahan cuaca tropis (Poin 77-78).' },
-    { title: 'Lantai Homogeneous 60×60 cm', desc: 'Lantai granit HT bersih berpadu kusen aluminium powder coating matte dan pintu panel solid wood (Poin 79-81).' },
-    { title: 'Sirkulasi Alami & Kaca 5mm', desc: 'Cross ventilation dengan bukaan kaca lebar 5mm untuk pencahayaan matahari pagi yang menyehatkan (Poin 82-83).' },
-    { title: 'Kamar Mandi Basah & Kering', desc: 'Pemisahan area basah dan kering dengan sanitasi kloset duduk, shower, serta instalasi water heater ready (Poin 86-87).' },
-    { title: 'Smart Door Lock Multi-Akses', desc: 'Akses masuk digital menggunakan PIN, sidik jari, kartu RFID, dan smartphone aplikasi Andara Living (Poin 64).' }
+    { title: 'Mutu Beton K-225 & Footplat', short: 'Beton K-225 + Footplat', desc: 'Struktur rangka kolom bertulang dengan fondasi footplat dan batu kali kokoh tahan gempa (Poin 73-75).' },
+    { title: 'Dinding Bata Merah & Plester Aci', short: 'Bata Merah + Plester Aci', desc: 'Bata merah alami berdaya redam suara tinggi, dilapisi cat eksterior weathershield tahan cuaca tropis (Poin 77-78).' },
+    { title: 'Lantai Homogeneous 60×60 cm', short: 'Granit 60×60 cm', desc: 'Lantai granit HT bersih berpadu kusen aluminium powder coating matte dan pintu panel solid wood (Poin 79-81).' },
+    { title: 'Sirkulasi Alami & Kaca 5mm', short: 'Kaca 5mm + Sirkulasi', desc: 'Cross ventilation dengan bukaan kaca lebar 5mm untuk pencahayaan matahari pagi yang menyehatkan (Poin 82-83).' },
+    { title: 'Kamar Mandi Basah & Kering', short: 'KM Basah & Kering', desc: 'Pemisahan area basah dan kering dengan sanitasi kloset duduk, shower, serta instalasi water heater ready (Poin 86-87).' },
+    { title: 'Smart Door Lock Multi-Akses', short: 'Smart Lock Multi-Akses', desc: 'Akses masuk digital menggunakan PIN, sidik jari, kartu RFID, dan smartphone aplikasi Andara Living (Poin 64).' }
   ];
 
   return {
@@ -7815,8 +7848,13 @@ function getUnitClusterComparison(unit) {
     positionTitle = 'Posisi Hook 2 Muka Fasad';
     positionAdvantage = 'Memiliki 2 sisi bukaan pencahayaan dan sirkulasi alami, pekarangan samping lebih asri, serta nilai investasi tertinggi.';
   } else if (unit.pos === 'gate') {
-    positionTitle = 'Akses Boulevard Row 10m / Gate';
-    positionAdvantage = 'Berada tepat di jalur utama Avenue Boulevard dengan jalan terlebar (Row 10m), akses keluar-masuk paling cepat.';
+    if (clusterKey === 'nagoya') {
+      positionTitle = 'Akses Row 10m Dekat Clubhouse';
+      positionAdvantage = 'Berada di jalur utama klaster dengan jalan terlebar (Row 10m) dan hanya beberapa meter dari The Park Clubhouse.';
+    } else {
+      positionTitle = 'Akses Boulevard Row 10m / Gate';
+      positionAdvantage = 'Berada tepat di jalur utama Avenue Boulevard dengan jalan terlebar (Row 10m), akses keluar-masuk paling cepat.';
+    }
   }
 
   // Differentiators based on specific unit
@@ -7824,7 +7862,7 @@ function getUnitClusterComparison(unit) {
   if (clusterKey === 'nagoya') {
     if (unit.id.startsWith('A')) {
       uniquePoints = [
-        'Kavling deret A menghadap koridor boulevard utama klaster dengan jalan paving lebar 7-10 meter.',
+        'Kavling deret A menghadap koridor utama klaster dengan jalan paving lebar 7-10 meter.',
         'Pekarangan belakang privat ideal untuk taman tropis atau ruang makan terbuka semi-outdoor.',
         'Hanya 30-45 meter dari gerbang utama The Park Clubhouse dan Infinity Pool.'
       ];
@@ -7912,7 +7950,9 @@ function getUnitSitePlanData(unit) {
     pinX: pin.x,
     pinY: pin.y,
     facing: (unit.id.startsWith('A') || unit.cluster === 'osaka') ? 'Hadap Selatan (Pencahayaan Teduh Sejuk)' : 'Hadap Utara (Pencahayaan Pagi Alami)',
-    roadRow: (unit.pos === 'gate' || unit.id === 'A.02') ? 'Row 10 Meter (Avenue Boulevard)' : 'Row 7-8 Meter (Jalan Lingkungan Paving K-300)'
+    roadRow: (unit.pos === 'gate' || unit.id === 'A.02')
+      ? (clusterKey === 'nagoya' ? 'Row 10 Meter (Jalur Utama Klaster)' : 'Row 10 Meter (Avenue Boulevard)')
+      : 'Row 7-8 Meter (Jalan Lingkungan Paving K-300)'
   };
 }
 
@@ -8046,6 +8086,26 @@ function getUnitDetailMapPois(unit) {
       desc: 'Konektivitas tol bebas hambatan menuju Semarang dan Surabaya'
     }
   ];
+}
+
+function getDetailPoiIconSvg(poi) {
+  const stroke = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  const wrap = (paths) => `<svg viewBox="0 0 24 24" width="18" height="18" ${stroke} aria-hidden="true">${paths}</svg>`;
+  const shortName = (poi.shortName || '').toLowerCase();
+
+  if (poi.cat === 'internal') {
+    if (shortName.includes('golf')) return wrap('<path d="M6 21V4"/><path d="M6 5l11 3.5L6 12"/>');
+    if (shortName.includes('gate')) return wrap('<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>');
+    return wrap('<path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/>');
+  }
+  if (poi.cat === 'olahraga') return wrap('<circle cx="12" cy="12" r="8"/><path d="M12 4c2 2 2 6 0 8s-2 6 0 8"/><path d="M4 12c2-2 6-2 8 0s6 2 8 0"/>');
+  if (poi.cat === 'kota') return wrap('<path d="M6 21L9 3"/><path d="M18 21L15 3"/><path d="M12 5v3M12 12v3M12 19v2"/>');
+  if (poi.cat === 'edukasi') return wrap('<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c0 1.5 3 3 5 3s5-1.5 5-3v-5"/>');
+  if (poi.cat === 'kuliner') return wrap('<path d="M6 3v6a2 2 0 004 0V3"/><path d="M8 9v12"/><path d="M17 3c-1.4 1.2-2 3-2 5s.6 3 2 3 2-1 2-3-.6-3.8-2-5z"/><path d="M17 11v10"/>');
+  if (poi.cat === 'belanja') return wrap('<path d="M5 8h14l1 12H4z"/><path d="M9 8V6a3 3 0 016 0v2"/>');
+  if (poi.cat === 'medis') return wrap('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>');
+  if (poi.cat === 'publik') return wrap('<path d="M3 21h18"/><path d="M4 10h16"/><path d="M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/>');
+  return wrap('<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>');
 }
 
 function initDetailUnitLeafletMap(unit) {
@@ -8397,6 +8457,20 @@ function getUnitNearbyRadiusData(unit) {
   };
 }
 
+function getMaterialPointIconSvg(title) {
+  const stroke = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+  const wrap = (paths) => `<svg viewBox="0 0 24 24" width="12" height="12" ${stroke} aria-hidden="true">${paths}</svg>`;
+  const t = (title || '').toLowerCase();
+
+  if (t.includes('lock')) return wrap('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1"/>');
+  if (t.includes('beton')) return wrap('<path d="M4 8l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/>');
+  if (t.includes('dinding')) return wrap('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/>');
+  if (t.includes('lantai')) return wrap('<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>');
+  if (t.includes('kaca') || t.includes('sirkulasi')) return wrap('<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h16"/>');
+  if (t.includes('mandi')) return wrap('<path d="M12 3s6 6 6 11a6 6 0 01-12 0c0-5 6-11 6-11z"/>');
+  return wrap('<path d="M5 12l5 5 9-10"/>');
+}
+
 function renderUnitDetailFullExtensions(unit) {
   renderUnitDetailFloorplanAndCustomizer(unit);
   // 1. Surat Cinta Unit Excerpt
@@ -8426,12 +8500,15 @@ function renderUnitDetailFullExtensions(unit) {
           </div>
         </div>
         <div class="unit-surat-material-strip">
-          <span class="usm-label">Spesifikasi Material Resmi:</span>
+          <div class="usm-head">
+            <span class="usm-label">Spesifikasi Material Resmi</span>
+            <span class="usm-count">${scData.materialPoints.length} Standar</span>
+          </div>
           <div class="usm-tags">
             ${scData.materialPoints.map(m => `
-              <div class="usm-pill" title="${m.desc}">
-                <span class="usm-dot"></span>
-                <span>${m.title}</span>
+              <div class="usm-pill" title="${m.title}. ${m.desc}">
+                <span class="usm-icon" aria-hidden="true">${getMaterialPointIconSvg(m.title)}</span>
+                <span class="usm-text">${m.short || m.title}</span>
               </div>
             `).join('')}
           </div>
@@ -8645,8 +8722,8 @@ function renderUnitDetailFullExtensions(unit) {
       <div class="unit-poi-radius-grid" tabindex="0" aria-label="Daftar 12 titik fasilitas terdekat, gulir untuk melihat semuanya">
         ${mapPois.map((poi, idx) => `
           <div class="poi-radius-card" onclick="focusDetailUnitPoiOnMap(${idx})" title="Klik untuk melihat lokasi ${poi.name} pada peta" style="cursor: pointer;">
-            <div class="prc-icon">
-              <span class="prc-circle-badge c-${poi.circle}">C${poi.circle}</span>
+            <div class="prc-icon circle-${poi.circle}">
+              ${getDetailPoiIconSvg(poi)}
             </div>
             <div class="prc-body">
               <div class="prc-title-row">
@@ -9978,10 +10055,6 @@ async function submitPasswordReset(event) {
   showAppToast('Kata sandi berhasil diperbarui. Silakan masuk dengan kata sandi baru.', 3400);
 }
 
-function handleSocialLogin(provider) {
-  showAppToast(`Masuk dengan ${provider} belum tersedia. Gunakan email dan kata sandi.`, 3200);
-}
-
 function setAuthMode(mode) {
   const view = document.getElementById('authView');
   if (!view) return;
@@ -9996,7 +10069,6 @@ function setAuthMode(mode) {
   const registerForm = document.getElementById('authRegisterForm');
   const resetForm = document.getElementById('authResetForm');
   const accountPanel = document.getElementById('authAccountPanel');
-  const extras = document.getElementById('authLoginExtras');
   const note = document.getElementById('authNote');
   const heading = document.getElementById('authHeading');
   const sub = document.getElementById('authSubheading');
@@ -10005,7 +10077,6 @@ function setAuthMode(mode) {
   if (registerForm) registerForm.style.display = isRegister ? 'flex' : 'none';
   if (resetForm) resetForm.style.display = isReset ? 'flex' : 'none';
   if (accountPanel) accountPanel.style.display = isAccount ? 'block' : 'none';
-  if (extras) extras.style.display = isLogin ? 'block' : 'none';
   if (note) note.style.display = isLogin ? 'none' : 'block';
   if (isLogin) fillRememberedLoginCredentials();
 
@@ -10422,6 +10493,7 @@ window.addEventListener('DOMContentLoaded', () => {
   updateRoomQtyUI();
   initFloorplanPuzzle();
   updateCalc();
+  updateKprFromSlider();
   updateBackgroundScene(1);
   renderFacilityItems();
   updateFacilitiesCount();
@@ -11186,18 +11258,29 @@ function updateKprFromSlider() {
   const installment = (loanPrincipal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
     (Math.pow(1 + monthlyRate, totalMonths) - 1);
 
+  const totalPayment = installment * totalMonths;
+  const totalInterest = Math.max(0, totalPayment - loanPrincipal);
+  const interestRatio = loanPrincipal > 0 ? (totalInterest / loanPrincipal) * 100 : 0;
+  const bphtb = Math.max(0, price - 60000000) * 0.05;
+  const notaris = 15000000;
+  const firstPayment = dpAmount + installment + bphtb + notaris;
+
   // Update UI
   const displayPrice = document.getElementById('kprDisplayPrice');
   const displayDp = document.getElementById('kprDisplayDp');
   const displayInstallment = document.getElementById('kprMonthlyInstallment');
   const displayPrincipal = document.getElementById('kprLoanPrincipal');
   const displayTenor = document.getElementById('kprTenorMonths');
+  const displayInterest = document.getElementById('kprTotalInterest');
+  const displayFirstPayment = document.getElementById('kprFirstPayment');
 
   if (displayPrice) displayPrice.textContent = 'Rp ' + price.toLocaleString('id-ID');
   if (displayDp) displayDp.textContent = dpPct + '% (Rp ' + dpAmount.toLocaleString('id-ID') + ')';
   if (displayInstallment) displayInstallment.textContent = 'Rp ' + Math.round(installment).toLocaleString('id-ID') + ' / bln';
-  if (displayPrincipal) displayPrincipal.textContent = 'Rp ' + loanPrincipal.toLocaleString('id-ID');
+  if (displayPrincipal) displayPrincipal.textContent = 'Rp ' + Math.round(loanPrincipal).toLocaleString('id-ID');
   if (displayTenor) displayTenor.textContent = totalMonths + ' Bulan (' + tenorYears + ' Thn)';
+  if (displayInterest) displayInterest.textContent = 'Rp ' + Math.round(totalInterest).toLocaleString('id-ID') + ' (' + interestRatio.toFixed(1).replace('.', ',') + '%)';
+  if (displayFirstPayment) displayFirstPayment.textContent = 'Rp ' + Math.round(firstPayment).toLocaleString('id-ID');
 }
 
 /* FAQ Accordion Controller */
@@ -13361,6 +13444,7 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
 
   container.innerHTML = `
     <div class="denahku-studio-wrapper" data-container-id="${targetContainerId}">
+      ${options.showClose ? `<div class="detail-customizer-close-row"><button type="button" class="detail-customizer-close-btn" onclick="toggleDetailCustomDenah(false)">Tutup Kustomisasi</button></div>` : ''}
       <!-- Denahku Brand Header -->
       <div class="detail-sec-head">
         <span class="detail-sec-tag">DENAHKU.COM ARCHITECT STUDIO · 2 LANTAI</span>
@@ -14749,10 +14833,102 @@ function saveCustomRoomLayout(containerId) {
   }
 }
 
+const DETAIL_FLOORPLAN_IMAGES = {
+  75: [
+    { floor: 'Lantai 1', src: 'assets/drive/denah-75-lantai1.jpeg', alt: 'Denah lantai 1 unit tipe 75', width: 1600, height: 1547 },
+    { floor: 'Lantai 2', src: 'assets/drive/denah-75-lantai2.jpeg', alt: 'Denah lantai 2 unit tipe 75', width: 1600, height: 1570 }
+  ],
+  95: [
+    { floor: 'Lantai 1', src: 'assets/drive/denah-95-lantai1.jpeg', alt: 'Denah lantai 1 unit tipe 95', width: 1600, height: 1380 },
+    { floor: 'Lantai 2', src: 'assets/drive/denah-95-lantai2.jpeg', alt: 'Denah lantai 2 unit tipe 95', width: 1600, height: 1194 }
+  ],
+  110: [
+    { floor: 'Lantai 1', src: 'assets/drive/denah-110-lantai1.jpeg', alt: 'Denah lantai 1 unit tipe 110', width: 1600, height: 1479 },
+    { floor: 'Lantai 2', src: 'assets/drive/denah-110-lantai2.jpeg', alt: 'Denah lantai 2 unit tipe 110', width: 1600, height: 1291 }
+  ]
+};
+
+function renderUnitDetailFloorplanGallery(lb) {
+  const container = document.getElementById('detailFloorplanGallerySec');
+  if (!container) return;
+  const targetLb = Number(lb);
+  const floors = DETAIL_FLOORPLAN_IMAGES[targetLb];
+
+  if (!floors) {
+    container.hidden = false;
+    container.innerHTML = `
+      <div class="detail-sec-head">
+        <span class="detail-sec-tag">DENAH ARSITEKTUR RESMI</span>
+        <h3 class="detail-sec-title">Denah Unit Tipe ${targetLb} m²</h3>
+        <p class="detail-sec-desc">Gambar denah untuk LB ${targetLb} m² tidak disediakan karena bukan paket prioritas. Tata ruang tetap dapat diatur melalui kustomisasi ruangan.</p>
+      </div>
+      <div class="ufg-unavailable" role="note">
+        <strong>Denah gambar tidak tersedia.</strong>
+        <span>LB 60, 70, dan 80 m² berada di luar paket prioritas denah resmi. Gunakan tombol Buka Kustomisasi Ruangan untuk menyusun tata ruang.</span>
+      </div>
+    `;
+    return;
+  }
+
+  container.hidden = false;
+  container.innerHTML = `
+    <div class="detail-sec-head">
+      <span class="detail-sec-tag">DENAH ARSITEKTUR RESMI</span>
+      <h3 class="detail-sec-title">Denah Unit Tipe ${targetLb} m²</h3>
+      <p class="detail-sec-desc">Rencana lantai 1 dan 2. Buka gambar untuk membaca detail ukuran ruang.</p>
+    </div>
+    <div class="ufg-grid">
+      ${floors.map(item => `
+        <a class="ufg-card" href="${item.src}" target="_blank" rel="noopener" aria-label="Buka ${item.alt} di tab baru">
+          <span class="ufg-media">
+            <img src="${item.src}" alt="${item.alt}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async" />
+          </span>
+          <span class="ufg-caption">
+            <span class="ufg-floor">${item.floor}</span>
+            <span class="ufg-hint">Buka gambar</span>
+          </span>
+        </a>
+      `).join('')}
+    </div>
+  `;
+}
+
 function renderUnitDetailFloorplanAndCustomizer(unit) {
+  const container = document.getElementById('detailCustomDenahSec');
+  if (!container) return;
   const meta = getUnitPackageMeta(unit);
   const targetLb = meta ? meta.displayLb : (unit?.lb || 75);
-  renderDenahkuStudio('detailCustomDenahSec', { unit: unit, lb: targetLb });
+
+  renderUnitDetailFloorplanGallery(targetLb);
+
+  if (!detailCustomDenahExpanded) {
+    container.innerHTML = `
+      <div class="detail-customizer-launcher">
+        <div class="dcl-copy">
+          <span class="detail-sec-tag">DENAHKU.COM ARCHITECT STUDIO</span>
+          <h3 class="detail-sec-title">Kustomisasi Tata Ruang</h3>
+          <p class="detail-sec-desc">Atur ukuran LB, susun ruang, dan letakkan furnitur pada denah 2 lantai.</p>
+        </div>
+        <button type="button" class="btn-primary-forest detail-customizer-launcher-btn" onclick="toggleDetailCustomDenah(true)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Buka Kustomisasi Ruangan</span>
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  renderDenahkuStudio('detailCustomDenahSec', { unit: unit, lb: targetLb, showClose: true });
+}
+
+function toggleDetailCustomDenah(expand) {
+  detailCustomDenahExpanded = !!expand;
+  if (!detailCustomDenahExpanded && typeof closeStudioDrawer === 'function') closeStudioDrawer();
+  if (currentDetailUnitObj) renderUnitDetailFloorplanAndCustomizer(currentDetailUnitObj);
+  if (detailCustomDenahExpanded) {
+    const sec = document.getElementById('detailCustomDenahSec');
+    if (sec) setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
 }
 
 function updateRoomInspectorValues(room) {

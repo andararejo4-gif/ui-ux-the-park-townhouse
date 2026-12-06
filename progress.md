@@ -6209,3 +6209,241 @@
 - **Verification**:
   - `styles.css` brace depth `0`.
   - Chrome DevTools on `SitePlan`, `Fasilitas`, and `UnitDetail` (`nagoya B.07`): all 3 report `prevPaddingBottom: "8px"`, `scMarginTop: "8px"`, `overflowX: 0`.
+
+---
+
+### [2026-12-05] Progress #189: Compact POI Frame, Collapsed Room Customizer, Locked LB Text, Cluster Access Copy & Sticky Price Sync (`app.js`, `styles.css`, `index.html`)
+- **Context & Objective**: Five Unit Detail fixes: shrink the `unit-poi-radius-grid` frame, gate the room customizer behind a button, make locked LB labels readable, restrict Boulevard copy to Tokyo/Osaka (Nagoya uses Clubhouse), and sync `unit-detail-sticky-bar` price with the selected payment scheme.
+- **Key Changes Implemented**:
+  - `styles.css` (`.unit-poi-radius-grid`): restored a 280px vertical scroll box (`overflow-y: auto`, `overscroll-behavior: contain`, thin scrollbar, `:focus-visible` gold ring) so the 12 POI cards no longer stretch the section.
+  - `app.js` (`detailCustomDenahExpanded`, `renderUnitDetailFloorplanAndCustomizer`, `toggleDetailCustomDenah`): Unit Detail now renders a compact launcher card with a 44px "Buka Kustomisasi Ruangan" button; the Denahku studio only mounts after the click and includes a "Tutup Kustomisasi" button. State resets on every `openUnitDetail`.
+  - `app.js` (`recalculateDetailCalc`): sticky bar now follows the scheme result, e.g. Cash 12 changes `Rp 1095 Juta` to `Rp 1150 Juta`, Cash 24 to `Rp 1259 Juta`, KPR shows `KPR Rp 7,8 Jt/bln`; cash-keras keeps the original cicilan estimate.
+  - `styles.css` (`.denah-lb-btn.is-locked.is-active strong`): forced white text on the dark active locked button, fixing the invisible "LB 110 m²" label caused by the later `:disabled strong` grey rule.
+  - `index.html` (`#detailAccessTag`) and `app.js`: hero tag, story paragraph, comparison block, and site plan road row use "Akses Clubhouse" / "Jalur Utama Klaster" for Nagoya; Tokyo/Osaka keep "Akses Boulevard Row 10m". Inventory and saved-unit cards also show "Clubhouse" for Nagoya.
+- **Verification**:
+  - `node --check app.js`: exit `0`; CSS brace depth `0`.
+  - Chrome CDP at 360/390/414/1440: no horizontal overflow; launcher button 44px (full width on mobile, auto at 1440); POI grid `clientHeight 280` vs `scrollHeight 1241`, scroll moves; locked LB label white on forest gradient; close button 44px.
+  - Scheme click-through: sticky `Rp 1095 Juta` (cash-keras) -> `Rp 1150 Juta` / `Cicilan Rp 59,3 Jt × 12` (cash-12) -> `Rp 1259 Juta` / `Cicilan Rp 34,2 Jt × 24` (cash-24) -> `Rp 1150 Juta` / `KPR Rp 7,8 Jt/bln` (KPR).
+  - Nagoya B.07/B.02: tag "Akses Clubhouse", story "Akses dekat Clubhouse Utama", road row "Row 10 Meter (Jalur Utama Klaster)" for B.02. Tokyo B.3 and Osaka A.1 keep Boulevard copy. No page console errors.
+  - Customizer: launcher shown first, studio hidden; after click studio + close button mount (section 157px -> 1835px); close returns to 157px launcher.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+---
+
+### [2026-12-05] Progress #190: Fix Double Bottom Bar on Unit Detail (`app.js`)
+- **Context & Objective**: User reported two stacked bottom bars on Unit Detail (landing bottom nav behind the `unit-detail-sticky-bar`) plus the "Pintu Awal" widget, captured in `Screenshot 2026-12-05 104242.png`.
+- **Root Cause**: `orderCurrentDetailUnit()` and `selectDetailCompareScheme`-adjacent order buttons call `saveCurrentConfigToStorage()`, which called `updateBottomBarVisibility()`. That function always set `landingBottomBar` and `floatingReturnWidget` back to visible, overriding the `display: none !important` applied by `openUnitDetail()` while the detail page was still open.
+- **Key Changes Implemented**:
+  - `app.js` (`updateBottomBarVisibility`): detects an open `#unitDetailView` first. It still records saved state (`has-saved-config`, `is-visible` class) but keeps `landingBottomBar` and `floatingReturnWidget` hidden with inline `!important` while detail is open.
+  - `closeUnitDetail()` is unchanged: removing the inline display restores the bar and Pintu Awal after returning to the landing page.
+- **Verification**:
+  - Reproduced before fix: after `saveCurrentConfigToStorage()` on open detail, bar `none -> flex`, widget `none -> block`.
+  - After fix: detail open + Book Now + Batal keeps bar `none`, widget `none`, sticky bar `flex`; closing detail restores bar `flex`, widget `block`, detail `none`.
+  - `node --check app.js` OK; no console errors at 390px. Screenshot `scratch/detail-double-bar-fixed-390.png` shows only the sticky bar.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+---
+
+### [2026-12-05] Progress #191: Remove PPN 11% from Unit Detail Extra Fees (`index.html`, `app.js`)
+- **Context & Objective**: User asked to delete the PPN 11% item from "Estimasi Biaya Tambahan" on Unit Detail.
+- **Key Changes Implemented**:
+  - `index.html`: removed the `PPN (11%)` / `#detailExtraPpn` row from `.extra__grid`; the disclaimer now reads "Harga belum termasuk BPHTB, notaris & biaya KPR" (PPN clause removed).
+  - `app.js` (`recalculateDetailCalc`): removed `ppn` from `totalTambahan` and `grandTotal`; dropped the `#detailExtraPpn` DOM update. Total now equals BPHTB + notaris.
+- **Verification**:
+  - `node --check app.js` OK.
+  - Chrome CDP at 390px, Nagoya A.02: Cash Keras shows BPHTB `Rp 43.250.000`, Notaris `Rp 15.000.000`, Total `Rp 58.250.000`, Grand `Rp 983.250.000`; no `PPN` text in the DOM. KPR shows BPHTB `Rp 45.562.500`, Total `Rp 60.562.500`, Grand `Rp 1.031.812.500`. No console errors.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-05] Progress #192: Replace C1-C3 POI Badges with Facility Icons (`app.js`, `styles.css`)
+- **Context & Objective**: User reported that the 12 POI cards on Unit Detail showed `C1`/`C2`/`C3` circle badges instead of symbols representing the actual building/facility.
+- **Key Changes Implemented**:
+  - `app.js`: added `getDetailPoiIconSvg(poi)` returning inline line icons mapped from `poi.cat` and `shortName` (clubhouse building, golf flag, security shield, tennis ball, road, graduation cap, cutlery, shopping bag, medical cross, government landmark, fallback pin).
+  - `app.js`: each `.prc-icon` now renders the facility SVG and carries `circle-${poi.circle}` for tier color; removed the `prc-circle-badge` markup.
+  - `styles.css`: removed `.prc-circle-badge` rules; added `.prc-icon.circle-1/2/3` tint and border colors (gold, green, dark green).
+- **Verification**:
+  - `node --check app.js` OK.
+  - Chrome CDP (cache disabled) at 390px and 1440px, Nagoya A.02: 12/12 cards render an SVG, `leftoverBadge: false`, no `C1/C2/C3` text in the grid, icon boxes 32x32, no horizontal overflow, no console errors. Screenshots: `scratch/poi-icons-390.png`, `scratch/poi-icons-1440.png`.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-05] Progress #193: Compact Material Strip Grid on Unit Detail (`app.js`, `styles.css`)
+- **Context & Objective**: User asked to make `.unit-surat-material-strip` more attractive and space-efficient; the six material pills previously stacked into six full-width rows.
+- **Key Changes Implemented**:
+  - `app.js` (`getSuratCintaExcerptForUnit`): added `short` labels to each material point (e.g. "Beton K-225 + Footplat", "Granit 60x60 cm"); full title and description remain in the `title` tooltip.
+  - `app.js`: added `getMaterialPointIconSvg(title)` with material-specific icons (concrete layers, brick wall, floor grid, window, water drop, lock, check fallback).
+  - `app.js`: strip markup now has a `.usm-head` with label plus "6 Standar" count badge; `.usm-pill` renders icon plus short text.
+  - `styles.css`: `.usm-tags` changed to a 2-column grid (3 columns at >=900px) with tighter padding, 10.5px labels, and compact 14px icon chips; removed `.usm-dot`.
+- **Verification**:
+  - `node --check app.js` OK.
+  - Chrome CDP (cache disabled), Nagoya A.02: 360px strip 157px tall, 390px 146px, 414px 146px (3 rows), 1440px 91px (2 rows); 6/6 icons render, no horizontal overflow, no console errors. Screenshots: `scratch/material-strip-360.png`, `-390.png`, `-414.png`, `-1440.png`.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-05] Progress #194: Move Cluster Comparison Section Into Description Block (`index.html`)
+- **Context & Objective**: User asked for `#detailClusterComparisonSec` (`.unit-detail-section-card`) to sit inside the `.detail-desc-block` frame.
+- **Key Changes Implemented**:
+  - `index.html`: moved the `#detailClusterComparisonSec` card from the standalone section list into `.detail-desc-block`, directly after `#detailStoryDesc`; removed the now-empty placeholder comment.
+  - Rendering is unchanged: `renderUnitDetailFullExtensions()` still populates the card by id.
+- **Verification**:
+  - Chrome CDP (cache disabled), Nagoya A.02: `parentClass: "detail-desc-block"` at 360px, 390px, and 1440px; card is populated, left edge matches the description paragraph, 6px gap, no horizontal overflow, no console errors. Screenshots: `scratch/desc-comp-360.png`, `-390.png`, `-1440.png`.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-05] Progress #195: Horizontal Share/Referral Card Layout (`styles.css`)
+- **Context & Objective**: User asked the `.unit-share-referral-card--symbols` layout to run sideways instead of stacking downward, to save vertical space on Unit Detail.
+- **Key Changes Implemented**:
+  - `styles.css`: added `.unit-share-referral-card--symbols` with `flex-direction: row`, `flex-wrap: wrap`, `align-items: center`, `justify-content: center`, `gap: 10px`, and `padding: 10px`.
+- **Verification**:
+  - Chrome CDP (cache disabled), Nagoya A.02 at 360, 390, 414, 1440px: all 5 buttons in one row, card height 66px, buttons 44x44, minimum gap 10px, no horizontal overflow, no console errors. Screenshots: `scratch/share-row-360.png`, `-390.png`, `-414.png`, `-1440.png`.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-05] Progress #196: Fit Share/Referral Card Width to Button Row (`styles.css`)
+- **Context & Objective**: On desktop the share/referral card still spanned the full content width, leaving large empty space around the button row.
+- **Key Changes Implemented**:
+  - `styles.css`: at `min-width: 600px`, `.unit-share-referral-card--symbols` now uses `width: fit-content`, `max-width: 100%`, and `margin-inline: auto`; mobile keeps the full-width card.
+- **Verification**:
+  - Chrome CDP (cache disabled), Nagoya A.02: 360/390/414px card remains full content width; 768px and 1440px card shrinks to 282px (5 buttons + gaps + padding); one row, 44x44 buttons, 10px gaps, no horizontal overflow, no console errors. Screenshots: `scratch/share-row-360.png`, `-768.png`, `-1440.png`.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-05] Progress #197: Rumah123-Style KPR Simulation Results (`index.html`, `app.js`, `styles.css`)
+- **Context & Objective**: User asked the KPR simulation to calculate like Rumah123's Simulasi KPR while keeping the existing visual style. The calculator already used the annuity formula, but only showed monthly installment, plafon, and tenor.
+- **Key Changes Implemented**:
+  - `app.js` (`updateKprFromSlider`): added total payment, total interest, interest-to-principal ratio, BPHTB (5% above Rp 60 juta), notaris Rp 15 juta, and first-payment estimate (DP + first installment + fees).
+  - `index.html`: result meta now also shows `Total Bunga` (nominal and percentage) and `Estimasi Pembayaran Pertama`; metrics are plain text with the same styling.
+  - `styles.css`: `.kpr-res-meta` now allows wrapping with a `6px 12px` gap so the extra metrics fit without restyling.
+  - `app.js` (`DOMContentLoaded`): calls `updateKprFromSlider()` so the extra metrics are populated on load.
+- **Verification**:
+  - `node --check app.js` OK.
+  - Chrome CDP (cache disabled), 360/390/414/1440px: default 650M / DP 20% / 15 thn / 7,5% shows `Rp 4.820.464 / bln`, total interest `Rp 347.683.569 (66,9%)`, first payment `Rp 179.320.464`; no card overflow, no page overflow, no console errors. Screenshots: `scratch/kpr-r123-360.png`, `-390.png`, `-414.png`, `-1440.png`.
+  - Scenario 900M / DP 30% / 20 thn / 8,5% matched an independent annuity calculation exactly: `Rp 5.467.286 / bln`, interest `Rp 682.148.729 (108,3%)`, first payment `Rp 332.467.286`.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-05] Progress #198: Add Per-Floor Unit Floorplan Gallery on Unit Detail (`index.html`, `app.js`, `styles.css`, assets)
+- **Context & Objective**: User asked to include official floorplan images on the unit detail page for type 95, 75, and 110, each with separate floor 1 and floor 2 drawings.
+- **Key Changes Implemented**:
+  - Copied the six supplied JPEGs into `assets/drive/` as `denah-75-lantai1.jpeg`, `denah-75-lantai2.jpeg`, `denah-95-lantai1.jpeg`, `denah-95-lantai2.jpeg`, `denah-110-lantai1.jpeg`, and `denah-110-lantai2.jpeg`.
+  - `index.html`: added `#detailFloorplanGallerySec` as a section card above the room customizer card.
+  - `app.js`: added `DETAIL_FLOORPLAN_IMAGES` mapping for LB 75, 95, and 110; added `renderUnitDetailFloorplanGallery(lb)` and call it from `renderUnitDetailFloorplanAndCustomizer(unit)`.
+  - `styles.css`: added `.ufg-grid`, `.ufg-card`, `.ufg-media`, and `.ufg-caption`. Two cards sit side by side from 601px up and stack below 600px. Images use `object-fit: contain` so dimensions stay readable.
+  - Floorplan gallery is hidden for LB types without supplied assets (60, 70, 80), so no wrong drawing appears.
+- **Verification**:
+  - `node --check app.js` OK.
+  - Chrome CDP (cache disabled): Nagoya A.02 (LB 95), B.02 (LB 75), B.06 (LB 110) at 360, 390, 414, and 1440px. All 6 images load with natural dimensions 1600px, 2 cards render, no card or page horizontal overflow, no console errors.
+  - Nagoya A.05 (LB 70) hides the gallery section (`height: 0`) and still shows the customizer launcher.
+  - Supported unit: gallery sits before customizer with a 16px gap, launcher button remains 44px tall.
+  - Whole card is one native link to the source JPEG in a new tab; all six URLs return 200. A real mouse click opened `denah-110-lantai1.jpeg` in a new page target, then the test tab was closed.
+  - Images declare intrinsic width and height; cards have a visible `:focus-visible` outline.
+  - Hint text `#7a5a1f` on white measures 6.34:1 contrast, above WCAG AA.
+  - Screenshots: `scratch/floorplan-95-360.png`, `-390.png`, `-414.png`, `-1440.png`, `scratch/floorplan-75-390.png`, `-1440.png`, `scratch/floorplan-110-390.png`, `-1440.png`.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-05] Progress #199: Convert Payment Scheme Select to Pill Tabs (`index.html`, `app.js`, `styles.css`)
+- **Context & Objective**: User asked `#detailCalcSchemeSelect` on Unit Detail to become pill tabs instead of a native select.
+- **Key Changes Implemented**:
+  - `index.html`: replaced the select with `#detailCalcSchemeSelect` as a native radio group (`role="radiogroup"`, `aria-labelledby="detailCalcSchemeLabel"`). Four labels carry the existing values: `cash-keras`, `cash-12`, `cash-24`, `kpr`.
+  - `app.js` (`recalculateDetailCalc`): reads the checked radio instead of `select.value`; all downstream scheme branches remain unchanged.
+  - `app.js` (`selectDetailCompareScheme`): checks the matching radio before recalculating, so comparison cards still sync with the tabs.
+  - `styles.css`: added `.calc-scheme-tabs` and `.calc-scheme-pill`. Pills wrap 2x2 below 600px and sit in one row on wide screens; active pill is forest green with white text.
+  - Pills keep native radio semantics, 44px minimum height, hover state, and a 2px focus-visible outline. Color transitions are disabled under `prefers-reduced-motion: reduce`.
+- **Verification**:
+  - `node --check app.js` OK.
+  - Chrome CDP (cache disabled), Nagoya A.02 at 360/390/414/1440px: 4 pills, 2 rows on mobile, 1 row on desktop, 44px tall, no group or page horizontal overflow, no console errors.
+  - Clicked all four schemes: checked value, KPR slider visibility, `detailBreakdownTotal`, and active comparison card all updated correctly. `selectDetailCompareScheme('cash-12')` also checked the matching pill.
+  - Keyboard ArrowRight moved selection from `cash-keras` to `cash-12`, updated the comparison card, and showed a 2px solid focus outline.
+  - Screenshots: `scratch/scheme-tabs-360.png`, `-390.png`, `-414.png`, `-1440.png`.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+### [2026-12-05] Progress #200: Fit Desktop Payment Scheme Pills to Their Labels (`styles.css`)
+- **Context & Objective**: User reported that desktop pill tabs stretched across the full calculator frame. Pills should use each label's natural width and stay aligned.
+- **Key Changes Implemented**:
+  - `styles.css`: at `min-width: 601px`, `.calc-scheme-pill` now uses `flex: 0 0 auto` instead of growing to fill the row.
+  - Desktop pill labels use `white-space: nowrap` and 14px horizontal padding. Mobile keeps the 2x2 full-width pill layout.
+- **Verification**:
+  - Chrome CDP (cache disabled), Nagoya A.02: at 601, 768, and 1440px the four pills sit in one left-aligned row with widths 86, 135, 137, and 106px. Total content is 482px versus a 1370px frame at 1440px, so no stretching.
+  - At 360 and 390px the pills remain 2x2, 44px tall, with no overflow. All four scheme clicks and comparison-card sync still work; no console errors.
+  - Screenshots: `scratch/scheme-tabs-1440.png`, `scheme-tabs-768.png`, `scheme-tabs-601.png`, `scheme-tabs-390.png`.
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+---
+
+### [2026-12-05] Progress #201: Daily IT Report for 5 December 2026 (`reports/laporan-2026-12-05`)
+- **Context & Objective**: Create the daily IT report for Sabtu, 5 Desember 2026 using the same A4 format as the 2 December 2026 PDF, and include DevTools snapshots as evidence.
+- **Key Changes Implemented**:
+  - Created `reports/laporan-2026-12-05/laporan.html` with a 9-page A4 layout: cover, identity, TOC, focus/realization, recap, six DEV packages (DEV-89 to DEV-94), five issue/recovery rows, executive summary, next-day agenda, closing, Appendix A, and two snapshot appendix pages.
+  - Added `reports/laporan-2026-12-05/assets/` with `logo-arm.jpg` and evidence snapshots for POI icons, floorplan type 95, payment pills, KPR result, material strip, share row, customizer launcher, and the single sticky bar.
+  - Generated `reports/laporan-2026-12-05/Laporan_Harian_Divisi_IT_05_Desember_2026_Taufika.pdf` through Chrome DevTools `Page.printToPDF`.
+- **Verification**:
+  - Chrome DevTools at 794x1123: all 9 report pages render, `pcScroll === pcClient` on every page, `overflowPages: []`, and all 10 images load with non-zero natural dimensions.
+  - PDF output: `3,500,761` bytes, `9` pages parsed from the PDF object stream.
+  - Screenshot pages saved as `scratch/report-2026-12-05-page-1.png` through `page-9.png`; reviewed pages 1-9 visually.
+  - New tight snapshots: `scratch/poi-grid-tight-390.png`, `scratch/launcher-card-tight-390.png`, and `scratch/sticky-single-bar-390.png`.
+- **Status**: Report HTML, assets, and PDF created and verified locally. Not committed; no push.
+
+### [2026-12-05] Progress #202: Consolidated Weekly IT Report 30 Nov-5 Dec 2026 with Andara Architect Roadmap (`reports/laporan-mingguan-2026-11-30-2026-12-05`)
+- **Context & Objective**: User asked for one weekly IT report consolidating the Taufika, Abbi, and IT-kantor weekly PDFs, using the Taufika report format. The report must be business-oriented rather than a technical changelog, and must add an Andara Architect roadmap grounded in the GCG strategic roadmap document.
+- **Key Changes Implemented**:
+  - Created `reports/laporan-mingguan-2026-11-30-2026-12-05/laporan.html`: 25 A4 pages covering cover/identity, TOC, executive summary, 11 chapters, roadmap, GCG matrix, risk register, follow-up agenda, closing, and two snapshot appendices.
+  - Business narrative prioritizes outcomes: 30/30 price consistency across five modules, zero horizontal overflow at 360-1440px, Sales OS SM-SE isolation, ERP live with audit trail, more than Rp7 million/month infrastructure savings, BEP down from 9 to 2-3 units/month, and 44% lower AI video credits.
+  - Consolidated verified totals: 107 work items (54 web DEV-39..DEV-88, 53 platform P-154..P-208), 443 automated tests passed, 24 web issues, 12 residual risks, 13 follow-up agendas, and 7 roadmap phases.
+  - Added the Andara Architect section: five pillars (design, engineering, legal, construction, property), six ecosystem brands, TARIF principles, F0 2026 data lockdown through F6 2031 national/IPO, and GCG gates/evidence for each phase.
+  - Stated the division's own status as KUNING (80-94% of targets) because UAT sign-off and four release status confirmations are still missing.
+  - Added `reports/laporan-mingguan-2026-11-30-2026-12-05/assets/`: `logo-arm.jpg` plus 8 evidence snapshots (POI icons, floorplan 95 desktop, mobile payment pills, room customizer, KPR simulation, material strip, share row, sticky bar).
+  - Generated `reports/laporan-mingguan-2026-11-30-2026-12-05/Laporan_Mingguan_Divisi_IT_30Nov-5Des2026_Konsolidasi.pdf` via Chrome DevTools `Page.printToPDF`.
+- **Verification**:
+  - Chrome DevTools at 794x1123: all 25 pages render, `pcScroll === pcClient` on every page, `overflowPages: []`, and all 9 images load with non-zero natural dimensions.
+  - PDF output: `3,887,573` bytes, `25` pages parsed from the PDF object stream.
+  - TOC page numbers and footers `Halaman 1 / 25` through `Halaman 25 / 25` verified sequentially.
+  - Page screenshots saved as `scratch/weekly-2026-12-05-page-1.png` through `page-25.png`; key pages (cover, TOC, summary, web, platform, infrastructure, roadmap, GCG, risks, closing, appendices) reviewed visually.
+- **Status**: Report HTML, assets, and PDF created and verified locally. Not committed; no push.
+
+---
+
+### [2026-12-06] Progress #203: Executive Feature & Service Readiness Report for Website The Park Townhouse (`reports/laporan-eksekutif-2026-12-06`)
+
+- **Context & Objective**: User asked for an executive report on completed and in-progress website features, following the 5-page format of `LAPORAN_EKSEKUTIF_FITUR_DAN_LAYANAN_CHECKLIST_V2_06_DES_2026.pdf` (navy/gold identity table, status badges, production paths, signature sheet).
+- **Key Changes Implemented**:
+  - Created `reports/laporan-eksekutif-2026-12-06/laporan.html` (5 A4 pages): cover with 12 modules / 67 features, executive summary, module readiness table, 18 operational services, 3 production paths, 6 business rules, 3 activation steps, and sign-off.
+  - Derived feature counts from `progress.md` #01-#202: 57 ready, 6 in integration, 4 at advanced stage. Modules cover public experience, catalog and simulation, detail unit, Denahku, auth, booking, partner, and data integration.
+  - Copied `logo-arm.jpg` into report assets. Status evidence uses Chrome CDP 360-1440 checks, `node --check`, and CSS brace checks. Production limits are stated explicitly: backend, payment gateway, WhatsApp API, CMS, analytics, SEO, and accessibility gaps.
+  - Generated `Laporan_Eksekutif_Fitur_dan_Layanan_Website_TPT_06_Des_2026.pdf` via Chrome headless print.
+- **Verification**:
+  - PDF: 5 pages, A4 209.9 x 297.0 mm, 249,066 bytes; pages 1-5 rendered and reviewed visually.
+  - Page 1 group headings fit after copy and CSS tightening; no clipped table rows on any page.
+  - No em dash characters in the HTML (grep clean). No fabricated prices or testimonials; testimonial publication consent is listed as a production gate.
+- **Status**: Report HTML, assets, and PDF created and verified locally. Not committed; no push.
+
+---
+
+### [2026-12-06] Progress #204: Readiness Pass for All Pages and Regenerated Executive Report
+
+- **Context & Objective**: User asked that every feature on every page be ready to use, except the Denah images for LB 60/70/80 which are intentionally unavailable because those sizes are not a priority package. The website and the executive report must reflect that state honestly.
+- **Key Changes Implemented**:
+  - `index.html`: viewport now allows zoom (`width=device-width, initial-scale=1.0`), added meta description and Open Graph tags, removed the dead `.auth-login-extras` social login block, and added the existing `assets/drive/logo-tpt.png` as favicon to stop the `/favicon.ico` 404.
+  - `app.js`: removed `handleSocialLogin` and its DOM hookup; the floorplan gallery now renders a visible `role="note"` notice for LB 60/70/80 explaining the images are not provided because those sizes are outside the priority package, with direction to the room customizer.
+  - `styles.css`: added `.ufg-unavailable` notice styling (dashed gold border, cream background, readable brown text).
+  - `reports/laporan-eksekutif-2026-12-06/laporan.html`: all 12 modules show `SIAP PAKAI` with 67/67 fitur siap; L03 service status aligned to `SIAP`; narrative states Denah LB 60/70/80 as the only intentional exception and production integrations as optional services.
+  - Regenerated `Laporan_Eksekutif_Fitur_dan_Layanan_Website_TPT_06_Des_2026.pdf`.
+- **Verification**:
+  - `node --check app.js` passed; CSS brace depth `0` with minimum `0`.
+  - PDF: 5 pages, A4 209.9 x 297.0 mm, 249,122 bytes; pages 1-5 reviewed visually with all statuses consistent.
+  - Chrome CDP end-to-end: `openUnitDetail('tokyo','B.6')` (LB 70) shows 1 `.ufg-unavailable` notice and 0 denah cards; `openUnitDetail('nagoya','A.02')` (LB 95) shows 0 notices and 2 denah cards. No JS exceptions.
+  - Overflow checks at 360, 375, 390, 414, and 1440 px: `scrollWidth === clientWidth` at every width.
+  - Mobile bottom bar visible in landing mode at 390 px: 4 items, each 86 x 52 px, bar 66 px tall, content bottom padding 93 px.
+  - Network log after reload: no failed requests and no 404.
+- **Status**: Website and report updated and verified locally. Not committed; no push.
+
+---
+
+### [2026-12-06] Progress #205: IT Product Checklist Report Replacing the Feature Executive Report (`reports/laporan-it-2026-12-06`)
+
+- **Context & Objective**: User asked for a project checklist report in IT product style, not the business-oriented feature executive report. The executive report must be replaced by an IT-style document with technical checklist, evidence, findings, verification, limitations, and sign-off.
+- **Key Changes Implemented**:
+  - Created `reports/laporan-it-2026-12-06/laporan.html` (8 A4 pages) using the format of `reports/laporan-2026-12-05/laporan.html`: cover and identity, TOC, focus and realization, product recap, 12-module checklist, per-area checklist, five findings with recovery actions, technical verification, product limits and optional integrations, follow-up agenda, file and commit appendix, and sign-off.
+  - Copied `assets/logo-arm.jpg` into the new report folder.
+  - Status model: 67/67 features `SIAP` on the demo scope. Denah LB 60/70/80 is marked `SESUAI KEPUTUSAN` (intentionally not provided, non-priority package), not as a technical failure.
+  - Transparent evidence split: modules 1, 2, 7, and 9 verified directly on 6 December 2026 via Chrome CDP; modules 3-6, 8, and 10-12 cite `progress.md` #174-#202.
+  - Generated `Laporan_IT_Checklist_Proyek_Website_TPT_06_Des_2026.pdf` with Chrome headless.
+- **Verification**:
+  - All 8 `.pc` containers report `pcScroll == pcClient` (overflow 0) at 900 px viewport; logo loads with natural width 259.
+  - PDF: 8 pages, A4 209.9 x 297.0 mm, 310,533 bytes; pages 1-8 reviewed visually.
+  - No em dash characters in the report HTML.
+  - Findings M-01 to M-05 match the verified fixes from #204: social login removed, viewport zoom enabled, denah notice present, favicon 404 cleared, and status model aligned.
+- **Status**: IT checklist report HTML and PDF created and verified locally. The older `reports/laporan-eksekutif-2026-12-06` folder remains on disk as an archive. Not committed; no push.
+

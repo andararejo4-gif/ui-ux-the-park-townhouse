@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Laporan Eksekutif Kesiapan Fitur dan Layanan Website The Park Townhouse - 6 Desember 2026</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2f3a45;
+    font-size: 8.8pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #fff;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .pc { position: absolute; top: 16mm; left: 14mm; right: 14mm; bottom: 15mm; }
+  .cover-pc { position: absolute; top: 11mm; left: 15mm; right: 15mm; bottom: 15mm; }
+
+  .rh {
+    position: absolute; top: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 6.8pt; font-weight: 700; letter-spacing: .55px;
+    color: #b08a3e; text-transform: uppercase;
+    border-bottom: 0.8px solid #d8cba9;
+    padding-bottom: 1.6mm;
+  }
+  .rh .rh-r { color: #16365c; }
+  .pf {
+    position: absolute; bottom: 8mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between;
+    font-size: 7.4pt; color: #6b746e;
+    border-top: 0.8px solid #d9d2c3;
+    padding-top: 1.6mm;
+  }
+
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .cover-logo { width: 32mm; display: block; }
+  .cover-kicker {
+    margin-top: 2mm;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.2pt; font-weight: 800; letter-spacing: 1.2px;
+    color: #8a6a1f; text-transform: uppercase; text-align: right;
+  }
+  .cover-title {
+    margin-top: 6mm;
+    text-align: center;
+    font-size: 19.5pt; line-height: 1.16; font-weight: 700;
+    color: #16365c; letter-spacing: .2px;
+  }
+  .cover-sub {
+    margin: 2.2mm auto 4mm;
+    max-width: 160mm;
+    text-align: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.2pt; font-weight: 600; color: #56616c;
+  }
+
+  table { border-collapse: collapse; width: 100%; }
+  table.ident { margin-bottom: 3.6mm; }
+  table.ident td {
+    border: 0.8px solid #cfc6b3;
+    padding: 1.7mm 2.2mm;
+    font-size: 7.7pt;
+    vertical-align: middle;
+    line-height: 1.35;
+  }
+  table.ident td.k {
+    background: #f6f1e6;
+    color: #16365c;
+    font-weight: 700;
+    width: 16%;
+  }
+  table.ident td.v { width: 34%; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.2mm; margin-bottom: 4.6mm; }
+  .stat {
+    border: 1.4px solid #b08a3e;
+    background: #fffdf8;
+    padding: 2.6mm 2.6mm 2.2mm;
+    min-height: 22mm;
+  }
+  .stat .st-kicker {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 6.4pt; font-weight: 800; letter-spacing: .7px;
+    color: #8a6a1f; text-transform: uppercase;
+  }
+  .stat .st-main {
+    margin-top: 1.1mm;
+    font-size: 9.6pt; font-weight: 700; color: #16365c; line-height: 1.25;
+  }
+  .stat .st-note { margin-top: 1mm; font-size: 6.8pt; color: #5c6860; line-height: 1.32; }
+
+  .sec-kicker {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7pt; font-weight: 800; letter-spacing: 1px;
+    color: #8a6a1f; text-transform: uppercase;
+    border-left: 3.2px solid #c9a45c;
+    padding-left: 3mm;
+    margin-bottom: 1mm;
+  }
+  h2.sec {
+    margin: 0 0 2.4mm;
+    padding-left: 3mm;
+    border-left: 3.2px solid #c9a45c;
+    color: #16365c;
+    font-size: 13.2pt;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  h2.sec.small { font-size: 12.2pt; }
+
+  p { margin: 0 0 2.4mm; }
+  .just { text-align: justify; }
+  .muted { color: #5c6860; }
+  .small { font-size: 7.5pt; }
+
+  .group-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm; }
+  .group {
+    border: 0.9px solid #d8cba9;
+    background: #fbf7ee;
+    padding: 2.4mm 2.8mm 1.6mm;
+  }
+  .group h3 {
+    margin: 0 0 1.4mm;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7pt; font-weight: 800; letter-spacing: .45px;
+    color: #16365c; text-transform: uppercase;
+  }
+  .group ul { margin: 0; padding-left: 3.6mm; }
+  .group li { margin-bottom: 1.1mm; font-size: 7.5pt; line-height: 1.34; }
+  .group li strong { color: #16365c; }
+
+  .conclusion {
+    margin-top: 3.4mm;
+    border: 1.2px solid #c9a45c;
+    background: #fdf6e7;
+    padding: 2.8mm 3.4mm;
+    font-size: 8pt;
+    line-height: 1.44;
+  }
+  .conclusion b { color: #7a5c1d; }
+  .conclusion p { margin: 0; }
+
+  table.data { width: 100%; }
+  table.data th, table.data td {
+    border: 0.8px solid #b9c4b2;
+    padding: 1.5mm 2mm;
+    text-align: left;
+    vertical-align: top;
+    font-size: 7.45pt;
+    line-height: 1.33;
+  }
+  table.data thead th {
+    background: #3c6b46;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding-top: 1.8mm;
+    padding-bottom: 1.8mm;
+  }
+  table.data thead.navy th { background: #1f3864; }
+  table.data tbody tr:nth-child(even) td { background: #f7f9f3; }
+  table.data td.c { text-align: center; }
+  table.data td.mod { font-weight: 700; color: #16365c; }
+
+  .pill {
+    display: inline-block;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 6.4pt;
+    font-weight: 800;
+    letter-spacing: .35px;
+    padding: .55mm 1.6mm;
+    border-radius: 1.2px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .pill-siap { color: #2f6b3e; border-color: #9cc0a1; background: #f2f8ef; }
+  .pill-proses { color: #8a6a1f; border-color: #d8c290; background: #fbf5e6; }
+  .pill-lanjut { color: #1f3864; border-color: #9fb0cc; background: #f4f6fb; }
+  .pill-order { color: #7a5c1d; border-color: #d8c290; background: #fbf3e0; }
+  .pill-aktif { color: #2f6b3e; border-color: #9cc0a1; background: #eef8f1; }
+  .pill-tahap { color: #9c3b2e; border-color: #d9a79c; background: #fdf3f1; }
+
+  .note {
+    border: 0.9px solid #e2cfa0;
+    background: #fbf3e0;
+    padding: 2.2mm 3mm;
+    font-size: 7.4pt;
+    line-height: 1.4;
+    margin-top: 2.6mm;
+  }
+  .note b { color: #7a5c1d; }
+
+  .six-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8mm; }
+  .six {
+    border: 0.9px solid #d8cba9;
+    background: #fcf9f2;
+    padding: 2.2mm 2.6mm;
+  }
+  .six h3 {
+    margin: 0 0 1mm;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.3pt; font-weight: 800; color: #16365c;
+  }
+  .six p { margin: 0; font-size: 7.2pt; line-height: 1.36; color: #3b4752; }
+
+  .sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm; }
+  .sign-box {
+    border: 0.9px solid #b9c4b2;
+    min-height: 40mm;
+    padding: 3mm;
+    text-align: center;
+    background: #fdfcf9;
+  }
+  .sign-title {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7pt; font-weight: 800; letter-spacing: .7px;
+    color: #56616c; text-transform: uppercase;
+  }
+  .sign-space { height: 16mm; }
+  .sign-line { border-top: 0.9px solid #6b746e; margin: 0 6mm 1.4mm; }
+  .sign-name { font-size: 8.4pt; font-weight: 700; color: #16365c; }
+  .sign-dept { font-size: 7pt; color: #6b746e; margin-top: .4mm; }
+
+  .closing { margin-top: 4.5mm; font-size: 8pt; line-height: 1.46; text-align: justify; }
+
+  ul.plain { margin: 0 0 2.4mm; padding-left: 4mm; }
+  ul.plain li { margin-bottom: 1mm; }
+
+  .tiny { font-size: 6.9pt; color: #6b746e; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="cover-pc">
+    <div class="cover-top">
+      <img src="assets/logo-arm.jpg" alt="Logo PT Andara Rejo Makmur" class="cover-logo" />
+      <div class="cover-kicker">Rahasia Internal Direksi • Laporan Kesiapan Bisnis &amp; Checklist</div>
+    </div>
+
+    <div class="cover-title">LAPORAN EKSEKUTIF BISNIS:<br />KESIAPAN FITUR &amp; LAYANAN<br />WEBSITE THE PARK TOWNHOUSE</div>
+    <div class="cover-sub">Pemetaan 12 Modul (67 Fitur), 18 Layanan Operasional, dan 3 Jalur Integrasi Produksi untuk Direksi</div>
+
+    <table class="ident">
+      <tr>
+        <td class="k">Entitas Perusahaan</td>
+        <td class="v">PT Andara Rejo Makmur</td>
+        <td class="k">Hari / Tanggal</td>
+        <td class="v">Minggu, 6 Desember 2026</td>
+      </tr>
+      <tr>
+        <td class="k">Rujukan Dokumen</td>
+        <td class="v">progress.md entri #01 sampai #204, Checklist Fitur Website 06 Des 2026</td>
+        <td class="k">Nomor Dokumen</td>
+        <td class="v">ARM-EKS-WEB-06-DES-2026</td>
+      </tr>
+      <tr>
+        <td class="k">Alamat Layanan</td>
+        <td class="v">Website The Park Townhouse (lingkungan pengembangan lokal)</td>
+        <td class="k">Status Pengesahan</td>
+        <td class="v">[X] Draf Direksi &nbsp; [ ] Diperiksa &nbsp; [ ] Disahkan</td>
+      </tr>
+    </table>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="st-kicker">Struktur Checklist</div>
+        <div class="st-main">12 Modul • 67 Fitur</div>
+        <div class="st-note">Mencakup pengalaman publik, katalog unit, detail unit, kustomisasi denah, akun, booking, dan kemitraan.</div>
+      </div>
+      <div class="stat">
+        <div class="st-kicker">Layanan Operasional</div>
+        <div class="st-main">18 Layanan Usaha</div>
+        <div class="st-note">8 layanan bawaan pengembangan dan 10 layanan integrasi atau opsional sesuai kebutuhan produksi.</div>
+      </div>
+      <div class="stat">
+        <div class="st-kicker">Jalur Integrasi (3 Jalur)</div>
+        <div class="st-main">Demo • Staging • Produksi</div>
+        <div class="st-note">Jalur A aktif dengan 67/67 fitur siap. Jalur B dan C tersedia sebagai opsi produksi.</div>
+      </div>
+      <div class="stat">
+        <div class="st-kicker">Kesiapan Saat Ini</div>
+        <div class="st-main">67/67 Fitur Aktif</div>
+        <div class="st-note">Seluruh fitur siap dipakai. Denah gambar LB 60/70/80 tidak disediakan karena paket non-prioritas.</div>
+      </div>
+    </div>
+
+    <div class="sec-kicker">Bagian 01 - Ikhtisar Eksekutif untuk Direksi</div>
+    <h2 class="sec">Gambaran Umum Kesiapan Fitur dan Layanan Website</h2>
+
+    <p class="just">Laporan ini merangkum seluruh daftar pekerjaan Website The Park Townhouse dalam bahasa bisnis. Setiap fitur dipetakan ke modul, bukti verifikasi, dan status kesiapan. Tujuannya agar Direksi dapat melihat seluruh fitur yang siap dipakai, pengecualian denah LB 60/70/80 yang memang tidak disediakan, serta layanan integrasi opsional yang menentukan kesiapan transaksi publik.</p>
+
+    <div class="group-grid">
+      <div class="group">
+        <h3>Kelompok 1 - Pengalaman Publik (Modul 1-4)</h3>
+        <ul>
+          <li><strong>Siap Pakai Penuh:</strong> Beranda, tur 7 ruang, 3 klaster, Surat Cinta 11 tema, 99 keunggulan, peta 17 fasilitas, FAQ, dan kanal resmi.</li>
+          <li><strong>Bukti:</strong> responsif 360 sampai 1440 px, tanpa overflow horizontal, hasil pemeriksaan Chrome DevTools tersimpan di progress.md.</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Kelompok 2 - Katalog dan Simulasi (Modul 5-8)</h3>
+        <ul>
+          <li><strong>Siap Pakai Penuh:</strong> Site Plan 3 klaster, detail unit, 4 skema pembayaran, simulasi KPR, 12 titik POI, denah 75/95/110, dan kustomisasi Denahku.</li>
+          <li><strong>Catatan Cakupan:</strong> denah gambar LB 60/70/80 memang tidak disediakan karena paket non-prioritas. Kustomisasi ruangan tetap tersedia untuk semua LB.</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Kelompok 3 - Akun &amp; Booking (Modul 9-11)</h3>
+        <ul>
+          <li><strong>Siap Pakai Penuh:</strong> registrasi, login, kredensial terenkripsi lokal, multi-akun, reset kata sandi lokal, order booking, halaman pembayaran, konfirmasi WhatsApp, dan pendaftaran mitra 3 peran.</li>
+          <li><strong>Integrasi Opsional:</strong> payment gateway dan WhatsApp Business API tersedia sebagai layanan tambahan, bukan fitur yang menahan status halaman.</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Kelompok 4 - Data &amp; Integrasi (Modul 12)</h3>
+        <ul>
+          <li><strong>Siap Pakai Penuh:</strong> pricelist November, harga paket ekonomis 30 unit, penyimpanan konfigurasi lokal, dan validasi konsistensi harga 30 dari 30 unit.</li>
+          <li><strong>Integrasi Opsional:</strong> backend API, database terpusat, CMS, dan analitik menjadi layanan produksi terpisah, bukan kekurangan fitur halaman.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="conclusion">
+      <p><b>Kesimpulan Kesiapan Bisnis bagi Direksi:</b> Seluruh 12 modul dan 67 fitur sudah siap dipakai untuk demo internal dan penawaran kepada calon pembeli. Satu-satunya pengecualian adalah denah gambar LB 60/70/80 yang memang tidak disediakan karena bukan paket prioritas. Integrasi produksi seperti backend, payment gateway, dan WhatsApp API dicatat sebagai layanan opsional, bukan fitur yang menahan status halaman. Untuk transaksi publik, Direksi tetap menetapkan kapan layanan integrasi tersebut diaktifkan.</p>
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur • Laporan Eksekutif Kesiapan Fitur &amp; Layanan Website</span><span>Halaman 1 dari 5</span></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="rh"><span>Rahasia Internal Direksi • PT Andara Rejo Makmur</span><span class="rh-r">Peta Kesiapan 12 Modul (67 Fitur Checklist) • 6 Desember 2026</span></div>
+  <div class="pc">
+    <div class="sec-kicker">Bagian 02 - Pemetaan 12 Modul Bisnis (67 Fitur Checklist)</div>
+    <h2 class="sec">Status Kesiapan Seluruh Modul Website The Park Townhouse</h2>
+
+    <p class="just">Tabel di bawah merangkum 12 modul bisnis dan 67 fitur yang sudah diperiksa. Seluruh fitur berstatus siap pakai pada lingkungan demo dan penawaran. Denah gambar LB 60/70/80 menjadi satu-satunya pengecualian karena memang tidak disediakan untuk paket non-prioritas. Layanan integrasi produksi dicatat terpisah sebagai opsi, bukan status fitur. Bukti teknis tersimpan pada progress.md dan pemeriksaan Chrome DevTools pada lebar 360 sampai 1440 px.</p>
+
+    <table class="data">
+      <thead>
+        <tr>
+          <th style="width: 25%;">Modul Bisnis (Jumlah Fitur)</th>
+          <th style="width: 47%;">Layanan Nyata yang Dirasakan Pengguna</th>
+          <th style="width: 11%; text-align: center;">Fitur Siap/Total</th>
+          <th style="width: 17%;">Status Kini</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mod">1. Fondasi dan Responsivitas (4 Fitur)</td>
+          <td>Struktur halaman, aset lokal, versi cache stylesheet, dan tata letak responsif 360 sampai 1440 px tanpa overflow horizontal.</td>
+          <td class="c">4/4</td>
+          <td><span class="pill pill-siap">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td class="mod">2. Navigasi dan Panel (4 Fitur)</td>
+          <td>Bottom bar mobile, enam panel utama, deep link unit, dan relokasi unit showcase antarpages.</td>
+          <td class="c">4/4</td>
+          <td><span class="pill pill-siap">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td class="mod">3. Beranda Publik (7 Fitur)</td>
+          <td>Hero video, tur 7 ruang, tiga klaster, peta 17 fasilitas, kalkulator KPR, FAQ, dan kanal resmi WhatsApp serta media sosial.</td>
+          <td class="c">7/7</td>
+          <td><span class="pill pill-siap">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td class="mod">4. Surat Cinta 11 Tema (5 Fitur)</td>
+          <td>11 tema keunggulan, penghitung 99 keunggulan, price matrix, kalkulator pembayaran, dan modal prolog.</td>
+          <td class="c">5/5</td>
+          <td><span class="pill pill-siap">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td class="mod">5. Site Plan Interaktif (5 Fitur)</td>
+          <td>Peta tiga klaster, pin kavling presisi, status unit, preview unit, dan deep link kavling dari data resmi.</td>
+          <td class="c">5/5</td>
+          <td><span class="pill pill-siap">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td class="mod">6. Fasilitas dan Clubhouse (5 Fitur)</td>
+          <td>Clubhouse 177,25 m², Andara Imperial Super App, subhalaman fasilitas, filter radius dan kategori, serta 12 titik POI.</td>
+          <td class="c">5/5</td>
+          <td><span class="pill pill-siap">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td class="mod">7. Detail Unit (10 Fitur)</td>
+          <td>Galeri, spesifikasi, denah 75/95/110, empat skema pembayaran, simulasi KPR, estimasi biaya, rekomendasi unit, simpan unit, dan share referral. Denah LB 60/70/80 sengaja tidak disediakan karena paket non-prioritas.</td>
+          <td class="c">10/10</td>
+          <td><span class="pill pill-siap">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td class="mod">8. Denahku Customizer (7 Fitur)</td>
+          <td>Editor ruangan, drag dan resize, deteksi tabrakan, tata letak otomatis, validasi kanvas penuh, undo dan redo, serta simpan konfigurasi lokal.</td>
+          <td class="c">7/7</td>
+          <td><span class="pill pill-siap">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td class="mod">9. Akun dan Autentikasi (7 Fitur)</td>
+          <td>Registrasi, login, enkripsi AES-256-GCM di perangkat, multi-akun maksimal 5, isi otomatis kredensial, sesi per tab, dan reset kata sandi lokal.</td>
+          <td class="c">7/7</td>
+          <td><span class="pill pill-siap">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td class="mod">10. Booking dan Pembayaran (4 Fitur)</td>
+          <td>Order booking, halaman pembayaran, ringkasan booking, dan konfirmasi melalui WhatsApp. Payment gateway tersedia sebagai layanan opsional.</td>
+          <td class="c">4/4</td>
+          <td><span class="pill pill-siap">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td class="mod">11. Mitra dan Referral (5 Fitur)</td>
+          <td>Hub mitra, tiga peran kemitraan, skema imbalan dua kantong, formulir tervalidasi, share kode referral, dan konfirmasi langsung melalui WhatsApp.</td>
+          <td class="c">5/5</td>
+          <td><span class="pill pill-siap">SIAP PAKAI</span></td>
+        </tr>
+        <tr>
+          <td class="mod">12. Data dan Integrasi (4 Fitur)</td>
+          <td>Pricelist November, harga paket ekonomis 30 unit, penyimpanan konfigurasi lokal, dan validasi konsistensi harga 30 dari 30 unit.</td>
+          <td class="c">4/4</td>
+          <td><span class="pill pill-siap">SIAP PAKAI</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>Catatan status:</b> SIAP PAKAI berarti fitur sudah dapat dijalankan dan diperiksa pada lingkungan demo lokal. Seluruh 67 fitur memenuhi status ini. Pengecualian yang disengaja adalah denah gambar LB 60/70/80 yang tidak disediakan karena bukan paket prioritas, bukan karena kekurangan teknis. Layanan backend, payment gateway, WhatsApp API, CMS, dan analitik dicatat sebagai integrasi opsional untuk produksi.
+    </div>
+
+    <p class="tiny" style="margin-top: 2mm;">Sumber: progress.md entri #01 sampai #204, pemeriksaan Chrome DevTools pada 360/375/390/414/768/1024/1440 px, dan penelusuran kode index.html serta app.js.</p>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur • Laporan Eksekutif Kesiapan Fitur &amp; Layanan Website</span><span>Halaman 2 dari 5</span></div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="rh"><span>Rahasia Internal Direksi • PT Andara Rejo Makmur</span><span class="rh-r">Daftar 18 Layanan Operasional dan Integrasi • 6 Desember 2026</span></div>
+  <div class="pc">
+    <div class="sec-kicker">Bagian 03 - Daftar 18 Layanan Operasional dan Integrasi</div>
+    <h2 class="sec">Layanan Bawaan Pengembangan dan Layanan Tambahan (Work Order)</h2>
+
+    <p class="just">Selain fitur halaman, Checklist Website menetapkan 18 layanan operasional yang dapat diberikan kepada pengelola platform. Layanan tersebut terdiri dari 8 layanan bawaan pengembangan dan 10 layanan tambahan opsional sesuai kebutuhan produksi.</p>
+
+    <table class="data">
+      <thead class="navy">
+        <tr>
+          <th style="width: 22%;">Nama Layanan</th>
+          <th style="width: 45%;">Cakupan Pekerjaan dan Batas Layanan</th>
+          <th style="width: 11%;">Periode</th>
+          <th style="width: 10%;">Kedudukan</th>
+          <th style="width: 12%;">Kesiapan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>L01. Pemeliharaan Kode Inti</strong></td><td>Perbaikan regresi CSS dan JavaScript, sinkronisasi versi aset, serta cek sintaks sebelum rilis.</td><td>Bulanan</td><td>Bawaan</td><td><span class="pill pill-siap">SIAP</span></td></tr>
+        <tr><td><strong>L02. Pemutakhiran Konten Publik</strong></td><td>Edit narasi, galeri, fasilitas, dan FAQ langsung pada sumber halaman.</td><td>Per batch</td><td>Bawaan</td><td><span class="pill pill-siap">SIAP</span></td></tr>
+        <tr><td><strong>L03. Pemutakhiran Harga dan Paket</strong></td><td>Perubahan pricelist, paket ekonomis, label promo, dan harga per kavling.</td><td>Per batch</td><td>Bawaan</td><td><span class="pill pill-siap">SIAP</span></td></tr>
+        <tr><td><strong>L04. Pemutakhiran Ketersediaan Unit</strong></td><td>Penandaan unit tersedia, terjual, atau ditahan pada site plan dan katalog.</td><td>Per batch</td><td>Bawaan</td><td><span class="pill pill-siap">SIAP</span></td></tr>
+        <tr><td><strong>L05. UAT Lintas Perangkat</strong></td><td>Uji lebar 360, 375, 390, 414, 768, 1024, dan 1440 px, termasuk pemeriksaan overflow.</td><td>Per rilis</td><td>Bawaan</td><td><span class="pill pill-siap">SIAP</span></td></tr>
+        <tr><td><strong>L06. Backup Berkas dan Konfigurasi</strong></td><td>Arsip kode, aset, dan data lokal. Backup basis data baru berlaku setelah backend aktif.</td><td>Mingguan</td><td>Bawaan</td><td><span class="pill pill-siap">SIAP</span></td></tr>
+        <tr><td><strong>L07. Domain, SSL, dan Email Resmi</strong></td><td>Aktivasi domain publik, sertifikat SSL, dan alamat email korporat.</td><td>Sekali</td><td>Bawaan</td><td><span class="pill pill-order">SESUAI ORDER</span></td></tr>
+        <tr><td><strong>L08. Deployment Staging dan Produksi</strong></td><td>Build statis, unggah hosting, konfigurasi cache, dan smoke test pasca rilis.</td><td>Per rilis</td><td>Bawaan</td><td><span class="pill pill-order">SESUAI ORDER</span></td></tr>
+        <tr><td><strong>L09. Audit Aksesibilitas dan Keyboard</strong></td><td>Zoom, fokus, kontras, urutan Tab, label kontrol, dan pengujian tanpa mouse.</td><td>Per kuartal</td><td>Opsional</td><td><span class="pill pill-order">SESUAI ORDER</span></td></tr>
+        <tr><td><strong>L10. Audit Performa dan Core Web Vitals</strong></td><td>Pengukuran LCP, INP, dan CLS, optimasi gambar, font, serta beban skrip.</td><td>Per kuartal</td><td>Opsional</td><td><span class="pill pill-order">SESUAI ORDER</span></td></tr>
+        <tr><td><strong>L11. SEO Teknis dan Metadata Sosial</strong></td><td>Meta description, Open Graph, sitemap, dan struktur data halaman publik.</td><td>Sekali</td><td>Opsional</td><td><span class="pill pill-order">SESUAI ORDER</span></td></tr>
+        <tr><td><strong>L12. Analitik dan Pelacakan Konversi</strong></td><td>Pemasangan analitik, tujuan konversi, dan dasbor kunjungan.</td><td>Sekali</td><td>Opsional</td><td><span class="pill pill-order">SESUAI ORDER</span></td></tr>
+        <tr><td><strong>L13. WhatsApp Business API</strong></td><td>Verifikasi nomor, template pesan, dan riwayat percakapan resmi.</td><td>Per proyek</td><td>Opsional</td><td><span class="pill pill-order">SESUAI ORDER</span></td></tr>
+        <tr><td><strong>L14. Payment Gateway dan Rekonsiliasi</strong></td><td>Integrasi gateway, status transaksi, pencocokan pembayaran, dan laporan.</td><td>Per proyek</td><td>Opsional</td><td><span class="pill pill-order">SESUAI ORDER</span></td></tr>
+        <tr><td><strong>L15. Backend Akun dan Basis Data</strong></td><td>API registrasi, login, order, migrasi data lokal, dan kebijakan retensi.</td><td>Per proyek</td><td>Opsional</td><td><span class="pill pill-order">SESUAI ORDER</span></td></tr>
+        <tr><td><strong>L16. Sinkronisasi Stok Kantor Pemasaran</strong></td><td>Integrasi status unit dengan sistem sales dan penandaan unit terkunci.</td><td>Per proyek</td><td>Opsional</td><td><span class="pill pill-order">SESUAI ORDER</span></td></tr>
+        <tr><td><strong>L17. Pelatihan Admin Konten</strong></td><td>Panduan ubah harga, unit, konten, dan publikasi halaman.</td><td>Per sesi</td><td>Opsional</td><td><span class="pill pill-order">SESUAI ORDER</span></td></tr>
+        <tr><td><strong>L18. Integrasi Sistem Korporat</strong></td><td>Koneksi ke CRM, ERP, atau kanal mitra sesuai kontrak dan hak akses.</td><td>Per proyek</td><td>Opsional</td><td><span class="pill pill-order">SESUAI ORDER</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>Catatan layanan:</b> Layanan Bawaan tercakup dalam lingkup pengembangan saat ini. Layanan Opsional baru dijalankan setelah work order atau persetujuan Direksi. Harga layanan dan biaya pihak ketiga belum ditetapkan dalam laporan ini karena belum ada kontrak resmi.
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur • Laporan Eksekutif Kesiapan Fitur &amp; Layanan Website</span><span>Halaman 3 dari 5</span></div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="rh"><span>Rahasia Internal Direksi • PT Andara Rejo Makmur</span><span class="rh-r">Tiga Jalur Integrasi dan Ketentuan Bisnis • 6 Desember 2026</span></div>
+  <div class="pc">
+    <div class="sec-kicker">Bagian 04 - Perbandingan Jalur Integrasi Produksi</div>
+    <h2 class="sec">Demo Lokal, Staging Terintegrasi, dan Produksi Publik</h2>
+
+    <p class="just">Website saat ini berada pada Jalur A, yaitu demo lokal dengan seluruh fitur siap dipakai. Jalur B dan Jalur C adalah opsi produksi, bukan syarat agar fitur halaman berfungsi. Jalur B menyediakan uji integrasi, sedangkan Jalur C menyediakan operasi publik dengan backend, gateway pembayaran, dan kanal WhatsApp resmi.</p>
+
+    <table class="data">
+      <thead class="navy">
+        <tr>
+          <th style="width: 20%;">Komponen</th>
+          <th style="width: 27%;">Jalur A: Demo Lokal (Sekarang)</th>
+          <th style="width: 26%;">Jalur B: Staging Terintegrasi</th>
+          <th style="width: 27%;">Jalur C: Produksi Publik</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Hosting dan Domain</strong></td><td>Berkas lokal dan server statis, belum memakai domain publik.</td><td>Hosting staging dengan SSL dan domain uji.</td><td>Hosting produksi dengan SSL, pemantauan, dan target layanan.</td></tr>
+        <tr><td><strong>Backend dan Basis Data</strong></td><td>localStorage dan sessionStorage di perangkat pengguna.</td><td>API dan basis data staging, data uji terpisah.</td><td>API dan basis data produksi dengan backup serta audit akses.</td></tr>
+        <tr><td><strong>Akun dan Sesi</strong></td><td>Enkripsi lokal per perangkat, sesi per tab.</td><td>Autentikasi server dan verifikasi email uji.</td><td>Autentikasi produksi, pemulihan akun, dan kebijakan kredensial.</td></tr>
+        <tr><td><strong>Pembayaran</strong></td><td>Tidak memproses pembayaran. Konfirmasi melalui tautan WhatsApp.</td><td>Payment gateway mode sandbox dan pengujian status.</td><td>Payment gateway live, rekonsiliasi, dan laporan transaksi.</td></tr>
+        <tr><td><strong>WhatsApp</strong></td><td>Tautan wa.me yang dibuka manual oleh marketing.</td><td>WhatsApp Business API mode uji dan template pesan.</td><td>WhatsApp Business API produksi dengan riwayat resmi.</td></tr>
+        <tr><td><strong>Stok Unit</strong></td><td>Data statis yang diperbarui melalui kode.</td><td>Sinkronisasi batch dengan data kantor pemasaran.</td><td>Sinkronisasi real-time dan penguncian unit.</td></tr>
+        <tr><td><strong>Manajemen Konten</strong></td><td>Perubahan langsung pada sumber halaman.</td><td>CMS ringan untuk harga, unit, dan konten.</td><td>CMS penuh dengan peran admin dan jejak perubahan.</td></tr>
+        <tr><td><strong>QA dan UAT</strong></td><td>Uji lokal 360 sampai 1440 px dan pemeriksaan interaksi.</td><td>UAT internal terbatas bersama marketing.</td><td>UAT penuh, audit aksesibilitas, dan audit performa.</td></tr>
+        <tr><td><strong>Status</strong></td><td><span class="pill pill-aktif">AKTIF, 67/67 SIAP</span></td><td><span class="pill pill-order">OPSIONAL</span></td><td><span class="pill pill-order">OPSIONAL</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-kicker" style="margin-top: 4.4mm;">Bagian 05 - Aturan Emas Perlindungan Bisnis dan Tata Kelola</div>
+    <h2 class="sec small">6 Ketentuan Utama yang Dijaga oleh Sistem dan Organisasi</h2>
+
+    <div class="six-grid">
+      <div class="six">
+        <h3>1. Keputusan Harga dan Stok di Manusia</h3>
+        <p>Harga, diskon, status unit, dan penerimaan pesanan tetap diputuskan pejabat berwenang. Website hanya menampilkan data yang telah disetujui marketing dan Direksi.</p>
+      </div>
+      <div class="six">
+        <h3>2. Perlindungan Data Pembeli</h3>
+        <p>Kredensial disimpan terenkripsi di perangkat pengguna. Sinkronisasi lintas perangkat dan pengelolaan akses terpusat tersedia sebagai layanan opsional.</p>
+      </div>
+      <div class="six">
+        <h3>3. Pembayaran Tidak Diproses Sepihak</h3>
+        <p>Website belum menerima pembayaran. Booking dikonfirmasi melalui WhatsApp dan diverifikasi marketing sebelum instruksi pembayaran diberikan.</p>
+      </div>
+      <div class="six">
+        <h3>4. Persetujuan Konten Testimoni</h3>
+        <p>Testimoni, nama pembeli, dan klaim kualitas wajib memiliki izin publikasi yang tercatat. Konten tanpa izin tidak ditampilkan di produksi.</p>
+      </div>
+      <div class="six">
+        <h3>5. Transparansi Biaya Pihak Ketiga</h3>
+        <p>Biaya hosting, payment gateway, WhatsApp API, dan layanan pendukung berada di luar lingkup pengembangan saat ini dan mengikuti kontrak terpisah.</p>
+      </div>
+      <div class="six">
+        <h3>6. Aksesibilitas dan SEO Dasar</h3>
+        <p>Zoom halaman sudah diaktifkan, meta description dan Open Graph sudah dipasang, serta fokus keyboard tersedia. Audit aksesibilitas dan SEO lanjutan menjadi layanan opsional.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur • Laporan Eksekutif Kesiapan Fitur &amp; Layanan Website</span><span>Halaman 4 dari 5</span></div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <div class="rh"><span>Rahasia Internal Direksi • PT Andara Rejo Makmur</span><span class="rh-r">Agenda Aktivasi dan Lembar Pengesahan • 6 Desember 2026</span></div>
+  <div class="pc">
+    <div class="sec-kicker">Bagian 06 - Hal yang Perlu Disiapkan Sebelum Operasional Penuh</div>
+    <h2 class="sec">3 Langkah Aktivasi Lapangan dan Keputusan Manajemen</h2>
+
+    <p class="just">Seluruh 67 fitur sudah siap dipakai. Tiga langkah berikut mengatur peluncuran dan aktivasi layanan opsional, bukan perbaikan fitur. Langkah ini memerlukan koordinasi dan persetujuan Direksi.</p>
+
+    <table class="data">
+      <thead class="navy">
+        <tr>
+          <th style="width: 22%;">Area Aktivasi</th>
+          <th style="width: 36%;">Kondisi Saat Ini dan Tindakan yang Dibutuhkan</th>
+          <th style="width: 26%;">Penanggung Jawab</th>
+          <th style="width: 16%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Aktivasi Konten dan Harga</strong></td>
+          <td>Pricelist November dan harga paket ekonomis 30 unit sudah terpasang. Tinggal menetapkan pemilik konten dan memastikan izin publikasi testimoni.</td>
+          <td>Direksi dan Tim Marketing</td>
+          <td><span class="pill pill-siap">SIAP</span></td>
+        </tr>
+        <tr>
+          <td><strong>2. Integrasi Backend, Pembayaran, dan WhatsApp</strong></td>
+          <td>Penyediaan API, basis data, payment gateway, dan WhatsApp Business API. Seluruh layanan ini opsional dan tidak menahan status fitur halaman.</td>
+          <td>Divisi IT dan Vendor</td>
+          <td><span class="pill pill-order">OPSIONAL</span></td>
+        </tr>
+        <tr>
+          <td><strong>3. UAT dan Go-Live</strong></td>
+          <td>Uji 360 sampai 1440 px sudah dilakukan. Rilis ke hosting produksi dijalankan setelah persetujuan konten dan pemilihan layanan opsional.</td>
+          <td>IT, Marketing, dan Direksi</td>
+          <td><span class="pill pill-aktif">SIAP DIEKSEKUSI</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note" style="margin-top: 4mm;">
+      <b>3 Poin Keputusan yang Dimohonkan kepada Jajaran Direksi</b>
+      <ol style="margin: 1.6mm 0 0; padding-left: 4.6mm;">
+        <li><strong>Menetapkan status website:</strong> seluruh 67 fitur siap pakai untuk demo internal dan penawaran. Denah gambar LB 60/70/80 dikecualikan karena paket non-prioritas.</li>
+        <li><strong>Menyetujui integrasi produksi bila diperlukan:</strong> hosting, backend, basis data, payment gateway, dan WhatsApp Business API beserta anggarannya.</li>
+        <li><strong>Menetapkan pemilik konten dan jadwal pembaruan:</strong> harga, stok unit, izin testimoni, serta audit aksesibilitas dan performa lanjutan.</li>
+      </ol>
+    </div>
+
+    <p class="closing">Dengan pemetaan ini, seluruh fitur halaman dinyatakan siap pakai pada lingkungan demo dan penawaran. Denah gambar LB 60/70/80 tidak disediakan karena paket non-prioritas, bukan karena kekurangan teknis. Kesiapan transaksi publik mengikuti keputusan Direksi atas layanan integrasi opsional seperti backend, payment gateway, dan WhatsApp Business API.</p>
+
+    <div class="sec-kicker" style="margin-top: 5mm;">Bagian 07 - Pengesahan Dokumen</div>
+    <h2 class="sec small">Lembar Pengesahan Laporan Eksekutif Kesiapan Layanan</h2>
+
+    <p class="just">Demikian laporan bisnis pemetaan fitur dan layanan berdasarkan Checklist Website The Park Townhouse ini disusun sebagai landasan resmi Jajaran Direksi PT Andara Rejo Makmur dalam menetapkan langkah operasional dan komersial selanjutnya.</p>
+
+    <div class="sign-grid">
+      <div class="sign-box">
+        <div class="sign-title">Diperiksa Oleh</div>
+        <div class="sign-space"></div>
+        <div class="sign-line"></div>
+        <div class="sign-name">Manajemen / Kepala Divisi</div>
+        <div class="sign-dept">Pemeriksa Operasional dan Komersial</div>
+      </div>
+      <div class="sign-box">
+        <div class="sign-title">Disetujui dan Disahkan Oleh</div>
+        <div class="sign-space"></div>
+        <div class="sign-line"></div>
+        <div class="sign-name">Jajaran Direksi</div>
+        <div class="sign-dept">PT Andara Rejo Makmur</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>PT Andara Rejo Makmur • Laporan Eksekutif Kesiapan Fitur &amp; Layanan Website</span><span>Halaman 5 dari 5</span></div>
+</div>
+
+</body>
+</html>
