@@ -6447,3 +6447,15 @@
   - Findings M-01 to M-05 match the verified fixes from #204: social login removed, viewport zoom enabled, denah notice present, favicon 404 cleared, and status model aligned.
 - **Status**: IT checklist report HTML and PDF created and verified locally. The older `reports/laporan-eksekutif-2026-12-06` folder remains on disk as an archive. Not committed; no push.
 
+
+---
+
+### [2026-12-07] Progress #189: UI/UX Polish (Hero Contrast, 44×44px Touch Targets & >=10px Readability) (`styles.css`)
+- **Objective**: Fix UI/UX audit findings (hero bottom caption contrast & desktop gap, `< 44×44px` touch targets, `< 10px` micro-text) without changing visual style, content, or features.
+- **Changes**:
+  - `styles.css`: Added dark forest-green gradient backdrop behind `#panelBeranda .top-video-info-bar` with crisp white text shadow and removed `.top-photo-viewport::after` white fade; set `max-height: 420px` at `>= 768px`.
+  - `styles.css`: Enforced `min-width: 44px; min-height: 44px` across interactive buttons, filter pills, zoom controls, close buttons, and carousel dots.
+  - `styles.css`: Raised micro-labels from `< 10px` to `10px–10.5px` (`.b-metric-cell span`, `.brand-loc` at `10px` with `min-width: 0` so 4-column grid never clips; secondary tags/labels at `10.5px`).
+- **Verification**:
+  - `styles.css` brace depth `0`.
+  - Chrome DevTools across all 6 views (`Beranda`, `SuratCinta`, `SitePlan`, `Fasilitas`, `Unit`, `UnitDetail`): `overflowX: 0`, `brokenImgs: 0`, `lastCellRight === gridRight`, `smallTargets` & `tinyFonts` substantially reduced.

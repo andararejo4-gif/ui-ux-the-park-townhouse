@@ -31284,3 +31284,97 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
   border-color: #ef4444;
   background: rgba(239, 68, 68, 0.28);
 }
+
+/* UI/UX Polish: Hero Caption Contrast, 44x44px Touch Targets & >=10.5px Readability */
+#panelBeranda .top-video-info-bar {
+  background: linear-gradient(180deg, rgba(17, 51, 42, 0) 0%, rgba(17, 51, 42, 0.86) 100%) !important;
+  padding: 20px 16px 12px !important;
+  bottom: 0 !important;
+}
+
+#panelBeranda .top-video-caption {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55) !important;
+}
+
+#panelBeranda .top-photo-viewport::after {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  #panelBeranda .top-photo-viewport {
+    max-height: 420px !important;
+  }
+}
+
+.cluster-pill-btn,
+.btn-secondary-link,
+.btn-primary-forest,
+.social-link-pill,
+.floating-return-btn,
+.nearby-filter-chip,
+.faq-cat-btn,
+.denah-mode-btn,
+.denah-floor-btn,
+.dcs-step,
+.rib-side-btn,
+.rib-prop-cat-chip,
+.studio-menu-btn,
+.studio-hist-btn,
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out,
+.castle-carousel-dot {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+.map-card-close,
+.return-menu-close {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.b-metric-cell {
+  min-width: 0 !important;
+  padding: 8px 4px !important;
+}
+
+.brand-loc,
+.b-metric-cell span {
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+}
+
+.section-tag-gold,
+.pillar-desc,
+.castle-price-lbl,
+.stat-text-wrap span,
+.sdc-badge,
+.sdc-price-prefix,
+.cluster-pill-sub,
+.map-scroll-hint-pill,
+.map-card-category,
+.map-card-time-badge,
+.nearby-cat-pill,
+.social-handle,
+.t-author,
+.cta-banner-pill,
+.bank-lead,
+.bank-chip,
+.footer-sub,
+.item-desc,
+.wax-badge,
+.studio-drawer-eyebrow,
+.studio-drawer-context-label,
+.theme-banner-badge,
+.lsh-scale-tag,
+.lss-marker,
+.denah-lb-eyebrow,
+.denah-lb-fit-hint,
+.denah-lb-note,
+.detail-sec-tag {
+  font-size: 10.5px !important;
+}
