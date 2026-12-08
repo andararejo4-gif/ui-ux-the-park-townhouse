@@ -6739,3 +6739,14 @@
 - **Verification**:
   - `node -c app.js`: exit code `0`; `styles.css` brace depth `0`.
   - Chrome DevTools at `390px` on `#panelUnit`: `overflowX: 0`, `panelUnitActive: true`, `siteplanOverlay: false`, Diamond shows `["B.05","B.06","B.07"]` / Osaka `["A.08","A.09"]`, Ekonomis auto-closes Diamond and shows 14 lots.
+
+---
+
+### [2026-12-08] Progress #191: Full Compact Interactive Site Plan Inside Package Dropdown (`app.js`, `styles.css`)
+- **Objective**: Upgrade `.pkg-siteplan-dropdown` for all 4 packages (`diamond`, `platinum`, `gold`, `ekonomis`) to render the complete interactive Site Plan (cluster tabs, map image + `.siteplan-lot-marker` overlay, kavling pills, and compact selected lot summary with Ekonomis LB toggle) inside the card dropdown.
+- **Changes**:
+  - `app.js` (`renderPkgSiteplanDropdownContent`, `selectPkgSiteplanLot`, `selectPkgSiteplanEcoLb`): Renders `SITEPLAN_DATA` map + positioned markers (`.is-pkg-match` / `.is-pkg-dimmed`), matching `.kavling-pill-btn`, and compact `.psd-lot-summary` with inline price formatting, Paket Ekonomis LB selector, and direct detail button.
+  - `styles.css`: Added `.psd-map-wrap`, `.psd-map-img`, `.psd-pills-row`, `.psd-lot-summary`, `.psd-eco-opts`, `.psd-eco-btn`, `.psd-detail-btn`, and raised `.pkg-siteplan-dropdown.is-open` `max-height` to `1500px`.
+- **Verification**:
+  - `node -c app.js`: exit code `0`; `styles.css` brace depth `0`.
+  - Chrome DevTools at `390px` on `#panelUnit`: `overflowX: 0`, `panelUnitActive: true`, `diamondMap: true`, `diamondMarkers: 15`, `diamondMatchMarkers: 3`, marker click updates `NAGOYA B.05` -> `NAGOYA B.07`, Ekonomis `B.02` LB toggle updates `Rp 645 Juta` -> `Rp 650 Juta`.

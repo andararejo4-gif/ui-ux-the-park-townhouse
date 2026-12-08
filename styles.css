@@ -32510,3 +32510,104 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
   color: #556b60;
   white-space: nowrap;
 }
+
+.pkg-siteplan-dropdown.is-open {
+  max-height: 1500px !important;
+}
+
+.psd-map-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(17, 51, 42, 0.16);
+  background: #15221b;
+  margin-bottom: 8px;
+}
+
+.psd-map-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.psd-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.psd-pills-row .kavling-pill-btn {
+  min-width: 44px;
+  min-height: 36px;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.psd-lot-summary {
+  background: #ffffff;
+  border: 1px solid rgba(17, 51, 42, 0.14);
+  border-radius: 9px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.psd-ls-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.psd-ls-title {
+  display: block;
+  font-size: 12.5px;
+  color: #11332a;
+}
+
+.psd-ls-meta {
+  display: block;
+  font-size: 10.5px;
+  color: #556b60;
+}
+
+.psd-ls-price {
+  font-size: 13px;
+  font-weight: 800;
+  color: #b3842c;
+  white-space: nowrap;
+}
+
+.psd-eco-opts {
+  display: flex;
+  gap: 6px;
+}
+
+.psd-eco-btn {
+  flex: 1;
+  min-height: 36px;
+  border-radius: 7px;
+  border: 1px solid rgba(17, 51, 42, 0.2);
+  background: #f4efe6;
+  color: #11332a;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.psd-eco-btn.is-active {
+  background: #11332a;
+  border-color: #11332a;
+  color: #ffffff;
+}
+
+.psd-detail-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}

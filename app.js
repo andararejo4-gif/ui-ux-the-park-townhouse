@@ -16665,12 +16665,94 @@ function getMatchingUnitsForPackage(tier) {
   return units.filter(u => isLotMatchingPackage(u.cluster, u.id, tier));
 }
 
-function renderPkgSiteplanDropdownContent(tier, selectedCluster = null) {
+function renderPkgSiteplanDropdownContent(tier, selectedCluster = null, selectedLotId = null) {
   const matching = getMatchingUnitsForPackage(tier);
   const clusters = Array.from(new Set(matching.map(u => u.cluster)));
-  const activeCluster = (selectedCluster && clusters.includes(selectedCluster)) ? selectedCluster : (clusters[0] || 'nagoya');
-  const clusterUnits = matching.filter(u => u.cluster === activeCluster);
   const cfg = PACKAGE_TIER_CONFIG[tier] || PACKAGE_TIER_CONFIG.gold;
+  const activeCluster = (selectedCluster && clusters.includes(selectedCluster))
+    ? selectedCluster
+    : (clusters.includes(cfg.defaultCluster) ? cfg.defaultCluster : (clusters[0] || 'nagoya'));
+  const siteData = (typeof SITEPLAN_DATA !== 'undefined' && SITEPLAN_DATA[activeCluster]) ? SITEPLAN_DATA[activeCluster] : null;
+  const lots = siteData ? siteData.lots : [];
+  const matchingLots = lots.filter(l => isLotMatchingPackage(activeCluster, l.id, tier));
+  const activeLot = (selectedLotId && lots.find(l => l.id === selectedLotId))
+    || matchingLots[0]
+    || lots[0]
+    || null;
+
+  const markersHtml = lots.map(lot => {
+    const isMatch = isLotMatchingPackage(activeCluster, lot.id, tier);
+    const matchClass = isMatch ? 'is-pkg-match' : 'is-pkg-dimmed';
+    const activeClass = activeLot && lot.id === activeLot.id ? 'is-active' : '';
+    const clusterClass = lot.isPink ? 'is-pink-lot' : '';
+    const sizeStyle = (lot.w && lot.h) ? `width: ${lot.w}%; height: ${lot.h}%;` : '';
+    return `
+      <button class="siteplan-lot-marker ${clusterClass} ${activeClass} ${matchClass}"
+        style="left: ${lot.x}%; top: ${lot.y}%; ${sizeStyle}"
+        onclick="selectPkgSiteplanLot('${tier}', '${activeCluster}', '${lot.id}', this)"
+        type="button"
+        ${!isMatch ? 'disabled aria-disabled="true"' : ''}
+        data-lot-id="${lot.id}"
+        title="${escapeStudioHtml(lot.name)} (${escapeStudioHtml(lot.status)}) · ${escapeStudioHtml(lot.area)}">
+        <span class="marker-id">${lot.markerLabel || lot.id}</span>
+        ${lot.area ? `<span class="marker-sub">${lot.area}</span>` : ''}
+      </button>
+    `;
+  }).join('');
+
+  const pillsHtml = matchingLots.map(lot => {
+    const activeClass = activeLot && lot.id === activeLot.id ? 'is-active' : '';
+    return `
+      <button type="button" class="kavling-pill-btn is-pkg-match ${activeClass}"
+        onclick="selectPkgSiteplanLot('${tier}', '${activeCluster}', '${lot.id}', this)">
+        ${lot.id}
+      </button>
+    `;
+  }).join('');
+
+  let summaryHtml = '';
+  if (activeLot) {
+    const prevTier = currentSelectedPackageTier;
+    currentSelectedPackageTier = tier;
+    const pricing = getUnitActivePricing(activeCluster, activeLot.id);
+    currentSelectedPackageTier = prevTier;
+    const pl = getUnitPricelistData(activeCluster, activeLot.id);
+    const lbVal = pricing ? pricing.lb : (pl ? pl.lb : (cfg.targetLb || 75));
+    const ltVal = pl ? `${pl.lt} m²` : activeLot.area;
+    const priceVal = pricing ? pricing.ck : (pl ? pl.ck : 0);
+    const priceText = priceVal > 0
+      ? (priceVal >= 1000000000
+        ? `Rp ${(priceVal / 1000000000).toFixed(3).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',')} M`
+        : `Rp ${Math.round(priceVal / 1000000)} Juta`)
+      : (activeLot.price || 'Terjual');
+    const ecoOptsHtml = (cfg.isEco && pricing && pricing.options && pricing.options.length > 1)
+      ? `<div class="psd-eco-opts">
+          ${pricing.options.map(optLb => `
+            <button type="button" class="psd-eco-btn ${optLb === lbVal ? 'is-active' : ''}"
+              onclick="selectPkgSiteplanEcoLb('${tier}', '${activeCluster}', '${activeLot.id}', ${optLb}, this)">
+              LB ${optLb} m²
+            </button>
+          `).join('')}
+        </div>`
+      : '';
+
+    summaryHtml = `
+      <div class="psd-lot-summary">
+        <div class="psd-ls-top">
+          <div>
+            <strong class="psd-ls-title">${activeCluster.toUpperCase()} ${activeLot.id}</strong>
+            <span class="psd-ls-meta">LT ${ltVal} · LB ${lbVal} m² · ${escapeStudioHtml(activeLot.status)}</span>
+          </div>
+          <strong class="psd-ls-price">${priceText}</strong>
+        </div>
+        ${ecoOptsHtml}
+        <button type="button" class="btn-primary-forest psd-detail-btn"
+          onclick="selectPkgSiteplanUnit('${tier}', '${activeCluster}', '${activeLot.id}')">
+          <span>Lihat Detail &amp; Kustomisasi ${activeLot.id}</span>
+        </button>
+      </div>
+    `;
+  }
 
   return `
     <div class="psd-head">
@@ -16685,22 +16767,14 @@ function renderPkgSiteplanDropdownContent(tier, selectedCluster = null) {
         }).join('')}
       </div>
     </div>
-    <div class="psd-lots-grid">
-      ${clusterUnits.map(u => {
-        const down = cfg.isEco ? getUnitDowngradeData(u.cluster, u.id) : null;
-        const priceVal = down ? down.ck : u.ck;
-        const priceShort = priceVal >= 1000000000
-          ? `Rp ${(priceVal / 1000000000).toFixed(2).replace(/\.?0+$/, '').replace('.', ',')} M`
-          : `Rp ${Math.round(priceVal / 1000000)} Jt`;
-        return `
-          <button type="button" class="psd-lot-chip"
-            onclick="selectPkgSiteplanUnit('${tier}', '${u.cluster}', '${u.id}')">
-            <strong>${u.id}</strong>
-            <span>LT ${u.lt}m² · ${priceShort}</span>
-          </button>
-        `;
-      }).join('')}
-    </div>
+    ${siteData ? `
+      <div class="psd-map-wrap">
+        <img src="${siteData.img}" alt="${escapeStudioHtml(siteData.title)}" class="siteplan-master-img psd-map-img" loading="lazy" />
+        <div class="siteplan-lots-overlay">${markersHtml}</div>
+      </div>
+    ` : ''}
+    <div class="psd-pills-row">${pillsHtml}</div>
+    ${summaryHtml}
   `;
 }
 
@@ -16708,6 +16782,20 @@ function selectPkgSiteplanCluster(tier, cluster, btnEl) {
   const dropdown = btnEl ? btnEl.closest('.pkg-siteplan-dropdown') : null;
   if (!dropdown) return;
   dropdown.innerHTML = renderPkgSiteplanDropdownContent(tier, cluster);
+}
+
+function selectPkgSiteplanLot(tier, cluster, lotId, btnEl) {
+  const dropdown = btnEl ? btnEl.closest('.pkg-siteplan-dropdown') : null;
+  if (!dropdown) return;
+  dropdown.innerHTML = renderPkgSiteplanDropdownContent(tier, cluster, lotId);
+}
+
+function selectPkgSiteplanEcoLb(tier, cluster, lotId, lbVal, btnEl) {
+  const lotKey = `${(cluster || 'nagoya').toLowerCase()}_${normalizeLotId(lotId)}`;
+  ecoSelectedLb[lotKey] = lbVal;
+  const dropdown = btnEl ? btnEl.closest('.pkg-siteplan-dropdown') : null;
+  if (!dropdown) return;
+  dropdown.innerHTML = renderPkgSiteplanDropdownContent(tier, cluster, lotId);
 }
 
 function selectPkgSiteplanUnit(tier, cluster, lotId) {
