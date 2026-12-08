@@ -2316,9 +2316,11 @@ function selectKavlingLot(lotId, isUserClick = true) {
 
   if (title) title.textContent = lot.name;
   if (status) {
+    const isAvailable = lot.status === 'Tersedia';
+    const isBooking = lot.status === 'Booking';
     status.textContent = lot.status;
-    status.style.color = lot.status.includes('Booked') ? '#ffb74d' : '#81c784';
-    status.style.background = lot.status.includes('Booked') ? 'rgba(255, 183, 77, 0.2)' : 'rgba(46, 125, 50, 0.25)';
+    status.style.color = isAvailable ? '#81c784' : isBooking ? '#ffb74d' : '#ef9a9a';
+    status.style.background = isAvailable ? 'rgba(46, 125, 50, 0.25)' : isBooking ? 'rgba(255, 183, 77, 0.2)' : 'rgba(198, 40, 40, 0.22)';
   }
   if (area) area.textContent = lot.area;
   if (type) type.textContent = lot.type;
@@ -3877,12 +3879,14 @@ function renderLandingUnits() {
     gridEl.innerHTML = units.map((u, idx) => {
       const img = imgs[idx % imgs.length];
       const isAvail = u.status === 'Tersedia';
+      const isBooking = u.status === 'Booking';
+      const badgeClass = isAvail ? 'status-avail' : isBooking ? 'status-booking' : 'status-sold';
       const saved = isUnitSaved(u.id);
       return `
         <div class="unit-inventory-card ${!isAvail ? 'is-sold-out' : ''}" onclick="openUnitDetail('${clusterKey}', '${u.id}')" style="cursor: pointer;">
           <div class="uic-media">
             <img src="${img}" alt="Kavling ${u.id}" loading="lazy" />
-            <span class="uic-badge ${isAvail ? 'status-avail' : 'status-sold'}">${u.status}</span>
+            <span class="uic-badge ${badgeClass}">${u.status}</span>
             <button class="uic-bookmark-btn ${saved ? 'is-saved' : ''}" onclick="event.stopPropagation(); toggleSaveUnit('${u.id}', '${clusterKey}')" type="button" title="${saved ? 'Hapus dari Simpan' : 'Simpan Unit'}" aria-label="Simpan Unit ${u.id}">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="${saved ? '#dfb96d' : 'none'}" stroke="currentColor" stroke-width="2">
                 <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
@@ -3903,7 +3907,7 @@ function renderLandingUnits() {
             </div>
             <div class="uic-price-box">
               <span class="uic-price-lbl">${isAvail ? 'Mulai' : 'Status'}</span>
-              <strong class="uic-price-val">${isAvail ? `Rp ${u.priceMillion} Juta` : 'Terjual'}</strong>
+              <strong class="uic-price-val">${isAvail ? `Rp ${u.priceMillion} Juta` : u.status}</strong>
             </div>
             ${isAvail ? `
               <button class="uic-action-btn" type="button" onclick="event.stopPropagation(); selectUnitFromLanding('${clusterKey}', '${u.id}', ${u.priceMillion})">
@@ -3911,7 +3915,7 @@ function renderLandingUnits() {
               </button>
             ` : `
               <button class="uic-action-btn is-disabled" type="button" disabled onclick="event.stopPropagation();">
-                <span>Sudah Terjual</span>
+                <span>${isBooking ? 'Sedang Booking' : 'Sudah Terjual'}</span>
               </button>
             `}
           </div>
@@ -4183,6 +4187,10 @@ function resolveCatalogUnit(clusterKey, unitId) {
 }
 
 function openUnitDetail(clusterKey, unitId) {
+  const embeddedSiteplan = document.getElementById('panelSitePlan');
+  if (embeddedSiteplan && embeddedSiteplan.classList.contains('is-embedded-overlay')) {
+    closeEmbeddedSiteplan();
+  }
   const th = document.querySelector('.top-header'); if (th) th.style.display = 'none';
   const bgParallax = document.getElementById('parallaxBgStage'); if (bgParallax) bgParallax.style.display = 'none';
   const bgShutter = document.getElementById('transitionShutter'); if (bgShutter) bgShutter.style.display = 'none';
@@ -4279,7 +4287,8 @@ function openUnitDetail(clusterKey, unitId) {
   if (navId) navId.textContent = `Kavling ${unit.id}`;
   if (heroStatusEl) {
     heroStatusEl.textContent = unit.status;
-    heroStatusEl.className = 'unit-detail-status-pill ' + (unit.status === 'Tersedia' ? 'status-avail' : 'status-sold');
+    const statusClass = unit.status === 'Tersedia' ? 'status-avail' : unit.status === 'Booking' ? 'status-booking' : 'status-sold';
+    heroStatusEl.className = 'unit-detail-status-pill ' + statusClass;
   }
   if (heroTypeEl) heroTypeEl.textContent = `${unit.type} · 2 Lantai · Japandi Modern`;
   const accessTagEl = document.getElementById('detailAccessTag');
@@ -4313,7 +4322,7 @@ function openUnitDetail(clusterKey, unitId) {
       stickyOrderBtn.disabled = false;
       stickyOrderBtn.classList.remove('is-disabled');
     } else {
-      stickyOrderBtn.textContent = 'Sold Out';
+      stickyOrderBtn.textContent = unit.status === 'Booking' ? 'Sedang Booking' : 'Sold Out';
       stickyOrderBtn.disabled = true;
       stickyOrderBtn.classList.add('is-disabled');
     }
@@ -5536,6 +5545,10 @@ function switchLandingTab(tabName, btnEl) {
   const th = document.querySelector('.top-header');
   if (th) th.style.display = 'none';
   const norm = normalizeLandingTab(tabName);
+  const embeddedSiteplan = document.getElementById('panelSitePlan');
+  if (embeddedSiteplan && embeddedSiteplan.classList.contains('is-embedded-overlay')) {
+    closeEmbeddedSiteplan();
+  }
   if (norm !== 'SuratCinta' && typeof closeSuratPrologueModal === 'function') {
     closeSuratPrologueModal();
   }
@@ -5788,13 +5801,21 @@ function openUnitDetailFromSaved(clusterKey, unitId) {
 function openSavedUnitsModal() {
   renderSavedUnitsDrawer();
   const modal = document.getElementById('savedUnitsModal');
-  if (modal) modal.style.display = 'flex';
+  if (!modal) return;
+  modal.setAttribute('aria-hidden', 'false');
+  modal.style.display = 'flex';
+  const backBtn = modal.querySelector('.saved-page-topbar button');
+  if (backBtn) backBtn.focus({ preventScroll: true });
 }
 
 function closeSavedUnitsModal(e) {
   if (e && e.target !== e.currentTarget) return;
   const modal = document.getElementById('savedUnitsModal');
-  if (modal) modal.style.display = 'none';
+  if (!modal) return;
+  const active = document.activeElement;
+  if (active && modal.contains(active)) active.blur();
+  modal.style.display = 'none';
+  modal.setAttribute('aria-hidden', 'true');
 }
 
 function renderSavedUnitsDrawer() {
@@ -6517,6 +6538,16 @@ function getCategoryIconSvg(iconType) {
   }
 }
 
+const BASE_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const BASE_TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+
+function addBaseTileLayer(map) {
+  return L.tileLayer(BASE_TILE_URL, {
+    maxZoom: 19,
+    attribution: BASE_TILE_ATTRIBUTION
+  }).addTo(map);
+}
+
 function setupLeafletMap(containerId, isModal, isBeranda = false) {
   if (typeof L === 'undefined') return null;
   const container = document.getElementById(containerId);
@@ -6530,10 +6561,7 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     attributionControl: true
   });
 
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.esri.com/">Esri</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(map);
+  addBaseTileLayer(map);
 
   // Concentric Group Circles (Circle 1 - 3 based on region distance)
   const circle3 = L.circle(SUKOHARJO_CENTER, {
@@ -8135,10 +8163,9 @@ function initDetailUnitLeafletMap(unit) {
     zoomControl: true,
     attributionControl: false
   });
+  L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(map);
 
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 19
-  }).addTo(map);
+  addBaseTileLayer(map);
 
   // Concentric Group Circles (Circle 1 - 3 radiating from this unit)
   const circle3 = L.circle(centerCoords, {
@@ -9924,6 +9951,17 @@ function buildBookingOrder(unit, overridePriceText) {
 }
 
 function startUnitBooking(unit, overridePriceText) {
+  if (!unit || !unit.id) return;
+  const liveStatus = getPublicLotStatus(unit.cluster || 'nagoya', unit.id);
+  if (liveStatus !== 'Tersedia') {
+    showAppToast(
+      liveStatus === 'Booking'
+        ? `Kavling ${unit.id} sedang di-booking. Pilih kavling lain.`
+        : `Kavling ${unit.id} sudah terjual. Pilih kavling lain.`,
+      3200
+    );
+    return;
+  }
   const order = buildBookingOrder(unit, overridePriceText);
   const backdrop = document.getElementById('modalBackdrop');
   const title = document.getElementById('modalTitle');
@@ -10058,6 +10096,7 @@ async function submitPasswordReset(event) {
 function setAuthMode(mode) {
   const view = document.getElementById('authView');
   if (!view) return;
+  view.scrollTop = 0;
   const session = getAuthSession();
   const resolved = mode === 'account' && !session ? 'login' : (mode || 'login');
   const isLogin = resolved === 'login';
@@ -10072,12 +10111,26 @@ function setAuthMode(mode) {
   const note = document.getElementById('authNote');
   const heading = document.getElementById('authHeading');
   const sub = document.getElementById('authSubheading');
+  const eyebrow = document.getElementById('authEyebrow');
+  if (eyebrow) {
+    eyebrow.textContent = isAccount ? 'AKUN ANDA' : isRegister ? 'DAFTAR PEMBELI' : isReset ? 'ATUR ULANG KATA SANDI' : 'AKUN PEMBELI';
+  }
 
   if (loginForm) loginForm.style.display = isLogin ? 'flex' : 'none';
   if (registerForm) registerForm.style.display = isRegister ? 'flex' : 'none';
   if (resetForm) resetForm.style.display = isReset ? 'flex' : 'none';
   if (accountPanel) accountPanel.style.display = isAccount ? 'block' : 'none';
   if (note) note.style.display = isLogin ? 'none' : 'block';
+  const tabLogin = document.getElementById('authTabLogin');
+  const tabRegister = document.getElementById('authTabRegister');
+  if (tabLogin) {
+    tabLogin.classList.toggle('is-active', isLogin);
+    tabLogin.setAttribute('aria-pressed', String(isLogin));
+  }
+  if (tabRegister) {
+    tabRegister.classList.toggle('is-active', isRegister);
+    tabRegister.setAttribute('aria-pressed', String(isRegister));
+  }
   if (isLogin) fillRememberedLoginCredentials();
 
   if (isAccount && session) {
@@ -10114,7 +10167,8 @@ function openAuthPage(mode) {
   view.style.display = 'flex';
   view.setAttribute('aria-hidden', 'false');
   setAuthMode(mode || (getAuthSession() ? 'account' : 'login'));
-  const scroll = view.querySelector('.auth-login-body');
+  view.scrollTop = 0;
+  const scroll = view.querySelector('.auth-scroll');
   if (scroll) scroll.scrollTop = 0;
   setTimeout(() => {
     const target = mode === 'register' || mode === 'login'
@@ -10127,6 +10181,8 @@ function openAuthPage(mode) {
 function closeAuthPage() {
   const view = document.getElementById('authView');
   if (!view) return;
+  const active = document.activeElement;
+  if (active && view.contains(active)) active.blur();
   view.style.display = 'none';
   view.setAttribute('aria-hidden', 'true');
 }
@@ -10276,6 +10332,8 @@ function showPaymentPage() {
 function closePaymentPage() {
   const view = document.getElementById('paymentView');
   if (!view) return;
+  const active = document.activeElement;
+  if (active && view.contains(active)) active.blur();
   view.style.display = 'none';
   view.setAttribute('aria-hidden', 'true');
 }
@@ -10486,7 +10544,167 @@ function handleUnitDeepLink() {
   return true;
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+const LOT_OVERRIDES = new Map();
+
+function lotOverrideKey(cluster, code) {
+  return `${String(cluster || '').toLowerCase()}:${normalizeLotId(code)}`;
+}
+
+function getLotOverride(cluster, code) {
+  return LOT_OVERRIDES.get(lotOverrideKey(cluster, code)) || null;
+}
+
+function getPublicLotStatus(cluster, code) {
+  const override = getLotOverride(cluster, code);
+  if (override) return override.status;
+  const unit = CATALOG_INVENTORY.find(u => u.cluster === cluster && normalizeLotId(u.id) === normalizeLotId(code));
+  return unit ? unit.status : 'Tersedia';
+}
+
+async function loadLotOverrides() {
+  if (typeof fetch !== 'function' || window.location.protocol === 'file:') return;
+  try {
+    const response = await fetch('/api/lots', { headers: { Accept: 'application/json' } });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (data && Array.isArray(data.lots)) applyLotOverrides(data.lots);
+  } catch (_) { }
+}
+
+function applyLotOverrides(rows) {
+  for (const row of rows) {
+    if (!row || !row.cluster || !row.code) continue;
+    LOT_OVERRIDES.set(lotOverrideKey(row.cluster, row.code), row);
+  }
+  applyPricelistOverrides();
+  applySiteplanOverrides();
+  applyCatalogOverrides();
+  applyShowcaseOverrides();
+  applyHouseOverrides();
+  applyPriceCatalogOverrides();
+  applySuratCalcOverrides();
+}
+
+function applyPricelistOverrides() {
+  if (typeof PRICELIST_30_UNITS === 'undefined') return;
+  for (const unit of PRICELIST_30_UNITS) {
+    const override = getLotOverride(unit.cluster, unit.id);
+    if (!override) continue;
+    const ratio = unit.ck > 0 ? override.ck / unit.ck : 1;
+    unit.ck = override.ck;
+    unit.ct12 = override.ct12;
+    unit.ct24 = override.ct24;
+    unit.kpr = override.kpr;
+    if (typeof ECONOMY_DOWNGRADE_PRICES === 'undefined' || !(ratio > 0) || ratio === 1) continue;
+    const down = ECONOMY_DOWNGRADE_PRICES.find(u => u.cluster === unit.cluster && normalizeLotId(u.id) === normalizeLotId(unit.id));
+    if (!down) continue;
+    down.ck = Math.round(down.ck * ratio);
+    down.ct12 = Math.round(down.ct12 * ratio);
+    down.ct24 = Math.round(down.ct24 * ratio);
+    down.kpr = Math.round(down.kpr * ratio);
+  }
+}
+
+function applySiteplanOverrides() {
+  if (typeof SITEPLAN_DATA === 'undefined') return;
+  for (const cluster of Object.keys(SITEPLAN_DATA)) {
+    const lots = SITEPLAN_DATA[cluster].lots || [];
+    for (const lot of lots) {
+      const override = getLotOverride(cluster, lot.id) || getLotOverride(cluster, lot.markerLabel);
+      if (!override) continue;
+      if (override.status === 'Tersedia') {
+        lot.status = lot.status && lot.status.startsWith('Tersedia') ? lot.status : 'Tersedia';
+      } else {
+        lot.status = override.status;
+      }
+      if (override.status === 'Terjual' || !override.ck) {
+        lot.price = override.status === 'Terjual' ? 'Terjual' : lot.price;
+      } else {
+        lot.price = formatRupiahJuta(override.ck);
+      }
+    }
+  }
+}
+
+function applyCatalogOverrides() {
+  if (typeof CATALOG_INVENTORY === 'undefined') return;
+  for (const unit of CATALOG_INVENTORY) {
+    const override = getLotOverride(unit.cluster, unit.id);
+    if (!override) continue;
+    unit.status = override.status;
+    unit.priceMillion = Math.round((override.ck || 0) / 1000000);
+  }
+}
+
+function applyShowcaseOverrides() {
+  if (typeof SHOWCASE_CLUSTER_DATA === 'undefined') return;
+  for (const cluster of Object.keys(SHOWCASE_CLUSTER_DATA)) {
+    const data = SHOWCASE_CLUSTER_DATA[cluster];
+    let cheapest = 0;
+    for (const unit of data.units || []) {
+      const override = getLotOverride(cluster, unit.id);
+      if (!override) continue;
+      unit.status = override.status;
+      unit.price = override.status === 'Terjual' || !override.ck ? 'Terjual' : formatRupiahJuta(override.ck);
+      if (override.status === 'Tersedia' && override.ck > 0 && (!cheapest || override.ck < cheapest)) cheapest = override.ck;
+    }
+    const available = (data.units || []).filter(u => u.status === 'Tersedia').length;
+    data.avail = available;
+    data.total = (data.units || []).length;
+    data.priceText = cheapest ? formatRupiahJuta(cheapest) : 'Terjual';
+  }
+}
+
+function applyHouseOverrides() {
+  if (typeof HOUSE_UNITS === 'undefined') return;
+  const teaserCodes = { nagoya: 'B.02', tokyo: 'B.03', osaka: 'A.09' };
+  for (const cluster of Object.keys(teaserCodes)) {
+    const unit = HOUSE_UNITS[cluster];
+    const override = getLotOverride(cluster, teaserCodes[cluster]);
+    if (!unit || !override) continue;
+    unit.priceCashMillion = Math.round((override.ck || 0) / 1000000);
+    unit.priceKprMillion = Math.round((override.kpr || 0) / 1000000);
+    const segments = String(unit.priceText).split(' · ');
+    const headlinePrice = override.status === 'Terjual' || !override.ck
+      ? 'Terjual'
+      : unit.priceCashMillion >= 1000
+        ? `Rp ${(unit.priceCashMillion / 1000).toLocaleString('id-ID', { maximumFractionDigits: 2 })} M`
+        : `Rp ${unit.priceCashMillion} jt`;
+    segments[0] = headlinePrice;
+    unit.priceText = segments.join(' · ');
+  }
+}
+
+function applyPriceCatalogOverrides() {
+  if (typeof PRICE_CATALOG === 'undefined') return;
+  for (const cluster of Object.keys(PRICE_CATALOG)) {
+    for (const item of PRICE_CATALOG[cluster]) {
+      const code = String(item.id).split(' ')[1] || item.id;
+      const override = getLotOverride(cluster, code);
+      if (!override) continue;
+      item.ck = formatRupiahCur(override.ck || 0);
+      item.ct12 = formatRupiahCur(override.ct12 || 0);
+      item.ct24 = formatRupiahCur(override.ct24 || 0);
+      item.kpr = formatRupiahCur(override.kpr || 0);
+    }
+  }
+}
+
+function applySuratCalcOverrides() {
+  if (typeof SURAT_CALC_UNITS === 'undefined') return;
+  for (const unit of SURAT_CALC_UNITS) {
+    const override = getLotOverride(unit.cluster, unit.id);
+    if (!override) continue;
+    unit.basePrice = override.ck;
+    if (override.lt) {
+      unit.area = `${override.lt} m²`;
+      unit.label = `${unit.id} — ${unit.area} (${unit.cluster})`;
+    }
+  }
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  await loadLotOverrides();
   checkUrlPersonaParam();
   refreshAccountButton();
   initRoomBottomBarObserver();
@@ -11236,51 +11454,357 @@ function switchBerandaAboutTab(tabName, btnEl) {
 }
 
 /* Interactive KPR Calculator */
+const KPR_SIM_MIN_PRICE = 100000000;
+const KPR_SIM_MAX_PRICE = 10000000000;
+const KPR_SIM_NPOPTKP = 60000000;
+const KPR_SIM_NOTARIS = 15000000;
+let kprSimRateMode = 'fix';
+let kprSimIncomeAnalyzed = false;
+let kprSimLastResult = null;
+
+function kprClampNumber(value, min, max) {
+  return Math.min(max, Math.max(min, Number.isFinite(value) ? value : min));
+}
+
+function kprParseDigits(value) {
+  return parseInt(String(value || '').replace(/[^\d]/g, ''), 10) || 0;
+}
+
+function kprFormatRate(value) {
+  return Number(value).toFixed(2).replace('.', ',');
+}
+
+function kprAnnuityPayment(principal, annualRatePct, months) {
+  if (principal <= 0 || months <= 0) return 0;
+  const monthlyRate = annualRatePct / 100 / 12;
+  if (monthlyRate <= 0) return principal / months;
+  const factor = Math.pow(1 + monthlyRate, months);
+  return (principal * monthlyRate * factor) / (factor - 1);
+}
+
+function kprSimulateSchedule(principal, tenorMonths, fixedMonths, fixedRate, floatingRate) {
+  const tiered = fixedMonths < tenorMonths;
+  let balance = principal;
+  let totalInterest = 0;
+  let currentRate = fixedRate;
+  let currentPayment = kprAnnuityPayment(principal, fixedRate, tenorMonths);
+  const firstPayment = currentPayment;
+  let afterFixPayment = 0;
+  let remainingAfterFix = 0;
+
+  for (let month = 1; month <= tenorMonths; month += 1) {
+    if (tiered && month === fixedMonths + 1) {
+      remainingAfterFix = balance;
+      currentRate = floatingRate;
+      currentPayment = kprAnnuityPayment(balance, currentRate, tenorMonths - fixedMonths);
+      afterFixPayment = currentPayment;
+    }
+    const interest = balance * (currentRate / 100 / 12);
+    let principalPart = currentPayment - interest;
+    if (principalPart > balance) principalPart = balance;
+    if (principalPart < 0) principalPart = 0;
+    balance -= principalPart;
+    totalInterest += interest;
+    if (balance < 1) balance = 0;
+  }
+
+  return {
+    tiered,
+    firstPayment,
+    afterFixPayment,
+    remainingAfterFix,
+    totalInterest,
+    endingBalance: balance
+  };
+}
+
+function kprReadNumber(id, fallback) {
+  const el = document.getElementById(id);
+  if (!el) return fallback;
+  const value = parseFloat(el.value);
+  return Number.isFinite(value) ? value : fallback;
+}
+
+function onKprPriceInput() {
+  const input = document.getElementById('kprPriceInput');
+  if (!input) return;
+  const digits = input.value.replace(/[^\d]/g, '');
+  if (!digits) {
+    input.value = '';
+    updateKprFromSlider();
+    return;
+  }
+  const raw = Math.min(parseInt(digits, 10), KPR_SIM_MAX_PRICE);
+  input.value = raw.toLocaleString('id-ID');
+  updateKprFromSlider();
+}
+
+function onKprPriceBlur() {
+  const input = document.getElementById('kprPriceInput');
+  if (!input) return;
+  const raw = kprParseDigits(input.value) || 650000000;
+  const price = kprClampNumber(raw, KPR_SIM_MIN_PRICE, KPR_SIM_MAX_PRICE);
+  input.value = price.toLocaleString('id-ID');
+  updateKprFromSlider();
+}
+
+function onKprDpSlider() {
+  const slider = document.getElementById('kprDpSlider');
+  const input = document.getElementById('kprDpInput');
+  if (!slider) return;
+  const value = kprClampNumber(parseInt(slider.value, 10) || 0, 0, 90);
+  if (input) input.value = String(value);
+  updateKprFromSlider();
+}
+
+function onKprDpInput() {
+  const input = document.getElementById('kprDpInput');
+  const slider = document.getElementById('kprDpSlider');
+  if (!input) return;
+  const value = kprClampNumber(parseFloat(input.value) || 0, 0, 90);
+  if (slider) slider.value = String(value);
+  updateKprFromSlider();
+}
+
+function onKprTenorInput() {
+  const slider = document.getElementById('kprTenorSlider');
+  const display = document.getElementById('kprTenorDisplay');
+  if (!slider) return;
+  const years = kprClampNumber(parseInt(slider.value, 10) || 15, 10, 25);
+  slider.value = String(years);
+  if (display) display.textContent = `${years} Tahun`;
+  updateKprFromSlider();
+}
+
+function setKprRateMode(mode) {
+  kprSimRateMode = mode === 'tiered' ? 'tiered' : 'fix';
+  const tiered = kprSimRateMode === 'tiered';
+  const fixBtn = document.getElementById('kprModeFix');
+  const tieredBtn = document.getElementById('kprModeTiered');
+  const fixedYearsField = document.getElementById('kprFixedYearsField');
+  const floatingField = document.getElementById('kprFloatingRateField');
+  const rateGrid = document.getElementById('kprRateGrid');
+  const hint = document.getElementById('kprRateHint');
+
+  if (fixBtn) {
+    fixBtn.classList.toggle('is-active', !tiered);
+    fixBtn.setAttribute('aria-pressed', String(!tiered));
+  }
+  if (tieredBtn) {
+    tieredBtn.classList.toggle('is-active', tiered);
+    tieredBtn.setAttribute('aria-pressed', String(tiered));
+  }
+  if (fixedYearsField) fixedYearsField.classList.toggle('is-hidden', !tiered);
+  if (floatingField) floatingField.classList.toggle('is-hidden', !tiered);
+  if (rateGrid) rateGrid.classList.toggle('is-tiered', tiered);
+  if (hint) {
+    hint.textContent = tiered
+      ? 'Bunga fix berlaku pada masa fix, lalu bunga floating untuk sisa tenor.'
+      : 'Bunga fix diterapkan sampai tenor berakhir.';
+  }
+  updateKprFromSlider();
+}
+
 function updateKprFromSlider() {
-  const priceSlider = document.getElementById('kprPriceSlider');
-  const dpSlider = document.getElementById('kprDpSlider');
-  const tenorSelect = document.getElementById('kprTenorSelect');
-  const interestSelect = document.getElementById('kprInterestSelect');
+  const priceInput = document.getElementById('kprPriceInput');
+  const dpInput = document.getElementById('kprDpInput');
+  const tenorSlider = document.getElementById('kprTenorSlider');
+  if (!priceInput || !dpInput || !tenorSlider) return;
 
-  if (!priceSlider || !dpSlider || !tenorSelect || !interestSelect) return;
+  const price = kprClampNumber(kprParseDigits(priceInput.value) || 650000000, KPR_SIM_MIN_PRICE, KPR_SIM_MAX_PRICE);
+  const dpPct = kprClampNumber(parseFloat(dpInput.value) || 0, 0, 90);
+  const tenorYears = kprClampNumber(parseInt(tenorSlider.value, 10) || 15, 10, 25);
+  const tenorMonths = tenorYears * 12;
+  const fixedRate = kprClampNumber(kprReadNumber('kprFixedRateInput', 7.5), 1, 20);
+  const floatingRate = kprClampNumber(kprReadNumber('kprFloatingRateInput', 10.5), 1, 20);
+  const fixedYears = kprClampNumber(kprReadNumber('kprFixedYearsInput', 5), 1, tenorYears);
+  const fixedYearsInput = document.getElementById('kprFixedYearsInput');
+  if (fixedYearsInput) {
+    fixedYearsInput.max = String(tenorYears);
+    if (parseFloat(fixedYearsInput.value) > tenorYears) fixedYearsInput.value = String(tenorYears);
+  }
 
-  const price = parseFloat(priceSlider.value) || 650000000;
-  const dpPct = parseFloat(dpSlider.value) || 20;
-  const tenorYears = parseFloat(tenorSelect.value) || 15;
-  const interestPct = parseFloat(interestSelect.value) || 7.5;
-
-  const dpAmount = price * (dpPct / 100);
-  const loanPrincipal = price - dpAmount;
-  const totalMonths = tenorYears * 12;
-  const monthlyRate = (interestPct / 100) / 12;
-
-  // Annuity formula: M = P * [r(1+r)^n] / [(1+r)^n - 1]
-  const installment = (loanPrincipal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
-    (Math.pow(1 + monthlyRate, totalMonths) - 1);
-
-  const totalPayment = installment * totalMonths;
-  const totalInterest = Math.max(0, totalPayment - loanPrincipal);
+  const dpAmount = Math.round(price * (dpPct / 100));
+  const loanPrincipal = Math.max(0, price - dpAmount);
+  const fixedMonths = kprSimRateMode === 'tiered' ? Math.round(fixedYears * 12) : tenorMonths;
+  const simulation = kprSimulateSchedule(loanPrincipal, tenorMonths, fixedMonths, fixedRate, floatingRate);
+  const totalInterest = simulation.totalInterest;
   const interestRatio = loanPrincipal > 0 ? (totalInterest / loanPrincipal) * 100 : 0;
-  const bphtb = Math.max(0, price - 60000000) * 0.05;
-  const notaris = 15000000;
-  const firstPayment = dpAmount + installment + bphtb + notaris;
+  const bphtb = Math.max(0, price - KPR_SIM_NPOPTKP) * 0.05;
+  const otherFees = bphtb + KPR_SIM_NOTARIS;
+  const firstPayment = dpAmount + simulation.firstPayment + otherFees;
 
-  // Update UI
-  const displayPrice = document.getElementById('kprDisplayPrice');
   const displayDp = document.getElementById('kprDisplayDp');
+  const displayTenor = document.getElementById('kprTenorDisplay');
   const displayInstallment = document.getElementById('kprMonthlyInstallment');
+  const installmentMeta = document.getElementById('kprInstallmentMeta');
+  const afterFixWrap = document.getElementById('kprAfterFixWrap');
+  const afterFix = document.getElementById('kprAfterFix');
   const displayPrincipal = document.getElementById('kprLoanPrincipal');
-  const displayTenor = document.getElementById('kprTenorMonths');
+  const displayTenorMonths = document.getElementById('kprTenorMonths');
+  const displayRateScheme = document.getElementById('kprRateScheme');
   const displayInterest = document.getElementById('kprTotalInterest');
+  const displayRemaining = document.getElementById('kprRemainingAfterFix');
   const displayFirstPayment = document.getElementById('kprFirstPayment');
+  const displayFirstDp = document.getElementById('kprFirstDp');
+  const displayFirstInstallment = document.getElementById('kprFirstInstallment');
+  const displayFirstFees = document.getElementById('kprFirstFees');
 
-  if (displayPrice) displayPrice.textContent = 'Rp ' + price.toLocaleString('id-ID');
-  if (displayDp) displayDp.textContent = dpPct + '% (Rp ' + dpAmount.toLocaleString('id-ID') + ')';
-  if (displayInstallment) displayInstallment.textContent = 'Rp ' + Math.round(installment).toLocaleString('id-ID') + ' / bln';
-  if (displayPrincipal) displayPrincipal.textContent = 'Rp ' + Math.round(loanPrincipal).toLocaleString('id-ID');
-  if (displayTenor) displayTenor.textContent = totalMonths + ' Bulan (' + tenorYears + ' Thn)';
-  if (displayInterest) displayInterest.textContent = 'Rp ' + Math.round(totalInterest).toLocaleString('id-ID') + ' (' + interestRatio.toFixed(1).replace('.', ',') + '%)';
-  if (displayFirstPayment) displayFirstPayment.textContent = 'Rp ' + Math.round(firstPayment).toLocaleString('id-ID');
+  if (displayDp) displayDp.textContent = `${Math.round(dpPct)}% · ${formatRupiahCur(dpAmount)}`;
+  if (displayTenor) displayTenor.textContent = `${tenorYears} Tahun`;
+  if (displayInstallment) displayInstallment.textContent = formatRupiahCur(simulation.firstPayment);
+  if (displayPrincipal) displayPrincipal.textContent = formatRupiahCur(loanPrincipal);
+  if (displayTenorMonths) displayTenorMonths.textContent = `${tenorMonths} Bulan (${tenorYears} Tahun)`;
+  if (displayInterest) {
+    displayInterest.textContent = `${formatRupiahCur(totalInterest)} (${interestRatio.toFixed(1).replace('.', ',')}%)`;
+  }
+  if (displayFirstPayment) displayFirstPayment.textContent = formatRupiahCur(firstPayment);
+  if (displayFirstDp) displayFirstDp.textContent = formatRupiahCur(dpAmount);
+  if (displayFirstInstallment) displayFirstInstallment.textContent = formatRupiahCur(simulation.firstPayment);
+  if (displayFirstFees) displayFirstFees.textContent = formatRupiahCur(otherFees);
+
+  if (installmentMeta) {
+    installmentMeta.textContent = simulation.tiered
+      ? `Tahun 1 s.d tahun ke-${fixedYears} · Bunga ${kprFormatRate(fixedRate)}%`
+      : `Tahun 1 s.d tahun ke-${tenorYears} · Bunga ${kprFormatRate(fixedRate)}%`;
+  }
+  if (afterFixWrap) afterFixWrap.classList.toggle('is-hidden', !simulation.tiered);
+  if (afterFix && simulation.tiered) {
+    afterFix.textContent = `${formatRupiahCur(simulation.afterFixPayment)} / bln · Bunga ${kprFormatRate(floatingRate)}%`;
+  }
+  if (displayRateScheme) {
+    displayRateScheme.textContent = simulation.tiered
+      ? `Fix ${kprFormatRate(fixedRate)}% (${fixedYears} thn) + floating ${kprFormatRate(floatingRate)}%`
+      : `Fix ${kprFormatRate(fixedRate)}% (${tenorYears} tahun)`;
+  }
+  if (displayRemaining) {
+    displayRemaining.textContent = simulation.tiered
+      ? `${formatRupiahCur(simulation.remainingAfterFix)} · bulan ke-${fixedMonths}`
+      : `${formatRupiahCur(0)} · lunas pada bulan ke-${tenorMonths}`;
+  }
+
+  kprSimLastResult = {
+    price,
+    dpAmount,
+    loanPrincipal,
+    tenorYears,
+    tenorMonths,
+    fixedRate,
+    floatingRate,
+    fixedYears,
+    fixedMonths,
+    firstPayment,
+    monthlyPayment: simulation.firstPayment,
+    afterFixPayment: simulation.afterFixPayment,
+    totalInterest,
+    interestRatio,
+    remainingAfterFix: simulation.remainingAfterFix,
+    tiered: simulation.tiered
+  };
+
+  if (kprSimIncomeAnalyzed) renderKprIncomeAnalysis();
+}
+
+function normalizeKprIncomeInput() {
+  const input = document.getElementById('kprIncomeInput');
+  if (!input) return 0;
+  const raw = kprParseDigits(input.value);
+  if (raw) input.value = raw.toLocaleString('id-ID');
+  return raw;
+}
+
+function onKprIncomeInput() {
+  const input = document.getElementById('kprIncomeInput');
+  if (!input) return;
+  const digits = input.value.replace(/[^\d]/g, '');
+  if (!digits) {
+    input.value = '';
+    return;
+  }
+  input.value = parseInt(digits, 10).toLocaleString('id-ID');
+  if (kprSimIncomeAnalyzed) renderKprIncomeAnalysis();
+}
+
+function onKprIncomeBlur() {
+  normalizeKprIncomeInput();
+}
+
+function analyzeKprIncome(event) {
+  if (event) event.preventDefault();
+  const income = normalizeKprIncomeInput();
+  kprSimIncomeAnalyzed = true;
+  const result = document.getElementById('kprIncomeResult');
+  if (result) result.classList.remove('is-hidden');
+  if (!income) {
+    const badge = document.getElementById('kprIncomeBadge');
+    const note = document.getElementById('kprIncomeNote');
+    const ratioEl = document.getElementById('kprIncomeRatio');
+    const interestEl = document.getElementById('kprIncomeInterest');
+    if (badge) {
+      badge.className = 'kpr-sim-income-badge is-neutral';
+      badge.textContent = 'Belum diisi';
+    }
+    if (note) note.textContent = 'Isi penghasilan bulanan untuk melihat rasio cicilan.';
+    if (ratioEl) ratioEl.textContent = '-';
+    if (interestEl) interestEl.textContent = '-';
+    if (result && window.innerWidth < 1024) result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  renderKprIncomeAnalysis();
+  if (result && window.innerWidth < 1024) result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function renderKprIncomeAnalysis() {
+  const result = document.getElementById('kprIncomeResult');
+  const input = document.getElementById('kprIncomeInput');
+  if (!result || !input || !kprSimLastResult) return;
+  const income = kprParseDigits(input.value);
+  if (!income) return;
+
+  const ratio = (kprSimLastResult.monthlyPayment / income) * 100;
+  let label = 'Sangat Sehat';
+  let tone = 'is-healthy';
+  let advice = 'Rasio di bawah 30% termasuk sangat sehat. Cicilan memberi ruang untuk tabungan dan dana darurat.';
+  if (ratio > 40) {
+    label = 'Waspada';
+    tone = 'is-risk';
+    advice = 'Rasio di atas 40%. Tinjau kembali harga, DP, atau tenor sebelum mengajukan KPR.';
+  } else if (ratio > 35) {
+    label = 'Cukup';
+    tone = 'is-caution';
+    advice = 'Rasio 35% sampai 40% mendekati batas aman. Pertimbangkan DP lebih besar atau tenor lebih panjang.';
+  } else if (ratio > 30) {
+    label = 'Sehat';
+    tone = 'is-healthy';
+    advice = 'Rasio 30% sampai 35% masih dalam batas aman umum. Jaga dana darurat tetap tersedia.';
+  }
+
+  const badge = document.getElementById('kprIncomeBadge');
+  const note = document.getElementById('kprIncomeNote');
+  const ratioEl = document.getElementById('kprIncomeRatio');
+  const interestEl = document.getElementById('kprIncomeInterest');
+  const ratioText = `${ratio.toFixed(1).replace('.', ',')}%`;
+
+  if (badge) {
+    badge.className = `kpr-sim-income-badge ${tone}`;
+    badge.textContent = label;
+  }
+  if (note) {
+    note.textContent = `Cicilan ${formatRupiahCur(kprSimLastResult.monthlyPayment)} per bulan setara ${ratioText} dari penghasilan ${formatRupiahCur(income)}. ${advice}`;
+  }
+  if (ratioEl) ratioEl.textContent = ratioText;
+  if (interestEl) {
+    interestEl.textContent = `${formatRupiahCur(kprSimLastResult.totalInterest)} (${kprSimLastResult.interestRatio.toFixed(1).replace('.', ',')}%)`;
+  }
+}
+
+function handleKprSimSubmit(event) {
+  if (event) event.preventDefault();
+  updateKprFromSlider();
+  const result = document.getElementById('kprSimResult');
+  if (result && window.innerWidth < 1024) {
+    result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 }
 
 /* FAQ Accordion Controller */
@@ -16134,206 +16658,142 @@ function formatRupiahJuta(val) {
   return `Rp ${jt} Juta`;
 }
 
-const PACKAGE_TIER_LOTS = {
-  diamond: {
-    osaka: [
-      { code: 'A.08', lt: '110 m²', dim: '8.0m × 13.75m', lb: 'LB 80 & 110 m²', price: 'Rp 1,005 M – Rp 1,15 M', note: 'Hook Boulevard' },
-      { code: 'A.09', lt: '110 m²', dim: '8.0m × 13.75m', lb: 'LB 110 m²', price: 'Rp 1,150 Milyar', note: 'Boulevard Utama' }
-    ],
-    nagoya: [
-      { code: 'B.05', lt: '99 m²', dim: '6.0m × 16.5m', lb: 'LB 80 & 110 m²', price: 'Rp 925 Jt – Rp 1,045 M', note: 'Taman Samping' },
-      { code: 'B.06', lt: '99 m²', dim: '6.0m × 16.5m', lb: 'LB 110 m²', price: 'Rp 1,045 Milyar', note: 'Premium Tengah' },
-      { code: 'B.07', lt: '99 m²', dim: '6.0m × 16.5m', lb: 'LB 110 m²', price: 'Rp 1,095 Milyar', note: 'Hook Belakang' }
-    ]
-  },
-  platinum: {
-    tokyo: [
-      { code: 'B.1', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 80 m²', price: 'Rp 960 Juta', note: 'Dekat Main Gate' },
-      { code: 'B.2', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 80 m²', price: 'Rp 940 Juta', note: 'Sisi Timur' },
-      { code: 'B.3', lt: '93 m²', dim: '7.5m × 12.4m', lb: 'LB 60 & 75 m²', price: 'Rp 775 Juta', note: 'Lahan Segitiga Unik' },
-      { code: 'B.4', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 80 m²', price: 'Rp 960 Juta', note: 'Sisi Barat' },
-      { code: 'B.5', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 80 m²', price: 'Rp 940 Juta', note: 'Sisi Barat' },
-      { code: 'B.6', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 70 m²', price: 'Rp 850 Juta', note: 'Sisi Barat' },
-      { code: 'B.7', lt: '125 m²', dim: '10.0m × 12.5m', lb: 'LB 80 & 95 m²', price: 'Rp 1,090 Milyar', note: 'Lahan Terluas / Hook' }
-    ],
-    nagoya: [
-      { code: 'A.02', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 95 m²', price: 'Rp 925 Juta', note: 'Boulevard Row 10m' },
-      { code: 'A.03', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 95 m²', price: 'Rp 910 Juta', note: 'Sirkulasi Optimal' },
-      { code: 'A.04', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 95 m²', price: 'Rp 890 Juta', note: 'Kavling Favorit' },
-      { code: 'A.05', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 70 m²', price: 'Rp 800 Juta', note: 'Hemat 2 Lantai' },
-      { code: 'A.06', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 70 m²', price: 'Rp 800 Juta', note: 'Hemat 2 Lantai' },
-      { code: 'A.07', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 95 m²', price: 'Rp 890 Juta', note: 'Kavling Favorit' },
-      { code: 'A.08', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 95 m²', price: 'Rp 920 Juta', note: 'Dekat Clubhouse' },
-      { code: 'A.09', lt: '88 m²', dim: '6.0m × 14.6m', lb: 'LB 95 m²', price: 'Rp 935 Juta', note: 'Boulevard Utama' }
-    ],
-    osaka: [
-      { code: 'A.01', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 95 m²', price: 'Rp 960 Juta', note: 'Sisi Kiri Depan' },
-      { code: 'A.02', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 95 m²', price: 'Rp 930 Juta', note: 'Sisi Kiri' },
-      { code: 'A.03', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 70 m²', price: 'Rp 840 Juta', note: 'Opsi Compact' },
-      { code: 'A.04', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 95 m²', price: 'Rp 930 Juta', note: 'Sisi Kiri' },
-      { code: 'A.05', lt: '90 m²', dim: '7.5m × 12.0m', lb: 'LB 95 m²', price: 'Rp 960 Juta', note: 'Sisi Kiri Ujung' },
-      { code: 'A.06', lt: '100 m²', dim: '8.0m × 12.5m', lb: 'LB 95 m²', price: 'Rp 1,025 Milyar', note: 'Sisi Kanan Atas' },
-      { code: 'A.07', lt: '100 m²', dim: '8.0m × 12.5m', lb: 'LB 70 m²', price: 'Rp 905 Juta', note: 'Sisi Kanan Tengah' }
-    ]
-  },
-  gold: {
-    nagoya: [
-      { code: 'B.02', lt: '63 m²', dim: '6.0m × 10.5m', lb: 'LB 75 m²', price: 'Rp 650 Juta', note: 'Tersedia · Siap Bangun' },
-      { code: 'B.03', lt: '63 m²', dim: '6.0m × 10.5m', lb: 'LB 75 m²', price: 'Rp 650 Juta', note: 'Tersedia · Siap Bangun' },
-      { code: 'B.04', lt: '63 m²', dim: '6.0m × 10.5m', lb: 'LB 75 m²', price: 'Rp 650 Juta', note: 'Tersedia · Siap Bangun' }
-    ]
-  },
-  ekonomis: {
-    nagoya: [
-      { code: 'B.02 - B.04', lt: 'LT 63 m²', dim: '6.0m × 10.5m', lb: 'LB 60 & 75 m²', price: 'Rp 645 Juta', note: '3 Kavling Nagoya' },
-      { code: 'A.05 - A.06', lt: 'LT 88 m²', dim: '6.0m × 14.6m', lb: 'LB 70 & 95 m²', price: 'Rp 860 Juta', note: '2 Kavling Hemat' },
-      { code: 'B.05', lt: 'LT 99 m²', dim: '6.0m × 16.5m', lb: 'LB 80 & 110 m²', price: 'Rp 990 Juta', note: '1 Kavling Luas' }
-    ],
-    tokyo: [
-      { code: 'B.3', lt: 'LT 93 m²', dim: '7.5m × 12.4m', lb: 'LB 60 & 75 m²', price: 'Rp 835 Juta', note: 'Lahan Unik Segitiga' },
-      { code: 'B.6', lt: 'LT 90 m²', dim: '7.5m × 12.0m', lb: 'LB 70 & 95 m²', price: 'Rp 910 Juta', note: 'Opsi Compact Tokyo' }
-    ],
-    osaka: [
-      { code: 'A.03', lt: 'LT 90 m²', dim: '7.5m × 12.0m', lb: 'LB 70 & 95 m²', price: 'Rp 900 Juta', note: 'Opsi Hemat Osaka' },
-      { code: 'A.07', lt: 'LT 100 m²', dim: '8.0m × 12.5m', lb: 'LB 70 & 95 m²', price: 'Rp 970 Juta', note: 'Lahan 100m² Hemat' }
-    ]
-  }
-};
+let lastSiteplanTrigger = null;
 
-function renderPackageDropdownLots(tier, clusterKey) {
-  const container = document.getElementById(`pkgSpLotList_${tier}`);
-  const countEl = document.getElementById(`pkgSpLotCount_${tier}`);
-  const bannerEl = document.getElementById(`pkgSpBanner_${tier}`);
-  if (!container) return;
-
-  const cluster = (clusterKey || 'nagoya').toLowerCase();
-  const lots = PACKAGE_TIER_LOTS[tier]?.[cluster] || [];
-
-  if (countEl) {
-    countEl.textContent = `${lots.length} Kavling`;
-  }
-
-  if (bannerEl) {
-    const clusterName = cluster === 'osaka' ? 'Klaster Osaka' : (cluster === 'tokyo' ? 'Klaster Tokyo' : 'Klaster Nagoya');
-    const lotCodes = lots.map(l => l.code).join(', ');
-    bannerEl.innerHTML = `
-      <span class="pshb-cluster">${clusterName.toUpperCase()}</span>
-      <span class="pshb-text">Lahan Paket ${tier.toUpperCase()}: <strong>${lotCodes || 'Semua Lahan'}</strong></span>
-    `;
-  }
-
-  if (lots.length === 0) {
-    container.innerHTML = `<p style="font-size: 11px; color: #728278; grid-column: 1 / -1; margin: 4px 0;">Tidak ada kavling di klaster ini untuk paket terpilih.</p>`;
-    return;
-  }
-
-  container.innerHTML = lots.map(item => `
-    <div class="pkg-lot-chip" onclick="goToPackageSitePlan('${tier}', '${cluster}', '${item.code}')" title="Klik untuk lihat kavling ${item.code} di Master Site Plan">
-      <div class="plc-header">
-        <span class="plc-code">${item.code}</span>
-        <span class="plc-lt">${item.lt}</span>
-      </div>
-      <div class="plc-body">
-        <span class="plc-dim">${item.dim}</span>
-        <strong class="plc-price">${item.price}</strong>
-        <span class="plc-note">${item.note}</span>
-      </div>
-    </div>
-  `).join('');
+function getMatchingUnitsForPackage(tier) {
+  const units = (typeof PRICELIST_30_UNITS !== 'undefined' ? PRICELIST_30_UNITS : []);
+  return units.filter(u => isLotMatchingPackage(u.cluster, u.id, tier));
 }
 
-function togglePackageSiteplanDropdown(tier, event) {
-  if (event) {
-    event.stopPropagation();
-    event.preventDefault();
-  }
-  const dropdown = document.getElementById(`pkgDropdown_${tier}`);
-  const chevron = document.getElementById(`pcdbChevron_${tier}`);
+function renderPkgSiteplanDropdownContent(tier, selectedCluster = null) {
+  const matching = getMatchingUnitsForPackage(tier);
+  const clusters = Array.from(new Set(matching.map(u => u.cluster)));
+  const activeCluster = (selectedCluster && clusters.includes(selectedCluster)) ? selectedCluster : (clusters[0] || 'nagoya');
+  const clusterUnits = matching.filter(u => u.cluster === activeCluster);
+  const cfg = PACKAGE_TIER_CONFIG[tier] || PACKAGE_TIER_CONFIG.gold;
+
+  return `
+    <div class="psd-head">
+      <span class="psdh-eyebrow">${escapeStudioHtml(cfg.name)} · ${matching.length} Kavling</span>
+      <div class="psd-cluster-tabs" role="tablist" aria-label="Pilih klaster ${escapeStudioHtml(cfg.name)}">
+        ${clusters.map(cl => {
+          const label = cl.charAt(0).toUpperCase() + cl.slice(1);
+          const count = matching.filter(u => u.cluster === cl).length;
+          return `<button type="button" role="tab" aria-selected="${cl === activeCluster}"
+            class="psd-cluster-tab ${cl === activeCluster ? 'is-active' : ''}"
+            onclick="selectPkgSiteplanCluster('${tier}', '${cl}', this)">${label} (${count})</button>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="psd-lots-grid">
+      ${clusterUnits.map(u => {
+        const down = cfg.isEco ? getUnitDowngradeData(u.cluster, u.id) : null;
+        const priceVal = down ? down.ck : u.ck;
+        const priceShort = priceVal >= 1000000000
+          ? `Rp ${(priceVal / 1000000000).toFixed(2).replace(/\.?0+$/, '').replace('.', ',')} M`
+          : `Rp ${Math.round(priceVal / 1000000)} Jt`;
+        return `
+          <button type="button" class="psd-lot-chip"
+            onclick="selectPkgSiteplanUnit('${tier}', '${u.cluster}', '${u.id}')">
+            <strong>${u.id}</strong>
+            <span>LT ${u.lt}m² · ${priceShort}</span>
+          </button>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function selectPkgSiteplanCluster(tier, cluster, btnEl) {
+  const dropdown = btnEl ? btnEl.closest('.pkg-siteplan-dropdown') : null;
   if (!dropdown) return;
+  dropdown.innerHTML = renderPkgSiteplanDropdownContent(tier, cluster);
+}
+
+function selectPkgSiteplanUnit(tier, cluster, lotId) {
+  currentSelectedPackageTier = tier;
+  isSiteplanPkgFilterActive = true;
+  if (typeof openUnitDetail === 'function') {
+    openUnitDetail(cluster, lotId);
+  }
+}
+
+function openEmbeddedSiteplan(tier, event) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    lastSiteplanTrigger = event.currentTarget;
+  }
+
+  const btn = event ? event.currentTarget : document.querySelector(`.btn-pkg-siteplan-toggle[onclick*="'${tier}'"]`);
+  const card = btn ? btn.closest('.katalog-pkg-card') : null;
+  if (!card) return;
+
+  let dropdown = card.querySelector('.pkg-siteplan-dropdown');
+  if (!dropdown) {
+    dropdown = document.createElement('div');
+    dropdown.className = 'pkg-siteplan-dropdown';
+    dropdown.setAttribute('data-pkg-tier', tier);
+    const actionsGroup = btn.closest('.pkg-card-actions-group');
+    if (actionsGroup) {
+      actionsGroup.insertAdjacentElement('afterend', dropdown);
+    } else {
+      card.appendChild(dropdown);
+    }
+  }
 
   const willOpen = !dropdown.classList.contains('is-open');
 
-  // Close any other open dropdowns for a clean accordion effect
+  // Close other open package dropdowns
   document.querySelectorAll('.pkg-siteplan-dropdown.is-open').forEach((el) => {
+    if (el !== dropdown) el.classList.remove('is-open');
+  });
+  document.querySelectorAll('.btn-pkg-siteplan-toggle .pcdb-chevron.is-open').forEach((el) => {
     el.classList.remove('is-open');
   });
-  document.querySelectorAll('.pcdb-chevron.is-open').forEach((el) => {
-    el.classList.remove('is-open');
+  document.querySelectorAll('.btn-pkg-siteplan-toggle[aria-expanded="true"]').forEach((el) => {
+    el.setAttribute('aria-expanded', 'false');
   });
 
   if (willOpen) {
+    dropdown.innerHTML = renderPkgSiteplanDropdownContent(tier);
     dropdown.classList.add('is-open');
+    const chevron = btn.querySelector('.pcdb-chevron');
     if (chevron) chevron.classList.add('is-open');
-    // Initialize lot chips for the active cluster pill
-    const activeBtn = dropdown.querySelector('.pscp-btn.is-active');
-    const imgBox = document.getElementById(`pkgSpImgBox_${tier}`);
-    const initialCluster = imgBox?.dataset.cluster || (tier === 'diamond' ? 'osaka' : (tier === 'platinum' ? 'tokyo' : 'nagoya'));
-    renderPackageDropdownLots(tier, initialCluster);
+    btn.setAttribute('aria-expanded', 'true');
+  } else {
+    dropdown.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
   }
 }
 
-function switchPackageDropdownCluster(tier, clusterKey, imgSrc, btnEl, event) {
-  if (event) {
-    event.stopPropagation();
-    event.preventDefault();
-  }
-  const imgBox = document.getElementById(`pkgSpImgBox_${tier}`);
-  const imgEl = document.getElementById(`pkgSpImg_${tier}`);
-  if (imgBox) {
-    imgBox.dataset.cluster = clusterKey;
-  }
-  if (imgEl) {
-    imgEl.src = imgSrc;
-  }
-  if (btnEl && btnEl.parentElement) {
-    btnEl.parentElement.querySelectorAll('.pscp-btn').forEach((b) => b.classList.remove('is-active'));
-    btnEl.classList.add('is-active');
-  }
-  renderPackageDropdownLots(tier, clusterKey);
+function closeEmbeddedSiteplan() {
+  const panel = document.getElementById('panelSitePlan');
+  if (!panel || !panel.classList.contains('is-embedded-overlay')) return;
+
+  panel.classList.remove('is-embedded-overlay');
+  panel.style.setProperty('display', 'none', 'important');
+  panel.removeAttribute('role');
+  panel.removeAttribute('aria-modal');
+  panel.removeAttribute('aria-label');
+
+  const shell = document.getElementById('phoneShell');
+  if (shell) shell.classList.remove('is-siteplan-embedded');
+
+  const unit = document.getElementById('panelUnit');
+  if (unit) unit.inert = false;
+  const bar = document.querySelector('.landing-bottom-bar');
+  if (bar) bar.inert = false;
+
+  if (lastSiteplanTrigger && lastSiteplanTrigger.isConnected) lastSiteplanTrigger.focus();
+  lastSiteplanTrigger = null;
 }
 
-function goToSitePlanCluster(clusterKey, lotNum) {
-  const cluster = clusterKey || 'nagoya';
-  switchLandingTab('SitePlan');
-  setTimeout(() => {
-    switchBerandaLotCluster(cluster);
-    if (typeof switchLandingSiteplan === 'function') {
-      switchLandingSiteplan(cluster);
-    }
-    if (lotNum && typeof selectBerandaLot === 'function') {
-      const cleanLot = lotNum.split(' ')[0].replace(/[^A-Za-z0-9.]/g, '');
-      const data = SITEPLAN_DATA[cluster] || SITEPLAN_DATA.nagoya;
-      const target = data.lots.find(l => l.id === cleanLot || normalizeLotId(l.id) === normalizeLotId(cleanLot));
-      selectBerandaLot(target ? target.id : cleanLot, cluster);
-    }
-    const mapEl = document.getElementById('pageMasterPlan') || document.getElementById('secMasterPlan');
-    if (mapEl) {
-      mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, 140);
-}
-
-function goToPackageSitePlan(tier, clusterKey, lotNum) {
-  const cluster = clusterKey || 'nagoya';
-  currentSelectedPackageTier = tier || 'gold';
-  isSiteplanPkgFilterActive = true;
-
-  switchLandingTab('SitePlan');
-  setTimeout(() => {
-    switchBerandaLotCluster(cluster);
-    updateSiteplanPackageBanner(currentSelectedPackageTier);
-    if (lotNum) {
-      const cleanLot = lotNum.split(' ')[0].replace(/[^A-Za-z0-9.]/g, '');
-      const data = SITEPLAN_DATA[cluster] || SITEPLAN_DATA.nagoya;
-      const target = data.lots.find(l => l.id === cleanLot || normalizeLotId(l.id) === normalizeLotId(cleanLot));
-      selectBerandaLot(target ? target.id : cleanLot, cluster);
-    }
-    const mapEl = document.getElementById('pageMasterPlan') || document.getElementById('secMasterPlan');
-    if (mapEl) {
-      mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, 140);
-}
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const panel = document.getElementById('panelSitePlan');
+  if (panel && panel.classList.contains('is-embedded-overlay')) closeEmbeddedSiteplan();
+});
 
 function selectPackageTier(tier) {
   currentSelectedPackageTier = tier || 'gold';

@@ -6459,3 +6459,283 @@
 - **Verification**:
   - `styles.css` brace depth `0`.
   - Chrome DevTools across all 6 views (`Beranda`, `SuratCinta`, `SitePlan`, `Fasilitas`, `Unit`, `UnitDetail`): `overflowX: 0`, `brokenImgs: 0`, `lastCellRight === gridRight`, `smallTargets` & `tinyFonts` substantially reduced.
+
+---
+
+### [2026-12-08] Progress #206: Restore Login and Register View, Fix aria-hidden Focus Warning (`index.html`, `app.js`)
+- **Context & Objective**: User reported the login and register views no longer looked like before and asked about a Chrome warning in the console. The warning was `Blocked aria-hidden on an element because its descendant retained focus`, pointing at `<button.auth-login-back>` inside `#authView`.
+- **Key Changes Implemented**:
+  - `index.html`: Replaced the `auth-login-shell` / `auth-login-panel` markup introduced in commit `49d279b` with the previous `auth-topbar` + `auth-scroll` + `auth-tabs` markup. The newer classes never had CSS in `styles.css`, so the view rendered unstyled: the shell grew to 3363px tall, the art column stacked below the form, and the page scrolled horizontally.
+  - `app.js` (`setAuthMode`): sync `.auth-tab.is-active` and `aria-pressed` so the Masuk and Daftar tabs reflect the active form.
+  - `app.js` (`closeAuthPage`, `closePaymentPage`): blur the focused descendant before setting `aria-hidden="true"`, so Chrome no longer blocks the attribute or logs the warning.
+- **Verification**:
+  - `node --check app.js` OK.
+  - Playwright (Chrome, cache disabled) at 1440x900 and 390x844: login and register screenshots show the old topbar + tabs layout, tabs switch forms and aria-pressed, back button closes the view with focus moved to `BODY`.
+  - Console after opening, switching to Daftar, and closing with Enter on the back button: zero warnings and zero page errors.
+  - Widths 360, 375, 390, 414, 768, 1440 px: `overflowX: 0`, `#authView` scroll overflow `0`, tab targets 44px tall, back button 44x44. Empty login submit shows "Isi email dan kata sandi terlebih dahulu."
+- **Status**: Implemented and verified locally. Not committed; no push.
+
+---
+
+### [2026-12-08] Progress #207: Admin Kavling Berbasis SQLite dan Integrasi Harga/Status ke Situs Publik (`db.js`, `server.js`, `admin.html`, `admin.css`, `admin.js`, `app.js`, `styles.css`, `index.html`)
+
+- **Context & Objective**: Pemilik perlu mengelola status kavling (Tersedia, Booking, Terjual) dan mengganti harga tanpa mengedit kode. Login dan daftar pembeli juga harus mengikuti referensi split-screen: form di kiri, foto proyek besar di kanan, dan band foto di atas pada mobile.
+- **Key Changes Implemented**:
+  - `db.js`: SQLite via `node:sqlite` di `data/app.db` (gitignored). Tabel `lots`, `admins`, `sessions`, `meta`; seed 31 kavling (30 unit aktif + Nagoya A.01 terjual), admin awal `admin` / `admin123` dengan `must_change_password = 1`.
+  - `server.js`: server statis plus API `GET /api/lots`, `POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/me`, `POST /api/admin/password`, `GET /api/admin/lots`, `PATCH /api/admin/lots/:cluster/:code`. Cookie HttpOnly SameSite=Lax 12 jam, scrypt + timingSafeEqual, cek Origin untuk request mutasi, rate limit login 5 gagal per 15 menit, batas body 64 KB, validasi harga 0 sampai 50 miliar, blokir `/data`, `/server.js`, `/db.js`, `/progress.md`, dan path traversal.
+  - `admin.html`, `admin.css`, `admin.js`: halaman `/admin` dengan login, dialog wajib ganti password saat login pertama, ringkasan 4 status, filter cluster/status/cari, tabel desktop dan kartu mobile, ubah status langsung, dialog ubah 4 harga plus catatan internal, toast, dan logout.
+  - `app.js`: lapisan `LOT_OVERRIDES` memuat `/api/lots` saat DOMContentLoaded lalu memperbarui `PRICELIST_30_UNITS`, `SITEPLAN_DATA`, `CATALOG_INVENTORY`, `SHOWCASE_CLUSTER_DATA`, `HOUSE_UNITS`, `PRICE_CATALOG`, dan `SURAT_CALC_UNITS`. Harga turunan ekonomi ikut diskalakan. Status Booking tampil amber di katalog, siteplan, detail, dan badge, serta booking diblokir untuk unit Booking/Terjual. `openAuthPage` memakai selector `.auth-scroll` yang benar.
+  - `index.html`, `styles.css`: login dan daftar memakai split card: panel form putih, foto `assets/drive/gate-senja.jpg` di kanan, brand hijau/emas. Mobile memakai band foto 148 px di atas panel. Ditambah link Lupa kata sandi, form reset yang sebelumnya tidak ada di markup, pembatas "atau", tombol Google/Facebook nonaktif berlabel "Segera", dan copyright.
+- **Verification**:
+  - `node --check` lulus untuk `app.js`, `admin.js`, `server.js`, `db.js`.
+  - API: 31 kavling; PATCH dengan Origin mengubah status/harga; PATCH tanpa Origin 403; percobaan login gagal ke-6 mengembalikan 429; restart server mempertahankan data.
+  - Playwright Chrome 1440: login admin `admin/admin123` memunculkan dialog wajib ganti password; dashboard 31 baris dan 31 kartu; ubah status dan harga tersimpan; password dikembalikan ke `admin123`, flag wajib ganti diaktifkan kembali.
+  - Propagasi: perubahan Tokyo B.03 ke Booking dan Rp 800 juta tampil konsisten di katalog, siteplan, showcase, price matrix, kalkulator, detail ("Sedang Booking"), dan booking ditolak dengan toast. Perubahan Tokyo B.04 ke Rp 999 juta tampil di detail, modal booking, dan halaman pembayaran; data uji dikembalikan ke nilai awal.
+  - Auth split di 1440, 900, 390, 360, 414: tanpa overflow horizontal, input 46 sampai 48 px, tombol 44 sampai 48 px, foto termuat. Alur daftar, login, lupa kata sandi, dan reset diuji berhasil tanpa page error.
+  - Admin mobile 360/390/414: tabel tersembunyi, 31 kartu, select dan tombol 44 px, tanpa overflow. Tablet 768 memakai tabel dengan scroll internal.
+- **Status**: Implemented and verified locally. Jalankan `npm start` lalu buka `http://localhost:3000/admin`. Database lokal tidak di-commit. No commit, no push.
+
+---
+
+---
+
+### [2026-12-08] Progress #208: Redesign Kalkulator KPR Mengikuti Alur Simulasi Rumah123 (`index.html`, `app.js`, `styles.css`, `DESIGN.md`)
+
+- **Context & Objective**: User meminta kalkulator KPR dibuat seperti halaman simulasi KPR Rumah123. Bagian lama memakai slider harga, slider DP, dropdown tenor, dan dropdown bunga. Bagian baru harus memisahkan form rencana KPR dan panel hasil, mendukung bunga Fix dan Berjenjang, serta menampilkan estimasi pembayaran pertama, total bunga, sisa pinjaman, dan analisa penghasilan tanpa memakai data promo bank yang belum terverifikasi.
+- **Key Changes Implemented**:
+  - `index.html`: Mengganti markup `#secKalkulatorKpr` dengan form `Isi Rencana KPR` berisi harga properti, DP 0 sampai 90 persen, mode bunga Fix atau Berjenjang, bunga fix, masa bunga fix, bunga floating, tenor 10 sampai 25 tahun, dan tombol Simulasikan. Panel hasil memuat angsuran bulanan, angsuran setelah masa fix, estimasi pembayaran pertama, jumlah pinjaman, periode, skema bunga, total bunga, dan sisa pinjaman. Panel analisa penghasilan memuat input penghasilan, badge rasio, catatan, dan dua metrik.
+  - `app.js`: Mengganti `updateKprFromSlider` dengan kalkulasi anuitas dan simulasi jadwal bulanan. Mode Fix memakai satu bunga sampai tenor selesai. Mode Berjenjang memakai bunga fix pada masa fix lalu menghitung ulang angsuran dengan bunga floating pada sisa tenor. Ditambah format input rupiah, sinkron slider DP dan tenor, toggle mode bunga, analisa rasio cicilan terhadap penghasilan, dan scroll ke hasil saat tombol Simulasikan ditekan di layar kecil.
+  - `styles.css`: Mengganti gaya kalkulator lama dengan `.kpr-sim-*`. Desktop 1024 px ke atas memakai dua kolom form dan hasil. Tablet 768 px dan mobile memakai satu kolom. Panel hasil memakai forest green dengan angka gold. Semua kontrol terlihat memiliki target sentuh minimal 44 px. Teks kecil minimal 10 px. Tidak ada overflow horizontal.
+  - `DESIGN.md`: Menambahkan arah desain project yang diambil dari implementasi berjalan: identitas Japandi, palet forest green dan gold, tipografi Cormorant Garamond dan Plus Jakarta Sans, dial ENERGY 3 / RHYTHM 3 / MOTION 2, aturan layout mobile, serta batas simulasi KPR.
+- **Verification**:
+  - `node --check` lulus untuk `app.js`, `server.js`, `db.js`, dan `admin.js`. CSS brace depth 0 dengan minimum 0.
+  - Playwright Chrome 1440: harga Rp 800.000.000, DP 30 persen, tenor 20 tahun, bunga fix 8,50 persen menghasilkan angsuran Rp 4.859.810, pinjaman Rp 560.000.000, total bunga Rp 606.354.426 (108,3 persen), dan pembayaran pertama Rp 296.859.810. Tidak ada page error.
+  - Mode Berjenjang 5 tahun fix 8,50 persen lalu floating 11 persen menampilkan angsuran setelah fix Rp 5.609.245 per bulan dan sisa pinjaman Rp 493.512.225 pada bulan ke-60.
+  - Analisa penghasilan: Rp 15.000.000 menghasilkan rasio 32,4 persen dengan badge Sehat; Rp 12.000.000 menghasilkan 40,2 persen dengan badge Waspada; Rp 8.000.000 menghasilkan 60,3 persen dengan badge Waspada. Angka mengikuti skema yang sedang aktif.
+  - Mobile 360, 375, 390, dan 414: overflow horizontal 0, overflow section 0, tidak ada target terlihat di bawah 44 px. Tombol Simulasikan menggulir panel ke hasil. Screenshot 360 dan 390 diperiksa.
+  - Tablet 768, laptop 1024, dan desktop 1280: overflow horizontal 0. Layout 768 satu kolom, 1024 dan 1280 dua kolom.
+  - Eyebrow `SIMULASI KPR` dinaikkan ke 10 px melalui override khusus section agar memenuhi batas teks minimum tanpa mengubah kelas global. Pemeriksaan ulang 360, 375, 390, 414, 768, 1024, dan 1280 tetap tanpa overflow dan tanpa target kecil.
+  - Keyboard: Tab dari harga melewati DP, slider DP, tombol Fix dan Berjenjang, bunga, tenor, Simulasikan, penghasilan, dan Analisa. Input memakai cincin fokus 3 px pada pembungkus, kontrol lain memakai outline native. Enter pada Berjenjang mengubah `aria-pressed` dan menampilkan field floating.
+  - `prefers-reduced-motion: reduce` sekarang mematikan transisi kontrol KPR dan transform tombol Simulasikan. Playwright dengan `reducedMotion: reduce` membaca durasi transisi 0s untuk money, submit, dan tombol Analisa.
+  - Kontras teks kecil diperbaiki: placeholder, help, skala slider, dan label metrik sekarang `#5c6860` pada putih atau krem, sekitar 5,8:1. Disclaimer dan label baris pada panel hijau memakai alpha 0,68, sekitar 6,7:1. Tag gold `#8c6b2d` pada krem sekitar 4,6:1.
+  - Regresi publik dan admin lulus: 31 override, Tokyo B.03 Tersedia Rp 775 juta di katalog, siteplan, showcase, price catalog, dan kalkulator surat; detail unit menampilkan Book Now; admin memunculkan dialog wajib ganti password; tidak ada page error.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+---
+
+### [2026-12-08] Progress #209: Auth Full-Bleed Tanpa Bingkai Hijau dan Perbaikan Warning aria-hidden Modal Unit Tersimpan (`styles.css`, `app.js`)
+
+- **Context & Objective**: User meminta halaman Masuk dan Daftar memenuhi seluruh halaman tanpa frame hijau di luar, serta menanyakan error pada screenshot console. Screenshot menampilkan dua kegagalan tile ArcGIS `ERR_CONNECTION_RESET` dan warning `Blocked aria-hidden on an element because its descendant retained focus` pada modal Unit Tersimpan.
+- **Key Changes Implemented**:
+  - `styles.css`: `#authView` sekarang full-bleed dengan padding 0 dan latar krem. `.auth-shell` mengisi 100 persen lebar dan tinggi, tanpa border radius dan tanpa shadow. Desktop tetap split form dan foto. Mobile dan tablet memakai band foto 148 px di atas panel form, tanpa margin luar dan tanpa sudut membulat.
+  - `styles.css`: Kolom form, topbar, dan copyright dibatasi 560 px lalu dipusatkan di panel agar tetap nyaman di layar 1920 px. Mobile memakai lebar penuh.
+  - `styles.css`: Tombol `Daftar sekarang`, `Masuk di sini`, dan `Kembali masuk` dinaikkan ke target 44 px. Teks emas pada latar terang digelapkan dari `#9d7837` ke `#8c6b2d`. Teks muted `#857b6f` diganti `#5c6860`. Placeholder input diberi warna `#5c6860`. Label 9,5 px dinaikkan ke 10 px.
+  - `index.html`: Foto auth diberi `width="1651"`, `height="953"`, dan `fetchpriority="high"` agar ruang gambar sudah dicadangkan dan gambar utama dimuat lebih awal.
+  - `styles.css`: `prefers-reduced-motion: reduce` mematikan animasi masuk auth dan transisi tombol auth.
+  - `app.js`: `openSavedUnitsModal` sekarang mengatur `aria-hidden="false"` dan memindahkan fokus ke tombol Kembali. `closeSavedUnitsModal` memblur fokus di dalam modal sebelum mengatur `aria-hidden="true"` dan menyembunyikan modal.
+- **Verification**:
+  - `node --check app.js` OK. CSS brace 0, minimum 0.
+  - Auth 360, 390, 414, 768, 900, 1024, 1440, 1920: `.auth-shell` tepat seukuran viewport, padding `#authView` 0, radius 0, shadow none, overflow horizontal 0, target di bawah 44 px kosong, font di bawah 10 px kosong.
+  - Desktop 1440: panel form 702 px, foto 738 px, submit 488x48, tombol daftar 97x44. Mobile 390: foto 390x148, panel 390x696. Tablet 768: foto 768x148, panel 768x876.
+  - Daftar akun, login, lupa kata sandi, dan reset kata sandi lulus di Playwright. Setelah register akun tampil; login kembali berhasil; reset menampilkan toast sukses.
+  - Modal Unit Tersimpan: saat dibuka `aria-hidden=false`, fokus berada pada tombol Kembali; setelah Enter modal `display=none`, `aria-hidden=true`, fokus kembali ke `BODY`, tanpa warning `aria-hidden`.
+  - Reduced motion auth 390: `animationName` view `none`, durasi transisi submit dan back `0s`, overflow horizontal 0.
+  - ArcGIS: `requestfailed` menunjuk `https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/...` dengan `net::ERR_CONNECTION_RESET`. `curl` ke host yang sama juga gagal `Send failure: Connection was reset`. Error berasal dari koneksi layanan tile eksternal, bukan dari kode auth. Screenshot menampilkan `World_Imagery`, sedangkan kode lokal memakai `World_Street_Map`, jadi screenshot dapat berasal dari cache atau deploy lain.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+---
+
+### [2026-12-08] Progress #210: Ganti Host Tile ArcGIS dan Tambah Fallback OpenStreetMap (`app.js`, `scratch/map-tile-check.js`)
+
+- **Context & Objective**: Tile ArcGIS pada screenshot console gagal dengan `net::ERR_CONNECTION_RESET`. Host lama `server.arcgisonline.com` juga gagal diuji dengan `curl`, sedangkan `services.arcgisonline.com` merespons HTTP 200. User meminta provider tile diganti atau diberi fallback agar error hilang tanpa mengubah desain halaman.
+- **Key Changes Implemented**:
+  - `app.js`: Host utama tile diganti dari `server.arcgisonline.com` ke `services.arcgisonline.com` dengan layer `World_Street_Map`, sehingga tampilan peta Esri tetap sama.
+  - `app.js`: Ditambah `addBaseTileLayer(map)` yang memasang tile utama dan mendengarkan event `tileerror`. Pada error pertama, layer utama dilepas sekali lalu diganti tile OpenStreetMap `https://tile.openstreetmap.org/{z}/{x}/{y}.png` dengan atribusi yang benar.
+  - `app.js`: `setupLeafletMap` dan `initDetailUnitLeafletMap` sekarang memakai `addBaseTileLayer(map)` sehingga peta Beranda, peta taman, dan peta detail unit mendapat perilaku fallback yang sama.
+  - `scratch/map-tile-check.js`: Test Playwright baru untuk memeriksa host tile, jumlah tile termuat, request gagal, status non-200, dan error console pada kondisi normal serta kondisi host Esri diblokir.
+- **Verification**:
+  - `node --check app.js` dan `node --check scratch/map-tile-check.js` lulus.
+  - Muat normal desktop 1440: Beranda 18/18 tile termuat, peta taman 1/1, detail unit 18/18, semua dari `services.arcgisonline.com`. Request tile gagal 0, status non-200 0, error console terkait tile 0.
+  - Fallback paksa dengan `page.route` memblokir `services.arcgisonline.com`: Beranda 18/18 tile, peta taman 1/1, detail unit 18/18 semuanya termuat dari `tile.openstreetmap.org`. Request Esri yang diblokir memang tercatat gagal sebelum fallback aktif, tetapi peta tetap tampil dan dapat dipakai.
+  - Container `modalLeafletMap` tidak ada di DOM saat test karena modal radius tidak dirender, jadi tidak dihitung sebagai kegagalan. Peta yang dipakai halaman adalah Beranda, taman, dan detail unit.
+  - `rg` memastikan tidak ada lagi referensi `server.arcgisonline.com` di `app.js`.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+---
+
+### [2026-12-08] Progress #211: Tile Peta Utama Diganti Penuh ke OpenStreetMap (`app.js`, `scratch/map-tile-check.js`, `scratch/detail-map-shot.js`)
+
+- **Context & Objective**: Screenshot console baru menunjukkan `services.arcgisonline.com` masih gagal `net::ERR_CONNECTION_RESET` pada detail unit, termasuk level zoom 18. Fallback lama hanya aktif setelah error muncul, jadi error ArcGIS tetap tercetak di console. Solusi harus memakai provider yang bisa diakses tanpa mengubah layout halaman.
+- **Key Changes Implemented**:
+  - `app.js`: `BASE_TILE_URL` sekarang `https://tile.openstreetmap.org/{z}/{x}/{y}.png` dan atribusi hanya OpenStreetMap. Tidak ada lagi request ke host ArcGIS.
+  - `app.js`: `addBaseTileLayer(map)` disederhanakan menjadi satu tile layer OpenStreetMap dengan `maxZoom` 19. Logika fallback ArcGIS dihapus karena provider lama menjadi sumber error.
+  - `app.js`: Peta detail unit sekarang menampilkan kontrol atribusi OpenStreetMap di kiri bawah. Sebelumnya `attributionControl` dimatikan.
+  - `scratch/map-tile-check.js`: Test diperketat untuk memastikan tidak ada request `arcgisonline.com`, tidak ada kegagalan tile nyata selain `ERR_ABORTED` akibat zoom, dan tile tetap termuat sampai zoom 18.
+  - `scratch/detail-map-shot.js`: Script screenshot peta detail unit untuk pemeriksaan visual.
+- **Verification**:
+  - `node --check app.js` dan `node --check scratch/map-tile-check.js` lulus.
+  - Playwright Chrome 1440: Beranda 18/18 tile termuat, peta taman 1/1, detail unit 18/18, detail zoom 18 12/12. Semua dari `tile.openstreetmap.org`.
+  - Request ArcGIS 0. Status tile non-200 0. Kegagalan nyata 0. Error console terkait tile 0.
+  - `ERR_ABORTED` yang tersisa hanya pembatalan tile saat zoom atau init ulang, bukan reset koneksi.
+  - Screenshot peta detail unit 1368x360 diperiksa: marker, lingkaran radius, dan legenda tetap utuh. Atribusi OpenStreetMap tampil di kiri bawah.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+---
+
+### [2026-12-08] Progress #212: Rapikan Layout Auth Mobile agar Mengalir ke Bawah (`styles.css`, `app.js`, `scratch/auth-mobile-check.js`)
+
+- **Context & Objective**: User meminta halaman Masuk dan Daftar dirapikan dan layout mobile dibuat lebih ke bawah. Layout lama memakai tinggi tetap dengan scroll internal di panel, sehingga catatan akun pada form Daftar terpotong di bawah dan tombol Google/Facebook berdesakan dalam dua kolom.
+- **Key Changes Implemented**:
+  - `styles.css`: Pada layar maksimal 899 px, `#authView` menjadi kontainer scroll vertikal. `.auth-shell` memakai tinggi otomatis dengan `min-height: 100%`, dan `.auth-panel .auth-scroll` tidak lagi memakai scroll internal sehingga seluruh isi mengalir ke bawah.
+  - `styles.css`: Tombol Google dan Facebook sekarang ditumpuk satu kolom di mobile, dengan jarak 8 px dan tinggi minimal 44 px.
+  - `styles.css`: Padding panel, jarak switch, dan copyright mobile dirapikan. Copyright berada setelah catatan akun tanpa tumpang tindih.
+  - `app.js`: `openAuthPage` dan `setAuthMode` mereset scroll halaman auth ke atas saat dibuka atau saat mode diganti.
+  - `scratch/auth-mobile-check.js`, `scratch/auth-mobile-small-check.js`, `scratch/auth-mode-scroll-check.js`: Test Playwright untuk scroll, tumpang tindih, target sentuh, overflow, dan reset posisi scroll.
+- **Verification**:
+  - `node --check app.js` lulus.
+  - Lebar 360, 375, 390, dan 414: overflow horizontal 0 pada dokumen dan body, target di bawah 44 px kosong.
+  - Login memuat penuh tanpa tumpang tindih. Daftar pada 390x844 memiliki tinggi konten 907 px, dapat digulir 63 px, dan catatan akun serta copyright terlihat penuh di bagian bawah.
+  - Tinggi 640, 700, 740, dan 780 pada lebar 360: copyright dapat dicapai dengan scroll, catatan tidak menimpa copyright, overflow horizontal 0.
+  - Pindah dari Daftar yang sudah digulir ke Login mereset `scrollTop` dari 267 menjadi 0, form login tampil, overflow horizontal 0.
+  - Regresi auth lulus: daftar akun, login, lupa kata sandi, dan reset kata sandi tanpa page error.
+  - Desktop 1024, 1440, dan 1920 tetap memakai layout split tanpa perubahan ukuran shell, panel, foto, atau target sentuh.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+---
+
+### [2026-12-08] Progress #213: Urutkan Ulang Bottom Bar Menjadi Beranda, Site Plan, Fasilitas, Surat Cinta (`index.html`, `scratch/bottom-bar-order-check.js`)
+
+- **Context & Objective**: User meminta urutan bottom bar diubah menjadi Beranda, Site Plan, Fasilitas, lalu Surat Cinta. Sebelumnya Surat Cinta berada di posisi kedua.
+- **Key Changes Implemented**:
+  - `index.html`: Blok tombol bottom bar diurutkan ulang menjadi `tabBtnBeranda`, `tabBtnSitePlan`, `tabBtnFasilitas`, `tabBtnSuratCinta`.
+  - `scratch/bottom-bar-order-check.js`: Test Playwright baru untuk memeriksa urutan label, ukuran target, overflow, dan perpindahan panel saat setiap tab diklik.
+- **Verification**:
+  - Urutan DOM dan label: Beranda, Site Plan, Fasilitas, Surat Cinta.
+  - Lebar 360, 375, 390, dan 414: empat tombol masing-masing minimal 52 px tinggi, overflow horizontal 0.
+  - Klik Site Plan membuka `panelSitePlan`, Fasilitas membuka `panelFasilitas`, Surat Cinta membuka `panelSuratCinta`, Beranda membuka `panelBeranda`. Tab aktif mengikuti panel.
+  - Screenshot 390 diperiksa: ikon dan label tersusun sesuai urutan baru.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+---
+
+### [2026-12-08] Progress #214: Kecilkan Ruang Kosong Bawah Halaman Site Plan (`styles.css`, `scratch/siteplan-bottom-responsive-check.js`)
+
+- **Context & Objective**: Screenshot user menunjukkan ruang putih besar antara tombol `Lihat Selengkapnya Paket Unit` dan bottom bar pada halaman Site Plan. Penyebabnya padding bawah panel 190 px ditambah margin bawah showcase sekitar 104 px.
+- **Key Changes Implemented**:
+  - `styles.css`: `#panelSitePlan` padding bawah dikurangi dari 190 px menjadi 24 px.
+  - `styles.css`: `#panelSitePlan > #secBerandaUnitShowcase` margin bawah dikhususkan menjadi `calc(72px + safe-area)`, tetap memberi ruang untuk FAB Pintu Awal dan bottom bar.
+  - `scratch/siteplan-bottom-responsive-check.js`: Test Playwright untuk mengukur jarak CTA, FAB, dan bottom bar pada 360, 375, 390, 414, 768, 1024, dan 1440.
+- **Verification**:
+  - Jarak CTA ke bottom bar turun dari 327 px menjadi 129 px pada 360 sampai 414, dan 140 px pada 768 sampai 1440.
+  - FAB Pintu Awal tidak menimpa CTA: jarak CTA ke FAB 14 px pada 375 sampai 414, 64 px pada 360, dan 28 px pada 768 ke atas.
+  - FAB tetap berada di atas bottom bar dengan jarak 21 px pada 360 dan 68 sampai 71 px pada lebar lain.
+  - Overflow horizontal 0 di semua lebar uji. Screenshot 390 diperiksa.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+---
+
+### [2026-12-08] Progress #215: Samakan Posisi FAB Pintu Awal di Site Plan dengan Frame Lain (`styles.css`, `scratch/fab-position-compare.js`)
+
+- **Context & Objective**: FAB Pintu Awal pada halaman Site Plan sebelumnya diposisikan 158 px dari bawah, lebih tinggi daripada frame Beranda, Fasilitas, dan Surat Cinta. User meminta posisinya diturunkan agar sama dengan frame lain.
+- **Key Changes Implemented**:
+  - `styles.css`: Menghapus override khusus `#phoneShell:has(#panelSitePlan.is-active) .floating-return-widget` yang memakai `bottom: 158px`. Site Plan sekarang memakai aturan umum `bottom: calc(90px + safe-area)` yang sama dengan frame lain.
+  - `scratch/fab-position-compare.js`: Test Playwright untuk membandingkan posisi FAB dan bottom bar di keempat tab.
+- **Verification**:
+  - Pada 390x844, Beranda, Site Plan, Fasilitas, dan Surat Cinta semuanya memiliki FAB `top 710`, `bottom 754`, bar `top 757`, dan jarak 3 px.
+  - Jarak CTA Site Plan ke FAB sekarang 82 px, FAB ke bottom bar 3 px, tanpa tumpang tindih.
+  - Overflow horizontal 0 di 360, 375, 390, 414, 768, 1024, dan 1440.
+  - Screenshot 390 diperiksa.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+---
+
+### [2026-12-08] Progress #216: Tambah Pilar Berada di Pusat Kota pada Investasi (`index.html`, `styles.css`, `scratch/invest-pillars-check.js`)
+
+- **Context & Objective**: User meminta tambahan kartu `Berada di Pusat Kota` pada `class="invest-pillars-grid"`. Grid sebelumnya hanya berisi tiga kartu dengan susunan tiga kolom, sehingga kartu keempat akan menyisakan dua sel kosong.
+- **Key Changes Implemented**:
+  - `index.html`: Menambahkan kartu keempat dengan judul `Berada di Pusat Kota`, badge `Pusat Kota`, gambar `assets/drive/gate-senja.jpg`, dan deskripsi akses ke pusat pemerintahan, pendidikan, serta kuliner Sukoharjo.
+  - `styles.css`: Grid pilar di mobile diubah dari tiga kolom menjadi dua kolom agar empat kartu tersusun 2x2.
+  - `styles.css`: Grid pilar pada 768 px ke atas diubah dari tiga kolom menjadi empat kolom agar keempat kartu sejajar.
+  - `scratch/invest-pillars-check.js`: Test Playwright untuk jumlah kartu, judul, kolom, ukuran, gambar termuat, dan overflow.
+- **Verification**:
+  - Lebar 360, 375, 390, dan 414: grid dua kolom, 4 kartu, semua gambar termuat, overflow horizontal 0.
+  - Lebar 768, 1024, dan 1440: grid empat kolom, 4 kartu, semua gambar termuat, overflow horizontal 0.
+  - Judul kartu: Unit Terbatas, Keunggulan Kawasan, Booking Perdana, Berada di Pusat Kota.
+  - Screenshot 390 dan 1440 diperiksa.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+### [2026-12-08] Progress #217: Tombol Site Plan Paket Membuka Halaman Site Plan Penuh (`index.html`, `app.js`, `scratch/package-siteplan-nav-check.js`)
+
+- **Context & Objective**: User meminta tombol `class="btn-pkg-siteplan-toggle"` pada halaman Katalog Unit membuka halaman Site Plan yang sekarang, bukan hanya membuka dropdown inline.
+- **Key Changes Implemented**:
+  - `index.html`: Empat tombol paket diarahkan ke `goToPackageSitePlan('<tier>')` dengan label `Buka Site Plan Paket <tier>`.
+  - `index.html`: Dropdown inline `pkg-siteplan-dropdown` untuk Diamond, Platinum, Gold, dan Ekonomis dihapus agar tidak menyisakan kontrol tersembunyi.
+  - `app.js`: `goToPackageSitePlan` memakai `defaultCluster` dari `PACKAGE_TIER_CONFIG` saat klaster tidak diberikan.
+  - `app.js`: Fungsi dropdown yang tidak lagi dipakai dihapus.
+  - `scratch/package-siteplan-nav-check.js`: Test Playwright untuk klik keempat tombol dan verifikasi panel, banner paket, tab aktif, target 44 px, dan overflow.
+- **Verification**:
+  - Lebar 360, 375, 390, 414, dan 1440: keempat tombol membuka `panelSitePlan`, menyembunyikan `panelUnit`, menampilkan banner paket yang sesuai, dan mengaktifkan tab Site Plan.
+  - Tidak ada `pkg-siteplan-dropdown` tersisa, tidak ada overflow horizontal, dan tinggi tombol 44 px.
+  - `node --check app.js` lolos.
+  - Screenshot mobile 390 untuk katalog dan Site Plan setelah klik diperiksa.
+  - Hasil test: `RESULT PASS`.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+### [2026-12-08] Progress #218: Katalog Unit Menampilkan Site Plan Tertanam Tanpa Pindah Tab (`index.html`, `styles.css`, `app.js`, `scratch/package-siteplan-nav-check.js`)
+
+- **Context & Objective**: User ingin tampilan Katalog Unit kembali seperti semula, lalu tombol `btn-pkg-siteplan-toggle` menampilkan halaman Site Plan saat ini di dalam alur katalog, tanpa navigate atau mengaktifkan tab Site Plan.
+- **Key Changes Implemented**:
+  - `index.html`: Label tombol paket dan ikon chevron dikembalikan seperti semula. Handler diarahkan ke `openEmbeddedSiteplan('<tier>', event)`.
+  - `index.html`: Menambahkan tombol tutup `siteplanEmbeddedClose` di dalam `panelSitePlan`, hanya tampil saat mode tertanam.
+  - `styles.css`: `#panelSitePlan.is-embedded-overlay` menjadi panel penuh di atas katalog, dengan scroll sendiri, safe area, dan tanpa mengubah layout Site Plan normal.
+  - `app.js`: `openEmbeddedSiteplan` menerapkan filter paket lalu menampilkan panel Site Plan sebagai dialog tertanam. `closeEmbeddedSiteplan` mengembalikan fokus ke tombol asal.
+  - `app.js`: Escape, `Ganti Paket`, `switchLandingTab`, dan `openUnitDetail` menutup overlay agar tidak ada state tertinggal.
+  - `app.js`: Fungsi navigasi paket lama yang tidak terpakai dihapus.
+- **Verification**:
+  - Playwright PASS di 360, 375, 390, 414, dan 1440 px untuk keempat paket.
+  - Katalog tetap aktif, tab Site Plan tidak aktif, banner paket sesuai, tombol tutup 44 x 44 px, tanpa overflow horizontal.
+  - Tutup lewat tombol X, Escape, dan `Ganti Paket` mengembalikan katalog bersih tanpa class atau inert tertinggal.
+  - Fokus awal masuk ke tombol tutup. `node --check app.js` lolos.
+  - Screenshot mobile dan desktop untuk katalog serta Site Plan tertanam diperiksa.
+  - Hasil test: `RESULT PASS`.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+### [2026-12-08] Progress #219: Bar Navigasi Ruang 1-7 Transparan dan Tombol Kembali Bergaya Primer (`styles.css`, `scratch/room-bar-theme-check.js`)
+
+- **Context & Objective**: User meminta `room-bottom-bar` pada Ruang 1-7 tidak memiliki warna latar. Hanya tombol di dalamnya yang berwarna. Tombol `btn-detail-nav-back btn-back-icon-only` juga perlu border tipis dan warna seperti `btn-primary-forest`.
+- **Key Changes Implemented**:
+  - `styles.css`: `room-bottom-bar` dibuat transparan, tanpa backdrop blur, border atas, dan shadow.
+  - `styles.css`: Tombol kembali pada bar ruang diberi gradien hijau primer, border tipis krem, dan shadow yang sama dengan tombol utama.
+  - `styles.css`: Hover tombol kembali memakai gradien primer yang lebih gelap.
+  - `scratch/room-bar-theme-check.js`: Test Playwright untuk semua pane Ruang 1-7 di beberapa lebar layar.
+- **Verification**:
+  - Ruang 1-7 pada 360, 390, dan 1440 px: background bar `none`, background color transparan, border atas 0, shadow `none`, backdrop filter `none`.
+  - Tombol kembali berukuran 44 x 44 px, bergradien primer, border 1 px.
+  - Tombol utama tetap bergradien dan tinggi minimal 44 px.
+  - Overflow horizontal 0 di semua lebar uji.
+  - Screenshot Ruang 2, 4, dan 7 diperiksa. Hasil test: `RESULT PASS`.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+### [2026-12-08] Progress #220: Background Pintu Terbuka Disamakan dengan Pintu Tertutup (`styles.css`, `scratch/door-bg-match-check.js`)
+
+- **Context & Objective**: User meminta warna background pada pintu terbuka sama dengan pintu tertutup. Layar pintu tertutup memakai gradien radial gelap, sedangkan animasi pintu terbuka memakai gradien linear hijau yang lebih terang.
+- **Key Changes Implemented**:
+  - `styles.css`: `door-closing-overlay` diubah dari `linear-gradient(135deg, #11332a 0%, #1e4d40 100%)` menjadi `radial-gradient(circle at 50% 48%, #1d2c23 0%, #141f18 68%, #0e1510 100%)`, sama dengan `opening-overlay`.
+  - `scratch/door-bg-match-check.js`: Test Playwright membandingkan background layar pintu tertutup dengan overlay pintu terbuka sebelum dan saat pintu mulai menutup.
+- **Verification**:
+  - Lebar 360, 390, dan 1440 px: nilai `backgroundImage` pintu tertutup, pintu terbuka, dan saat menutup identik.
+  - Tidak ada overflow horizontal di semua lebar uji.
+  - Screenshot pintu terbuka 390 px diperiksa, latar gelap sesuai layar pintu tertutup.
+  - Hasil test: `RESULT PASS`.
+- **Status**: Implemented and verified locally. Belum di-commit dan belum di-push.
+
+---
+
+### [2026-12-08] Progress #190: Compact Inline Site Plan Dropdown on `.btn-pkg-siteplan-toggle` (`app.js`, `styles.css`)
+- **Objective**: Replace full-page/overlay navigation on `.btn-pkg-siteplan-toggle` with a compact inline dropdown showing cluster tabs and matching kavling options inside each package card.
+- **Changes**:
+  - `app.js` (`openEmbeddedSiteplan`, `getMatchingUnitsForPackage`, `renderPkgSiteplanDropdownContent`, `selectPkgSiteplanCluster`, `selectPkgSiteplanUnit`): Toggles `.pkg-siteplan-dropdown.is-open` inside the clicked `.katalog-pkg-card` (auto-closing other open dropdowns), renders cluster tabs + 3-column kavling chips filtered by `isLotMatchingPackage`, and opens `openUnitDetail` when a kavling chip is clicked.
+  - `styles.css`: Styled `.pkg-siteplan-dropdown.is-open`, `.psd-head`, `.psd-cluster-tabs`, `.psd-cluster-tab`, `.psd-lots-grid` (`repeat(3, minmax(0, 1fr))`), and `.psd-lot-chip` (`min-height: 44px`).
+- **Verification**:
+  - `node -c app.js`: exit code `0`; `styles.css` brace depth `0`.
+  - Chrome DevTools at `390px` on `#panelUnit`: `overflowX: 0`, `panelUnitActive: true`, `siteplanOverlay: false`, Diamond shows `["B.05","B.06","B.07"]` / Osaka `["A.08","A.09"]`, Ekonomis auto-closes Diamond and shows 14 lots.
