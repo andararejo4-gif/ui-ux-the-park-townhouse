@@ -3101,7 +3101,7 @@ function setupRoomImagePanZoom() {
   document.querySelectorAll('.room-visual-frame').forEach((frame) => {
     const img = frame.querySelector('.room-visual-img');
     if (!img) return;
-    if (frame.closest('#room-1, #room-5, #room-6')) {
+    if (frame.closest('#room-1, #room-2, #room-5, #room-6, #room-7')) {
       frame.querySelectorAll('.room-zoom-controls').forEach((el) => el.remove());
       frame.classList.remove('is-pan-zoom', 'is-zoomed');
       delete frame.dataset.panZoomReady;

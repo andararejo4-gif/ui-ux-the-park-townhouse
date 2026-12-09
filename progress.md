@@ -7218,3 +7218,10 @@
 - Changes: `styles.css` menyamakan aturan dasar `.brand-title` (`11.5px / 700`) dan `.brand-subtitle` (`10px / 500`) agar `#personaFontStyle` menskalakannya identik dengan `.landing-navbar` di semua hook, serta memberi bingkai `linear-gradient(180deg, #75644a 0%, #3d3327 55%, #1b1713 100%)` dan latar `radial-gradient(circle at 50% 48%, #1d2c23 0%, #141f18 68%, #0e1510 100%)` pada `.floating-return-door-only` / `.floating-door-portal` (`60x72 px`). Cache `styles.css?v=20261209_door_color_navbar_hooks` di `index.html`.
 - Verification: Uji Chrome pada 7 hook (`default`, `?keluarga`, `?usaha`, `?profesional`, `?perantau`, `?upgrade`, `?hadiah`) menunjukkan ukuran font `.top-header` 100% identik dengan `.landing-navbar` (`11.5/10` s/d `15.5/15.5 px`); `node scratch/map-door-back-check.js` PASS 14/14.
 - Status: done.
+
+### [2026-12-09] Progress #254: Hapus `.room-zoom-controls` di Ruang Cermin & Ruang Kunci + Perbaikan Overlap `.sp-spec-item` (`app.js`, `styles.css`, `index.html`)
+
+- Context: Hapus tombol zoom manual (`.room-zoom-controls`) pada Ruang Cermin (`#room-2`) dan Ruang Kunci (`#room-7`), serta perbaiki overlap teks `Sarana & Clubhouse 254,25 m²` dengan `RTH 119,60 m²` di `.siteplan-top-specs-box`.
+- Changes: `app.js` menambahkan `#room-2` dan `#room-7` ke pengecualian `setupRoomImagePanZoom()`; `styles.css` menambahkan `#room-2 .room-visual-img` dan `#room-7 .room-visual-img` ke `roomAutoZoomPulse` serta mengubah `.siteplan-top-specs-box` ke `repeat(2, minmax(0, 1fr))` dan `.sp-spec-item` agar membungkus rapi; `index.html` memperbarui cache `20261209_room27_no_zoom`.
+- Verification: `node --check app.js` OK; pemeriksaan Playwright `/?hadiah` (390 px) mengonfirmasi `room2: 0`, `room7: 0` `.room-zoom-controls`, seluruh `.sp-spec-item` `sw === cw` (`158`), `overflow=0`, dan `errs: []`.
+- Status: done.
