@@ -7176,3 +7176,10 @@
 - Changes: `app.js` mengecualikan `.siteplan-lot-marker` di `buildPersonaFontRulesCss()` agar pin peta tetap proporsional; `styles.css` mengubah tinggi tetap/`nowrap` menjadi auto-layout responsif pada `.top-header`, `.landing-bottom-bar` / `.bottom-nav-tab`, `.faq-question-btn`, `.map-actions-row` tombol, `.theme-banner-wrap`, `.btn-theme-page`, `.ch-area-img-box`, `.sp-spec-item`, `.siteplan-stat-cell`, `.spec-badge-count`, dan `.bookmark-badge`; `index.html` memperbarui cache `20261209_responsive_font_frames`.
 - Verification: `node --check app.js` OK; `node scratch/persona-font-check.js` PASS 37/37 (0 overflow pada 360/375/390/414/1280 px, 0 console/page error); audit frame lintas tab & Room 1-7 bersih.
 - Status: done.
+
+### [2026-12-09] Progress #253: Hapus `cermin-persona-tabs` di Ruang Cermin (`index.html`)
+
+- Context: Hapus pilihan tab persona manual (`cermin-persona-tabs`) di halaman Ruang Cermin (`#room-2`) sesuai permintaan.
+- Changes: `index.html` menghapus blok `.cermin-persona-nav` dan `#cerminPersonaTabs` (`.cermin-persona-tabs`) dari `#cerminContentCard` di `#room-2`, sambil mempertahankan kuis default dan hook URL persona.
+- Verification: `node scratch/persona-font-check.js` PASS 37/37; pemeriksaan `#room-2` mengonfirmasi `.cermin-persona-tabs` tidak ada (`hasTabs: false`), `quizVisible: true`, `overflow=0`, dan 0 console/page error.
+- Status: done.
