@@ -34411,3 +34411,26 @@ html[data-persona-hook] .social-handle {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* Match Room 1-7 navbar (.top-header) font sizes to dashboard (.landing-navbar) */
+.top-header .brand-title {
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  line-height: 1.2 !important;
+}
+
+.top-header .brand-subtitle {
+  font-family: var(--font-serif), Georgia, serif !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+  line-height: 1.2 !important;
+}
+
+.top-header .replay-btn,
+.top-header .cards-pill {
+  font-family: var(--font-sans) !important;
+  font-size: 10px !important;
+}

@@ -7204,3 +7204,10 @@
 - Changes: `styles.css` mengatur `.faq-category-pills` menjadi `display: flex; flex-wrap: wrap; gap: 8px`, `.faq-cat-btn` memakai `flex: 1 1 auto; white-space: nowrap; min-height: 44px; padding: 8px 14px`, serta seluruh tombol pil/chip memakai `overflow-wrap: normal; word-break: normal`. Cache `styles.css?v=20261209_faq_pills_wrap` di `index.html`.
 - Verification: `node scratch/midword-audit.js` dan `node scratch/persona-layout-audit.js` (`P6` di `360px`) PASS 13/13 view (`Beranda`, `Unit`, `SitePlan`, `Fasilitas`, `SuratCinta`, `UnitDetail`, `Room1`-`Room7`) dengan `overflowX: 0`, `clipped: []`, dan tanpa pemenggalan kata tombol.
 - Status: done.
+
+### [2026-12-09] Progress #255: Samakan Ukuran Font Navbar Room 1-7 dengan Navbar Dashboard (`index.html`, `styles.css`)
+
+- Context: Ukuran font navbar `.top-header` pada Room 1-7 (`17px` / `8.5px`) berbeda dari navbar dashboard `.landing-navbar` (`11.5px` / `10px`).
+- Changes: `styles.css` menyamakan `.top-header .brand-title` (`11.5px`, `font-weight: 700`, `Cormorant Garamond`), `.top-header .brand-subtitle` (`10px`, `font-weight: 500`, `Cormorant Garamond`), serta `.replay-btn` / `.cards-pill` (`10px`, `Plus Jakarta Sans`). Cache `styles.css?v=20261209_room_navbar_font` di `index.html`.
+- Verification: Computed style Chrome menunjukkan `.top-header .brand-title` = `11.5px` (`700`, `0.345px`) dan `.brand-subtitle` = `10px` (`500`, `normal`), identik dengan `.landing-navbar`, `overflow: 0`.
+- Status: done.
