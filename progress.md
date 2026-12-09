@@ -7097,4 +7097,5 @@
   - `node scripts/progress.mjs tail 5` menampilkan #236-#240.
   - `node scripts/progress.mjs older 5 --query "Progress #200"` menemukan #200 dan menulis cache 488 entri.
   - Skill global terdeteksi oleh OpenCode.
-- **Status**: Selesai, belum di-commit.
+  - Commit `d2862f0` berhasil di-push ke `origin/main`.
+- **Status**: Selesai dan sudah di-commit.
