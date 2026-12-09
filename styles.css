@@ -34332,7 +34332,6 @@ html[data-persona-hook] .calc-row > * {
 }
 
 html[data-persona-hook] .cluster-pill-btn,
-html[data-persona-hook] .faq-cat-btn,
 html[data-persona-hook] .btn-theme-page,
 html[data-persona-hook] .f-sub-pill,
 html[data-persona-hook] .spc-chip,
@@ -34347,12 +34346,31 @@ html[data-persona-hook] .kavling-pill-btn {
   overflow: visible !important;
   text-overflow: clip !important;
   line-height: 1.28;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
-html[data-persona-hook] .faq-categories {
+.faq-category-pills,
+html[data-persona-hook] .faq-category-pills {
+  display: flex !important;
   flex-wrap: wrap !important;
+  gap: 8px !important;
   overflow-x: visible !important;
+}
+
+.faq-cat-btn,
+html[data-persona-hook] .faq-cat-btn {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 44px !important;
+  padding: 8px 14px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.28 !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
 }
 
 html[data-persona-hook] .social-link-pill {

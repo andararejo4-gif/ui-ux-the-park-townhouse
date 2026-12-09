@@ -7197,3 +7197,10 @@
 - Changes: `styles.css` menghapus `background`, `border`, `box-shadow`, `backdrop-filter`, dan garis tengah `::after` pada `.floating-return-door-only` / `.floating-door-portal`, serta memperbesar logo menjadi `64x74 px` dengan `drop-shadow` halus; cache `styles.css?v=20261209_door_logo_pure` di `index.html`.
 - Verification: `node scratch/map-door-back-check.js` PASS 14/14 (`width: 64`, `height: 74`, `gapAboveBar: 43`, overflow 0 pada `360/375/390/414/1280 px`, 0 error).
 - Status: done.
+
+### [2026-12-09] Progress #254: Perbaiki Pemenggalan Kata Tombol FAQ & Audit Zero-Clipping Semua Frame (`index.html`, `styles.css`)
+
+- Context: Tombol `.faq-cat-btn` (`Legalitas`, `Pembayaran`, `Fasilitas`) sempat terpenggal di tengah kata karena `.faq-category-pills` memaksa 4 kolom sempit dan `overflow-wrap: break-word`.
+- Changes: `styles.css` mengatur `.faq-category-pills` menjadi `display: flex; flex-wrap: wrap; gap: 8px`, `.faq-cat-btn` memakai `flex: 1 1 auto; white-space: nowrap; min-height: 44px; padding: 8px 14px`, serta seluruh tombol pil/chip memakai `overflow-wrap: normal; word-break: normal`. Cache `styles.css?v=20261209_faq_pills_wrap` di `index.html`.
+- Verification: `node scratch/midword-audit.js` dan `node scratch/persona-layout-audit.js` (`P6` di `360px`) PASS 13/13 view (`Beranda`, `Unit`, `SitePlan`, `Fasilitas`, `SuratCinta`, `UnitDetail`, `Room1`-`Room7`) dengan `overflowX: 0`, `clipped: []`, dan tanpa pemenggalan kata tombol.
+- Status: done.
