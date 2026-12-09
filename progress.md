@@ -7211,3 +7211,10 @@
 - Changes: `styles.css` menyamakan `.top-header .brand-title` (`11.5px`, `font-weight: 700`, `Cormorant Garamond`), `.top-header .brand-subtitle` (`10px`, `font-weight: 500`, `Cormorant Garamond`), serta `.replay-btn` / `.cards-pill` (`10px`, `Plus Jakarta Sans`). Cache `styles.css?v=20261209_room_navbar_font` di `index.html`.
 - Verification: Computed style Chrome menunjukkan `.top-header .brand-title` = `11.5px` (`700`, `0.345px`) dan `.brand-subtitle` = `10px` (`500`, `normal`), identik dengan `.landing-navbar`, `overflow: 0`.
 - Status: done.
+
+### [2026-12-09] Progress #256: Warna Pintu Masuk pada `.floating-door-portal` & Navbar Room 1-7 Identik di Semua Hook (`index.html`, `styles.css`)
+
+- Context: Berikan warna seperti pintu masuk (`.door-arch-frame` + `.door-leaf`) pada `.floating-door-portal` dan samakan ukuran font `.top-header` Room 1-7 dengan `.landing-navbar` pada seluruh hook persona (`default`, `P1`-`P6`).
+- Changes: `styles.css` menyamakan aturan dasar `.brand-title` (`11.5px / 700`) dan `.brand-subtitle` (`10px / 500`) agar `#personaFontStyle` menskalakannya identik dengan `.landing-navbar` di semua hook, serta memberi bingkai `linear-gradient(180deg, #75644a 0%, #3d3327 55%, #1b1713 100%)` dan latar `radial-gradient(circle at 50% 48%, #1d2c23 0%, #141f18 68%, #0e1510 100%)` pada `.floating-return-door-only` / `.floating-door-portal` (`60x72 px`). Cache `styles.css?v=20261209_door_color_navbar_hooks` di `index.html`.
+- Verification: Uji Chrome pada 7 hook (`default`, `?keluarga`, `?usaha`, `?profesional`, `?perantau`, `?upgrade`, `?hadiah`) menunjukkan ukuran font `.top-header` 100% identik dengan `.landing-navbar` (`11.5/10` s/d `15.5/15.5 px`); `node scratch/map-door-back-check.js` PASS 14/14.
+- Status: done.

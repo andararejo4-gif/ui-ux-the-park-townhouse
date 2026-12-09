@@ -888,21 +888,23 @@ body {
 }
 
 .brand-title {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   color: #f3efe6;
-  line-height: 1;
+  line-height: 1.2;
 }
 
 .brand-subtitle {
-  font-size: 8.5px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: normal;
   color: rgba(229, 211, 175, 0.85);
-  margin-top: 3px;
+  margin-top: 2px;
   text-transform: uppercase;
+  line-height: 1.2;
 }
 
 .header-actions {
@@ -34180,25 +34182,25 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 .floating-return-btn.floating-return-door-only {
-  width: 64px !important;
-  height: 74px !important;
-  min-width: 64px !important;
-  min-height: 74px !important;
-  padding: 0 !important;
+  width: 60px !important;
+  height: 72px !important;
+  min-width: 60px !important;
+  min-height: 72px !important;
+  padding: 3px !important;
   gap: 0 !important;
-  border-radius: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  border-radius: 30px 30px 8px 8px !important;
+  border: 1px solid rgba(229, 211, 175, 0.42) !important;
+  background: linear-gradient(180deg, #75644a 0%, #3d3327 55%, #1b1713 100%) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(229, 211, 175, 0.14) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  overflow: visible !important;
+  overflow: hidden !important;
 }
 
 .floating-return-btn.floating-return-door-only:hover {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
+  background: linear-gradient(180deg, #867356 0%, #4a3d2e 55%, #231e19 100%) !important;
+  border-color: rgba(229, 211, 175, 0.68) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 18px rgba(229, 211, 175, 0.22) !important;
   transform: translateY(-2px) scale(1.04) !important;
 }
 
@@ -34209,8 +34211,11 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 5px 4px 4px;
+  border-radius: 27px 27px 5px 5px;
+  background: radial-gradient(circle at 50% 48%, #1d2c23 0%, #141f18 68%, #0e1510 100%);
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .floating-door-portal::after {
@@ -34220,11 +34225,11 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 .floating-door-logo {
   position: relative;
   z-index: 1;
-  width: 64px;
-  height: 74px;
+  width: 44px;
+  height: 54px;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 4px 10px rgba(10, 24, 18, 0.35));
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
 }
 
 /* Detail Unit photo lightbox: keep close button visible inside mobile viewport */
@@ -34276,6 +34281,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
   from {
     transform: scale(1);
   }
+
   to {
     transform: scale(1.08);
   }
@@ -34289,6 +34295,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   #room-1 .room-visual-img,
   #room-5 .room-visual-img,
   #room-6 .room-visual-img {
@@ -34325,8 +34332,8 @@ html[data-persona-hook] .social-link-pill,
 html[data-persona-hook] .social-left,
 html[data-persona-hook] .showcase-stat-cell,
 html[data-persona-hook] .house-spec-box,
-html[data-persona-hook] .info-row > *,
-html[data-persona-hook] .calc-row > * {
+html[data-persona-hook] .info-row>*,
+html[data-persona-hook] .calc-row>* {
   min-width: 0;
   overflow-wrap: break-word;
 }
@@ -34350,8 +34357,8 @@ html[data-persona-hook] .kavling-pill-btn {
   word-break: normal;
 }
 
-.faq-category-pills,
-html[data-persona-hook] .faq-category-pills {
+.faq-categories,
+html[data-persona-hook] .faq-categories {
   display: flex !important;
   flex-wrap: wrap !important;
   gap: 8px !important;
@@ -34392,6 +34399,7 @@ html[data-persona-hook] .social-handle {
 }
 
 @media (max-width: 719px) {
+
   html[data-persona-hook="p2"] .showcase-stats-grid,
   html[data-persona-hook="p3"] .showcase-stats-grid,
   html[data-persona-hook="p4"] .showcase-stats-grid,
@@ -34410,27 +34418,4 @@ html[data-persona-hook] .social-handle {
   html[data-persona-hook="p6"] .house-specs-grid {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-}
-
-/* Match Room 1-7 navbar (.top-header) font sizes to dashboard (.landing-navbar) */
-.top-header .brand-title {
-  font-family: var(--font-serif), Georgia, serif !important;
-  font-size: 11.5px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.03em !important;
-  line-height: 1.2 !important;
-}
-
-.top-header .brand-subtitle {
-  font-family: var(--font-serif), Georgia, serif !important;
-  font-size: 10px !important;
-  font-weight: 500 !important;
-  letter-spacing: normal !important;
-  line-height: 1.2 !important;
-}
-
-.top-header .replay-btn,
-.top-header .cards-pill {
-  font-family: var(--font-sans) !important;
-  font-size: 10px !important;
 }
