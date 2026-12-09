@@ -7169,3 +7169,10 @@
 - Changes: `saveRoomCustomization()` di `app.js` hanya menjalankan `findEmptyCustomRooms()` dan `findCanvasGaps()` ketika `.denahku-studio-wrapper` aktif di `#room4DenahkuStudioContainer`; jika pengguna memakai denah asli, simpan langsung berhasil dan membuka tombol lanjut. Cache `app.js?v=20261209_save_room_fix` di `index.html`.
 - Verification: `node --check app.js` OK; `node scratch/room156-room4-denah-check.js` PASS 14/14 (`saved: true`, `nextDisabled: false`, overflow 0 pada 360/375/390/414/1280 px, 0 error).
 - Status: done.
+
+### [2026-12-09] Progress #252: Responsive Auto-Layout Frame saat Skala Font Berubah (`styles.css`, `app.js`, `index.html`)
+
+- Context: Pastikan seluruh halaman, header, bottom bar, banner, tombol, FAQ, dan kartu tetap rapi, responsif, dan auto-layout tanpa keluar frame saat skala font persona (hingga `1.24x`) aktif.
+- Changes: `app.js` mengecualikan `.siteplan-lot-marker` di `buildPersonaFontRulesCss()` agar pin peta tetap proporsional; `styles.css` mengubah tinggi tetap/`nowrap` menjadi auto-layout responsif pada `.top-header`, `.landing-bottom-bar` / `.bottom-nav-tab`, `.faq-question-btn`, `.map-actions-row` tombol, `.theme-banner-wrap`, `.btn-theme-page`, `.ch-area-img-box`, `.sp-spec-item`, `.siteplan-stat-cell`, `.spec-badge-count`, dan `.bookmark-badge`; `index.html` memperbarui cache `20261209_responsive_font_frames`.
+- Verification: `node --check app.js` OK; `node scratch/persona-font-check.js` PASS 37/37 (0 overflow pada 360/375/390/414/1280 px, 0 console/page error); audit frame lintas tab & Room 1-7 bersih.
+- Status: done.

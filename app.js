@@ -1492,8 +1492,10 @@ function buildPersonaFontRulesCss(rules, conf) {
       const scaled = scalePxFontValue(fontValue, conf);
       if (scaled === fontValue) return;
       const selectors = splitTopLevelSelectors(rule.selectorText)
+        .filter((sel) => !/\.siteplan-lot-marker\b/i.test(sel))
         .map(prefixPersonaSelector)
         .join(', ');
+      if (!selectors) return;
       css += `${selectors}{font-size:${scaled} !important;}`;
     } else if (rule.type === CSSRule.MEDIA_RULE) {
       const inner = buildPersonaFontRulesCss(rule.cssRules, conf);
