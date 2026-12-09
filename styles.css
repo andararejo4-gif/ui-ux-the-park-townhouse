@@ -34180,17 +34180,26 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 .floating-return-btn.floating-return-door-only {
-  width: 58px !important;
-  height: 70px !important;
-  min-width: 58px !important;
-  min-height: 70px !important;
+  width: 64px !important;
+  height: 74px !important;
+  min-width: 64px !important;
+  min-height: 74px !important;
   padding: 0 !important;
   gap: 0 !important;
-  border-radius: 29px 29px 10px 10px !important;
-  border: 2px solid #9d7837 !important;
-  background: radial-gradient(circle at 50% 45%, #1d2e24 0%, #101b15 100%) !important;
-  box-shadow: 0 8px 22px rgba(10, 24, 18, 0.45), 0 0 0 1px rgba(229, 211, 175, 0.25) !important;
-  overflow: hidden !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible !important;
+}
+
+.floating-return-btn.floating-return-door-only:hover {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: translateY(-2px) scale(1.04) !important;
 }
 
 .floating-door-portal {
@@ -34200,29 +34209,22 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 5px 5px;
+  padding: 0;
   box-sizing: border-box;
 }
 
 .floating-door-portal::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  transform: translateX(-50%);
-  background: rgba(229, 211, 175, 0.35);
-  pointer-events: none;
+  display: none;
 }
 
 .floating-door-logo {
   position: relative;
   z-index: 1;
-  width: 38px;
-  height: 50px;
+  width: 64px;
+  height: 74px;
   object-fit: contain;
   display: block;
+  filter: drop-shadow(0 4px 10px rgba(10, 24, 18, 0.35));
 }
 
 /* Detail Unit photo lightbox: keep close button visible inside mobile viewport */

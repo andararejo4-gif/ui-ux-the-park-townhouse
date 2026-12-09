@@ -7190,3 +7190,10 @@
 - Changes: `styles.css` dipulihkan penuh dari `5060db0` (34.315 baris) lalu ditambah aturan auto-layout `html[data-persona-hook]`: `min-width: 0` + `overflow-wrap: break-word` pada kartu/sel, `height: auto; min-height: 44px; white-space: normal` pada seluruh tombol pil/chip/tab, `.faq-categories` dan `.social-link-pill` wrap rapi, `.social-links-grid` 1 kolom di `<=520px`, `.showcase-stats-grid` 2 kolom di `<720px`, dan `.house-specs-grid` 1 kolom di `<=520px` untuk P5/P6. Cache `styles.css?v=20261209_responsive_autolayout` di `index.html`.
 - Verification: `node scratch/persona-layout-audit.js` (P6 di `360px`) PASS 13/13 view (`Beranda`, `Unit`, `SitePlan`, `Fasilitas`, `SuratCinta`, `UnitDetail`, `Room1`-`Room7`) dengan `overflowX: 0` dan `clipped: []`.
 - Status: done.
+
+### [2026-12-09] Progress #253: Tombol Pintu Awal Menjadi Logo Emas Murni Tanpa Bingkai/Latar (`index.html`, `styles.css`)
+
+- Context: Ganti tampilan `.floating-return-btn.floating-return-door-only` menjadi gambar logo pintu emas transparan (`assets/drive/logo-door.png`) tanpa latar gelap maupun bingkai kotak/lengkung.
+- Changes: `styles.css` menghapus `background`, `border`, `box-shadow`, `backdrop-filter`, dan garis tengah `::after` pada `.floating-return-door-only` / `.floating-door-portal`, serta memperbesar logo menjadi `64x74 px` dengan `drop-shadow` halus; cache `styles.css?v=20261209_door_logo_pure` di `index.html`.
+- Verification: `node scratch/map-door-back-check.js` PASS 14/14 (`width: 64`, `height: 74`, `gapAboveBar: 43`, overflow 0 pada `360/375/390/414/1280 px`, 0 error).
+- Status: done.
