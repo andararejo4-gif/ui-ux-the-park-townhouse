@@ -7120,3 +7120,10 @@
 - Changes: `index.html` menyamakan `.siteplan-back-btn` dengan `.btn-detail-nav-back.btn-back-icon-only` memakai chevron `#f7ecd6` dan memperbarui cache `styles.css?v=20261209_siteplan_back`; `styles.css` menghapus border dan latar lingkaran `.siteplan-back-btn` dengan ukuran 44x44 px.
 - Verification: `node scratch/map-door-back-check.js` PASS 12/12 (44x44 px, border 0px, bg transparan, chevron cocok, overflow 0 pada 360/375/390/414/1280 px, 0 error).
 - Status: done.
+
+### [2026-12-09] Progress #245: Tombol Close Lightbox Detail Unit & Pintu Awal Logo Pintu Tanpa Tulisan (`index.html`, `styles.css`)
+
+- Context: Tombol close lightbox Detail Unit kurang terlihat di mobile, dan tombol Pintu Awal perlu memakai logo pintu melengkung tanpa tulisan.
+- Changes: `index.html` mengganti isi `#floatingReturnBtn` dengan `assets/drive/logo-door.png` tanpa label teks serta memperbarui cache `styles.css?v=20261209_door_logo_close`; `styles.css` menata `.floating-return-door-only` (`48x58 px` pintu lengkung gelap-emas) dan mengunci `#unitPhotoLightboxModal` (`max-height: 92dvh`, `.lightbox-title-wrap { min-width: 0 }`, `.btn-lightbox-close` kontras `44x44 px` berbingkai emas).
+- Verification: `node scratch/map-door-back-check.js` PASS 14/14 (logo pintu 48x58 px tanpa teks, close lightbox 44x44 px di dalam viewport dan menutup bersih, overflow 0 pada 360/375/390/414/1280 px, 0 error).
+- Status: done.
