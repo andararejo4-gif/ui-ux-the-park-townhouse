@@ -7099,3 +7099,10 @@
   - Skill global terdeteksi oleh OpenCode.
   - Commit `d2862f0` berhasil di-push ke `origin/main`.
 - **Status**: Selesai dan sudah di-commit.
+
+### [2026-12-09] Progress #242: Pembersihan Banner Paket Site Plan, Galeri Klaster Geser + Lightbox, dan Highlight Unit Terpilih (`index.html`, `app.js`, `styles.css`)
+
+- Context: Hapus `.siteplan-active-package-banner`, sembunyikan peta site plan saat klaster tidak memiliki unit paket, ubah `.cluster-photo-card` menjadi galeri geser multi-foto dengan lightbox, dan bedakan warna unit terpilih di Site Plan.
+- Changes: `index.html` menghapus `#siteplanActivePkgBanner`, menambah track geser + tombol prev/next + dots + `#clusterPhotoLightbox` serta cache `20261209_siteplan_gallery`; `app.js` menambah `CLUSTER_PHOTOS.*.gallery`, `renderClusterPhotoGallery`, `openClusterPhotoLightbox`, dan menyembunyikan `#pageSiteplanMapContainer` saat `matchCount === 0`; `styles.css` memberi warna gold kontras untuk marker/pil `.is-active`, galeri snap-scroll, dan lightbox 44px.
+- Verification: `node --check app.js server.js admin.js` OK; `node scratch/siteplan-gallery-check.js` PASS 14/14 (360/375/390/414/1280 px, overflow 0, 0 error); `node scratch/flow-guides-check.js` PASS 46/46.
+- Status: done.

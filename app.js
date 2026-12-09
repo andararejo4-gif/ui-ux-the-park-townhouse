@@ -6103,19 +6103,232 @@ const CLUSTER_PHOTOS = {
   nagoya: {
     src: 'assets/drive/cluster-nagoya.jpg?v=20261209_cluster',
     alt: 'Gambaran Klaster Nagoya',
-    title: 'Cluster Nagoya'
+    title: 'Cluster Nagoya',
+    gallery: [
+      {
+        src: 'assets/drive/cluster-nagoya.jpg?v=20261209_cluster',
+        alt: 'Fasad Klaster Nagoya',
+        label: 'Fasad Klaster Nagoya'
+      },
+      {
+        src: 'assets/drive/gate-nagoya.jpg?v=20261209_cluster',
+        alt: 'Gerbang One-Gate Klaster Nagoya',
+        label: 'Gerbang Klaster Nagoya'
+      },
+      {
+        src: 'assets/drive/interior-living.jpg?v=20261209_cluster',
+        alt: 'Interior Ruang Tamu Klaster Nagoya',
+        label: 'Ruang Tamu & Keluarga'
+      },
+      {
+        src: 'assets/drive/clubhouse-official.jpg?v=20261209_cluster',
+        alt: 'Clubhouse dan Kolam Renang Klaster Nagoya',
+        label: 'Clubhouse & Kolam Renang'
+      }
+    ]
   },
   osaka: {
     src: 'assets/drive/cluster-osaka.jpg?v=20261209_cluster',
     alt: 'Gambaran Klaster Osaka',
-    title: 'Cluster Osaka'
+    title: 'Cluster Osaka',
+    gallery: [
+      {
+        src: 'assets/drive/cluster-osaka.jpg?v=20261209_cluster',
+        alt: 'Fasad Klaster Osaka',
+        label: 'Fasad Klaster Osaka'
+      },
+      {
+        src: 'assets/drive/kawasan-boulevard.jpg?v=20261209_cluster',
+        alt: 'Boulevard Kawasan The Park Townhouse',
+        label: 'Boulevard Kawasan'
+      },
+      {
+        src: 'assets/drive/interior-bedroom.jpg?v=20261209_cluster',
+        alt: 'Kamar Utama Klaster Osaka',
+        label: 'Kamar Tidur Utama'
+      },
+      {
+        src: 'assets/drive/courtyard.jpg?v=20261209_cluster',
+        alt: 'Taman Courtyard Klaster Osaka',
+        label: 'Taman & Courtyard'
+      }
+    ]
   },
   tokyo: {
     src: 'assets/drive/cluster-tokyo.jpg?v=20261209_cluster',
     alt: 'Gambaran Klaster Tokyo',
-    title: 'Cluster Tokyo'
+    title: 'Cluster Tokyo',
+    gallery: [
+      {
+        src: 'assets/drive/cluster-tokyo.jpg?v=20261209_cluster',
+        alt: 'Fasad Klaster Tokyo',
+        label: 'Fasad Klaster Tokyo'
+      },
+      {
+        src: 'assets/drive/gate-official.jpg?v=20261209_cluster',
+        alt: 'Avenue Grand Gate The Park Townhouse',
+        label: 'Avenue Grand Gate'
+      },
+      {
+        src: 'assets/drive/interior-kitchen.jpg?v=20261209_cluster',
+        alt: 'Dapur dan Ruang Makan Klaster Tokyo',
+        label: 'Dapur & Ruang Makan'
+      },
+      {
+        src: 'assets/drive/aerial-drone.jpeg?v=20261209_cluster',
+        alt: 'Tampak Udara Kawasan The Park Townhouse',
+        label: 'Tampak Udara Kawasan'
+      }
+    ]
   }
 };
+
+let currentClusterPhotoCluster = 'nagoya';
+let currentClusterPhotoIndex = 0;
+
+function getClusterGalleryItems(clusterKey) {
+  const entry = CLUSTER_PHOTOS[clusterKey] || CLUSTER_PHOTOS.nagoya;
+  if (Array.isArray(entry.gallery) && entry.gallery.length) {
+    return entry.gallery;
+  }
+  return [{ src: entry.src, alt: entry.alt, label: entry.title }];
+}
+
+function syncClusterPhotoUI(index) {
+  const entry = CLUSTER_PHOTOS[currentClusterPhotoCluster] || CLUSTER_PHOTOS.nagoya;
+  const items = getClusterGalleryItems(currentClusterPhotoCluster);
+  const safeIdx = Math.max(0, Math.min(items.length - 1, index));
+  currentClusterPhotoIndex = safeIdx;
+  const activeItem = items[safeIdx];
+
+  const titleEl = document.getElementById('pageClusterPhotoTitle');
+  const labelEl = document.getElementById('pageClusterPhotoLabel');
+  const counterEl = document.getElementById('pageClusterPhotoCounter');
+  const dotsEl = document.getElementById('pageClusterPhotoDots');
+  const prevBtn = document.getElementById('clusterPhotoPrevBtn');
+  const nextBtn = document.getElementById('clusterPhotoNextBtn');
+
+  if (titleEl) titleEl.textContent = entry.title;
+  if (labelEl && activeItem) labelEl.textContent = activeItem.label || entry.title;
+  if (counterEl) counterEl.textContent = `${safeIdx + 1} / ${items.length}`;
+  if (dotsEl) {
+    dotsEl.querySelectorAll('.cluster-photo-dot').forEach((dot, i) => {
+      const isActive = i === safeIdx;
+      dot.classList.toggle('is-active', isActive);
+      dot.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+  }
+  if (prevBtn) prevBtn.disabled = items.length <= 1;
+  if (nextBtn) nextBtn.disabled = items.length <= 1;
+}
+
+function renderClusterPhotoGallery(clusterKey) {
+  currentClusterPhotoCluster = CLUSTER_PHOTOS[clusterKey] ? clusterKey : 'nagoya';
+  const entry = CLUSTER_PHOTOS[currentClusterPhotoCluster];
+  const items = getClusterGalleryItems(currentClusterPhotoCluster);
+  const track = document.getElementById('pageClusterPhotoTrack');
+  const dotsEl = document.getElementById('pageClusterPhotoDots');
+
+  if (track) {
+    track.innerHTML = items.map((item, idx) => `
+      <button type="button" class="cluster-photo-slide" onclick="openClusterPhotoLightbox(${idx})"
+        aria-label="Buka foto ${item.label || entry.title}">
+        <img src="${item.src}" alt="${item.alt}" ${idx === 0 ? 'id="pageClusterPhotoImg"' : ''}
+          width="1200" height="693" loading="${idx === 0 ? 'eager' : 'lazy'}" />
+      </button>
+    `).join('');
+
+    if (track.dataset.scrollSyncBound !== 'true') {
+      track.dataset.scrollSyncBound = 'true';
+      let rafId = 0;
+      track.addEventListener('scroll', () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          const width = track.clientWidth || 1;
+          const idx = Math.round(track.scrollLeft / width);
+          if (idx !== currentClusterPhotoIndex) {
+            syncClusterPhotoUI(idx);
+          }
+        });
+      }, { passive: true });
+    }
+    track.scrollTo({ left: 0, behavior: 'auto' });
+  }
+
+  if (dotsEl) {
+    dotsEl.innerHTML = items.map((item, idx) => `
+      <button type="button" class="cluster-photo-dot ${idx === 0 ? 'is-active' : ''}"
+        onclick="goToClusterPhoto(${idx})" aria-label="Foto ${idx + 1}: ${item.label || entry.title}"
+        aria-pressed="${idx === 0 ? 'true' : 'false'}"></button>
+    `).join('');
+  }
+
+  syncClusterPhotoUI(0);
+}
+
+function goToClusterPhoto(index) {
+  const items = getClusterGalleryItems(currentClusterPhotoCluster);
+  const wrapped = ((index % items.length) + items.length) % items.length;
+  const track = document.getElementById('pageClusterPhotoTrack');
+  if (track) {
+    track.scrollTo({ left: wrapped * track.clientWidth, behavior: 'smooth' });
+  }
+  syncClusterPhotoUI(wrapped);
+}
+
+function stepClusterPhoto(delta) {
+  goToClusterPhoto(currentClusterPhotoIndex + delta);
+}
+
+function renderClusterLightboxSlide(index) {
+  const entry = CLUSTER_PHOTOS[currentClusterPhotoCluster] || CLUSTER_PHOTOS.nagoya;
+  const items = getClusterGalleryItems(currentClusterPhotoCluster);
+  const wrapped = ((index % items.length) + items.length) % items.length;
+  currentClusterPhotoIndex = wrapped;
+  const item = items[wrapped];
+
+  const imgEl = document.getElementById('clusterLightboxImg');
+  const titleEl = document.getElementById('clusterLightboxTitle');
+  const counterEl = document.getElementById('clusterLightboxCounter');
+  const captionEl = document.getElementById('clusterLightboxCaption');
+
+  if (imgEl && item) {
+    imgEl.src = item.src;
+    imgEl.alt = item.alt;
+  }
+  if (titleEl) titleEl.textContent = entry.title;
+  if (counterEl) counterEl.textContent = `${wrapped + 1} / ${items.length}`;
+  if (captionEl && item) captionEl.textContent = item.label || item.alt || entry.title;
+}
+
+function openClusterPhotoLightbox(index) {
+  const modal = document.getElementById('clusterPhotoLightbox');
+  if (!modal) return;
+  renderClusterLightboxSlide(typeof index === 'number' ? index : currentClusterPhotoIndex);
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeClusterPhotoLightbox(event) {
+  if (event && event.target && event.currentTarget && event.target !== event.currentTarget) return;
+  const modal = document.getElementById('clusterPhotoLightbox');
+  if (!modal) return;
+  modal.hidden = true;
+  document.body.style.overflow = '';
+}
+
+function stepClusterLightbox(delta) {
+  renderClusterLightboxSlide(currentClusterPhotoIndex + delta);
+  goToClusterPhoto(currentClusterPhotoIndex);
+}
+
+document.addEventListener('keydown', (event) => {
+  const modal = document.getElementById('clusterPhotoLightbox');
+  if (!modal || modal.hidden) return;
+  if (event.key === 'Escape') closeClusterPhotoLightbox();
+  else if (event.key === 'ArrowLeft') stepClusterLightbox(-1);
+  else if (event.key === 'ArrowRight') stepClusterLightbox(1);
+});
 
 function switchBerandaHomeSiteplan(clusterKey, btnEl) {
   currentBerandaHomeCluster = SITEPLAN_DATA[clusterKey] ? clusterKey : 'nagoya';
@@ -11706,14 +11919,7 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
     else pageImgEl.onload = syncOverlayAspect;
   }
 
-  const clusterPhoto = CLUSTER_PHOTOS[cluster];
-  const pagePhotoImg = document.getElementById('pageClusterPhotoImg');
-  const pagePhotoTitle = document.getElementById('pageClusterPhotoTitle');
-  if (pagePhotoImg && clusterPhoto) {
-    pagePhotoImg.src = clusterPhoto.src;
-    pagePhotoImg.alt = clusterPhoto.alt;
-  }
-  if (pagePhotoTitle && clusterPhoto) pagePhotoTitle.textContent = clusterPhoto.title;
+  renderClusterPhotoGallery(cluster);
 
   if (topStatKavling) topStatKavling.textContent = data.stats.kavling;
   if (pageTopStatKavling) pageTopStatKavling.textContent = data.stats.kavling;
@@ -11738,6 +11944,15 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
   if (countBadge) countBadge.textContent = matchCount;
 
   const hasPkgFilter = !!currentSelectedPackageTier;
+  const isEmptyClusterPkg = hasPkgFilter && matchCount === 0;
+  const pageMapContainer = document.getElementById('pageSiteplanMapContainer');
+  if (pageMapContainer) {
+    pageMapContainer.hidden = isEmptyClusterPkg;
+    pageMapContainer.classList.toggle('is-pkg-empty-hidden', isEmptyClusterPkg);
+  }
+  if (isEmptyClusterPkg) {
+    hideSiteplanUnitPreview();
+  }
   const markersHtml = data.lots.map(lot => {
     const isMatch = isLotMatchingPackage(cluster, lot.id, currentSelectedPackageTier);
     const isDimmed = hasPkgFilter && !isMatch;
@@ -17726,10 +17941,6 @@ function selectPackageTier(tier) {
 }
 
 function updateSiteplanPackageBanner(tier) {
-  const banner = document.getElementById('siteplanActivePkgBanner');
-  const titleEl = document.getElementById('sapbTitle');
-  const badgeEl = document.getElementById('sapbTierBadge');
-  const summaryEl = document.getElementById('sapbFitSummary');
   const filterTitleEl = document.getElementById('txtSiteplanPkgFilterTitle');
   const badgeFilterCountEl = document.getElementById('badgeFilterPkgCount');
   const btnOnly = document.getElementById('btnFilterPkgOnly');
@@ -17739,19 +17950,11 @@ function updateSiteplanPackageBanner(tier) {
   const activeTier = tier || currentSelectedPackageTier;
   const cfg = activeTier ? PACKAGE_TIER_CONFIG[activeTier] : null;
   if (!cfg) {
-    if (banner) banner.style.display = 'none';
     if (filterBar) filterBar.style.display = 'none';
     syncSiteplanPackageChooser();
     return;
   }
-  if (!banner) {
-    syncSiteplanPackageChooser();
-    return;
-  }
 
-  if (titleEl) titleEl.textContent = `${cfg.name} (${cfg.priceSummary})`;
-  if (badgeEl) badgeEl.textContent = `PAKET ${cfg.tier.toUpperCase()}`;
-  if (summaryEl) summaryEl.textContent = cfg.desc;
   if (filterTitleEl) filterTitleEl.textContent = cfg.filterTitle;
 
   const cluster = currentBerandaLotCluster || 'nagoya';
@@ -17761,7 +17964,6 @@ function updateSiteplanPackageBanner(tier) {
   if (btnOnly) btnOnly.classList.toggle('is-active', isSiteplanPkgFilterActive);
   if (btnAll) btnAll.classList.toggle('is-active', !isSiteplanPkgFilterActive);
 
-  banner.style.display = 'flex';
   if (filterBar) filterBar.style.display = 'flex';
   syncSiteplanPackageChooser();
 }

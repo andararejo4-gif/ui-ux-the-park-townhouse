@@ -18,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261209_rooms_fix" />
+  <link rel="stylesheet" href="styles.css?v=20261209_siteplan_gallery" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -3388,23 +3388,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
 
               <div class="landing-section-card sync-masterplan-card" id="pageMasterPlan">
-                <!-- Active Package Banner (When Arriving from Package Selector) -->
-                <div class="siteplan-active-package-banner" id="siteplanActivePkgBanner" style="display: none;">
-                  <div class="sapb-left">
-                    <div class="sapb-tag-row">
-                      <span class="sapb-tag" id="sapbTierBadge">PAKET TERPILIH</span>
-                      <span class="sapb-fit-summary" id="sapbFitSummary">LB 75 m² · Khusus LT 63 m²</span>
-                    </div>
-                    <strong class="sapb-title" id="sapbTitle">Paket Gold (LB 75 m² · Rp 650 Juta)</strong>
-                  </div>
-                  <div class="sapb-actions">
-                    <button type="button" class="sapb-change-btn" onclick="focusSiteplanPackageChooser()"
-                      title="Pilih paket lain tanpa meninggalkan halaman site plan">
-                      <span>Pilih Paket Lain</span>
-                    </button>
-                  </div>
-                </div>
-
                 <!-- Package Filter: linear filter for the active cluster -->
                 <div class="siteplan-package-chooser" id="siteplanPackageChooser"
                   aria-label="Filter paket hunian pada site plan">
@@ -3509,13 +3492,36 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </div>
                 </div>
 
-                <div class="cluster-photo-card">
-                  <img src="assets/drive/cluster-nagoya.jpg?v=20261209_cluster" alt="Gambaran Klaster Nagoya"
-                    id="pageClusterPhotoImg" width="1200" height="693" loading="lazy" />
-                  <div class="cluster-photo-caption">
-                    <span class="cluster-photo-eyebrow">GAMBARAN KLASTER</span>
-                    <strong class="cluster-photo-title" id="pageClusterPhotoTitle">Cluster Nagoya</strong>
+                <div class="cluster-photo-card" id="pageClusterPhotoCard">
+                  <div class="cluster-photo-track" id="pageClusterPhotoTrack" role="region"
+                    aria-label="Galeri foto klaster">
+                    <button type="button" class="cluster-photo-slide" onclick="openClusterPhotoLightbox(0)"
+                      aria-label="Buka foto Cluster Nagoya">
+                      <img src="assets/drive/cluster-nagoya.jpg?v=20261209_cluster" alt="Gambaran Klaster Nagoya"
+                        id="pageClusterPhotoImg" width="1200" height="693" loading="lazy" />
+                    </button>
                   </div>
+                  <button type="button" class="cluster-photo-nav-btn is-prev" id="clusterPhotoPrevBtn"
+                    onclick="stepClusterPhoto(-1)" aria-label="Foto sebelumnya">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                  </button>
+                  <button type="button" class="cluster-photo-nav-btn is-next" id="clusterPhotoNextBtn"
+                    onclick="stepClusterPhoto(1)" aria-label="Foto berikutnya">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                  <div class="cluster-photo-caption">
+                    <div class="cluster-photo-caption-top">
+                      <span class="cluster-photo-eyebrow">GAMBARAN KLASTER · KETUK FOTO</span>
+                      <span class="cluster-photo-counter" id="pageClusterPhotoCounter">1 / 4</span>
+                    </div>
+                    <strong class="cluster-photo-title" id="pageClusterPhotoTitle">Cluster Nagoya</strong>
+                    <span class="cluster-photo-sub" id="pageClusterPhotoLabel">Fasad Klaster Nagoya</span>
+                  </div>
+                  <div class="cluster-photo-dots" id="pageClusterPhotoDots" aria-label="Pilih foto klaster"></div>
                 </div>
 
                 <!-- Selected Lot Inspector Card -->
@@ -5407,11 +5413,42 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
         </div>
       </div>
 
+      <div class="cluster-lightbox-backdrop" id="clusterPhotoLightbox" hidden
+        onclick="closeClusterPhotoLightbox(event)" role="dialog" aria-modal="true"
+        aria-labelledby="clusterLightboxTitle">
+        <div class="cluster-lightbox-dialog" onclick="event.stopPropagation()">
+          <div class="cluster-lightbox-header">
+            <div class="cluster-lightbox-heading">
+              <strong id="clusterLightboxTitle">Cluster Nagoya</strong>
+              <span id="clusterLightboxCounter">1 / 4</span>
+            </div>
+            <button type="button" class="cluster-lightbox-close" onclick="closeClusterPhotoLightbox()"
+              aria-label="Tutup foto">&times;</button>
+          </div>
+          <div class="cluster-lightbox-stage">
+            <button type="button" class="cluster-lightbox-nav is-prev" onclick="stepClusterLightbox(-1)"
+              aria-label="Foto sebelumnya">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <img id="clusterLightboxImg" src="" alt="" />
+            <button type="button" class="cluster-lightbox-nav is-next" onclick="stepClusterLightbox(1)"
+              aria-label="Foto berikutnya">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+          <p class="cluster-lightbox-caption" id="clusterLightboxCaption"></p>
+        </div>
+      </div>
+
     </div>
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261209_rooms_fix2"></script>
+  <script src="app.js?v=20261209_siteplan_gallery"></script>
 </body>
 
 </html>
