@@ -6750,3 +6750,351 @@
 - **Verification**:
   - `node -c app.js`: exit code `0`; `styles.css` brace depth `0`.
   - Chrome DevTools at `390px` on `#panelUnit`: `overflowX: 0`, `panelUnitActive: true`, `diamondMap: true`, `diamondMarkers: 15`, `diamondMatchMarkers: 3`, marker click updates `NAGOYA B.05` -> `NAGOYA B.07`, Ekonomis `B.02` LB toggle updates `Rp 645 Juta` -> `Rp 650 Juta`.
+
+---
+
+### [2026-12-08] Progress #221: Dropdown Site Plan Paket Ringkas Tanpa Navigasi (`app.js`, `styles.css`, `scratch/package-siteplan-compact-check.js`)
+
+- **Context & Objective**: `.btn-pkg-siteplan-toggle` harus membuka dropdown pilihan siteplan di dalam kartu paket, bukan berpindah halaman, dan tampilannya harus lebih ringkas dari versi peta penuh sebelumnya.
+- **Key Changes Implemented**:
+  - `app.js` (`renderPkgSiteplanDropdownContent`): Dropdown kini hanya berisi tab klaster, deretan chip kavling yang bisa digeser horizontal, dan ringkasan kavling terpilih (luas, status, harga cash) plus satu CTA `Lihat Detail Kavling`. Peta, marker, pills, dan kartu skema harga dihapus dari dropdown. Fungsi `selectPkgSiteplanLot` dan `selectPkgSiteplanUnit` tetap dipakai; variabel tak terpakai `ct12Val`, `ct24Val`, `kprVal` dibuang.
+  - `styles.css`: `.psd-lots-grid` menjadi flex satu baris dengan `overflow-x: auto` dan scrollbar tersembunyi; `.psd-lot-chip` `min-width: 58px`, `min-height: 44px`; `.pkg-siteplan-dropdown.is-open` `max-height: 520px`; baris spesifikasi ringkas `.psd-spec-rows` dan `.psd-spec-row` ditambahkan.
+  - `scratch/package-siteplan-compact-check.js`: Uji otomatis 4 paket di 360, 390, dan 1440 px.
+- **Verification**:
+  - `node --check app.js` exit `0`.
+  - Uji Playwright: `panelUnit` tetap `display:flex`, `panelSitePlan` tetap `display:none`, tab Site Plan tidak aktif, dropdown terbuka dengan tinggi 267 sampai 345 px (batas 380), chip dan klaster ada, tidak ada peta/pills/skema, CTA detail minimal 44 px, tanpa overflow horizontal, dan klik chip lain memperbarui ringkasan. `RESULT PASS` untuk 12 kombinasi.
+- **Status**: Selesai, belum di-commit.
+
+---
+
+### [2026-12-08] Progress #222: Laporan Harian IT Perspektif Pemasaran 8 Desember 2026 (`reports/laporan-2026-12-08/`)
+
+- **Context & Objective**: Membuat laporan harian hari ini dengan template visual Laporan 5 Desember 2026, ditulis dari sudut pandang pemasaran, lengkap dengan snapshot sebagai lampiran.
+- **Key Changes Implemented**:
+  - `reports/laporan-2026-12-08/laporan.html`: 8 halaman A4 dengan struktur identitas laporan, ringkasan eksekutif pemasaran, checklist MKT-01 sampai MKT-07, kendala dan risiko persepsi merek, dampak funnel, rencana tindak lanjut, penutup, Lampiran A pemetaan progres, dan Lampiran B snapshot.
+  - `reports/laporan-2026-12-08/assets/`: `logo-arm.jpg`, `01-beranda-390.png`, `02-katalog-dropdown-390.png`, `03-katalog-dropdown-1440.png`, `04-kpr-390.png`, `05-login-390.png`, `06-siteplan-390.png`, `07-pusat-kota-390.png`.
+  - `scratch/report-2026-12-08-capture.js`: Mengambil ketujuh snapshot dari server lokal.
+  - `scratch/report-2026-12-08-pdf.js`: Mengukur overflow tiap halaman, memvalidasi gambar, mengekspor PDF, dan menghitung jumlah halaman PDF.
+  - PDF keluaran: `reports/laporan-2026-12-08/Laporan_Harian_Divisi_IT_Perspektif_Pemasaran_08_Desember_2026_Taufika.pdf`.
+- **Verification**:
+  - Runner PDF: 8 halaman, `overflowPages: []`, `imagesOk: true`, `pdfPages: 8`, ukuran sekitar 2,01 MB. Exit code `0`.
+  - Halaman 1, 4, 5, 7, dan 8 diperiksa visual: tidak ada teks terpotong dan snapshot tampil utuh.
+  - Catatan kejujuran: laporan menyatakan belum ada analitik produksi, sehingga tidak ada klaim angka konversi.
+- **Status**: Selesai, belum di-commit.
+
+---
+
+### [2026-12-08] Progress #223: Pricelist Desember 2026 + Harga Ekonomis Editable di Admin (`db.js`, `server.js`, `admin.html`, `admin.js`, `app.js`, `index.html`)
+
+- **Context & Objective**: Memakai Pricelist Konsumen Desember 2026 (PDF) untuk Paket Gold, Platinum, dan Diamond, memakai PriceList permintaan Miss Fika (XLSX) untuk opsi harga Ekonomis, lalu menyimpan keduanya agar bisa diubah dari halaman admin.
+- **Key Changes Implemented**:
+  - `db.js`: 31 lot di-seed ulang dengan harga Desember (base dari PDF) dan kolom baru `eco_ck`, `eco_ct12`, `eco_ct24`, `eco_kpr` (dari XLSX). Tambah `ensureLotColumns()` untuk database lama, `applyDecemberPricelist()` dengan penanda meta `pricelist_version`, serta `getPublicLots()` dan `updateLot()` yang mendukung kolom ekonomis. Status kavling tidak diubah.
+  - `server.js`: Validasi dan PATCH menerima empat field harga ekonomis.
+  - `admin.html` / `admin.js`: Dialog Ubah Harga dipecah menjadi Harga Tipe Awal dan Harga Opsi Ekonomis, tabel dan kartu admin menampilkan CK Ekonomis, nilai 0 berarti unit tanpa opsi.
+  - `app.js`: `PRICELIST_30_UNITS` memakai harga Desember dan LB tipe awal (95/75/110); `applyPricelistOverrides()` memakai `eco_*` eksplisit dari database dan hanya memakai rasio sebagai fallback. Ringkasan harga paket diperbarui.
+  - `index.html`: Label harga kartu paket Diamond, Platinum, Gold, dan kartu showcase Diamond diperbarui.
+- **Verification**:
+  - `node --check app.js db.js server.js admin.js` exit `0`.
+  - Database live: 31 lot, 30 lot memiliki harga ekonomis, 0 baris dengan harga lama, status A.01 Nagoya `Booking` tetap. Meta `pricelist_version = 2026-12-desember-r2`.
+  - API live: A.02 base `990000000`, eco `895000000`, LB `95`. Frontend: `PRICELIST_30_UNITS` dan `ECONOMY_DOWNGRADE_PRICES` ter-override (31 override), detail A.02 menampilkan `Rp 990 Juta`, siteplan A.02 `Rp 990 Juta`, tanpa error konsol.
+  - Admin UI di database sementara: login, dialog menampilkan eco, ubah `eco_ck` A.02 ke `893000000`, simpan berhasil dan tabel langsung berubah.
+  - Server lokal di-restart. Backup database sebelum migrasi: `scratch/app.db.backup-2026-12-08-pricelist` beserta `-wal` dan `-shm`.
+- **Status**: Selesai, belum di-commit.
+
+---
+
+### [2026-12-08] Progress #224: Laporan Harian Kesiapan untuk Pelanggan (`reports/laporan-2026-12-08/`)
+
+- **Context & Objective**: Laporan harian 8 Desember 2026 diminta ditulis dari sudut pandang kesiapan situs dipakai pelanggan, bukan hanya capaian teknis. Keluaran harus tetap di `Laporan_Harian_Divisi_IT_08_Desember_2026_Taufika.pdf`.
+- **Key Changes Implemented**:
+  - `reports/laporan-2026-12-08/laporan-kesiapan-pelanggan.html`: 8 halaman A4 dengan template visual yang sama. Isi baru: perjalanan pelanggan 8 tahap (kenal proyek sampai setelah booking), matriks uji 360 sampai 1440 px, checklist CR-01 sampai CR-08, tabel bukti harga database live (6 kavling), kendala dan risiko pelanggan, status kesiapan per tahap, rencana tindak lanjut, distribusi laporan, serta snapshot dengan caption kesiapan.
+  - `scratch/report-2026-12-08-readiness-check.js`: Uji Chrome headless di 360, 375, 390, dan 414 px pada lima tab dan detail A.02.
+  - `scratch/report-2026-12-08-readiness-pdf.js`: Render PDF, ukur overflow per halaman, validasi gambar, dan hitung halaman PDF.
+  - `scratch/report-2026-12-08-capture.js` dijalankan ulang sehingga snapshot `assets/` memakai harga Desember 2026 terbaru.
+  - PDF keluaran: `reports/laporan-2026-12-08/Laporan_Harian_Divisi_IT_08_Desember_2026_Taufika.pdf`.
+- **Verification**:
+  - Uji 4 lebar: `docOverflow` 0 dan `bodyOverflow` 0 di semua tab, detail A.02 menampilkan `Rp 990 Juta`, tanpa error JavaScript.
+  - Renderer: `overflowPages: []`, `imagesOk: true`, `pdfPages: 8`, ukuran 2.013.198 byte.
+  - Halaman 1 sampai 8 diperiksa visual: tidak ada teks terpotong dan snapshot memakai harga terbaru.
+  - Temuan terbuka yang dicatat jujur di laporan: metrik hero Beranda masih `Rp 400 Jt` sementara harga mulai sekarang `Rp 645 Jt` Ekonomis atau `Rp 698 Jt` Gold; akun pembeli masih per perangkat; pembayaran booking manual; belum ada analitik produksi.
+- **Status**: Selesai, belum di-commit.
+
+---
+
+### [2026-12-08] Progress #225: Metrik Harga Perdana Beranda Diselaraskan ke Rp 645 Jt (`index.html`, laporan kesiapan)
+
+- **Context & Objective**: Metrik "Harga Perdana Mulai" di Beranda masih memakai nilai lama `Rp 400 Jt`, tidak sesuai harga mulai pricelist Desember 2026 (`Rp 645 Jt` Ekonomis). Temuan ini juga tercatat di laporan kesiapan pelanggan.
+- **Key Changes Implemented**:
+  - `index.html`: `data-target` dan teks `count-up-stat` diubah dari `400` menjadi `645`, sehingga animasi dan nilai akhir menampilkan `Rp 645 Jt`.
+  - `reports/laporan-2026-12-08/laporan-kesiapan-pelanggan.html`: temuan di halaman 2, 4, 5, dan caption B.1 diperbarui menjadi selesai atau selaras; ringkasan eksekutif sekarang menyebut tiga keterbatasan tersisa (akun perangkat, pembayaran manual, analitik); rencana item 1 diganti menjadi otomatisasi metrik dari data admin.
+  - `scratch/report-2026-12-08-capture.js`: jeda snapshot Beranda ditambah agar animasi hitung selesai sebelum diambil.
+  - PDF diregenerasi: `reports/laporan-2026-12-08/Laporan_Harian_Divisi_IT_08_Desember_2026_Taufika.pdf`.
+- **Verification**:
+  - Uji Chrome headless 360, 375, 390, dan 414 px: metrik hero `Rp 645 Jt`, `docOverflow` 0, error JavaScript 0.
+  - Renderer laporan: `overflowPages: []`, `imagesOk: true`, `pdfPages: 8`, ukuran 2.014.853 byte.
+  - Snapshot `assets/01-beranda-390.png` menampilkan `Rp 645 Jt`, cocok dengan caption dan paket Ekonomis.
+- **Status**: Selesai, belum di-commit.
+
+---
+
+### [2026-12-08] Progress #226: Status Site Plan Real-Time, Warna Tersedia/Booking/Terjual, dan Kavling Booking Terkunci (`app.js`, `styles.css`)
+
+- **Context & Objective**: Status kavling yang diubah admin ke Booking tidak muncul tanpa reload. Site plan juga belum membedakan warna Tersedia, Booking, dan Terjual, serta kavling Booking masih bisa diklik.
+- **Key Changes Implemented**:
+  - `app.js`: Tambah `siteplanStatusClass()`, `isLotLockedStatus()`, `getSiteplanLot()`, dan `showAppToast()` sebagai dasar status dan pesan.
+  - `app.js`: Marker dan pil site plan di Beranda serta halaman Site Plan kini memakai kelas `is-status-tersedia`, `is-status-booking`, atau `is-status-terjual`, plus `is-status-locked` untuk Booking dan Terjual.
+  - `app.js`: Semua jalur klik dijaga status, yaitu `selectKavlingLot`, `handleSiteplanLotClick`, `openSiteplanPillUnitDetail`, `selectPkgSiteplanLot`, `selectPkgSiteplanUnit`, `openPreviewedUnitDetail`, `openRoom4SelectedUnitDetail`, dan `orderInspectedLot`. Klik kavling Booking atau Terjual menampilkan toast dan tidak mengubah pilihan.
+  - `app.js`: Pemilihan otomatis awal kini memprioritaskan kavling Tersedia, dan pilihan pengguna dipertahankan saat render ulang.
+  - `app.js`: Tambah `refreshPublicLotStatuses()` dan `refreshSiteplanViews()`. Status diambil dari `/api/lots` setiap 15 detik, saat tab kembali aktif (`visibilitychange`), dan saat jendela mendapat fokus, lalu marker, pil, inspector, serta dropdown paket yang terbuka dirender ulang.
+  - `styles.css`: Tambah warna status marker dan pil: Tersedia hijau, Booking kuning dengan teks gelap, Terjual merah. Aturan dinaikkan spesifisitasnya agar menang atas `.is-active`, `.is-pink-lot`, `.is-pkg-match`, dan kartu `.sync-masterplan-card`. Pil pada kartu masterplan memakai versi tint terang dengan teks gelap.
+- **Verification**:
+  - `node --check app.js` exit `0`.
+  - Uji Playwright dengan DB sementara (`scratch/status-test.db`, server port 3100) dan admin `admin/admin123`: A.02 Booking, A.03 Terjual, A.04 Tersedia.
+  - Kelas dan warna terverifikasi: A.02 `is-status-booking` gradien `rgb(246, 208, 77)`, A.03 `is-status-terjual` gradien merah, A.04 `is-status-tersedia` gradien `rgb(46, 125, 50)`. Cursor kavling terkunci `not-allowed`.
+  - Klik A.02 dan A.03 lewat elemen tidak mengubah `inspectedLotNumber`, tidak membuka preview, dan menampilkan toast "sedang Booking" atau "sedang Terjual". Klik A.04 tetap membuka preview.
+  - PATCH admin A.04 menjadi Booking terlihat tanpa reload setelah event fokus. Uji interval murni: PATCH A.05 menjadi Booking muncul otomatis dalam 12 detik tanpa interaksi.
+  - Uji 360, 375, 390, dan 414 px: `scrollWidth - innerWidth = 0` di semua lebar, error JavaScript 0. Snapshot 390 dan 1440 diperiksa: marker dan pil hijau, kuning, merah tampil jelas.
+  - Server sementara port 3100 dihentikan dan DB sementara dihapus. Database live `data/app.db` tidak disentuh.
+- **Status**: Selesai, belum di-commit.
+
+---
+
+### [2026-12-08] Progress #227: Push Real-Time Status Kavling via SSE + Polling Cadangan 5 Detik (`server.js`, `app.js`, `index.html`)
+
+- **Context & Objective**: Interval 15 detik terlalu lambat. Status admin perlu tampil hampir seketika, dengan cadangan 5 detik bila push tidak tersedia.
+- **Key Changes Implemented**:
+  - `server.js`: Tambah endpoint `GET /api/lots/stream` berbasis Server-Sent Events. Saat terhubung, klien menerima event `snapshot` berisi semua lot, lalu event `lot` setiap ada PATCH admin. Ada heartbeat 25 detik, pembersihan klien saat koneksi tutup, dan penutupan stream saat shutdown.
+  - `server.js`: PATCH lot memanggil `broadcastLotUpdate(updated)` setelah `db.updateLot`, sehingga perubahan status dan harga langsung dikirim ke semua tab publik.
+  - `app.js`: Tambah `initLotStatusStream()` dengan `EventSource`. Event `snapshot` dan `lot` memanggil `applyLotOverrides()` lalu `refreshSiteplanViews()`.
+  - `app.js`: Polling cadangan diubah dari 15 detik menjadi 5 detik dan tetap berjalan sebagai jaring aman bila EventSource diblokir atau endpoint tidak tersedia.
+  - `index.html`: Versi `app.js` dan `styles.css` dinaikkan ke `20261208_siteplan_status` agar browser tidak memakai cache lama selama satu jam.
+- **Verification**:
+  - `node --check app.js` dan `node --check server.js` exit `0`.
+  - DB sementara port 3100: EventSource terbuka, snapshot awal menampilkan A.03 Terjual. PATCH A.02 menjadi Booking terlihat di marker dalam 14 ms. Ulangan lain mencatat 30 ms. Semua di bawah 1 detik.
+  - Uji tanpa EventSource: status A.05 Booking muncul lewat polling 5 detik pada 1,98 detik setelah PATCH (tick interval berikutnya), tanpa error.
+  - Server live port 3000 di-restart. `/api/health` OK dan `/api/lots/stream` mengirim `retry` plus snapshot. Halaman live: `lotStatusStream.readyState = 1`, 15 marker Nagoya dirender, overflow 0, error JavaScript 0.
+  - Database live tidak diubah selama uji. Snapshot live memakai status yang ada, termasuk A.01 Booking.
+- **Status**: Selesai, belum di-commit.
+
+---
+
+### [2026-12-08] Progress #228: Site Plan Lengkap di Dropdown Paket (`app.js`, `styles.css`, `index.html`)
+
+- **Context & Objective**: Dropdown paket `pkg-siteplan-dropdown is-open` hanya berisi pilihan kavling. Bagian ini perlu memuat site plan seperti halaman Site Plan: statistik, gambar peta, legenda, daftar kavling, dan pilihan yang sinkron.
+- **Key Changes Implemented**:
+  - `app.js`: `renderPkgSiteplanDropdownContent()` kini merender strip statistik (Kavling, Prasarana, Sarana, RTH), peta site plan dengan gambar `assets/drive/siteplan-nagoya.jpg`, overlay marker interaktif semua lot, dan legenda Tersedia/Booking/Terjual plus keterangan kavling redup di luar paket.
+  - `app.js`: Marker peta dropdown memakai status dan kunci yang sama dengan halaman Site Plan. Kavling Booking dan Terjual menampilkan toast dan tidak bisa dipilih. Kavling di luar paket tetap redup dan tidak aktif.
+  - `app.js`: Pilihan kavling dan cluster dipertahankan saat konten dropdown dirender ulang. `selectPkgSiteplanLot` dan `selectPkgSiteplanEcoLb` menyimpan serta memulihkan posisi scroll.
+  - `styles.css`: Tambah blok gaya peta dropdown: batas tinggi dan scroll internal, marker berukuran kecil dengan label terbaca, penanda aktif, strip statistik, dan legenda.
+  - `index.html`: Versi `app.js` dan `styles.css` dinaikkan ke `20261208_pkg_siteplan_map`.
+- **Verification**:
+  - `node --check app.js` dan `node --check server.js` exit `0`.
+  - `node scratch/pkg-dropdown-map-check.js` PASS. Statistik, gambar (`imgOk: true`), dan legenda tampil. A.02 Booking, A.03 Terjual, A.04 Tersedia, B.06 Booking terkunci (`disabled: false` untuk kavling match, cursor `not-allowed`), B.05 terpilih.
+  - Klik B.06 menampilkan toast "Kavling B.06 sedang Booking. Pilih kavling berstatus Tersedia." dan pilihan tetap B.05. Klik B.05 menghasilkan judul `Nagoya B.05`. Error JavaScript 0.
+  - `node scratch/pkg-dropdown-overflow-check.js` PASS pada 360, 375, 390, dan 414 px: overflow halaman 0, overflow internal dropdown 0, 15 marker, statistik, legenda, dan gambar tampil, error JavaScript 0.
+  - Snapshot 390 dan 1440 diperiksa: peta, marker berwarna status, legenda, dan chip kavling tampil tanpa overflow. Pada 390 tidak perlu scroll internal dropdown.
+  - Server sementara port 3100 dihentikan, DB/cookie/log sementara dihapus, port 3100 bebas. Database live `data/app.db` tidak disentuh.
+- **Status**: Selesai, belum di-commit.
+
+---
+
+### [2026-12-09] Progress #229: Peta Site Plan di Beranda, Bottom Bar Katalog Unit, dan CTA Detail Unit di Site Plan (`index.html`, `app.js`, `styles.css`)
+
+- **Context & Objective**: Beranda perlu menampilkan peta site plan langsung di bawah `#berandaMetricsGrid`, belum terikat paket karena paket belum dipilih di halaman itu. Tombol `.btn-pkg-siteplan-toggle` di kartu paket dihapus. Tab bottom bar "Site Plan" diganti "Katalog Unit", dan halaman Site Plan memakai bottom bar berisi tombol menuju detail unit setelah kavling dipilih.
+- **Key Changes Implemented**:
+  - `index.html`: Blok `#berandaHomeSiteplan` baru di dalam `.beranda-hero-box` setelah `#berandaMetricsGrid`, berisi judul "Master Site Plan", tab klaster Nagoya/Osaka/Tokyo, peta `#berandaHomeMapContainer` dengan gambar dan overlay marker, legenda status, dan tombol "Buka Site Plan Lengkap".
+  - `index.html`: Empat tombol `btn-pkg-siteplan-toggle` (Diamond, Platinum, Gold, Ekonomis) dihapus; tiap kartu paket kini hanya berisi tombol pilih paket.
+  - `index.html`: `#tabBtnSitePlan` diganti `#tabBtnUnit` berlabel "Katalog Unit" dengan ikon grid. Bottom bar menambah `#bottomBarSiteplanAction` berisi `#btnSiteplanBottomDetail` dan teks dinamisnya.
+  - `index.html`: Tombol kembali `.siteplan-back-btn` 44x44 ditambahkan di header gelap halaman Site Plan, memanggil `switchLandingTab('Beranda')`.
+  - `app.js`: Fungsi baru `switchBerandaHomeSiteplan()`, `renderBerandaHomeSiteplan()`, `openSiteplanPageForLot()`, `openFullSiteplanFromBeranda()`, `updateSiteplanBottomCta()`, dan `openSiteplanSelectedUnitDetail()`.
+  - `app.js`: Peta Beranda sengaja tidak memakai filter paket (tanpa `is-pkg-match`/`is-pkg-dimmed`). Marker memakai status dan kunci yang sama dengan halaman Site Plan; kavling Booking/Terjual memunculkan toast dan tidak membuka halaman.
+  - `app.js`: `switchLandingTab()` merender ulang peta Beranda saat tab Beranda aktif dan memperbarui CTA; `selectBerandaLot()` memperbarui label CTA; `refreshSiteplanViews()` merender ulang peta Beranda dan CTA agar status SSE/polling tetap hidup.
+  - `styles.css`: Gaya blok `.beranda-home-siteplan`, tab klaster, peta, legenda, dan tombol; `:has(#panelSitePlan.is-active)` menyembunyikan `.bottom-bar-tabs` dan menampilkan CTA selebar bar; `.siteplan-back-btn` di header; versi `styles.css`/`app.js` dinaikkan ke `20261209_beranda_siteplan_nav`.
+- **Verification**:
+  - `node --check app.js` exit `0`.
+  - `node scratch/beranda-siteplan-nav-check.js` PASS 25/25 pada 360/375/390/414/1440: peta ada setelah metrics grid, gambar termuat, marker Nagoya 15 / Osaka 9 / Tokyo 7, filter paket 0 di Beranda, tab bottom bar "Katalog Unit", toggle paket 0, tab row diganti CTA di Site Plan, CTA berubah saat kavling dipilih, CTA membuka detail Tokyo B.4, tombol kembali 44x44, kembali ke Beranda, overflow 0, error JavaScript 0.
+  - Screenshot `scratch/beranda-siteplan-390.png`, `scratch/siteplan-bottom-cta-390.png`, `scratch/beranda-siteplan-1440.png` diperiksa: peta tampil penuh, CTA terbaca, layout desktop utuh.
+- **Status**: Selesai, belum di-commit.
+
+---
+
+### [2026-12-09] Progress #230: Perbaikan Halaman Site Plan - Label Marker, Bottom Bar, Navbar Sticky, dan Foto Klaster (`app.js`, `index.html`, `styles.css`, `assets/drive/`)
+
+- **Context & Objective**: Halaman Site Plan punya label marker yang meluber dan saling menimpa, bottom bar dengan frame ganda yang jelek, navbar yang ikut terscroll, klik overlay marker berisiko membuka detail unit, dan belum ada gambar per klaster. Semua diperbaiki dan ditambah foto klaster dari folder Google Drive yang diberikan user.
+- **Key Changes Implemented**:
+  - `app.js`: Renderer marker halaman Site Plan dan Beranda kini menghormati flag `lot.compact`: kelas `is-compact-lot` ditambahkan, label memakai `shortLabel` (A2, B4), dan `marker-sub` (luas) tidak dirender untuk kavling compact. Ini menghilangkan teks yang meluber dan saling menimpa.
+  - `app.js`: Konstanta `CLUSTER_PHOTOS` (nagoya, osaka, tokyo) dan pembaruan `#pageClusterPhotoImg` serta `#pageClusterPhotoTitle` di render site plan, sehingga foto klaster ikut berganti saat tab klaster diklik.
+  - `app.js`: `openPreviewedUnitDetail()` dihapus. Preview kavling di bawah peta kini informasi saja; navigasi ke detail unit hanya lewat CTA bottom bar.
+  - `index.html`: Kartu preview `#siteplanUnitPreviewCard` tidak lagi `onclick`/`role=button`; pill "Lihat Halaman Unit" dihapus. Blok `.cluster-photo-card` ditambahkan tepat di bawah `.kavling-quick-selector` halaman Site Plan.
+  - `index.html`: Versi `styles.css` dan `app.js` dinaikkan ke `20261209_siteplan_fixes`.
+  - `styles.css`: `.siteplan-navbar-header` di dalam `#panelSitePlan` menjadi `position: sticky; top: 0` (panel adalah scroll container). Bottom bar Site Plan dibuat transparan tanpa border/shadow sehingga CTA menjadi satu-satunya frame. Gaya `.cluster-photo-card`, caption gradien, dan `.is-compact-lot` ditambahkan.
+  - `assets/drive/`: `cluster-nagoya.jpg` (1200x693), `cluster-osaka.jpg` (1280x714), `cluster-tokyo.jpg` (1280x714) diunduh dari folder Drive user dan dikompres (146-155 KB per file). File sumber besar dihapus.
+- **Verification**:
+  - `node --check app.js` exit `0`.
+  - `node scratch/siteplan-fixes-check.js` PASS 16/16 pada 360/375/390/414: label marker tidak meluber (A2, A3, A4), bottom bar tanpa frame ganda (`none | 0px | none`), CTA tampil, foto klaster Nagoya/Osaka/Tokyo berganti sesuai tab, navbar `top=0` tetap saat panel discroll 420px, klik marker tidak membuka detail unit, CTA membuka detail Tokyo B.4, overflow 0, error JavaScript 0.
+  - `node scratch/beranda-siteplan-nav-check.js` tetap PASS 25/25 (regresi Beranda, katalog, CTA, navbar kembali, overflow 360-1440).
+  - Screenshot `scratch/fix-map-390.png`, `scratch/fix-bottom-bar-390.png`, `scratch/fix-cluster-photo-390.png`, `scratch/fix-mobile-390.png` diperiksa: marker rapi di dalam kotak kavling, CTA satu frame, foto klaster tampil dengan caption.
+- **Status**: Selesai, belum di-commit.
+
+---
+
+### [2026-12-09] Progress #231: Hapus Teks UTARA, Animasi Foto Klaster, dan Verifikasi Warna Booking (`index.html`, `styles.css`)
+
+- **Context & Objective**: Teks "UTARA" pada badge kompas Site Plan perlu dihapus. Foto pada `.cluster-photo-card` perlu bergerak halus. Status kavling Booking perlu dipastikan tampil kuning.
+- **Key Changes Implemented**:
+  - `index.html`: `<span>UTARA</span>` dihapus dari `.siteplan-compass-badge`; badge kini hanya ikon kompas dengan `aria-hidden="true"`.
+  - `styles.css`: Animasi `clusterPhotoDrift` (zoom 1.02 sampai 1.08, geser halus, 18 detik, alternate, infinite) pada `.cluster-photo-card img`, dimatikan saat `prefers-reduced-motion: reduce`.
+  - `index.html`: Versi `styles.css` dinaikkan ke `20261209_siteplan_fixes2`.
+- **Verification**:
+  - `node scratch/siteplan-booking-check.js` PASS 8/8: teks UTARA hilang, `animationName = clusterPhotoDrift`, marker Booking Nagoya A.03/B.04/B.05, Osaka A.4, dan Tokyo B.5 memakai gradien kuning `rgb(246, 208, 77) -> rgb(224, 169, 27)`, error JavaScript 0.
+  - `/api/lots` menunjukkan 6 lot Booking di database: Nagoya A.01, A.03, B.04, B.05; Osaka A.04; Tokyo B.05.
+  - Screenshot `scratch/booking-nagoya-390.png` dan `scratch/booking-tokyo-390.png` diperiksa: marker dan pill Booking kuning, badge kompas tanpa teks.
+  - Server lokal port 3000 dijalankan; halaman user `http://localhost:3000/` dan admin `http://localhost:3000/admin` dibuka di browser.
+- **Status**: Selesai, belum di-commit.
+
+---
+
+### [2026-12-09] Progress #232: Kavling A.01 Nagoya, Hapus Duplikat A.07, dan Label Kode Rumah Lengkap (`app.js`, `styles.css`, `index.html`)
+
+- **Context & Objective**: Kavling A.01 Nagoya berstatus Booking di database tetapi tidak ada di `SITEPLAN_DATA`, sehingga tidak tampil kuning. Slot kavling kiri juga punya duplikat `A.07` (`A.07b`) dan label marker memakai kode pendek (A2, B4) yang tidak sesuai kode rumah.
+- **Key Changes Implemented**:
+  - `app.js`: `SITEPLAN_DATA.nagoya` kini memuat A.01 sampai A.09 berurutan pada sembilan fasad kiri. A.01 memakai data database (LT 88, LB 60 Gold, Hook Gate), status Booking diberikan oleh override database sehingga marker otomatis kuning. Entri duplikat `A.07b` dihapus; seluruh 15 kavling Nagoya kini unik (A.01-A.09, B.02-B.07).
+  - `app.js`: Tiga renderer marker (site plan halaman, masterplan Beranda, dan render kavling lama) memakai `markerLabel`/`id` penuh; `shortLabel` tidak dipakai lagi dan dihapus dari data Nagoya.
+  - `styles.css`: Ukuran label `.is-compact-lot .marker-id` menjadi `clamp(5.5px, 1.75vw, 9.5px)` dengan `line-height: 1`, `letter-spacing: -0.01em`, `white-space: nowrap`, supaya kode empat karakter seperti A.01 tetap di dalam kotak kavling.
+  - `index.html`: Versi aset naik ke `styles.css?v=20261209_lot_codes` dan `app.js?v=20261209_lot_codes`.
+  - `scratch/siteplan-fixes-check.js`: Ekspektasi label diperbarui dari `A2` ke `A.01`.
+- **Verification**:
+  - `node --check app.js` exit `0`.
+  - `node scratch/verify-lot-codes.js` PASS 9/9 pada 360/375/390/414: 15 marker Nagoya, kode unik tanpa `A.07b`, label sama dengan kode rumah, A.01 `is-status-booking` dengan gradien kuning `rgb(246, 208, 77) -> rgb(224, 169, 27)`, label tidak meluber dari kotak kavling, overflow horizontal 0, error JavaScript 0.
+  - `node scratch/siteplan-fixes-check.js` PASS 16/16 (navbar sticky, bottom bar tanpa frame ganda, foto klaster berganti, CTA detail unit, overflow 0).
+  - `node scratch/siteplan-booking-check.js` PASS 8/8 (semua kavling Booking tetap kuning: Nagoya A.03/B.04/B.05, Osaka A.4, Tokyo B.5).
+  - Screenshot `scratch/lot-codes-map-390.png` diperiksa: label A.01-A.09 dan B.02-B.07 terbaca di dalam kotak, A.01 kuning.
+- **Status**: Selesai, belum di-commit.
+
+---
+
+### [2026-12-09] Progress #233: Badge Kompas Tidak Menutupi Kavling B.07 di Mobile (`styles.css`, `index.html`, `scratch/verify-lot-codes.js`)
+
+- **Context & Objective**: Badge kompas di pojok kanan atas Site Plan menutupi label kavling B.07 pada layar 390px karena tinggi peta mobile kecil.
+- **Key Changes Implemented**:
+  - `styles.css`: Pada `max-width: 640px`, `.sync-masterplan-card .siteplan-compass-badge` dipindah ke `bottom: 8px; right: 8px` (`top: auto`), sehingga badge duduk di area jalan kanan bawah dan lepas dari marker kavling.
+  - `index.html`: Versi `styles.css` naik ke `20261209_compass`.
+  - `scratch/verify-lot-codes.js`: Ditambah cek irisan rect badge kompas dengan seluruh marker kavling.
+- **Verification**:
+  - `node scratch/verify-lot-codes.js` PASS 10/10 pada 360/375/390/414: badge kompas tidak beririsan dengan marker, 15 kode unik, A.01 kuning, label tidak meluber, overflow 0, error JavaScript 0.
+  - Screenshot `scratch/lot-codes-map-390.png` diperiksa: B.07 dan labelnya terlihat penuh; badge kompas di kanan bawah area jalan.
+- **Status**: Selesai, belum di-commit.
+
+### [2026-12-09] Progress #234: Konsolidasi Skema Pembayaran Detail Unit dan Simulasi KPR Bank Mitra (`index.html`, `app.js`, `scratch/detail-kpr-check.js`)
+
+- **Context & Objective**: Halaman detail unit menampilkan skema pembayaran berlapis (3 kartu statis, kalkulator dengan tab KPR, dan grid perbandingan 4 skema) sehingga terasa double. Tujuan: satu presentasi terbaik plus simulator KPR setara halaman Beranda, harga terisi otomatis dari unit.
+- **Key Changes Implemented**:
+  - `index.html`: Hapus kartu statis "Pilihan Pembayaran Fleksibel" dan blok "Perbandingan Pembayaran". Kalkulator kini hanya `cash-keras`, `cash-12`, `cash-24`. Tambah seksi `#secDetailKprSim` "Simulasi KPR Bank Mitra" sebelum sticky bar: form harga/DP/tenor/bunga fix-berjenjang, kartu hasil, dan panel analisa penghasilan.
+  - `app.js`: `recalculateDetailCalc()` menyimpan `currentDetailCalcBasePrice`; helper `syncDetailKprSim()` mengisi harga KPR dari kalkulator. Simulator KPR Beranda digeneralisasi dengan `kprSimState.home/.detail`, `kprState(scope)`, dan `kprEl(name, scope)`; semua handler menerima `scope` (`onKprPriceInput`, `onKprDpSlider`, `setKprRateMode`, `updateKprFromSlider`, `analyzeKprIncome`, `handleKprSimSubmit`, dll). Hapus skema KPR dari kalkulator detail, `onDetailKprSliderChange`, dan `selectDetailCompareScheme`.
+  - Versi cache: `app.js?v=20261209_kpr_sim`, `styles.css?v=20261209_compass` (CSS KPR global dipakai ulang, tanpa CSS baru).
+- **Verification**:
+  - `node scratch/detail-kpr-check.js` PASS 15/15: satu blok skema, perbandingan dihapus, 3 pil skema, harga KPR otomatis Rp 698.000.000, angsuran Rp 4.529.382, pembayaran pertama Rp 260.829.382, plafon Rp 488.600.000, DP 30%, mode berjenjang menampilkan floating, analisa penghasilan jalan, kalkulator cash 12 bulan tetap, simulator KPR Beranda regresi PASS (Rp 5.932.879, DP 20%), tanpa overflow, tanpa error JavaScript.
+  - `scratch/kpr-visual-2.js` pada 390px: seksi KPR (`secTop` 5877, tinggi 1964, scrollHeight 9462) dirender utuh; screenshot `kpr-*-390.png` dan `kpr-section-1280.png` diperiksa, tidak ada tumpang tindih sticky bar.
+- **Status**: Selesai, belum di-commit.
+
+### [2026-12-09] Progress #235: Opsi KPR di Kalkulator Detail dan Istilah Pay Later (`index.html`, `app.js`, `styles.css`, `scratch/detail-kpr-check.js`, `scratch/kpr-tab-visual.js`)
+
+- **Context & Objective**: Skema pembayaran detail unit perlu opsi KPR di `calc__inputs`; simulasi KPR baru muncul setelah opsi itu dipilih. Istilah Cash Tempo/Cash Bertahap diganti Pay Later.
+- **Key Changes Implemented**:
+  - `index.html`: Pil skema menjadi 4: Cash Keras, Pay Later 12 Bln, Pay Later 24 Bln, KPR Bank. Seksi `#secDetailKprSim` diberi `is-hidden` default. Judul, deskripsi, hint, FAQ, tab pembayaran Beranda, pricelist site plan memakai Pay Later. Versi cache: `styles.css?v=20261209_paylater`, `app.js?v=20261209_kpr_tab`.
+  - `app.js`: `recalculateDetailCalc()` mendeteksi `schemeVal === 'kpr'`, menyembunyikan `.calc__result`, menampilkan seksi KPR, mengisi harga, menjalankan `updateKprFromSlider('detail')`, dan menulis sticky bar `KPR Rp ...`. Pindah ke skema cash mengembalikan hasil kalkulator dan menyembunyikan seksi KPR. Label skema, ringkasan config, katalog harga, dan surat memakai Pay Later.
+  - `styles.css`: Aturan `is-hidden` scoped untuk `.kpr-sim-rate-field`, `.kpr-sim-afterfix`, `.kpr-sim-income-result`, `#secDetailKprSim`, dan `.calc__result` detail. Efek samping positif: field bunga floating dan blok setelah fix kini benar-benar tersembunyi pada mode Fix.
+  - `scratch/detail-kpr-check.js`: 21 cek (4 pil, label Pay Later, KPR tersembunyi default, muncul saat dipilih, sticky KPR, kembali ke cash). `scratch/kpr-tab-visual.js`: bukti visual dan display field fix/berjenjang.
+- **Verification**:
+  - `node scratch/detail-kpr-check.js` PASS 21/21.
+  - `node scratch/kpr-tab-visual.js`: mode Fix `fixedYears/floating/afterFix = none`; mode Berjenjang `flex`; screenshot `paylater-calc-390.png`, `kpr-tab-open-390.png`, `kpr-tab-tiered-390.png` diperiksa.
+  - Regresi: `scratch/verify-lot-codes.js` PASS 10/10; `scratch/siteplan-fixes-check.js` PASS 16/16.
+- **Status**: Selesai, belum di-commit.
+
+### [2026-12-09] Progress #236: Verifikasi Tab Pembayaran Beranda (Cash Keras, Pay Later, KPR) di Mobile (`styles.css`, `index.html`, `scratch/home-payment-tabs-check.js`)
+
+- **Context & Objective**: Setelah label diganti Pay Later, pastikan tab pembayaran Beranda beserta panel dan simulatornya tetap berfungsi di mobile 390px, termasuk tap target.
+- **Key Changes Implemented**:
+  - `scratch/home-payment-tabs-check.js`: 17 cek untuk label tab, visibilitas panel, perhitungan cash, DP/cicilan Pay Later 12/24 bulan, plafon/angsuran KPR, slider DP/tenor, simulator KPR lanjutan (mode fix/berjenjang), overflow, tap target, dan error JavaScript.
+  - `styles.css`: `.payment-tab-btn` naik dari 34px ke 44px tinggi (min-height dan height) agar memenuhi target sentuh mobile.
+  - `index.html`: Versi `styles.css` naik ke `20261209_tap44`.
+- **Verification**:
+  - `node scratch/home-payment-tabs-check.js` PASS 17/17 pada 390px: Cash Keras total Rp 698 Juta; Pay Later DP Rp 279 Juta, cicilan 12 bln Rp 34,9 jt, 24 bln Rp 17,5 jt; KPR plafon Rp 513 Juta, angsuran Rp 4,3 jt; slider DP 40% dan tenor 25 tahun bereaksi; simulator KPR lanjutan Rp 5.932.879 dan field berjenjang tampil; overflow 0; tab tinggi 44px; error JS 0.
+  - Screenshot `scratch/room6-fresh-390.png` dan `scratch/room6-paylater-fresh-390.png` diperiksa: panel Penuh, tanpa kliping, tab 2 baris rapi.
+- **Status**: Selesai, belum di-commit.
+
+### [2026-12-09] Progress #237: Restrukturisasi Showcase Beranda, Rotasi Paket Unit, dan Pencahayaan Video (`index.html`, `app.js`, `styles.css`, `scratch/beranda-reorg-check.js`)
+
+- **Context & Objective**: Rapikan Beranda: ringkasan statistik klaster dipindah ke bawah carousel, suffix KT/KM dihapus, ikon diperbesar, frame paket dipisah dari detail klaster dan ditaruh di bawah site plan, paket berganti otomatis Platinum/Diamond/Gold, serta foto video disamakan cahayanya dengan foto paket/klaster.
+- **Key Changes Implemented**:
+  - `index.html`: Panel `#showcaseStatsPanel` baru berisi `.showcase-stats-grid` dan kicker klaster aktif, ditempatkan setelah `#clusterShowcaseDisplay`. Kartu paket dihapus dari showcase dan blok `#berandaPaketUnit` baru (tetap memakai `.cluster-showcase-right` + `.showcase-diamond-card`) ditaruh setelah `.beranda-home-siteplan`, sebelum video. Paket memakai data Platinum, Diamond, Gold dengan spesifikasi tanpa KT/KM. Cache version menjadi `20261209_beranda_reorg`.
+  - `app.js`: `renderShowcaseSlide()` tidak lagi mencetak stats; `renderShowcaseStats(key)` mengisi panel dan dipanggil dari `syncShowcaseClusterUI()`. Tambah `BERANDA_PACKAGES`, `renderBerandaPackage()`, `initBerandaPackageRotation()`, timer rotasi 6500 ms yang berhenti saat hover/focus atau panel tidak aktif, dan dots 44px untuk memilih paket. Nilai K. TIDUR/K. MANDI memakai angka tanpa suffix.
+  - `styles.css`: Stats panel full-width dengan ikon 30px dan SVG 17px; grid 3 kolom di mobile, 6 kolom mulai 720px. Kartu klaster melebar penuh dan panel stats `align-items: stretch` di desktop. Blok paket baru mengikuti lebar site plan. Filter video menjadi `brightness(1.05) contrast(1.02) saturate(1.06) sepia(0.1) hue-rotate(-4deg)` dan overlay hijau diganti gradasi hangat `rgba(255, 190, 110, ...)`.
+  - `scratch/beranda-reorg-check.js`: 28 cek layout, isi stats, rotasi manual/otomatis, target sentuh, filter video, overflow 360/375/390/414, dan desktop 1280.
+- **Verification**:
+  - `node scratch/beranda-reorg-check.js` PASS 28/28: stats di luar slide dan di bawah carousel, mengikuti klaster aktif (Nagoya 11 Unit, Osaka 8 Unit), tanpa KT/KM, ikon 30px, paket di bawah site plan dan di atas video, rotasi Diamond/Gold/otomatis Platinum, dots 44px, filter video hangat, overflow 0 di semua lebar, desktop 6 kolom dengan panel selebar carousel, error JavaScript 0.
+  - Screenshot diperiksa: `scratch/beranda-showcase-reorg-390.png`, `scratch/beranda-package-reorg-390.png`, `scratch/beranda-video-warm-390.png`, `scratch/beranda-showcase-reorg-1280.png`, `scratch/beranda-package-reorg-1280.png`, `scratch/beranda-video-warm-1280.png`.
+  - Regresi: `scratch/home-payment-tabs-check.js` PASS 17/17; `scratch/detail-kpr-check.js` PASS 21/21; `scratch/verify-lot-codes.js` PASS 10/10; `scratch/siteplan-fixes-check.js` PASS 16/16.
+- **Status**: Selesai, belum di-commit.
+
+### [2026-12-09] Progress #238: Perbaikan Rotasi Paket, Relokasi Stats/CTA, dan Video Beranda (`index.html`, `app.js`, `styles.css`, `scratch/beranda-reorg-check.js`)
+
+- **Context & Objective**: Kartu `.showcase-diamond-card` tidak terlihat berganti. Stats dan CTA harus pindah ke bawah dots paket. Video dan hero CTA harus pindah ke atas section showcase sebagai dua frame terpisah.
+- **Key Changes Implemented**:
+  - `app.js`: Rotasi paket memakai tiga gambar berbeda (`view-plat`, `view-diamond`, `view-gold`), interval 5000 ms, dan tidak lagi berhenti saat hover atau focus. `renderBerandaPackage()` memperbarui badge, judul, spesifikasi, harga, gambar, alt, aria-label, dan dots, dengan fade 180 ms.
+  - `index.html`: `#berandaPaketUnit` kini berurutan kartu paket, dots, `#showcaseStatsPanel`, lalu `.showcase-cta-bar`. `.landing-video-card` dan `.hero-cta-action` menjadi anak langsung `#panelBeranda` tepat sebelum `#secBerandaUnitShowcase`, tetap dua frame terpisah. Showcase klaster hanya berisi carousel.
+  - `styles.css`: Stats dan CTA memakai margin nol di dalam blok paket. Video diberi `flex: 0 0 auto` dan frame `min-height: 180px`; sebelumnya kartu kolaps menjadi 2px karena menjadi flex child langsung `#panelBeranda` dengan `overflow: hidden`.
+  - Cache version menjadi `20261209_beranda_reorg3` pada `styles.css`, `app.js`, dan gambar paket.
+- **Verification**:
+  - `node scratch/beranda-reorg-check.js` PASS 37/37: stats dan CTA di bawah dots, video dan hero CTA di atas showcase serta terpisah, kartu paket 222px, kartu video 205px, frame video 203px, rotasi Diamond/Gold/otomatis Platinum dengan gambar berbeda, dots 44px, filter video hangat, overflow 0 pada 360/375/390/414, desktop 6 kolom, error JavaScript 0.
+  - Screenshot diperiksa: `scratch/beranda-package-stats-390.png` (paket, dots, stats, CTA), `scratch/beranda-video-warm-390.png` (video hangat penuh di atas CTA dan showcase), `scratch/beranda-showcase-reorg-390.png` (showcase hanya carousel).
+  - Regresi: `scratch/home-payment-tabs-check.js` PASS 17/17; `scratch/detail-kpr-check.js` PASS 21/21; `scratch/verify-lot-codes.js` PASS 10/10; `scratch/siteplan-fixes-check.js` PASS 16/16.
+- **Status**: Selesai, belum di-commit.
+
+### [2026-12-09] Progress #239: Alur Site Plan Tanpa Paket, Filter Paket per Klaster, Pause Slideshow, FAQ IPL, Gate Simpan Desain, dan Panduan Halaman (`index.html`, `app.js`, `styles.css`, `scratch/flow-guides-check.js`)
+
+- **Context & Objective**: Buka Site Plan dari Beranda harus dimulai tanpa paket terpilih dan semua kavling aktif. Pengunjung perlu filter paket per klaster dengan notifikasi saat kombinasi kosong, alur navigasi linier, slideshow yang berhenti saat disentuh, FAQ IPL, validasi simpan desain sebelum pembayaran, dan panduan visual sekali per halaman yang bisa dilewati.
+- **Key Changes Implemented**:
+  - `index.html`: FAQ "Berapa biaya IPL..." dengan jawaban Rp 5.000/meter per bulan (keamanan 24 jam, sampah, kebersihan) tepat setelah FAQ keamanan. `#siteplanPackageChooser` berisi chip Semua/Platinum/Diamond/Gold, jumlah kavling, catatan, dan empty state. Indikator langkah `1 Klaster - 2 Paket - 3 Kavling`. Cache version `20261209_flow_guides`.
+  - `app.js`: `openFullSiteplanFromBeranda()` mereset tier dan filter sebelum pindah; `syncSiteplanPackageChooser()` menyinkronkan hitungan/active state; `notifyNoPackageUnits()` menampilkan toast debounce; `selectSiteplanPackageFilter()` dan `focusSiteplanPackageChooser()` menjalankan filter tanpa berpindah halaman. `updateSiteplanBottomCta()` menonaktifkan CTA saat kavling di luar paket. Slideshow showcase, paket, fasilitas, dan video berhenti permanen saat klik/sentuh. `requireSavedDetailLayout()` memblokir pesanan bila desain kustom belum disimpan. `PAGE_GUIDE_CONFIG` dan fungsi panduan menampilkan overlay sekali per halaman dengan tombol Kembali/Lanjut/Lewati/Selesai.
+  - `styles.css`: Gaya chooser paket, indikator langkah, empty state, target sentuh chip 44px (2 kolom mobile, 4 kolom desktop), dan layer panduan halaman dengan highlight target serta tombol 44px.
+  - `scratch/flow-guides-check.js`: 46 cek end-to-end untuk alur site plan, paket kosong/berisi, CTA, FAQ, pause slideshow, gate desain, dan panduan halaman.
+- **Verification**:
+  - `node --check app.js` OK.
+  - `node scratch/flow-guides-check.js` PASS 46/46: Site Plan terbuka dengan tier null dan 15 kavling aktif; Osaka + Gold menampilkan empty state dan toast; Platinum Nagoya menandai 9 kavling dan chip count cocok; pindah klaster mempertahankan filter; CTA menolak kavling di luar paket; chip 44px; FAQ IPL setelah FAQ keamanan dengan tarif dan cakupan; paket/klaster/video/fasilitas berhenti setelah interaksi; pesanan diblokir saat desain belum disimpan dan lanjut setelah disimpan; panduan tampil/skip/tersimpan per halaman; overflow 0 pada 360/375/390/414; desktop filter 4 kolom tanpa overflow; tanpa error JavaScript.
+  - Screenshot diperiksa: `scratch/siteplan-package-chooser-390.png`, `scratch/siteplan-package-chooser-1280.png`, `scratch/page-guide-unitdetail-360.png`.
+- **Status**: Selesai, belum di-commit.
+
+### [2026-12-09] Progress #240: Sinkronisasi Fasilitas, Layout Ruang 4, Zoom/Geser Gambar Ruang 2-7, dan Alur Ruang Kunci (`index.html`, `app.js`, `styles.css`, `scratch/rooms-fix-check.js`, `scratch/room-zoom-overlap.js`)
+
+- **Context & Objective**: Chip fasilitas tidak memperbarui judul utama, header studio Ruang 4 bertumpuk, gambar ruang belum bisa diperbesar/digeser, dan tombol Ruang 7 harus mengarah ke WhatsApp atau payment gateway sesuai jenisnya.
+- **Key Changes Implemented**:
+  - `app.js`: `updateFacilityView()` kini memperbarui `#facilityTitle` dan `alt` gambar selain tag/sub/desc, serta mereset zoom. `setupRoomImagePanZoom()` menambahkan kontrol `- / Reset / +` 44px dan drag pan (skala 1-3) pada `.room-visual-frame`; `resetRoomMediaZoom()` dipanggil saat gambar fasilitas atau unit berubah. `openQuickModal('visit'|'video')` membuka popup dengan tautan WhatsApp `62882007392379` dan pesan terisi; `openQuickModal('booking')` diarahkan ke `startRoom7UnitBooking()`.
+  - `startRoom7UnitBooking()` memprioritaskan kavling yang tampil di ringkasan Ruang 7 (Nagoya B.02-B.04) agar booking B.02/B.03 seharga Rp 698 Juta, bukan kavling default A.02 (Rp 990 Juta).
+  - `styles.css`: gaya `.room-zoom-controls` dan tombol 44px, perilaku `touch-action` (scroll vertikal di 1x, drag saat zoom), serta grid mobile `.lot-scale-header-bar` dua baris dengan toolbar static agar tidak menimpa skala.
+  - `index.html`: versi cache `styles.css?v=20261209_rooms_fix` dan `app.js?v=20261209_rooms_fix2`.
+  - Aset ruang 2/5/6/7 tetap memakai render resmi yang sudah tajam; pergerakan gambar ditambahkan lewat zoom dan drag.
+- **Verification**:
+  - `node --check app.js` OK.
+  - `node scratch/rooms-fix-check.js` PASS 14/14: judul/tag/alt fasilitas ikut berubah (clubhouse, gate, gym), zoom in/drag/reset Ruang 2, kontrol Ruang 5/6/7, tautan WA kunjungan dan video call, booking B.02 dengan harga Rp 698.000.000, payment gateway aktif dengan pending order, header Ruang 4 rapi, serta overflow 0 pada 360/375/390/414.
+  - `node scratch/room-zoom-overlap.js` PASS pada 360/375/390/414: tombol zoom 44x44, tidak menimpa tag/indikator, tanpa overflow.
+  - Regresi: `node scratch/flow-guides-check.js` PASS 46/46; `node scratch/siteplan-booking-check.js` PASS 8/8; `node scratch/room-bar-theme-check.js` PASS.
+  - Screenshot diperiksa: `scratch/room-zoom-2-390.png`, `scratch/room-zoom-5-390.png`, `scratch/room-zoom-6-390.png`, `scratch/room-zoom-7-390.png`, `scratch/rooms-fix-room4-header-390.png`, `scratch/rooms-fix-payment-390.png`.
+- **Status**: Selesai, belum di-commit.
+
+### [2026-12-09] Progress #241: Instalasi Skill Global, Aturan Sesi, dan Caveman Medium
+
+- **Context**: Menyatukan skill Antigravity, aturan global OpenCode, progress memory, dan kompresi token Caveman medium.
+- **Key Changes Implemented**:
+  - `~/.config/opencode/AGENTS.md`: aturan sesi, progress 3-5 entri, cache deep lookup, skill wajib, Clean Architecture, mobile bottom bar, RTK, dan Caveman medium.
+  - `~/.config/opencode/skills/`: antislop, antislop-code, antislop-ui, antislop-layoutmobile, antislop-copywriting, antislop-human, rtk, caveman, dan unslop.
+  - `~/.config/opencode/vendor/caveman`: clone resmi repo Caveman; skill medium dipasang global.
+  - `AGENTS.md`: panduan proyek The Park Townhouse.
+  - `scripts/progress.mjs`: baca 5 entri terakhir, cache riwayat lama ke `.opencode/cache/progress-history.md`.
+  - `.gitignore`: abaikan cache agent.
+- **Verification**:
+  - `node --check scripts/progress.mjs` OK.
+  - `node scripts/progress.mjs tail 5` menampilkan #236-#240.
+  - `node scripts/progress.mjs older 5 --query "Progress #200"` menemukan #200 dan menulis cache 488 entri.
+  - Skill global terdeteksi oleh OpenCode.
+- **Status**: Selesai, belum di-commit.

@@ -2,3 +2,9 @@
 scratch/
 .DS_Store
 Thumbs.db
+
+# Local database
+data/
+
+# Agent cache
+.opencode/cache/
