@@ -4574,10 +4574,19 @@ function resolveCatalogUnit(clusterKey, unitId) {
   return CATALOG_INVENTORY.find(u => normalizeLotId(u.id) === targetId) || CATALOG_INVENTORY[0];
 }
 
+let unitDetailReturnTab = null;
+
 function openUnitDetail(clusterKey, unitId) {
   const embeddedSiteplan = document.getElementById('panelSitePlan');
-  if (embeddedSiteplan && embeddedSiteplan.classList.contains('is-embedded-overlay')) {
+  const wasEmbeddedSiteplan = !!(embeddedSiteplan && embeddedSiteplan.classList.contains('is-embedded-overlay'));
+  const activeLandingPanel = document.querySelector('.landing-tab-panel.is-active');
+  if (wasEmbeddedSiteplan) {
+    unitDetailReturnTab = 'SitePlan';
     closeEmbeddedSiteplan();
+  } else if (activeLandingPanel && activeLandingPanel.id && activeLandingPanel.id !== 'panelUnit') {
+    unitDetailReturnTab = activeLandingPanel.id.replace(/^panel/, '');
+  } else {
+    unitDetailReturnTab = 'Unit';
   }
   const th = document.querySelector('.top-header'); if (th) th.style.display = 'none';
   const bgParallax = document.getElementById('parallaxBgStage'); if (bgParallax) bgParallax.style.display = 'none';
@@ -4964,12 +4973,19 @@ function closeUnitDetail() {
   const unitNavHeader = document.getElementById('unitNavbarHeader');
   const bottomBar = document.getElementById('landingBottomBar');
   const returnWidget = document.getElementById('floatingReturnWidget');
+  const returnTab = unitDetailReturnTab;
+  unitDetailReturnTab = null;
 
   if (detail) detail.style.setProperty('display', 'none', 'important');
   if (hub) hub.style.setProperty('display', 'flex', 'important');
   if (unitNavHeader) unitNavHeader.style.removeProperty('display');
   if (bottomBar) bottomBar.style.removeProperty('display');
   if (returnWidget) returnWidget.style.removeProperty('display');
+
+  if (returnTab && returnTab !== 'Unit' && typeof switchLandingTab === 'function') {
+    switchLandingTab(returnTab);
+    return;
+  }
 
   const scrollContainer = document.getElementById('landingScrollContent');
   if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5878,6 +5894,20 @@ function switchLandingTab(tabName, btnEl) {
   }
 
   updateSiteplanBottomCta();
+
+  const returnWidget = document.getElementById('floatingReturnWidget');
+  const returnMenu = document.getElementById('floatingReturnMenu');
+  if (returnWidget) {
+    if (norm === 'SitePlan') {
+      returnWidget.style.setProperty('display', 'none', 'important');
+      if (returnMenu) {
+        returnMenu.classList.remove('is-open');
+        returnMenu.setAttribute('aria-hidden', 'true');
+      }
+    } else {
+      returnWidget.style.display = 'block';
+    }
+  }
 
   if (norm === 'Beranda') {
     initBerandaLeafletMap();
@@ -7419,11 +7449,11 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     }, isModal, isBeranda);
   });
 
-  const clusterIcon = (name, tag) => L.divIcon({
+  const clusterIcon = (name) => L.divIcon({
     className: '',
-    html: `<div class="cluster-pill-divicon"><span class="cluster-pill-dot"></span><span>${name}</span><span class="cluster-pill-sub">${tag}</span></div>`,
-    iconSize: [95, 26],
-    iconAnchor: [47, 13]
+    html: `<div class="cluster-pill-divicon"><span class="cluster-pill-dot"></span><span>${name}</span></div>`,
+    iconSize: [88, 26],
+    iconAnchor: [44, 13]
   });
 
   if (isBeranda) {
@@ -7431,7 +7461,7 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
   }
 
   MAP_CLUSTERS.forEach((c) => {
-    const marker = L.marker(c.latLng, { icon: clusterIcon(c.short, c.tag) }).addTo(map);
+    const marker = L.marker(c.latLng, { icon: clusterIcon(c.short) }).addTo(map);
     marker.on('click', () => {
       if (isBeranda) {
         // Direct navigation to Site Plan tab for the clicked cluster
@@ -9025,9 +9055,9 @@ function initDetailUnitLeafletMap(unit) {
 
   // Add All 3 Cluster Markers (Nagoya, Tokyo, Osaka)
   const allClusters = [
-    { key: 'nagoya', name: 'Nagoya Townhouse', tier: 'Paket Gold', coords: [-7.6738726546957565, 110.84397833605674] },
-    { key: 'tokyo', name: 'Tokyo Enclave', tier: 'Paket Diamond', coords: [-7.670599344181913, 110.83923919943206] },
-    { key: 'osaka', name: 'Osaka Boulevard', tier: 'Paket Platinum', coords: [-7.670296745443235, 110.83933117795694] }
+    { key: 'nagoya', name: 'Nagoya Townhouse', coords: [-7.6738726546957565, 110.84397833605674] },
+    { key: 'tokyo', name: 'Tokyo Enclave', coords: [-7.670599344181913, 110.83923919943206] },
+    { key: 'osaka', name: 'Osaka Boulevard', coords: [-7.670296745443235, 110.83933117795694] }
   ];
 
   allClusters.forEach(c => {
@@ -9035,10 +9065,9 @@ function initDetailUnitLeafletMap(unit) {
     const cPinIcon = L.divIcon({
       className: '',
       html: `
-        <div class="cluster-map-pin ${isCurrent ? 'is-current-cluster' : ''}" title="Klik untuk lihat paket ${c.tier}">
+        <div class="cluster-map-pin ${isCurrent ? 'is-current-cluster' : ''}" title="Klik untuk lihat klaster ${c.name}">
           <span class="cmp-dot"></span>
           <span class="cmp-name">${c.name}</span>
-          <span class="cmp-tier">${c.tier}</span>
         </div>
       `,
       iconSize: [140, 28],
@@ -9048,8 +9077,7 @@ function initDetailUnitLeafletMap(unit) {
     const cMarker = L.marker(c.coords, { icon: cPinIcon, zIndexOffset: 2500 }).addTo(map);
     cMarker.bindPopup(`
       <div style="padding:6px 8px; font-family:sans-serif; text-align:center;">
-        <strong style="color:#11332a; font-size:12px; display:block;">Klaster ${c.name}</strong>
-        <span style="font-size:10px; color:#b39255; font-weight:700; display:block; margin:2px 0 6px;">${c.tier}</span>
+        <strong style="color:#11332a; font-size:12px; display:block; margin-bottom:6px;">Klaster ${c.name}</strong>
         <button type="button" class="btn-primary-forest" onclick="selectClusterFromMapAndGoToPackages('${c.key}')" style="padding:4px 10px; font-size:10.5px; border-radius:4px; cursor:pointer;">
           Pilih Paket Klaster Ini (Kembali ke Pilihan Paket)
         </button>
@@ -11449,6 +11477,20 @@ function refreshSiteplanViews() {
   renderBerandaHomeSiteplan(currentBerandaHomeCluster);
   renderSitePlan(flowCluster);
   updateSiteplanBottomCta();
+
+  const returnWidget = document.getElementById('floatingReturnWidget');
+  const returnMenu = document.getElementById('floatingReturnMenu');
+  if (returnWidget) {
+    if (norm === 'SitePlan') {
+      returnWidget.style.setProperty('display', 'none', 'important');
+      if (returnMenu) {
+        returnMenu.classList.remove('is-open');
+        returnMenu.setAttribute('aria-hidden', 'true');
+      }
+    } else {
+      returnWidget.style.display = 'block';
+    }
+  }
   document.querySelectorAll('.pkg-siteplan-dropdown.is-open').forEach((dropdown) => {
     const tier = dropdown.getAttribute('data-pkg-tier');
     if (!tier) return;

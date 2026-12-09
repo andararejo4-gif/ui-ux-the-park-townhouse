@@ -18,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261209_siteplan_gallery" />
+  <link rel="stylesheet" href="styles.css?v=20261209_map_door" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -3375,13 +3375,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   <button type="button" class="f-sub-pill" id="btnPageClusterTokyo"
                     onclick="switchLandingSiteplan('tokyo', this)">Tokyo</button>
                 </div>
-                <div class="siteplan-flow-steps" aria-hidden="true">
-                  <span class="sfs-item is-active">1 Klaster</span>
-                  <span class="sfs-line"></span>
-                  <span class="sfs-item">2 Paket</span>
-                  <span class="sfs-line"></span>
-                  <span class="sfs-item">3 Kavling</span>
-                </div>
               </div>
 
 
@@ -4870,10 +4863,16 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
           <!-- Floating Trigger Button (FAB) Matching Image 1 -->
           <button class="floating-return-btn" id="floatingReturnBtn" type="button" title="Kembali ke Awal / Pintu Utama"
             aria-label="Pintu Awal">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-              <path d="M3 3v5h5" />
-            </svg>
+            <span class="floating-door-emblem" aria-hidden="true">
+              <span class="fde-leaf fde-leaf-left">
+                <span class="fde-panel"></span>
+                <span class="fde-bar"></span>
+              </span>
+              <span class="fde-leaf fde-leaf-right">
+                <span class="fde-panel"></span>
+                <span class="fde-bar"></span>
+              </span>
+            </span>
             <span class="floating-btn-label">Pintu Awal</span>
           </button>
         </div>
@@ -5448,7 +5447,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261209_siteplan_gallery"></script>
+  <script src="app.js?v=20261209_map_door"></script>
 </body>
 
 </html>

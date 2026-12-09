@@ -7106,3 +7106,10 @@
 - Changes: `index.html` menghapus `#siteplanActivePkgBanner`, menambah track geser + tombol prev/next + dots + `#clusterPhotoLightbox` serta cache `20261209_siteplan_gallery`; `app.js` menambah `CLUSTER_PHOTOS.*.gallery`, `renderClusterPhotoGallery`, `openClusterPhotoLightbox`, dan menyembunyikan `#pageSiteplanMapContainer` saat `matchCount === 0`; `styles.css` memberi warna gold kontras untuk marker/pil `.is-active`, galeri snap-scroll, dan lightbox 44px.
 - Verification: `node --check app.js server.js admin.js` OK; `node scratch/siteplan-gallery-check.js` PASS 14/14 (360/375/390/414/1280 px, overflow 0, 0 error); `node scratch/flow-guides-check.js` PASS 46/46.
 - Status: done.
+
+### [2026-12-09] Progress #243: Hapus Label Paket di Peta, Back Detail Unit ke Site Plan, Hapus Flow Steps, dan Tombol Pintu Awal Berbentuk Pintu Tertutup (`index.html`, `app.js`, `styles.css`)
+
+- Context: Hapus tulisan Paket Gold/Diamond/Platinum pada pin peta, arahkan tombol back Detail Unit kembali ke halaman asal (Site Plan), hapus `.siteplan-flow-steps`, sembunyikan `.floating-return-btn` di Site Plan, dan ubah ikon Pintu Awal menjadi pintu ganda tertutup.
+- Changes: `index.html` menghapus `.siteplan-flow-steps`, mengganti SVG refresh `#floatingReturnBtn` dengan `.floating-door-emblem` pintu ganda tertutup, serta memperbarui cache `20261209_map_door`; `app.js` menghapus `cmp-tier` dan `cluster-pill-sub` dari pin/popup Leaflet, melacak `unitDetailReturnTab` di `openUnitDetail`/`closeUnitDetail`, dan menyembunyikan `#floatingReturnWidget` saat `SitePlan` aktif; `styles.css` menata `.floating-return-btn` dan `.floating-door-emblem` (>= 44 px).
+- Verification: `node --check app.js` OK; `node scratch/map-door-back-check.js` PASS 11/11 (360/375/390/414/1280 px, overflow 0, 0 error); `node scratch/siteplan-gallery-check.js` PASS 14/14.
+- Status: done.
