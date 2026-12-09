@@ -7127,3 +7127,10 @@
 - Changes: `index.html` mengganti isi `#floatingReturnBtn` dengan `assets/drive/logo-door.png` tanpa label teks serta memperbarui cache `styles.css?v=20261209_door_logo_close`; `styles.css` menata `.floating-return-door-only` (`48x58 px` pintu lengkung gelap-emas) dan mengunci `#unitPhotoLightboxModal` (`max-height: 92dvh`, `.lightbox-title-wrap { min-width: 0 }`, `.btn-lightbox-close` kontras `44x44 px` berbingkai emas).
 - Verification: `node scratch/map-door-back-check.js` PASS 14/14 (logo pintu 48x58 px tanpa teks, close lightbox 44x44 px di dalam viewport dan menutup bersih, overflow 0 pada 360/375/390/414/1280 px, 0 error).
 - Status: done.
+
+### [2026-12-09] Progress #246: Perbesar Tombol Pintu Awal & Laporan Harian IT 9 Desember 2026 (`index.html`, `styles.css`, `reports/laporan-2026-12-09/`)
+
+- Context: Perbesar tombol pintu `.floating-return-door-only`, beri jarak lebih tinggi di atas bottom bar, dan susun Laporan Harian Divisi IT 9 Desember 2026 (teknis + kesiapan + 7 snapshot lampiran).
+- Changes: `styles.css` menaikkan `.floating-return-widget` ke `calc(126px + env(safe-area-inset-bottom, 16px))` dan memperbesar `.floating-return-door-only` menjadi `58x70 px` (logo `38x50 px`); `index.html` memperbarui cache `styles.css?v=20261209_door_logo_xl2`; `reports/laporan-2026-12-09/` berisi `laporan.html`, 7 snapshot `assets/*.png`, dan `Laporan_Harian_Divisi_IT_09_Desember_2026_Taufika.pdf`.
+- Verification: `node scratch/map-door-back-check.js` PASS 14/14 (ukuran 58x70 px, `gapAboveBar: 39`, overflow 0 pada 360/375/390/414/1280 px, 0 error); PDF berhasil dirender A4.
+- Status: done.
