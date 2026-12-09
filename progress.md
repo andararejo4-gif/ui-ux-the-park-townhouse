@@ -7134,3 +7134,10 @@
 - Changes: `styles.css` menaikkan `.floating-return-widget` ke `calc(126px + env(safe-area-inset-bottom, 16px))` dan memperbesar `.floating-return-door-only` menjadi `58x70 px` (logo `38x50 px`); `index.html` memperbarui cache `styles.css?v=20261209_door_logo_xl2`; `reports/laporan-2026-12-09/` berisi `laporan.html`, 7 snapshot `assets/*.png`, dan `Laporan_Harian_Divisi_IT_09_Desember_2026_Taufika.pdf`.
 - Verification: `node scratch/map-door-back-check.js` PASS 14/14 (ukuran 58x70 px, `gapAboveBar: 39`, overflow 0 pada 360/375/390/414/1280 px, 0 error); PDF berhasil dirender A4.
 - Status: done.
+
+### [2026-12-09] Progress #247: Perbaiki Penyembunyian Pintu Awal di Site Plan & Sinkronisasi Snapshot Laporan (`index.html`, `styles.css`, `reports/laporan-2026-12-09/`)
+
+- Context: Snapshot 01/02/07 sebelumnya masih menangkap overlay transisi pintu dan snapshot 04 masih menampilkan tombol Pintu Awal di Site Plan akibat aturan CSS `:has(.landing-bottom-bar.is-visible)`.
+- Changes: `styles.css` menambahkan `#phoneShell:has(#panelSitePlan.is-active) .floating-return-widget` dan `#landingPageView:has(#panelSitePlan.is-active) .floating-return-widget { display: none !important; }`; `index.html` memperbarui cache `styles.css?v=20261209_door_siteplan_hide`; `scratch/capture-report-2026-12-09.js` menunggu transisi pintu selesai sebelum mengambil snapshot dan merender ulang `Laporan_Harian_Divisi_IT_09_Desember_2026_Taufika.pdf`.
+- Verification: `node scratch/map-door-back-check.js` PASS 14/14; seluruh 7 snapshot `assets/*.png` diperiksa dan sesuai halamannya; PDF dirender ulang.
+- Status: done.

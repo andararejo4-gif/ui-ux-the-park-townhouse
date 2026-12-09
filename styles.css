@@ -34167,6 +34167,11 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 /* Arched closed door logo-only button for Pintu Awal */
+#phoneShell:has(#panelSitePlan.is-active) .floating-return-widget,
+#landingPageView:has(#panelSitePlan.is-active) .floating-return-widget {
+  display: none !important;
+}
+
 #landingPageView .floating-return-widget,
 #phoneShell.has-landing-active .floating-return-widget,
 #phoneShell:has(.landing-bottom-bar.is-visible) .floating-return-widget,
