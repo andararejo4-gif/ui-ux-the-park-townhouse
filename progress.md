@@ -7183,3 +7183,10 @@
 - Changes: `index.html` menghapus blok `.cermin-persona-nav` dan `#cerminPersonaTabs` (`.cermin-persona-tabs`) dari `#cerminContentCard` di `#room-2`, sambil mempertahankan kuis default dan hook URL persona.
 - Verification: `node scratch/persona-font-check.js` PASS 37/37; pemeriksaan `#room-2` mengonfirmasi `.cermin-persona-tabs` tidak ada (`hasTabs: false`), `quizVisible: true`, `overflow=0`, dan 0 console/page error.
 - Status: done.
+
+### [2026-12-09] Progress #252: Pemulihan `styles.css` & Auto-Layout Responsif untuk Seluruh Skala Font Persona (`index.html`, `styles.css`)
+
+- Context: Pastikan seluruh halaman tetap rapi, responsif, auto-layout, dan tidak terpotong/melebihi frame saat skala font persona membesar hingga P6 (`1.24x`, `minBase 12.5px`), sekaligus memulihkan bagian akhir `styles.css` yang sempat terpotong diff preview.
+- Changes: `styles.css` dipulihkan penuh dari `5060db0` (34.315 baris) lalu ditambah aturan auto-layout `html[data-persona-hook]`: `min-width: 0` + `overflow-wrap: break-word` pada kartu/sel, `height: auto; min-height: 44px; white-space: normal` pada seluruh tombol pil/chip/tab, `.faq-categories` dan `.social-link-pill` wrap rapi, `.social-links-grid` 1 kolom di `<=520px`, `.showcase-stats-grid` 2 kolom di `<720px`, dan `.house-specs-grid` 1 kolom di `<=520px` untuk P5/P6. Cache `styles.css?v=20261209_responsive_autolayout` di `index.html`.
+- Verification: `node scratch/persona-layout-audit.js` (P6 di `360px`) PASS 13/13 view (`Beranda`, `Unit`, `SitePlan`, `Fasilitas`, `SuratCinta`, `UnitDetail`, `Room1`-`Room7`) dengan `overflowX: 0` dan `clipped: []`.
+- Status: done.
