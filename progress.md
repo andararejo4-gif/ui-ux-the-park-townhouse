@@ -7113,3 +7113,10 @@
 - Changes: `index.html` menghapus `.siteplan-flow-steps`, mengganti SVG refresh `#floatingReturnBtn` dengan `.floating-door-emblem` pintu ganda tertutup, serta memperbarui cache `20261209_map_door`; `app.js` menghapus `cmp-tier` dan `cluster-pill-sub` dari pin/popup Leaflet, melacak `unitDetailReturnTab` di `openUnitDetail`/`closeUnitDetail`, dan menyembunyikan `#floatingReturnWidget` saat `SitePlan` aktif; `styles.css` menata `.floating-return-btn` dan `.floating-door-emblem` (>= 44 px).
 - Verification: `node --check app.js` OK; `node scratch/map-door-back-check.js` PASS 11/11 (360/375/390/414/1280 px, overflow 0, 0 error); `node scratch/siteplan-gallery-check.js` PASS 14/14.
 - Status: done.
+
+### [2026-12-09] Progress #244: Samakan Tombol Back Site Plan dengan Detail Unit (`index.html`, `styles.css`)
+
+- Context: Tombol back di halaman Site Plan masih memakai panah + bingkai lingkaran, berbeda dari tombol back di Detail Unit.
+- Changes: `index.html` menyamakan `.siteplan-back-btn` dengan `.btn-detail-nav-back.btn-back-icon-only` memakai chevron `#f7ecd6` dan memperbarui cache `styles.css?v=20261209_siteplan_back`; `styles.css` menghapus border dan latar lingkaran `.siteplan-back-btn` dengan ukuran 44x44 px.
+- Verification: `node scratch/map-door-back-check.js` PASS 12/12 (44x44 px, border 0px, bg transparan, chevron cocok, overflow 0 pada 360/375/390/414/1280 px, 0 error).
+- Status: done.
