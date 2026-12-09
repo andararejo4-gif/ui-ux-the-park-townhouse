@@ -2876,25 +2876,28 @@ function updateCustomizerTotal() {
 }
 
 function saveRoomCustomization() {
-  const emptyRooms = findEmptyCustomRooms();
-  if (emptyRooms.length) {
-    const studioWrapper = document.querySelector('.denahku-studio-wrapper');
-    if (studioWrapper) {
-      showCustomLayoutSaveError(resolveStudioContainerId(studioWrapper), emptyRooms);
+  const isRoom4StudioOpen = !!document.querySelector('#room4DenahkuStudioContainer .denahku-studio-wrapper');
+  if (isRoom4StudioOpen) {
+    const emptyRooms = findEmptyCustomRooms();
+    if (emptyRooms.length) {
+      const studioWrapper = document.querySelector('#room4DenahkuStudioContainer .denahku-studio-wrapper');
+      if (studioWrapper) {
+        showCustomLayoutSaveError(resolveStudioContainerId(studioWrapper), emptyRooms);
+      }
+      showAppToast(`Simpan dibatalkan: ${emptyRooms.length} ruangan kosong perlu dilengkapi atau dihapus.`, 3600);
+      return;
     }
-    showAppToast(`Simpan dibatalkan: ${emptyRooms.length} ruangan kosong perlu dilengkapi atau dihapus.`, 3600);
-    return;
-  }
-  const canvasGaps = findCanvasGaps();
-  if (canvasGaps.length) {
-    const studioWrapper = document.querySelector('.denahku-studio-wrapper');
-    if (studioWrapper) {
-      showCanvasGapSaveError(resolveStudioContainerId(studioWrapper), canvasGaps);
+    const canvasGaps = findCanvasGaps();
+    if (canvasGaps.length) {
+      const studioWrapper = document.querySelector('#room4DenahkuStudioContainer .denahku-studio-wrapper');
+      if (studioWrapper) {
+        showCanvasGapSaveError(resolveStudioContainerId(studioWrapper), canvasGaps);
+      }
+      showAppToast(`Simpan dibatalkan: ${canvasGaps.length} kanvas belum penuh. Isi seluruh kanvas dengan ruangan tanpa celah.`, 3800);
+      return;
     }
-    showAppToast(`Simpan dibatalkan: ${canvasGaps.length} kanvas belum penuh. Isi seluruh kanvas dengan ruangan tanpa celah.`, 3800);
-    return;
+    clearCustomLayoutSaveError(resolveStudioContainerId());
   }
-  clearCustomLayoutSaveError(resolveStudioContainerId());
 
   hasSavedRoomCustomization = true;
   saveCurrentConfigToStorage();

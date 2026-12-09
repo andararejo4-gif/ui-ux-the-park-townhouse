@@ -7162,3 +7162,10 @@
 - Changes: `app.js` memperbarui `PERSONA_TYPOGRAPHY` (`p1` 1.04x / min 10.5px, `p4` 1.06x / min 10.5px, `p3` 1.08x / min 11px, `p2` 1.10x / min 11.5px, `p5` 1.18x / min 12px, `p6` 1.24x / min 12.5px) dan menerapkan `line-height` pada `document.body` di `applyPersonaTypography()`; `index.html` memperbarui cache `app.js?v=20261209_persona_fonts`.
 - Verification: `node --check app.js` OK; `node scratch/persona-font-check.js` PASS 37/37 (seluruh 6 hook aktif, `body` 16.64-19.84 px, overflow 0 pada 360/375/390/414/1280 px, 0 error).
 - Status: done.
+
+### [2026-12-09] Progress #251: Lewati Validasi Kanvas Saat Customizer Room 4 Tidak Dibuka (`app.js`, `index.html`)
+
+- Context: Menekan Simpan Desain Ruangan di Room 4 tanpa membuka studio kustomisasi sempat diblokir oleh `findCanvasGaps()` ("2 kanvas belum penuh").
+- Changes: `saveRoomCustomization()` di `app.js` hanya menjalankan `findEmptyCustomRooms()` dan `findCanvasGaps()` ketika `.denahku-studio-wrapper` aktif di `#room4DenahkuStudioContainer`; jika pengguna memakai denah asli, simpan langsung berhasil dan membuka tombol lanjut. Cache `app.js?v=20261209_save_room_fix` di `index.html`.
+- Verification: `node --check app.js` OK; `node scratch/room156-room4-denah-check.js` PASS 14/14 (`saved: true`, `nextDisabled: false`, overflow 0 pada 360/375/390/414/1280 px, 0 error).
+- Status: done.
