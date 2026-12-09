@@ -478,7 +478,7 @@
         <tr><td><code>#242</code></td><td>Hapus <code>siteplan-active-package-banner</code>, sembunyikan peta saat paket kosong, galeri klaster 4 foto + lightbox, warna emas unit terpilih.</td><td><code>index.html</code>, <code>app.js</code>, <code>styles.css</code></td></tr>
         <tr><td><code>#243</code></td><td>Hapus label paket di pin/popup peta Leaflet, back Detail Unit ke Site Plan, hapus <code>siteplan-flow-steps</code>, sembunyikan Pintu Awal di Site Plan.</td><td><code>index.html</code>, <code>app.js</code>, <code>styles.css</code></td></tr>
         <tr><td><code>#244</code></td><td>Samakan tombol back Site Plan dengan tombol back Detail Unit (44x44 px chevron tanpa lingkaran).</td><td><code>index.html</code>, <code>styles.css</code></td></tr>
-        <tr><td><code>#245 - #246</code></td><td>Perjelas tombol close lightbox Detail Unit (44x44 px), tombol Pintu Awal pakai logo pintu tanpa teks diperbesar ke 58x70 px berjarak 39 px dari bottom bar.</td><td><code>index.html</code>, <code>styles.css</code></td></tr>
+        <tr><td><code>#245 - #248</code></td><td>Perjelas tombol close lightbox Detail Unit (44x44 px), tombol Pintu Awal logo pintu 58x70 px berjarak 39 px dari bottom bar, auto-zoom Room 1/5/6 tanpa tombol, frame solid <code>.nav-hint-locked</code>, dan alur denah asli + launcher customizer Room 4.</td><td><code>index.html</code>, <code>app.js</code>, <code>styles.css</code></td></tr>
       </tbody>
     </table>
     <p class="small muted" style="margin-top:3mm;">Catatan: Seluruh perubahan di atas sudah di-commit bertahap dan di-push ke repositori remote <code>origin/main</code>. Pengujian dijalankan pada server lokal <code>127.0.0.1:3000</code> dengan Chrome headless melalui Playwright.</p>
@@ -529,15 +529,19 @@
         <div class="cap"><b>Gambar B.5 - Lightbox Detail Unit (Mobile 390 px):</b> Foto tampil penuh dengan tombol close 44x44 px berbingkai emas yang selalu terlihat di dalam layar.</div>
       </div>
       <div class="fig">
-        <img src="assets/06-ruang-5-sync-zoom-390.png" alt="Ruang 5 fasilitas tersinkronisasi dan pan-zoom" />
-        <div class="cap"><b>Gambar B.6 - Ruang 5 Fasilitas (Mobile 390 px):</b> Judul, tag, deskripsi, dan gambar ikut berubah saat chip diklik, lengkap dengan kontrol zoom (- / Reset / +).</div>
+        <img src="assets/06-ruang-5-sync-zoom-390.png" alt="Ruang 5 fasilitas tersinkronisasi dan auto-zoom" />
+        <div class="cap"><b>Gambar B.6 - Ruang 5 Fasilitas (Mobile 390 px):</b> Judul, tag, deskripsi, dan gambar ikut berubah saat chip diklik, dengan animasi auto zoom in/out tanpa tombol manual.</div>
       </div>
     </div>
 
-    <div class="figrow wide" style="margin-top:4mm;">
+    <div class="figrow two" style="margin-top:3.5mm;">
+      <div class="fig">
+        <img src="assets/08-ruang-4-denah-390.png" alt="Ruang 4 denah asli dan tombol buka kustomisasi" />
+        <div class="cap"><b>Gambar B.7 - Ruang 4 Denah &amp; Customizer (Mobile 390 px):</b> Setelah kavling disimpan, tampil denah resmi terlebih dahulu dengan tombol Buka Kustomisasi Ruangan dan frame <code>nav-hint-locked</code> solid.</div>
+      </div>
       <div class="fig">
         <img src="assets/07-beranda-desktop-1280.png" alt="Tampilan Beranda Desktop 1280 px" />
-        <div class="cap"><b>Gambar B.7 - Beranda (Desktop 1280 px):</b> Tata letak desktop proporsional tanpa overflow horizontal, siap untuk presentasi manajemen dan pemasaran.</div>
+        <div class="cap"><b>Gambar B.8 - Beranda (Desktop 1280 px):</b> Tata letak desktop proporsional tanpa overflow horizontal, siap untuk presentasi manajemen dan pemasaran.</div>
       </div>
     </div>
   </div>

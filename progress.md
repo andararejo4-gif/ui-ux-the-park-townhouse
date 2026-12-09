@@ -7148,3 +7148,10 @@
 - Changes: `app.js` melewati `.room-zoom-controls` untuk `#room-1`, `#room-5`, `#room-6`, menambahkan `syncRoom4FloorplanAndCustomizer()`, `toggleRoom4CustomDenah()`, `buildCustomizerLauncherMarkup()`, dan memakai ulang `renderUnitDetailFloorplanGallery(lb, 'room4FloorplanGallerySec')`; `index.html` menyembunyikan `#customizerCard` (`hidden`), menambah `#room4FloorplanGallerySec`, dan memperbarui cache `20261209_room_zoom_denah`; `styles.css` menambahkan `@keyframes roomAutoZoomPulse` untuk Room 1/5/6 dan frame hijau solid `#11332a` berbingkai emas pada `#roomBarPane4 .nav-hint-locked`.
 - Verification: `node --check app.js` OK; `node scratch/room156-room4-denah-check.js` PASS 13/13 (overflow 0 pada 360/375/390/414/1280 px, 0 error).
 - Status: done.
+
+### [2026-12-09] Progress #249: Pembaruan Snapshot & Lampiran Laporan Harian 9 Desember 2026 (`reports/laporan-2026-12-09/`)
+
+- Context: Sinkronkan lampiran snapshot laporan harian agar mencerminkan perubahan terbaru Room 5 (auto-zoom tanpa tombol) dan Room 4 (frame `.nav-hint-locked` solid + denah resmi).
+- Changes: `scratch/capture-report-2026-12-09.js` memperbarui `06-ruang-5-sync-zoom-390.png` dan menambah `08-ruang-4-denah-390.png`; `reports/laporan-2026-12-09/laporan.html` memperbarui keterangan Gambar B.6 dan menambah Gambar B.7 (Ruang 4) serta B.8 (Desktop 1280 px); PDF dirender ulang.
+- Verification: Seluruh 8 snapshot `assets/*.png` diperiksa langsung sesuai halamannya; `Laporan_Harian_Divisi_IT_09_Desember_2026_Taufika.pdf` terbarui.
+- Status: done.
