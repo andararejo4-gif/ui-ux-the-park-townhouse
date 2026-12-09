@@ -18,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261203_supc_below2" />
+  <link rel="stylesheet" href="styles.css?v=20261209_rooms_fix" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -947,7 +947,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
         </section>
 
         <!-- ============================================================
-             ROOM 06 · RUANG HITUNG (Opsi Pembayaran: Cash Keras, Cash Bertahap, KPR)
+             ROOM 06 · RUANG HITUNG (Opsi Pembayaran: Cash Keras, Pay Later, KPR)
              ============================================================ -->
         <section class="room-section room-hitung-section" id="room-6" data-room="6" data-transition="precision">
           <div class="room-progress-row stagger-item" data-delay="80">
@@ -987,7 +987,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               </button>
               <button class="payment-tab-btn" id="btnPayCashTempo" onclick="selectPaymentScheme('cash_tempo', this)"
                 type="button">
-                <span>Cash Bertahap</span>
+                <span>Pay Later</span>
               </button>
               <button class="payment-tab-btn" id="btnPayKpr" onclick="selectPaymentScheme('kpr', this)" type="button">
                 <span>KPR Bank</span>
@@ -1446,7 +1446,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       <span class="title-line-1">Ada Rumah</span>
                       <span class="title-line-2">Ada Rasa Pulang</span>
                     </h2>
-                    <p class="top-photo-sub">Ruang teduh untuk meletakkan lelah &amp; merayakan tawa keluarga.</p>
+                    <p class="top-photo-sub">Ruang teduh untuk melepaskan lelah &amp; merayakan tawa keluarga.</p>
                   </div>
                   <div class="top-video-info-bar">
                     <p class="top-video-caption" id="topVideoCaption">Kawasan hunian eksklusif dua lantai diapit
@@ -1464,7 +1464,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 <!-- 4 Stat Badges Grid with Dynamic Counter Animation -->
                 <div class="beranda-metrics-grid" id="berandaMetricsGrid">
                   <div class="b-metric-cell">
-                    <strong class="count-up-stat" data-target="400" data-prefix="Rp " data-suffix=" Jt">Rp 400
+                    <strong class="count-up-stat" data-target="645" data-prefix="Rp " data-suffix=" Jt">Rp 645
                       Jt</strong>
                     <span>Harga Perdana Mulai</span>
                   </div>
@@ -1482,26 +1482,90 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </div>
                 </div>
 
-                <!-- Compact Cinematic Atmosphere Showcase (Aspect 16:9, max-height 220px) -->
-                <div class="landing-video-card" id="landingVideoCard" onclick="switchLandingTab('Unit')"
-                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchLandingTab('Unit');}"
-                  role="button" tabindex="0" style="cursor: pointer;" aria-label="Buka Katalog Unit">
-                  <div class="video-viewport-frame" id="videoViewportFrame">
-                    <img src="assets/drive/aerial-drone.jpeg?v=20261203_official_renders"
-                      alt="Sinema The Park Townhouse" class="video-viewport-media" id="videoDisplayImg" />
-                    <div class="video-overlay-gradient"></div>
-                    <div class="video-caption-bar">
-                      <p class="video-scene-desc" id="videoSceneDesc">Pemandangan udara 30 unit hunian Japandi Modern
-                        diapit keteduhan alam Sukoharjo.</p>
+                <!-- Site Plan Beranda: belum terikat paket, semua kavling tampil -->
+                <div class="beranda-home-siteplan" id="berandaHomeSiteplan">
+                  <div class="bhs-head">
+                    <div class="bhs-title-block">
+                      <span class="section-tag-gold">SITE PLAN KAWASAN</span>
+                      <h3 class="bhs-title">Master Site Plan</h3>
                     </div>
+                    <span class="bhs-count">30 unit · 3 klaster</span>
                   </div>
+                  <div class="cluster-pill-tabs" id="berandaHomeClusterTabs" role="tablist"
+                    aria-label="Pilih klaster site plan">
+                    <button type="button" class="cluster-pill-btn is-active" role="tab" aria-selected="true"
+                      onclick="switchBerandaHomeSiteplan('nagoya', this)">Nagoya</button>
+                    <button type="button" class="cluster-pill-btn" role="tab" aria-selected="false"
+                      onclick="switchBerandaHomeSiteplan('osaka', this)">Osaka</button>
+                    <button type="button" class="cluster-pill-btn" role="tab" aria-selected="false"
+                      onclick="switchBerandaHomeSiteplan('tokyo', this)">Tokyo</button>
+                  </div>
+                  <div class="siteplan-map-container bhs-map" id="berandaHomeMapContainer">
+                    <img src="assets/drive/siteplan-nagoya.jpg?v=20261203_whatsapp2"
+                      alt="Site plan Klaster Nagoya" class="siteplan-img" id="berandaHomeSpImg" width="1600"
+                      height="426" />
+                    <div class="siteplan-lots-overlay" id="berandaHomeSpLotsOverlay"></div>
+                  </div>
+                  <div class="psd-map-legend bhs-legend" aria-label="Arti warna status kavling">
+                    <span class="psd-legend-item"><i class="psd-legend-dot is-tersedia"></i>Tersedia</span>
+                    <span class="psd-legend-item"><i class="psd-legend-dot is-booking"></i>Booking</span>
+                    <span class="psd-legend-item"><i class="psd-legend-dot is-terjual"></i>Terjual</span>
+                    <span class="psd-legend-note">Ketuk kavling untuk membuka site plan lengkap</span>
+                  </div>
+                  <button type="button" class="btn-primary-forest btn-block bhs-open-btn"
+                    onclick="openFullSiteplanFromBeranda()">
+                    <span>Buka Site Plan Lengkap</span>
+                  </button>
                 </div>
 
-                <!-- Primary Hero CTA -->
-                <div class="hero-cta-action">
-                  <button type="button" class="btn-primary-forest btn-block" onclick="switchLandingTab('Unit')">
-                    <span>Amankan Unit Presale · Booking Rp 5 Juta</span>
-                  </button>
+                <!-- Paket Unit: berganti otomatis Platinum, Diamond, Gold -->
+                <div class="beranda-paket-unit" id="berandaPaketUnit">
+                  <div class="bpu-head">
+                    <div class="bhs-title-block">
+                      <span class="section-tag-gold">PAKET UNIT</span>
+                      <h3 class="bpu-title">Pilih Paket Hunian</h3>
+                    </div>
+                    <span class="bhs-count">3 paket</span>
+                  </div>
+                  <div class="cluster-showcase-right bpu-stage">
+                    <button type="button" class="showcase-diamond-card" id="berandaPackageCard"
+                      onclick="switchLandingTab('Unit')" aria-label="Buka katalog unit untuk Paket Platinum">
+                      <img src="assets/drive/view-plat.jpg?v=20261209_beranda_reorg3"
+                        alt="Paket Platinum The Park Townhouse" class="sdc-bg" id="berandaPkgImg" loading="lazy" />
+                      <span class="sdc-scrim"></span>
+                      <span class="sdc-content">
+                        <span class="sdc-badge" id="berandaPkgBadge">PAKET PLATINUM</span>
+                        <span class="sdc-title" id="berandaPkgTitle">The Platinum Japandi</span>
+                        <span class="sdc-specs" id="berandaPkgSpecs">LB 80 &amp; 95 m² · LT 90–125 m² · 3–4
+                          Kamar · 2 Mandi</span>
+                        <span class="sdc-price-row">
+                          <span class="sdc-price-prefix">Mulai</span>
+                          <strong class="sdc-price" id="berandaPkgPrice">Rp 860 Juta</strong>
+                        </span>
+                        <span class="sdc-cta">Buka Katalog Unit
+                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                            stroke-width="2.4" aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="M13 6l6 6-6 6"></path>
+                          </svg>
+                        </span>
+                      </span>
+                    </button>
+                  </div>
+                  <div class="castle-carousel-dots bpu-dots" id="berandaPkgDots" role="tablist"
+                    aria-label="Pilih paket unit"></div>
+
+                  <!-- Ringkasan statistik mengikuti klaster yang aktif -->
+                  <div class="showcase-stats-panel" id="showcaseStatsPanel">
+                    <span class="showcase-stats-kicker" id="showcaseStatsKicker">Ringkasan Klaster Nagoya</span>
+                    <div class="showcase-stats-grid" id="showcaseStatsGrid"></div>
+                  </div>
+
+                  <div class="showcase-cta-bar">
+                    <button type="button" class="btn-primary-forest btn-block" onclick="switchLandingTab('Unit')">
+                      <span>Lihat Selengkapnya Paket Unit</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1550,7 +1614,40 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <div class="pillar-desc">Kunci kavling impian Anda sebelum penyesuaian harga tahap 2.</div>
                   </div>
                 </div>
+                <div class="invest-pillar-item">
+                  <div class="pillar-img-box">
+                    <img src="assets/drive/gate-senja.jpg?v=20261203_official_renders"
+                      alt="Berada di Pusat Kota Sukoharjo" class="pillar-thumb-img" loading="lazy" />
+                    <span class="pillar-num-badge">Pusat Kota</span>
+                  </div>
+                  <div class="pillar-content">
+                    <div class="pillar-title">Berada di Pusat Kota</div>
+                    <div class="pillar-desc">Akses cepat ke pusat pemerintahan, pendidikan, dan kuliner Sukoharjo.</div>
+                  </div>
+                </div>
               </div>
+            </div>
+
+            <!-- Compact Cinematic Atmosphere Showcase (Aspect 16:9, max-height 220px) -->
+            <div class="landing-video-card" id="landingVideoCard" onclick="switchLandingTab('Unit')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchLandingTab('Unit');}"
+              role="button" tabindex="0" style="cursor: pointer;" aria-label="Buka Katalog Unit">
+              <div class="video-viewport-frame" id="videoViewportFrame">
+                <img src="assets/drive/aerial-drone.jpeg?v=20261203_official_renders"
+                  alt="Sinema The Park Townhouse" class="video-viewport-media" id="videoDisplayImg" />
+                <div class="video-overlay-gradient"></div>
+                <div class="video-caption-bar">
+                  <p class="video-scene-desc" id="videoSceneDesc">Pemandangan udara 30 unit hunian Japandi Modern
+                    diapit keteduhan alam Sukoharjo.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary Hero CTA -->
+            <div class="hero-cta-action">
+              <button type="button" class="btn-primary-forest btn-block" onclick="switchLandingTab('Unit')">
+                <span>Amankan Unit Presale · Booking Rp 5 Juta</span>
+              </button>
             </div>
 
             <!-- 4B. UNIT SHOWCASE PER CLUSTER (Preview Carousel & Link ke Halaman Unit) -->
@@ -1608,39 +1705,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <span>Lihat Detail Klaster</span>
                   </button>
                 </div>
-
-                <!-- Paket Diamond Highlight Card -->
-                <div class="cluster-showcase-right">
-                  <button type="button" class="showcase-diamond-card" onclick="switchLandingTab('Unit')"
-                    aria-label="Buka katalog unit untuk Paket Diamond">
-                    <img src="assets/drive/house.jpeg?v=20261203_official_renders" alt="The Diamond Japandi"
-                      class="sdc-bg" loading="lazy" />
-                    <span class="sdc-scrim"></span>
-                    <span class="sdc-content">
-                      <span class="sdc-badge">PAKET DIAMOND</span>
-                      <span class="sdc-title">The Diamond Japandi</span>
-                      <span class="sdc-specs">LB 95 &amp; 110 m² · LT 90–110 m² · 3–4 KT</span>
-                      <span class="sdc-price-row">
-                        <span class="sdc-price-prefix">Mulai</span>
-                        <strong class="sdc-price">Rp 1,045 M</strong>
-                      </span>
-                      <span class="sdc-cta">Buka Katalog Unit
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                          stroke-width="2.4" aria-hidden="true">
-                          <path d="M5 12h14"></path>
-                          <path d="M13 6l6 6-6 6"></path>
-                        </svg>
-                      </span>
-                    </span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- "Lihat Selengkapnya" Bottom CTA Linking to Halaman Unit -->
-              <div class="showcase-cta-bar">
-                <button type="button" class="btn-primary-forest btn-block" onclick="switchLandingTab('Unit')">
-                  <span>Lihat Selengkapnya Paket Unit</span>
-                </button>
               </div>
             </div>
 
@@ -1927,71 +1991,173 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
 
 
-            <!-- 14. KALKULATOR KPR INTERAKTIF -->
-            <div class="landing-section-card" id="secKalkulatorKpr">
+            <!-- 14. SIMULASI KPR INTERAKTIF -->
+            <div class="landing-section-card kpr-sim-section" id="secKalkulatorKpr">
               <div class="section-card-head">
-                <span class="section-tag-gold">SIMULASI ANGSURAN</span>
-                <h2 class="section-card-title">Kalkulator KPR Interaktif</h2>
-                <p class="section-card-sub">Simulasikan harga unit, uang muka, dan tenor untuk menemukan cicilan
-                  bulanan
-                  yang paling nyaman.</p>
+                <span class="section-tag-gold">SIMULASI KPR</span>
+                <h2 class="section-card-title">Cek Estimasi Cicilan Rumah</h2>
+                <p class="section-card-sub">Hitung angsuran KPR, bandingkan skema bunga tetap dan berjenjang, lalu
+                  lihat kesehatan cicilan terhadap penghasilan bulanan Anda.</p>
               </div>
 
-              <div class="kpr-calc-container">
-                <!-- Sliders & Inputs -->
-                <div class="kpr-input-group">
-                  <div class="kpr-input-row">
-                    <label for="kprPriceSlider">Harga Properti</label>
-                    <span class="kpr-live-val" id="kprDisplayPrice">Rp 650.000.000</span>
+              <div class="kpr-sim-layout">
+                <form class="kpr-sim-form" id="kprSimForm" onsubmit="handleKprSimSubmit(event)">
+                  <div class="kpr-sim-form-head">
+                    <h3>Isi Rencana KPR</h3>
+                    <span class="kpr-sim-form-tag">Bank Mitra</span>
                   </div>
-                  <input type="range" min="400000000" max="1500000000" step="25000000" value="650000000"
-                    class="kpr-range-slider" id="kprPriceSlider" oninput="updateKprFromSlider()" />
-                </div>
 
-                <div class="kpr-input-group">
-                  <div class="kpr-input-row">
-                    <label for="kprDpSlider">Uang Muka (DP %)</label>
-                    <span class="kpr-live-val" id="kprDisplayDp">20% (Rp 130.000.000)</span>
+                  <div class="kpr-sim-field">
+                    <label for="kprPriceInput">Harga Properti</label>
+                    <div class="kpr-sim-money">
+                      <span>Rp</span>
+                      <input type="text" id="kprPriceInput" inputmode="numeric" autocomplete="off"
+                        value="650.000.000" oninput="onKprPriceInput()" onblur="onKprPriceBlur()" />
+                    </div>
+                    <p class="kpr-sim-help">Masukkan harga cash properti sebelum skema KPR.</p>
                   </div>
-                  <input type="range" min="10" max="50" step="5" value="20" class="kpr-range-slider" id="kprDpSlider"
-                    oninput="updateKprFromSlider()" />
-                </div>
 
-                <div class="kpr-input-row-duo">
-                  <div class="kpr-input-group">
-                    <label for="kprTenorSelect">Jangka Waktu (Tenor)</label>
-                    <select class="kpr-select-input" id="kprTenorSelect" onchange="updateKprFromSlider()">
-                      <option value="5">5 Tahun</option>
-                      <option value="10">10 Tahun</option>
-                      <option value="15" selected>15 Tahun</option>
-                      <option value="20">20 Tahun</option>
-                      <option value="25">25 Tahun</option>
-                    </select>
+                  <div class="kpr-sim-field">
+                    <div class="kpr-sim-label-row">
+                      <label for="kprDpInput">Uang Muka (DP)</label>
+                      <span class="kpr-sim-live" id="kprDisplayDp">20% · Rp 130.000.000</span>
+                    </div>
+                    <div class="kpr-sim-dp-row">
+                      <div class="kpr-sim-percent">
+                        <input type="number" id="kprDpInput" min="0" max="90" step="1" value="20"
+                          inputmode="numeric" oninput="onKprDpInput()" />
+                        <span>%</span>
+                      </div>
+                      <input type="range" id="kprDpSlider" class="kpr-sim-range" min="0" max="90" step="5"
+                        value="20" oninput="onKprDpSlider()" aria-label="Persentase uang muka" />
+                    </div>
+                    <div class="kpr-sim-range-scale"><span>0%</span><span>90%</span></div>
                   </div>
-                  <div class="kpr-input-group">
-                    <label for="kprInterestSelect">Suku Bunga (% / Thn)</label>
-                    <select class="kpr-select-input" id="kprInterestSelect" onchange="updateKprFromSlider()">
-                      <option value="5.5">5.5% (Promo Fixed 3 Thn)</option>
-                      <option value="6.5">6.5% (Promo Fixed 5 Thn)</option>
-                      <option value="7.5" selected>7.5% (Estimasi Rata-rata)</option>
-                      <option value="8.5">8.5% (Standard Floating)</option>
-                    </select>
-                  </div>
-                </div>
 
-                <!-- Live Results -->
-                <div class="kpr-result-card">
-                  <span class="kpr-res-label">Perkiraan Angsuran / Bulan:</span>
-                  <h3 class="kpr-res-amount" id="kprMonthlyInstallment">Rp 4.821.200 / bln</h3>
-                  <div class="kpr-res-meta">
-                    <span>Plafon Kredit: <strong id="kprLoanPrincipal">Rp 520.000.000</strong></span>
-                    <span>Total Tenor: <strong id="kprTenorMonths">180 Bulan</strong></span>
-                    <span>Total Bunga: <strong id="kprTotalInterest">Rp 347.683.569 (66,9%)</strong></span>
-                    <span title="DP + angsuran pertama + estimasi BPHTB &amp; notaris">Estimasi Pembayaran
-                      Pertama: <strong id="kprFirstPayment">Rp 179.320.464</strong></span>
+                  <div class="kpr-sim-field">
+                    <span class="kpr-sim-label">Pilihan Suku Bunga</span>
+                    <div class="kpr-sim-segmented" role="group" aria-label="Pilihan suku bunga">
+                      <button type="button" id="kprModeFix" class="is-active" aria-pressed="true"
+                        onclick="setKprRateMode('fix')">Fix</button>
+                      <button type="button" id="kprModeTiered" aria-pressed="false"
+                        onclick="setKprRateMode('tiered')">Berjenjang</button>
+                    </div>
+                    <div class="kpr-sim-rate-grid" id="kprRateGrid">
+                      <label class="kpr-sim-rate-field" for="kprFixedRateInput">
+                        <span>Bunga Fix</span>
+                        <span class="kpr-sim-suffix">
+                          <input type="number" id="kprFixedRateInput" min="1" max="20" step="0.05" value="7.5"
+                            inputmode="decimal" oninput="updateKprFromSlider()" />
+                          <span>%</span>
+                        </span>
+                      </label>
+                      <label class="kpr-sim-rate-field is-hidden" id="kprFixedYearsField" for="kprFixedYearsInput">
+                        <span>Masa Bunga Fix</span>
+                        <span class="kpr-sim-suffix">
+                          <input type="number" id="kprFixedYearsInput" min="1" max="25" step="1" value="5"
+                            inputmode="numeric" oninput="updateKprFromSlider()" />
+                          <span>Tahun</span>
+                        </span>
+                      </label>
+                      <label class="kpr-sim-rate-field is-hidden" id="kprFloatingRateField" for="kprFloatingRateInput">
+                        <span>Bunga Floating</span>
+                        <span class="kpr-sim-suffix">
+                          <input type="number" id="kprFloatingRateInput" min="1" max="20" step="0.05" value="10.5"
+                            inputmode="decimal" oninput="updateKprFromSlider()" />
+                          <span>%</span>
+                        </span>
+                      </label>
+                    </div>
+                    <p class="kpr-sim-help" id="kprRateHint">Bunga fix diterapkan sampai tenor berakhir.</p>
                   </div>
-                </div>
+
+                  <div class="kpr-sim-field">
+                    <div class="kpr-sim-label-row">
+                      <label for="kprTenorSlider">Jangka Waktu KPR (Tenor)</label>
+                      <span class="kpr-sim-live" id="kprTenorDisplay">15 Tahun</span>
+                    </div>
+                    <input type="range" id="kprTenorSlider" class="kpr-sim-range" min="10" max="25" step="5"
+                      value="15" oninput="onKprTenorInput()" />
+                    <div class="kpr-sim-range-scale"><span>10 Tahun</span><span>15</span><span>20</span><span>25
+                        Tahun</span></div>
+                  </div>
+
+                  <button type="submit" class="kpr-sim-submit">Simulasikan</button>
+                </form>
+
+                <aside class="kpr-sim-result" id="kprSimResult" aria-live="polite">
+                  <div class="kpr-sim-result-head">
+                    <span class="kpr-sim-result-eyebrow">ESTIMASI KPR</span>
+                    <span class="kpr-sim-result-bank">Bank Mitra Rekanan</span>
+                  </div>
+
+                  <div class="kpr-sim-installment">
+                    <span id="kprInstallmentLabel">Angsuran per Bulan (Fix)</span>
+                    <strong id="kprMonthlyInstallment">Rp 0</strong>
+                    <small id="kprInstallmentMeta">Tahun 1 s.d tahun ke-15 · Bunga 7,50%</small>
+                    <div class="kpr-sim-afterfix is-hidden" id="kprAfterFixWrap">
+                      <span>Setelah bunga fix</span>
+                      <strong id="kprAfterFix">Rp 0 / bln</strong>
+                    </div>
+                  </div>
+
+                  <div class="kpr-sim-first">
+                    <div class="kpr-sim-first-head">
+                      <h4>Estimasi Pembayaran Pertama</h4>
+                      <strong id="kprFirstPayment">Rp 0</strong>
+                    </div>
+                    <div class="kpr-sim-row"><span>Uang muka (DP)</span><strong id="kprFirstDp">Rp 0</strong></div>
+                    <div class="kpr-sim-row"><span>Angsuran pertama</span><strong
+                        id="kprFirstInstallment">Rp 0</strong></div>
+                    <div class="kpr-sim-row"><span>Biaya lainnya (BPHTB + notaris)</span><strong
+                        id="kprFirstFees">Rp 0</strong></div>
+                  </div>
+
+                  <div class="kpr-sim-plan">
+                    <h4>Plan Untuk Kamu</h4>
+                    <div class="kpr-sim-row"><span>Jumlah pinjaman</span><strong id="kprLoanPrincipal">Rp 0</strong>
+                    </div>
+                    <div class="kpr-sim-row"><span>Periode angsuran</span><strong id="kprTenorMonths">0 Bulan</strong>
+                    </div>
+                    <div class="kpr-sim-row"><span>Skema bunga</span><strong id="kprRateScheme">-</strong></div>
+                    <div class="kpr-sim-row"><span>Total bunga KPR</span><strong id="kprTotalInterest">Rp 0</strong>
+                    </div>
+                    <div class="kpr-sim-row"><span>Sisa pinjaman setelah periode fix</span><strong
+                        id="kprRemainingAfterFix">Rp 0</strong></div>
+                  </div>
+
+                  <p class="kpr-sim-disclaimer">Hasil di atas adalah angka estimasi. Perhitungan bank dapat berbeda
+                    karena biaya provisi, asuransi, dan kebijakan bunga yang berlaku.</p>
+                </aside>
               </div>
+
+              <section class="kpr-sim-income" id="kprIncomePanel" aria-labelledby="kprIncomeTitle">
+                <div class="kpr-sim-income-head">
+                  <h4 id="kprIncomeTitle">Penghasilan Bulanan</h4>
+                  <p>Masukkan penghasilan bulanan untuk melihat apakah cicilan ini masih sehat untuk kondisi
+                    keuangan Anda.</p>
+                </div>
+                <form class="kpr-sim-income-form" id="kprIncomeForm" onsubmit="analyzeKprIncome(event)">
+                  <label class="kpr-sim-income-label" for="kprIncomeInput">Penghasilan Bulanan</label>
+                  <div class="kpr-sim-money">
+                    <span>Rp</span>
+                    <input type="text" id="kprIncomeInput" inputmode="numeric" autocomplete="off"
+                      placeholder="8.000.000" oninput="onKprIncomeInput()" onblur="onKprIncomeBlur()" />
+                  </div>
+                  <button type="submit" class="kpr-sim-income-btn">Analisa</button>
+                </form>
+                <div class="kpr-sim-income-result is-hidden" id="kprIncomeResult">
+                  <div class="kpr-sim-income-status">
+                    <span>Rasio angsuran</span>
+                    <strong class="kpr-sim-income-badge" id="kprIncomeBadge">-</strong>
+                  </div>
+                  <p class="kpr-sim-income-note" id="kprIncomeNote"></p>
+                  <div class="kpr-sim-income-metrics">
+                    <div><span>Rasio cicilan</span><strong id="kprIncomeRatio">-</strong></div>
+                    <div><span>Total bunga</span><strong id="kprIncomeInterest">-</strong></div>
+                  </div>
+                </div>
+              </section>
             </div>
 
             <!-- 15. TESTIMONI "KATA MEREKA" -->
@@ -2135,11 +2301,11 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
                 <div class="faq-item" data-cat="pembayaran" style="display: block;">
                   <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
-                    <span>Apakah tersedia skema Cash Bertahap (In-House) langsung ke pengembang tanpa bank?</span>
+                    <span>Apakah tersedia skema Pay Later (In-House) langsung ke pengembang tanpa bank?</span>
                     <span class="faq-toggle-icon">+</span>
                   </button>
                   <div class="faq-answer-pane" style="display: none;">
-                    <p>Ya, kami menyediakan program cicilan Cash Bertahap developer dengan tenor hingga 12–24 bulan
+                    <p>Ya, kami menyediakan program cicilan Pay Later developer dengan tenor hingga 12–24 bulan
                       dengan bunga flat 0% tanpa BI Checking, tanpa biaya provisi bank, dan tanpa proses appraisal yang
                       rumit. Seluruh pembayaran ditransfer langsung ke rekening escrow PT Andara Rejo Makmur yang
                       tercatat resmi.</p>
@@ -2194,6 +2360,17 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       kendaraan, pos satpam berjaga 24 jam penuh, serta kamera CCTV 4K di setiap sudut jalan boulevard
                       dan clubhouse. Akses tamu dikontrol secara tertib melalui kode pass QR sementara via aplikasi
                       Andara Imperial Super App.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item" data-cat="fasilitas" style="display: block;">
+                  <button type="button" class="faq-question-btn" onclick="toggleFaqAccordion(this)">
+                    <span>Berapa biaya IPL untuk rumah di The Park Townhouse?</span>
+                    <span class="faq-toggle-icon">+</span>
+                  </button>
+                  <div class="faq-answer-pane" style="display: none;">
+                    <p>Biaya IPL sebesar Rp 5.000 per meter per bulan. Iuran ini mencakup keamanan kawasan 24 jam,
+                      pengelolaan sampah, dan kebersihan area bersama.</p>
                   </div>
                 </div>
 
@@ -2310,7 +2487,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 </div>
 
                 <div class="katalog-packages-grid">
-                  <!-- PAKET 1: DIAMOND (Rp 1.045 M - Rp 1.15 M) -->
+                  <!-- PAKET 1: DIAMOND (Rp 990 Jt - Rp 1.24 M) -->
                   <div class="katalog-pkg-card package-diamond" id="pkgCardDiamond">
                     <div class="pkg-card-badge-row">
                       <span class="pkg-tier-badge tier-diamond">PAKET DIAMOND</span>
@@ -2324,7 +2501,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <div class="pkg-card-body">
                       <h4 class="pkg-name">The Diamond Japandi</h4>
                       <div class="pkg-price-row">
-                        <span class="pkg-price-val">Rp 1,045 M – Rp 1,15 M</span>
+                        <span class="pkg-price-val">Rp 990 Jt – Rp 1,24 M</span>
                         <span class="pkg-price-note">Kavling Premium Hook / Boulevard</span>
                       </div>
                       <p class="pkg-desc">Paket hunian paling eksklusif dengan luas bangunan terbesar, tata ruang lega 4
@@ -2340,80 +2517,15 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                             Nagoya</strong></div>
                       </div>
                       <div class="pkg-card-actions-group">
-                        <button type="button" class="btn-pkg-siteplan-toggle"
-                          onclick="togglePackageSiteplanDropdown('diamond', event)">
-                          <span class="pst-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                              stroke="currentColor" stroke-width="2">
-                              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-                              <line x1="8" y1="2" x2="8" y2="18"></line>
-                              <line x1="16" y1="6" x2="16" y2="22"></line>
-                            </svg> <span>Site Plan Paket Diamond</span></span>
-                          <svg class="pcdb-chevron" id="pcdbChevron_diamond" width="14" height="14" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2.5">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                          </svg>
-                        </button>
                         <button type="button" class="btn-primary-forest btn-select-pkg"
                           onclick="selectPackageTier('diamond')">
                           <span>Pilih Paket Diamond &amp; Kustomisasi</span>
                         </button>
                       </div>
                     </div>
-                    <!-- Inline Site Plan Dropdown (Expands on Click) -->
-                    <div class="pkg-siteplan-dropdown" id="pkgDropdown_diamond">
-                      <div class="pkg-sp-dropdown-header">
-                        <span class="psdh-eyebrow">SITE PLAN &amp; KAVLING PAKET DIAMOND</span>
-                        <span class="psdh-hint">Pilih klaster &amp; klik kavling untuk meninjau di Master Site
-                          Plan</span>
-                      </div>
-                      <div class="pkg-sp-cluster-pills">
-                        <button type="button" class="pscp-btn is-active"
-                          onclick="switchPackageDropdownCluster('diamond', 'osaka', 'assets/drive/siteplan_osaka_clean.webp?v=20261203_clean', this, event)">Klaster
-                          Osaka (2 Kavling)</button>
-                        <button type="button" class="pscp-btn"
-                          onclick="switchPackageDropdownCluster('diamond', 'nagoya', 'assets/drive/siteplan-nagoya.jpg?v=20261203_whatsapp2', this, event)">Klaster
-                          Nagoya (3 Kavling)</button>
-                      </div>
-                      <div class="pkg-sp-lots-wrapper">
-                        <div class="pslw-head">
-                          <span class="pslw-title">DAFTAR KAVLING PAKET DIAMOND:</span>
-                          <span class="pslw-count" id="pkgSpLotCount_diamond">2 Kavling</span>
-                        </div>
-                        <div class="pkg-sp-lot-chips-grid" id="pkgSpLotList_diamond">
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('osaka', 'A.08')">
-                            <div class="plc-header"><span class="plc-code">A.08</span><span class="plc-lt">110 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">8.0m × 13.75m</span><strong class="plc-price">Rp
-                                1,005 M – Rp 1,15 M</strong><span class="plc-note">Hook Boulevard</span></div>
-                          </div>
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('osaka', 'A.09')">
-                            <div class="plc-header"><span class="plc-code">A.09</span><span class="plc-lt">110 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">8.0m × 13.75m</span><strong class="plc-price">Rp
-                                1,150 Milyar</strong><span class="plc-note">Boulevard Utama</span></div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="pkg-sp-img-box" onclick="goToPackageSitePlan('diamond', this.dataset.cluster)"
-                        id="pkgSpImgBox_diamond" data-cluster="osaka" title="Klik untuk buka peta site plan interaktif">
-                        <div class="pkg-sp-highlight-banner" id="pkgSpBanner_diamond">
-                          <span class="pshb-cluster">KLASTER OSAKA</span>
-                          <span class="pshb-text">Lahan Paket Diamond: <strong>A.08, A.09 (LT 110 m²)</strong></span>
-                        </div>
-                        <img src="assets/drive/siteplan_osaka_clean.webp?v=20261203_clean" alt="Site Plan Paket Diamond"
-                          class="pkg-sp-preview-img" id="pkgSpImg_diamond" />
-                        <div class="pkg-sp-overlay">
-                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                              stroke="currentColor" stroke-width="2">
-                              <circle cx="11" cy="11" r="8"></circle>
-                              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg> Buka Master Site Plan Interaktif</span>
-                        </div>
-                      </div>
-                    </div>
                   </div>
 
-                  <!-- PAKET 2: PLATINUM (Rp 890 Jt - Rp 1.09 M) -->
+                  <!-- PAKET 2: PLATINUM (Rp 860 Jt - Rp 1.17 M) -->
                   <div class="katalog-pkg-card package-platinum" id="pkgCardPlatinum">
                     <div class="pkg-card-badge-row">
                       <span class="pkg-tier-badge tier-platinum">PAKET PLATINUM</span>
@@ -2427,7 +2539,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <div class="pkg-card-body">
                       <h4 class="pkg-name">The Platinum Japandi</h4>
                       <div class="pkg-price-row">
-                        <span class="pkg-price-val">Rp 890 Jt – Rp 1,09 M</span>
+                        <span class="pkg-price-val">Rp 860 Jt – Rp 1,17 M</span>
                         <span class="pkg-price-note">Ideal 3-4 Kamar Tidur</span>
                       </div>
                       <p class="pkg-desc">Keseimbangan sempurna antara estetika Japandi modern, ruang keluarga lapang,
@@ -2443,114 +2555,15 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                             Osaka</strong></div>
                       </div>
                       <div class="pkg-card-actions-group">
-                        <button type="button" class="btn-pkg-siteplan-toggle"
-                          onclick="togglePackageSiteplanDropdown('platinum', event)">
-                          <span class="pst-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                              stroke="currentColor" stroke-width="2">
-                              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-                              <line x1="8" y1="2" x2="8" y2="18"></line>
-                              <line x1="16" y1="6" x2="16" y2="22"></line>
-                            </svg> <span>Site Plan Paket Platinum</span></span>
-                          <svg class="pcdb-chevron" id="pcdbChevron_platinum" width="14" height="14" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2.5">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                          </svg>
-                        </button>
                         <button type="button" class="btn-primary-forest btn-select-pkg"
                           onclick="selectPackageTier('platinum')">
                           <span>Pilih Paket Platinum &amp; Kustomisasi</span>
                         </button>
                       </div>
                     </div>
-                    <!-- Inline Site Plan Dropdown (Expands on Click) -->
-                    <div class="pkg-siteplan-dropdown" id="pkgDropdown_platinum">
-                      <div class="pkg-sp-dropdown-header">
-                        <span class="psdh-eyebrow">SITE PLAN &amp; KAVLING PAKET PLATINUM</span>
-                        <span class="psdh-hint">Pilih klaster &amp; klik kavling untuk meninjau di Master Site
-                          Plan</span>
-                      </div>
-                      <div class="pkg-sp-cluster-pills">
-                        <button type="button" class="pscp-btn is-active"
-                          onclick="switchPackageDropdownCluster('platinum', 'tokyo', 'assets/drive/siteplan_cluster_1row.webp?v=20261203_clean', this, event)">Klaster
-                          Tokyo (7 Kavling)</button>
-                        <button type="button" class="pscp-btn"
-                          onclick="switchPackageDropdownCluster('platinum', 'nagoya', 'assets/drive/siteplan-nagoya.jpg?v=20261203_whatsapp2', this, event)">Klaster
-                          Nagoya (8 Kavling)</button>
-                        <button type="button" class="pscp-btn"
-                          onclick="switchPackageDropdownCluster('platinum', 'osaka', 'assets/drive/siteplan_osaka_clean.webp?v=20261203_clean', this, event)">Klaster
-                          Osaka (7 Kavling)</button>
-                      </div>
-                      <div class="pkg-sp-lots-wrapper">
-                        <div class="pslw-head">
-                          <span class="pslw-title">DAFTAR KAVLING PAKET PLATINUM:</span>
-                          <span class="pslw-count" id="pkgSpLotCount_platinum">7 Kavling</span>
-                        </div>
-                        <div class="pkg-sp-lot-chips-grid" id="pkgSpLotList_platinum">
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.1')">
-                            <div class="plc-header"><span class="plc-code">B.1</span><span class="plc-lt">90 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">7.5m × 12.0m</span><strong class="plc-price">Rp
-                                960 Juta</strong><span class="plc-note">Dekat Gate</span></div>
-                          </div>
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.2')">
-                            <div class="plc-header"><span class="plc-code">B.2</span><span class="plc-lt">90 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">7.5m × 12.0m</span><strong class="plc-price">Rp
-                                940 Juta</strong><span class="plc-note">Sisi Timur</span></div>
-                          </div>
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.3')">
-                            <div class="plc-header"><span class="plc-code">B.3</span><span class="plc-lt">93 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">7.5m × 12.4m</span><strong class="plc-price">Rp
-                                775 Juta</strong><span class="plc-note">Segitiga Unik</span></div>
-                          </div>
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.4')">
-                            <div class="plc-header"><span class="plc-code">B.4</span><span class="plc-lt">90 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">7.5m × 12.0m</span><strong class="plc-price">Rp
-                                960 Juta</strong><span class="plc-note">Sisi Barat</span></div>
-                          </div>
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.5')">
-                            <div class="plc-header"><span class="plc-code">B.5</span><span class="plc-lt">90 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">7.5m × 12.0m</span><strong class="plc-price">Rp
-                                940 Juta</strong><span class="plc-note">Sisi Barat</span></div>
-                          </div>
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.6')">
-                            <div class="plc-header"><span class="plc-code">B.6</span><span class="plc-lt">90 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">7.5m × 12.0m</span><strong class="plc-price">Rp
-                                850 Juta</strong><span class="plc-note">Sisi Barat</span></div>
-                          </div>
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('tokyo', 'B.7')">
-                            <div class="plc-header"><span class="plc-code">B.7</span><span class="plc-lt">125 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">10.0m × 12.5m</span><strong class="plc-price">Rp
-                                1,090 M</strong><span class="plc-note">Hook Ujung</span></div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="pkg-sp-img-box" onclick="goToPackageSitePlan('platinum', this.dataset.cluster)"
-                        id="pkgSpImgBox_platinum" data-cluster="tokyo"
-                        title="Klik untuk buka peta site plan interaktif">
-                        <div class="pkg-sp-highlight-banner" id="pkgSpBanner_platinum">
-                          <span class="pshb-cluster">KLASTER TOKYO</span>
-                          <span class="pshb-text">Lahan Paket Platinum: <strong>B.1 – B.7 (LT 90–125 m²)</strong></span>
-                        </div>
-                        <img src="assets/drive/siteplan_cluster_1row.webp?v=20261203_clean"
-                          alt="Site Plan Paket Platinum" class="pkg-sp-preview-img" id="pkgSpImg_platinum" />
-                        <div class="pkg-sp-overlay">
-                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                              stroke="currentColor" stroke-width="2">
-                              <circle cx="11" cy="11" r="8"></circle>
-                              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg> Buka Master Site Plan Interaktif</span>
-                        </div>
-                      </div>
-                    </div>
                   </div>
 
-                  <!-- PAKET 3: GOLD (Rp 650 Juta) -->
+                  <!-- PAKET 3: GOLD (Rp 698 Juta) -->
                   <div class="katalog-pkg-card package-gold" id="pkgCardGold">
                     <div class="pkg-card-badge-row">
                       <span class="pkg-tier-badge tier-gold">PAKET GOLD</span>
@@ -2564,7 +2577,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <div class="pkg-card-body">
                       <h4 class="pkg-name">The Gold Japandi</h4>
                       <div class="pkg-price-row">
-                        <span class="pkg-price-val">Rp 650 Juta</span>
+                        <span class="pkg-price-val">Rp 698 Juta</span>
                         <span class="pkg-price-note">Khusus Lahan LT 63 m²</span>
                       </div>
                       <p class="pkg-desc">Desain efisien 2 lantai dengan pemanfaatan ruang maksimal pada kavling 63 m²
@@ -2580,78 +2593,10 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                         </div>
                       </div>
                       <div class="pkg-card-actions-group">
-                        <button type="button" class="btn-pkg-siteplan-toggle"
-                          onclick="togglePackageSiteplanDropdown('gold', event)">
-                          <span class="pst-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                              stroke="currentColor" stroke-width="2">
-                              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-                              <line x1="8" y1="2" x2="8" y2="18"></line>
-                              <line x1="16" y1="6" x2="16" y2="22"></line>
-                            </svg> <span>Site Plan Paket Gold</span></span>
-                          <svg class="pcdb-chevron" id="pcdbChevron_gold" width="14" height="14" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2.5">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                          </svg>
-                        </button>
                         <button type="button" class="btn-primary-forest btn-select-pkg"
                           onclick="selectPackageTier('gold')">
                           <span>Pilih Paket Gold &amp; Kustomisasi</span>
                         </button>
-                      </div>
-                    </div>
-                    <!-- Inline Site Plan Dropdown (Expands on Click) -->
-                    <div class="pkg-siteplan-dropdown" id="pkgDropdown_gold">
-                      <div class="pkg-sp-dropdown-header">
-                        <span class="psdh-eyebrow">SITE PLAN &amp; KAVLING PAKET GOLD</span>
-                        <span class="psdh-hint">Klik kavling untuk meninjau di Master Site Plan</span>
-                      </div>
-                      <div class="pkg-sp-cluster-pills">
-                        <button type="button" class="pscp-btn is-active"
-                          onclick="switchPackageDropdownCluster('gold', 'nagoya', 'assets/drive/siteplan-nagoya.jpg?v=20261203_whatsapp2', this, event)">Klaster
-                          Nagoya (3 Kavling)</button>
-                      </div>
-                      <div class="pkg-sp-lots-wrapper">
-                        <div class="pslw-head">
-                          <span class="pslw-title">DAFTAR KAVLING KHUSUS PAKET GOLD:</span>
-                          <span class="pslw-count" id="pkgSpLotCount_gold">3 Kavling</span>
-                        </div>
-                        <div class="pkg-sp-lot-chips-grid" id="pkgSpLotList_gold">
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('nagoya', 'B.02')">
-                            <div class="plc-header"><span class="plc-code">B.02</span><span class="plc-lt">63 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">6.0m × 10.5m</span><strong class="plc-price">Rp
-                                650 Juta</strong><span class="plc-note">Tersedia · Siap Bangun</span></div>
-                          </div>
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('nagoya', 'B.03')">
-                            <div class="plc-header"><span class="plc-code">B.03</span><span class="plc-lt">63 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">6.0m × 10.5m</span><strong class="plc-price">Rp
-                                650 Juta</strong><span class="plc-note">Tersedia · Siap Bangun</span></div>
-                          </div>
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('nagoya', 'B.04')">
-                            <div class="plc-header"><span class="plc-code">B.04</span><span class="plc-lt">63 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">6.0m × 10.5m</span><strong class="plc-price">Rp
-                                650 Juta</strong><span class="plc-note">Tersedia · Siap Bangun</span></div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="pkg-sp-img-box" onclick="goToPackageSitePlan('gold', this.dataset.cluster)"
-                        id="pkgSpImgBox_gold" data-cluster="nagoya" title="Klik untuk buka peta site plan interaktif">
-                        <div class="pkg-sp-highlight-banner" id="pkgSpBanner_gold">
-                          <span class="pshb-cluster">KLASTER NAGOYA</span>
-                          <span class="pshb-text">Lahan Khusus Paket Gold: <strong>B.02, B.03, B.04 (LT 63
-                              m²)</strong></span>
-                        </div>
-                        <img src="assets/drive/siteplan-nagoya.jpg?v=20261203_whatsapp2" alt="Site Plan Paket Gold"
-                          class="pkg-sp-preview-img" id="pkgSpImg_gold" />
-                        <div class="pkg-sp-overlay">
-                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                              stroke="currentColor" stroke-width="2">
-                              <circle cx="11" cy="11" r="8"></circle>
-                              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg> Buka Master Site Plan Interaktif</span>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2686,89 +2631,10 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                             Osaka</strong></div>
                       </div>
                       <div class="pkg-card-actions-group">
-                        <button type="button" class="btn-pkg-siteplan-toggle"
-                          onclick="togglePackageSiteplanDropdown('ekonomis', event)">
-                          <span class="pst-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                              stroke="currentColor" stroke-width="2">
-                              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-                              <line x1="8" y1="2" x2="8" y2="18"></line>
-                              <line x1="16" y1="6" x2="16" y2="22"></line>
-                            </svg> <span>Site Plan Paket Ekonomis</span></span>
-                          <svg class="pcdb-chevron" id="pcdbChevron_ekonomis" width="14" height="14" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2.5">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                          </svg>
-                        </button>
                         <button type="button" class="btn-primary-forest btn-select-pkg"
                           onclick="selectPackageTier('ekonomis')">
                           <span>Pilih Paket Ekonomis &amp; Kustomisasi</span>
                         </button>
-                      </div>
-                    </div>
-                    <!-- Inline Site Plan Dropdown (Expands on Click) -->
-                    <div class="pkg-siteplan-dropdown" id="pkgDropdown_ekonomis">
-                      <div class="pkg-sp-dropdown-header">
-                        <span class="psdh-eyebrow">SITE PLAN &amp; KAVLING PAKET EKONOMIS</span>
-                        <span class="psdh-hint">Pilih klaster &amp; klik kavling untuk meninjau di Master Site
-                          Plan</span>
-                      </div>
-                      <div class="pkg-sp-cluster-pills">
-                        <button type="button" class="pscp-btn is-active"
-                          onclick="switchPackageDropdownCluster('ekonomis', 'nagoya', 'assets/drive/siteplan-nagoya.jpg?v=20261203_whatsapp2', this, event)">Klaster
-                          Nagoya</button>
-                        <button type="button" class="pscp-btn"
-                          onclick="switchPackageDropdownCluster('ekonomis', 'tokyo', 'assets/drive/siteplan_cluster_1row.webp?v=20261203_clean', this, event)">Klaster
-                          Tokyo</button>
-                        <button type="button" class="pscp-btn"
-                          onclick="switchPackageDropdownCluster('ekonomis', 'osaka', 'assets/drive/siteplan_osaka_clean.webp?v=20261203_clean', this, event)">Klaster
-                          Osaka</button>
-                      </div>
-                      <div class="pkg-sp-lots-wrapper">
-                        <div class="pslw-head">
-                          <span class="pslw-title">PILIHAN KAVLING FLEKSIBEL (OPSI HEMAT):</span>
-                          <span class="pslw-count" id="pkgSpLotCount_ekonomis">Fleksibel LB</span>
-                        </div>
-                        <div class="pkg-sp-lot-chips-grid" id="pkgSpLotList_ekonomis">
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('nagoya', 'B.02')">
-                            <div class="plc-header"><span class="plc-code">B.02 - B.04</span><span class="plc-lt">63
-                                m²</span></div>
-                            <div class="plc-body"><span class="plc-dim">6.0m × 10.5m</span><strong
-                                class="plc-price">Mulai Rp 650 Jt</strong><span class="plc-note">Opsi LB 60 &amp; 75
-                                m²</span></div>
-                          </div>
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('nagoya', 'A.05')">
-                            <div class="plc-header"><span class="plc-code">A.05 - A.06</span><span class="plc-lt">88
-                                m²</span></div>
-                            <div class="plc-body"><span class="plc-dim">6.0m × 14.6m</span><strong
-                                class="plc-price">Mulai Rp 800 Jt</strong><span class="plc-note">Opsi LB 70 &amp; 95
-                                m²</span></div>
-                          </div>
-                          <div class="pkg-lot-chip" onclick="goToSitePlanCluster('nagoya', 'B.05')">
-                            <div class="plc-header"><span class="plc-code">B.05</span><span class="plc-lt">99 m²</span>
-                            </div>
-                            <div class="plc-body"><span class="plc-dim">6.0m × 16.5m</span><strong
-                                class="plc-price">Mulai Rp 925 Jt</strong><span class="plc-note">Opsi LB 80 &amp; 110
-                                m²</span></div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="pkg-sp-img-box is-compact"
-                        onclick="goToPackageSitePlan('ekonomis', this.dataset.cluster)" id="pkgSpImgBox_ekonomis"
-                        data-cluster="nagoya" title="Klik untuk buka peta site plan interaktif">
-                        <div class="pkg-sp-highlight-banner" id="pkgSpBanner_ekonomis">
-                          <span class="pshb-cluster">KLASTER NAGOYA</span>
-                          <span class="pshb-text">Lahan Paket Ekonomis: <strong>Pilihan Fleksibel LB
-                              Hemat</strong></span>
-                        </div>
-                        <img src="assets/drive/siteplan-nagoya.jpg?v=20261203_whatsapp2" alt="Site Plan Paket Ekonomis"
-                          class="pkg-sp-preview-img" id="pkgSpImg_ekonomis" />
-                        <div class="pkg-sp-overlay">
-                          <span class="pso-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                              stroke="currentColor" stroke-width="2">
-                              <circle cx="11" cy="11" r="8"></circle>
-                              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg> Buka Master Site Plan Interaktif</span>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3073,47 +2939,13 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </div>
                 </div>
 
-                <!-- Skema Pembayaran Fleksibel -->
-                <div class="unit-detail-section-card">
-                  <div class="detail-sec-head">
-                    <span class="detail-sec-tag">SKEMA KEPEMILIKAN</span>
-                    <h3 class="detail-sec-title">Pilihan Pembayaran Fleksibel</h3>
-                    <p class="detail-sec-desc">Pilih kemudahan pembayaran yang paling sesuai dengan perencanaan keuangan
-                      keluarga Anda.</p>
-                  </div>
-
-                  <div class="detail-schemes-grid">
-                    <div class="detail-scheme-card">
-                      <span class="ds-badge">Diskon Spesial</span>
-                      <h4 class="ds-title">Cash Keras</h4>
-                      <p class="ds-desc">Potongan harga perdana untuk pelunasan dalam 30 hari kalender.</p>
-                      <strong class="ds-highlight">Harga Net Terbaik</strong>
-                    </div>
-                    <div class="detail-scheme-card">
-                      <span class="ds-badge">Bunga 0%</span>
-                      <h4 class="ds-title">Cash Bertahap</h4>
-                      <p class="ds-desc">Cicilan langsung ke pengembang selama 12 hingga 24 bulan tanpa bunga.</p>
-                      <strong class="ds-highlight">DP Mulai 40%</strong>
-                    </div>
-                    <div class="detail-scheme-card">
-                      <span class="ds-badge">Bank Mitra</span>
-                      <h4 class="ds-title">KPR Express</h4>
-                      <p class="ds-desc">Didukung bank BUMN &amp; swasta ternama dengan proses berkas dibantu penuh.</p>
-                      <strong class="ds-highlight">Tenor Hingga 20 Tahun</strong>
-                    </div>
-                  </div>
-                </div>
-
-
-
                 <!-- 2. Kalkulator Hitung Investasi & Skema Pembayaran -->
                 <div class="unit-detail-section-card unit-detail-calc-wrapper" id="secDetailCalculator">
                   <div class="detail-sec-head">
-                    <span class="detail-sec-tag">SIMULASI INVESTASI</span>
-                    <h3 class="detail-sec-title">Kalkulator Simulasi Pembayaran</h3>
-                    <p class="detail-sec-desc">Hitung estimasi skema tunai, cash bertahap in-house bunga 0%, simulasi
-                      KPR
-                      bank mitra, serta estimasi pajak &amp; biaya legalitas.</p>
+                    <span class="detail-sec-tag">SIMULASI PEMBAYARAN</span>
+                    <h3 class="detail-sec-title">Kalkulator Cash Keras &amp; Pay Later</h3>
+                    <p class="detail-sec-desc">Hitung estimasi pembayaran tunai dan Pay Later in-house bunga 0%.
+                      Pilih opsi KPR Bank untuk membuka simulasi KPR bank mitra.</p>
                   </div>
 
                   <div class="calc">
@@ -3128,49 +2960,21 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                           </label>
                           <label class="calc-scheme-pill">
                             <input type="radio" name="detailCalcScheme" value="cash-12" onchange="recalculateDetailCalc()" />
-                            <span>Cash Bertahap 12 Bln</span>
+                            <span>Pay Later 12 Bln</span>
                           </label>
                           <label class="calc-scheme-pill">
                             <input type="radio" name="detailCalcScheme" value="cash-24" onchange="recalculateDetailCalc()" />
-                            <span>Cash Bertahap 24 Bln</span>
+                            <span>Pay Later 24 Bln</span>
                           </label>
                           <label class="calc-scheme-pill">
                             <input type="radio" name="detailCalcScheme" value="kpr" onchange="recalculateDetailCalc()" />
-                            <span>KPR Bank Mitra</span>
+                            <span>KPR Bank</span>
                           </label>
                         </div>
                       </div>
 
-                      <!-- Conditional Slider for KPR -->
-                      <div class="calc-kpr-sliders-box is-hidden" id="detailCalcKprSliders">
-                        <div class="slider-field">
-                          <div class="slider-header-row">
-                            <span>Tenor KPR</span>
-                            <strong id="detailKprTenorDisplay">15 Tahun (180 Bln)</strong>
-                          </div>
-                          <input type="range" min="5" max="25" step="5" value="15" class="calc-range-slider"
-                            aria-label="Tenor KPR" id="detailKprTenorSlider" oninput="onDetailKprSliderChange()" />
-                          <div class="slider-ticks">
-                            <span>5 Thn</span><span>10 Thn</span><span>15 Thn</span><span>20 Thn</span><span>25
-                              Thn</span>
-                          </div>
-                        </div>
-                        <div class="slider-field">
-                          <div class="slider-header-row">
-                            <span>Indikasi Bunga KPR</span>
-                            <strong id="detailKprRateDisplay">8.25% p.a</strong>
-                          </div>
-                          <input type="range" min="5.0" max="11.0" step="0.25" value="8.25" class="calc-range-slider"
-                            aria-label="Indikasi bunga KPR" id="detailKprRateSlider"
-                            oninput="onDetailKprSliderChange()" />
-                          <div class="slider-ticks">
-                            <span>5.0%</span><span>7.5%</span><span>8.25%</span><span>10.0%</span><span>11.0%</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <p class="calc__hint">Skema in-house tanpa bunga (0% flat). Slider tenor &amp; bunga muncul saat
-                        memilih KPR.</p>
+                      <p class="calc__hint">Skema Pay Later in-house tanpa bunga (0% flat). Pilih opsi KPR Bank untuk
+                        membuka simulasi KPR bank mitra.</p>
                     </div>
 
                     <div class="calc__result">
@@ -3248,49 +3052,182 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <p class="extra__grand">Estimasi total (unit + biaya tambahan): <b id="detailExtraGrandTotal">Rp
                         590.003.354</b></p>
                   </div>
+                </div>
 
-                  <!-- Comparison Section (Modern Responsive Plan Cards) -->
-                  <div class="compare detail-compare-container">
-                    <div class="section-head compare-section-head">
-                      <span class="compare-eyebrow-badge">
-                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor"
-                          stroke-width="2.4">
-                          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                          <line x1="3" y1="9" x2="21" y2="9"></line>
-                          <line x1="9" y1="21" x2="9" y2="9"></line>
-                        </svg>
-                        PERBANDINGAN PEMBAYARAN
-                      </span>
-                      <h2 class="compare-main-title" id="detailCompareHeading">4 Skema Pembayaran — B.02 (Pra-Launch)
-                      </h2>
-                      <p class="compare-lead-caption">Ketuk salah satu skema di bawah untuk memilih opsi pembiayaan.</p>
-                    </div>
-
-                    <div class="detail-compare-card-grid" id="detailCompareTableBody">
-                      <!-- Populated by recalculateDetailCalc() in app.js -->
-                    </div>
-
-                    <!-- Integrated Subtle Disclaimer -->
-                    <div class="detail-compare-disclaimer">
-                      <div class="disclaimer-title-row">
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#b39255" stroke-width="2.2">
-                          <circle cx="12" cy="12" r="10"></circle>
-                          <line x1="12" y1="8" x2="12" y2="12"></line>
-                          <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                        </svg>
-                        <span>Ketentuan &amp; Estimasi Pembiayaan</span>
-                      </div>
-                      <p class="disclaimer-copy">
-                        Simulasi bersifat <b>estimasi</b> dan bukan penawaran resmi bank. Cicilan In-House 12×/24× tanpa
-                        bunga (0% flat, sisa + premium dibagi rata). KPR via bank mitra secara anuitas, tenor s.d 25
-                        tahun. Booking Fee <b>Rp 5.000.000</b> mengurangi DP. Harga <b>belum termasuk BPHTB, notaris
-                          &amp; biaya KPR</b>. Bank mitra: BCA, Mandiri, BRI, BNI, BSI Syariah. <b>Promo
-                          bunga:</b> BNI 5,00% (fix 2th), BCA 5,15% (fix 3th), BRI 5,25% (fix 3th), Mandiri 5,50% (fix
-                        3th). <b>Instant Approval</b> khusus Cluster Nagoya (SHM pecah sempurna). Pembayaran resmi hanya
-                        melalui rekening perusahaan.
-                      </p>
-                    </div>
+                <!-- Simulasi KPR Interaktif (Mengikuti Simulator Halaman Beranda) -->
+                <div class="unit-detail-section-card kpr-sim-section is-hidden" id="secDetailKprSim">
+                  <div class="detail-sec-head">
+                    <span class="detail-sec-tag">SIMULASI KPR</span>
+                    <h3 class="detail-sec-title">Simulasi KPR Bank Mitra</h3>
+                    <p class="detail-sec-desc">Hitung angsuran KPR unit ini, bandingkan bunga tetap dan berjenjang,
+                      lalu lihat rasio cicilan terhadap penghasilan bulanan Anda.</p>
                   </div>
+
+                  <div class="kpr-sim-layout">
+                    <form class="kpr-sim-form" id="detailKprSimForm" onsubmit="handleKprSimSubmit(event, 'detail')">
+                      <div class="kpr-sim-form-head">
+                        <h3>Isi Rencana KPR</h3>
+                        <span class="kpr-sim-form-tag">Bank Mitra</span>
+                      </div>
+
+                      <div class="kpr-sim-field">
+                        <label for="detailKprPriceInput">Harga Properti</label>
+                        <div class="kpr-sim-money">
+                          <span>Rp</span>
+                          <input type="text" id="detailKprPriceInput" inputmode="numeric" autocomplete="off"
+                            value="650.000.000" oninput="onKprPriceInput('detail')"
+                            onblur="onKprPriceBlur('detail')" />
+                        </div>
+                        <p class="kpr-sim-help">Harga cash unit terisi otomatis sesuai kavling yang dibuka.</p>
+                      </div>
+
+                      <div class="kpr-sim-field">
+                        <div class="kpr-sim-label-row">
+                          <label for="detailKprDpInput">Uang Muka (DP)</label>
+                          <span class="kpr-sim-live" id="detailKprDisplayDp">30% · Rp 209.400.000</span>
+                        </div>
+                        <div class="kpr-sim-dp-row">
+                          <div class="kpr-sim-percent">
+                            <input type="number" id="detailKprDpInput" min="0" max="90" step="1" value="30"
+                              inputmode="numeric" oninput="onKprDpInput('detail')" />
+                            <span>%</span>
+                          </div>
+                          <input type="range" id="detailKprDpSlider" class="kpr-sim-range" min="0" max="90" step="5"
+                            value="30" oninput="onKprDpSlider('detail')" aria-label="Persentase uang muka" />
+                        </div>
+                        <div class="kpr-sim-range-scale"><span>0%</span><span>90%</span></div>
+                      </div>
+
+                      <div class="kpr-sim-field">
+                        <span class="kpr-sim-label">Pilihan Suku Bunga</span>
+                        <div class="kpr-sim-segmented" role="group" aria-label="Pilihan suku bunga">
+                          <button type="button" id="detailKprModeFix" class="is-active" aria-pressed="true"
+                            onclick="setKprRateMode('fix', 'detail')">Fix</button>
+                          <button type="button" id="detailKprModeTiered" aria-pressed="false"
+                            onclick="setKprRateMode('tiered', 'detail')">Berjenjang</button>
+                        </div>
+                        <div class="kpr-sim-rate-grid" id="detailKprRateGrid">
+                          <label class="kpr-sim-rate-field" for="detailKprFixedRateInput">
+                            <span>Bunga Fix</span>
+                            <span class="kpr-sim-suffix">
+                              <input type="number" id="detailKprFixedRateInput" min="1" max="20" step="0.05"
+                                value="7.5" inputmode="decimal" oninput="updateKprFromSlider('detail')" />
+                              <span>%</span>
+                            </span>
+                          </label>
+                          <label class="kpr-sim-rate-field is-hidden" id="detailKprFixedYearsField"
+                            for="detailKprFixedYearsInput">
+                            <span>Masa Bunga Fix</span>
+                            <span class="kpr-sim-suffix">
+                              <input type="number" id="detailKprFixedYearsInput" min="1" max="25" step="1" value="5"
+                                inputmode="numeric" oninput="updateKprFromSlider('detail')" />
+                              <span>Tahun</span>
+                            </span>
+                          </label>
+                          <label class="kpr-sim-rate-field is-hidden" id="detailKprFloatingRateField"
+                            for="detailKprFloatingRateInput">
+                            <span>Bunga Floating</span>
+                            <span class="kpr-sim-suffix">
+                              <input type="number" id="detailKprFloatingRateInput" min="1" max="20" step="0.05"
+                                value="10.5" inputmode="decimal" oninput="updateKprFromSlider('detail')" />
+                              <span>%</span>
+                            </span>
+                          </label>
+                        </div>
+                        <p class="kpr-sim-help" id="detailKprRateHint">Bunga fix diterapkan sampai tenor berakhir.</p>
+                      </div>
+
+                      <div class="kpr-sim-field">
+                        <div class="kpr-sim-label-row">
+                          <label for="detailKprTenorSlider">Jangka Waktu KPR (Tenor)</label>
+                          <span class="kpr-sim-live" id="detailKprTenorDisplay">15 Tahun</span>
+                        </div>
+                        <input type="range" id="detailKprTenorSlider" class="kpr-sim-range" min="10" max="25" step="5"
+                          value="15" oninput="onKprTenorInput('detail')" />
+                        <div class="kpr-sim-range-scale"><span>10 Tahun</span><span>15</span><span>20</span><span>25
+                            Tahun</span></div>
+                      </div>
+
+                      <button type="submit" class="kpr-sim-submit">Simulasikan</button>
+                    </form>
+
+                    <aside class="kpr-sim-result" id="detailKprSimResult" aria-live="polite">
+                      <div class="kpr-sim-result-head">
+                        <span class="kpr-sim-result-eyebrow">ESTIMASI KPR</span>
+                        <span class="kpr-sim-result-bank">Bank Mitra Rekanan</span>
+                      </div>
+
+                      <div class="kpr-sim-installment">
+                        <span id="detailKprInstallmentLabel">Angsuran per Bulan (Fix)</span>
+                        <strong id="detailKprMonthlyInstallment">Rp 0</strong>
+                        <small id="detailKprInstallmentMeta">Tahun 1 s.d tahun ke-15 · Bunga 7,50%</small>
+                        <div class="kpr-sim-afterfix is-hidden" id="detailKprAfterFixWrap">
+                          <span>Setelah bunga fix</span>
+                          <strong id="detailKprAfterFix">Rp 0 / bln</strong>
+                        </div>
+                      </div>
+
+                      <div class="kpr-sim-first">
+                        <div class="kpr-sim-first-head">
+                          <h4>Estimasi Pembayaran Pertama</h4>
+                          <strong id="detailKprFirstPayment">Rp 0</strong>
+                        </div>
+                        <div class="kpr-sim-row"><span>Uang muka (DP)</span><strong id="detailKprFirstDp">Rp 0</strong>
+                        </div>
+                        <div class="kpr-sim-row"><span>Angsuran pertama</span><strong
+                            id="detailKprFirstInstallment">Rp 0</strong></div>
+                        <div class="kpr-sim-row"><span>Biaya lainnya (BPHTB + notaris)</span><strong
+                            id="detailKprFirstFees">Rp 0</strong></div>
+                      </div>
+
+                      <div class="kpr-sim-plan">
+                        <h4>Plan Untuk Kamu</h4>
+                        <div class="kpr-sim-row"><span>Jumlah pinjaman</span><strong
+                            id="detailKprLoanPrincipal">Rp 0</strong></div>
+                        <div class="kpr-sim-row"><span>Periode angsuran</span><strong
+                            id="detailKprTenorMonths">0 Bulan</strong></div>
+                        <div class="kpr-sim-row"><span>Skema bunga</span><strong id="detailKprRateScheme">-</strong>
+                        </div>
+                        <div class="kpr-sim-row"><span>Total bunga KPR</span><strong
+                            id="detailKprTotalInterest">Rp 0</strong></div>
+                        <div class="kpr-sim-row"><span>Sisa pinjaman setelah periode fix</span><strong
+                            id="detailKprRemainingAfterFix">Rp 0</strong></div>
+                      </div>
+
+                      <p class="kpr-sim-disclaimer">Hasil di atas adalah angka estimasi. Perhitungan bank dapat berbeda
+                        karena biaya provisi, asuransi, dan kebijakan bunga yang berlaku.</p>
+                    </aside>
+                  </div>
+
+                  <section class="kpr-sim-income" id="detailKprIncomePanel" aria-labelledby="detailKprIncomeTitle">
+                    <div class="kpr-sim-income-head">
+                      <h4 id="detailKprIncomeTitle">Penghasilan Bulanan</h4>
+                      <p>Masukkan penghasilan bulanan untuk melihat apakah cicilan ini masih sehat untuk kondisi
+                        keuangan Anda.</p>
+                    </div>
+                    <form class="kpr-sim-income-form" id="detailKprIncomeForm"
+                      onsubmit="analyzeKprIncome(event, 'detail')">
+                      <label class="kpr-sim-income-label" for="detailKprIncomeInput">Penghasilan Bulanan</label>
+                      <div class="kpr-sim-money">
+                        <span>Rp</span>
+                        <input type="text" id="detailKprIncomeInput" inputmode="numeric" autocomplete="off"
+                          placeholder="8.000.000" oninput="onKprIncomeInput('detail')"
+                          onblur="onKprIncomeBlur('detail')" />
+                      </div>
+                      <button type="submit" class="kpr-sim-income-btn">Analisa</button>
+                    </form>
+                    <div class="kpr-sim-income-result is-hidden" id="detailKprIncomeResult">
+                      <div class="kpr-sim-income-status">
+                        <span>Rasio angsuran</span>
+                        <strong class="kpr-sim-income-badge" id="detailKprIncomeBadge">-</strong>
+                      </div>
+                      <p class="kpr-sim-income-note" id="detailKprIncomeNote"></p>
+                      <div class="kpr-sim-income-metrics">
+                        <div><span>Rasio cicilan</span><strong id="detailKprIncomeRatio">-</strong></div>
+                        <div><span>Total bunga</span><strong id="detailKprIncomeInterest">-</strong></div>
+                      </div>
+                    </div>
+                  </section>
                 </div>
 
                 <!-- Sticky Floating Action Bar for Unit Detail (Matching Reference Image) -->
@@ -3405,9 +3342,25 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
           <!-- TAB 3: SITE PLAN -->
           <section class="landing-tab-panel" id="panelSitePlan" style="display: none;">
+            <button type="button" class="siteplan-embedded-close" id="siteplanEmbeddedClose"
+              onclick="closeEmbeddedSiteplan()" aria-label="Tutup Site Plan" title="Tutup Site Plan">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round">
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+              </svg>
+            </button>
             <!-- Site Plan Navbar Header (Frameless Centered Title + Segmented Pills) -->
             <!-- Site Plan Navbar Header (Pure Navbar, No Slidebar Inside) -->
             <div class="siteplan-navbar-header">
+              <button type="button" class="siteplan-back-btn" onclick="switchLandingTab('Beranda')"
+                aria-label="Kembali ke Beranda" title="Kembali ke Beranda">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12" />
+                  <polyline points="12 19 5 12 12 5" />
+                </svg>
+              </button>
               <h2 class="siteplan-nav-title">Site Plan</h2>
             </div>
 
@@ -3421,6 +3374,13 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     onclick="switchLandingSiteplan('osaka', this)">Osaka</button>
                   <button type="button" class="f-sub-pill" id="btnPageClusterTokyo"
                     onclick="switchLandingSiteplan('tokyo', this)">Tokyo</button>
+                </div>
+                <div class="siteplan-flow-steps" aria-hidden="true">
+                  <span class="sfs-item is-active">1 Klaster</span>
+                  <span class="sfs-line"></span>
+                  <span class="sfs-item">2 Paket</span>
+                  <span class="sfs-line"></span>
+                  <span class="sfs-item">3 Kavling</span>
                 </div>
               </div>
 
@@ -3438,31 +3398,47 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <strong class="sapb-title" id="sapbTitle">Paket Gold (LB 75 m² · Rp 650 Juta)</strong>
                   </div>
                   <div class="sapb-actions">
-                    <button type="button" class="sapb-change-btn" onclick="returnToPackageSelection()"
-                      title="Ganti pilihan paket hunian">
-                      <span>Ganti Paket</span>
+                    <button type="button" class="sapb-change-btn" onclick="focusSiteplanPackageChooser()"
+                      title="Pilih paket lain tanpa meninggalkan halaman site plan">
+                      <span>Pilih Paket Lain</span>
                     </button>
                   </div>
                 </div>
 
-                <!-- Siteplan Package Filter Bar (Filter Lahan Sesuai Paket) -->
-                <div class="siteplan-pkg-filter-bar" id="siteplanPkgFilterBar" style="display: none;">
-                  <div class="sp-filter-label-group">
-                    <span class="sp-fl-eyebrow">FILTER LAHAN:</span>
-                    <strong class="sp-fl-title" id="txtSiteplanPkgFilterTitle">Lahan Sesuai Paket Gold</strong>
+                <!-- Package Filter: linear filter for the active cluster -->
+                <div class="siteplan-package-chooser" id="siteplanPackageChooser"
+                  aria-label="Filter paket hunian pada site plan">
+                  <div class="spc-head">
+                    <div class="spc-head-copy">
+                      <span class="spc-eyebrow">FILTER PAKET</span>
+                      <strong class="spc-active-label" id="spcActiveLabel">Semua paket</strong>
+                    </div>
+                    <span class="spc-cluster-count" id="spcClusterCount">15 kavling</span>
                   </div>
-                  <div class="sp-filter-btn-group">
-                    <button type="button" class="sp-pkg-filter-btn is-active" id="btnFilterPkgOnly"
-                      onclick="toggleSiteplanPkgFilter(true)">
-                      <span class="spfb-dot"></span>
-                      <span id="txtFilterPkgOnly">Hanya Lahan Paket</span>
-                      <span class="spfb-count-badge" id="badgeFilterPkgCount">3</span>
+                  <div class="spc-options" id="spcOptions" role="group" aria-label="Pilih paket hunian">
+                    <button type="button" class="spc-chip is-active" data-tier="" aria-pressed="true"
+                      onclick="selectSiteplanPackageFilter(null, this)">
+                      <span>Semua</span>
+                      <span class="spc-chip-count" data-count-for="">15</span>
                     </button>
-                    <button type="button" class="sp-pkg-filter-btn" id="btnFilterPkgAll"
-                      onclick="toggleSiteplanPkgFilter(false)">
-                      <span>Semua Lahan (30)</span>
+                    <button type="button" class="spc-chip" data-tier="platinum" aria-pressed="false"
+                      onclick="selectSiteplanPackageFilter('platinum', this)">
+                      <span>Platinum</span>
+                      <span class="spc-chip-count" data-count-for="platinum">0</span>
+                    </button>
+                    <button type="button" class="spc-chip" data-tier="diamond" aria-pressed="false"
+                      onclick="selectSiteplanPackageFilter('diamond', this)">
+                      <span>Diamond</span>
+                      <span class="spc-chip-count" data-count-for="diamond">0</span>
+                    </button>
+                    <button type="button" class="spc-chip" data-tier="gold" aria-pressed="false"
+                      onclick="selectSiteplanPackageFilter('gold', this)">
+                      <span>Gold</span>
+                      <span class="spc-chip-count" data-count-for="gold">0</span>
                     </button>
                   </div>
+                  <p class="spc-note" id="spcNote">Pilih paket untuk menyaring kavling di klaster ini.</p>
+                  <p class="spc-empty" id="spcEmpty" role="alert" hidden></p>
                 </div>
 
                 <!-- Cluster Summary Header & Top Specs -->
@@ -3487,12 +3463,11 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
                 <!-- Visual Site Plan Map with Clickable Lots & Compass Badge -->
                 <div class="siteplan-map-container" id="pageSiteplanMapContainer" style="margin-top: 10px;">
-                  <div class="siteplan-compass-badge">
+                  <div class="siteplan-compass-badge" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
                       <path d="M12 2L16 11H8L12 2Z" fill="#b39255" />
                       <path d="M12 22L8 13H16L12 22Z" fill="#718277" />
                     </svg>
-                    <span>UTARA</span>
                   </div>
                   <img src="assets/drive/siteplan-nagoya.jpg?v=20261203_whatsapp2" alt="Site Plan Kawasan"
                     class="siteplan-img" id="pageSpImg" />
@@ -3502,8 +3477,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
                   <!-- Quick Unit Preview Floating Card over Map (Gambaran Unit Saat Kavling Diklik) -->
                   <div class="siteplan-unit-preview-card" id="siteplanUnitPreviewCard" style="display: none;"
-                    onclick="openPreviewedUnitDetail()" role="button" tabindex="0"
-                    title="Klik untuk membuka Halaman Unit Lengkap">
+                    aria-label="Ringkasan kavling terpilih">
                     <div class="supc-inner">
 
                       <div class="supc-info">
@@ -3519,7 +3493,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                             <span class="supc-price-lbl">Harga Cash Keras:</span>
                             <strong class="supc-price-val" id="supcPrice">Rp 650 Juta</strong>
                           </div>
-                          <span class="supc-cta-pill">Lihat Halaman Unit</span>
                         </div>
                       </div>
                     </div>
@@ -3533,6 +3506,15 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 <div class="kavling-quick-selector" style="margin-top: 14px;">
                   <div class="kavling-pills-scroll" id="pageKavlingPillsRow">
                     <!-- Dynamically rendered pills (A.01 · 84 m², etc.) -->
+                  </div>
+                </div>
+
+                <div class="cluster-photo-card">
+                  <img src="assets/drive/cluster-nagoya.jpg?v=20261209_cluster" alt="Gambaran Klaster Nagoya"
+                    id="pageClusterPhotoImg" width="1200" height="693" loading="lazy" />
+                  <div class="cluster-photo-caption">
+                    <span class="cluster-photo-eyebrow">GAMBARAN KLASTER</span>
+                    <strong class="cluster-photo-title" id="pageClusterPhotoTitle">Cluster Nagoya</strong>
                   </div>
                 </div>
 
@@ -3591,11 +3573,11 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                         <strong class="pbc-val" id="pagePlCashKeras">Rp 650 Juta</strong>
                       </div>
                       <div class="pbc-item">
-                        <span class="pbc-lbl">Cash Tempo 12 Bln</span>
+                        <span class="pbc-lbl">Pay Later 12 Bln</span>
                         <strong class="pbc-val" id="pagePlCt12">Rp 715 Juta</strong>
                       </div>
                       <div class="pbc-item">
-                        <span class="pbc-lbl">Cash Tempo 24 Bln</span>
+                        <span class="pbc-lbl">Pay Later 24 Bln</span>
                         <strong class="pbc-val" id="pagePlCt24">Rp 780 Juta</strong>
                       </div>
                       <div class="pbc-item">
@@ -4784,26 +4766,17 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               </span>
               <span class="b-text">Beranda</span>
             </button>
-            <button class="bottom-nav-tab" id="tabBtnSuratCinta" onclick="switchLandingTab('SuratCinta', this)"
-              type="button" aria-label="Surat Cinta">
+            <button class="bottom-nav-tab" id="tabBtnUnit" onclick="switchLandingTab('Unit', this)"
+              type="button" aria-label="Katalog Unit">
               <span class="b-icon">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
                 </svg>
               </span>
-              <span class="b-text">Surat Cinta</span>
-            </button>
-            <button class="bottom-nav-tab" id="tabBtnSitePlan" onclick="switchLandingTab('SitePlan', this)"
-              type="button" aria-label="Site Plan">
-              <span class="b-icon">
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
-                  <line x1="8" y1="2" x2="8" y2="18" />
-                  <line x1="16" y1="6" x2="16" y2="22" />
-                </svg>
-              </span>
-              <span class="b-text">Site Plan</span>
+              <span class="b-text">Katalog Unit</span>
             </button>
             <button class="bottom-nav-tab" id="tabBtnFasilitas" onclick="switchLandingTab('Fasilitas', this)"
               type="button" aria-label="Fasilitas">
@@ -4814,6 +4787,22 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 </svg>
               </span>
               <span class="b-text">Fasilitas</span>
+            </button>
+            <button class="bottom-nav-tab" id="tabBtnSuratCinta" onclick="switchLandingTab('SuratCinta', this)"
+              type="button" aria-label="Surat Cinta">
+              <span class="b-icon">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </span>
+              <span class="b-text">Surat Cinta</span>
+            </button>
+          </div>
+          <div class="bottom-bar-siteplan-action" id="bottomBarSiteplanAction">
+            <button type="button" class="btn-primary-forest siteplan-bottom-cta" id="btnSiteplanBottomDetail"
+              onclick="openSiteplanSelectedUnitDetail()">
+              <span id="btnSiteplanBottomDetailText">Lihat Detail Unit</span>
             </button>
           </div>
         </nav>
@@ -5174,135 +5163,143 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
       <!-- ================================================================
            BUYER AUTH PAGE (Login, Daftar, Akun) - Full Page, Not A Popup
            ================================================================ -->
-      <div class="auth-page-view auth-login-view" id="authView" style="display: none;" aria-hidden="true">
-        <div class="auth-login-shell">
-          <button type="button" class="auth-login-back" onclick="closeAuthPage()" title="Kembali" aria-label="Kembali">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-              <path d="M14 6L8 12L14 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </button>
-
-          <section class="auth-login-panel" aria-label="Form akun pembeli">
-            <div class="auth-login-body">
-              <div class="auth-login-inner">
-                <header class="auth-login-head">
-                  <h3 class="auth-heading auth-login-title" id="authHeading">Selamat Datang Kembali</h3>
-                  <p class="auth-sub auth-login-sub" id="authSubheading">Masuk untuk melanjutkan booking unit dan
-                    memantau status pembayaran.</p>
-                </header>
-
-                <div class="auth-pending" id="authPendingChip" style="display: none;">
-                  <span class="auth-pending-label">Booking menunggu</span>
-                  <strong id="authPendingText"></strong>
-                </div>
-
-                <form class="auth-form" id="authLoginForm" onsubmit="submitLogin(event)" novalidate>
-                  <div class="auth-saved-accounts" id="authSavedAccountsRow" hidden>
-                    <label class="auth-label" for="authSavedAccounts">Akun tersimpan</label>
-                    <div class="auth-saved-control">
-                      <select class="auth-input auth-saved-select" id="authSavedAccounts"
-                        onchange="applySavedAccount(this.value)">
-                        <option value="">Pilih akun tersimpan</option>
-                      </select>
-                    </div>
-                    <div class="auth-saved-foot">
-                      <p class="auth-saved-hint">Kredensial terenkripsi di perangkat ini.</p>
-                      <button type="button" class="auth-saved-forget" onclick="forgetSavedAccount()">Lupakan akun</button>
-                    </div>
-                  </div>
-
-                  <label class="auth-label" for="authLoginEmail">Email</label>
-                  <input class="auth-input" type="email" id="authLoginEmail" autocomplete="email" inputmode="email"
-                    placeholder="nama@email.com" required />
-
-                  <div class="auth-label-row">
-                    <label class="auth-label" for="authLoginPassword">Kata Sandi</label>
-                    <button type="button" class="auth-forgot-btn" onclick="handleForgotPassword()">Lupa kata
-                      sandi?</button>
-                  </div>
-                  <input class="auth-input" type="password" id="authLoginPassword" autocomplete="current-password"
-                    placeholder="Minimal 6 karakter" required />
-
-                  <p class="auth-error" id="authLoginError" role="alert" style="display: none;"></p>
-                  <button type="submit" class="auth-submit">Masuk</button>
-
-                  <p class="auth-switch">Belum punya akun?
-                    <button type="button" class="auth-switch-btn" onclick="setAuthMode('register')">Daftar
-                      sekarang</button>
-                  </p>
-                </form>
-
-                <form class="auth-form" id="authResetForm" onsubmit="submitPasswordReset(event)" novalidate
-                  style="display: none;">
-                  <p class="auth-reset-copy">Reset hanya berlaku untuk akun demo yang tersimpan di perangkat ini.</p>
-                  <label class="auth-label" for="authResetEmail">Email</label>
-                  <input class="auth-input" type="email" id="authResetEmail" autocomplete="username" inputmode="email"
-                    placeholder="nama@email.com" required />
-                  <label class="auth-label" for="authResetPassword">Kata Sandi Baru</label>
-                  <input class="auth-input" type="password" id="authResetPassword" autocomplete="new-password"
-                    placeholder="Minimal 6 karakter" required />
-                  <label class="auth-label" for="authResetConfirm">Ulangi Kata Sandi Baru</label>
-                  <input class="auth-input" type="password" id="authResetConfirm" autocomplete="new-password"
-                    placeholder="Ulangi kata sandi baru" required />
-                  <p class="auth-error" id="authResetError" role="alert" style="display: none;"></p>
-                  <button type="submit" class="auth-submit">Simpan Kata Sandi Baru</button>
-                  <button type="button" class="auth-forgot-btn auth-back-login" onclick="setAuthMode('login')">Kembali ke
-                    halaman masuk</button>
-                </form>
-
-                <form class="auth-form" id="authRegisterForm" onsubmit="submitRegister(event)" novalidate
-                  style="display: none;">
-                  <label class="auth-label" for="authRegName">Nama Lengkap</label>
-                  <input class="auth-input" type="text" id="authRegName" autocomplete="name"
-                    placeholder="Nama sesuai KTP" required />
-                  <label class="auth-label" for="authRegEmail">Email</label>
-                  <input class="auth-input" type="email" id="authRegEmail" autocomplete="email" inputmode="email"
-                    placeholder="nama@email.com" required />
-                  <label class="auth-label" for="authRegPhone">Nomor WhatsApp</label>
-                  <input class="auth-input" type="tel" id="authRegPhone" autocomplete="tel" inputmode="tel"
-                    placeholder="08xxxxxxxxxx" required />
-                  <label class="auth-label" for="authRegPassword">Kata Sandi</label>
-                  <input class="auth-input" type="password" id="authRegPassword" autocomplete="new-password"
-                    placeholder="Minimal 6 karakter" required />
-                  <label class="auth-label" for="authRegConfirm">Ulangi Kata Sandi</label>
-                  <input class="auth-input" type="password" id="authRegConfirm" autocomplete="new-password"
-                    placeholder="Ulangi kata sandi" required />
-                  <p class="auth-error" id="authRegisterError" role="alert" style="display: none;"></p>
-                  <button type="submit" class="auth-submit">Buat Akun</button>
-                  <p class="auth-switch">Sudah punya akun?
-                    <button type="button" class="auth-switch-btn" onclick="setAuthMode('login')">Masuk di sini</button>
-                  </p>
-                </form>
-
-                <div class="auth-account" id="authAccountPanel" style="display: none;">
-                  <div class="auth-account-card">
-                    <span class="auth-account-label">Nama</span>
-                    <strong id="authAccountName">-</strong>
-                    <span class="auth-account-label">Email</span>
-                    <strong id="authAccountEmail">-</strong>
-                    <span class="auth-account-label">Nomor WhatsApp</span>
-                    <strong id="authAccountPhone">-</strong>
-                  </div>
-                  <button type="button" class="auth-submit" id="authContinuePendingBtn" onclick="continuePendingOrder()"
-                    style="display: none;">Lanjutkan ke Pembayaran</button>
-                  <button type="button" class="auth-secondary-btn" onclick="startNewBookingFromAccount()">Lihat
-                    Katalog Unit</button>
-                  <button type="button" class="auth-logout-btn" onclick="logoutUser()">Keluar Akun</button>
-                </div>
-
-                <p class="auth-note" id="authNote">Akun ini disimpan di perangkat Anda untuk keperluan demo. Kata sandi
-                  akun disimpan terenkripsi di perangkat ini agar dapat diisikan otomatis. Jangan gunakan kata sandi
-                  akun penting Anda.</p>
-              </div>
+      <div class="auth-page-view" id="authView" style="display: none;" aria-hidden="true">
+        <div class="auth-shell">
+          <div class="auth-panel">
+            <div class="auth-panel-top">
+              <button type="button" class="auth-back-btn" onclick="closeAuthPage()" title="Kembali"
+                aria-label="Kembali ke halaman sebelumnya">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                  <path d="M14 6L8 12L14 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </button>
+              <span class="auth-brand">THE PARK TOWNHOUSE</span>
             </div>
-            <p class="auth-login-legal">&copy; 2026 The Park Townhouse</p>
-          </section>
 
-          <aside class="auth-login-art" aria-hidden="true">
-            <img class="auth-art-img" src="assets/drive/kawasan-boulevard.jpg" alt="" />
-            <img class="auth-art-img" src="assets/drive/gate-senja.jpg" alt="" />
-            <img class="auth-art-img" src="assets/drive/view-gold.jpg" alt="" />
+            <div class="auth-scroll">
+              <div class="auth-hero">
+                <span class="auth-eyebrow" id="authEyebrow">AKUN PEMBELI</span>
+                <h3 class="auth-heading" id="authHeading">Masuk ke Akun Anda</h3>
+                <p class="auth-sub" id="authSubheading">Lanjutkan booking unit dan pantau proses pembayaran.</p>
+              </div>
+
+              <div class="auth-pending" id="authPendingChip" style="display: none;">
+                <span class="auth-pending-label">Booking menunggu</span>
+                <strong id="authPendingText"></strong>
+              </div>
+
+              <form class="auth-form" id="authLoginForm" onsubmit="submitLogin(event)" novalidate>
+                <label class="auth-label" for="authLoginEmail">Email</label>
+                <input class="auth-input" type="email" id="authLoginEmail" autocomplete="email" inputmode="email"
+                  placeholder="nama@email.com" required />
+                <label class="auth-label" for="authLoginPassword">Kata Sandi</label>
+                <input class="auth-input" type="password" id="authLoginPassword" autocomplete="current-password"
+                  placeholder="Minimal 6 karakter" required />
+                <div class="auth-inline-row">
+                  <button type="button" class="auth-forgot-btn" onclick="handleForgotPassword()">Lupa kata
+                    sandi?</button>
+                </div>
+                <p class="auth-error" id="authLoginError" role="alert" style="display: none;"></p>
+                <button type="submit" class="auth-submit">Masuk</button>
+                <div class="auth-divider" role="separator" aria-label="atau"><span>atau</span></div>
+                <div class="auth-social-row">
+                  <button type="button" class="auth-social-btn" disabled aria-disabled="true" title="Segera hadir">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.09 3.57-5.17 3.57-8.82z" />
+                      <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.87-3.01c-1.08.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.29v3.11A12 12 0 0 0 12 24z" />
+                      <path fill="#FBBC05" d="M5.27 14.27a7.2 7.2 0 0 1 0-4.54V6.62H1.29a12 12 0 0 0 0 10.76l3.98-3.11z" />
+                      <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44A11.95 11.95 0 0 0 12 0 12 12 0 0 0 1.29 6.62l3.98 3.11C6.22 6.88 8.87 4.77 12 4.77z" />
+                    </svg>
+                    <span>Google</span>
+                    <small>Segera</small>
+                  </button>
+                  <button type="button" class="auth-social-btn" disabled aria-disabled="true" title="Segera hadir">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="#1877F2" aria-hidden="true">
+                      <path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.49h-2.79V24C19.61 23.09 24 18.1 24 12.07z" />
+                    </svg>
+                    <span>Facebook</span>
+                    <small>Segera</small>
+                  </button>
+                </div>
+                <p class="auth-switch">Belum punya akun?
+                  <button type="button" class="auth-switch-btn" onclick="setAuthMode('register')">Daftar
+                    sekarang</button>
+                </p>
+              </form>
+
+              <form class="auth-form" id="authRegisterForm" onsubmit="submitRegister(event)" novalidate
+                style="display: none;">
+                <label class="auth-label" for="authRegName">Nama Lengkap</label>
+                <input class="auth-input" type="text" id="authRegName" autocomplete="name"
+                  placeholder="Nama sesuai KTP" required />
+                <label class="auth-label" for="authRegEmail">Email</label>
+                <input class="auth-input" type="email" id="authRegEmail" autocomplete="email" inputmode="email"
+                  placeholder="nama@email.com" required />
+                <label class="auth-label" for="authRegPhone">Nomor WhatsApp</label>
+                <input class="auth-input" type="tel" id="authRegPhone" autocomplete="tel" inputmode="tel"
+                  placeholder="08xxxxxxxxxx" required />
+                <label class="auth-label" for="authRegPassword">Kata Sandi</label>
+                <input class="auth-input" type="password" id="authRegPassword" autocomplete="new-password"
+                  placeholder="Minimal 6 karakter" required />
+                <label class="auth-label" for="authRegConfirm">Ulangi Kata Sandi</label>
+                <input class="auth-input" type="password" id="authRegConfirm" autocomplete="new-password"
+                  placeholder="Ulangi kata sandi" required />
+                <p class="auth-error" id="authRegisterError" role="alert" style="display: none;"></p>
+                <button type="submit" class="auth-submit">Buat Akun</button>
+                <p class="auth-switch">Sudah punya akun?
+                  <button type="button" class="auth-switch-btn" onclick="setAuthMode('login')">Masuk di sini</button>
+                </p>
+              </form>
+
+              <form class="auth-form" id="authResetForm" onsubmit="submitPasswordReset(event)" novalidate
+                style="display: none;">
+                <label class="auth-label" for="authResetEmail">Email</label>
+                <input class="auth-input" type="email" id="authResetEmail" autocomplete="email" inputmode="email"
+                  placeholder="nama@email.com" required />
+                <label class="auth-label" for="authResetPassword">Kata Sandi Baru</label>
+                <input class="auth-input" type="password" id="authResetPassword" autocomplete="new-password"
+                  placeholder="Minimal 6 karakter" required />
+                <label class="auth-label" for="authResetConfirm">Ulangi Kata Sandi Baru</label>
+                <input class="auth-input" type="password" id="authResetConfirm" autocomplete="new-password"
+                  placeholder="Ulangi kata sandi baru" required />
+                <p class="auth-error" id="authResetError" role="alert" style="display: none;"></p>
+                <button type="submit" class="auth-submit">Simpan Kata Sandi</button>
+                <p class="auth-switch">Sudah ingat kata sandi?
+                  <button type="button" class="auth-switch-btn" onclick="setAuthMode('login')">Kembali masuk</button>
+                </p>
+              </form>
+
+              <div class="auth-account" id="authAccountPanel" style="display: none;">
+                <div class="auth-account-card">
+                  <span class="auth-account-label">Nama</span>
+                  <strong id="authAccountName">-</strong>
+                  <span class="auth-account-label">Email</span>
+                  <strong id="authAccountEmail">-</strong>
+                  <span class="auth-account-label">Nomor WhatsApp</span>
+                  <strong id="authAccountPhone">-</strong>
+                </div>
+                <button type="button" class="auth-submit" id="authContinuePendingBtn" onclick="continuePendingOrder()"
+                  style="display: none;">Lanjutkan ke Pembayaran</button>
+                <button type="button" class="auth-secondary-btn" onclick="startNewBookingFromAccount()">Lihat Katalog
+                  Unit</button>
+                <button type="button" class="auth-logout-btn" onclick="logoutUser()">Keluar Akun</button>
+              </div>
+
+              <p class="auth-note" id="authNote">Akun ini disimpan di perangkat Anda untuk keperluan demo. Kata sandi
+                disimpan sebagai hash, bukan teks asli. Jangan gunakan kata sandi akun penting Anda.</p>
+            </div>
+
+            <p class="auth-copyright">&copy; 2026 The Park Townhouse · PT Andara Rejo Makmur</p>
+          </div>
+
+          <aside class="auth-visual">
+            <img src="assets/drive/gate-senja.jpg" width="1651" height="953" fetchpriority="high"
+              alt="Gerbang utama The Park Townhouse saat senja" />
+            <div class="auth-visual-overlay">
+              <p class="auth-visual-eyebrow">SUKOHARJO · JAWA TENGAH</p>
+              <p class="auth-visual-quote">Hunian Japandi dengan one-gate RFID dan clubhouse pribadi.</p>
+            </div>
           </aside>
         </div>
       </div>
@@ -5390,13 +5387,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
             <p class="pay-status-line" id="payStatusLine" role="status" aria-live="polite"></p>
           </section>
 
-          <section class="pay-card" aria-label="Akun pembeli">
-            <span class="pay-card-eyebrow">AKUN</span>
-            <div class="saved-item-row"><span>Nama</span><strong id="payAccountName">-</strong></div>
-            <div class="saved-item-row"><span>Email</span><strong id="payAccountEmail">-</strong></div>
-            <div class="saved-item-row"><span>WhatsApp</span><strong id="payAccountPhone">-</strong></div>
-            <button type="button" class="auth-logout-btn" onclick="logoutUser()">Keluar Akun</button>
-          </section>
+          
 
           <p class="auth-note">Booking fee dikonfirmasi oleh tim marketing PT Andara Rejo Makmur. Halaman ini tidak
             memproses pembayaran tanpa kredensial Midtrans yang valid.</p>
@@ -5420,7 +5411,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261203_supc_below2"></script>
+  <script src="app.js?v=20261209_rooms_fix2"></script>
 </body>
 
 </html>
