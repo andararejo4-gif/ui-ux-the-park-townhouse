@@ -1429,12 +1429,12 @@ const PERSONA_HOOKS_CONFIG = {
    CERMIN PERSONA DATA & ADAPTIVE HOOK SYSTEM (RUANG CERMIN)
    ========================================================================== */
 const PERSONA_TYPOGRAPHY = {
-  p1: { scale: 1.00, lineHeight: 1.55 },
-  p2: { scale: 1.06, lineHeight: 1.60 },
-  p3: { scale: 1.03, lineHeight: 1.60 },
-  p4: { scale: 1.00, lineHeight: 1.55 },
-  p5: { scale: 1.12, lineHeight: 1.65 },
-  p6: { scale: 1.18, lineHeight: 1.70, minBase: 9.5 }
+  p1: { scale: 1.04, lineHeight: 1.58, minBase: 10.5 },
+  p2: { scale: 1.10, lineHeight: 1.64, minBase: 11.5 },
+  p3: { scale: 1.08, lineHeight: 1.62, minBase: 11.0 },
+  p4: { scale: 1.06, lineHeight: 1.60, minBase: 10.5 },
+  p5: { scale: 1.18, lineHeight: 1.68, minBase: 12.0 },
+  p6: { scale: 1.24, lineHeight: 1.72, minBase: 12.5 }
 };
 const PERSONA_FONT_ATTR = 'data-persona-hook';
 
@@ -1563,6 +1563,13 @@ function applyPersonaTypography(key) {
 
   removePersonaFontStylesheet();
   restorePersonaInlineFonts();
+  if (document.body) {
+    if (conf && conf.lineHeight) {
+      document.body.style.setProperty('line-height', String(conf.lineHeight));
+    } else {
+      document.body.style.removeProperty('line-height');
+    }
+  }
   if (!(scale > 1) || !document.body) return;
 
   const bodyBase = parseFloat(getComputedStyle(document.body).fontSize) || 16;

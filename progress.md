@@ -7155,3 +7155,10 @@
 - Changes: `scratch/capture-report-2026-12-09.js` memperbarui `06-ruang-5-sync-zoom-390.png` dan menambah `08-ruang-4-denah-390.png`; `reports/laporan-2026-12-09/laporan.html` memperbarui keterangan Gambar B.6 dan menambah Gambar B.7 (Ruang 4) serta B.8 (Desktop 1280 px); PDF dirender ulang.
 - Verification: Seluruh 8 snapshot `assets/*.png` diperiksa langsung sesuai halamannya; `Laporan_Harian_Divisi_IT_09_Desember_2026_Taufika.pdf` terbarui.
 - Status: done.
+
+### [2026-12-09] Progress #250: Pembesaran Skala Font Ramah Usia per User Persona & Hook (`app.js`, `index.html`)
+
+- Context: Perbesar ukuran font, floor minimum (`minBase`), dan `line-height` sesuai rentang usia tiap persona P1-P6 (23-65 tahun) saat diakses lewat hook URL.
+- Changes: `app.js` memperbarui `PERSONA_TYPOGRAPHY` (`p1` 1.04x / min 10.5px, `p4` 1.06x / min 10.5px, `p3` 1.08x / min 11px, `p2` 1.10x / min 11.5px, `p5` 1.18x / min 12px, `p6` 1.24x / min 12.5px) dan menerapkan `line-height` pada `document.body` di `applyPersonaTypography()`; `index.html` memperbarui cache `app.js?v=20261209_persona_fonts`.
+- Verification: `node --check app.js` OK; `node scratch/persona-font-check.js` PASS 37/37 (seluruh 6 hook aktif, `body` 16.64-19.84 px, overflow 0 pada 360/375/390/414/1280 px, 0 error).
+- Status: done.
