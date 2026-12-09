@@ -1069,8 +1069,8 @@ function updateKeunggulanProgress(roomNum) {
     setKeunggulanCount(21, 'Akses Pusat Kota & Fasilitas Penting');
   } else if (roomNum === 4) {
     setKeunggulanCount(43, 'Desain Japandi & Tata Ruang 22 Poin');
-    if (typeof renderDenahkuStudio === 'function') {
-      renderDenahkuStudio('room4DenahkuStudioContainer', { lb: currentCustomizerLb || 75 });
+    if (typeof syncRoom4FloorplanAndCustomizer === 'function') {
+      syncRoom4FloorplanAndCustomizer();
     }
   } else if (roomNum === 5) {
     setKeunggulanCount(73, 'Clubhouse, Pool & Rekreasi');
@@ -2905,6 +2905,9 @@ function saveRoomCustomization() {
 
 function saveSiteplanChoice() {
   hasSelectedSiteplanLot = true;
+  if (typeof syncRoom4FloorplanAndCustomizer === 'function') {
+    syncRoom4FloorplanAndCustomizer();
+  }
   saveCurrentConfigToStorage();
   const data = SITEPLAN_DATA[currentClusterKey] || SITEPLAN_DATA.nagoya;
   const lot = data.lots.find((l) => l.id === selectedLotId) || data.lots[0];
@@ -3085,7 +3088,14 @@ function resetRoomMediaZoom(target) {
 function setupRoomImagePanZoom() {
   document.querySelectorAll('.room-visual-frame').forEach((frame) => {
     const img = frame.querySelector('.room-visual-img');
-    if (!img || frame.dataset.panZoomReady === 'true') return;
+    if (!img) return;
+    if (frame.closest('#room-1, #room-5, #room-6')) {
+      frame.querySelectorAll('.room-zoom-controls').forEach((el) => el.remove());
+      frame.classList.remove('is-pan-zoom', 'is-zoomed');
+      delete frame.dataset.panZoomReady;
+      return;
+    }
+    if (frame.dataset.panZoomReady === 'true') return;
     frame.dataset.panZoomReady = 'true';
     frame.classList.add('is-pan-zoom');
     img.draggable = false;
@@ -14962,7 +14972,7 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
 
   container.innerHTML = `
     <div class="denahku-studio-wrapper" data-container-id="${targetContainerId}">
-      ${options.showClose ? `<div class="detail-customizer-close-row"><button type="button" class="detail-customizer-close-btn" onclick="toggleDetailCustomDenah(false)">Tutup Kustomisasi</button></div>` : ''}
+      ${options.showClose ? `<div class="detail-customizer-close-row"><button type="button" class="detail-customizer-close-btn" onclick="${options.closeFn || 'toggleDetailCustomDenah(false)'}">Tutup Kustomisasi</button></div>` : ''}
       <!-- Denahku Brand Header -->
       <div class="detail-sec-head">
         <span class="detail-sec-tag">DENAHKU.COM ARCHITECT STUDIO · 2 LANTAI</span>
@@ -16369,8 +16379,8 @@ const DETAIL_FLOORPLAN_IMAGES = {
   ]
 };
 
-function renderUnitDetailFloorplanGallery(lb) {
-  const container = document.getElementById('detailFloorplanGallerySec');
+function renderUnitDetailFloorplanGallery(lb, targetContainerId = 'detailFloorplanGallerySec') {
+  const container = document.getElementById(targetContainerId);
   if (!container) return;
   const targetLb = Number(lb);
   const floors = DETAIL_FLOORPLAN_IMAGES[targetLb];
@@ -16423,19 +16433,7 @@ function renderUnitDetailFloorplanAndCustomizer(unit) {
   renderUnitDetailFloorplanGallery(targetLb);
 
   if (!detailCustomDenahExpanded) {
-    container.innerHTML = `
-      <div class="detail-customizer-launcher">
-        <div class="dcl-copy">
-          <span class="detail-sec-tag">DENAHKU.COM ARCHITECT STUDIO</span>
-          <h3 class="detail-sec-title">Kustomisasi Tata Ruang</h3>
-          <p class="detail-sec-desc">Atur ukuran LB, susun ruang, dan letakkan furnitur pada denah 2 lantai.</p>
-        </div>
-        <button type="button" class="btn-primary-forest detail-customizer-launcher-btn" onclick="toggleDetailCustomDenah(true)">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          <span>Buka Kustomisasi Ruangan</span>
-        </button>
-      </div>
-    `;
+    container.innerHTML = buildCustomizerLauncherMarkup('toggleDetailCustomDenah(true)');
     return;
   }
 
@@ -16451,6 +16449,74 @@ function toggleDetailCustomDenah(expand) {
   if (currentDetailUnitObj) renderUnitDetailFloorplanAndCustomizer(currentDetailUnitObj);
   if (detailCustomDenahExpanded) {
     const sec = document.getElementById('detailCustomDenahSec');
+    if (sec) setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+}
+
+let room4CustomDenahExpanded = false;
+
+function buildCustomizerLauncherMarkup(expandCall) {
+  return `
+    <div class="detail-customizer-launcher">
+      <div class="dcl-copy">
+        <span class="detail-sec-tag">DENAHKU.COM ARCHITECT STUDIO</span>
+        <h3 class="detail-sec-title">Kustomisasi Tata Ruang</h3>
+        <p class="detail-sec-desc">Atur ukuran LB, susun ruang, dan letakkan furnitur pada denah 2 lantai.</p>
+      </div>
+      <button type="button" class="btn-primary-forest detail-customizer-launcher-btn" onclick="${expandCall}">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>Buka Kustomisasi Ruangan</span>
+      </button>
+    </div>
+  `;
+}
+
+function syncRoom4FloorplanAndCustomizer() {
+  const card = document.getElementById('customizerCard');
+  const gallerySec = document.getElementById('room4FloorplanGallerySec');
+  const studioContainer = document.getElementById('room4DenahkuStudioContainer');
+  if (!card) return;
+
+  if (!hasSelectedSiteplanLot) {
+    card.hidden = true;
+    return;
+  }
+
+  card.hidden = false;
+  const cluster = currentClusterKey || 'nagoya';
+  const lotCode = selectedLotId || 'B.04';
+  const unitObj = typeof resolveCatalogUnit === 'function'
+    ? resolveCatalogUnit(cluster, lotCode)
+    : { id: lotCode, cluster, lt: 63, lb: 75 };
+  const meta = typeof getUnitPackageMeta === 'function' ? getUnitPackageMeta(unitObj) : null;
+  const targetLb = meta ? meta.displayLb : (unitObj?.lb || currentCustomizerLb || 75);
+
+  if (gallerySec) {
+    renderUnitDetailFloorplanGallery(targetLb, 'room4FloorplanGallerySec');
+  }
+
+  if (!studioContainer) return;
+  if (!room4CustomDenahExpanded) {
+    studioContainer.innerHTML = buildCustomizerLauncherMarkup('toggleRoom4CustomDenah(true)');
+    return;
+  }
+
+  if (typeof renderDenahkuStudio === 'function') {
+    renderDenahkuStudio('room4DenahkuStudioContainer', {
+      unit: unitObj,
+      lb: targetLb,
+      showClose: true,
+      closeFn: 'toggleRoom4CustomDenah(false)'
+    });
+  }
+}
+
+function toggleRoom4CustomDenah(expand) {
+  room4CustomDenahExpanded = !!expand;
+  if (!room4CustomDenahExpanded && typeof closeStudioDrawer === 'function') closeStudioDrawer();
+  syncRoom4FloorplanAndCustomizer();
+  if (room4CustomDenahExpanded) {
+    const sec = document.getElementById('room4DenahkuStudioContainer');
     if (sec) setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   }
 }
@@ -18505,12 +18571,11 @@ function filterNearbyFacilities(catSlug, btnEl) {
 }
 
 
-// Initialize Room 4 Denahku Studio on startup
+// Initialize Room 4 floorplan/customizer visibility on startup
 document.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => {
-    if (typeof renderDenahkuStudio === 'function') {
-      const r4 = document.getElementById('room4DenahkuStudioContainer');
-      if (r4) renderDenahkuStudio('room4DenahkuStudioContainer', { lb: 75 });
+    if (typeof syncRoom4FloorplanAndCustomizer === 'function') {
+      syncRoom4FloorplanAndCustomizer();
     }
   }, 400);
 });

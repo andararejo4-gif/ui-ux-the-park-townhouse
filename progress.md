@@ -7141,3 +7141,10 @@
 - Changes: `styles.css` menambahkan `#phoneShell:has(#panelSitePlan.is-active) .floating-return-widget` dan `#landingPageView:has(#panelSitePlan.is-active) .floating-return-widget { display: none !important; }`; `index.html` memperbarui cache `styles.css?v=20261209_door_siteplan_hide`; `scratch/capture-report-2026-12-09.js` menunggu transisi pintu selesai sebelum mengambil snapshot dan merender ulang `Laporan_Harian_Divisi_IT_09_Desember_2026_Taufika.pdf`.
 - Verification: `node scratch/map-door-back-check.js` PASS 14/14; seluruh 7 snapshot `assets/*.png` diperiksa dan sesuai halamannya; PDF dirender ulang.
 - Status: done.
+
+### [2026-12-09] Progress #248: Auto-Zoom Room 1/5/6, Frame Solid `.nav-hint-locked`, & Alur Denah/Customizer Room 4 (`index.html`, `app.js`, `styles.css`)
+
+- Context: Hapus tombol zoom manual pada Room 1/5/6 menjadi auto zoom in/out, beri frame solid pada `.nav-hint-locked` Room 4, sembunyikan frame denah/customizer sebelum kavling disimpan, dan samakan tampilan denah asli + launcher customizer Room 4 dengan Detail Unit.
+- Changes: `app.js` melewati `.room-zoom-controls` untuk `#room-1`, `#room-5`, `#room-6`, menambahkan `syncRoom4FloorplanAndCustomizer()`, `toggleRoom4CustomDenah()`, `buildCustomizerLauncherMarkup()`, dan memakai ulang `renderUnitDetailFloorplanGallery(lb, 'room4FloorplanGallerySec')`; `index.html` menyembunyikan `#customizerCard` (`hidden`), menambah `#room4FloorplanGallerySec`, dan memperbarui cache `20261209_room_zoom_denah`; `styles.css` menambahkan `@keyframes roomAutoZoomPulse` untuk Room 1/5/6 dan frame hijau solid `#11332a` berbingkai emas pada `#roomBarPane4 .nav-hint-locked`.
+- Verification: `node --check app.js` OK; `node scratch/room156-room4-denah-check.js` PASS 13/13 (overflow 0 pada 360/375/390/414/1280 px, 0 error).
+- Status: done.

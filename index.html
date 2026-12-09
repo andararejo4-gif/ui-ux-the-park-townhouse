@@ -18,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261209_door_siteplan_hide" />
+  <link rel="stylesheet" href="styles.css?v=20261209_room_zoom_denah" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -686,12 +686,12 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
             </div>
           </div>
 
-          <!-- KUSTOMISASI DENAH & TATA RUANG (Di Bawah Setelah Site Plan) -->
-          <div class="room-card compact-card customizer-card stagger-item" data-delay="360" id="customizerCard">
+          <!-- KUSTOMISASI DENAH & TATA RUANG (Disembunyikan sebelum kavling dikonfirmasi) -->
+          <div class="room-card compact-card customizer-card stagger-item" data-delay="360" id="customizerCard" hidden>
             <div class="customizer-header">
               <div class="customizer-title-wrap">
                 <span class="customizer-eyebrow">ARSITEKTUR FLEKSIBEL</span>
-                <h3 class="customizer-title">Kustomisasi Tata Ruang &amp; Denah</h3>
+                <h3 class="customizer-title">Denah &amp; Kustomisasi Tata Ruang</h3>
               </div>
               <div class="facade-locked-pill">
                 <span class="lock-icon">
@@ -712,9 +712,11 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               </p>
             </div>
 
+            <div id="room4FloorplanGallerySec" class="room4-floorplan-gallery-sec"></div>
+
             <!-- DENAHKU.COM ARCHITECT STUDIO CONTAINER -->
             <div id="room4DenahkuStudioContainer">
-              <!-- Rendered dynamically via renderDenahkuStudio('room4DenahkuStudioContainer') -->
+              <!-- Rendered dynamically via syncRoom4FloorplanAndCustomizer() -->
             </div>
 
             <!-- Item Tambahan / Add-ons -->
@@ -5447,7 +5449,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261209_map_door"></script>
+  <script src="app.js?v=20261209_room_zoom_denah"></script>
 </body>
 
 </html>

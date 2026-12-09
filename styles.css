@@ -34268,3 +34268,48 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
   width: 100%;
   object-fit: contain;
 }
+
+/* Auto zoom-in / zoom-out on Room 1, Room 5, and Room 6 without manual zoom buttons */
+@keyframes roomAutoZoomPulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+#room-1 .room-visual-img,
+#room-5 .room-visual-img,
+#room-6 .room-visual-img {
+  transform-origin: center center;
+  animation: roomAutoZoomPulse 14s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #room-1 .room-visual-img,
+  #room-5 .room-visual-img,
+  #room-6 .room-visual-img {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Room 4 bottom lock hint: solid visible frame instead of transparent */
+#roomBarPane4 .nav-hint-locked,
+.room-bar-pane .nav-hint-locked {
+  background-color: #11332a !important;
+  background-image: linear-gradient(135deg, #11332a 0%, #1b4538 100%) !important;
+  border: 1px solid rgba(229, 211, 175, 0.52) !important;
+  color: #f7ecd6 !important;
+  box-shadow: 0 4px 14px rgba(10, 24, 18, 0.28) !important;
+}
+
+#customizerCard[hidden] {
+  display: none !important;
+}
+
+.room4-floorplan-gallery-sec {
+  margin-top: 12px;
+  margin-bottom: 14px;
+}
