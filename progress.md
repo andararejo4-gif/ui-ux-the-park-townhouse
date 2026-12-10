@@ -7239,3 +7239,10 @@
 - Changes: `index.html` memindahkan `.facade-policy-box` ke atas `.customizer-actions` dan memperbarui cache `20261210_room_frames_contrast`; `styles.css` memusatkan `#room-2 #cerminVisualTag` di puncak arch, menambah padding bawah `#facilityVisualFrame .room-visual-overlay`, mengatur `flex-wrap: wrap` + `white-space: normal` pada `.faq-category-pills` / `.faq-cat-btn`, mengubah `#mapFilterDropdownBar` menjadi `height: auto; flex-wrap: wrap`, serta memberi warna terang (`#fbf9f4`, `#e5d3af`) pada `#room4FloorplanGallerySec`.
 - Verification: Pemeriksaan seluruh hook (`default`, `p1`–`p6`) mengonfirmasi `r2TagSafe: true`, `facadeAboveActions: true`, `r5PadBottom: 50.7`, `faqClip: false`, `overflow: 0`, kontras Room 4 `#fbf9f4` / `#e5d3af`, 0 error; `room156-room4-denah-check.js` 13/14 (1 gagal hanya karena cek lama mengharapkan tombol zoom di Room 2 & 7 yang memang sudah dihapus).
 - Status: done.
+
+### [2026-12-10] Progress #256: Perbaikan Frame Hero Beranda, Legenda Siteplan, Filter Peta, & Tombol Modal Surat Cinta (`styles.css`, `index.html`)
+
+- Context: Perbaiki 5 temuan visual pada hook `p5` dan `p6`: teks hero Beranda saling menimpa, catatan legenda siteplan rata kanan, dropdown filter peta terpotong, serta tombol `.btn-surat-modal-proceed` terpotong di modal Surat Cinta.
+- Changes: `styles.css` mengubah `#panelBeranda .top-photo-viewport` menjadi flex-column auto-height agar `.top-photo-content` dan `.top-video-info-bar` tersusun rapi tanpa menimpa, menghapus `margin-left: auto` pada `.psd-legend-note`, memberi `flex: 1 1 160px` pada `.map-filter-group` agar dropdown peta wrap rapi tanpa memotong teks, dan memberi `flex-shrink: 0; height: auto; min-height: 44px; padding: 10px 16px` pada `.btn-surat-modal-proceed`; `index.html` memperbarui cache `20261210_p5p6_frames_fix`.
+- Verification: `node scratch/persona-font-check.js` PASS 37/37; pemeriksaan `p5` (`/?upgrade`) dan `p6` (`/?hadiah`) pada 360 px mengonfirmasi `heroNoOverlap: true`, `legendLeftAligned: true`, `selWidths: [228,219]` / `[223,214]`, `.btn-surat-modal-proceed` `scrollHeight === clientHeight` (`59`), `overflow=0`, 0 error.
+- Status: done.

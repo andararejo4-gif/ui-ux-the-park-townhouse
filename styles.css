@@ -6661,6 +6661,10 @@ body {
   gap: 16px;
 }
 
+.surat-modal-card > * {
+  flex-shrink: 0;
+}
+
 .surat-modal-backdrop.is-open .surat-modal-card {
   transform: translateY(0) scale(1);
 }
@@ -6694,9 +6698,13 @@ body {
   justify-content: center;
   gap: 6px;
   width: 100%;
-  height: 38px;
-  min-height: 38px;
-  padding: 0 16px;
+  flex-shrink: 0 !important;
+  height: auto !important;
+  min-height: 44px !important;
+  padding: 10px 16px !important;
+  white-space: normal !important;
+  text-align: center !important;
+  line-height: 1.25 !important;
   background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
   color: #f7f4ed;
   border: none;
@@ -19015,11 +19023,39 @@ body {
 }
 
 #panelBeranda .top-photo-viewport {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  aspect-ratio: auto !important;
+  min-height: clamp(230px, 56vw, 380px) !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 18px clamp(16px, 4vw, 28px) 0 !important;
   border-radius: 18px 18px 0 0 !important;
   box-shadow: none !important;
   border: none !important;
   border-bottom: none !important;
   background: #ffffff !important;
+}
+
+#panelBeranda .top-photo-content {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  z-index: 4 !important;
+  max-width: 100% !important;
+}
+
+#panelBeranda .top-video-info-bar {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin-left: calc(-1 * clamp(16px, 4vw, 28px)) !important;
+  margin-right: calc(-1 * clamp(16px, 4vw, 28px)) !important;
+  z-index: 4 !important;
 }
 
 #panelBeranda .beranda-metrics-grid,
@@ -24012,15 +24048,6 @@ body,
 .mitra-subview-hub,
 .mitra-subview-register {
   width: 100%;
-}
-
-.mitra-hub-cards-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin: 16px 0 20px;
-}
-
 .mitra-hub-card {
   background: #ffffff;
   border: 1px solid #dfd7c5;
@@ -25332,7 +25359,7 @@ box-shadow 0.25s ease;
   display: flex !important;
   align-items: center !important;
   gap: 6px !important;
-  flex: 1 1 0 !important;
+  flex: 1 1 160px !important;
   min-width: 0 !important;
 }
 
@@ -32973,7 +33000,8 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 .psd-legend-note {
-  margin-left: auto;
+  margin-left: 0;
+  flex: 1 0 100%;
   font-size: 9px;
   color: #6b7a72;
 }
