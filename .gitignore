@@ -8,3 +8,7 @@ data/
 
 # Agent cache
 .opencode/cache/
+
+# Environment and runtime logs
+.env
+logs/

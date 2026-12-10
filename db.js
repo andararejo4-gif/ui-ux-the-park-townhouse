@@ -1,0 +1,292 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { DatabaseSync } = require('node:sqlite');
+
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'app.db');
+const SEED_VERSION = '2';
+const PRICELIST_VERSION = '2026-12-desember-r2';
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
+
+// Base price = Pricelist Konsumen Desember 2026 (PDF), eco_* = Opsi Downgrade (Excel Miss Fika).
+const SEED_LOTS = [
+  { cluster: 'nagoya', code: 'A.02', lt: 88, lb: 95, ck: 990000000, ct12: 1040000000, ct24: 1139000000, kpr: 1040000000, eco_ck: 895000000, eco_ct12: 940000000, eco_ct24: 1030000000, eco_kpr: 940000000 },
+  { cluster: 'nagoya', code: 'A.03', lt: 88, lb: 95, ck: 975000000, ct12: 1024000000, ct24: 1122000000, kpr: 1024000000, eco_ck: 880000000, eco_ct12: 924000000, eco_ct24: 1012000000, eco_kpr: 924000000 },
+  { cluster: 'nagoya', code: 'A.04', lt: 88, lb: 95, ck: 955000000, ct12: 1003000000, ct24: 1099000000, kpr: 1003000000, eco_ck: 860000000, eco_ct12: 903000000, eco_ct24: 989000000, eco_kpr: 903000000 },
+  { cluster: 'nagoya', code: 'A.05', lt: 88, lb: 95, ck: 860000000, ct12: 903000000, ct24: 989000000, kpr: 903000000, eco_ck: 860000000, eco_ct12: 903000000, eco_ct24: 989000000, eco_kpr: 903000000 },
+  { cluster: 'nagoya', code: 'A.06', lt: 88, lb: 95, ck: 860000000, ct12: 903000000, ct24: 989000000, kpr: 903000000, eco_ck: 860000000, eco_ct12: 903000000, eco_ct24: 989000000, eco_kpr: 903000000 },
+  { cluster: 'nagoya', code: 'A.07', lt: 88, lb: 95, ck: 955000000, ct12: 1003000000, ct24: 1099000000, kpr: 1003000000, eco_ck: 860000000, eco_ct12: 903000000, eco_ct24: 989000000, eco_kpr: 903000000 },
+  { cluster: 'nagoya', code: 'A.08', lt: 88, lb: 95, ck: 985000000, ct12: 1035000000, ct24: 1133000000, kpr: 1035000000, eco_ck: 890000000, eco_ct12: 935000000, eco_ct24: 1024000000, eco_kpr: 935000000 },
+  { cluster: 'nagoya', code: 'A.09', lt: 88, lb: 95, ck: 1005000000, ct12: 1056000000, ct24: 1156000000, kpr: 1056000000, eco_ck: 905000000, eco_ct12: 951000000, eco_ct24: 1041000000, eco_kpr: 951000000 },
+  { cluster: 'nagoya', code: 'B.02', lt: 63, lb: 75, ck: 698000000, ct12: 733000000, ct24: 803000000, kpr: 733000000, eco_ck: 645000000, eco_ct12: 678000000, eco_ct24: 742000000, eco_kpr: 678000000 },
+  { cluster: 'nagoya', code: 'B.03', lt: 63, lb: 75, ck: 698000000, ct12: 733000000, ct24: 803000000, kpr: 733000000, eco_ck: 645000000, eco_ct12: 678000000, eco_ct24: 742000000, eco_kpr: 678000000 },
+  { cluster: 'nagoya', code: 'B.04', lt: 63, lb: 75, ck: 698000000, ct12: 733000000, ct24: 803000000, kpr: 733000000, eco_ck: 645000000, eco_ct12: 678000000, eco_ct24: 742000000, eco_kpr: 678000000 },
+  { cluster: 'nagoya', code: 'B.05', lt: 99, lb: 110, ck: 990000000, ct12: 1040000000, ct24: 1139000000, kpr: 1040000000, eco_ck: 990000000, eco_ct12: 1040000000, eco_ct24: 1139000000, eco_kpr: 1040000000 },
+  { cluster: 'nagoya', code: 'B.06', lt: 99, lb: 110, ck: 1120000000, ct12: 1176000000, ct24: 1288000000, kpr: 1176000000, eco_ck: 1005000000, eco_ct12: 1056000000, eco_ct24: 1156000000, eco_kpr: 1056000000 },
+  { cluster: 'nagoya', code: 'B.07', lt: 99, lb: 110, ck: 1175000000, ct12: 1234000000, ct24: 1352000000, kpr: 1234000000, eco_ck: 1055000000, eco_ct12: 1108000000, eco_ct24: 1214000000, eco_kpr: 1108000000 },
+  { cluster: 'osaka', code: 'A.01', lt: 90, lb: 95, ck: 1030000000, ct12: 1082000000, ct24: 1185000000, kpr: 1082000000, eco_ck: 935000000, eco_ct12: 982000000, eco_ct24: 1076000000, eco_kpr: 982000000 },
+  { cluster: 'osaka', code: 'A.02', lt: 90, lb: 95, ck: 1000000000, ct12: 1050000000, ct24: 1150000000, kpr: 1050000000, eco_ck: 900000000, eco_ct12: 945000000, eco_ct24: 1035000000, eco_kpr: 945000000 },
+  { cluster: 'osaka', code: 'A.03', lt: 90, lb: 95, ck: 900000000, ct12: 945000000, ct24: 1035000000, kpr: 945000000, eco_ck: 900000000, eco_ct12: 945000000, eco_ct24: 1035000000, eco_kpr: 945000000 },
+  { cluster: 'osaka', code: 'A.04', lt: 90, lb: 95, ck: 1000000000, ct12: 1050000000, ct24: 1150000000, kpr: 1050000000, eco_ck: 900000000, eco_ct12: 945000000, eco_ct24: 1035000000, eco_kpr: 945000000 },
+  { cluster: 'osaka', code: 'A.05', lt: 90, lb: 95, ck: 1030000000, ct12: 1082000000, ct24: 1185000000, kpr: 1082000000, eco_ck: 935000000, eco_ct12: 982000000, eco_ct24: 1076000000, eco_kpr: 982000000 },
+  { cluster: 'osaka', code: 'A.06', lt: 100, lb: 95, ck: 1100000000, ct12: 1155000000, ct24: 1265000000, kpr: 1155000000, eco_ck: 1005000000, eco_ct12: 1056000000, eco_ct24: 1156000000, eco_kpr: 1056000000 },
+  { cluster: 'osaka', code: 'A.07', lt: 100, lb: 95, ck: 970000000, ct12: 1019000000, ct24: 1116000000, kpr: 1019000000, eco_ck: 970000000, eco_ct12: 1019000000, eco_ct24: 1116000000, eco_kpr: 1019000000 },
+  { cluster: 'osaka', code: 'A.08', lt: 110, lb: 110, ck: 1080000000, ct12: 1134000000, ct24: 1242000000, kpr: 1134000000, eco_ck: 1080000000, eco_ct12: 1134000000, eco_ct24: 1242000000, eco_kpr: 1134000000 },
+  { cluster: 'osaka', code: 'A.09', lt: 110, lb: 110, ck: 1235000000, ct12: 1297000000, ct24: 1421000000, kpr: 1297000000, eco_ck: 1115000000, eco_ct12: 1171000000, eco_ct24: 1283000000, eco_kpr: 1171000000 },
+  { cluster: 'tokyo', code: 'B.01', lt: 90, lb: 95, ck: 1030000000, ct12: 1082000000, ct24: 1185000000, kpr: 1082000000, eco_ck: 935000000, eco_ct12: 982000000, eco_ct24: 1076000000, eco_kpr: 982000000 },
+  { cluster: 'tokyo', code: 'B.02', lt: 90, lb: 95, ck: 1010000000, ct12: 1061000000, ct24: 1162000000, kpr: 1061000000, eco_ck: 910000000, eco_ct12: 956000000, eco_ct24: 1047000000, eco_kpr: 956000000 },
+  { cluster: 'tokyo', code: 'B.03', lt: 93, lb: 75, ck: 830000000, ct12: 872000000, ct24: 955000000, kpr: 872000000, eco_ck: 835000000, eco_ct12: 877000000, eco_ct24: 961000000, eco_kpr: 877000000 },
+  { cluster: 'tokyo', code: 'B.04', lt: 90, lb: 95, ck: 1030000000, ct12: 1082000000, ct24: 1185000000, kpr: 1082000000, eco_ck: 935000000, eco_ct12: 982000000, eco_ct24: 1076000000, eco_kpr: 982000000 },
+  { cluster: 'tokyo', code: 'B.05', lt: 90, lb: 95, ck: 1010000000, ct12: 1061000000, ct24: 1162000000, kpr: 1061000000, eco_ck: 910000000, eco_ct12: 956000000, eco_ct24: 1047000000, eco_kpr: 956000000 },
+  { cluster: 'tokyo', code: 'B.06', lt: 90, lb: 95, ck: 910000000, ct12: 956000000, ct24: 1047000000, kpr: 956000000, eco_ck: 910000000, eco_ct12: 956000000, eco_ct24: 1047000000, eco_kpr: 956000000 },
+  { cluster: 'tokyo', code: 'B.07', lt: 125, lb: 95, ck: 1170000000, ct12: 1229000000, ct24: 1346000000, kpr: 1229000000, eco_ck: 1070000000, eco_ct12: 1124000000, eco_ct24: 1231000000, eco_kpr: 1124000000 },
+  // Unit lama yang sudah terjual, hanya ada di katalog/siteplan.
+  { cluster: 'nagoya', code: 'A.01', lt: 88, lb: 60, ck: 0, ct12: 0, ct24: 0, kpr: 0, eco_ck: 0, eco_ct12: 0, eco_ct24: 0, eco_kpr: 0, status: 'Terjual' }
+];
+
+let db = null;
+
+function nowIso() {
+  return new Date().toISOString();
+}
+
+function hashPassword(password, salt) {
+  return crypto.scryptSync(password, salt, 64).toString('hex');
+}
+
+function makeSalt() {
+  return crypto.randomBytes(16).toString('hex');
+}
+
+function openDatabase() {
+  if (db) return db;
+  fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+  db = new DatabaseSync(DB_PATH);
+  db.exec('PRAGMA journal_mode = WAL');
+  db.exec('PRAGMA foreign_keys = ON');
+  db.exec('PRAGMA busy_timeout = 5000');
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS lots (
+      id INTEGER PRIMARY KEY,
+      cluster TEXT NOT NULL CHECK (cluster IN ('nagoya','osaka','tokyo')),
+      code TEXT NOT NULL,
+      lt INTEGER NOT NULL,
+      lb INTEGER NOT NULL,
+      ck INTEGER NOT NULL,
+      ct12 INTEGER NOT NULL,
+      ct24 INTEGER NOT NULL,
+      kpr INTEGER NOT NULL,
+      eco_ck INTEGER NOT NULL DEFAULT 0,
+      eco_ct12 INTEGER NOT NULL DEFAULT 0,
+      eco_ct24 INTEGER NOT NULL DEFAULT 0,
+      eco_kpr INTEGER NOT NULL DEFAULT 0,
+      price_million INTEGER NOT NULL,
+      status TEXT NOT NULL DEFAULT 'Tersedia' CHECK (status IN ('Tersedia','Booking','Terjual')),
+      note TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL,
+      UNIQUE (cluster, code)
+    );
+    CREATE TABLE IF NOT EXISTS admins (
+      id INTEGER PRIMARY KEY,
+      username TEXT UNIQUE NOT NULL,
+      pass_hash TEXT NOT NULL,
+      salt TEXT NOT NULL,
+      must_change_password INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS sessions (
+      token_hash TEXT PRIMARY KEY,
+      admin_id INTEGER NOT NULL REFERENCES admins(id) ON DELETE CASCADE,
+      created_at TEXT NOT NULL,
+      expires_at TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS meta (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_lots_cluster ON lots(cluster);
+    CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
+  `);
+  ensureLotColumns();
+  seedLots();
+  applyDecemberPricelist();
+  seedAdmin();
+  return db;
+}
+
+function ensureLotColumns() {
+  const columns = db.prepare('PRAGMA table_info(lots)').all().map((column) => column.name);
+  for (const name of ['eco_ck', 'eco_ct12', 'eco_ct24', 'eco_kpr']) {
+    if (!columns.includes(name)) {
+      db.exec(`ALTER TABLE lots ADD COLUMN ${name} INTEGER NOT NULL DEFAULT 0`);
+    }
+  }
+}
+
+function seedLots() {
+  const row = db.prepare('SELECT value FROM meta WHERE key = ?').get('seed_version');
+  if (row && Number(row.value) >= Number(SEED_VERSION)) return;
+  const insert = db.prepare(`
+    INSERT OR IGNORE INTO lots
+      (cluster, code, lt, lb, ck, ct12, ct24, kpr, eco_ck, eco_ct12, eco_ct24, eco_kpr, price_million, status, note, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?)
+  `);
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const stamp = nowIso();
+    for (const lot of SEED_LOTS) {
+      insert.run(
+        lot.cluster, lot.code, lot.lt, lot.lb, lot.ck, lot.ct12, lot.ct24, lot.kpr,
+        lot.eco_ck, lot.eco_ct12, lot.eco_ct24, lot.eco_kpr,
+        Math.round(lot.ck / 1000000), lot.status || 'Tersedia', stamp
+      );
+    }
+    db.prepare(`
+      INSERT INTO meta (key, value) VALUES ('seed_version', ?)
+      ON CONFLICT(key) DO UPDATE SET value = excluded.value
+    `).run(SEED_VERSION);
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
+function applyDecemberPricelist() {
+  const row = db.prepare('SELECT value FROM meta WHERE key = ?').get('pricelist_version');
+  if (row && row.value === PRICELIST_VERSION) return;
+  const update = db.prepare(`
+    UPDATE lots SET lt = ?, lb = ?, ck = ?, ct12 = ?, ct24 = ?, kpr = ?,
+      eco_ck = ?, eco_ct12 = ?, eco_ct24 = ?, eco_kpr = ?,
+      price_million = ?, updated_at = ?
+    WHERE cluster = ? AND code = ?
+  `);
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const stamp = nowIso();
+    for (const lot of SEED_LOTS) {
+      update.run(
+        lot.lt, lot.lb, lot.ck, lot.ct12, lot.ct24, lot.kpr,
+        lot.eco_ck, lot.eco_ct12, lot.eco_ct24, lot.eco_kpr,
+        Math.round(lot.ck / 1000000), stamp, lot.cluster, lot.code
+      );
+    }
+    db.prepare(`
+      INSERT INTO meta (key, value) VALUES ('pricelist_version', ?)
+      ON CONFLICT(key) DO UPDATE SET value = excluded.value
+    `).run(PRICELIST_VERSION);
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
+function seedAdmin() {
+  const count = db.prepare('SELECT COUNT(*) AS total FROM admins').get().total;
+  if (count > 0) return;
+  const salt = makeSalt();
+  const stamp = nowIso();
+  db.prepare(`
+    INSERT INTO admins (username, pass_hash, salt, must_change_password, created_at, updated_at)
+    VALUES (?, ?, ?, 1, ?, ?)
+  `).run(ADMIN_USERNAME, hashPassword(ADMIN_PASSWORD, salt), salt, stamp, stamp);
+}
+
+function getPublicLots() {
+  return db.prepare(`
+    SELECT cluster, code, lt, lb, ck, ct12, ct24, kpr, eco_ck, eco_ct12, eco_ct24, eco_kpr,
+      price_million, status, note, updated_at
+    FROM lots ORDER BY cluster, code
+  `).all();
+}
+
+function getAdminByUsername(username) {
+  return db.prepare('SELECT * FROM admins WHERE username = ?').get(username) || null;
+}
+
+function getAdminById(id) {
+  return db.prepare('SELECT id, username, must_change_password, updated_at FROM admins WHERE id = ?').get(id) || null;
+}
+
+function createSession(tokenHash, adminId, expiresAt) {
+  db.prepare('DELETE FROM sessions WHERE expires_at <= ?').run(nowIso());
+  db.prepare('INSERT INTO sessions (token_hash, admin_id, created_at, expires_at) VALUES (?, ?, ?, ?)')
+    .run(tokenHash, adminId, nowIso(), expiresAt);
+}
+
+function getSessionAdmin(tokenHash) {
+  const row = db.prepare(`
+    SELECT a.id, a.username, a.must_change_password, a.updated_at, s.expires_at
+    FROM sessions s JOIN admins a ON a.id = s.admin_id
+    WHERE s.token_hash = ? AND s.expires_at > ?
+  `).get(tokenHash, nowIso());
+  return row || null;
+}
+
+function deleteSession(tokenHash) {
+  db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(tokenHash);
+}
+
+function deleteOtherSessions(adminId, keepTokenHash) {
+  db.prepare('DELETE FROM sessions WHERE admin_id = ? AND token_hash <> ?').run(adminId, keepTokenHash);
+}
+
+function updateAdminPassword(adminId, password, salt) {
+  db.prepare(`
+    UPDATE admins SET pass_hash = ?, salt = ?, must_change_password = 0, updated_at = ?
+    WHERE id = ?
+  `).run(hashPassword(password, salt), salt, nowIso(), adminId);
+}
+
+function getLot(cluster, code) {
+  return db.prepare('SELECT * FROM lots WHERE cluster = ? AND code = ?').get(cluster, code) || null;
+}
+
+function updateLot(cluster, code, fields) {
+  const allowed = ['status', 'ck', 'ct12', 'ct24', 'kpr', 'eco_ck', 'eco_ct12', 'eco_ct24', 'eco_kpr', 'note'];
+  const sets = [];
+  const values = [];
+  for (const key of allowed) {
+    if (fields[key] === undefined) continue;
+    sets.push(`${key} = ?`);
+    values.push(fields[key]);
+  }
+  if (!sets.length) return getLot(cluster, code);
+  if (fields.ck !== undefined) {
+    sets.push('price_million = ?');
+    values.push(Math.round(fields.ck / 1000000));
+  }
+  sets.push('updated_at = ?');
+  values.push(nowIso());
+  values.push(cluster, code);
+  db.prepare(`UPDATE lots SET ${sets.join(', ')} WHERE cluster = ? AND code = ?`).run(...values);
+  return getLot(cluster, code);
+}
+
+function closeDatabase() {
+  if (db) {
+    db.close();
+    db = null;
+  }
+}
+
+module.exports = {
+  DB_PATH,
+  openDatabase,
+  closeDatabase,
+  getPublicLots,
+  getAdminByUsername,
+  getAdminById,
+  createSession,
+  getSessionAdmin,
+  deleteSession,
+  deleteOtherSessions,
+  updateAdminPassword,
+  hashPassword,
+  makeSalt,
+  getLot,
+  updateLot
+};

@@ -7302,3 +7302,17 @@
 - Changes: `index.html` mengganti isi kartu Ekonomis menjadi panel ringkas `is-cta-compact` (tanpa gambar dan spec grid, badge + judul + harga + deskripsi singkat + tombol outline `btn-economis-cta`, `onclick` tetap `selectPackageTier('ekonomis')`), cache `styles.css?v=20261210_compact_eco_glow`; `styles.css` menambah gaya panel krem putus-putus tanpa shadow, badge `nowrap` dengan wrap baris, tombol outline tinggi 44 px, dan meredam glow ikon aktif dari `0 0 18px 0.7 / 0 4px 14px 0.45` menjadi `0 0 12px 0.32 / 0 3px 10px 0.22` di kedua aturan (base dan media mobile).
 - Verification: `node scratch/unit-mobile-audit.js` PASS 14/14 (360/390, default + p1-p6, `issues=0`, tombol 157-194 x 44 px di dalam kartu, tanpa clip); `node scratch/allhooks-desktop-audit.js` PASS 21/21; `node scratch/allhooks-375-414-audit.js` PASS 14/14 setelah skrip diperbaiki memaksa bar tampil; `nav-375-414-check.js` PASS 28/28; klik CTA p6 390 membuka Site Plan dengan toast benar dan 0 error; screenshot p1-p5 (390 dan 1024) identik: bg `rgb(251,249,245)`, border atas `solid 4px rgb(183,195,186)`, shadow `none`, glow bar seragam; `node --check` LULUS, CSS brace balance 0.
 - Status: done.
+
+### [2026-12-10] Progress #265: File Deployment VPS (`ecosystem.config.js`, `deploy/`, `.env.example`, `.gitignore`)
+
+- Context: Persiapan deploy ke VPS Ubuntu dengan Node 24 (wajib untuk `node:sqlite`), Nginx reverse proxy, HTTPS, dan backup SQLite. User meminta file deployment dibuat sekarang.
+- Changes: `ecosystem.config.js` untuk PM2 (fork, 1 instance, `--env-file-if-exists=.env`, restart 300M, log di `logs/`); `deploy/nginx-the-park.conf` (HTTP proxy ke `127.0.0.1:3000`, gzip, header keamanan dasar); `deploy/the-park-townhouse.service` (systemd alternatif, `EnvironmentFile=.env`, proteksi filesystem dengan `ReadWritePaths=data`); `deploy/backup-db.sh` (backup `sqlite3 .backup`, retensi 14 hari); `deploy/README.md` (langkah pasang Node, PM2, Nginx, Certbot, ufw, cron, update, pindah DB); `.env.example`; `.gitignore` menambah `.env` dan `logs/`.
+- Verification: `node --check ecosystem.config.js` LULUS dan config termuat (name, script, node_args, 300M); `bash -n deploy/backup-db.sh` LULUS; flag `--env-file-if-exists` terbukti didukung Node lokal v22.14. `nginx -t` dan `systemd-analyze verify` tidak bisa dijalankan di Windows, harus diuji di VPS.
+- Status: done.
+
+### [2026-12-10] Progress #266: Domain Produksi di Konfigurasi Deployment (`deploy/`)
+
+- Context: User menetapkan domain produksi `theparktownhouse.giivepro.com`; konfigurasi masih memakai placeholder.
+- Changes: `deploy/nginx-the-park.conf` `server_name` menjadi `theparktownhouse.giivepro.com`; `deploy/README.md` perintah Certbot memakai domain asli dan menambah catatan Cloudflare (A record ke IP VPS, Proxy DNS only sampai sertifikat selesai).
+- Verification: DNS publik belum ada (`NXDOMAIN` dari 8.8.8.8), zona induk `giivepro.com` memakai Cloudflare. Record A subdomain harus dibuat setelah IP VPS diketahui; Certbot belum bisa dijalankan sebelum itu.
+- Status: done, menunggu DNS A record dan IP VPS.

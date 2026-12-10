@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Kavling The Park Townhouse</title>
+  <link rel="icon" type="image/png" href="assets/drive/logo-tpt.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+  <div class="admin-app">
+    <header class="admin-topbar" id="adminTopbar" hidden>
+      <div class="admin-brand">
+        <span class="admin-brand-mark">TPT</span>
+        <span class="admin-brand-text">Admin Kavling</span>
+      </div>
+      <div class="admin-topbar-actions">
+        <button type="button" class="admin-btn admin-btn-ghost" id="openPasswordBtn">Ubah Kata Sandi</button>
+        <button type="button" class="admin-btn admin-btn-ghost" id="logoutBtn">Keluar</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-login" id="loginView">
+        <div class="admin-login-card">
+          <p class="admin-eyebrow">THE PARK TOWNHOUSE</p>
+          <h1 class="admin-title">Masuk Admin</h1>
+          <p class="admin-sub">Kelola status dan harga kavling. Halaman ini tidak ditautkan dari situs publik.</p>
+          <form id="loginForm" class="admin-form" novalidate>
+            <label class="admin-label" for="loginUsername">Username</label>
+            <input class="admin-input" type="text" id="loginUsername" autocomplete="username" required />
+            <label class="admin-label" for="loginPassword">Password</label>
+            <input class="admin-input" type="password" id="loginPassword" autocomplete="current-password" required />
+            <p class="admin-error" id="loginError" role="alert" hidden></p>
+            <button type="submit" class="admin-btn admin-btn-primary">Masuk</button>
+          </form>
+          <p class="admin-login-foot">&copy; 2026 The Park Townhouse</p>
+        </div>
+      </section>
+
+      <section class="admin-dashboard" id="dashboardView" hidden>
+        <div class="admin-page-head">
+          <div>
+            <p class="admin-eyebrow">MANAJEMEN UNIT</p>
+            <h1 class="admin-title">Status dan Harga Kavling</h1>
+            <p class="admin-sub">Perubahan langsung tersimpan ke database dan dipakai situs publik setelah halaman dimuat ulang.</p>
+          </div>
+        </div>
+
+        <div class="admin-summary" id="summaryRow">
+          <article class="admin-stat">
+            <span class="admin-stat-label">Tersedia</span>
+            <strong class="admin-stat-value" id="countTersedia">0</strong>
+          </article>
+          <article class="admin-stat">
+            <span class="admin-stat-label">Booking</span>
+            <strong class="admin-stat-value" id="countBooking">0</strong>
+          </article>
+          <article class="admin-stat">
+            <span class="admin-stat-label">Terjual</span>
+            <strong class="admin-stat-value" id="countTerjual">0</strong>
+          </article>
+          <article class="admin-stat">
+            <span class="admin-stat-label">Total Unit</span>
+            <strong class="admin-stat-value" id="countTotal">0</strong>
+          </article>
+        </div>
+
+        <div class="admin-filterbar" role="group" aria-label="Filter kavling">
+          <div class="admin-field">
+            <label class="admin-label" for="filterCluster">Cluster</label>
+            <select class="admin-input" id="filterCluster">
+              <option value="all">Semua cluster</option>
+              <option value="nagoya">Nagoya</option>
+              <option value="osaka">Osaka</option>
+              <option value="tokyo">Tokyo</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label class="admin-label" for="filterStatus">Status</label>
+            <select class="admin-input" id="filterStatus">
+              <option value="all">Semua status</option>
+              <option value="Tersedia">Tersedia</option>
+              <option value="Booking">Booking</option>
+              <option value="Terjual">Terjual</option>
+            </select>
+          </div>
+          <div class="admin-field admin-field-grow">
+            <label class="admin-label" for="filterQuery">Cari kode</label>
+            <input class="admin-input" type="search" id="filterQuery" placeholder="Contoh: B.03" autocomplete="off" />
+          </div>
+          <button type="button" class="admin-btn admin-btn-ghost" id="resetFiltersBtn">Reset Filter</button>
+        </div>
+
+        <div class="admin-error admin-error-wide" id="adminError" role="alert" hidden></div>
+        <p class="admin-loading" id="loadingState">Memuat data kavling...</p>
+        <p class="admin-empty" id="emptyState" hidden>Tidak ada kavling yang cocok dengan filter.</p>
+
+        <div class="admin-table-wrap" id="tableWrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th scope="col">Kavling</th>
+                <th scope="col">Cluster</th>
+                <th scope="col">LT / LB</th>
+                <th scope="col">Harga Cash</th>
+                <th scope="col">CT12</th>
+                <th scope="col">CT24</th>
+                <th scope="col">KPR</th>
+                <th scope="col">CK Ekonomis</th>
+                <th scope="col">Status</th>
+                <th scope="col">Diperbarui</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="lotTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-cards" id="lotCardList"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="admin-dialog" id="priceDialog">
+    <form id="priceForm" novalidate>
+      <header class="admin-dialog-head">
+        <div>
+          <p class="admin-eyebrow">EDIT HARGA</p>
+          <h2 class="admin-dialog-title" id="priceDialogTitle">Kavling</h2>
+        </div>
+        <button type="button" class="admin-icon-btn" id="closePriceBtn" aria-label="Tutup dialog harga">&times;</button>
+      </header>
+      <p class="admin-dialog-note">Semua harga dalam rupiah penuh. Perubahan langsung dipakai di situs publik.</p>
+      <p class="admin-dialog-note">Harga Tipe Awal (Gold, Platinum, Diamond) dari Pricelist Konsumen Desember 2026.</p>
+      <div class="admin-dialog-grid">
+        <div class="admin-field">
+          <label class="admin-label" for="priceCk">Harga Cash (CK)</label>
+          <input class="admin-input" type="number" id="priceCk" min="0" step="1" required />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label" for="priceCt12">Cash Tempo 12 Bulan</label>
+          <input class="admin-input" type="number" id="priceCt12" min="0" step="1" required />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label" for="priceCt24">Cash Tempo 24 Bulan</label>
+          <input class="admin-input" type="number" id="priceCt24" min="0" step="1" required />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label" for="priceKpr">Harga KPR</label>
+          <input class="admin-input" type="number" id="priceKpr" min="0" step="1" required />
+        </div>
+      </div>
+      <p class="admin-dialog-note">Harga Opsi Ekonomis (downgrade LB) dari PriceList Miss Fika. Isi 0 bila unit tidak punya opsi.</p>
+      <div class="admin-dialog-grid">
+        <div class="admin-field">
+          <label class="admin-label" for="priceEcoCk">Cash (CK)</label>
+          <input class="admin-input" type="number" id="priceEcoCk" min="0" step="1" required />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label" for="priceEcoCt12">Cash Tempo 12 Bulan</label>
+          <input class="admin-input" type="number" id="priceEcoCt12" min="0" step="1" required />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label" for="priceEcoCt24">Cash Tempo 24 Bulan</label>
+          <input class="admin-input" type="number" id="priceEcoCt24" min="0" step="1" required />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label" for="priceEcoKpr">Harga KPR</label>
+          <input class="admin-input" type="number" id="priceEcoKpr" min="0" step="1" required />
+        </div>
+        <div class="admin-field admin-field-full">
+          <label class="admin-label" for="priceNote">Catatan internal</label>
+          <input class="admin-input" type="text" id="priceNote" maxlength="120" />
+        </div>
+      </div>
+      <p class="admin-error" id="priceError" role="alert" hidden></p>
+      <footer class="admin-dialog-actions">
+        <button type="button" class="admin-btn admin-btn-ghost" id="cancelPriceBtn">Batal</button>
+        <button type="submit" class="admin-btn admin-btn-primary">Simpan Harga</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="admin-dialog" id="passwordDialog">
+    <form id="passwordForm" novalidate>
+      <header class="admin-dialog-head">
+        <div>
+          <p class="admin-eyebrow" id="passwordEyebrow">KEAMANAN</p>
+          <h2 class="admin-dialog-title">Ubah Kata Sandi</h2>
+        </div>
+        <button type="button" class="admin-icon-btn" id="closePasswordBtn" aria-label="Tutup dialog kata sandi">&times;</button>
+      </header>
+      <p class="admin-dialog-note" id="passwordNote">Gunakan minimal 8 karakter dan jangan pakai password yang sama dengan username.</p>
+      <div class="admin-field">
+        <label class="admin-label" for="passwordCurrent">Password saat ini</label>
+        <input class="admin-input" type="password" id="passwordCurrent" autocomplete="current-password" required />
+      </div>
+      <div class="admin-field">
+        <label class="admin-label" for="passwordNext">Password baru</label>
+        <input class="admin-input" type="password" id="passwordNext" autocomplete="new-password" required />
+      </div>
+      <div class="admin-field">
+        <label class="admin-label" for="passwordConfirm">Ulangi password baru</label>
+        <input class="admin-input" type="password" id="passwordConfirm" autocomplete="new-password" required />
+      </div>
+      <p class="admin-error" id="passwordError" role="alert" hidden></p>
+      <footer class="admin-dialog-actions">
+        <button type="button" class="admin-btn admin-btn-ghost" id="logoutForcedBtn" hidden>Keluar</button>
+        <button type="button" class="admin-btn admin-btn-ghost" id="cancelPasswordBtn">Batal</button>
+        <button type="submit" class="admin-btn admin-btn-primary">Simpan Password</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="admin-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+
+</html>

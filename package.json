@@ -1,0 +1,9 @@
+{
+  "name": "the-park-townhouse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website The Park Townhouse dengan admin kavling berbasis SQLite",
+  "scripts": {
+    "start": "node --no-warnings server.js"
+  }
+}
