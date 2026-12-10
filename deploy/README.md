@@ -38,7 +38,7 @@ pm2 startup
 
 Jalankan perintah yang dicetak `pm2 startup`, lalu `pm2 save` sekali lagi.
 
-Aplikasi listen di `127.0.0.1:3000`. Jangan jalankan lebih dari satu instance karena SQLite hanya aman untuk satu writer.
+Aplikasi listen di `127.0.0.1:3100` (port 3000 dipakai aplikasi lain di VPS ini). Jangan jalankan lebih dari satu instance karena SQLite hanya aman untuk satu writer.
 
 ## 4. Nginx
 
@@ -50,16 +50,16 @@ nginx -t
 systemctl reload nginx
 ```
 
-Ganti nilai `server_name` jika domain berubah. File ini sudah memakai `theparktownhouse.giivepro.com`.
+Ganti nilai `server_name` jika domain berubah. File ini sudah memakai `theparktownhousesukoharjo.giivepro.com`.
 
 ## 5. HTTPS
 
 ```bash
 apt install -y certbot python3-certbot-nginx
-certbot --nginx -d theparktownhouse.giivepro.com
+certbot --nginx -d theparktownhousesukoharjo.giivepro.com
 ```
 
-Pastikan A record `theparktownhouse.giivepro.com` sudah mengarah ke IP VPS sebelum menjalankan Certbot. Zona `giivepro.com` memakai Cloudflare: tambah record `A`, name `theparktownhouse`, content IP VPS, dan set Proxy status ke DNS only (awan abu-abu) sampai sertifikat selesai. Setelah HTTPS aktif, proxy boleh dinyalakan lagi. Certbot menambahkan blok SSL ke file Nginx otomatis. Setelah itu ubah `COOKIE_SECURE=true` di `.env` dan jalankan `pm2 restart the-park-townhouse`.
+Pastikan A record `theparktownhousesukoharjo.giivepro.com` sudah mengarah ke IP VPS sebelum menjalankan Certbot. Zona `giivepro.com` memakai Cloudflare. Proxy boleh tetap aktif karena SSL mode-nya meneruskan HTTP ke origin; jika validasi gagal, set sementara Proxy status ke DNS only (awan kelabu), ulangi Certbot, lalu nyalakan proxy lagi. Certbot menambahkan blok SSL ke file Nginx otomatis. Setelah itu ubah `COOKIE_SECURE=true` di `.env` dan jalankan `pm2 restart the-park-townhouse`.
 
 ## 6. Firewall
 
