@@ -7246,3 +7246,10 @@
 - Changes: `styles.css` mengubah `#panelBeranda .top-photo-viewport` menjadi flex-column auto-height agar `.top-photo-content` dan `.top-video-info-bar` tersusun rapi tanpa menimpa, menghapus `margin-left: auto` pada `.psd-legend-note`, memberi `flex: 1 1 160px` pada `.map-filter-group` agar dropdown peta wrap rapi tanpa memotong teks, dan memberi `flex-shrink: 0; height: auto; min-height: 44px; padding: 10px 16px` pada `.btn-surat-modal-proceed`; `index.html` memperbarui cache `20261210_p5p6_frames_fix`.
 - Verification: `node scratch/persona-font-check.js` PASS 37/37; pemeriksaan `p5` (`/?upgrade`) dan `p6` (`/?hadiah`) pada 360 px mengonfirmasi `heroNoOverlap: true`, `legendLeftAligned: true`, `selWidths: [228,219]` / `[223,214]`, `.btn-surat-modal-proceed` `scrollHeight === clientHeight` (`59`), `overflow=0`, 0 error.
 - Status: done.
+
+### [2026-12-10] Progress #257: Naikkan Floor `clamp()` Font Persona & Label Metrik Beranda untuk `p5`/`p6` (`app.js`, `styles.css`, `index.html`)
+
+- Context: Label `.b-metric-cell span` pada Beranda masih berukuran `9.92 px` di hook `p5`/`p6` karena `#panelBeranda .b-metric-cell span` memakai `clamp(8px, 2vw, 9.5px)` dan `scalePxFontValue()` sebelumnya hanya menerapkan `minBase` untuk nilai `px` tunggal.
+- Changes: `app.js` memperluas `scalePxFontValue()` agar `minBase` juga mem-floor batas `px` di dalam `clamp(...)`; `styles.css` menaikkan `#panelBeranda .b-metric-cell span` menjadi `clamp(10px, 2.5vw, 11.5px)` dan mengatur `.beranda-metrics-grid` menjadi 2 kolom di layar sempit (`<=520px`) untuk `p5`/`p6`; `index.html` memperbarui cache `20261210_metric_label_font`.
+- Verification: `node --check app.js` OK; `node scratch/persona-font-check.js` PASS 37/37; pemeriksaan Beranda pada 390 px mengonfirmasi `.b-metric-cell span` membesar ke `14.16 px` (`p5`) dan `15.5 px` (`p6`) dengan grid 2 kolom, `overflow=0`, 0 error.
+- Status: done.

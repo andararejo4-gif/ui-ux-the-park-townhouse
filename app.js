@@ -1473,12 +1473,12 @@ function prefixPersonaSelector(selector) {
 
 function scalePxFontValue(value, conf) {
   const scale = conf.scale;
-  // Floor only plain px values; clamp() bounds keep their proportional scaling.
-  const isSinglePx = /^\s*-?\d*\.?\d+px\s*$/i.test(value);
+  // Floor plain px and clamp() px bounds so elderly personas never see sub-minBase text.
+  const isPxOrClamp = /^\s*(?:-?\d*\.?\d+px|clamp\([^)]+\))\s*$/i.test(value);
   return value.replace(/(-?\d*\.?\d+)px/gi, (match, num) => {
     const n = parseFloat(num);
     if (!Number.isFinite(n)) return match;
-    const base = isSinglePx && conf.minBase && n < conf.minBase ? conf.minBase : n;
+    const base = isPxOrClamp && conf.minBase && n < conf.minBase ? conf.minBase : n;
     return `${Number((base * scale).toFixed(2))}px`;
   });
 }
@@ -15751,7 +15751,7 @@ function analyzeCanvasFill(rooms, canvasW, canvasH) {
       const b = list[j];
       const db = getRoomPixelDimensions(b);
       if (Math.min(a.x + da.w, b.x + db.w) - Math.max(a.x, b.x) > 1 &&
-          Math.min(a.y + da.h, b.y + db.h) - Math.max(a.y, b.y) > 1) overlaps += 1;
+        Math.min(a.y + da.h, b.y + db.h) - Math.max(a.y, b.y) > 1) overlaps += 1;
     }
   }
   const full = minX <= 1 && minY <= 1 &&
@@ -17879,12 +17879,12 @@ function renderPkgSiteplanDropdownContent(tier, selectedCluster = null, selected
       <span class="psdh-eyebrow">${escapeStudioHtml(cfg.name)} · ${matching.length} Kavling</span>
       <div class="psd-cluster-tabs" role="tablist" aria-label="Pilih klaster ${escapeStudioHtml(cfg.name)}">
         ${clusters.map(cl => {
-          const label = cl.charAt(0).toUpperCase() + cl.slice(1);
-          const count = matching.filter(u => u.cluster === cl).length;
-          return `<button type="button" role="tab" aria-selected="${cl === activeCluster}"
+    const label = cl.charAt(0).toUpperCase() + cl.slice(1);
+    const count = matching.filter(u => u.cluster === cl).length;
+    return `<button type="button" role="tab" aria-selected="${cl === activeCluster}"
             class="psd-cluster-tab ${cl === activeCluster ? 'is-active' : ''}"
             onclick="selectPkgSiteplanCluster('${tier}', '${cl}', this)">${label} (${count})</button>`;
-        }).join('')}
+  }).join('')}
       </div>
     </div>
     ${mapHtml}
