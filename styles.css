@@ -6665,6 +6665,13 @@ body {
   flex-shrink: 0;
 }
 
+.surat-modal-letter {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
 .surat-modal-backdrop.is-open .surat-modal-card {
   transform: translateY(0) scale(1);
 }
@@ -6718,6 +6725,122 @@ body {
 .btn-surat-modal-proceed:hover {
   background: #18473b;
   transform: translateY(-1px);
+}
+
+/* Mobile: centered popup letter that fits without scrolling */
+@media (max-width: 640px) {
+  .surat-modal-backdrop,
+  html[data-persona-hook] .surat-modal-backdrop {
+    padding: 12px;
+  }
+
+  .surat-modal-card,
+  html[data-persona-hook] .surat-modal-card {
+    height: auto;
+    max-height: calc(100dvh - 24px);
+    overflow: hidden;
+    padding: 16px 18px 14px;
+    gap: 8px;
+  }
+
+  .surat-modal-card .surat-modal-close-btn,
+  html[data-persona-hook] .surat-modal-card .surat-modal-close-btn {
+    top: 10px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .surat-modal-card .surat-wax-seal {
+    padding-bottom: 8px;
+    padding-right: 52px;
+  }
+
+  .surat-modal-letter {
+    gap: 8px;
+  }
+
+  .surat-modal-card .wax-seal-img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .surat-modal-card .wax-badge,
+  html[data-persona-hook] .surat-modal-card .wax-badge {
+    font-size: 0.625rem !important;
+  }
+
+  .surat-modal-card .wax-date,
+  html[data-persona-hook] .surat-modal-card .wax-date {
+    font-size: 0.6875rem !important;
+  }
+
+  .surat-modal-card .surat-letter-head {
+    gap: 4px;
+  }
+
+  .surat-modal-card .surat-kicker,
+  html[data-persona-hook] .surat-modal-card .surat-kicker {
+    font-size: 10px !important;
+  }
+
+  .surat-modal-card .surat-headline,
+  html[data-persona-hook] .surat-modal-card .surat-headline {
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+  }
+
+  .surat-modal-card .surat-subline,
+  html[data-persona-hook] .surat-modal-card .surat-subline {
+    font-size: 11.5px !important;
+  }
+
+  .surat-modal-card .surat-letter-body,
+  html[data-persona-hook] .surat-modal-card .surat-letter-body {
+    gap: 8px;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+
+  .surat-modal-card .surat-lead,
+  html[data-persona-hook] .surat-modal-card .surat-lead {
+    font-size: 13.5px !important;
+  }
+
+  .surat-modal-card .surat-pullquote,
+  html[data-persona-hook] .surat-modal-card .surat-pullquote {
+    margin: 4px 0;
+    padding: 8px 12px;
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+  }
+
+  .surat-modal-card .surat-signature-block {
+    margin-top: 4px;
+    padding-top: 10px;
+    gap: 1px;
+  }
+
+  .surat-modal-card .sig-note,
+  html[data-persona-hook] .surat-modal-card .sig-note {
+    font-size: 11px !important;
+  }
+
+  .surat-modal-card .sig-name,
+  html[data-persona-hook] .surat-modal-card .sig-name {
+    font-size: 13px !important;
+  }
+
+  .surat-modal-card .sig-clusters,
+  html[data-persona-hook] .surat-modal-card .sig-clusters {
+    font-size: 10px !important;
+  }
+
+  .surat-modal-card .btn-surat-modal-proceed,
+  html[data-persona-hook] .surat-modal-card .btn-surat-modal-proceed {
+    margin-top: auto;
+    font-size: 12px !important;
+  }
 }
 
 /* Compact Banner in Surat Cinta Tab */
@@ -10301,7 +10424,7 @@ body {
 /* Active Tab: Brand Gold Circle Highlight matching Japandi Palette */
 .bottom-nav-tab.is-active .b-icon {
   background: linear-gradient(135deg, #dfb96d 0%, #c59b48 100%) !important;
-  box-shadow: 0 0 18px rgba(223, 185, 109, 0.7), 0 4px 14px rgba(223, 185, 109, 0.45) !important;
+  box-shadow: 0 0 12px rgba(223, 185, 109, 0.32), 0 3px 10px rgba(223, 185, 109, 0.22) !important;
   transform: translateY(-1px);
 }
 
@@ -17748,7 +17871,7 @@ body {
 
   .landing-bottom-bar .bottom-nav-tab.is-active .b-icon {
     background: linear-gradient(135deg, #dfb96d 0%, #c59b48 100%) !important;
-    box-shadow: 0 0 18px rgba(223, 185, 109, 0.7), 0 4px 14px rgba(223, 185, 109, 0.45) !important;
+    box-shadow: 0 0 12px rgba(223, 185, 109, 0.32), 0 3px 10px rgba(223, 185, 109, 0.22) !important;
     transform: translateY(-1px);
   }
 
@@ -25140,6 +25263,7 @@ box-shadow 0.25s ease;
 
 .nearby-facility-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -29238,6 +29362,75 @@ box-shadow 0.25s ease;
 
 .package-ekonomis {
   border-top: 4px solid #2e7d32 !important;
+}
+
+/* Ekonomis: compact companion card, present but not competing with the main tiers */
+.katalog-pkg-card.is-cta-compact {
+  justify-content: center;
+  background: #fbf9f5 !important;
+  border: 1px dashed #d9cfc0 !important;
+  border-top: 4px solid #b7c3ba !important;
+  box-shadow: none !important;
+}
+
+.katalog-pkg-card.is-cta-compact:hover {
+  transform: none !important;
+  border-color: #c9b98f !important;
+  box-shadow: 0 6px 18px rgba(17, 51, 42, 0.07) !important;
+}
+
+.is-cta-compact .pkg-card-badge-row {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 22px 18px 0;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.is-cta-compact .pkg-tier-badge,
+.is-cta-compact .pkg-status-pill {
+  white-space: nowrap;
+}
+
+.is-cta-compact .pkg-status-pill {
+  background: transparent;
+  border: 1px solid #e1d9cb;
+  color: #7f8c82;
+}
+
+.is-cta-compact .pkg-card-body {
+  flex: 0 0 auto;
+  padding: 12px 18px 22px;
+}
+
+.is-cta-compact .pkg-card-actions-group {
+  align-items: flex-start;
+  margin-top: 0;
+}
+
+.btn-economis-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #cfc4ae;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #11332a;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-economis-cta:hover {
+  background: #11332a;
+  border-color: #11332a;
+  color: #f7ecd6;
 }
 
 .btn-pkg-siteplan-toggle {
@@ -34458,4 +34651,59 @@ html[data-persona-hook] .social-handle {
   html[data-persona-hook="p6"] .beranda-metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
+
+  /* Stats bar: 4 cells too narrow once persona fonts scale up */
+  html[data-persona-hook]:not([data-persona-hook="default"]) .siteplan-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    row-gap: 10px !important;
+    column-gap: 0 !important;
+  }
+
+  html[data-persona-hook]:not([data-persona-hook="default"]) .siteplan-stat-cell {
+    padding: 4px !important;
+  }
+
+  html[data-persona-hook]:not([data-persona-hook="default"]) .siteplan-stat-cell:nth-child(2) {
+    border-right: 0 !important;
+  }
+
+  html[data-persona-hook]:not([data-persona-hook="default"]) .siteplan-stat-cell:nth-child(-n + 2) {
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #eae4d8 !important;
+  }
+
+  html[data-persona-hook]:not([data-persona-hook="default"]) .room-card .siteplan-stat-cell:nth-child(-n + 2) {
+    border-bottom-color: rgba(229, 211, 175, 0.15) !important;
+  }
+
+  /* Site plan spec box: stack label above value so wrapped items stay tidy */
+  html[data-persona-hook="p5"] .siteplan-top-specs-box .sp-spec-item,
+  html[data-persona-hook="p6"] .siteplan-top-specs-box .sp-spec-item {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 2px !important;
+  }
+
+  html[data-persona-hook="p5"] .siteplan-top-specs-box .sp-spec-item span,
+  html[data-persona-hook="p6"] .siteplan-top-specs-box .sp-spec-item span {
+    font-size: 0.8125rem !important;
+  }
+
+  html[data-persona-hook="p5"] .siteplan-top-specs-box .sp-spec-item strong,
+  html[data-persona-hook="p6"] .siteplan-top-specs-box .sp-spec-item strong {
+    font-size: 0.90625rem !important;
+    margin-left: 0 !important;
+  }
+
+  html[data-persona-hook]:not([data-persona-hook="default"]) .btn-theme-page.btn-theme-prev,
+  html[data-persona-hook]:not([data-persona-hook="default"]) .btn-theme-page.btn-theme-next {
+    font-size: 0.8125rem !important;
+  }
+}
+
+/* Bottom bar labels: persona font scaling overflows the fixed tab width */
+html[data-persona-hook="p5"] #landingBottomBar .bottom-nav-tab .b-text,
+html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
+  font-size: 0.75rem !important;
 }

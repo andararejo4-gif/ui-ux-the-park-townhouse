@@ -18,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261210_metric_label_font" />
+  <link rel="stylesheet" href="styles.css?v=20261210_compact_eco_glow" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -2568,38 +2568,21 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </div>
 
                   <!-- PAKET 4: EKONOMIS (Mulai Rp 645 Jt) -->
-                  <div class="katalog-pkg-card package-ekonomis" id="pkgCardEkonomis">
+                  <div class="katalog-pkg-card package-ekonomis is-cta-compact" id="pkgCardEkonomis">
                     <div class="pkg-card-badge-row">
                       <span class="pkg-tier-badge tier-ekonomis">PAKET EKONOMIS</span>
                       <span class="pkg-status-pill">Fleksibel Bangun</span>
-                    </div>
-                    <div class="pkg-card-img-wrap">
-                      <img src="assets/drive/house.jpeg?v=20261203_official_renders"
-                        alt="Paket Ekonomis The Park Townhouse" class="pkg-card-img" />
-                      <span class="pkg-area-pill">LB 60–110 m² · Lahan Fleksibel</span>
                     </div>
                     <div class="pkg-card-body">
                       <h4 class="pkg-name">The Economic Choice</h4>
                       <div class="pkg-price-row">
                         <span class="pkg-price-val">Mulai Rp 645 Juta</span>
-                        <span class="pkg-price-note">Sesuai Ukuran LB Pilihan</span>
+                        <span class="pkg-price-note">LB 60–110 m² sesuai anggaran</span>
                       </div>
-                      <p class="pkg-desc">Opsi terjangkau dengan kebebasan menentukan luas bangunan (LB 60, 70, 75, 80,
-                        95, hingga 110 m²) sesuai kebutuhan dan anggaran keluarga.</p>
-                      <div class="pkg-spec-mini-grid">
-                        <div class="psmg-col"><span class="psmg-k">Pilihan LB</span><strong class="psmg-v">60–110
-                            m²</strong></div>
-                        <div class="psmg-col"><span class="psmg-k">Luas Tanah</span><strong class="psmg-v">63–125
-                            m²</strong></div>
-                        <div class="psmg-col"><span class="psmg-k">Kamar</span><strong class="psmg-v">2–4 KT · 1–3
-                            KM</strong></div>
-                        <div class="psmg-col"><span class="psmg-k">Klaster</span><strong class="psmg-v">Nagoya, Tokyo,
-                            Osaka</strong></div>
-                      </div>
+                      <p class="pkg-desc">Tentukan sendiri luas bangunan dan tata ruang sesuai kebutuhan keluarga.</p>
                       <div class="pkg-card-actions-group">
-                        <button type="button" class="btn-primary-forest btn-select-pkg"
-                          onclick="selectPackageTier('ekonomis')">
-                          <span>Pilih Paket Ekonomis &amp; Kustomisasi</span>
+                        <button type="button" class="btn-economis-cta" onclick="selectPackageTier('ekonomis')">
+                          <span>Pilih Paket Ekonomis</span>
                         </button>
                       </div>
                     </div>
@@ -3502,16 +3485,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
 
 
-                  <!-- Selector Luas Bangunan Fleksibel (Khusus Paket Ekonomis) -->
-                  <div class="page-insp-eco-lb-box" id="pageInspEcoLbBox" style="display: none;">
-                    <div class="eco-lb-head">
-                      <span class="eco-lb-title">Pilihan Luas Bangunan (Paket Ekonomis):</span>
-                      <span class="eco-lb-hint">Pilih opsi LB sesuai anggaran Anda:</span>
-                    </div>
-                    <div class="eco-lb-options-row" id="pageInspEcoLbOptions">
-                      <!-- Rendered dynamically: e.g. [LB 70 m²] [LB 95 m²] -->
-                    </div>
-                  </div>
+                  
 
                   <div class="kavling-specs-clean">
                     <div class="kavling-clean-row">
@@ -4845,50 +4819,54 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
            SURAT UNTUK CALON PENGHUNI POP UP MODAL
            ================================================================ -->
       <div class="surat-modal-backdrop" id="suratPrologueModal" onclick="handleSuratModalBackdropClick(event)">
-        <div class="surat-modal-card" onclick="event.stopPropagation()">
-          <button type="button" class="surat-modal-close-btn" onclick="closeSuratPrologueModal()" title="Tutup Surat">
+        <div class="surat-modal-card" role="dialog" aria-modal="true" aria-label="Surat untuk calon penghuni"
+          onclick="event.stopPropagation()">
+          <button type="button" class="surat-modal-close-btn" aria-label="Tutup Surat" onclick="closeSuratPrologueModal()"
+            title="Tutup Surat">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
           </button>
 
-          <div class="surat-wax-seal">
-            <img src="assets/drive/logo-tpt.png" alt="The Park Townhouse Seal" class="wax-seal-img" />
-            <div class="wax-seal-meta">
-              <span class="wax-badge">DOKUMEN RESMI · SUKOHARJO</span>
-              <span class="wax-date">18 November 2026</span>
+          <div class="surat-modal-letter">
+            <div class="surat-wax-seal">
+              <img src="assets/drive/logo-tpt.png" alt="The Park Townhouse Seal" class="wax-seal-img" />
+              <div class="wax-seal-meta">
+                <span class="wax-badge">DOKUMEN RESMI · SUKOHARJO</span>
+                <span class="wax-date">18 November 2026</span>
+              </div>
             </div>
-          </div>
 
-          <div class="surat-letter-head">
-            <span class="surat-kicker">SURAT UNTUK CALON PENGHUNI</span>
-            <h2 class="surat-headline">Sebuah alamat.<br />Begitu banyak arti.</h2>
-            <p class="surat-subline">Japandi Modern · Nagoya · Osaka · Tokyo · Sukoharjo</p>
-          </div>
+            <div class="surat-letter-head">
+              <span class="surat-kicker">SURAT UNTUK CALON PENGHUNI</span>
+              <h2 class="surat-headline">Sebuah alamat.<br />Begitu banyak arti.</h2>
+              <p class="surat-subline">Japandi Modern · Nagoya · Osaka · Tokyo · Sukoharjo</p>
+            </div>
 
-          <div class="surat-letter-body">
-            <p class="surat-lead">
-              Untuk Anda yang ingin menemukan tempat pulang,
-            </p>
-            <p>
-              Barangkali rumah yang Anda inginkan sederhana: ruang untuk meletakkan lelah, berkumpul bersama orang
-              terdekat, dan lingkungan yang membuat keseharian mengalir tenang.
-            </p>
-            <blockquote class="surat-pullquote">
-              "Semoga Anda menemukan bukan hanya rumah yang menarik untuk dilihat, tetapi rumah yang terasa tepat untuk
-              dijalani."
-            </blockquote>
-            <p>
-              Dengan arsitektur Japandi Modern dua lantai dan garasi dalam, The Park Townhouse menghadirkan fungsi ruang
-              yang hangat. Tiga klaster membawa ritme tersendiri: <strong>Nagoya</strong> dekat fasilitas bersama,
-              <strong>Osaka</strong> selaras denyut koridor kota, dan <strong>Tokyo</strong> menghadirkan ketenangan
-              privat. Cukup temukan yang paling sesuai dengan cara Anda menjalani hari.
-            </p>
-            <div class="surat-signature-block">
-              <span class="sig-note">Dengan hangat,</span>
-              <strong class="sig-name">The Park Townhouse Sukoharjo</strong>
-              <span class="sig-clusters">NAGOYA · OSAKA · TOKYO</span>
+            <div class="surat-letter-body">
+              <p class="surat-lead">
+                Untuk Anda yang ingin menemukan tempat pulang,
+              </p>
+              <p>
+                Barangkali rumah yang Anda inginkan sederhana: ruang untuk meletakkan lelah, berkumpul bersama orang
+                terdekat, dan lingkungan yang membuat keseharian mengalir tenang.
+              </p>
+              <blockquote class="surat-pullquote">
+                "Semoga Anda menemukan bukan hanya rumah yang menarik untuk dilihat, tetapi rumah yang terasa tepat untuk
+                dijalani."
+              </blockquote>
+              <p>
+                Dengan arsitektur Japandi Modern dua lantai dan garasi dalam, The Park Townhouse menghadirkan fungsi ruang
+                yang hangat. Tiga klaster membawa ritme tersendiri: <strong>Nagoya</strong> dekat fasilitas bersama,
+                <strong>Osaka</strong> selaras denyut koridor kota, dan <strong>Tokyo</strong> menghadirkan ketenangan
+                privat. Cukup temukan yang paling sesuai dengan cara Anda menjalani hari.
+              </p>
+              <div class="surat-signature-block">
+                <span class="sig-note">Dengan hangat,</span>
+                <strong class="sig-name">The Park Townhouse Sukoharjo</strong>
+                <span class="sig-clusters">NAGOYA · OSAKA · TOKYO</span>
+              </div>
             </div>
           </div>
 
@@ -5414,7 +5392,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261210_metric_label_font"></script>
+  <script src="app.js?v=20261210_p5p6_frames_surat"></script>
 </body>
 
 </html>

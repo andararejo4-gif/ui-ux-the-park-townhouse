@@ -9919,12 +9919,44 @@ function initSuratCintaMagazine() {
 }
 
 let hasAutoOpenedSuratPrologue = false;
+let suratModalFitFrame = 0;
+
+function fitSuratPrologueModal() {
+  const card = document.querySelector('#suratPrologueModal .surat-modal-card');
+  const letter = card && card.querySelector('.surat-modal-letter');
+  if (!card || !letter) return;
+  letter.style.zoom = '';
+  const cs = getComputedStyle(card);
+  const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  const gap = parseFloat(cs.rowGap) || 0;
+  const proceedBtn = card.querySelector('.btn-surat-modal-proceed');
+  const btnH = proceedBtn ? proceedBtn.offsetHeight : 0;
+  const available = card.clientHeight - padY - btnH - gap;
+  const natural = letter.offsetHeight;
+  if (available > 0 && natural > available) {
+    letter.style.zoom = String(Math.max(0.6, (available - 1) / natural).toFixed(3));
+  }
+}
+
+function scheduleSuratPrologueModalFit() {
+  cancelAnimationFrame(suratModalFitFrame);
+  suratModalFitFrame = requestAnimationFrame(() => {
+    fitSuratPrologueModal();
+    suratModalFitFrame = requestAnimationFrame(fitSuratPrologueModal);
+  });
+}
 
 function openSuratPrologueModal() {
   const modal = document.getElementById('suratPrologueModal');
   if (modal) {
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    scheduleSuratPrologueModalFit();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (modal.classList.contains('is-open')) scheduleSuratPrologueModalFit();
+      });
+    }
   }
 }
 
@@ -9933,8 +9965,21 @@ function closeSuratPrologueModal() {
   if (modal) {
     modal.classList.remove('is-open');
     document.body.style.overflow = '';
+    const letter = modal.querySelector('.surat-modal-letter');
+    if (letter) letter.style.zoom = '';
   }
 }
+
+window.addEventListener('resize', () => {
+  const modal = document.getElementById('suratPrologueModal');
+  if (modal && modal.classList.contains('is-open')) scheduleSuratPrologueModalFit();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const modal = document.getElementById('suratPrologueModal');
+  if (modal && modal.classList.contains('is-open')) closeSuratPrologueModal();
+});
 
 function handleSuratModalBackdropClick(event) {
   if (event.target && event.target.id === 'suratPrologueModal') {

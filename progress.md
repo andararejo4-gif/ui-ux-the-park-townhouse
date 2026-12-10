@@ -7253,3 +7253,52 @@
 - Changes: `app.js` memperluas `scalePxFontValue()` agar `minBase` juga mem-floor batas `px` di dalam `clamp(...)`; `styles.css` menaikkan `#panelBeranda .b-metric-cell span` menjadi `clamp(10px, 2.5vw, 11.5px)` dan mengatur `.beranda-metrics-grid` menjadi 2 kolom di layar sempit (`<=520px`) untuk `p5`/`p6`; `index.html` memperbarui cache `20261210_metric_label_font`.
 - Verification: `node --check app.js` OK; `node scratch/persona-font-check.js` PASS 37/37; pemeriksaan Beranda pada 390 px mengonfirmasi `.b-metric-cell span` membesar ke `14.16 px` (`p5`) dan `15.5 px` (`p6`) dengan grid 2 kolom, `overflow=0`, 0 error.
 - Status: done.
+
+### [2026-12-10] Progress #258: Rapikan Frame p5/p6 (Stats Bar, Spec Box, Bottom Bar) & Surat Modal Full-Screen Tanpa Scroll (`styles.css`, `app.js`, `index.html`)
+
+- Context: Pada hook `p5`/`p6`, sel `.siteplan-stats-grid` di Room 4 hanya 78,7 px sementara label `Prasarana` butuh 100 px (teks berdesakan), `.siteplan-top-specs-box` wrap tidak rata, label bottom bar melebihi tab 86 px, dan modal Surat Cinta overflow (scroll) 243-362 px.
+- Changes: `styles.css` membuat `.siteplan-stats-grid` 2x2 pada `<=520px` untuk `p5`/`p6`, menumpuk label/nilai `.sp-spec-item` dengan ukuran `rem` (13/14,5 px), mengecilkan `.b-text` bottom bar (`0.84375rem` p5, `0.875rem` p6), dan menjadikan surat modal full-screen `100dvh` tanpa border/scroll pada `<=640px` (close 44 px, badge/date `rem`); `app.js` menambahkan `fitSuratPrologueModal()` (zoom isi surat agar selalu muat, dipanggil saat open/resize/fonts ready, dihapus saat close) dan Escape untuk menutup modal; `index.html` membungkus isi surat dengan `.surat-modal-letter`, menambah `role="dialog"`/`aria-label`, dan memperbarui cache `20261210_p5p6_frames_surat`.
+- Verification: `node --check app.js/server.js/admin.js` OK; `persona-font-check.js` PASS 37/37; audit `p5`/`p6` pada 360/390/414 px semua tab dan Room 1-7 `overflow=0`, 0 error; modal `scrollable=false` di 360x640, 390x844, 414x896, 1280x800; klik Surat Cinta: open, Escape, tombol X, dan tombol proceed semua menutup, 0 error; stats bar label maks 99 px di sel 155 px; spec box item rata 42 px; bottom bar label maks 83 px di tab 86 px.
+- Status: done.
+
+### [2026-12-10] Progress #259: Surat Cinta Kembali Jadi Pop-Up Terpusat & Rapikan Label Bottom Bar/Pager p5/p6 (`styles.css`, `index.html`)
+
+- Context: Modal Surat Cinta sempat dibuat full-screen sehingga terasa memenuhi layar dan menyisakan ruang kosong besar; label bottom bar `Katalog Unit` dan tombol `Tema Sebelumnya` juga masih melewati batas tombol pada 360 px di `p5`/`p6`.
+- Changes: `styles.css` mengembalikan `.surat-modal-card` menjadi kartu popup terpusat (`height: auto`, `max-height: calc(100dvh - 24px)`, radius 24 px, backdrop padding 12 px) dengan zoom fit tetap aktif; mengecilkan `.b-text` menjadi `0.8125rem` (p5) dan `0.78125rem` (p6); memberi `font-size: 0.8125rem !important` pada `.btn-theme-page.btn-theme-prev` / `.btn-theme-page.btn-theme-next` via selector lebih spesifik agar menang dari stylesheet persona; `index.html` memperbarui cache `styles.css?v=20261210_surat_popup_labels2`.
+- Verification: `node --check app.js/server.js/admin.js` OK; `scratch/surat-popup-functional.js` PASS untuk default/p5/p6 di 360x640, 375x667, 390x844, 414x896 (kartu <= viewport - 16 px, margin kiri-kanan sama, radius 24 px, `scrollable=false`, tombol proceed terlihat, close 44x44, tutup via X/backdrop/Escape/proceed, `body.overflow` pulih, 0 error); `scratch/theme-pager-widths.js` PASS 360-520 px (teks 13 px di dalam tombol, `overflow=0`); audit `p5`/`p6` 360/390 semua tab + Room 1-7 `docOverflow=0`, tanpa `y-clip`, satu-satunya temuan tersisa adalah badge bookmark 4 px yang memang menonjol di sudut tombol; `persona-font-check.js` PASS 37/37.
+- Status: done.
+
+### [2026-12-10] Progress #260: Audit Frame p1-p4 & Stats Bar 2x2 untuk Semua Persona (`styles.css`, `index.html`)
+
+- Context: Audit p1-p4 (`?keluarga`, `?usaha`, `?profesional`, `?perantau`) di semua tab dan Room 1-7 menemukan label `Prasarana` keluar sel `.siteplan-stat-cell` pada `p2` (360/390) dan `p3` (360) karena grid 4 kolom hanya selebar 71 px, sementara label butuh 76-81 px. Temuan lain hanya badge bookmark 4 px yang memang desainnya.
+- Changes: `styles.css` memperluas aturan stats bar 2x2 (grid, padding sel, border pemisah baris/kolom) dari `p5`/`p6` menjadi `html[data-persona-hook]` di `<=520px`, sehingga p1-p4 ikut mendapat sel selebar 142 px; `index.html` memperbarui cache `styles.css?v=20261210_surat_popup_p1p4_stats`.
+- Verification: `node scratch/p1p4-frames-check.js` PASS semuanya (nav 360-414 muat, stats 2x2 sel 142-143 px dengan label maks 81 px, popup surat 4 ukuran layar tanpa scroll dan tombol terlihat, pager tema muat, `overflow=0`, 0 error); audit `p1`-`p4` 360/390 semua tab + UnitDetail + Room 1-7 `docOverflow=0`, 96 OK, tanpa `y-clip`/teks keluar parent selain badge bookmark; regression `p5`/`p6` `docOverflow=0`; `persona-font-check.js` PASS 37/37; CSS brace check 0 masalah.
+- Status: done.
+
+### [2026-12-10] Progress #261: Audit Default Tanpa Persona & Batasi Override Stats/Pager ke Persona Saja (`styles.css`, `index.html`)
+
+- Context: Audit default di 360/390 (semua tab, UnitDetail, Room 1-7) tidak menemukan frame berdesakan: stats 4 kolom muat (label maks 54 px di sel 71 px), nav dan pager tema muat, popup surat tanpa scroll. Namun selector `html[data-persona-hook]` ikut mengenai default karena `applyPersonaTypography()` menulis `data-persona-hook="default"`, sehingga default sempat berubah ke stats 2x2 dan pager 13 px.
+- Changes: `styles.css` membatasi aturan stats 2x2 dan pager tema ke `html[data-persona-hook]:not([data-persona-hook="default"])` agar desain default 4 kolom dan ukuran pager aslinya tetap; `index.html` memperbarui cache `styles.css?v=20261210_surat_popup_default_scope`.
+- Verification: `node scratch/default-frames-check.js` PASS (stats 4 kolom sel 71 px label maks 54 px, nav 360-414 muat, popup surat 4 ukuran layar tanpa scroll, pager 10,5 px muat, `overflow=0`, 0 error); audit default 360/390 24 OK, `docOverflow=0`, tanpa `y-clip` dan hanya badge bookmark yang menonjol 4 px; `scratch/p1p4-frames-check.js` PASS ulang semua; `persona-font-check.js` PASS 37/37; CSS brace check 0 masalah.
+- Status: done.
+
+### [2026-12-10] Progress #262: Audit Lengkap 375/414 untuk Default dan p1-p6 (`scratch`)
+
+- Context: Verifikasi akhir apakah frame masih terlalu dekat atau tidak rapi di lebar 375 dan 414 untuk default serta semua hook p1-p6, mencakup semua tab, UnitDetail, dan Room 1-7.
+- Changes: tidak ada perubahan kode aplikasi; menambah skrip audit `scratch/allhooks-375-414-audit.js`, `scratch/nav-375-414-check.js`, dan `scratch/allhooks-375-414-shots.js`.
+- Verification: 14 kombinasi (7 kondisi x 2 lebar) melaporkan `issues=0` (tanpa `docOverflow`, teks keluar parent, atau `y-clip`), stats OK (default 4 kolom, persona 2x2), popup surat OK di 375x667 dan 414x896 (tanpa scroll, tombol terlihat, close 44x44), pager tema OK, 0 console error; nav PASS semua (tab 85-86 px, tinggi 52 px, label maks 80 px, `overflow=0`); screenshot stats default 414, stats p6 375, surat p6 375, dan bottom bar p5 375 diperiksa dan rapi.
+- Status: done.
+
+### [2026-12-10] Progress #263: Audit Desktop 768/1024/1280 dan Perbaikan Label Bar serta Pill Fasilitas (`styles.css`, `index.html`)
+
+- Context: Audit lebar desktop 768, 1024, dan 1280 untuk default serta p1-p6 (semua tab, UnitDetail, Room 1-7) menemukan dua masalah: label bottom bar p5/p6 terpotong karena skala font persona (diperbaiki dengan selector ID `#landingBottomBar`), dan label pill "PEMERINTAHAN" di Beranda p6 1280 keluar 10 px dari baris karena nama fasilitas panjang mendorong pill `nowrap`.
+- Changes: `styles.css` menambah `flex-wrap: wrap` pada `.nearby-facility-top` agar pill turun baris saat ruang sempit; aturan label bar p5/p6 memakai `#landingBottomBar .bottom-nav-tab .b-text { font-size: 0.75rem !important; }`; `index.html` cache menjadi `styles.css?v=20261210_nearby_wrap`.
+- Verification: `node scratch/allhooks-desktop-audit.js` PASS 21/21 (7 kondisi x 3 lebar, `issues=0`, stats 4 kolom, nav/modal/pager OK, 0 error); `node scratch/p6-nearby-check.js` PASS di 360/390/768/1024/1280 (pill wrap, `docOverflow=0`); `node scratch/nav-375-414-check.js` PASS 28/28; `node --check` app/server/admin LULUS, CSS brace balance 0.
+- Status: done.
+
+### [2026-12-10] Progress #264: Kartu Paket Ekonomis Compact dan Glow Bottom Bar Lebih Halus (`index.html`, `styles.css`)
+
+- Context: Kartu `package-ekonomis` tampil sama besar dan menonjol seperti tiga paket utama, padahal posisinya alternatif fleksibel. Glow ikon aktif bottom bar juga terlalu pekat. User meminta kartu Ekonomis lebih kecil/tidak terhighlight atau berupa tombol kecil, dan cahaya bar lebih smooth.
+- Changes: `index.html` mengganti isi kartu Ekonomis menjadi panel ringkas `is-cta-compact` (tanpa gambar dan spec grid, badge + judul + harga + deskripsi singkat + tombol outline `btn-economis-cta`, `onclick` tetap `selectPackageTier('ekonomis')`), cache `styles.css?v=20261210_compact_eco_glow`; `styles.css` menambah gaya panel krem putus-putus tanpa shadow, badge `nowrap` dengan wrap baris, tombol outline tinggi 44 px, dan meredam glow ikon aktif dari `0 0 18px 0.7 / 0 4px 14px 0.45` menjadi `0 0 12px 0.32 / 0 3px 10px 0.22` di kedua aturan (base dan media mobile).
+- Verification: `node scratch/unit-mobile-audit.js` PASS 14/14 (360/390, default + p1-p6, `issues=0`, tombol 157-194 x 44 px di dalam kartu, tanpa clip); `node scratch/allhooks-desktop-audit.js` PASS 21/21; `node scratch/allhooks-375-414-audit.js` PASS 14/14 setelah skrip diperbaiki memaksa bar tampil; `nav-375-414-check.js` PASS 28/28; klik CTA p6 390 membuka Site Plan dengan toast benar dan 0 error; screenshot p1-p5 (390 dan 1024) identik: bg `rgb(251,249,245)`, border atas `solid 4px rgb(183,195,186)`, shadow `none`, glow bar seragam; `node --check` LULUS, CSS brace balance 0.
+- Status: done.
