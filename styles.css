@@ -34429,3 +34429,39 @@ html[data-persona-hook] .social-handle {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* Fix KPR income form: label spans full row, Analisa button never splits mid-word */
+.kpr-sim-income-label {
+  grid-column: 1 / -1 !important;
+  margin-bottom: 0 !important;
+  white-space: normal !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+.kpr-sim-income-btn {
+  white-space: nowrap !important;
+  min-width: max-content !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+@media (max-width: 480px) {
+  .kpr-sim-income-form {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .kpr-sim-income-btn {
+    width: 100% !important;
+  }
+}
+
+html[data-persona-hook="p5"] .kpr-sim-income-form,
+html[data-persona-hook="p6"] .kpr-sim-income-form {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+html[data-persona-hook="p5"] .kpr-sim-income-btn,
+html[data-persona-hook="p6"] .kpr-sim-income-btn {
+  width: 100% !important;
+}

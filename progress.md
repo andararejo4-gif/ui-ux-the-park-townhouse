@@ -7225,3 +7225,10 @@
 - Changes: `app.js` menambahkan `#room-2` dan `#room-7` ke pengecualian `setupRoomImagePanZoom()`; `styles.css` menambahkan `#room-2 .room-visual-img` dan `#room-7 .room-visual-img` ke `roomAutoZoomPulse` serta mengubah `.siteplan-top-specs-box` ke `repeat(2, minmax(0, 1fr))` dan `.sp-spec-item` agar membungkus rapi; `index.html` memperbarui cache `20261209_room27_no_zoom`.
 - Verification: `node --check app.js` OK; pemeriksaan Playwright `/?hadiah` (390 px) mengonfirmasi `room2: 0`, `room7: 0` `.room-zoom-controls`, seluruh `.sp-spec-item` `sw === cw` (`158`), `overflow=0`, dan `errs: []`.
 - Status: done.
+
+### [2026-12-10] Progress #257: Perbaiki Tata Letak Form Penghasilan KPR di Semua Hook (`index.html`, `styles.css`)
+
+- Context: Pada `.kpr-sim-income-form` (Beranda & Detail Unit), `<label>` tidak diberi `grid-column: 1 / -1`, sehingga pada grid 2 kolom label `Penghasilan Bulanan` terjepit di kolom kiri dan tombol `Analisa` terlempar ke baris kedua kolom sempit lalu terpotong (`Ana/lisa`).
+- Changes: `styles.css` memberi `grid-column: 1 / -1` pada `.kpr-sim-income-label`, `white-space: nowrap; min-width: max-content` pada `.kpr-sim-income-btn`, serta menumpuk 1 kolom (`minmax(0, 1fr)` + tombol 100%) pada `<= 480px` dan pada hook `P5`/`P6`. Cache `styles.css?v=20261209_kpr_income_layout` di `index.html`.
+- Verification: `node scratch/kpr-hooks-check.js` pada seluruh 7 hook (`default`, `?keluarga`, `?usaha`, `?profesional`, `?perantau`, `?upgrade`, `?hadiah`) menunjukkan `lblLines: 1`, `lblAboveInp: true`, `btnW: 326`, `btnH: 48`, `btnSingleLine: true`, dan `overflow: 0`.
+- Status: done.
