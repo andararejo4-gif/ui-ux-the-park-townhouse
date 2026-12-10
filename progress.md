@@ -7232,3 +7232,10 @@
 - Changes: `styles.css` memberi `grid-column: 1 / -1` pada `.kpr-sim-income-label`, `white-space: nowrap; min-width: max-content` pada `.kpr-sim-income-btn`, serta menumpuk 1 kolom (`minmax(0, 1fr)` + tombol 100%) pada `<= 480px` dan pada hook `P5`/`P6`. Cache `styles.css?v=20261209_kpr_income_layout` di `index.html`.
 - Verification: `node scratch/kpr-hooks-check.js` pada seluruh 7 hook (`default`, `?keluarga`, `?usaha`, `?profesional`, `?perantau`, `?upgrade`, `?hadiah`) menunjukkan `lblLines: 1`, `lblAboveInp: true`, `btnW: 326`, `btnH: 48`, `btnSingleLine: true`, dan `overflow: 0`.
 - Status: done.
+
+### [2026-12-10] Progress #255: Perbaikan Overlap Frame Room 1–7, Kontras Teks Room 4, Posisi `.facade-policy-box`, & Pil FAQ (`index.html`, `styles.css`)
+
+- Context: Perbaiki frame saling menimpa/terpotong di Room 2 (`#cerminVisualTag` di lengkung arch), Room 5 (`#facilityVisualFrame` di lengkung bawah), pil FAQ (`Semua Pertanyaan` / `Pembayaran`), teks gelap di `#room4FloorplanGallerySec`, serta pindahkan `.facade-policy-box` tepat di atas `.customizer-actions` pada Room 4.
+- Changes: `index.html` memindahkan `.facade-policy-box` ke atas `.customizer-actions` dan memperbarui cache `20261210_room_frames_contrast`; `styles.css` memusatkan `#room-2 #cerminVisualTag` di puncak arch, menambah padding bawah `#facilityVisualFrame .room-visual-overlay`, mengatur `flex-wrap: wrap` + `white-space: normal` pada `.faq-category-pills` / `.faq-cat-btn`, mengubah `#mapFilterDropdownBar` menjadi `height: auto; flex-wrap: wrap`, serta memberi warna terang (`#fbf9f4`, `#e5d3af`) pada `#room4FloorplanGallerySec`.
+- Verification: Pemeriksaan seluruh hook (`default`, `p1`–`p6`) mengonfirmasi `r2TagSafe: true`, `facadeAboveActions: true`, `r5PadBottom: 50.7`, `faqClip: false`, `overflow: 0`, kontras Room 4 `#fbf9f4` / `#e5d3af`, 0 error; `room156-room4-denah-check.js` 13/14 (1 gagal hanya karena cek lama mengharapkan tombol zoom di Room 2 & 7 yang memang sudah dihapus).
+- Status: done.
