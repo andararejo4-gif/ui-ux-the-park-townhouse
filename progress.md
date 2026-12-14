@@ -7619,3 +7619,10 @@
 - Changes: `styles.css` menyamakan `.top-header` menjadi `height: 61px; min-height: 61px; max-height: 61px; padding: 0 12px` di mobile (`auto` min-height `61px` saat `html[data-persona-hook]` aktif) dan `max(24px, calc((100% - 1240px) / 2 + 24px))` di `>=768px`; `index.html` memperbarui cache `20261214_room_navbar_parity`.
 - Verification: Pemeriksaan Playwright di `360/390/768/1280/1440 px` mengonfirmasi `.top-header` dan `.landing-navbar` identik (`h: 61px`, padding `12/24/44/124px`, `overflow: 0`, `errors: []`); `node scratch/verify-rooms-desktop-autolayout.js` PASS (`errors: []`).
 - Status: done.
+
+### [2026-12-14] Progress #306: Samakan Ukuran Font Navbar Room 1-7 dengan Beranda (`styles.css`, `index.html`)
+
+- Context: `.top-header .brand-title` di Room 1-7 sebelumnya tetap `11.5px` di tablet dan desktop, berbeda dari `.landing-navbar .brand-name` di Beranda (`13px` di 768-899px, `15px` di >=900px).
+- Changes: `styles.css` menyamakan `.top-header .brand-title` dan `.brand-subtitle` ke `13px`/`0.04em` (`768-899px`) dan `15px`/`0.06em` (`>=900px`), `.brand-subtitle` `10px`, serta `.replay-btn` & `.cards-pill` `12px` di `>=900px`; `index.html` memperbarui cache `20261214_room_navbar_fonts`.
+- Verification: Pemeriksaan Playwright di `390/768/1440 px` mengonfirmasi `titleFs` (`11.5px` / `13px` / `15px`), `titleLs` (`0.345px` / `0.52px` / `0.9px`), dan `subFs` (`10px`) identik antara Beranda dan Room 1-7, `overflow: 0`, `errors: []`.
+- Status: done.
