@@ -9408,33 +9408,7 @@ body {
   width: 100%;
 }
 
-#fasilitasDetail_superapp {
-  padding-left: clamp(16px, 4vw, 24px) !important;
-  padding-right: clamp(16px, 4vw, 24px) !important;
-  max-width: 500px !important;
-  margin: 0 auto !important;
-  box-sizing: border-box !important;
-}
-
-#fasilitasDetail_superapp .landing-section-card {
-  margin-bottom: 16px !important;
-  border-radius: 16px !important;
-}
-
-#fasilitasDetail_superapp .superapp-visual-showcase-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-#fasilitasDetail_superapp .sa-visual-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-#fasilitasDetail_superapp .sa-visual-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-}
+/* Super App subpage shares .fasilitas-subpage width and layout with Clubhouse */
 
 .fasilitas-subpage {
   display: flex;
@@ -9726,7 +9700,7 @@ body {
 /* Clubhouse Areas Grid with Rich Imagery */
 .clubhouse-areas-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
   gap: 10px;
   padding: 14px;
 }
@@ -9795,7 +9769,7 @@ body {
 /* Spacious Metrics Grid */
 .spacious-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
   gap: 10px;
 }
 
@@ -9830,7 +9804,7 @@ body {
 /* Floor Specs Grid */
 .floors-specs-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
   gap: 10px;
 }
 
@@ -9884,7 +9858,7 @@ body {
 /* Comfort Pillars Grid */
 .comfort-pillars-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
   gap: 10px;
   margin-bottom: 14px;
 }
@@ -32071,9 +32045,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 /* ==========================================================================
    SUPER APP LUXE (DARK HERO, MOSAIK FOTO, KARTU FITUR BERWARNA)
    ========================================================================== */
-#panelFasilitas #fasilitasDetail_superapp {
-  gap: 10px !important;
-}
+/* Super App detail shares Clubhouse .fasilitas-subpage layout & gap */
 
 .sa-luxe-hero {
   position: relative;
@@ -34988,6 +34960,15 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   /* Three clubhouse tiles share one row so the third card has no empty gap */
   .clubhouse-areas-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .spacious-metrics-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+
+  .floors-specs-grid,
+  .comfort-pillars-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   }
 }
 
