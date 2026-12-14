@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE PARK TOWNHOUSE — "Jalan Pulang"
+   THE PARK TOWNHOUSE - "Jalan Pulang"
    Mobile-First Zero-Scroll Fit, Unified Golden-Hour Lighting &
    Unhurried Luxury Transitions
    ========================================================================== */
@@ -417,6 +417,52 @@ body {
 .opening-overlay[data-stage='door-open'] .opening-caption {
   opacity: 0;
   transform: translateY(-6px);
+}
+
+.opening-tap-hint {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(229, 211, 175, 0.85);
+  pointer-events: none !important;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+}
+
+.opening-tap-hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #dfb96d;
+  box-shadow: 0 0 8px rgba(223, 185, 109, 0.65);
+  animation: openingHintPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes openingHintPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.opening-overlay[data-stage='idle'] .opening-tap-hint,
+.opening-overlay[data-stage='waiting'] .opening-tap-hint,
+.opening-overlay[data-stage='intro'] .opening-tap-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.opening-overlay[data-stage='spark'] .opening-tap-hint,
+.opening-overlay[data-stage='door-open'] .opening-tap-hint {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 /* ==========================================================================
@@ -1035,7 +1081,7 @@ body {
 }
 
 /* ==========================================================================
-   ROOM SECTIONS — ZERO-SCROLL MOBILE FIT & SILKY LUXURY TRANSITIONS
+   ROOM SECTIONS - ZERO-SCROLL MOBILE FIT & SILKY LUXURY TRANSITIONS
    ========================================================================== */
 
 .room-section {
@@ -1594,7 +1640,7 @@ body {
 }
 
 /* ==========================================================================
-   RUANG PETA (ROOM 03) — LEAFLET RADIUS ANALYZER & LOCATION DETAIL
+   RUANG PETA (ROOM 03) - LEAFLET RADIUS ANALYZER & LOCATION DETAIL
    ========================================================================== */
 
 .map-analysis-header {
@@ -3059,9 +3105,17 @@ body {
   min-height: 44px;
   padding: 6px 8px;
   font-size: 10.5px;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
-@media (min-width: 520px) {
+#room-3 .room-card {
+  container-type: inline-size;
+}
+
+@container (min-width: 480px) {
   #room-3 .distance-chips {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -4692,11 +4746,38 @@ body {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
 
+.siteplan-zoom-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #b39255 rgba(17, 51, 42, 0.08);
+}
+
+.siteplan-zoom-viewport::-webkit-scrollbar {
+  height: 8px;
+}
+
+.siteplan-zoom-viewport::-webkit-scrollbar-thumb {
+  background: #b39255;
+  border-radius: 999px;
+}
+
+.siteplan-zoom-stage {
+  position: relative;
+  width: 100%;
+  min-width: 100%;
+}
+
 .siteplan-img {
   width: 100%;
   height: auto;
   display: block;
   object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .siteplan-lots-overlay {
@@ -8163,7 +8244,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   SURAT CINTA — KALKULATOR PEMBAYARAN JAPANDI MODERN
+   SURAT CINTA - KALKULATOR PEMBAYARAN JAPANDI MODERN
    -------------------------------------------------------------------------- */
 
 .surat-calc-container {
@@ -10291,7 +10372,7 @@ body {
 }
 
 /* MANDATORY BOTTOM NAVIGATION BAR (Strict Rule 5) */
-/* MANDATORY BOTTOM NAVIGATION BAR (Strict Rule 5) — HIDDEN UNTIL CONFIGURATION SAVED */
+/* MANDATORY BOTTOM NAVIGATION BAR (Strict Rule 5) - HIDDEN UNTIL CONFIGURATION SAVED */
 /* MANDATORY FLOATING CAPSULE BOTTOM NAVIGATION BAR (Strict Rule 5 & User Color Palette) */
 .landing-bottom-bar {
   position: absolute;
@@ -10338,7 +10419,10 @@ body {
 }
 
 #phoneShell:has(#panelSitePlan.is-active) .bottom-bar-siteplan-action {
-  display: block;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  min-height: 0;
 }
 
 #phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar {
@@ -10349,6 +10433,14 @@ body {
   display: flex !important;
   transform: translateX(-50%) translateY(0);
   opacity: 1;
+}
+
+@media (max-width: 767.98px) {
+  /* Floating bar sits over the scroll padding; drop the capsule outline so it does not read as a frame. */
+  .landing-bottom-bar {
+    border-color: transparent !important;
+    box-shadow: 0 8px 22px rgba(17, 51, 42, 0.22) !important;
+  }
 }
 
 .bottom-nav-tab {
@@ -18592,6 +18684,17 @@ body {
   box-sizing: border-box;
 }
 
+/* Transparent room frames: content reads directly on the room backdrop, no border line. */
+.room-section .room-card,
+.room-section .room-card.compact-card,
+.room-section.room-peta-section {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 .room-section .room-title {
   font-size: clamp(18px, 4.4vw, 23px) !important;
   line-height: 1.25 !important;
@@ -26667,8 +26770,12 @@ box-shadow 0.25s ease;
 
 .ufg-card {
   display: block;
+  width: 100%;
+  padding: 0;
   color: inherit;
-  text-decoration: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   background: #ffffff;
   border: 1px solid #e8e2d5;
   border-radius: 10px;
@@ -26742,9 +26849,89 @@ box-shadow 0.25s ease;
   color: #7a5a1f;
 }
 
+#floorplanLightbox[hidden] {
+  display: none;
+}
+
+.floorplan-lightbox-lock {
+  overflow: hidden;
+}
+
+.floorplan-lightbox-dialog {
+  max-width: 1040px;
+}
+
+#floorplanLightbox .photo-lightbox-header {
+  gap: 12px;
+}
+
+#floorplanLightbox .lightbox-title-wrap {
+  min-width: 0;
+}
+
+#floorplanLightbox .lightbox-caption {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.floorplan-lightbox-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.floorplan-lightbox-zoom-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.floorplan-lightbox-zoom-label {
+  min-width: 48px;
+  color: #f7ecd6;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.floorplan-lightbox-stage {
+  display: block;
+  overflow: auto;
+  max-height: 76vh;
+  padding: 8px;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+}
+
+#floorplanLightbox .lightbox-main-img {
+  width: auto;
+  max-width: 100%;
+  max-height: none;
+  margin: 0 auto;
+}
+
 @media (max-width: 600px) {
   .ufg-grid {
     grid-template-columns: 1fr;
+  }
+
+  #floorplanLightbox .photo-lightbox-header {
+    align-items: flex-start;
+  }
+
+  #floorplanLightbox .lightbox-header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 }
 
@@ -27114,6 +27301,32 @@ box-shadow 0.25s ease;
   position: relative;
 }
 
+.siteplan-selected-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 6;
+  max-width: calc(100% - 64px);
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(17, 51, 42, 0.9);
+  border: 1px solid rgba(223, 185, 109, 0.65);
+  color: #fff8e8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.siteplan-selected-label[hidden] {
+  display: none;
+}
+
 .siteplan-unit-preview-card {
   position: static;
   margin: 8px 0 0;
@@ -27344,8 +27557,8 @@ box-shadow 0.25s ease;
 
 /* Overlay marker mengikuti rasio gambar, bukan tinggi kontainer yang kini memuat kartu. */
 #pageSiteplanMapContainer .siteplan-lots-overlay {
-  inset: 0 0 auto 0;
-  height: auto;
+  inset: 0;
+  height: 100%;
 }
 
 .kavling-house-visual-card.is-clickable {
@@ -30858,8 +31071,13 @@ box-shadow 0.25s ease;
 /* Site plan page: the bar holds one unit detail action instead of the tab row */
 #phoneShell:has(#panelSitePlan.is-active) .bottom-bar-siteplan-action {
   position: static;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
   width: 100%;
-  padding: 6px;
+  min-height: 0;
+  padding: 6px 0;
+  box-sizing: border-box;
 }
 
 #phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar {
@@ -30867,9 +31085,10 @@ box-shadow 0.25s ease;
 }
 
 .bottom-bar-siteplan-action .siteplan-bottom-cta {
+  flex: 1 1 auto;
   width: 100%;
-  min-height: 48px;
-  height: 48px;
+  min-height: 44px;
+  height: auto;
   margin: 0;
   padding: 0 18px;
   border-radius: 9999px !important;
@@ -31148,127 +31367,25 @@ box-shadow 0.25s ease;
   display: none !important;
 }
 
-/* Corner grip for resizing furniture directly on the canvas */
-.canvas-property-item .cpi-resize-handle {
-  position: absolute;
-  right: -16px;
-  bottom: -16px;
-  width: 44px;
-  height: 44px;
-  display: none;
-  cursor: nwse-resize;
-  touch-action: none;
-  z-index: 5;
-}
-
-.canvas-property-item:hover .cpi-resize-handle,
-.canvas-property-item.is-selected .cpi-resize-handle {
-  display: block;
-}
-
-.canvas-property-item .cpi-resize-handle::before {
-  content: '';
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  width: 11px;
-  height: 11px;
-  border-right: 2px solid #11332a;
-  border-bottom: 2px solid #11332a;
-  border-radius: 0 0 2px 0;
-  background: #f7ecd6;
-  box-shadow: 0 0 0 1px #ffffff;
-}
-
-.denah-canvas-size-bar {
+.studio-lock-notes {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  padding: 8px 10px;
-  margin-bottom: 10px;
-}
-
-.dcs-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
-  flex-wrap: wrap;
+  margin: 0 0 12px;
 }
 
-.dcs-label {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #dfb96d;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.dcs-hint {
-  font-size: 10.5px;
-  color: #94a3b8;
-}
-
-.dcs-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.dcs-step {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  border-radius: 10px;
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-  background: rgba(45, 106, 79, 0.35);
-  color: #f8fafc;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
+.studio-lock-chip {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  transition: background 0.18s ease, border-color 0.18s ease;
-}
-
-.dcs-step:hover {
-  background: rgba(45, 106, 79, 0.6);
-  border-color: #a7f3d0;
-}
-
-.dcs-step:active {
-  transform: scale(0.96);
-}
-
-.dcs-range {
-  flex: 1 1 140px;
-  min-width: 120px;
-  height: 44px;
-  accent-color: #34d399;
-  cursor: pointer;
-}
-
-.dcs-readout {
-  font-size: 11.5px;
-  color: #cbd5e1;
-  white-space: nowrap;
-}
-
-.dcs-readout strong {
-  color: #fcd34d;
-  font-weight: 800;
-}
-
-@media (max-width: 520px) {
-  .dcs-readout {
-    width: 100%;
-  }
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #f3efe6;
+  border: 1px solid #e0d6c2;
+  color: #5c6860;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 /* Landing navbar: tighter action cluster and slimmer bar */
@@ -32389,6 +32506,25 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
   box-sizing: border-box;
 }
 
+.spp-field-locked {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px dashed rgba(17, 51, 42, 0.22);
+  background: #f3f7f4;
+}
+
+.spp-locked-value {
+  font-size: 13px;
+  font-weight: 800;
+  color: #11332a;
+}
+
+.spp-locked-note {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #5c6860;
+}
+
 .spp-rot-head {
   display: flex;
   align-items: center;
@@ -33267,7 +33403,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 #phoneShell:has(#panelSitePlan.is-active) .bottom-bar-siteplan-action {
-  padding: 6px 0 0;
+  padding: 6px 0;
 }
 
 /* Cluster photo below the kavling quick selector */
@@ -33290,7 +33426,8 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 
 .cluster-photo-caption {
   position: absolute;
-  inset: auto 0 0 0;
+  /* Sit above the 52px dots row so title and label never overlap it. */
+  inset: auto 0 52px 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -33761,10 +33898,18 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 .page-guide-scrim {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  background: rgba(17, 51, 42, 0.55);
-  backdrop-filter: blur(1.5px);
+  background: rgba(17, 51, 42, 0.62);
+}
+
+.page-guide-scrim.is-spotlight {
+  inset: auto;
+  background: transparent;
+  border: 3px solid #dfb96d;
+  border-radius: 14px;
+  box-shadow: 0 0 0 9999px rgba(17, 51, 42, 0.66);
+  pointer-events: none;
 }
 
 .page-guide-card {
@@ -33873,10 +34018,6 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 .page-guide-highlight {
-  position: relative !important;
-  z-index: 9001 !important;
-  outline: 3px solid #dfb96d;
-  outline-offset: 4px;
   border-radius: 12px;
 }
 
@@ -34706,4 +34847,1345 @@ html[data-persona-hook] .social-handle {
 html[data-persona-hook="p5"] #landingBottomBar .bottom-nav-tab .b-text,
 html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   font-size: 0.75rem !important;
+}
+
+/* Keep the facility carousel and Ruang Hitung visual frame the same height
+   before and after chips or payment tabs change the card content below. */
+#room-5 #facilityVisualFrame,
+#room-6 .room-visual-frame.stagger-item {
+  flex: 0 0 auto !important;
+  height: clamp(250px, 38dvh, 420px) !important;
+  min-height: clamp(250px, 38dvh, 420px) !important;
+  max-height: clamp(250px, 38dvh, 420px) !important;
+}
+
+/* Soft white mist rising from the bottom edge of the Beranda hero photo. */
+#berandaTopVideoBanner .top-photo-cloud-mist {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: -8%;
+  height: clamp(96px, 34%, 168px);
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 88% at 16% 100%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.42) 46%, rgba(255, 255, 255, 0) 78%),
+    radial-gradient(ellipse 58% 96% at 52% 104%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.5) 44%, rgba(255, 255, 255, 0) 80%),
+    radial-gradient(ellipse 52% 86% at 88% 100%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.4) 46%, rgba(255, 255, 255, 0) 78%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.28) 34%, rgba(255, 255, 255, 0.72) 62%, rgba(255, 255, 255, 0.96) 86%, #ffffff 100%);
+  filter: blur(6px);
+}
+
+#panelBeranda #berandaTopVideoBanner .top-video-info-bar {
+  background: transparent !important;
+}
+
+#panelBeranda #berandaTopVideoBanner .top-video-caption {
+  color: #11332a !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 3px 12px rgba(255, 255, 255, 0.8) !important;
+}
+/* Desktop navigation: bottom bar tabs move into the top navbar on wide screens */
+.landing-desktop-nav {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .landing-desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0 auto;
+    padding: 0 12px;
+  }
+
+  .landing-desktop-nav-link {
+    position: relative;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: rgba(247, 236, 214, 0.78);
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .landing-desktop-nav-link:hover {
+    color: #dfb96d;
+    background: rgba(223, 185, 109, 0.1);
+  }
+
+  .landing-desktop-nav-link.is-active {
+    color: #dfb96d;
+    font-weight: 700;
+  }
+
+  .landing-desktop-nav-link.is-active::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 5px;
+    height: 2px;
+    border-radius: 2px;
+    background: #dfb96d;
+  }
+
+  .landing-desktop-nav-link:focus-visible {
+    outline: 2px solid #dfb96d;
+    outline-offset: 2px;
+  }
+
+  /* Navigation lives in the top navbar; Site Plan keeps its unit CTA dock */
+  #phoneShell:not(:has(#panelSitePlan.is-active)) .landing-bottom-bar {
+    display: none !important;
+  }
+
+  /* The desktop navbar already names the catalog page */
+  .unit-catalog-page-container .unit-navbar-header {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1100px) {
+  .katalog-packages-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .facility-spaces-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  /* The desktop navbar already names the Fasilitas hub */
+  .fasilitas-subpage .fasilitas-subpage-header {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Three clubhouse tiles share one row so the third card has no empty gap */
+  .clubhouse-areas-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Site Plan CTA dock and unit detail bar span the full landing scroll frame */
+#phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar,
+#phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar.is-visible {
+  left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+#phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar {
+  transform: translateY(140%);
+}
+
+#phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar.is-visible {
+  transform: translateY(0);
+}
+
+#phoneShell:has(#panelSitePlan.is-active) .bottom-bar-siteplan-action {
+  width: 100%;
+  padding: 6px 16px;
+}
+
+.unit-detail-sticky-bar {
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  transform: none !important;
+}
+
+/* Selected lot inspector fills the masterplan frame and the scheme grid auto-fits */
+#pageMasterPlan .kavling-detail-card,
+#secMasterPlan .kavling-detail-card {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+#pageMasterPlan .pbc-grid,
+#secMasterPlan .pbc-grid {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+/* Desktop rooms: content-sized grid replaces the fixed phone column */
+@media (min-width: 900px) {
+  .app-main {
+    max-width: 1240px !important;
+  }
+
+  .room-section,
+  .room-section.room-peta-section,
+  .room-section.room-rumah-section,
+  .room-section.room-bersama-section,
+  .room-section.room-hitung-section {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.45fr) minmax(380px, 0.75fr);
+    grid-auto-rows: max-content;
+    align-items: start;
+    align-content: start;
+    justify-content: stretch;
+    column-gap: 24px;
+    row-gap: 18px;
+    padding: 10px 24px calc(var(--bottom-bar-h, 72px) + 20px) !important;
+  }
+
+  .room-section > .room-progress-row {
+    grid-column: 1 / -1;
+  }
+
+  .room-section > .hero-dual-arch-stage,
+  .room-section > .room-visual-frame,
+  .room-section > .map-visual-card {
+    grid-column: 1;
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 16 / 10;
+  }
+
+  .room-section > .room-card,
+  .room-section > .room-card.compact-card {
+    grid-column: 2;
+    flex: none !important;
+    margin-top: 0 !important;
+    align-self: start;
+  }
+
+  /* Center the visual and card pair in the space under the progress row */
+  #room-1,
+  #room-2,
+  #room-3,
+  #room-5,
+  #room-6,
+  #room-7 {
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: stretch;
+  }
+
+  #room-1 > .hero-dual-arch-stage,
+  #room-2 > .room-visual-frame,
+  #room-3 > .map-visual-card,
+  #room-5 > .room-visual-frame,
+  #room-6 > .room-visual-frame,
+  #room-7 > .room-visual-frame,
+  #room-1 > .room-card,
+  #room-2 > .room-card,
+  #room-3 > .room-card,
+  #room-5 > .room-card,
+  #room-6 > .room-card,
+  #room-7 > .room-card {
+    align-self: center;
+  }
+
+  .room-section .room-step-label {
+    color: #6f5420 !important;
+  }
+
+  .room-section .step-dot {
+    background: rgba(17, 51, 42, 0.55);
+  }
+
+  .room-section .step-dot.is-active {
+    background: #9d7837;
+  }
+
+  /* Room 4 customizer sits on a dark card, so its headings need light ink */
+  #room-4 .customizer-card .detail-sec-title {
+    color: #f6f3ec !important;
+  }
+
+  #room-4 .customizer-card .filter-group-label {
+    color: #e5d3af !important;
+  }
+
+  #room-4 .customizer-card .addons-subtitle {
+    color: rgba(246, 243, 236, 0.68) !important;
+  }
+
+  /* Room 4: visual and specs share a row, plan and customizer span the frame */
+  #room-4 > .unit-tabs {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  #room-4 > #house360Frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  #room-4 > .siteplan-card,
+  #room-4 > .customizer-card {
+    grid-column: 1 / -1;
+  }
+
+  /* The grid clips the section's bottom padding at the last row, so the save action reserves the bar height itself. */
+  #room-4 .siteplan-actions {
+    padding-bottom: var(--bottom-bar-h, 72px);
+  }
+
+  /* Leaflet needs a real height; cap it on short viewports */
+  #room-3 > .map-visual-card {
+    height: clamp(360px, calc(100dvh - 260px), 520px) !important;
+    min-height: clamp(360px, calc(100dvh - 260px), 520px) !important;
+    aspect-ratio: auto;
+  }
+
+  .room-section > .map-visual-card #parkLeafletMap,
+  .room-section > .map-visual-card .park-leaflet-map {
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  /* Keep the overlapping arches together at a height that fits one screen */
+  /* Height-aware widths keep tall visuals clear of the fixed bottom bar */
+  #room-1 > .hero-dual-arch-stage {
+    width: min(100%, clamp(430px, calc((100dvh - 250px) * 0.8333), 560px)) !important;
+    max-width: 560px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 5 / 6;
+    margin: 0 auto !important;
+  }
+
+  /* Room 2 mirror stays portrait inside its visual column */
+  #room-2 > .room-visual-frame.mirror-frame {
+    width: min(100%, calc(100dvh - 280px)) !important;
+    max-width: 620px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto !important;
+  }
+
+  /* Room 5 scallop bottom needs extra height for its curved edge */
+  #room-5 > #facilityVisualFrame,
+  #room-6 > .room-visual-frame {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  #room-5 > #facilityVisualFrame {
+    width: min(100%, calc((100dvh - 260px) * 1.3333)) !important;
+    aspect-ratio: 4 / 3;
+  }
+
+  #room-6 > .room-visual-frame.stagger-item {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+}
+
+/* Opaque bar so scrolling room content never shows through the navigation */
+.room-bottom-bar {
+  background: linear-gradient(180deg, #0c2119 0%, #0a1913 100%) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+/* Soft selling frame and consistent desktop content gutters */
+.soft-sell-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.75fr);
+  gap: 26px;
+  align-items: center;
+  margin: 32px 0 18px;
+  padding: 26px 28px;
+  border: 1px solid #e6dfd2;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fbf9f4 0%, #f4efe4 100%);
+  box-sizing: border-box;
+  scroll-margin-top: 86px;
+}
+
+.ssf-copy {
+  min-width: 0;
+}
+
+.ssf-kicker {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #9d7837;
+}
+
+.ssf-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(21px, 2.1vw, 30px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #11332a;
+}
+
+.ssf-text {
+  max-width: 58ch;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #5c6860;
+}
+
+.ssf-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 26px;
+  border-left: 1px solid #e6dfd2;
+}
+
+.ssf-cta-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1b4538;
+}
+
+.ssf-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: #1b4538;
+  color: #f7ecd6;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.ssf-wa:hover {
+  background: #11332a;
+}
+
+.ssf-wa:active {
+  transform: translateY(1px);
+}
+
+.ssf-wa:focus-visible {
+  outline: 3px solid #dfb96d;
+  outline-offset: 3px;
+}
+
+.ssf-wa svg {
+  flex: 0 0 auto;
+}
+
+.ssf-note {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #5c6860;
+}
+
+#unitDetailView > .soft-sell-frame,
+.unit-detail-dome-sheet > .soft-sell-frame {
+  margin-top: 14px;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 767px) {
+  .soft-sell-frame {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin: 26px 0 12px;
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+
+  .ssf-cta {
+    padding-left: 0;
+    padding-top: 18px;
+    border-left: 0;
+    border-top: 1px solid #e6dfd2;
+  }
+
+  .ssf-title {
+    font-size: 22px;
+  }
+
+  .ssf-wa {
+    width: 100%;
+    min-height: 50px;
+  }
+}
+
+@media (min-width: 900px) {
+  #panelBeranda,
+  .surat-magazine-container,
+  .siteplan-page-container,
+  .fasilitas-main-hub,
+  .fasilitas-subpage,
+  .unit-catalog-page-container,
+  .mitra-page-container,
+  .unit-detail-page-container,
+  .salesos-page-container {
+    width: 100% !important;
+    max-width: 1240px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  .unit-detail-dome-sheet {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* Mid-page soft selling frame keeps the same language with a quieter rhythm */
+.soft-sell-frame.is-mid {
+  margin-top: 26px;
+  margin-bottom: 26px;
+}
+
+/* Economis is an alternative, not a fourth headline package */
+.katalog-ekonomis-note {
+  margin: 14px auto 0;
+  max-width: 420px;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+  color: #6b756d;
+}
+
+.btn-economis-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #6f5a34;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.btn-economis-link:focus-visible {
+  outline: 2px solid #9d7837;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 767px) {
+  .katalog-ekonomis-note {
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+/* Fasilitas switcher: one capsule, content fills the available frame width */
+.fasilitas-cluster-bar-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: block !important;
+  padding: 6px !important;
+  margin: 16px 0 18px !important;
+  background: #ffffff !important;
+  border: 1px solid #e6dfd2 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 8px 22px rgba(17, 51, 42, 0.06) !important;
+  box-sizing: border-box !important;
+}
+
+.fasilitas-cluster-bar-wrap .fasilitas-subpage-pills {
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  width: 100% !important;
+  max-width: none !important;
+  gap: 6px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
+
+.fasilitas-cluster-bar-wrap .fasilitas-subpage-pills .f-sub-pill {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px !important;
+  height: 44px !important;
+  border-radius: 999px !important;
+  white-space: nowrap;
+}
+
+/* Persistent guide entry points */
+.landing-navbar .landing-guide-btn {
+  color: #e5d3af !important;
+}
+
+.unit-detail-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: #f7ecd6;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.unit-detail-guide-btn:hover,
+.unit-detail-guide-btn:focus-visible {
+  background: rgba(247, 236, 214, 0.12);
+}
+
+.unit-detail-guide-btn:focus-visible {
+  outline: 2px solid #dfb96d;
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .room-section,
+  .room-section.room-peta-section,
+  .room-section.room-rumah-section,
+  .room-section.room-bersama-section,
+  .room-section.room-hitung-section {
+    align-content: start;
+  }
+}
+
+/* Center the desktop nav against the bar, not against uneven side groups */
+@media (min-width: 768px) {
+
+  .landing-navbar,
+  .landing-navbar.is-scrolled {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: 8px;
+  }
+
+  .landing-navbar .landing-brand {
+    justify-self: start;
+    min-width: 0;
+  }
+
+  .landing-navbar .landing-desktop-nav {
+    justify-self: end;
+    margin: 0;
+  }
+
+  .landing-navbar .landing-nav-actions {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .landing-navbar .brand-name {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .landing-navbar .landing-desktop-nav {
+    padding: 0;
+  }
+
+  .landing-navbar .landing-desktop-nav-link {
+    padding: 0 6px;
+  }
+}
+
+/* Unified light grading for every photograph except the Beranda top hero. */
+:root {
+  --photo-grade: sepia(0.07) saturate(1.02) brightness(1.03) contrast(1.04);
+}
+
+.hero-arch-img,
+.room-visual-img,
+.calc-unit-thumb,
+.bg-scene-layer,
+.top-video-player,
+.video-viewport-media,
+.b-unit-img-wrap img,
+.uic-img-wrap img,
+.cluster-card-img,
+.siteplan-map-img,
+.facility-showcase-img,
+.f-detail-hero-img,
+.ch-area-img,
+.hosp-service-img,
+.pillar-thumb-img,
+.theme-banner-img,
+.denah-display-img,
+.pkg-card-img,
+.siteplan-img,
+.psd-map-img,
+.price-card-thumb,
+.prc-thumb-img,
+.persona-unit-img,
+.castle-banner-img,
+.sa-luxe-photo img,
+.auth-visual img,
+.unit-detail-hero-img,
+#detailGalleryThumbStrip .gallery-thumb-item img,
+.cluster-photo-card .cluster-photo-slide img,
+.lightbox-main-img,
+.photo-lightbox-thumbs img,
+.door-interior-preview,
+.love-letter-poster .llp-photo img {
+  filter: var(--photo-grade) !important;
+}
+
+/* Love-letter posters, mounted every two content frames and sized by their contents. */
+.love-letter-poster {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 720px;
+  margin: clamp(14px, 2.2vw, 24px) auto;
+  padding: 0 clamp(14px, 2.6vw, 20px);
+  box-sizing: border-box;
+  justify-self: center;
+  align-self: center;
+}
+
+.llp-card {
+  position: relative;
+  display: grid;
+  grid-auto-flow: row;
+  grid-auto-rows: auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid #d9cfbc;
+  border-radius: 12px;
+  background: #fbf9f4;
+  color: #16241c;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(17, 51, 42, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.llp-card--letter {
+  grid-template-columns: clamp(84px, 22cqi, 146px) minmax(0, 1fr);
+}
+
+.llp-card:hover {
+  transform: translateY(-2px);
+  border-color: #c9b891;
+  box-shadow: 0 12px 26px rgba(17, 51, 42, 0.14);
+}
+
+.llp-card:active {
+  transform: translateY(0);
+}
+
+.llp-card:focus-visible {
+  outline: 3px solid #9d7837;
+  outline-offset: 3px;
+}
+
+.llp-photo {
+  position: relative;
+  min-height: 140px;
+  background: #11332a;
+}
+
+.llp-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.llp-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(17, 51, 42, 0) 58%, rgba(17, 51, 42, 0.2) 100%);
+  pointer-events: none;
+}
+
+.llp-letter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 2vw, 20px) clamp(16px, 2.4vw, 22px);
+  text-align: left;
+}
+
+.llp-letter::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(157, 120, 55, 0.24);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.llp-kicker {
+  display: block;
+  margin-bottom: 6px;
+  color: #6f5a34;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.llp-title {
+  max-width: none;
+  margin: 0 0 6px;
+  color: #11332a;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.llp-text {
+  max-width: 52ch;
+  margin: 0;
+  color: #4b584f;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.llp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.llp-sign {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.llp-sign-name {
+  color: #11332a;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.llp-sign-role {
+  color: #6b756d;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+}
+
+.llp-cta {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #11332a;
+  color: #f7ecd6;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  transition: background 0.18s ease;
+}
+
+.llp-card:hover .llp-cta {
+  background: #1b4538;
+}
+
+.llp-cta svg {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+}
+
+.llp-card--photo {
+  min-height: clamp(210px, 27vw, 250px);
+  border-color: #2b5547;
+  background: #11332a;
+  box-shadow: 0 10px 24px rgba(17, 51, 42, 0.16);
+}
+
+.llp-card--photo .llp-photo {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+.llp-card--photo .llp-photo img {
+  height: 100%;
+}
+
+.llp-card--photo .llp-photo::after {
+  background: linear-gradient(180deg, rgba(17, 51, 42, 0.04) 0%, rgba(17, 51, 42, 0.56) 100%);
+}
+
+.llp-card--photo .llp-letter {
+  z-index: 1;
+  align-self: end;
+  justify-self: start;
+  width: min(78%, 430px);
+  margin: clamp(12px, 2vw, 20px);
+  padding: clamp(14px, 2vw, 20px);
+  border: 1px solid rgba(157, 120, 55, 0.28);
+  border-radius: 9px;
+  background: rgba(251, 249, 244, 0.95);
+  box-shadow: 0 10px 20px rgba(17, 51, 42, 0.16);
+}
+
+.llp-card--photo .llp-letter::before {
+  inset: 5px;
+  border-radius: 6px;
+}
+
+.llp-card--photo .llp-text {
+  max-width: 44ch;
+}
+
+.llp-card--note {
+  width: min(100%, 560px);
+  margin-inline: auto;
+  border-color: #2f594b;
+  background: #11332a;
+  color: #f7ecd6;
+  box-shadow: 0 10px 24px rgba(17, 51, 42, 0.16);
+}
+
+.llp-card--note .llp-letter {
+  align-items: center;
+  padding: clamp(22px, 3.2vw, 32px) clamp(20px, 4vw, 38px);
+  text-align: center;
+}
+
+.llp-card--note .llp-letter::before {
+  inset: 8px;
+  border-color: rgba(229, 211, 175, 0.34);
+}
+
+.llp-card--note .llp-kicker {
+  margin-bottom: 9px;
+  color: #e5d3af;
+}
+
+.llp-card--note .llp-title {
+  color: #fbf9f4;
+  font-size: clamp(23px, 2.3vw, 30px);
+}
+
+.llp-card--note .llp-text {
+  max-width: 46ch;
+  color: #cdd6cf;
+  font-size: 12.5px;
+}
+
+.llp-card--note .llp-foot {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.llp-card--note .llp-sign {
+  align-items: center;
+}
+
+.llp-card--note .llp-sign-name {
+  color: #e5d3af;
+}
+
+.llp-card--note .llp-sign-role {
+  color: #aebbb2;
+}
+
+.llp-card--note .llp-cta {
+  min-width: min(100%, 210px);
+  background: #e5d3af;
+  color: #11332a;
+}
+
+.llp-card--note:hover .llp-cta {
+  background: #d8c294;
+}
+
+.llp-card--quote {
+  width: min(100%, 620px);
+  margin-inline: auto;
+  border-color: #d9cfbc;
+  background: #fbf9f4;
+}
+
+.llp-card--quote .llp-letter {
+  align-items: center;
+  padding: clamp(26px, 3.4vw, 38px) clamp(22px, 4.6vw, 44px);
+  text-align: center;
+}
+
+.llp-card--quote .llp-letter::before {
+  inset: 9px;
+  border-color: rgba(157, 120, 55, 0.32);
+  border-radius: 9px;
+}
+
+.llp-card--quote .llp-kicker {
+  margin-bottom: 10px;
+  color: #6f5a34;
+}
+
+.llp-card--quote .llp-title {
+  max-width: 22ch;
+  color: #11332a;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.16;
+}
+
+.llp-card--quote .llp-foot {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.llp-card--quote .llp-sign {
+  align-items: center;
+}
+
+.llp-card--quote .llp-sign-role {
+  display: none;
+}
+
+.llp-card--quote .llp-cta {
+  min-width: min(100%, 210px);
+  border: 1px solid #11332a;
+  background: transparent;
+  color: #11332a;
+}
+
+.llp-card--quote:hover .llp-cta {
+  background: #11332a;
+  color: #f7ecd6;
+}
+
+.llp-card--stamp {
+  width: min(100%, 600px);
+  margin-inline: auto;
+  grid-template-columns: clamp(96px, 24cqi, 144px) minmax(0, 1fr);
+  border-color: #d9cfbc;
+  background: #fbf9f4;
+}
+
+.llp-card--stamp .llp-photo {
+  min-height: 100%;
+}
+
+.llp-card--stamp .llp-photo::after {
+  display: none;
+}
+
+.llp-card--stamp .llp-letter {
+  justify-content: center;
+  padding: clamp(14px, 1.8vw, 18px) clamp(14px, 2.2vw, 20px);
+}
+
+.llp-card--stamp .llp-letter::before {
+  inset: 6px;
+  border-style: dashed;
+  border-color: rgba(157, 120, 55, 0.32);
+  border-radius: 7px;
+}
+
+.llp-card--stamp .llp-kicker {
+  margin-bottom: 4px;
+  font-size: 8.5px;
+}
+
+.llp-card--stamp .llp-title {
+  margin-bottom: 4px;
+  font-size: clamp(17px, 1.5vw, 20px);
+}
+
+.llp-card--stamp .llp-text {
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.llp-card--stamp .llp-foot {
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.llp-card--stamp .llp-sign-role {
+  display: none;
+}
+
+.llp-card--stamp .llp-cta {
+  padding: 0 10px;
+  font-size: 10.5px;
+}
+
+@media (max-width: 760px) {
+  .love-letter-poster {
+    width: 100%;
+    max-width: 540px;
+    margin: 14px auto 18px;
+    padding: 0 12px;
+  }
+
+  .llp-card--letter {
+    grid-template-columns: clamp(78px, 22cqi, 96px) minmax(0, 1fr);
+    border-radius: 10px;
+  }
+
+  .llp-photo {
+    min-height: 100%;
+  }
+
+  .llp-photo::after {
+    background: linear-gradient(90deg, rgba(17, 51, 42, 0) 55%, rgba(17, 51, 42, 0.22) 100%);
+  }
+
+  .llp-letter {
+    padding: 14px 14px 14px 16px;
+  }
+
+  .llp-letter::before {
+    inset: 6px;
+    border-radius: 7px;
+  }
+
+  .llp-kicker {
+    margin-bottom: 5px;
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .llp-title {
+    max-width: none;
+    margin-bottom: 4px;
+    font-size: 18px;
+    line-height: 1.15;
+  }
+
+  .llp-text {
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
+  .llp-foot {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .llp-sign-role {
+    display: none;
+  }
+
+  .llp-sign-name {
+    font-size: 14px;
+  }
+
+  .llp-cta {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .llp-card--photo .llp-letter {
+    width: min(82%, 360px);
+    margin: 10px;
+    padding: 13px 14px;
+  }
+
+  .llp-card--note .llp-letter {
+    padding: 20px 16px;
+  }
+
+  .llp-card--note .llp-title {
+    font-size: 21px;
+    line-height: 1.14;
+  }
+
+  .llp-card--note .llp-text {
+    font-size: 11.5px;
+  }
+
+  .llp-card--quote .llp-letter {
+    padding: 24px 18px;
+  }
+
+  .llp-card--quote .llp-title {
+    font-size: 22px;
+  }
+
+  .llp-card--stamp {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .llp-card--stamp .llp-letter {
+    padding: 12px 12px 12px 14px;
+  }
+
+  .llp-card--stamp .llp-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .llp-card--stamp .llp-cta {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .llp-card--letter {
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+
+  .llp-card--stamp {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+
+  .llp-title {
+    font-size: 17px;
+  }
+
+  .llp-text {
+    font-size: 11px;
+  }
+
+  .llp-cta {
+    padding: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .llp-card {
+    transition: none;
+  }
+
+  .opening-tap-hint,
+  .opening-tap-hint-dot {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Desktop navbar shares the lateral gutter of the page content frame */
+@media (min-width: 768px) {
+  .landing-navbar,
+  .landing-navbar.is-scrolled {
+    padding-left: max(24px, calc((100% - 1240px) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100% - 1240px) / 2 + 24px)) !important;
+  }
+
+  /* Surat Cinta uses the landing navbar on desktop; its in-page header is mobile only. */
+  .surat-navbar-header,
+  #suratNavbarHeader {
+    display: none !important;
+  }
+
+  /* One desktop gap between the top bar and the first content frame on every page. */
+  #panelBeranda .beranda-top-hero-unit {
+    margin-top: 16px !important;
+  }
+
+  #panelUnit .unit-catalog-page-container {
+    padding-top: 0 !important;
+  }
+
+  #panelUnit .unit-catalog-page-container > .katalog-package-section {
+    margin-top: 16px !important;
+  }
+
+  #panelFasilitas .fasilitas-subpage .fasilitas-cluster-bar-wrap {
+    margin-top: 16px !important;
+  }
+
+  #panelSuratCinta .surat-magazine-container > .surat-concept-filter-wrap {
+    margin-top: 16px !important;
+  }
+
+  #panelSitePlan {
+    gap: 16px !important;
+  }
+
+  #panelMitra .mitra-subpage-header + .landing-section-card {
+    margin-top: 16px !important;
+  }
+}
+
+/* Room 1-7 shares the same lateral and top margins as Beranda across mobile and desktop */
+.room-section,
+.room-section.room-peta-section,
+.room-section.room-rumah-section,
+.room-section.room-bersama-section,
+.room-section.room-hitung-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: clamp(14px, 3.8vw, 18px) !important;
+  padding-right: clamp(14px, 3.8vw, 18px) !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 768px) {
+  .top-header {
+    padding-left: max(24px, calc((100% - 1240px) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100% - 1240px) / 2 + 24px)) !important;
+  }
+
+  .app-main {
+    width: 100% !important;
+    max-width: 1240px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .room-section,
+  .room-section.room-peta-section,
+  .room-section.room-rumah-section,
+  .room-section.room-bersama-section,
+  .room-section.room-hitung-section {
+    width: 100% !important;
+    max-width: 1240px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-top: 16px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    box-sizing: border-box !important;
+  }
 }

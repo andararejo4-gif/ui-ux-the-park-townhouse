@@ -7315,4 +7315,300 @@
 - Context: User menetapkan domain produksi `theparktownhouse.giivepro.com`; konfigurasi masih memakai placeholder.
 - Changes: `deploy/nginx-the-park.conf` `server_name` menjadi `theparktownhouse.giivepro.com`; `deploy/README.md` perintah Certbot memakai domain asli dan menambah catatan Cloudflare (A record ke IP VPS, Proxy DNS only sampai sertifikat selesai).
 - Verification: DNS publik belum ada (`NXDOMAIN` dari 8.8.8.8), zona induk `giivepro.com` memakai Cloudflare. Record A subdomain harus dibuat setelah IP VPS diketahui; Certbot belum bisa dijalankan sebelum itu.
-- Status: done, menunggu DNS A record dan IP VPS.
+- Status: done.
+
+### [2026-12-10] Progress #267: Deploy Produksi VPS Sukoharjo (`theparktownhousesukoharjo.giivepro.com`)
+
+- Context: User memberi akses VPS `tartarus@77.216.192.122`, domain `theparktownhousesukoharjo.giivepro.com`, dan sudo sementara. Port 3000 dipakai aplikasi lain sehingga app memakai 3100. Sebelumnya domain menampilkan 9router karena belum ada vhost.
+- Changes: commit `bc33b6b` memperbarui domain dan port di `deploy/` serta `.env.example`. Di VPS: repo di `/home/tartarus/apps/the-park-townhouse`, `.env` dengan `PORT=3100` dan `COOKIE_SECURE=true`, PM2 online dan autostart systemd, vhost `/etc/nginx/sites-enabled/the-park.conf` (hasil Certbot menambah blok 443), sertifikat Let's Encrypt berlaku sampai 2027-03-10, `sqlite3` terpasang, cron backup 02:00 ke `/home/tartarus/backups`.
+- Verification: `nginx -t` sukses (warning hermes duplikat sudah ada sebelumnya), HTTP domain 301 ke HTTPS, beranda HTTPS 200 dengan title `The Park Townhouse`, `/admin` 200, `/api/health` ok, login/me/lots via HTTPS 200, backup uji 44K, PM2 service enabled.
+- Status: done. Password admin ada di `.env` server dan wajib diganti saat login pertama.
+
+### [2026-12-10] Progress #268: Laporan Harian Divisi TI Format L.4 dan Lampiran Screenshot
+
+- Context: User meminta laporan harian 10-12-2026 mengikuti format `Laporan_Harian_Divisi_TI_09-12-2026_Format_L4.pdf` beserta tangkapan layar halaman sebagai lampiran.
+- Changes: `scratch/l4-report-capture.js` menangkap enam layar produksi (beranda desktop dan mobile, ruang peta, ruang rumah, admin login, dialog wajib ganti password); `scratch/l4-report-build.js` merender `reports/laporan-2026-12-10/laporan.html` menjadi PDF A4 dengan header, footer, dan nomor halaman.
+- Verification: PDF 8 halaman di `C:/Users/ASUS/Downloads/Laporan_Harian_Divisi_TI_10-12-2026_Format_L4.pdf`; halaman 1-2 berisi 8 bagian format L.4, halaman 3-8 berisi 6 lampiran; screenshot diperiksa visual; console produksi hanya 401 wajar dari cek sesi sebelum login.
+- Status: done.
+
+### [2026-12-11] Progress #269: Gambar Pintu Ruang Tamu, Frame 04/07 dan 05/07 Stabil, Mist Putih Beranda
+
+- Context: User meminta gambar dalam rumah saat pintu terbuka, ukuran frame visual 04/07 dan 05/07 tetap saat chip fasilitas atau tab pembayaran diklik, dan cahaya atau awan putih smooth di bawah banner Beranda.
+- Changes: `index.html` memakai `assets/drive/dalam-6.png?v=20261211_door_room` untuk `doorInteriorPreview` di overlay buka dan tutup, menambah `div.top-photo-cloud-mist` di banner, menaikkan cache CSS ke `styles.css?v=20261211_door_room_mist`, dan membersihkan em dash lama di title, meta, tiga teks kuis, serta satu deskripsi referral; `styles.css` mengunci `#room-5 #facilityVisualFrame` dan `#room-6 .room-visual-frame.stagger-item` pada `flex: 0 0 auto` dengan tinggi `clamp(250px, 38dvh, 420px)`, menambah mist gradien putih ber-blur statis, membuat info bar transparan dan caption hijau tua dengan shadow putih, serta membersihkan em dash dan banner komentar dekoratif pada blok baru.
+- Verification: `node scratch/door-mist-frame-check.js` PASS 6/6 viewport (360, 375, 390, 414, 1024, 1440), mist 96 sampai 129 px z-index 3, caption `rgb(17,51,42)` dengan kontras 13.72:1 di atas putih, overflow 0, frame 04/07 sama sebelum dan sesudah klik, frame 05/07 sama sebelum dan sesudah tab, error 0; `unit-mobile-audit.js` 14/14, `allhooks-375-414-audit.js` 14/14, `allhooks-desktop-audit.js` 21/21, `nav-375-414-check.js` 28/28; `node --check app.js`, `server.js`, `admin.js` LULUS; CSS brace 4337/4337; grep em dash di `index.html` dan `styles.css` kosong.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #270: Pintu Masuk ke Ruang 01 dan Penomoran Label Ruang 01-07
+
+- Context: User meminta setelah pintu terbuka langsung masuk Ruang 01 PINTU DEPAN, lalu baru lanjut ke Ruang 02 RUANG CERMIN, dan label langkah setiap ruang diberi nomor 01-07.
+- Changes: `app.js` `finishOpening()` kini memanggil `goToRoomImmediate(1)`, `revealRoomStagger(1)`, `startHeroSparks()`, dan `updateRoomBottomBarUI(1)`; CTA `room-1` "Mulai perjalanan pulang" melanjutkan ke `room-2`; label di `index.html` menjadi `01 / 07 · PINTU DEPAN` sampai `07 / 07 · RUANG KUNCI`; cache `app.js` naik ke `v=20261211_entry_room1_steps`.
+- Verification: `scratch/entry-room1-check.js` PASS 5/5 (360x640, 375x667, 390x844, 414x896, 1024x768): room-1 aktif, pane 1 tampil, pane 2 tersembunyi, tujuh label persis 01-07, klik pane 1 pindah ke room-2, overflow 0, error 0; `node --check app.js` LULUS.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #271: Caption Kartu Foto Cluster SitePlan Tidak Menimpa Baris Dots
+
+- Context: Tangkapan layar kartu foto cluster di SitePlan menunjukkan judul dan label caption menimpa baris dots di bawah gambar.
+- Changes: `styles.css` `.cluster-photo-caption` memakai `inset: auto 0 52px 0` agar caption duduk tepat di atas baris dots 52 px, dengan satu komentar singkat untuk angka tersebut; `index.html` menaikkan cache CSS ke `styles.css?v=20261211_cluster_caption`.
+- Verification: `scratch/cluster-photo-inspect.js` PASS 6/6 (360, 375, 390, 414, 1024, 1440): `titleOverDots=0`, `subOverDots=0`, dots 4, overflow 0, error 0; screenshot `scratch/check-shots/cluster-photo-after-390.png`; `nav-375-414-check.js` 28/28 PASS; `unit-mobile-audit.js` 14/14 PASS; `allhooks-desktop-audit.js` 21/21 PASS; `node --check app.js`, `server.js`, `admin.js` LULUS; CSS brace 4337/4337.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #272: Peta CARTO, Label Kavling, Harga DB Ruang 06, Background Pintu, dan Guidance
+
+- Context: Peta menampilkan error akses tile, site plan belum punya label unit terpilih, background setelah pintu terbuka tidak sama dengan ruang depan, harga Ruang 06 memakai teaser bukan lot terpilih, dan guidance memakai blur serta kartu tidak mengikuti target.
+- Changes: `app.js` mengganti tile ke CARTO Voyager dengan atribusi OSM dan CARTO; menambah `selectedLotCluster` dan menetapkan cluster pada semua jalur pemilihan lot; `updatePaymentCalc()` memakai harga DB lot terpilih untuk cash, KPR, nama unit, dan ringkasan Ruang 07; guidance menghapus blur, memposisikan kartu di dekat highlight, menyimpan dan memulihkan posisi scroll panel aktif; `index.html` scene 1 memakai `dalam-6.png`, menambah label `siteplanSelectedLabel`, dan cache naik ke `v=20261211_final_fixes`; `styles.css` menambah gaya label dan scrim opacity.
+- Verification: `scratch/verify-guidance-map-price.js`: 6/6 tile CARTO loaded, 0 respons gagal, label `Kavling A.02 · Tersedia · 88 m²`, harga Ruang 06 `Rp 990 Juta` sama dengan DB, scrim `backdrop-filter: none` dan opacity `0.62`, kartu tidak menimpa target, scene pintu dan preview sama-sama `dalam-6.png`, overflow 0, error 0; `scratch/verify-guide-steps.js`: tiga langkah kartu tidak menimpa tombol target; `scratch/debug-guide-restore2.js`: scroll 420 kembali 420 setelah guide ditutup; `nav-375-414-check.js` 28/28 PASS; `node --check app.js`, `server.js`, `admin.js` LULUS.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #273: Navigasi Desktop di Navbar Atas
+
+- Context: Bottom bar mobile masih muncul sebagai dock melayang di desktop, dan navbar atas hanya terlihat di Beranda. Permintaan: pindahkan navigasi empat halaman ke navbar atas untuk desktop tanpa mengubah mobile atau tombol Pintu Awal.
+- Changes: `index.html` menambah `.landing-desktop-nav` berisi tautan Beranda, Katalog Unit, Fasilitas, Surat Cinta; cache naik ke `v=20261211_desktop_nav`. `app.js` menambah helper `canShowLandingNavbar`, `getActiveLandingTabNorm`, `syncLandingNavbarVisibility`, dan `syncLandingDesktopNavState`; switch tab dan scroll handler memakai helper tersebut; `closeUnitDetail()` memulihkan navbar; resize ikut menyinkronkan. `styles.css` menyembunyikan bottom bar desktop kecuali Site Plan, menata nav desktop forest green/gold dengan target 44 px dan active underline, menyembunyikan header duplikat Katalog Unit dan Fasilitas di desktop, serta grid paket 3 kolom dan fasilitas 4 kolom pada layar 1100 px ke atas.
+- Verification: `scratch/desktop-nav-check.js`: desktop Beranda/Unit/Fasilitas/SuratCinta navbar flex, bottom bar none, active link benar; Site Plan navbar none dan CTA bottom tampil; unit detail navbar none lalu pulih setelah close; overflow 0 dan error 0. `scratch/desktop-nav-mobile-check.js`: 16/16 PASS di 360/375/390/414, desktop nav none, bottom bar flex, navbar hanya Beranda, overflow 0. `scratch/desktop-nav-shots.js`: tanpa tabrakan brand-nav-actions di 768/800/1024/1280/1440, overflow 0. Screenshot `scratch/check-shots/desktop-after-*.png`. `node --check app.js`, `server.js`, `admin.js` LULUS; CSS brace 4354/4354.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #274: Tile Peta Tanpa Watermark dan Harga Sesuai Skema Pembayaran
+
+- Context: Peta menampilkan watermark diagonal `API KEY REQUIRED` dari tile CARTO. Header `calc-fixed-price-box` selalu memakai harga cash walau pengguna memilih Pay Later atau KPR.
+- Changes: `app.js` mengganti `BASE_TILE_URL` ke `tile.openstreetmap.org` tanpa `detectRetina`, menambah fallback sekali ke `services.arcgisonline.com` saat `tileerror`; `addBaseTileLayer` tetap dipakai semua peta. `updatePaymentCalc()` sekarang memilih harga dari skema aktif: Cash Keras dan Pay Later memakai `ck`, KPR memakai `kpr`; label header berubah menjadi `Estimasi Harga Cash Keras`, `Estimasi Harga Pay Later`, atau `Estimasi Harga KPR Bank`; harga Room 07 ikut skema. `index.html` menambah `id="calcPriceLabel"` dan cache naik ke `v=20261211_map_price_fix`.
+- Verification: `scratch/map-tile-check.js` PASS, Beranda 18/18, peta taman 1/1, detail 18/18, zoom 18 12/12, semua dari `tile.openstreetmap.org`, 0 status non-200, 0 error console. `scratch/verify-map-price-scheme.js` PASS: tanpa request CARTO, Cash `Rp 990 Juta`, Pay Later `Rp 990 Juta`, KPR `Rp 1,04 Miliar`, harga Room 07 mengikuti. `scratch/verify-map-fallback.js`: OSM diblokir, 18/18 tile Esri tampil. `scratch/verify-price-mobile.js`: 360/375/390/414 lolos, box overflow 0, label dan harga tidak bertumpuk, document overflow 0, error 0. `node --check app.js`, `server.js`, `admin.js` LULUS.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #275: Tile Peta Utama Dipindah ke Esri
+
+- Context: Screenshot baru menunjukkan OSM membalas halaman blokir 403 di banyak tile. Fallback lama tidak berguna karena halaman blokir OSM tetap dimuat sebagai gambar.
+- Changes: `app.js` menjadikan `services.arcgisonline.com` World Street Map sebagai provider utama; OSM hanya fallback bila host Esri error. Atribusi berubah ke `Tiles © Esri`. `index.html` menaikkan cache ke `v=20261211_esri_map`.
+- Verification: `scratch/map-tile-check.js` PASS, Beranda 18/18, peta taman 1/1, detail 18/18, zoom 18 12/12, semua dari `services.arcgisonline.com`, 0 status non-200, 0 request gagal, 0 error console. Screenshot mobile 390 `scratch/check-shots/map-esri-390.png` bersih tanpa watermark atau panel 403, 6/6 tile termuat. `scratch/verify-map-fallback.js` PASS: Esri diblokir, 18/18 tile OSM tampil. `scratch/verify-map-price-scheme.js` PASS, harga per skema tetap benar. `node --check app.js` LULUS.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #276: Grid Clubhouse Desktop Tiga Kolom
+
+- Context: Screenshot desktop Fasilitas menunjukkan tiga kartu area clubhouse memakai grid dua kolom, sehingga kartu Resort Pool menggantung sendirian di baris kedua.
+- Changes: `styles.css` menambah aturan desktop `@media (min-width: 768px)` yang membuat `.clubhouse-areas-grid` tiga kolom penuh. Mobile 390 tetap satu kolom, tablet 768 sampai desktop semua kartu satu baris. `index.html` menaikkan cache ke `v=20261211_clubhouse_grid`.
+- Verification: `scratch/clubhouse-grid-check.js` di 390, 768, 918, 1440: 390 satu kolom, 768/918/1440 tiga kolom dan ketiga kartu `sameRow: true`, overflow 0, error 0. Screenshot `scratch/check-shots/clubhouse-grid-918.png`. CSS brace 4356/4356.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #277: Harga Pay Later Ruang Hitung Memakai CT12 dan CT24
+
+- Context: Ruang Hitung menampilkan harga Pay Later memakai `ck`, padahal database punya kolom `ct12` dan `ct24` untuk tenor 12 dan 24 bulan.
+- Changes: `app.js` membaca `ct12` dan `ct24` dari `getUnitActivePricing()`; total Pay Later, DP 40%, sisa pokok, dan cicilan bulanan memakai total CT sesuai tenor; header dan ringkasan Ruang 07 ikut harga CT; `formatRupiahMillion()` menerima presisi maksimal agar nilai seperti 1.139 juta tampil `Rp 1,139 Miliar`; `index.html` cache naik ke `v=20261211_paylater_ct`.
+- Verification: `scratch/verify-paylater-ct.js` PASS untuk DB A.02: CT12 1.040.000.000 tampil `Rp 1,04 Miliar`, CT24 1.139.000.000 tampil `Rp 1,139 Miliar`, DP 416/456 jt, sisa 624/683 jt, cicilan 52,0/28,5 jt, header dan Ruang 07 sama; Cash tetap `Rp 990 Juta`, KPR tetap `Rp 1,04 Miliar`; 360/375/390/414 overflow 0, error 0. Screenshot `scratch/check-shots/paylater-ct12-390.png` dan `paylater-ct24-390.png`.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #278: Harga Pay Later Kalkulator Detail Unit Memakai CT12 dan CT24
+
+- Context: Kalkulator Simulasi Pembayaran di halaman detail unit masih menghitung Pay Later 12 dan 24 dari harga cash dikali 1,05 atau 1,15, bukan dari kolom DB.
+- Changes: `app.js` `recalculateDetailCalc()` membaca `ct12` dan `ct24` dari `getUnitActivePricing()`; harga jual, total pembayaran, DP 40%, DP netto, sisa, dan cicilan bulanan Pay Later memakai nilai CT; cash keras dan KPR tetap memakai `ck`; `index.html` cache naik ke `v=20261211_paylater_detail_ct`.
+- Verification: `scratch/verify-detail-paylater-ct.js` PASS untuk DB A.02: CT12 `Rp 1.040.000.000`, cicilan `Rp 52.000.000`, DP `Rp 416.000.000`, sisa `Rp 624.000.000`; CT24 `Rp 1.139.000.000`, cicilan `Rp 28.475.000`, DP `Rp 455.600.000`, sisa `Rp 683.400.000`; cash tetap `Rp 990.000.000`; 360/375/390/414 overflow 0, error 0. Screenshot `scratch/check-shots/detail-paylater-ct12-390.png` dan `detail-paylater-ct24-390.png`. `scratch/verify-paylater-ct.js` tetap PASS.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #279: Pay Later Surat Cinta dari CT12/CT24 DB dan Bottom Bar Tanpa Frame
+
+- Context: Kode kalkulator pembayaran Surat Cinta masih menurunkan harga Pay Later dari stage multiplier, dan bottom bar mobile tampil seperti kapsul berbingkai di area padding `.landing-content-scroll`.
+- Changes: `app.js` `recalculateSuratPayment()` memakai `getUnitActivePricing().ct12` dan `.ct24` untuk skema serta kartu perbandingan, dan menormalkan nilai unit lama seperti `A.2` lewat label klaster; `styles.css` menghapus border kapsul bottom bar di `<=767.98px` dan meredam shadow; `index.html` cache naik ke `v=20261211_surat_ct_frameless`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS; `scratch/verify-surat-paylater-ct.js` PASS 13/13 untuk B.02 (CT12 `Rp 733.000.000`, cicilan `Rp 36.650.000`; CT24 `Rp 803.000.000`, cicilan `Rp 20.075.000`; cash tetap `Rp 698.000.000`; alias `A.2` menjadi Osaka A.02); `scratch/verify-surat-ct-frameless.js` PASS di 360/375/390/414 (`borderColor` transparan, bar bukan anak `.landing-content-scroll`, overflow 0, error 0).
+- Status: done. Belum commit atau push. Catatan: markup kalkulator Surat Cinta lama sudah tidak ada di `index.html` saat ini, jadi verifikasi memakai harness DOM untuk fungsi yang sama.
+
+
+
+
+
+
+### [2026-12-11] Progress #280: Site Plan Bottom Action Flex Fill Frame Bar
+
+- Context: CTA `bottom-bar-siteplan-action` hanya menempati sebagian bar dengan jarak vertikal tidak simetris, jadi tidak mengisi frame bottom bar secara otomatis.
+- Changes: `styles.css` membuat `.bottom-bar-siteplan-action` pada Site Plan `display:flex; flex:1 1 auto; align-items:stretch; width:100%; padding:6px 0; box-sizing:border-box`, dan `.siteplan-bottom-cta` menjadi `flex:1 1 auto; width:100%; min-height:44px; height:auto` sehingga tombol mengisi frame dengan margin 6px; `index.html` cache naik ke `v=20261211_siteplan_action_full`.
+- Verification: `scratch/verify-siteplan-action-full.js` PASS di 360/375/390/414/1440; action mengisi tinggi bar 64px dengan margin samping sama, tombol 52px (margin 6px atas dan bawah), overflow 0, error 0. Screenshot `scratch/check-shots/siteplan-bottom-after-390.png` dan `siteplan-bottom-after-crop-390.png`.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #281: Site Plan Action dan Unit Detail Bar Memenuhi Frame Scroll
+
+- Context: `bottom-bar-siteplan-action` masih dibatasi lebar bottom bar kapsul, dan `unit-detail-sticky-bar` dibatasi 480px di tengah, sehingga keduanya tidak memenuhi frame `landing-content-scroll` terutama di desktop.
+- Changes: `styles.css` menambah override di akhir file: saat Site Plan aktif, `.landing-bottom-bar` menjadi `left:0; width:100%; max-width:100%; padding:0` dengan transform buka/tutup tanpa `translateX`, dan action memakai `padding:6px 16px`; `.unit-detail-sticky-bar` menjadi `left:0; right:0; width:100%; max-width:100%; transform:none`. `index.html` cache naik ke `v=20261211_bars_fill_frame`.
+- Verification: `scratch/verify-bars-fill-frame.js` PASS di 360/390/414/1440; action dan sticky bar sama lebar dengan frame (0 ke lebar viewport), CTA 16px dari tepi dan tinggi 52px, sticky bar 69px, overflow 0, error 0. Screenshot `scratch/check-shots/bars-frame-siteplan-390.png`, `bars-frame-unitdetail-390.png`, versi 1440 juga diambil. `scratch/verify-siteplan-action-full.js` dan `scratch/verify-surat-ct-frameless.js` PASS; `node --check` LULUS.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #282: Kartu Kavling Terpilih Auto Layout Penuh Frame
+
+- Context: Kartu `#pageLotInspector` di Site Plan desktop menyusut sekitar 316px dan berada di tengah karena `margin: 16px auto` menonaktifkan stretch flex, sehingga tidak mengikuti lebar frame scroll. Grid skema pembayaran juga terkunci 2 kolom.
+- Changes: `styles.css` menambah aturan `#pageMasterPlan/#secMasterPlan .kavling-detail-card` menjadi `width:100%; max-width:100%; margin-left:0; margin-right:0`, dan `.pbc-grid` memakai `repeat(auto-fit, minmax(120px, 1fr))`. `index.html` cache naik ke `v=20261211_inspector_autolayout`.
+- Verification: `scratch/verify-inspector-autolayout.js` PASS di 360/390/768/1024/1440; kartu sama lebar dengan parent (332 di 390, 1152 di 1440), pricelist mengisi kartu, grid tetap 2 kolom di mobile dan 4 kolom di desktop, overflow 0, error 0. Screenshot `scratch/check-shots/lot-inspector-after-390.png` dan `lot-inspector-after-1440.png`. `verify-bars-fill-frame.js`, `verify-siteplan-action-full.js`, `verify-surat-ct-frameless.js` PASS; `node --check` LULUS.
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #283: Laporan Harian Divisi IT 11-12-2026 Format L.4
+
+- Context: User meminta laporan harian atas pekerjaan 11 Desember 2026 (#269 sampai #282) mengikuti template `Laporan_IT_10-12-2026.pdf`, lengkap dengan snapshot halaman sebagai lampiran.
+- Changes: `reports/laporan-2026-12-11/laporan.html` berisi delapan bagian Format L.4 (ringkasan eksekutif, KPI-IT-01 sampai 06, evaluasi, ketergantungan lintas divisi, RCA dan 5W2H, rencana SMART, register risiko, pengesahan) serta 11 lampiran tangkapan layar di `reports/laporan-2026-12-11/shots/`; `scratch/l4-report-build-2026-12-11.js` merender PDF A4 dengan header, footer, dan nomor halaman; `scratch/pdf-pages.ps1` merender PDF menjadi PNG per halaman.
+- Verification: PDF `C:/Users/ASUS/Downloads/Laporan_IT_11-12-2026.pdf` 14 halaman A4, 3.151.358 byte, header dan footer tampil; snapshot `reports/laporan-2026-12-11/pages/page-01.png` sampai `page-14.png` diperiksa visual untuk halaman 1, 2, 3, 4, 5, 6, 7, dan 14 tanpa tumpang tindih; salinan snapshot ada di `C:/Users/ASUS/Downloads/Laporan_IT_11-12-2026_pages`; grep em dash pada `laporan.html` kosong.
+- Status: done untuk laporan. Fitur di dalam laporan tetap KUNING dan belum tuntas sampai UAT bertanda tangan. PDF dan snapshot di Downloads. Belum commit atau push.
+
+### [2026-12-11] Progress #284: Auto Layout Desktop Room 1-7
+
+- Context: Semua room masih memakai kolom ponsel 620px di tengah layar desktop, sehingga foto dan kartu sempit, banyak ruang kosong, dan konten room 2 serta room 4 melewati bottom bar.
+- Changes: `styles.css` menambah media `min-width:1024px` yang melebarkan `.app-main` ke 1240px dan mengubah `.room-section` menjadi CSS grid dua kolom content-sized (visual kiri, kartu kanan, progress row satu baris penuh). Room 4 memakai tab selebar frame, visual 16:9 di kiri, kartu spesifikasi di kanan, lalu site plan dan customizer selebar frame. Tinggi visual room 1, 2, dan 5 dibatasi mengikuti `100dvh` agar tidak menabrak bottom bar di layar desktop pendek. `index.html` cache naik ke `v=20261211_rooms_desktop_autolayout`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `scratch/verify-rooms-desktop-autolayout.js` PASS: room 1 stage bawah 738px vs bar atas 832px di 1440x900; room 4 customizer selebar 1152px, action bawah 793px vs bar 832px, overflowX 0; 360/375/390/414 horizontal overflow 0 dan console error 0 untuk room 1-7; screenshot room `desktop-room-*-final1440/final1280/final1024.png`, customizer `desktop-room-4-customizer-1440.png`, mobile `mobile-room-4-after-390.png`. Room 4 tetap dapat di-scroll di desktop (scrollHeight 1252 vs 848 di 1440).
+- Status: done. Belum commit atau push.
+
+### [2026-12-11] Progress #285: Bottom Bar Opak dan Breakpoint Desktop 900px
+
+- Context: User melaporkan konten room 2 (opsi 02 dan 03) terlihat menembus bottom bar transparan, dan lebar desktop efektif bisa di bawah 1024px sehingga grid desktop tidak aktif.
+- Changes: `styles.css` memindahkan breakpoint grid room ke `min-width:900px`, memberi `.room-bottom-bar` latar gradien hutan opak `#0c2119` ke `#0a1913` plus backdrop blur, dan membatasi tinggi kartu peta room 3 memakai `clamp(360px, calc(100dvh - 260px), 520px)` agar room 3 muat tanpa scroll di layar pendek. `index.html` cache naik ke `v=20261211_rooms_desktop_final`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS (tidak ada perubahan JS). `scratch/room-desktop-shots.js` di 900x700 dan 960x650: room 1-3, 5-7 fit penuh (scrollHeight = clientHeight), room 4 tetap scroll karena site plan dan customizer panjang, docOverflow 0, errors 0. `scratch/tmp-room2-leak.js` di 1920x650/600, 1440x700, 1366x600, 1024x600: kartu room 2 tidak menembus bar dan bar melaporkan gradient opak. `scratch/verify-rooms-desktop-autolayout.js` PASS: room 1 clear 738 vs 832, room 4 customizer action clear 793 vs 832, overflowX 0; 360/375/390/414 overflow 0, error 0. Screenshot `desktop-room-*-desktop900/desktop960/final960.png`, `leak-*`, `mobile-room-4-after-390.png`.
+- Status: done. Belum commit atau push.
+
+### [2026-12-13] Progress #286: Tema Soft Selling, Kunci Customizer, dan Panduan Fokus
+
+- Context: User meminta tema soft selling di semua halaman dengan frame CTA WhatsApp Mr. Andara, margin desktop seragam, panduan yang memfokuskan frame dengan opacity lalu kembali ke posisi awal, ukuran furnitur dan canvas terkunci, fasad tidak dapat dikustom, tambah ruang tanpa error, serta audit tombol.
+- Changes: `app.js` menambah `SOFT_SELL_FRAMES` dan `mountSoftSellFrames` untuk 9 frame di Beranda, Unit, SitePlan, Fasilitas (3 subpage), SuratCinta, Mitra, dan detail unit; semua CTA memakai `https://wa.me/628174983251` dengan pesan per halaman. Furnitur kehilangan handle resize dan input ukuran, diganti nilai terkunci plus rotasi; canvas dan kontrol LB terkunci dengan chip catatan. `placeCustomRoomOnFloor` memakai ID unik dan fallback render sehingga tambah ruang tidak error. Panduan memakai scrim fixed dengan lubang transparan dan border emas, lalu `restorePageGuideView` mengembalikan scroll snapshot. `styles.css` menambah gaya frame soft sell, chip kunci, scrim spotlight, dan penyamaan frame desktop 1240px plus gutter 24px. `index.html` menaikkan cache ke `v=20261213_softsell_locks` dan memperbaiki dua tautan WhatsApp placeholder ke nomor Andara.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `scratch/verify-softsell-locks.js` dan `scratch/verify-customizer-ui.js` PASS: frame desktop 1192px dan mobile 354-383px, tambah 2 ruang via klik UI menjadi 12 ruang tanpa error, `locked:true`, `resizeHandle:false`, `widthInput:false`, `canvasBar:false`, `lbDisabled:true`, overflow 0, console error 0. `scratch/verify-rotate-guide.js` membuktikan rotasi masih bekerja pada 3 properti dan `scratch/verify-guide-restore-isolated.js` mengembalikan scroll 360 ke 360. `scratch/audit-buttons.js` menemukan 107 handler inline tanpa fungsi hilang, 11 tautan WA ke satu nomor, 0 tautan kosong, dan semua tab berpindah tanpa error. `scratch/verify-rooms-desktop-autolayout.js` dan `scratch/verify-bars-fill-frame.js` PASS.
+- Status: done. Belum commit atau push.
+
+### [2026-12-13] Progress #287: Perbaikan Fokus Panduan dan Verifikasi Soft Selling
+
+- Context: Panduan halaman sempat kehilangan fokus pada target besar (paket Beranda, peta Site Plan, kantong Mitra) sehingga kartu panduan menutupi frame yang disorot, terutama di mobile.
+- Changes: `app.js` mengganti selector panduan Beranda ke `#berandaPackageCard`, Site Plan ke `#pageSiteplanMapContainer`, dan Mitra ke `#mitra-pocket-card.pocket-a`; `highlightPageGuideTarget` kini menyelaraskan target ke atas bila tidak ada ruang kartu di atas atau bawah. `index.html` menaikkan cache `app.js` ke `20261213_guide_fix`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `node scratch/verify-softsell.js` 89/89 PASS (panduan 17 langkah desktop, spotlight, scroll restore, frame soft sell, Economis, kapsul fasilitas, customizer, room 1-7, 360/375/390/414, console error 0). `node scratch/diag-guide-mobile.js` tidak menemukan target tertutup atau kartu keluar layar di 360/375/390/414.
+- Status: done. Belum commit atau push.
+
+### [2026-12-13] Progress #288: Navbar Desktop Terpusat dan Jarak Pil Fasilitas
+
+- Context: `.landing-desktop-nav` bergeser ke kanan karena flex `space-between` membagi sisa ruang dari grup kiri dan kanan yang lebarnya berbeda. Kapsul `.fasilitas-cluster-bar-wrap` hanya berjarak 4px dari navbar sehingga terlihat menempel.
+- Changes: `styles.css` mengubah `.landing-navbar` menjadi grid `minmax(0,1fr) auto minmax(0,1fr)` pada lebar 768px ke atas, dengan brand rata kiri, nav tepat tengah, dan aksi rata kanan; teks brand disembunyikan di 768-899px agar nav tidak bertabrakan. Margin atas `.fasilitas-cluster-bar-wrap` naik dari 4px ke 16px dan margin bawah 18px. `index.html` menaikkan cache `styles.css` ke `20261213_nav_center`.
+- Verification: `node scratch/verify-nav-fas.js` 16/16 PASS. Nav center sama dengan center bar (delta 0) di 768/800/900/1024/1280/1440, tanpa tumpang tindih dan overflow 0. Jarak kapsul fasilitas ke navbar 16px di 1440 dan 390. `node scratch/verify-softsell.js` 89/89 PASS, `node --check app.js/server.js/admin.js` LULUS, error 0.
+- Status: done. Belum commit atau push.
+
+### [2026-12-13] Progress #289: Brand Tablet Tetap Tampil dan Nav Tetap Terpusat
+
+- Context: Progress #288 menyembunyikan teks brand di 768-899px. User meminta brand tetap tampil penuh sementara nav tetap tepat di tengah navbar.
+- Changes: `styles.css` menghapus aturan sembunyikan `.landing-brand-text`, lalu pada media 768-899px menurunkan `.brand-name` ke 13px, memakai letter-spacing 0.04em, padding container nav 0, dan padding link 0 6px. Brand tetap satu baris dan logo 44px tidak diubah. `index.html` menaikkan cache `styles.css` ke `20261213_nav_brand_visible`.
+- Verification: `node scratch/verify-nav-fas.js` 22/22 PASS. Delta center nav 0 di 768/800/900/1024/1280/1440; brand terlihat, tidak terpotong, satu baris; clearance brand ke nav 9px di 768 dan 25px di 800; overflow 0. `node scratch/verify-softsell.js` 89/89 PASS. Screenshot `scratch/shots-verify/nav-fas-Beranda-800.png` menunjukkan brand satu baris dan nav terpusat.
+- Status: done. Belum commit atau push.
+
+### [2026-12-13] Progress #290: Tombol Simpan Kavling Room 4 Terlihat di Desktop
+
+- Context: Pada room 4 desktop, scroll maksimal berhenti dengan `.btn-save-siteplan` 49px di bawah bottom bar. Padding bawah section diabaikan grid room saat baris terakhir dirender, sehingga tombol tidak pernah terlihat penuh.
+- Changes: `styles.css` menambah `#room-4 .siteplan-actions { padding-bottom: var(--bottom-bar-h, 72px); }` di media `min-width:900px` agar tombol naik di atas bar. Mobile tidak berubah. `index.html` menaikkan cache `styles.css` ke `20261213_room4_save_visible`.
+- Verification: `node scratch/verify-room4-save.js` 12/12 PASS. Di 1440/1280/900 tombol berjarak 19-20px di atas bar, terdeteksi sebagai elemen teratas, klik membuka customizer dan banner sukses; 390 gap 28px. `node scratch/verify-softsell.js` 89/89 PASS, error 0. Screenshot `scratch/shots-verify/room4-real-scrolled-1440.png`.
+- Status: done. Belum commit atau push.
+
+### [2026-12-13] Progress #291: Frame Room 6 Sama dengan Room Lain
+
+- Context: Frame visual room 6 desktop terkunci di tinggi `clamp(250px, 38dvh, 420px)` sehingga tampil mendatar 2.2:1, berbeda dari room lain yang memakai rasio 16:10.
+- Changes: `styles.css` menambah override `#room-6 > .room-visual-frame.stagger-item` di media `min-width:900px`: `flex: 1 1 auto`, `height: auto`, `min-height: 0`, `max-height: none` dengan `!important` agar mengalahkan aturan fixed-height yang lebih spesifik. Mobile tidak berubah. `index.html` menaikkan cache `styles.css` ke `20261213_room6_frame`.
+- Verification: `node scratch/verify-room6-frame.js` 23/23 PASS. Rasio room 6 1.58-1.59 di 900/1024/1280/1440, selisih maksimal 0.06 dari room 7, frame selalu di atas bottom bar dengan jarak 84-197px, overflow 0, error 0. Di 390x844 frame tetap 1.12 tanpa overflow. `node scratch/verify-room4-save.js` 12/12 PASS, `node scratch/verify-softsell.js` 89/89 PASS.
+- Status: done. Belum commit atau push.
+
+### [2026-12-14] Progress #292: Nav Kanan, Poster Surat Cinta, Grade Foto Seragam, Pintu Drive
+
+- Context: User meminta nav desktop menempel ke aksi kanan, poster soft selling bernada surat cinta di setiap halaman, kontras cahaya semua foto disamakan kecuali hero atas, dan foto pintu awal serta latar ruang 1 diganti dari folder Drive.
+- Changes: `styles.css` mengubah grid navbar 768px ke atas menjadi `minmax(0,1fr) auto auto` dengan jarak 8px dan nav `justify-self:end`; menambah `--photo-grade` dan menerapkannya ke seluruh foto (room, paket, site plan, fasilitas, galeri, lightbox, scene latar, pintu) dengan `!important`, kecuali `.top-photo-img`; menambah gaya `.love-letter-poster` responsif.
+- Changes: `app.js` menambah 9 poster `SURAT UNTUK ANDA` (Beranda, Unit, SitePlan, 3 subpage Fasilitas, SuratCinta, Mitra, UnitDetail) yang seluruh kartunya menuju WhatsApp Mr Andara 628174983251 dengan pesan hangat.
+- Changes: `assets/drive/int-r-tamu-1.jpg` diunduh dari folder Drive `1M2PLzyFaFh5CUnd7pii0krNuOPN0ai9U` (INT-R.TAMU 1) lalu dioptimalkan ke 1920px; dipakai untuk preview buka pintu, preview pintu tutup, dan latar ruang 1. Cache `index.html` naik ke `20261214_love_letter`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `node scratch/verify-love-letter.js` 133/133 PASS (nav, 9 poster, filter seragam, hero dikecualikan, foto Drive, 360/375/390/414, overflow 0, console 0). `node scratch/verify-softsell.js` 89/89 PASS. `node scratch/verify-nav-fas.js` 22/22 PASS.
+- Status: done. Belum commit dan belum push.
+
+### [2026-12-14] Progress #293: Zoom Nagoya, Panorama, Lightbox Denah, dan Customizer Taman
+
+- Context: User meminta site plan Nagoya bisa digeser dan diperbesar tanpa kehilangan pemilihan kavling, animasi panorama ruang 4 tidak berhenti setelah klik halaman, pil kavling tidak membuka detail unit, denah rumah punya tombol tutup saat diperbesar, label seksi ruang 4/7 dibersihkan, panduan SitePlan tidak error, surat cinta lebih singkat, dan customizer denah kembali dengan ruangan anti-tumpuk serta area kosong menjadi taman.
+- Changes: `index.html` membungkus dua peta site plan dengan `.siteplan-zoom-viewport` dan `.siteplan-zoom-stage`, menambah kontrol geser dan zoom 100-250% yang hanya tampil untuk Nagoya. Modal `#floorplanLightbox` ditambah tombol tutup 44px, zoom, dan Escape. `#customizerCard` tidak lagi disembunyikan sebelum kavling dikonfirmasi.
+- Changes: `app.js` menambah `applySiteplanZoom`, `syncSiteplanZoomForCluster`, `setSiteplanZoom`, dan `panSiteplanSide`; marker tetap memakai handler pilih kavling. Perbaikan panorama membuat `onPointerUp` hanya mereset idle saat benar-benar menggeser panorama. Handler navigasi ganda pada pil kavling dihapus. Panduan halaman memakai cek visibilitas nyata, retry target pertama, dan guard posisi kartu. Surat cinta dipersingkat menjadi dua kalimat.
+- Changes: Drag ruangan kini menolak posisi yang bertumpuk tanpa `slideRoomWalls` atau pengecilan tetangga. Rotasi hanya ditolak bila bertumpuk atau keluar kanvas. `fillCanvasGapsWithGarden` mengisi sel kosong dengan ruangan `Taman` saat simpan, lalu menyimpan layout. Semua markup `.detail-sec-tag` dan `.detail-sec-desc` dihapus.
+- Changes: `styles.css` menambah gaya viewport dan kontrol zoom, modal denah, serta memperbaiki grid desktop room 4 dari `grid-auto-rows: auto` ke `max-content` agar kartu site plan dan customizer tidak bertumpuk. Cache `index.html` naik ke `20261214_nagoya_zoom_fix`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `node scratch/check-new-requests.js` 28/28 PASS di 1280 dan 390. `node scratch/check-responsive-new.js` 12/12 PASS di 360/375/390/414 tanpa overflow. `node scratch/check-desktop-grid-overflow.js` 4/4 PASS di 900/1024/1280/1440 tanpa tumpang tindih kartu. `node scratch/check-custom-layout-save.js` membuktikan simpan bertumpuk ditolak, simpan dengan celah menghasilkan 2 taman, layout tersimpan, dan error 0. `node scratch/check-floorplan-lightbox.js` PASS untuk tombol tutup 44px, zoom, klik tutup, dan Escape. `node scratch/check-panorama-click.js` PASS karena panorama tetap bergerak setelah klik. `node scratch/diag-siteplan-guide.js` PASS 3 langkah di 1280 dan 390 dengan console error 0. `node scratch/verify-softsell.js` 89/89 PASS.
+- Status: done. Belum commit dan belum push.
+
+### [2026-12-14] Progress #294: Poster Surat Cinta Ringkas
+
+- Context: User meminta `.love-letter-poster` tampil sebagai poster tetapi jauh lebih kecil dan tidak memakan banyak tempat.
+- Changes: `styles.css` mengubah poster dari kartu vertikal 960px menjadi kartu horizontal maksimal 640px dengan foto 124px. Padding, radius, shadow, judul, teks, tanda tangan, dan CTA diperkecil. Di bawah 760px foto menjadi 84px, teks 11.5px, dan CTA mengisi sisa lebar dengan tinggi 44px. Di bawah 380px foto 72px. Peran marketing disembunyikan di mobile agar baris tanda tangan tetap satu baris.
+- Changes: `app.js` memendekkan isi surat menjadi satu kalimat ajakan. `index.html` menaikkan cache `styles.css` dan `app.js` ke `20261214_love_letter_compact`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `node scratch/check-love-letter-compact.js` 48/48 PASS di Beranda, SitePlan, dan Unit pada 360/375/390/414/1280/1440. Tinggi kartu 193-197px di mobile dan 183-185px di desktop, CTA 44px, overflow horizontal 0, console error 0.
+- Status: done. Belum commit dan belum push.
+
+### [2026-12-14] Progress #295: Scroll Horizontal Filter Surat Cinta
+
+- Context: `.surat-concept-filter-bar` tidak bisa digeser dengan roda mouse. CSS sebenarnya memakai `overflow-x: auto`, sentuhan sudah bekerja, tetapi scrollbar global disembunyikan dan roda vertikal tidak menggeser sumbu horizontal.
+- Changes: `app.js` menambah `initSuratConceptFilterScroll` yang mengubah `wheel` vertikal atau horizontal menjadi `scrollLeft`. Scroll halaman tetap berlanjut saat bar sudah di ujung. `index.html` menaikkan cache `styles.css` dan `app.js` ke `20261214_surat_filter_scroll`.
+- Verification: `node --check app.js` LULUS. `node scratch/check-surat-filter-scroll.js` 11/11 PASS. Roda mouse menggeser bar sampai maksimum 375px di 900, 251px di 1024, dan 35px di 1280, lalu kembali ke 0. Swipe sentuh 390 menggeser 185px. Console error 0.
+- Status: done. Belum commit dan belum push.
+
+### [2026-12-14] Progress #296: Poster Tengah, Zoom Gestur, dan Customizer Terpisah
+
+- Context: User meminta poster surat cinta di tengah halaman, zoom site plan Nagoya tanpa tombol, ruangan customizer tidak saling terhubung saat digeser, dan denah unit ruang 4 baru terbuka setelah kavling disimpan.
+- Changes: `app.js` memindahkan 9 poster ke anchor tengah tiap halaman. Zoom site plan kini memakai roda mouse dan pinch sentuh tanpa kontrol tombol; marker kavling tetap bisa dipilih setelah zoom. Auto isi taman dan snap tepi dinding dihapus. Drag ruangan memakai jarak 4px hanya untuk pasangan yang sudah terpisah di awal, sehingga ruangan bisa bergerak tanpa menempel ke tetangga baru. Kartu customizer ruang 4 disembunyikan sampai `hasSelectedSiteplanLot` bernilai true.
+- Changes: `index.html` menghapus dua blok kontrol zoom dan menambah atribut `hidden` pada `#customizerCard`; cache naik ke `20261214_midpage_zoom_custom2`. `styles.css` menghapus gaya kontrol zoom.
+- Verification: `node --check app.js` LULUS. `node scratch/check-midpage-zoom-customizer.js` 52/52 PASS: 9 poster berada di tengah, tidak ada tombol zoom, roda dan pinch zoom bekerja, kavling tetap terpilih, denah ruang 4 terkunci sebelum simpan, drag mouse dan sentuh menggeser ruangan tanpa menempel ke tetangga, simpan celah tidak menambah taman. Mobile 360/375/390/414 overflow 0, target nav 52px, console error 0.
+- Status: done. Belum commit dan belum push.
+
+### [2026-12-14] Progress #297: Hint Buka Pintu, Pil Jarak Ruang Peta, Navbar Desktop
+
+- Context: User menanyakan guidance kunjungan pertama, pil jarak di Ruang Peta yang teksnya meluber dan bertumpuk, serta margin kiri kanan navbar desktop yang tidak sejajar konten halaman.
+- Changes: `index.html` menambah hint "Klik atau ketuk untuk membuka pintu" di layar pintu dan menaikkan cache `styles.css` ke `20261214_room3_nav_hint`.
+- Changes: `styles.css` menambah gaya hint dengan titik emas berdenyut yang hilang saat pintu mulai terbuka. Panduan halaman untuk Beranda, Unit, SitePlan, Fasilitas, SuratCinta, Mitra, dan UnitDetail memang sudah ada dan tetap dipakai.
+- Changes: `#room-3 .dist-chip` kini membungkus teks (`white-space: normal`, `overflow-wrap: anywhere`) dan jumlah kolom memakai container query 480px, sehingga kartu sempit di desktop tetap 2 kolom dan tidak lagi 4 kolom sempit yang saling menimpa.
+- Changes: Navbar desktop memakai gutter `max(24px, calc((100% - 1240px) / 2 + 24px))` agar tepi kiri brand dan tombol kanan sejajar dengan tepi konten 1240px.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `node scratch/check-room3-nav-guide.js` 92/92 PASS: hint tampil lalu hilang, 8 pil tanpa tumpang tindih atau overflow di 360/375/390/414/520/620/768/1024/1440, navbar sejajar konten di 800/900/1024/1280/1440/1920, console error 0. `node scratch/verify-rooms-desktop-autolayout.js` semua ruang tanpa overflow. `node scratch/verify-nav-fas.js` 22/22 PASS. `node scratch/diag-siteplan-guide.js` PASS tanpa error.
+- Status: done. Belum commit dan belum push.
+
+### [2026-12-14] Progress #298: Desktop Rapih, Gambar Cluster, Harga Addon, dan Alur Hook
+
+- Context: User meminta header Surat Cinta disembunyikan di desktop, ruang 1-7 lebih rapi, foto ruang rumah sesuai cluster di Drive, customizer ruang 4 sama dengan detail unit, harga berubah saat opsi tambahan dipilih, dan alur hooks mengikuti default tanpa mengubah tampilan hook.
+- Changes: `styles.css` menyembunyikan `.surat-navbar-header` pada lebar 768px ke atas, memusatkan pasangan visual dan kartu ruang 1/2/3/5/6/7 di bawah baris progres desktop, menaikkan kontras label progres dan judul customizer ruang 4, serta merapikan grid desktop.
+- Changes: `app.js` memetakan foto Nagoya, Tokyo, dan Osaka dari `assets/drive` ke panorama ruang 4/6, galeri detail, rekomendasi, kartu harga, preview site plan, dan thumbnail konfigurasi. `DETAIL_GALLERY_DATABASE` kini memakai facade dan gate tiap cluster.
+- Changes: `app.js` menambah katalog `ADDON_CATALOG` dan menghitung total addon ke semua skema pembayaran. Addon tersimpan di `theParkSavedConfig` (`addons`, `addonTotalMillion`) dan tampil di modal konfigurasi. `index.html` menambah baris rincian addon untuk Cash, Tempo, dan KPR.
+- Changes: `app.js` mengubah penanganan parameter persona agar hanya menerapkan tampilan hook, tanpa memaksa pindah ruang. Kunjungan pertama tetap melalui pintu lalu masuk Ruang 1, kunjungan ulang tetap ke Beranda, dan teks persona tetap muncul.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `node scratch/check-taskb.js` 107/107 PASS di 390/768/900/1200/1440: header, layout ruang, citra cluster, harga addon, persistensi, paritas studio, dan alur hook. `node scratch/check-taskb-mobile.js` 44/44 PASS di 360/375/390/414: overflow 0, bottom bar utuh, addon mengubah harga, console error 0. Enam hook (`keluarga`, `usaha`, `profesional`, `perantau`, `upgrade`, `hadiah`) diuji kunjungan pertama dan ulang, semuanya mengikuti alur default. `node scratch/check-taskb-interactions.js` 7/7 PASS: klik label dan keyboard addon mengubah harga, klik tab unit mengganti facade, klik pintu hook masuk Ruang 1.
+- Status: done. Belum commit dan belum push.
+
+### [2026-12-14] Progress #299: Poster Surat Cinta Tiap Dua Frame
+
+- Context: User meminta `.love-letter-poster` berada di tengah frame, tidak menempel pinggir, dan muncul setiap dua frame konten dengan pesan soft selling yang halus serta terhubung ke Mr Andara.
+- Changes: `app.js` mengganti target poster tunggal dengan `LOVE_LETTER_POSTER_GROUPS`. Poster kini disisipkan setelah setiap frame kedua pada Beranda, Fasilitas, Mitra, dan UnitDetail. Halaman berframe tunggal memakai satu poster fallback. Tiga variasi teks lembut dipakai bergiliran, semua mengarah ke WhatsApp Mr Andara.
+- Changes: `styles.css` memusatkan poster dengan `justify-self`, `align-self`, dan margin otomatis, serta menyisakan jarak dari tepi frame. `index.html` menaikkan cache `styles.css` dan `app.js` ke `20261214_love_rhythm`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `node scratch/check-love-poster-rhythm.js` 385/385 PASS di 360/375/390/414/1440: jumlah poster, urutan tiap dua frame, center delta 0, inset tepi minimal 12px, CTA 44px, tautan Mr Andara, dan console bersih. `node scratch/check-love-letter-compact.js` 48/48 PASS, tinggi kartu 185px desktop dan 193-209px mobile. `node scratch/check-midpage-zoom-customizer.js` tetap 52/52 PASS.
+- Status: done. Belum commit dan belum push.
+
+### [2026-12-14] Progress #300: Login Kembali ke Halaman Sebelumnya
+
+- Context: Setelah login berhasil, user tetap berada di panel akun, bukan kembali ke halaman yang sedang dibuka sebelum login.
+- Changes: `app.js` menambah `authAfterLoginDestination` dan `finishAuthSuccess`. Login dan daftar dari tombol akun sekarang menutup overlay auth dan kembali ke tab, subhalaman, dan posisi scroll yang sama, dengan sesi `theParkAuthSession` tetap aktif.
+- Changes: Alur booking, lanjut pesanan tertunda, dan logout dari pembayaran memakai tujuan `payment`, sehingga login setelahnya tetap membuka halaman pembayaran. Pending order lama tidak lagi memaksa login dari tombol akun pindah ke pembayaran.
+- Changes: `index.html` menaikkan cache `styles.css` dan `app.js` ke `20261214_auth_return`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `node scratch/check-auth-return.js` 20/20 PASS: daftar dan login kembali ke tab aktif dengan scroll 260/340 utuh, sesi tetap ada, pending lama diabaikan, booking lanjut ke pembayaran, logout dari pembayaran lalu login kembali ke pembayaran, console error 0.
+- Status: done. Belum commit dan belum push.
+
+### [2026-12-14] Progress #301: Variasi Tipe Poster Soft Selling dan Frame Auto Layout
+
+- Context: Poster soft selling memakai satu tipe dan copy yang sama di setiap halaman. User meminta tipe poster lebih beraneka dan frame memakai auto layout.
+- Changes: `app.js` menambah 3 tipe poster (`letter`, `photo`, `note`) dengan 6 copy bergilir, gambar rumah dan kawasan yang berbeda, label CTA berbeda, serta offset copy per halaman agar tipe pertama tiap halaman tidak seragam.
+- Changes: `styles.css` mengubah frame poster menjadi grid auto-flow dengan kolom mengikuti tipe. `letter` memakai foto samping dengan lebar `clamp(84px, 22cqi, 146px)`, `photo` memakai foto penuh dengan panel surat di atasnya, dan `note` memakai kartu hijau tanpa foto dengan lebar maksimum 560px.
+- Changes: `index.html` menaikkan cache `styles.css` dan `app.js` ke `20261214_poster_variety`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `node scratch/check-love-poster-rhythm.js` 600/600 PASS di 360/375/390/414/1440: tipe tidak berulang dalam satu halaman, copy sesuai tipe, grid auto-flow, tiga tipe muncul, CTA 44px, tautan Mr Andara, overflow 0, console bersih.
+- Verification: `node scratch/check-love-letter-compact.js` 48/48 PASS, tinggi 176-261px, lebar frame mengikuti konten tanpa overflow. `node scratch/check-midpage-zoom-customizer.js` 52/52 PASS dan `node scratch/check-auth-return.js` 20/20 PASS.
+- Status: done. Belum commit dan belum push.
+
+### [2026-12-14] Progress #302: Frame Room 1-7 Transparan Tanpa Garis
+
+- Context: User meminta frame card Room 1-7 dan section ruang peta transparan, tanpa garis border.
+- Changes: `styles.css` menambah override setelah aturan unified room card untuk `background`, `border`, `box-shadow`, dan `backdrop-filter` pada `.room-section .room-card`, `.room-card.compact-card`, serta `.room-section.room-peta-section`.
+- Changes: `index.html` menaikkan cache `styles.css` dan `app.js` ke `20261214_room_transparent`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `node scratch/check-room-transparency.js` 255/255 PASS di 360/375/390/414/1440: semua card Room 1-7 transparan, border 0, shadow none, blur none, section peta transparan, overflow 0, console bersih.
+- Verification: `node scratch/verify-rooms-desktop-autolayout.js` LULUS tanpa error, `node scratch/check-room3-nav-guide.js` 92/92 PASS, `node scratch/check-love-poster-rhythm.js` 600/600 PASS, `node scratch/check-love-letter-compact.js` 48/48 PASS.
+- Status: done. Belum commit dan belum push.
+
+### [2026-12-14] Progress #303: Poster Lebih Beragam, Copy Ringkas, Catatan Ekonomis Tengah, Gap Desktop Rata
+
+- Context: User meminta poster soft selling tidak bertipe sama, lebih beraneka, memakai frame auto layout, dan tidak banyak tulisan. User juga meminta `.katalog-ekonomis-note` berada di tengah serta jarak body ke navbar versi desktop sama untuk semua halaman.
+- Changes: `app.js` menambah 2 tipe poster baru (`quote` dan `stamp`) sehingga total 5 tipe. Copy dipendekkan menjadi satu judul dan satu kalimat singkat, tipe quote tanpa paragraf, label tanda tangan dipersingkat menjadi `The Park Townhouse`, dan offset tiap halaman diatur ulang agar semua tipe muncul tanpa mengulang tipe dalam satu halaman.
+- Changes: `styles.css` menambah gaya `quote` (kartu krem di tengah dengan CTA garis) dan `stamp` (foto kotak di samping dengan border putus-putus), termasuk ukuran mobile. Frame tetap memakai grid auto-flow dan kolom berbasis container query. Warna kicker quote dan catatan ekonomis dinaikkan agar kontras WCAG AA.
+- Changes: `.katalog-ekonomis-note` kini memakai `margin: 14px auto 0` dan `text-align: center` di desktop maupun mobile.
+- Changes: Desktop 768px ke atas memakai jarak 16px dari navbar ke konten pertama pada Beranda, Unit, Fasilitas, Surat Cinta, Site Plan, dan Mitra. `index.html` menaikkan cache `styles.css` dan `app.js` ke `20261214_poster_gap`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS. `node scratch/check-love-poster-rhythm.js` 640/640 PASS di 360/375/390/414/1440: 5 tipe muncul, copy pendek, grid auto-flow, CTA 44px, tautan Mr Andara, overflow 0, console bersih.
+- Verification: `node scratch/check-desktop-navbar-gap.js` 42/42 PASS di 768/1280/1440: semua halaman gap 16px, catatan ekonomis center delta 0, overflow 0, console bersih. Screenshot poster letter, photo, note, quote, stamp, dan catatan ekonomis dicek visual di 1440 dan 390.
+- Status: done. Belum commit dan belum push.
+
+### [2026-12-14] Progress #304: Samakan Margin Room 1-7 dengan Halaman Beranda (`styles.css`, `index.html`)
+
+- Context: Room 1-7 sebelumnya masih memakai `max-width: 1200px` di desktop dan `max-width: 620px` di tablet 768-899px, berbeda dari Beranda yang memakai `max-width: 1240px` dengan padding `24px` di >=768px serta `clamp(14px, 3.8vw, 18px)` di mobile.
+- Changes: `styles.css` menambahkan aturan `.room-section` (Room 1-7) agar memakai `padding-left/right: clamp(14px, 3.8vw, 18px)` di mobile dan pada `@media (min-width: 768px)` menyamakan `.app-main` + `.room-section` ke `max-width: 1240px; margin: 0 auto; padding: 16px 24px ...`, serta menyamakan gutter `.top-header` dengan `.landing-navbar`; `index.html` memperbarui cache `20261214_room_beranda_margin`.
+- Verification: `node scratch/verify-rooms-desktop-autolayout.js` PASS (`sectionWidth: 1240`, `customWidth: 1192`, `overflowX: 0`, `errors: []` pada 360/375/390/414 dan desktop); pemeriksaan margin lintas 360/375/390/414/768/1280/1440 px mengonfirmasi tepi Room 1-7 sejajar dengan Beranda (`overflow: 0`, `ERRS: []`).
+- Status: done.
