@@ -35047,13 +35047,13 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   .room-section.room-bersama-section,
   .room-section.room-hitung-section {
     display: grid !important;
-    grid-template-columns: minmax(0, 1.4fr) minmax(380px, 0.8fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(380px, 0.95fr);
     grid-auto-rows: max-content;
     align-items: start;
     align-content: start;
     justify-content: stretch;
-    column-gap: 32px;
-    row-gap: 18px;
+    column-gap: clamp(32px, 3.5vw, 48px);
+    row-gap: 20px;
     padding: 10px 24px calc(var(--bottom-bar-h, 72px) + 20px) !important;
   }
 
@@ -35072,12 +35072,41 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
     aspect-ratio: 16 / 10;
   }
 
+  #room-2>.room-card.compact-card,
   .room-section>.room-card,
   .room-section>.room-card.compact-card {
     grid-column: 2;
     flex: none !important;
-    margin-top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 20px 24px !important;
+    gap: 14px !important;
     align-self: start;
+    box-sizing: border-box !important;
+  }
+
+  .room-section .room-title {
+    line-height: 1.28 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .room-section .room-copy,
+  .room-section .room-desc,
+  .room-section .room-card p {
+    line-height: 1.65 !important;
+    letter-spacing: 0.005em;
+  }
+
+  .room-section .quiz-options,
+  .room-section .facility-chips,
+  .room-section .payment-tabs-row,
+  .room-section .addons-grid {
+    gap: 10px !important;
+  }
+
+  .room-section .quiz-option-btn {
+    padding: 12px 16px !important;
   }
 
   /* Center the visual and card pair in the space under the progress row */
@@ -35093,7 +35122,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 
   #room-1,
   #room-2 {
-    grid-template-columns: minmax(0, clamp(420px, 46%, 560px)) minmax(380px, 1fr);
+    grid-template-columns: minmax(0, clamp(400px, 42%, 520px)) minmax(420px, 1fr);
   }
 
   #room-1>.hero-dual-arch-stage,

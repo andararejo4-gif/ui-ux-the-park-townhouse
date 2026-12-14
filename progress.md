@@ -7633,3 +7633,11 @@
 - Changes: `styles.css` mengatur `#room-1, #room-2` memakai `grid-template-columns: minmax(0, clamp(420px, 46%, 560px)) minmax(380px, 1fr)` dengan visual `justify-self: start` (`margin: 0`) agar rapat ke margin kiri tanpa celah besar ke kartu kanan, menyamakan `column-gap: 32px` pada Room 3-7, memusatkan `#room-4 > #house360Frame` dan `.room-card` secara vertikal (`align-self: center`), serta menyamakan `#room-5 > #facilityVisualFrame` ke rasio `16 / 10` dengan `max-height` responsif; margin `.room-section` (`1240px`, `padding: 16px 24px`) tidak diubah. `index.html` memperbarui cache `20261214_room_desktop_polish`.
 - Verification: `node scratch/verify-rooms-desktop-autolayout.js` PASS (`errors: []`, `overflowX: 0`); `node scratch/verify-room6-frame.js` PASS 23/23.
 - Status: done.
+
+
+### [2026-12-14] Progress #308: Lebarkan Ruang Teks & Spasi Layout Desktop Room 1-7 (`styles.css`, `index.html`)
+
+- Context: User meminta agar pada versi desktop Room 1-7 jarak/lebar area tulisan dibuat lebih lebar dan layout terlihat lebih rapi tanpa mengubah margin halaman.
+- Changes: `styles.css` (`@media (min-width: 900px)`) mengubah proporsi grid `.room-section` menjadi `minmax(0, 1.2fr) minmax(380px, 0.95fr)` dengan `column-gap: clamp(32px, 3.5vw, 48px)` dan `row-gap: 20px`, serta `#room-1, #room-2` menjadi `minmax(0, clamp(400px, 42%, 520px)) minmax(420px, 1fr)`; menaikkan spesifisitas `#room-2 > .room-card.compact-card` bersama `.room-section > .room-card` agar lebar penuh (`width: 100%; max-width: 100%; margin: 0`) dengan `padding: 20px 24px` dan `gap: 14px`; merapikan tipografi desktop (`.room-title` `line-height: 1.28`, paragraf `line-height: 1.65`, jarak opsi/chip `10px`, tombol opsi `padding: 12px 16px`). `index.html` memperbarui cache `20261214_room_desktop_text_space`.
+- Verification: `node scratch/verify-room6-frame.js` PASS 23/23; `node scratch/verify-rooms-desktop-autolayout.js` PASS (`errors: []`, `overflowX: 0`); pengukuran Playwright di `1440x900` mengonfirmasi Room 1-2 `.room-card` `~672px` (`gap` Room 2 turun dari `166px` menjadi `22px`), Room 3-7 `~516px` (naik dari `398px`), `overflow: 0`, `errors: []`.
+- Status: done.
