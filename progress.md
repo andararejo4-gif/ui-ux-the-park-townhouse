@@ -7626,3 +7626,10 @@
 - Changes: `styles.css` menyamakan `.top-header .brand-title` dan `.brand-subtitle` ke `13px`/`0.04em` (`768-899px`) dan `15px`/`0.06em` (`>=900px`), `.brand-subtitle` `10px`, serta `.replay-btn` & `.cards-pill` `12px` di `>=900px`; `index.html` memperbarui cache `20261214_room_navbar_fonts`.
 - Verification: Pemeriksaan Playwright di `390/768/1440 px` mengonfirmasi `titleFs` (`11.5px` / `13px` / `15px`), `titleLs` (`0.345px` / `0.52px` / `0.9px`), dan `subFs` (`10px`) identik antara Beranda dan Room 1-7, `overflow: 0`, `errors: []`.
 - Status: done.
+
+### [2026-12-14] Progress #307: Rapikan Grid Desktop Room 1-7 Tanpa Mengubah Margin (`styles.css`, `index.html`)
+
+- Context: Pada desktop, Room 1 dan Room 2 sebelumnya menyisakan celah horizontal `109-135px` antara frame visual dan kartu kanan karena visual dipusatkan dalam kolom lebar, Room 4 kartu kanannya rata atas sementara room lain rata tengah, dan Room 5 memiliki rasio 4:3 yang berbeda dari 16:10.
+- Changes: `styles.css` mengatur `#room-1, #room-2` memakai `grid-template-columns: minmax(0, clamp(420px, 46%, 560px)) minmax(380px, 1fr)` dengan visual `justify-self: start` (`margin: 0`) agar rapat ke margin kiri tanpa celah besar ke kartu kanan, menyamakan `column-gap: 32px` pada Room 3-7, memusatkan `#room-4 > #house360Frame` dan `.room-card` secara vertikal (`align-self: center`), serta menyamakan `#room-5 > #facilityVisualFrame` ke rasio `16 / 10` dengan `max-height` responsif; margin `.room-section` (`1240px`, `padding: 16px 24px`) tidak diubah. `index.html` memperbarui cache `20261214_room_desktop_polish`.
+- Verification: `node scratch/verify-rooms-desktop-autolayout.js` PASS (`errors: []`, `overflowX: 0`); `node scratch/verify-room6-frame.js` PASS 23/23.
+- Status: done.

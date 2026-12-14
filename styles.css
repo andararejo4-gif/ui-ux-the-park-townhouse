@@ -448,8 +448,17 @@ body {
 }
 
 @keyframes openingHintPulse {
-  0%, 100% { opacity: 0.45; transform: scale(0.85); }
-  50% { opacity: 1; transform: scale(1.1); }
+
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
 }
 
 .opening-overlay[data-stage='idle'] .opening-tap-hint,
@@ -6742,7 +6751,7 @@ body {
   gap: 16px;
 }
 
-.surat-modal-card > * {
+.surat-modal-card>* {
   flex-shrink: 0;
 }
 
@@ -6810,6 +6819,7 @@ body {
 
 /* Mobile: centered popup letter that fits without scrolling */
 @media (max-width: 640px) {
+
   .surat-modal-backdrop,
   html[data-persona-hook] .surat-modal-backdrop {
     padding: 12px;
@@ -10436,6 +10446,7 @@ body {
 }
 
 @media (max-width: 767.98px) {
+
   /* Floating bar sits over the scroll padding; drop the capsule outline so it does not read as a frame. */
   .landing-bottom-bar {
     border-color: transparent !important;
@@ -24225,22 +24236,23 @@ body,
   margin: 10px 0 12px 0;
   border: 1px solid rgba(17, 51, 42, 0.15);
   box-shadow: 0 3px 12px rgba(17, 51, 42, 0.08);
-.mitra-hub-card {
-  background: #ffffff;
-  border: 1px solid #dfd7c5;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 3px 12px rgba(17, 51, 42, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
 
-.mitra-hub-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(17, 51, 42, 0.12);
-}
+  .mitra-hub-card {
+    background: #ffffff;
+    border: 1px solid #dfd7c5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(17, 51, 42, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
 
-transition: transform 0.25s ease,
-box-shadow 0.25s ease;
+  .mitra-hub-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(17, 51, 42, 0.12);
+  }
+
+  transition: transform 0.25s ease,
+  box-shadow 0.25s ease;
 }
 
 .mitra-hub-card:hover {
@@ -34884,6 +34896,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   color: #11332a !important;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 3px 12px rgba(255, 255, 255, 0.8) !important;
 }
+
 /* Desktop navigation: bottom bar tabs move into the top navbar on wide screens */
 .landing-desktop-nav {
   display: none;
@@ -34963,6 +34976,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 }
 
 @media (min-width: 768px) {
+
   /* The desktop navbar already names the Fasilitas hub */
   .fasilitas-subpage .fasilitas-subpage-header {
     display: none !important;
@@ -34970,6 +34984,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 }
 
 @media (min-width: 768px) {
+
   /* Three clubhouse tiles share one row so the third card has no empty gap */
   .clubhouse-areas-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -35032,23 +35047,23 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   .room-section.room-bersama-section,
   .room-section.room-hitung-section {
     display: grid !important;
-    grid-template-columns: minmax(0, 1.45fr) minmax(380px, 0.75fr);
+    grid-template-columns: minmax(0, 1.4fr) minmax(380px, 0.8fr);
     grid-auto-rows: max-content;
     align-items: start;
     align-content: start;
     justify-content: stretch;
-    column-gap: 24px;
+    column-gap: 32px;
     row-gap: 18px;
     padding: 10px 24px calc(var(--bottom-bar-h, 72px) + 20px) !important;
   }
 
-  .room-section > .room-progress-row {
+  .room-section>.room-progress-row {
     grid-column: 1 / -1;
   }
 
-  .room-section > .hero-dual-arch-stage,
-  .room-section > .room-visual-frame,
-  .room-section > .map-visual-card {
+  .room-section>.hero-dual-arch-stage,
+  .room-section>.room-visual-frame,
+  .room-section>.map-visual-card {
     grid-column: 1;
     flex: none !important;
     height: auto !important;
@@ -35057,8 +35072,8 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
     aspect-ratio: 16 / 10;
   }
 
-  .room-section > .room-card,
-  .room-section > .room-card.compact-card {
+  .room-section>.room-card,
+  .room-section>.room-card.compact-card {
     grid-column: 2;
     flex: none !important;
     margin-top: 0 !important;
@@ -35076,18 +35091,25 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
     align-content: stretch;
   }
 
-  #room-1 > .hero-dual-arch-stage,
-  #room-2 > .room-visual-frame,
-  #room-3 > .map-visual-card,
-  #room-5 > .room-visual-frame,
-  #room-6 > .room-visual-frame,
-  #room-7 > .room-visual-frame,
-  #room-1 > .room-card,
-  #room-2 > .room-card,
-  #room-3 > .room-card,
-  #room-5 > .room-card,
-  #room-6 > .room-card,
-  #room-7 > .room-card {
+  #room-1,
+  #room-2 {
+    grid-template-columns: minmax(0, clamp(420px, 46%, 560px)) minmax(380px, 1fr);
+  }
+
+  #room-1>.hero-dual-arch-stage,
+  #room-2>.room-visual-frame,
+  #room-3>.map-visual-card,
+  #room-4>#house360Frame,
+  #room-5>.room-visual-frame,
+  #room-6>.room-visual-frame,
+  #room-7>.room-visual-frame,
+  #room-1>.room-card,
+  #room-2>.room-card,
+  #room-3>.room-card,
+  #room-4>.room-card,
+  #room-5>.room-card,
+  #room-6>.room-card,
+  #room-7>.room-card {
     align-self: center;
   }
 
@@ -35117,17 +35139,17 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   }
 
   /* Room 4: visual and specs share a row, plan and customizer span the frame */
-  #room-4 > .unit-tabs {
+  #room-4>.unit-tabs {
     grid-column: 1 / -1;
     margin-bottom: 0;
   }
 
-  #room-4 > #house360Frame {
+  #room-4>#house360Frame {
     aspect-ratio: 16 / 9;
   }
 
-  #room-4 > .siteplan-card,
-  #room-4 > .customizer-card {
+  #room-4>.siteplan-card,
+  #room-4>.customizer-card {
     grid-column: 1 / -1;
   }
 
@@ -35137,54 +35159,57 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   }
 
   /* Leaflet needs a real height; cap it on short viewports */
-  #room-3 > .map-visual-card {
+  #room-3>.map-visual-card {
     height: clamp(360px, calc(100dvh - 260px), 520px) !important;
     min-height: clamp(360px, calc(100dvh - 260px), 520px) !important;
     aspect-ratio: auto;
   }
 
-  .room-section > .map-visual-card #parkLeafletMap,
-  .room-section > .map-visual-card .park-leaflet-map {
+  .room-section>.map-visual-card #parkLeafletMap,
+  .room-section>.map-visual-card .park-leaflet-map {
     height: 100% !important;
     min-height: 0 !important;
   }
 
   /* Keep the overlapping arches together at a height that fits one screen */
   /* Height-aware widths keep tall visuals clear of the fixed bottom bar */
-  #room-1 > .hero-dual-arch-stage {
-    width: min(100%, clamp(430px, calc((100dvh - 250px) * 0.8333), 560px)) !important;
+  #room-1>.hero-dual-arch-stage {
+    width: min(100%, clamp(420px, calc((100dvh - 240px) * 0.8333), 560px)) !important;
     max-width: 560px !important;
     height: auto !important;
     min-height: 0 !important;
     aspect-ratio: 5 / 6;
-    margin: 0 auto !important;
+    margin: 0 !important;
+    justify-self: start;
   }
 
   /* Room 2 mirror stays portrait inside its visual column */
-  #room-2 > .room-visual-frame.mirror-frame {
-    width: min(100%, calc(100dvh - 280px)) !important;
-    max-width: 620px !important;
+  #room-2>.room-visual-frame.mirror-frame {
+    width: min(100%, calc(100dvh - 260px)) !important;
+    max-width: 580px !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
     aspect-ratio: 1 / 1;
-    margin: 0 auto !important;
+    margin: 0 !important;
+    justify-self: start;
   }
 
   /* Room 5 scallop bottom needs extra height for its curved edge */
-  #room-5 > #facilityVisualFrame,
-  #room-6 > .room-visual-frame {
+  #room-5>#facilityVisualFrame,
+  #room-6>.room-visual-frame {
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
   }
 
-  #room-5 > #facilityVisualFrame {
-    width: min(100%, calc((100dvh - 260px) * 1.3333)) !important;
-    aspect-ratio: 4 / 3;
+  #room-5>#facilityVisualFrame {
+    width: 100% !important;
+    max-height: clamp(380px, calc(100dvh - 240px), 540px) !important;
+    aspect-ratio: 16 / 10;
   }
 
-  #room-6 > .room-visual-frame.stagger-item {
+  #room-6>.room-visual-frame.stagger-item {
     flex: 1 1 auto !important;
     height: auto !important;
     min-height: 0 !important;
@@ -35297,8 +35322,8 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   color: #5c6860;
 }
 
-#unitDetailView > .soft-sell-frame,
-.unit-detail-dome-sheet > .soft-sell-frame {
+#unitDetailView>.soft-sell-frame,
+.unit-detail-dome-sheet>.soft-sell-frame {
   margin-top: 14px;
   margin-bottom: 4px;
 }
@@ -35330,6 +35355,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 }
 
 @media (min-width: 900px) {
+
   #panelBeranda,
   .surat-magazine-container,
   .siteplan-page-container,
@@ -35467,6 +35493,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 }
 
 @media (min-width: 900px) {
+
   .room-section,
   .room-section.room-peta-section,
   .room-section.room-rumah-section,
@@ -36104,6 +36131,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 
 /* Desktop navbar shares the lateral gutter of the page content frame */
 @media (min-width: 768px) {
+
   .landing-navbar,
   .landing-navbar.is-scrolled {
     padding-left: max(24px, calc((100% - 1240px) / 2 + 24px)) !important;
@@ -36125,7 +36153,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
     padding-top: 0 !important;
   }
 
-  #panelUnit .unit-catalog-page-container > .katalog-package-section {
+  #panelUnit .unit-catalog-page-container>.katalog-package-section {
     margin-top: 16px !important;
   }
 
@@ -36133,7 +36161,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
     margin-top: 16px !important;
   }
 
-  #panelSuratCinta .surat-magazine-container > .surat-concept-filter-wrap {
+  #panelSuratCinta .surat-magazine-container>.surat-concept-filter-wrap {
     margin-top: 16px !important;
   }
 
@@ -36141,7 +36169,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
     gap: 16px !important;
   }
 
-  #panelMitra .mitra-subpage-header + .landing-section-card {
+  #panelMitra .mitra-subpage-header+.landing-section-card {
     margin-top: 16px !important;
   }
 }
