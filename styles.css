@@ -15495,8 +15495,9 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 4px;
-  padding-top: 4px;
+  gap: 6px;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid #f0eae1;
 }
 
 .detail-dome-title {
@@ -15538,8 +15539,8 @@ body {
 .detail-desc-block {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 0 4px;
+  gap: 12px;
+  padding: 0;
 }
 
 .detail-block-title {
@@ -16292,17 +16293,17 @@ body {
 .unit-detail-section-card {
   background: #ffffff;
   border: 1px solid #e8e2d5;
-  border-radius: 12px;
-  padding: 14px 16px;
+  border-radius: 14px;
+  padding: 16px 18px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
 }
 
 .detail-sec-head {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .detail-sec-tag {
-  font-size: 8.5px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -16312,16 +16313,17 @@ body {
 
 .detail-sec-title {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
+  line-height: 1.28;
   color: #16241c;
   margin: 2px 0 4px;
 }
 
 .detail-sec-desc {
-  font-size: 11px;
-  color: #645a4d;
-  line-height: 1.45;
+  font-size: 11.5px;
+  color: #5c6860;
+  line-height: 1.55;
   margin: 0;
 }
 
@@ -35384,9 +35386,18 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
     box-sizing: border-box !important;
   }
 
+  .unit-detail-hero-stage {
+    border-radius: 20px;
+  }
+
   .unit-detail-dome-sheet {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+    padding: 32px 32px calc(115px + env(safe-area-inset-bottom, 24px)) !important;
+    border-radius: 28px 28px 16px 16px;
+    gap: 20px;
+  }
+
+  .unit-detail-dome-sheet .unit-detail-section-card {
+    padding: 20px 24px;
   }
 }
 
@@ -35477,6 +35488,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 }
 
 .unit-detail-guide-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -35490,6 +35502,15 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   border: 0;
   border-radius: 50%;
   cursor: pointer;
+}
+
+.unit-detail-guide-btn.has-saved {
+  color: #dfb96d;
+}
+
+.unit-detail-guide-btn .bookmark-badge {
+  top: 6px;
+  right: 6px;
 }
 
 .unit-detail-guide-btn:hover,

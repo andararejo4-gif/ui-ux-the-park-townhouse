@@ -7651,3 +7651,13 @@
 - Changes: `app.js` memperbarui `LOVE_LETTER_POSTER_GROUPS` slot `fasilitas-superapp` ke `frames: ':scope > .landing-section-card'`.
 - Verification: `node --check app.js/server.js/admin.js` LULUS; `node scratch/check-love-poster-rhythm.js` PASS 640/640; `node scratch/check-desktop-navbar-gap.js` PASS 42/42; pemeriksaan Playwright di `360/375/390/414/1440 px` mengonfirmasi `#fasilitasDetail_superapp` dan `#fasilitasDetail_clubhouse` identik (`w: 360/375/390/414/1240`, `cards: 4`, `heroH: 220`, `overflow: 0`, `errs: []`).
 - Status: done.
+
+
+### [2026-12-14] Progress #310: Rapikan Halaman Detail Unit & Ganti Tombol Guide ke Unit Tersimpan (`index.html`, `styles.css`, `app.js`)
+
+- Context: User meminta halaman detail unit dibuat lebih rapi dan tombol `.unit-detail-guide-btn` diganti menjadi tombol unit yang disimpan.
+- Changes: `index.html` mengganti tombol `.unit-detail-guide-btn` pada `#unitDetailView` menjadi `#detailSavedUnitsBtn` yang memanggil `openSavedUnitsModal()` dengan ikon bookmark dan badge `#detailSavedUnitsCountBadge`; memperbarui cache `styles.css` dan `app.js` ke `20261214_unit_detail_polish`.
+- Changes: `app.js` memperbarui `updateSavedUnitsBadge()` agar ikut menyinkronkan `#detailSavedUnitsCountBadge` dan status `.has-saved` pada `#detailSavedUnitsBtn`.
+- Changes: `styles.css` merapikan `.unit-detail-dome-sheet` di desktop (`>= 900px`) dengan `padding: 32px 32px ...` dan `border-radius: 28px 28px 16px 16px`, memberi `border-radius: 20px` pada `.unit-detail-hero-stage`, memisahkan `.detail-dome-header` dengan garis tipis bawah, merapikan jarak `.detail-desc-block` (`gap: 12px`), serta menyamakan padding/tipografi `.unit-detail-section-card` (`16px 18px` mobile, `20px 24px` desktop).
+- Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `360/375/390/414/1440 px` mengonfirmasi `#detailSavedUnitsBtn` berukuran `44x44 px`, badge `flex` tersinkron, klik membuka `#savedUnitsModal` (`aria-hidden="false"`), `domePadL/R` `18px` (mobile) dan `32px` (desktop, `cardW: 1128`), `overflow: 0`, `errs: []`.
+- Status: done.

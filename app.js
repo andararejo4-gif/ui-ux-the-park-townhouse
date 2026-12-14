@@ -7333,15 +7333,19 @@ function updateDetailBookmarkBtnUI() {
 
 function updateSavedUnitsBadge() {
   const list = getSavedUnits();
-  const badge = document.getElementById('savedUnitsCountBadge');
-  const btn = document.getElementById('landingBookmarkBtn');
-  if (badge) {
-    badge.textContent = list.length;
-    badge.style.display = list.length > 0 ? 'flex' : 'none';
-  }
-  if (btn) {
-    btn.classList.toggle('has-saved', list.length > 0);
-  }
+  ['savedUnitsCountBadge', 'detailSavedUnitsCountBadge'].forEach((id) => {
+    const badge = document.getElementById(id);
+    if (badge) {
+      badge.textContent = list.length;
+      badge.style.display = list.length > 0 ? 'flex' : 'none';
+    }
+  });
+  ['landingBookmarkBtn', 'detailSavedUnitsBtn'].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.classList.toggle('has-saved', list.length > 0);
+    }
+  });
   const headerCount = document.getElementById('savedUnitsHeaderCount');
   if (headerCount) {
     headerCount.textContent = list.length;
