@@ -36147,6 +36147,20 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 }
 
 /* Room 1-7 shares the same lateral and top margins as Beranda across mobile and desktop */
+.top-header {
+  height: 61px !important;
+  min-height: 61px !important;
+  max-height: 61px !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-persona-hook] .top-header {
+  height: auto !important;
+  min-height: 61px !important;
+  max-height: none !important;
+}
+
 .room-section,
 .room-section.room-peta-section,
 .room-section.room-rumah-section,
@@ -36163,6 +36177,9 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 
 @media (min-width: 768px) {
   .top-header {
+    height: 61px !important;
+    min-height: 61px !important;
+    max-height: 61px !important;
     padding-left: max(24px, calc((100% - 1240px) / 2 + 24px)) !important;
     padding-right: max(24px, calc((100% - 1240px) / 2 + 24px)) !important;
   }

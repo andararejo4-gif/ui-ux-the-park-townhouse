@@ -7612,3 +7612,10 @@
 - Changes: `styles.css` menambahkan aturan `.room-section` (Room 1-7) agar memakai `padding-left/right: clamp(14px, 3.8vw, 18px)` di mobile dan pada `@media (min-width: 768px)` menyamakan `.app-main` + `.room-section` ke `max-width: 1240px; margin: 0 auto; padding: 16px 24px ...`, serta menyamakan gutter `.top-header` dengan `.landing-navbar`; `index.html` memperbarui cache `20261214_room_beranda_margin`.
 - Verification: `node scratch/verify-rooms-desktop-autolayout.js` PASS (`sectionWidth: 1240`, `customWidth: 1192`, `overflowX: 0`, `errors: []` pada 360/375/390/414 dan desktop); pemeriksaan margin lintas 360/375/390/414/768/1280/1440 px mengonfirmasi tepi Room 1-7 sejajar dengan Beranda (`overflow: 0`, `ERRS: []`).
 - Status: done.
+
+### [2026-12-14] Progress #305: Samakan Ukuran Frame Navbar Room 1-7 dengan Halaman Beranda (`styles.css`, `index.html`)
+
+- Context: `.top-header` pada Room 1-7 sebelumnya berukuran tinggi `52px` dengan padding mobile `16px`, berbeda dari `.landing-navbar` di Beranda yang berukuran tinggi `61px` dan padding mobile `12px`.
+- Changes: `styles.css` menyamakan `.top-header` menjadi `height: 61px; min-height: 61px; max-height: 61px; padding: 0 12px` di mobile (`auto` min-height `61px` saat `html[data-persona-hook]` aktif) dan `max(24px, calc((100% - 1240px) / 2 + 24px))` di `>=768px`; `index.html` memperbarui cache `20261214_room_navbar_parity`.
+- Verification: Pemeriksaan Playwright di `360/390/768/1280/1440 px` mengonfirmasi `.top-header` dan `.landing-navbar` identik (`h: 61px`, padding `12/24/44/124px`, `overflow: 0`, `errors: []`); `node scratch/verify-rooms-desktop-autolayout.js` PASS (`errors: []`).
+- Status: done.
