@@ -7908,3 +7908,10 @@ ode --check app.js, dan brace balance styles.css (depth: 0) lulus; Playwright (1
 - Verification: Playwright (390x844 dan 1440x900) lulus semua: pDisplay: none, klik #openingOverlay sukses, poster soft selling posterWa: true + 
 oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimpan, hasVisitorCookie: true, overflow: 0, pageErrors: 0.
 - Status: done
+
+### [2026-12-15] Progress #340: Verifikasi aturan global agent dan pasang plugin RTK OpenCode
+
+- Context: Pengguna meminta RTK, antislop, caveman medium, progress.md, dan auto push aktif sebagai aturan global.
+- Changes: Skills global (rtk, antislop, antislop-code, antislop-ui, antislop-layoutmobile, antislop-copywriting, antislop-human, unslop, caveman) terverifikasi di ~/.config/opencode/skills, aturan global di ~/.config/opencode/AGENTS.md, dan plugin RTK OpenCode dipasang di ~/.config/opencode/plugins/rtk.ts lewat rtk init -g --opencode agar perintah shell dan git otomatis memakai rtk.
+- Verification: rtk 1.2.1; rtk hook opencode "git status" mengembalikan {"command":"rtk git status"}; node scripts/progress.mjs tail 5 dan older --index lulus dengan cache .opencode/cache/progress-history.md (592 entri lama); hash AGENTS.md global tetap CC9C80D7 (plugin hanya menambah file).
+- Status: done
