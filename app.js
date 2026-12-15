@@ -7415,6 +7415,14 @@ function toggleCurrentDetailUnitSaved() {
   toggleSaveUnit(currentDetailUnitObj.id, currentDetailUnitObj.cluster);
 }
 
+function removeSavedUnit(unitId, clusterKey) {
+  if (!isUnitSaved(unitId)) return;
+  toggleSaveUnit(unitId, clusterKey);
+  if (typeof showAppToast === 'function') {
+    showAppToast(`Kavling ${unitId} dihapus dari unit tersimpan.`, 2400);
+  }
+}
+
 function updateDetailBookmarkBtnUI() {
   const btn = document.getElementById('detailSaveUnitBtn');
   if (!btn || !currentDetailUnitObj) return;
@@ -7556,8 +7564,14 @@ function renderSavedUnitsDrawer() {
               <a href="https://api.whatsapp.com/send?phone=6281234567890&text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-suc-detail" style="background:#25D366; color:#07120e; text-decoration:none;">
                 WhatsApp
               </a>
-              <button class="btn-suc-remove" type="button" onclick="toggleSaveUnit('${unit.id}', '${unit.cluster}')" title="Hapus dari Simpan" aria-label="Hapus Unit ${unit.id}">
-                ×
+              <button class="btn-suc-remove" type="button" onclick="removeSavedUnit('${unit.id}', '${unit.cluster}')" title="Hapus Kavling ${unit.id} dari simpan" aria-label="Hapus Kavling ${unit.id} dari unit tersimpan">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 6h18" />
+                  <path d="M8 6V4h8v2" />
+                  <path d="M19 6l-1 14H6L5 6" />
+                  <path d="M10 11v5M14 11v5" />
+                </svg>
+                <span>Hapus</span>
               </button>
             </div>
           </div>

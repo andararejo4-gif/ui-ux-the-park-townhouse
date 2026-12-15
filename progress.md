@@ -7922,3 +7922,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: getSavedUnits di app.js tidak lagi mengisi unit contoh dan memvalidasi isi localStorage, sehingga unit tersimpan hanya berasal dari session visitor sendiri di DB. Aturan CSS detail header sekarang memakai tinggi dan gutter beranda (12px di <=420px, 24px di 768px, formula 1240px di desktop) dengan full-bleed yang tidak overflow.
 - Verification: node --check app.js dan brace balance styles.css lulus. Playwright dua context terpisah: keduanya mulai kosong, context A menyimpan A.02 lalu reload tetap 1, context B tetap 0. Navbar 360/375/390/414/768/900/1440 px: tinggi 61, padding dan contentX identik dengan beranda, overflow 0, pageErrors 0.
 - Status: done
+
+### [2026-12-15] Progress #342: Tombol hapus unit yang jelas di halaman unit tersimpan
+
+- Context: Tombol hapus lama hanya karakter x berukuran 16x23 px sehingga sulit terlihat dan disentuh.
+- Changes: Mengganti tombol menjadi "Hapus" dengan ikon tempat sampah, target 44x44 px, warna merah lembut, focus ring emas, dan aria-label per kavling di app.js. Menambah removeSavedUnit yang menghapus dari state, DB, badge, dan menampilkan toast. Baris harga dan aksi kartu kini wrap agar harga tidak terpotong.
+- Verification: node --check app.js dan brace styles.css (depth 0) lulus. Playwright 360/375/390/414 px: tombol 77x44 terlihat, klik menghapus A.02, kartu 3 ke 2, badge 2, toast muncul, localStorage dan DB tetap tanpa A.02 setelah reload, overflow 0, pageErrors 0.
+- Status: done

@@ -21214,23 +21214,29 @@ body,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 4px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
 }
 
 .suc-price {
   font-size: 14px;
   font-weight: 700;
   color: #11332a;
+  white-space: nowrap;
 }
 
 .suc-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
 .btn-suc-detail {
-  padding: 4px 10px;
+  min-height: 44px;
+  padding: 0 12px;
   border-radius: 6px;
   background: #f2efe7;
   border: 1px solid #d8d0bd;
@@ -21242,19 +21248,33 @@ body,
 }
 
 .btn-suc-remove {
-  background: transparent;
-  border: none;
-  color: #e07a7a;
-  cursor: pointer;
-  padding: 4px;
-  display: flex;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.75;
+  gap: 6px;
+  border: 1px solid rgba(179, 70, 60, 0.35);
+  border-radius: 8px;
+  background: #fff6f4;
+  color: #a63d34;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-suc-remove:hover {
-  opacity: 1;
+  background: #fdeceb;
+  border-color: rgba(179, 70, 60, 0.6);
+  color: #8f2f27;
+}
+
+.btn-suc-remove:focus-visible {
+  outline: 3px solid #dfb96d;
+  outline-offset: 2px;
 }
 
 .saved-empty-state {
