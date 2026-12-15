@@ -7329,9 +7329,14 @@ function closeSavedConfigModal(e) {
 function getSavedUnits() {
   try {
     const raw = localStorage.getItem('theParkSavedUnits');
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed.filter((id) => typeof id === 'string' && id.trim()).map((id) => id.trim());
+      }
+    }
   } catch (_) { }
-  const initial = ['A.02', 'B.04'];
+  const initial = [];
   try { localStorage.setItem('theParkSavedUnits', JSON.stringify(initial)); } catch (_) { }
   return initial;
 }

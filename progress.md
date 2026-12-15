@@ -7915,3 +7915,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: Skills global (rtk, antislop, antislop-code, antislop-ui, antislop-layoutmobile, antislop-copywriting, antislop-human, unslop, caveman) terverifikasi di ~/.config/opencode/skills, aturan global di ~/.config/opencode/AGENTS.md, dan plugin RTK OpenCode dipasang di ~/.config/opencode/plugins/rtk.ts lewat rtk init -g --opencode agar perintah shell dan git otomatis memakai rtk.
 - Verification: rtk 1.2.1; rtk hook opencode "git status" mengembalikan {"command":"rtk git status"}; node scripts/progress.mjs tail 5 dan older --index lulus dengan cache .opencode/cache/progress-history.md (592 entri lama); hash AGENTS.md global tetap CC9C80D7 (plugin hanya menambah file).
 - Status: done
+
+### [2026-12-15] Progress #341: Pisahkan unit tersimpan per visitor dan samakan navbar detail unit dengan beranda
+
+- Context: Setiap pengunjung baru selalu melihat unit tersimpan A.02 dan B.04 karena seed lokal, dan navbar detail unit melebar keluar container di desktop serta memakai gutter berbeda dari beranda.
+- Changes: getSavedUnits di app.js tidak lagi mengisi unit contoh dan memvalidasi isi localStorage, sehingga unit tersimpan hanya berasal dari session visitor sendiri di DB. Aturan CSS detail header sekarang memakai tinggi dan gutter beranda (12px di <=420px, 24px di 768px, formula 1240px di desktop) dengan full-bleed yang tidak overflow.
+- Verification: node --check app.js dan brace balance styles.css lulus. Playwright dua context terpisah: keduanya mulai kosong, context A menyimpan A.02 lalu reload tetap 1, context B tetap 0. Navbar 360/375/390/414/768/900/1440 px: tinggi 61, padding dan contentX identik dengan beranda, overflow 0, pageErrors 0.
+- Status: done

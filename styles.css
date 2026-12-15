@@ -35476,9 +35476,10 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   .unit-detail-page-container .unit-detail-floating-header {
     width: 100vw !important;
     max-width: none !important;
-    margin-left: calc(50% - 50vw) !important;
-    margin-right: calc(50% - 50vw) !important;
-    padding: 12px 48px !important;
+    margin-left: calc(-1 * max(24px, (100vw - 1240px) / 2 + 24px)) !important;
+    margin-right: 0 !important;
+    padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
   }
 
   .unit-detail-hero-stage {
@@ -37099,4 +37100,27 @@ html[data-persona-hook] .unit-detail-section-card {
 .btn-detail-save-unit:focus-visible {
   outline: 3px solid #dfb96d;
   outline-offset: 2px;
+}
+
+/* Detail unit navbar shares the landing navbar height and lateral gutter */
+.unit-detail-page-container .unit-detail-floating-header {
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 420px) {
+  .unit-detail-page-container .unit-detail-floating-header {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .unit-detail-page-container .unit-detail-floating-header {
+    width: 100vw !important;
+    max-width: none !important;
+    margin-left: calc(-1 * max(24px, (100vw - 1240px) / 2 + 24px)) !important;
+    margin-right: 0 !important;
+    padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+  }
 }
