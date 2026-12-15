@@ -7759,3 +7759,11 @@
 - Changes: `app.js` mengganti CTA kartu unit di `renderLandingUnits()` dari `Pesan Kavling Ini` menjadi `Pilih Kavling Ini`.
 - Verification: `node --check app.js/server.js/admin.js` LULUS; `node scratch/check-desktop-navbar-gap.js` lulus semua cek gap 16px dan overflow 0 (`40/42`, hanya transient `ERR_CONNECTION_RESET` resource eksternal di `@768`/`@1440`); Playwright `390x844` dan `1440x900` mengonfirmasi hero lama aktif (`hasOldHero: true`), `overflow: 0`, `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #323: Hapus Ruang Kosong Bottom Bar pada Mode Desktop (`styles.css`, `index.html`)
+
+- Context: Pada mode desktop (`>= 768px`), `#landingBottomBar` sudah disembunyikan, namun `.landing-content-scroll` dan `#panelSitePlan` masih menyisakan `padding-bottom: 110px` sehingga muncul area kosong di bagian bawah seluruh halaman desktop.
+- Changes: `styles.css` (`@media (min-width: 768px)` dan `@media (min-width: 1024px)`) mengubah `padding-bottom` pada `.landing-content-scroll`, `.landing-page-view.has-saved-config .landing-content-scroll`, dan `#panelSitePlan` dari `110px` menjadi `28px`, tanpa mengubah clearance `96px` pada mobile. `index.html` memperbarui cache `20261215_desktop_bottom_padding`.
+- Verification: Playwright di `390x844` (`barDisp: flex`, `scrollPadB: 96px`) serta `768x1024`, `1280x800`, dan `1440x900` (`barDisp: none`, `scrollPadB: 28px`, `siteplanPadB: 28px`), `overflow: 0`, `errs: []`.
+- Status: done.

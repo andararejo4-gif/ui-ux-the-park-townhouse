@@ -19626,19 +19626,25 @@ body {
 }
 
 @media (min-width: 768px) {
-  .landing-content-scroll {
+  .landing-content-scroll,
+  .landing-page-view.has-saved-config .landing-content-scroll {
     max-width: 100% !important;
     margin: 0 !important;
-    padding: 0 0 110px 0 !important;
+    padding: 0 0 28px 0 !important;
     width: 100% !important;
+  }
+
+  #panelSitePlan {
+    padding-bottom: 28px !important;
   }
 }
 
 @media (min-width: 1024px) {
-  .landing-content-scroll {
+  .landing-content-scroll,
+  .landing-page-view.has-saved-config .landing-content-scroll {
     max-width: 100% !important;
     margin: 0 !important;
-    padding: 0 0 110px 0 !important;
+    padding: 0 0 28px 0 !important;
     width: 100% !important;
   }
 
