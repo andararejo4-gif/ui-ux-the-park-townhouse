@@ -7864,3 +7864,14 @@ ode --check server.js lulus; Playwright di http://127.0.0.1:3000/?p1 (1440x900) 
 - Verification: Playwright (390x844 dan 1440x900) untuk p5 dan p6 lulus: 
 avH: 61, randNameH: 18-21, randLocH: 17-21, labelW: 326 (mobile) / 626 (desktop), tnW: 326 (mobile) / 104 (desktop), tnH: 48, overflow: 0, pageErrors: 0.
 - Status: done
+
+### [2026-12-15] Progress #336: Kembalikan ukuran font desktop semula dan rapikan badge row kartu paketan
+
+- Context: Pengguna meminta merapikan layout kartu paketan (PAKET DIAMOND/PLATINUM) atau mengembalikan ukuran font desktop sebelumnya untuk semua hooks.
+- Changes:
+  - Menghapus PERSONA_TYPOGRAPHY_DESKTOP di [app.js](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/app.js#L1442-L1605) agar ukuran font mode desktop kembali memakai PERSONA_TYPOGRAPHY semula (default dan p1..p6).
+  - Merapikan .pkg-card-badge-row (gap: 8px; min-height: 48px) dan .pkg-tier-badge (white-space: nowrap; flex-shrink: 0) serta anak kanannya (min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis) di [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css#L24000-L24027).
+  - Memperbarui query CSS & JS di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html) (styles.css?v=20261215_pkg_badge_and_font_restore, pp.js?v=20261215_font_restore).
+- Verification: 
+ode --check app.js dan brace balance styles.css (depth: 0) lulus; Playwright (1440x900) lulus: default odyFont: 16px, pkgBadgeRowHeights: [48,48,48]; p5 odyFont: 18.88px, pkgBadgeRowHeights: [57,57,57]; p6 odyFont: 19.84px, pkgBadgeRowHeights: [60,60,60]; overflow: 0, pageErrors: 0.
+- Status: done

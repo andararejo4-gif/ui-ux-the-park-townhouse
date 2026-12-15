@@ -24001,6 +24001,8 @@ body,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
   padding: 12px 14px 10px;
   background: #fbf9f5;
   border-bottom: 1px solid #f0eae1;
@@ -24009,10 +24011,19 @@ body,
 .pkg-tier-badge {
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pkg-card-badge-row > :not(.pkg-tier-badge) {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tier-gold {
