@@ -37264,50 +37264,33 @@ html[data-persona-hook] .unit-detail-section-card {
   border-color: rgba(157, 120, 55, 0.35);
 }
 
-/* Desktop: Site Plan and Unit Detail bars follow the body column, not the viewport edge */
+/* Desktop: Site Plan and Unit Detail bars use the Beranda gutter, not an inset frame */
 @media (min-width: 900px) {
   #panelSitePlan .siteplan-navbar-header {
-    width: min(1192px, calc(100% - 48px)) !important;
-    max-width: 1192px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
   }
 
   #panelSitePlan .siteplan-back-btn {
-    left: 0 !important;
+    left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
   }
 
-  #phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar,
-  #phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar.is-visible {
-    left: 50% !important;
-    width: min(1192px, calc(100% - 48px)) !important;
-    max-width: 1192px !important;
-  }
-
-  #phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar {
-    transform: translateX(-50%) translateY(140%) !important;
-  }
-
-  #phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar.is-visible {
-    transform: translateX(-50%) translateY(0) !important;
-  }
-
-  .unit-detail-page-container .unit-detail-floating-header {
-    width: 100% !important;
-    max-width: 1192px !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+  #phoneShell:has(#panelSitePlan.is-active) .bottom-bar-siteplan-action {
+    padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
   }
 
   .unit-detail-sticky-bar {
-    left: 50% !important;
-    right: auto !important;
-    width: min(1192px, calc(100% - 48px)) !important;
-    max-width: 1192px !important;
-    transform: translateX(-50%) !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    transform: none !important;
+    padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
   }
 }

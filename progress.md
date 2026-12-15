@@ -7950,3 +7950,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: styles.css menambah blok min-width 900px. Navbar Site Plan dan bottom bar-nya kini memakai frame min(1192px, 100% - 48px) terpusat dengan padding 0, tombol kembali di tepi frame, dan animasi translateY tetap. Bottom bar Detail Unit memakai frame yang sama dengan posisi tengah. Mobile dan tablet di bawah 900px tidak berubah.
 - Verification: node --check app.js dan server.js lulus, brace styles.css depth 0. Playwright 390/768/900/1024/1280/1440/1920: pada 900+ tepi nav/bar sama persis dengan body (x/w 24/852, 44/1192, 124/1192, 364/1192), sticky dan transform tetap, target 44x44, overflowX false, error hanya tile peta eksternal yang diblokir. verify-siteplan-action-full lulus untuk geometri mobile 360/375/390/414 (tidak berubah).
 - Status: done
+
+### [2026-12-15] Progress #346: Navbar dan bottom bar Site Plan serta Detail Unit memakai gutter Beranda
+
+- Context: Progress #345 membuat navbar dan bottom bar menjadi kotak 1192px terpusat, sedangkan Beranda memakai bar full-bleed dengan konten di gutter body. Keduanya jadi tidak identik.
+- Changes: styles.css menghapus frame inset dan memakai pola Beranda: bar selebar viewport, padding kiri/kanan max(24px, (100vw - 1240px)/2 + 24px). Navbar Site Plan full-bleed dengan tombol kembali di gutter, action bottom bar memakai padding gutter, bottom bar Detail Unit full-bleed dengan harga dan Book Now di gutter. Navbar Detail Unit kembali memakai aturan 768px yang sudah sama dengan Beranda. Mobile dan tablet di bawah 900px tidak berubah.
+- Verification: node --check app.js dan server.js lulus, brace styles.css depth 0. Playwright 390/768/900/1024/1280/1440/1920: pada 900+ padding nav/bar sama dengan padding Beranda dan x body (24/24, 44/44, 124/124, 364/364), back/save/CTA/harga/Book Now tepat di tepi body, bar x=0 selebar viewport, sticky aman setelah scroll, overflowX false, pageErrors 0. Regresi detail layout 360-1440, addons dan gate login lulus.
+- Status: done
