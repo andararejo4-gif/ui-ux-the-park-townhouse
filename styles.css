@@ -37144,3 +37144,115 @@ html[data-persona-hook] .unit-detail-section-card {
     padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
   }
 }
+
+/* Unit detail adopts the same page gutter, top gap, and card rhythm as other pages */
+.unit-detail-page-container {
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 24px)) !important;
+}
+
+@media (max-width: 767px) {
+
+  .unit-detail-hero-stage,
+  .unit-detail-dome-sheet {
+    width: auto !important;
+    margin-left: clamp(14px, 3.8vw, 18px) !important;
+    margin-right: clamp(14px, 3.8vw, 18px) !important;
+  }
+
+  .unit-detail-hero-stage {
+    margin-top: 12px !important;
+    border-radius: 18px !important;
+  }
+
+  .unit-detail-dome-sheet {
+    margin-top: 12px !important;
+    border-radius: 24px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .unit-detail-hero-stage {
+    margin-top: 16px !important;
+    border-radius: 20px !important;
+  }
+
+  .unit-detail-dome-sheet {
+    margin-top: 16px !important;
+    border-radius: 24px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .unit-detail-page-container {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+/* Detail add-ons reuse the Room 4-7 cards on the light dome surface */
+.detail-addons-section {
+  margin-top: 0;
+}
+
+.detail-addons-section .addons-subtitle {
+  color: #78837b;
+}
+
+.detail-addons-section .addons-total-badge {
+  background: rgba(157, 120, 55, 0.08);
+  border-color: rgba(157, 120, 55, 0.3);
+}
+
+.detail-addons-section .addons-total-badge .badge-label {
+  color: #6f7a72;
+}
+
+.detail-addons-section .addons-total-badge .badge-value {
+  color: #9d7837;
+}
+
+.detail-addons-section .addon-card {
+  background: #fbf9f4;
+  border-color: #e3dccc;
+}
+
+.detail-addons-section .addon-card:hover {
+  background: #f5f1e7;
+  border-color: rgba(157, 120, 55, 0.45);
+}
+
+.detail-addons-section .addon-card.is-checked,
+.detail-addons-section .addon-card:has(.addon-native-checkbox:checked) {
+  background: linear-gradient(135deg, rgba(223, 185, 109, 0.18) 0%, #f6f0e2 100%);
+  border-color: #c9a45f;
+  box-shadow: 0 4px 14px rgba(17, 51, 42, 0.08);
+}
+
+.detail-addons-section .addon-custom-checkbox {
+  background: #ffffff;
+  border-color: #cfc6b3;
+}
+
+.detail-addons-section .addon-check-icon {
+  stroke: #11332a;
+}
+
+.detail-addons-section .addon-name {
+  color: #11332a;
+}
+
+.detail-addons-section .addon-desc {
+  color: #6f7a72;
+}
+
+.detail-addons-section .addon-category-tag {
+  background: rgba(157, 120, 55, 0.1);
+  color: #8a672c;
+  border-color: rgba(157, 120, 55, 0.28);
+}
+
+.detail-addons-section .addon-price {
+  color: #8a672c;
+  background: rgba(223, 185, 109, 0.18);
+  border-color: rgba(157, 120, 55, 0.35);
+}

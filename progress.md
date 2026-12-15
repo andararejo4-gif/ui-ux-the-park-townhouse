@@ -7929,3 +7929,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: Mengganti tombol menjadi "Hapus" dengan ikon tempat sampah, target 44x44 px, warna merah lembut, focus ring emas, dan aria-label per kavling di app.js. Menambah removeSavedUnit yang menghapus dari state, DB, badge, dan menampilkan toast. Baris harga dan aksi kartu kini wrap agar harga tidak terpotong.
 - Verification: node --check app.js dan brace styles.css (depth 0) lulus. Playwright 360/375/390/414 px: tombol 77x44 terlihat, klik menghapus A.02, kartu 3 ke 2, badge 2, toast muncul, localStorage dan DB tetap tanpa A.02 setelah reload, overflow 0, pageErrors 0.
 - Status: done
+
+### [2026-12-15] Progress #343: Selaraskan layout detail unit, tambah addons, dan kunci simpan unit ke akun login
+
+- Context: Halaman detail unit masih full-bleed tanpa gutter dan jarak atas seperti halaman lain, belum punya opsi item tambahan, dan unit tersimpan masih bisa dipakai tanpa login.
+- Changes: Hero dan dome detail kini memakai gutter 14-18px di mobile, 24px di tablet, 24px plus frame 1240px di desktop, jarak atas 12/16px, dan card radius 18-24px. Section addons-section dirender di detailAddonsSec dengan total +Rp dan pilihan tersimpan per kavling di theParkDetailAddons. Simpan unit kini butuh akun: tombol menampilkan Masuk untuk Simpan, klik membuka login, lalu menyimpan unit yang tertunda. API /api/saved-units memakai header X-TPT-User, menolak POST tanpa akun dengan 401, dan data disimpan per scope akun di DB.
+- Verification: node --check app.js, server.js, db.js dan brace styles.css depth 0 lulus. Playwright: gate login tampil, register menerapkan pending save (badge 1), logout mengosongkan badge, akun B mulai kosong, login ulang memulihkan daftar akun A, reload tetap tersimpan. Addons +Rp 15 Juta tersimpan setelah reopen detail. Layout 360/375/390/414/768/900/1440 px: x hero sama dengan katalog, overflow 0, pageErrors 0. API A.01 hanya terlihat untuk akun pengirim, akun lain kosong.
+- Status: done

@@ -2961,6 +2961,112 @@ function updateCustomizerTotal() {
   saveCurrentConfigToStorage();
 }
 
+const DETAIL_ADDON_CATALOG = [
+  { id: 'detailAddonIsland', name: 'Kitchen Island & Granit Table', priceMillion: 15, category: 'Interior', desc: 'Meja bar marmer granit & kabinet penyimpanan higienis' },
+  { id: 'detailAddonSmart', name: 'Smart Home Automation Hub', priceMillion: 10, category: 'Teknologi', desc: 'Kontrol AC, smart lighting & sensor keamanan via smartphone' },
+  { id: 'detailAddonBathtub', name: 'Freestanding Bathtub Master Bath', priceMillion: 12, category: 'Sanitair', desc: 'Bathtub akrilik oval & kran standing bernuansa gold' },
+  { id: 'detailAddonSolar', name: 'Solar Guard Canopy Carport', priceMillion: 8, category: 'Eksterior', desc: 'Atap kanopi tempered glass peredam panas & panel solar cell' }
+];
+
+const DETAIL_ADDONS_STORAGE_KEY = 'theParkDetailAddons';
+let detailAddonStoreCache = null;
+
+function getDetailAddonStore() {
+  if (detailAddonStoreCache) return detailAddonStoreCache;
+  try {
+    const parsed = JSON.parse(localStorage.getItem(DETAIL_ADDONS_STORAGE_KEY) || '{}');
+    detailAddonStoreCache = parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (_) {
+    detailAddonStoreCache = {};
+  }
+  return detailAddonStoreCache;
+}
+
+function getDetailAddonSelection(unitId) {
+  const store = getDetailAddonStore();
+  const selection = store[unitId];
+  return selection && typeof selection === 'object' ? selection : {};
+}
+
+function saveDetailAddonSelection(unitId, selection) {
+  const store = getDetailAddonStore();
+  if (Object.keys(selection).length > 0) store[unitId] = selection;
+  else delete store[unitId];
+  try { localStorage.setItem(DETAIL_ADDONS_STORAGE_KEY, JSON.stringify(store)); } catch (_) { }
+}
+
+function renderDetailAddonsSection(unit) {
+  const container = document.getElementById('detailAddonsSec');
+  if (!container || !unit) return;
+  const selection = getDetailAddonSelection(unit.id);
+
+  container.innerHTML = `
+    <div class="addons-section detail-addons-section">
+      <div class="addons-header">
+        <div class="addons-header-title">
+          <span class="filter-group-label">OPSI ITEM TAMBAHAN &amp; UPGRADE</span>
+          <span class="addons-subtitle">Pilih fitur tambahan untuk kavling ${unit.id}</span>
+        </div>
+        <div class="addons-total-badge">
+          <span class="badge-label">Tambahan:</span>
+          <strong class="badge-value" id="detailAddonsTotalValue">+Rp 0</strong>
+        </div>
+      </div>
+      <div class="addons-grid">
+        ${DETAIL_ADDON_CATALOG.map((addon) => {
+          const checked = !!selection[addon.id];
+          return `
+            <label class="addon-card" for="${addon.id}">
+              <div class="addon-card-left">
+                <div class="addon-checkbox-wrap">
+                  <input type="checkbox" id="${addon.id}" class="addon-native-checkbox" ${checked ? 'checked' : ''}
+                    onchange="updateDetailAddonsTotal('${unit.id}')" />
+                  <span class="addon-custom-checkbox">
+                    <svg viewBox="0 0 12 10" class="addon-check-icon">
+                      <polyline points="1.5 5 4.5 8 10.5 1.5"></polyline>
+                    </svg>
+                  </span>
+                </div>
+                <div class="addon-info">
+                  <div class="addon-title-row">
+                    <strong class="addon-name">${addon.name}</strong>
+                    <span class="addon-category-tag">${addon.category}</span>
+                  </div>
+                  <span class="addon-desc">${addon.desc}</span>
+                </div>
+              </div>
+              <div class="addon-card-right">
+                <span class="addon-price">+Rp ${addon.priceMillion} Juta</span>
+              </div>
+            </label>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  updateDetailAddonsTotal(unit.id);
+}
+
+function updateDetailAddonsTotal(unitId) {
+  if (!unitId) return;
+  const selection = {};
+  let totalMillion = 0;
+  DETAIL_ADDON_CATALOG.forEach((addon) => {
+    const input = document.getElementById(addon.id);
+    if (!input) return;
+    if (input.checked) {
+      selection[addon.id] = true;
+      totalMillion += addon.priceMillion;
+    }
+    const card = input.closest('.addon-card');
+    if (card) card.classList.toggle('is-checked', input.checked);
+  });
+  saveDetailAddonSelection(unitId, selection);
+  const totalEl = document.getElementById('detailAddonsTotalValue');
+  if (totalEl) totalEl.textContent = totalMillion > 0 ? `+Rp ${totalMillion} Juta` : '+Rp 0';
+}
+
 function saveRoomCustomization() {
   const isRoom4StudioOpen = !!document.querySelector('#room4DenahkuStudioContainer .denahku-studio-wrapper');
   if (isRoom4StudioOpen) {
@@ -7326,9 +7432,23 @@ function closeSavedConfigModal(e) {
 /* --------------------------------------------------------------------------
    SAVED UNITS MANAGEMENT (HALAMAN SIMPAN)
    -------------------------------------------------------------------------- */
-function getSavedUnits() {
+const SAVED_UNITS_STORAGE_KEY = 'theParkSavedUnits';
+let pendingSavedUnit = null;
+
+function getSavedUnitsOwnerKey() {
+  const session = typeof getAuthSession === 'function' ? getAuthSession() : null;
+  return session && session.email ? normalizeEmail(session.email) : '';
+}
+
+function savedUnitsStorageKey(ownerKey) {
+  const owner = ownerKey || getSavedUnitsOwnerKey();
+  return owner ? `${SAVED_UNITS_STORAGE_KEY}:${owner}` : '';
+}
+
+function readSavedUnitsList(storageKey) {
+  if (!storageKey) return [];
   try {
-    const raw = localStorage.getItem('theParkSavedUnits');
+    const raw = localStorage.getItem(storageKey);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
@@ -7336,9 +7456,21 @@ function getSavedUnits() {
       }
     }
   } catch (_) { }
-  const initial = [];
-  try { localStorage.setItem('theParkSavedUnits', JSON.stringify(initial)); } catch (_) { }
-  return initial;
+  return [];
+}
+
+function writeSavedUnitsList(list, storageKey) {
+  if (!storageKey) return;
+  try { localStorage.setItem(storageKey, JSON.stringify(list)); } catch (_) { }
+}
+
+function getSavedUnits() {
+  return readSavedUnitsList(savedUnitsStorageKey());
+}
+
+function savedUnitsHeaders(extra) {
+  const owner = getSavedUnitsOwnerKey();
+  return owner ? { ...(extra || {}), 'X-TPT-User': owner } : { ...(extra || {}) };
 }
 
 function isUnitSaved(unitId) {
@@ -7348,19 +7480,21 @@ function isUnitSaved(unitId) {
 
 function syncSavedUnitToServer(action, unitId, clusterKey, unitsList) {
   if (typeof fetch !== 'function') return;
+  const owner = getSavedUnitsOwnerKey();
+  if (!owner) return;
   const payload = action === 'sync'
     ? { action: 'sync', units: unitsList || [] }
     : { action, unitId, cluster: clusterKey || '' };
   fetch('/api/saved-units', {
     method: 'POST',
     credentials: 'same-origin',
-    headers: { 'Content-Type': 'application/json' },
+    headers: savedUnitsHeaders({ 'Content-Type': 'application/json' }),
     body: JSON.stringify(payload)
   })
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
       if (!data || !Array.isArray(data.units)) return;
-      try { localStorage.setItem('theParkSavedUnits', JSON.stringify(data.units)); } catch (_) { }
+      writeSavedUnitsList(data.units, savedUnitsStorageKey(owner));
       updateSavedUnitsBadge();
       if (typeof renderCatalogGrid === 'function') renderCatalogGrid();
       updateDetailBookmarkBtnUI();
@@ -7368,26 +7502,66 @@ function syncSavedUnitToServer(action, unitId, clusterKey, unitsList) {
     .catch(() => { });
 }
 
-function hydrateSavedUnitsFromServer() {
-  if (typeof fetch !== 'function') return;
-  fetch('/api/saved-units', { credentials: 'same-origin' })
+function hydrateSavedUnitsFromServer(done) {
+  if (typeof fetch !== 'function') {
+    if (done) done();
+    return;
+  }
+  const owner = getSavedUnitsOwnerKey();
+  if (!owner) {
+    updateSavedUnitsBadge();
+    updateDetailBookmarkBtnUI();
+    if (done) done();
+    return;
+  }
+  const storageKey = savedUnitsStorageKey(owner);
+  fetch('/api/saved-units', {
+    credentials: 'same-origin',
+    headers: savedUnitsHeaders()
+  })
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
       if (!data || !Array.isArray(data.units)) return;
-      const localList = getSavedUnits();
       if (data.units.length > 0) {
-        try { localStorage.setItem('theParkSavedUnits', JSON.stringify(data.units)); } catch (_) { }
-        updateSavedUnitsBadge();
-        if (typeof renderCatalogGrid === 'function') renderCatalogGrid();
-        updateDetailBookmarkBtnUI();
-      } else if (localList.length > 0) {
-        syncSavedUnitToServer('sync', '', '', localList);
+        writeSavedUnitsList(data.units, storageKey);
+      } else {
+        const legacyList = readSavedUnitsList(SAVED_UNITS_STORAGE_KEY);
+        if (legacyList.length > 0) {
+          writeSavedUnitsList(legacyList, storageKey);
+          syncSavedUnitToServer('sync', '', '', legacyList);
+        } else {
+          writeSavedUnitsList([], storageKey);
+        }
       }
+      try { localStorage.removeItem(SAVED_UNITS_STORAGE_KEY); } catch (_) { }
+      updateSavedUnitsBadge();
+      if (typeof renderCatalogGrid === 'function') renderCatalogGrid();
+      updateDetailBookmarkBtnUI();
     })
-    .catch(() => { });
+    .catch(() => { })
+    .finally(() => { if (done) done(); });
+}
+
+function applyPendingSavedUnit() {
+  const pending = pendingSavedUnit;
+  if (!pending) return;
+  pendingSavedUnit = null;
+  if (!getSavedUnitsOwnerKey()) return;
+  if (!isUnitSaved(pending.unitId)) {
+    toggleSaveUnit(pending.unitId, pending.clusterKey);
+  }
 }
 
 function toggleSaveUnit(unitId, clusterKey) {
+  if (!getSavedUnitsOwnerKey()) {
+    pendingSavedUnit = { unitId, clusterKey };
+    if (typeof showAppToast === 'function') {
+      showAppToast('Masuk atau daftar akun untuk menyimpan unit.', 3200);
+    }
+    openAuthPage('login', { afterLogin: 'previous' });
+    return false;
+  }
+
   let list = getSavedUnits();
   let isNowSaved = false;
   if (list.includes(unitId)) {
@@ -7397,7 +7571,7 @@ function toggleSaveUnit(unitId, clusterKey) {
     list.push(unitId);
     isNowSaved = true;
   }
-  try { localStorage.setItem('theParkSavedUnits', JSON.stringify(list)); } catch (_) { }
+  writeSavedUnitsList(list, savedUnitsStorageKey());
 
   updateSavedUnitsBadge();
   if (typeof renderCatalogGrid === 'function') renderCatalogGrid();
@@ -7408,6 +7582,7 @@ function toggleSaveUnit(unitId, clusterKey) {
   if (modal && modal.style.display !== 'none') {
     renderSavedUnitsDrawer();
   }
+  return true;
 }
 
 function toggleCurrentDetailUnitSaved() {
@@ -7426,18 +7601,19 @@ function removeSavedUnit(unitId, clusterKey) {
 function updateDetailBookmarkBtnUI() {
   const btn = document.getElementById('detailSaveUnitBtn');
   if (!btn || !currentDetailUnitObj) return;
-  const saved = isUnitSaved(currentDetailUnitObj.id);
+  const loggedIn = !!getSavedUnitsOwnerKey();
+  const saved = loggedIn && isUnitSaved(currentDetailUnitObj.id);
   btn.classList.toggle('has-saved', saved);
   btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
   const label = document.getElementById('detailSaveUnitBtnLabel');
   if (label) {
-    label.textContent = saved ? 'Unit Tersimpan' : 'Simpan Unit Ini';
+    label.textContent = !loggedIn ? 'Masuk untuk Simpan' : saved ? 'Unit Tersimpan' : 'Simpan Unit Ini';
   }
   const svg = btn.querySelector('svg');
   if (svg) svg.setAttribute('fill', saved ? '#dfb96d' : 'none');
 }
 
-document.addEventListener('DOMContentLoaded', hydrateSavedUnitsFromServer);
+document.addEventListener('DOMContentLoaded', () => hydrateSavedUnitsFromServer());
 
 function updateSavedUnitsBadge() {
   const list = getSavedUnits();
@@ -7464,6 +7640,13 @@ function openUnitDetailFromSaved(clusterKey, unitId) {
 }
 
 function openSavedUnitsModal() {
+  if (!getSavedUnitsOwnerKey()) {
+    if (typeof showAppToast === 'function') {
+      showAppToast('Masuk ke akun untuk melihat unit tersimpan.', 3000);
+    }
+    openAuthPage('login', { afterLogin: 'previous' });
+    return;
+  }
   renderSavedUnitsDrawer();
   const modal = document.getElementById('savedUnitsModal');
   if (!modal) return;
@@ -10195,6 +10378,7 @@ function getMaterialPointIconSvg(title) {
 
 function renderUnitDetailFullExtensions(unit) {
   renderUnitDetailFloorplanAndCustomizer(unit);
+  renderDetailAddonsSection(unit);
   // 1. Surat Cinta Unit Excerpt
   const scData = getSuratCintaExcerptForUnit(unit);
   const scContainer = document.getElementById('detailSuratCintaSec');
@@ -11945,6 +12129,7 @@ function closeAuthPage() {
 function finishAuthSuccess() {
   const destination = authAfterLoginDestination;
   authAfterLoginDestination = 'previous';
+  hydrateSavedUnitsFromServer(applyPendingSavedUnit);
   if (destination === 'payment' && getPendingOrder()) {
     showPaymentPage();
     return;
@@ -12260,7 +12445,12 @@ function continuePendingOrder() {
 function logoutUser() {
   removeStorageKey(AUTH_SESSION_KEY);
   removeSessionStorageKey(AUTH_SESSION_KEY);
+  pendingSavedUnit = null;
   refreshAccountButton();
+  updateSavedUnitsBadge();
+  updateDetailBookmarkBtnUI();
+  const savedModal = document.getElementById('savedUnitsModal');
+  if (savedModal && savedModal.style.display !== 'none') renderSavedUnitsDrawer();
   const paymentVisible = document.getElementById('paymentView')?.style.display === 'flex';
   const authVisible = document.getElementById('authView')?.style.display === 'flex';
   if (paymentVisible) {

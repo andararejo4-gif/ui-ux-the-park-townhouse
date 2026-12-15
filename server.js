@@ -120,6 +120,15 @@ function getOrCreateVisitorSession(req) {
   return { sessionId: crypto.randomBytes(24).toString('hex'), isNew: true };
 }
 
+function getAccountOwnerScope(req) {
+  const raw = req.headers['x-tpt-user'];
+  if (typeof raw !== 'string') return '';
+  const email = raw.trim().toLowerCase();
+  if (email.length < 5 || email.length > 160) return '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return '';
+  return `u:${hashToken(email).slice(0, 48)}`;
+}
+
 function getClientIp(req) {
   return req.socket.remoteAddress || 'unknown';
 }
@@ -272,12 +281,18 @@ async function handleApi(req, res, pathname) {
   }
 
   if (pathname === '/api/saved-units' && req.method === 'GET') {
+    const ownerScope = getAccountOwnerScope(req);
+    if (!ownerScope) {
+      sendJson(res, 200, { ok: true, requiresLogin: true, units: [], items: [] });
+      return true;
+    }
     const visitor = getOrCreateVisitorSession(req);
-    const units = db.listVisitorSavedUnits(visitor.sessionId);
+    db.claimVisitorSavedUnits(visitor.sessionId, ownerScope);
+    const units = db.listVisitorSavedUnits(ownerScope);
     const maxAge = VISITOR_SESSION_DAYS * 24 * 60 * 60;
     sendJson(res, 200, {
       ok: true,
-      sessionActive: true,
+      requiresLogin: false,
       units: units.map((item) => item.unitId),
       items: units
     }, { 'Set-Cookie': visitorSessionCookie(visitor.sessionId, maxAge) });
@@ -290,27 +305,33 @@ async function handleApi(req, res, pathname) {
       return true;
     }
     if (!requireJsonContentType(req, res)) return true;
+    const ownerScope = getAccountOwnerScope(req);
+    if (!ownerScope) {
+      sendError(res, 401, 'login_required', 'Masuk ke akun untuk menyimpan unit.');
+      return true;
+    }
     const body = await readJsonBody(req, res);
     if (!body) return true;
     const visitor = getOrCreateVisitorSession(req);
+    db.claimVisitorSavedUnits(visitor.sessionId, ownerScope);
     const action = typeof body.action === 'string' ? body.action.trim() : 'add';
     const unitId = typeof body.unitId === 'string' ? body.unitId.trim().slice(0, 64) : '';
     const cluster = typeof body.cluster === 'string' ? body.cluster.trim().slice(0, 32) : '';
     let units;
     if (action === 'sync' && Array.isArray(body.units)) {
-      units = db.syncVisitorSavedUnits(visitor.sessionId, body.units);
+      units = db.syncVisitorSavedUnits(ownerScope, body.units);
     } else if (!unitId) {
       sendError(res, 400, 'invalid_unit', 'ID unit harus diisi.');
       return true;
     } else if (action === 'remove') {
-      units = db.removeVisitorSavedUnit(visitor.sessionId, unitId);
+      units = db.removeVisitorSavedUnit(ownerScope, unitId);
     } else {
-      units = db.addVisitorSavedUnit(visitor.sessionId, unitId, cluster);
+      units = db.addVisitorSavedUnit(ownerScope, unitId, cluster);
     }
     const maxAge = VISITOR_SESSION_DAYS * 24 * 60 * 60;
     sendJson(res, 200, {
       ok: true,
-      sessionActive: true,
+      requiresLogin: false,
       units: units.map((item) => item.unitId),
       items: units
     }, { 'Set-Cookie': visitorSessionCookie(visitor.sessionId, maxAge) });

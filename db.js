@@ -321,6 +321,22 @@ function syncVisitorSavedUnits(sessionId, unitIds) {
   return listVisitorSavedUnits(sessionId);
 }
 
+function claimVisitorSavedUnits(fromSessionId, toSessionId) {
+  if (!fromSessionId || !toSessionId || fromSessionId === toSessionId) return;
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    db.prepare(`
+      INSERT OR IGNORE INTO visitor_saved_units (session_id, unit_id, cluster, created_at)
+      SELECT ?, unit_id, cluster, created_at FROM visitor_saved_units WHERE session_id = ?
+    `).run(toSessionId, fromSessionId);
+    db.prepare('DELETE FROM visitor_saved_units WHERE session_id = ?').run(fromSessionId);
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
 function closeDatabase() {
   if (db) {
     db.close();
@@ -347,5 +363,6 @@ module.exports = {
   listVisitorSavedUnits,
   addVisitorSavedUnit,
   removeVisitorSavedUnit,
-  syncVisitorSavedUnits
+  syncVisitorSavedUnits,
+  claimVisitorSavedUnits
 };
