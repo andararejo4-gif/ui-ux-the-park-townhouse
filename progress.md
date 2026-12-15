@@ -7802,3 +7802,10 @@
 - Changes: Mengembalikan [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html), [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css), dan [progress.md](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/progress.md) ke kondisi commit `4d5f410`.
 - Verification: Playwright di `http://127.0.0.1:3000/` (`390x844` dan `1440x900`) lulus: `floorplanDisplay: none`, klik `#openingOverlay` sukses (`aria-hidden="true"`), `overflow: 0`, `pageerror: 0`.
 - Status: done
+
+### [2026-12-15] Progress #328: Style bottom bar CTA ruang 1-7 menjadi warm champagne gold
+
+- Context: Pengguna meminta tombol primary action di bottom bar ruang 1-7 memakai gaya warm champagne gold seperti gambar referensi tanpa merusak file styles.css.
+- Changes: Menambahkan `.room-bottom-bar .room-bar-pane .btn-primary-forest` dan `:hover` di akhir [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css) serta memperbarui link CSS ke `styles.css?v=20261215_room_gold_cta` di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html).
+- Verification: Playwright di `http://127.0.0.1:3000/` (`390x844` dan `1440x900`) lulus: `fpDisplay: none`, klik `#openingOverlay` sukses, tombol ruang 1-7 `color: rgb(17, 51, 42)`, `backgroundImage: linear-gradient(135deg, rgb(243, 205, 130) 0%, rgb(231, 189, 109) 100%)`, `borderRadius: 12px`, `fontWeight: 700`, `height: 46`, `overflow: 0`, `pageerror: 0`.
+- Status: done
