@@ -7742,3 +7742,11 @@
 - Changes: `app.js` menyinkronkan `#detailSavedUnitsCountBadge` di `updateSavedUnitsBadge()`.
 - Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `390x844` dan `1440x900` mengonfirmasi `oldBtn: false`, `cls: "landing-bookmark-btn has-saved"`, `44x44 px`, `badgeText: "2"`, klik membuka `#savedUnitsModal` (`aria-hidden="false"`), `overflow: 0`, `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #321: Sembunyikan Scrollbar `.landing-content-scroll` di Desktop (`styles.css`, `index.html`)
+
+- Context: Setelah konfirmasi dengan user, maksud permintaan menyembunyikan `.landing-content-scroll` di desktop adalah menyembunyikan scrollbar-nya saja agar isi halaman tetap tampil dan dapat digulir.
+- Changes: `styles.css` menambahkan aturan `@media (min-width: 768px)` untuk `.landing-content-scroll` (`scrollbar-width: none !important; -ms-overflow-style: none !important`) dan `.landing-content-scroll::-webkit-scrollbar` (`display: none !important; width: 0 !important; height: 0 !important`). `index.html` memperbarui cache `20261215_hide_landing_scrollbar`.
+- Verification: Playwright di `1440x900` mengonfirmasi `display: "flex"`, `scrollbarWidth: "none"`, `clientW: 1440 === offsetW: 1440`, `overflow: 0`, `errs: []`.
+- Status: done.
