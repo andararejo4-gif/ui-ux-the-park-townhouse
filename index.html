@@ -19,7 +19,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="styles.css?v=20261215_beranda_soft_selling" />
-  <link rel="stylesheet" href="styles.css?v=20261215_room_gold_rgba" />
+  <link rel="stylesheet" href="styles.css?v=20261215_opening_map_social" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -51,43 +51,42 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
         <canvas id="sparkCanvas"></canvas>
         <div class="opening-ambient-glow"></div>
 
-        <div class="opening-stage-grid">
-          <div class="opening-brand">
-            <div class="opening-brand-title">THE PARK</div>
-            <div class="opening-brand-sub">TOWNHOUSE · SUKOHARJO</div>
-          </div>
+        <div class="opening-brand">
+          <img src="assets/drive/logo-tpt.png" alt="The Park Townhouse" class="opening-logo-emblem" />
+          <div class="opening-brand-title">THE PARK</div>
+          <div class="opening-brand-sub">TOWNHOUSE</div>
+        </div>
 
-          <div class="door-portal-wrap" onclick="startDoorOpeningSequence()" style="cursor: pointer;">
-            <div class="door-arch-frame">
-              <div class="door-jamb">
-                <div class="door-interior">
-                  <div class="door-interior-preview" id="doorInteriorPreview"
-                    style="background-image: url('assets/drive/int-r-tamu-1.jpg?v=20261214_love_letter');"></div>
-                  <div class="door-light-spill"></div>
-                  <div class="door-seam-glow"></div>
+        <div class="door-portal-wrap" onclick="startDoorOpeningSequence()" style="cursor: pointer;">
+          <div class="door-arch-frame">
+            <div class="door-jamb">
+              <div class="door-interior">
+                <div class="door-interior-preview" id="doorInteriorPreview"
+                  style="background-image: url('assets/drive/int-r-tamu-1.jpg?v=20261214_love_letter');"></div>
+                <div class="door-light-spill"></div>
+                <div class="door-seam-glow"></div>
 
-                  <!-- Realistic Recessed Panel Wooden Double Doors -->
-                  <div class="door-leaf door-leaf-left">
-                    <div class="door-panel door-panel-upper"></div>
-                    <div class="door-panel door-panel-lower"></div>
-                    <div class="door-pull-bar"></div>
-                  </div>
-                  <div class="door-leaf door-leaf-right">
-                    <div class="door-panel door-panel-upper"></div>
-                    <div class="door-panel door-panel-lower"></div>
-                    <div class="door-pull-bar"></div>
-                  </div>
+                <!-- Realistic Recessed Panel Wooden Double Doors -->
+                <div class="door-leaf door-leaf-left">
+                  <div class="door-panel door-panel-upper"></div>
+                  <div class="door-panel door-panel-lower"></div>
+                  <div class="door-pull-bar"></div>
+                </div>
+                <div class="door-leaf door-leaf-right">
+                  <div class="door-panel door-panel-upper"></div>
+                  <div class="door-panel door-panel-lower"></div>
+                  <div class="door-pull-bar"></div>
                 </div>
               </div>
             </div>
           </div>
-
-          <p class="opening-caption" id="openingCaption">Setiap langkah jauh, selalu mencari jalan pulang…</p>
-          <p class="opening-tap-hint" id="openingTapHint">
-            <span class="opening-tap-hint-dot" aria-hidden="true"></span>
-            Klik atau ketuk untuk membuka pintu
-          </p>
         </div>
+
+        <p class="opening-caption" id="openingCaption">Setiap langkah jauh, selalu mencari jalan pulang…</p>
+        <p class="opening-tap-hint" id="openingTapHint">
+          <span class="opening-tap-hint-dot" aria-hidden="true"></span>
+          Klik atau ketuk untuk membuka pintu
+        </p>
       </div>
 
       <!-- ================================================================
@@ -1856,12 +1855,57 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
             </div>
 
             <!-- 8. MEDIA SOSIAL RESMI -->
-            <div class="landing-section-card">
+            <div class="landing-section-card" id="secMediaSosialResmi">
               <div class="section-card-head">
                 <span class="section-tag-gold">KONEKSI &amp; KOMUNITAS</span>
                 <h2 class="section-card-title">Media Sosial Resmi</h2>
                 <p class="section-card-sub">Ikuti kabar pembangunan, sudut kawasan, dan kehangatan komunitas The Park
                   Townhouse.</p>
+              </div>
+
+              <div class="social-latest-posts-wrap" aria-label="Pratinjau postingan terakhir media sosial">
+                <div class="social-latest-head">
+                  <span class="social-latest-label">Postingan Terakhir</span>
+                  <span class="social-latest-note">Pratinjau feed @theparktownhouse</span>
+                </div>
+                <div class="social-latest-grid">
+                  <a href="https://instagram.com/theparktownhouse" target="_blank" rel="noopener noreferrer"
+                    class="social-post-card">
+                    <div class="social-post-media">
+                      <img src="assets/drive/nagoya-facade.jpg" alt="Fasad Cluster Nagoya The Park Townhouse" loading="lazy" />
+                      <span class="social-post-platform">Instagram</span>
+                    </div>
+                    <div class="social-post-body">
+                      <span class="social-post-meta">Reels Kawasan · Terbaru</span>
+                      <h3 class="social-post-title">Pagi teduh di koridor Cluster Nagoya</h3>
+                      <p class="social-post-excerpt">Lebar jalan 7 meter, sirkulasi udara silang, dan langkah dekat ke Gelora Merdeka.</p>
+                    </div>
+                  </a>
+                  <a href="https://tiktok.com/@theparktownhouse" target="_blank" rel="noopener noreferrer"
+                    class="social-post-card">
+                    <div class="social-post-media">
+                      <img src="assets/drive/tokyo-facade.jpg" alt="Tipe Tokyo The Park Townhouse" loading="lazy" />
+                      <span class="social-post-platform">TikTok</span>
+                    </div>
+                    <div class="social-post-body">
+                      <span class="social-post-meta">Tur Singkat · Terbaru</span>
+                      <h3 class="social-post-title">Keliling ruang keluarga dua lantai Tipe Tokyo</h3>
+                      <p class="social-post-excerpt">Bukaaan kaca tinggi yang menjaga cahaya alami masuk dari pagi hingga sore.</p>
+                    </div>
+                  </a>
+                  <a href="https://youtube.com/@theparktownhouse" target="_blank" rel="noopener noreferrer"
+                    class="social-post-card">
+                    <div class="social-post-media">
+                      <img src="assets/drive/osaka-facade.jpg" alt="Progres Cluster Osaka The Park Townhouse" loading="lazy" />
+                      <span class="social-post-platform">YouTube</span>
+                    </div>
+                    <div class="social-post-body">
+                      <span class="social-post-meta">Kabar Progres · Terbaru</span>
+                      <h3 class="social-post-title">Progres lanskap &amp; gerbang utama kawasan</h3>
+                      <p class="social-post-excerpt">Pembaruan pengerjaan jalur pedestrian dan area clubhouse bersama keluarga.</p>
+                    </div>
+                  </a>
+                </div>
               </div>
 
               <div class="social-links-grid">
@@ -5416,7 +5460,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261215_desktop_font_scale"></script>
+  <script src="app.js?v=20261215_opening_map_social"></script>
 </body>
 
 </html>

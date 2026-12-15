@@ -7823,3 +7823,13 @@
 - Changes: Menambahkan `PERSONA_TYPOGRAPHY_DESKTOP` (`default`, `p1`..`p6`), `isDesktopTypographyViewport()` (`min-width: 768px`), dan listener perubahan breakpoint di `initPersonaTypographyObserver()` dalam [app.js](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/app.js#L1442-L1638), serta memperbarui query JS ke `app.js?v=20261215_desktop_font_scale` di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html#L5419).
 - Verification: `node --check app.js` lulus; Playwright (`390x844` dan `1440x900`) untuk `default` dan `p1`..`p6` lulus dengan `overflow: 0` dan `pageErrors: 0` (mobile tetap identik `default` 16px/`10.5px` min; desktop naik ke min `14px` pada `default` hingga `17.55px` pada `p6`).
 - Status: done
+
+### [2026-12-15] Progress #331: Pulihkan tampilan buka pintu, perbaiki tile peta fallback, dan tambah pratinjau postingan medsos
+
+- Context: Pengguna meminta mengembalikan tampilan awal buka pintu seperti semula, menjelaskan dan memperbaiki peta yang menampilkan "API KEY REQUIRED", serta menampilkan postingan terakhir medsos di `landing-section-card`.
+- Changes:
+  - Mengembalikan `#openingOverlay` di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html#L54-L90) dan menghapus `.opening-stage-grid` di [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css) ke tampilan awal dengan `.opening-logo-emblem`.
+  - Mengganti `BASE_TILE_URL` ke `server.arcgisonline.com` (`maxNativeZoom: 18`) dan `FALLBACK_TILE_URL` dari `basemaps.cartocdn.com` (yang meminta API key) ke `mt1.google.com/vt/lyrs=m` di [app.js](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/app.js#L8163-L8187).
+  - Menambahkan `.social-latest-posts-wrap` berisi 3 kartu pratinjau postingan terakhir dummy `@theparktownhouse` (Instagram, TikTok, YouTube) di `#secMediaSosialResmi` pada [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html#L1867-L1904) dan CSS-nya di [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css#L36808-L36915).
+- Verification: `node --check app.js` dan brace balance `styles.css` (`depth: 0`) lulus; Playwright (`390x844` dan `1440x900`) lulus: `hasLogoEmblem: true`, `hasStageGrid: false`, `cartoRequests: []`, `loadedTiles: 7/7` (mobile) & `19/19` (desktop), `socialCardCount: 3`, `overflow: 0`, `pageErrors: 0`; ketiga aset gambar medsos `200 image/jpeg`.
+- Status: done

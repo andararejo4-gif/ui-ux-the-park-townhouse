@@ -8160,13 +8160,14 @@ function getCategoryIconSvg(iconType) {
   }
 }
 
-const BASE_TILE_URL = 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
+const BASE_TILE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
 const BASE_TILE_ATTRIBUTION = 'Tiles &copy; Esri';
-const FALLBACK_TILE_URL = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-const FALLBACK_TILE_ATTRIBUTION = '&copy; <a href="https://carto.com/attributions">CARTO</a>';
+const FALLBACK_TILE_URL = 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}';
+const FALLBACK_TILE_ATTRIBUTION = 'Map data &copy; Google';
 
 function addBaseTileLayer(map) {
   const layer = L.tileLayer(BASE_TILE_URL, {
+    maxNativeZoom: 18,
     maxZoom: 19,
     attribution: BASE_TILE_ATTRIBUTION
   }).addTo(map);
@@ -8174,12 +8175,11 @@ function addBaseTileLayer(map) {
   let fallbackApplied = false;
   layer.on('tileerror', () => {
     tileErrorCount += 1;
-    if (fallbackApplied || tileErrorCount < 3) return;
+    if (fallbackApplied || tileErrorCount < 6) return;
     fallbackApplied = true;
     map.removeLayer(layer);
     L.tileLayer(FALLBACK_TILE_URL, {
-      subdomains: 'abcd',
-      maxZoom: 19,
+      maxZoom: 20,
       attribution: FALLBACK_TILE_ATTRIBUTION
     }).addTo(map);
   });
