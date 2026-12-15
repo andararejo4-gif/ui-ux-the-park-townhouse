@@ -36308,3 +36308,113 @@ html[data-persona-hook] .top-header {
     font-size: 12px !important;
   }
 }
+
+
+/* Room 3 nearby facilities block matches Room 1-7 dark forest & gold aesthetic */
+.room-section .beranda-nearby-facilities-block.room3-nearby-block {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 8px 0 0;
+  margin-top: 8px;
+}
+
+.room3-nearby-block .nearby-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.room3-nearby-block .nearby-eyebrow {
+  color: #dfb96d;
+  letter-spacing: 0.12em;
+}
+
+.room3-nearby-block .nearby-title {
+  color: #f6f3ec;
+  font-size: clamp(19px, 3vw, 24px);
+  line-height: 1.25;
+}
+
+.room3-nearby-block .nearby-sub {
+  color: rgba(247, 236, 214, 0.78);
+  font-size: 12.5px;
+}
+
+.room3-nearby-block .nearby-filter-chips {
+  gap: 8px;
+  padding: 4px 0 12px;
+}
+
+.room3-nearby-block .nearby-filter-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(223, 185, 109, 0.28);
+  color: #f6f3ec;
+  font-size: 12px;
+}
+
+.room3-nearby-block .nearby-filter-chip:hover {
+  background: rgba(223, 185, 109, 0.16);
+  border-color: #dfb96d;
+}
+
+.room3-nearby-block .nearby-filter-chip.is-active {
+  background: linear-gradient(135deg, #dfb96d 0%, #c59b48 100%);
+  border-color: #f7ecd6;
+  color: #11332a;
+  font-weight: 700;
+}
+
+.room3-nearby-block .nearby-facilities-scroll-wrap {
+  max-height: 360px;
+  padding-right: 6px;
+  scrollbar-color: #dfb96d rgba(255, 255, 255, 0.08);
+}
+
+.room3-nearby-block .nearby-facilities-scroll-wrap::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.room3-nearby-block .nearby-facilities-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+
+.room3-nearby-block .nearby-facility-card {
+  background: rgba(17, 51, 42, 0.62);
+  border: 1px solid rgba(223, 185, 109, 0.24);
+  border-radius: 12px;
+  padding: 12px 14px;
+  gap: 8px;
+}
+
+.room3-nearby-block .nearby-facility-card:hover,
+.room3-nearby-block .nearby-facility-card.is-active {
+  background: rgba(29, 76, 63, 0.85);
+  border-color: #dfb96d;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+}
+
+.room3-nearby-block .nearby-facility-name {
+  color: #f6f3ec;
+}
+
+.room3-nearby-block .nearby-cat-pill {
+  background: rgba(223, 185, 109, 0.16);
+  color: #f7ecd6;
+  border: 1px solid rgba(223, 185, 109, 0.28);
+}
+
+.room3-nearby-block .nearby-distance-box {
+  background: rgba(10, 28, 22, 0.55);
+  border: 1px solid rgba(223, 185, 109, 0.22);
+  color: #e5d3af;
+}
+
+.room3-nearby-block .nearby-empty-state {
+  color: rgba(247, 236, 214, 0.78) !important;
+}

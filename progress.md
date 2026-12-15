@@ -7715,3 +7715,11 @@
 - Changes: `styles.css` (`@media (min-width: 900px)`) membuat `#room-3 > .map-visual-card` dan `#room-3 > .beranda-nearby-facilities-block` membentang penuh (`grid-column: 1 / -1; width: 100%`) dengan tinggi peta `clamp(360px, calc(100dvh - 280px), 480px)` agar sejajar dengan blok fasilitas di bawahnya tanpa ruang kosong di kanan.
 - Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `360x800`, `390x844`, `1280x800`, dan `1440x900` mengonfirmasi `hasRoomCard: false`, `mapW === blkW` (`332`, `360`, `1193`), `noHeaderOverlap: true`, `noMapNearbyOverlap: true`, `overflow: 0`, `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #318: Samakan Style `room3-nearby-block` dengan Tema Ruang 1-7 (`styles.css`, `index.html`)
+
+- Context: User meminta agar `class="beranda-nearby-facilities-block room3-nearby-block"` pada Ruang Peta memakai gaya visual yang sama dan selaras dengan halaman Ruang 1-7.
+- Changes: `styles.css` menambahkan aturan khusus `.room-section .beranda-nearby-facilities-block.room3-nearby-block` agar container luar transparan (`background: transparent; border: 0`), eyebrow `#dfb96d`, judul `#f6f3ec`, subjudul krem transparan, chip filter `min-height: 44px` bergaya kaca forest dengan status aktif gradien emas `#dfb96d -> #c59b48` berteks `#11332a`, serta kartu `.nearby-facility-card` forest gelap `rgba(17, 51, 42, 0.62)` bertepi emas tipis; grid kartu memakai `repeat(auto-fill, minmax(min(100%, 260px), 1fr))` dengan `gap: 10px`. `index.html` memperbarui cache `20261215_room3_theme_sync`.
+- Verification: Playwright di `360x800`, `390x844`, `1280x800`, dan `1440x900` mengonfirmasi `blkBg: rgba(0, 0, 0, 0)`, `titleColor: rgb(246, 243, 236)`, `chipH: 44`, `cardBg: rgba(17, 51, 42, 0.62)`, `mapW` sejajar `blkW`, `overflow: 0`, `errs: []`.
+- Status: done.
