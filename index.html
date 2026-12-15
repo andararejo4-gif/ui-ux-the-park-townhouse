@@ -19,7 +19,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="styles.css?v=20261215_beranda_soft_selling" />
-  <link rel="stylesheet" href="styles.css?v=20261215_unit_detail_concise" />
+  <link rel="stylesheet" href="styles.css?v=20261215_opening_desktop_ux" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -51,42 +51,43 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
         <canvas id="sparkCanvas"></canvas>
         <div class="opening-ambient-glow"></div>
 
-        <div class="opening-brand">
-          <img src="assets/drive/logo-tpt.png" alt="The Park Townhouse" class="opening-logo-emblem" />
-          <div class="opening-brand-title">THE PARK</div>
-          <div class="opening-brand-sub">TOWNHOUSE</div>
-        </div>
+        <div class="opening-stage-grid">
+          <div class="opening-brand">
+            <div class="opening-brand-title">THE PARK</div>
+            <div class="opening-brand-sub">TOWNHOUSE · SUKOHARJO</div>
+          </div>
 
-        <div class="door-portal-wrap" onclick="startDoorOpeningSequence()" style="cursor: pointer;">
-          <div class="door-arch-frame">
-            <div class="door-jamb">
-              <div class="door-interior">
-                <div class="door-interior-preview" id="doorInteriorPreview"
-                  style="background-image: url('assets/drive/int-r-tamu-1.jpg?v=20261214_love_letter');"></div>
-                <div class="door-light-spill"></div>
-                <div class="door-seam-glow"></div>
+          <div class="door-portal-wrap" onclick="startDoorOpeningSequence()" style="cursor: pointer;">
+            <div class="door-arch-frame">
+              <div class="door-jamb">
+                <div class="door-interior">
+                  <div class="door-interior-preview" id="doorInteriorPreview"
+                    style="background-image: url('assets/drive/int-r-tamu-1.jpg?v=20261214_love_letter');"></div>
+                  <div class="door-light-spill"></div>
+                  <div class="door-seam-glow"></div>
 
-                <!-- Realistic Recessed Panel Wooden Double Doors -->
-                <div class="door-leaf door-leaf-left">
-                  <div class="door-panel door-panel-upper"></div>
-                  <div class="door-panel door-panel-lower"></div>
-                  <div class="door-pull-bar"></div>
-                </div>
-                <div class="door-leaf door-leaf-right">
-                  <div class="door-panel door-panel-upper"></div>
-                  <div class="door-panel door-panel-lower"></div>
-                  <div class="door-pull-bar"></div>
+                  <!-- Realistic Recessed Panel Wooden Double Doors -->
+                  <div class="door-leaf door-leaf-left">
+                    <div class="door-panel door-panel-upper"></div>
+                    <div class="door-panel door-panel-lower"></div>
+                    <div class="door-pull-bar"></div>
+                  </div>
+                  <div class="door-leaf door-leaf-right">
+                    <div class="door-panel door-panel-upper"></div>
+                    <div class="door-panel door-panel-lower"></div>
+                    <div class="door-pull-bar"></div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <p class="opening-caption" id="openingCaption">Setiap langkah jauh, selalu mencari jalan pulang…</p>
-        <p class="opening-tap-hint" id="openingTapHint">
-          <span class="opening-tap-hint-dot" aria-hidden="true"></span>
-          Klik atau ketuk untuk membuka pintu
-        </p>
+          <p class="opening-caption" id="openingCaption">Setiap langkah jauh, selalu mencari jalan pulang…</p>
+          <p class="opening-tap-hint" id="openingTapHint">
+            <span class="opening-tap-hint-dot" aria-hidden="true"></span>
+            Klik atau ketuk untuk membuka pintu
+          </p>
+        </div>
       </div>
 
       <!-- ================================================================

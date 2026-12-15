@@ -7786,3 +7786,12 @@
 - Changes: `styles.css` menambahkan styling `.detail-desc-dropdown`, `.detail-desc-summary` (`min-height: 44px`), rotasi chevron saat terbuka, dan `.detail-desc-dropdown-body`.
 - Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `390x844` dan `1440x900` mengonfirmasi `hasMap: false`, `hasSurat: false`, `isOpenInit: false`, `sumH: 44`, `isOpenAfter: true`, `overflow: 0`, `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #326: Hapus Logo Pintu Pembuka & Rapikan Tampilan Desktop (`index.html`, `styles.css`)
+
+- Context: User meminta logo (`.opening-logo-emblem`) pada layar pembuka pintu (`#openingOverlay`) dihapus, dan tampilan versi desktopnya dibuat lebih rapi, seimbang, serta sesuai prinsip UI/UX.
+- Changes: `index.html` menghapus `<img class="opening-logo-emblem">` di `#openingOverlay` dan membungkus elemen pembuka ke `.opening-stage-grid` dengan subjudul `TOWNHOUSE · SUKOHARJO`; memperbarui cache `20261215_opening_desktop_ux`.
+- Changes: `styles.css` menghilangkan animasi pulsa terus-menerus pada `.opening-tap-hint-dot` (`animation: none`) dan pada `@media (min-width: 900px)` menata `.opening-stage-grid` menjadi 2 kolom seimbang (`max-width: 960px`): tipografi judul, caption, serta tombol pill `#openingTapHint` (`min-height: 44px`) di kolom kiri dan portal pintu lengkung proporsional (`276-336px` x `390-470px`) di kolom kanan dengan latar gradien forest-gold.
+- Verification: Playwright di `390x844`, `1280x800`, dan `1440x900` mengonfirmasi `hasLogo: false`, `sideBySide: true` di desktop (`hintH: 44`, `doorW: 307/336`), `enteredRoom1: true` setelah klik pintu, `overflow: 0`, `errs: []`.
+- Status: done.
