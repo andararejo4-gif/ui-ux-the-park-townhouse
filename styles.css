@@ -35098,10 +35098,9 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
     padding: 12px 16px !important;
   }
 
-  /* Center the visual and card pair in the space under the progress row */
+  /* Center the visual and card pair in the space under the progress row (2-row rooms only; #room-3 and #room-4 scroll with 3rd row) */
   #room-1,
   #room-2,
-  #room-3,
   #room-5,
   #room-6,
   #room-7 {
@@ -35116,7 +35115,8 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 
   #room-3>.beranda-nearby-facilities-block {
     grid-column: 1 / -1;
-    margin-top: 4px;
+    margin-top: 8px;
+    margin-bottom: calc(var(--bottom-bar-h, 72px) + 12px);
   }
 
   #room-1>.hero-dual-arch-stage,

@@ -7698,3 +7698,11 @@
 - Changes: `app.js` menghapus entri duplikat `fasilitas-superapp` di `LOVE_LETTER_POSTER_GROUPS` dan menambah `isSoftSellBlock()` + `insertPosterWithGap()` pada `mountLoveLetterPosters()` dan `mountFallbackLoveLetterPoster()` agar ketika elemen setelah anchor adalah `.soft-sell-frame` (seperti di SitePlan, Fasilitas Clubhouse, dan Fasilitas Super App), poster disisipkan sebelum anchor sehingga selalu terpisah oleh minimal satu frame konten. `index.html` memperbarui cache `20261215_softsell_spacing`.
 - Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright mengonfirmasi `adjacentPairs: []` di seluruh 8 mount (`Beranda`, `Unit`, `SitePlan`, `Clubhouse`, `SuperApp`, `SuratCinta`, `Mitra`, `UnitDetail`), `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #316: Perbaiki Overlap Grid Desktop Ruang Peta 3/7 (`styles.css`, `index.html`)
+
+- Context: Pada desktop Ruang Peta 3/7 (`#room-3`), `#room3NearbyBlock` menimpa `#mapVisualCard` dan `.room-card` serta bagian atas peta terdorong ke bawah navbar karena `#room-3` masih memakai `grid-template-rows: auto minmax(0, 1fr)` (2 baris tetap) seperti room tanpa blok ketiga.
+- Changes: `styles.css` (`@media (min-width: 900px)`) mengeluarkan `#room-3` dari aturan 2-baris `grid-template-rows: auto minmax(0, 1fr); align-content: stretch` agar `#room-3` memakai `grid-auto-rows: max-content; align-content: start` (seperti `#room-4`), serta memberi `margin-top: 8px; margin-bottom: calc(var(--bottom-bar-h, 72px) + 12px)` pada `#room-3 > .beranda-nearby-facilities-block` agar tidak tertutup bottom bar. `index.html` memperbarui cache `20261215_room3_desktop_fix`.
+- Verification: Playwright di `390x844`, `1280x800`, dan `1440x900` mengonfirmasi `noHeaderOverlap: true`, `noMapNearbyOverlap: true`, `noCardNearbyOverlap: true`, `overflow: 0`, `errs: []` (`1440x900`: `hdrBottom: 61`, `progTop: 83`, `mapBottom: 637`, `blkTop: 646`).
+- Status: done.
