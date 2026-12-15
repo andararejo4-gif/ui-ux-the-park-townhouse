@@ -7900,3 +7900,11 @@ ode --check db.js,
 ode --check server.js, 
 ode --check app.js, dan brace balance styles.css (depth: 0) lulus; Playwright (1440x900) lulus: hasVisitorCookie: true, cookieHttpOnly: true, klik #detailSaveUnitBtn mengubah label ke Unit Tersimpan, dan setelah localStorage.removeItem + reload tetap terisi ["A.02", "B.04", "B.02"] (adge: "3") dari DB, pageErrors: 0.
 - Status: done
+
+### [2026-12-15] Progress #339: Pulihkan styles.css dan pastikan modal lightbox hidden saat load awal
+
+- Context: File styles.css di working tree sempat kehilangan 43 baris akhir .detail-save-action-row/.btn-detail-save-unit dan .photo-lightbox-backdrop[hidden] belum di-set display: none !important sehingga #floorplanLightbox sempat mencegat klik saat load awal.
+- Changes: Memulihkan styles.css dari 9a4f4ad, menambahkan .photo-lightbox-backdrop[hidden], .floorplan-lightbox-backdrop[hidden] { display: none !important; } di [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css#L16039-L16042), serta memperbarui query CSS ke styles.css?v=20261215_fix_lightbox_and_save di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html#L22).
+- Verification: Playwright (390x844 dan 1440x900) lulus semua: pDisplay: none, klik #openingOverlay sukses, poster soft selling posterWa: true + 
+oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimpan, hasVisitorCookie: true, overflow: 0, pageErrors: 0.
+- Status: done
