@@ -7690,3 +7690,11 @@
 - Changes: `app.js` mengekstrak `NEARBY_CONTEXTS`, `syncNearbyChipsAndList()`, dan `renderNearbyListForContext()` untuk merender dan menyinkronkan Beranda dan Ruang 3 tanpa duplikasi, menambah `renderRoom3NearbyList()` di `handleRoom3Enter()` serta `filterRoom3NearbyFacilities()`, dan menyinkronkan `handleMapRadiusFilter()`, `handleMapFacilityFilter()`, dan `openFacilityDetail()` dengan `#room3NearbyBlock`.
 - Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `390x844` dan `1440x900` mengonfirmasi `#room3NearbyBlock` tampil (`blkW: 361` dan `1193`), 28 kartu awal (`Semua (28)`), Radius 2 menyaring ke 22 kartu (`Semua (22)`) / 24 marker, klik chip `Transportasi` menyinkronkan `#mapFacilitySelect` ke `transportasi` (2 kartu & 2 marker), `overflow: 0`, `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #315: Beri Jeda Frame Antar Konten Soft Selling Mr Andara (`app.js`, `index.html`)
+
+- Context: User meminta agar konten soft selling yang terhubung dengan Mr Andara (`.love-letter-poster` dan `.soft-sell-frame`) tidak disusun atas-bawah berdempetan, melainkan diberi jeda dengan frame lain.
+- Changes: `app.js` menghapus entri duplikat `fasilitas-superapp` di `LOVE_LETTER_POSTER_GROUPS` dan menambah `isSoftSellBlock()` + `insertPosterWithGap()` pada `mountLoveLetterPosters()` dan `mountFallbackLoveLetterPoster()` agar ketika elemen setelah anchor adalah `.soft-sell-frame` (seperti di SitePlan, Fasilitas Clubhouse, dan Fasilitas Super App), poster disisipkan sebelum anchor sehingga selalu terpisah oleh minimal satu frame konten. `index.html` memperbarui cache `20261215_softsell_spacing`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright mengonfirmasi `adjacentPairs: []` di seluruh 8 mount (`Beranda`, `Unit`, `SitePlan`, `Clubhouse`, `SuperApp`, `SuratCinta`, `Mitra`, `UnitDetail`), `errs: []`.
+- Status: done.

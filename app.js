@@ -6360,7 +6360,6 @@ const LOVE_LETTER_POSTER_GROUPS = [
   { page: 'Unit', slot: 'unit', copyOffset: 3, mount: '#unitCatalogHub', frames: ':scope > .katalog-package-section', ask: 'tipe unit dan detail ruang' },
   { page: 'SitePlan', slot: 'siteplan', copyOffset: 2, mount: '#siteplanPageContainer', frames: ':scope > .landing-section-card', ask: 'posisi kavling' },
   { page: 'Fasilitas', slot: 'fasilitas-clubhouse', copyOffset: 5, mount: '#fasilitasDetail_clubhouse', frames: ':scope > .landing-section-card', ask: 'fasilitas kawasan' },
-  { page: 'Fasilitas', slot: 'fasilitas-superapp', copyOffset: 4, mount: '#fasilitasDetail_superapp', frames: ':scope > .sa-luxe-hero, :scope > .sa-luxe-gallery, :scope > .sa-luxe-letter, :scope > .sa-luxe-features', ask: 'fasilitas kawasan' },
   { page: 'Fasilitas', slot: 'fasilitas-superapp', copyOffset: 4, mount: '#fasilitasDetail_superapp', frames: ':scope > .landing-section-card', ask: 'fasilitas kawasan' },
   { page: 'Fasilitas', slot: 'fasilitas-hospitality', copyOffset: 4, mount: '#fasilitasDetail_hospitality', frames: ':scope > .landing-section-card', fallbackAnchor: ':scope > .fasilitas-cluster-bar-wrap', ask: 'fasilitas kawasan' },
   { page: 'SuratCinta', slot: 'surat', copyOffset: 1, mount: '.surat-magazine-container', frames: ':scope > .theme-showcase-box', ask: 'konsep dan cerita kawasan' },
@@ -6481,6 +6480,21 @@ function createLoveLetterPoster(group, copy, slot, copyIndex) {
   return wrapper.firstElementChild;
 }
 
+function isSoftSellBlock(el) {
+  return Boolean(el && (el.classList.contains('soft-sell-frame') || el.classList.contains('love-letter-poster')));
+}
+
+function insertPosterWithGap(anchor, posterEl) {
+  if (!anchor) return;
+  const nextIsSoft = isSoftSellBlock(anchor.nextElementSibling);
+  const prevIsSoft = isSoftSellBlock(anchor.previousElementSibling);
+  if (nextIsSoft && !prevIsSoft && anchor.previousElementSibling) {
+    anchor.insertAdjacentElement('beforebegin', posterEl);
+    return;
+  }
+  anchor.insertAdjacentElement('afterend', posterEl);
+}
+
 function mountLoveLetterPosters() {
   LOVE_LETTER_POSTER_GROUPS.forEach((group) => {
     const mount = document.querySelector(group.mount);
@@ -6496,7 +6510,7 @@ function mountLoveLetterPosters() {
     frames.forEach((frame, index) => {
       if ((index + 1) % 2 !== 0) return;
       const copyIndex = (group.copyOffset + inserted) % LOVE_LETTER_POSTER_COPY.length;
-      frame.insertAdjacentElement('afterend', createLoveLetterPoster(
+      insertPosterWithGap(frame, createLoveLetterPoster(
         group,
         LOVE_LETTER_POSTER_COPY[copyIndex],
         `${group.slot}-${index + 1}`,
@@ -6514,7 +6528,7 @@ function mountLoveLetterPosters() {
 function mountFallbackLoveLetterPoster(group, mount, anchor) {
   if (!anchor || mount.querySelector(`.love-letter-poster[data-love-letter-slot^="${group.slot}"]`)) return;
   const copyIndex = group.copyOffset % LOVE_LETTER_POSTER_COPY.length;
-  anchor.insertAdjacentElement('afterend', createLoveLetterPoster(
+  insertPosterWithGap(anchor, createLoveLetterPoster(
     group,
     LOVE_LETTER_POSTER_COPY[copyIndex],
     `${group.slot}-fallback`,
