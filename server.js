@@ -450,7 +450,7 @@ function serveStatic(req, res, pathname) {
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'same-origin',
       'X-Frame-Options': 'DENY',
-      'Cache-Control': ext === '.html' ? 'no-store' : 'public, max-age=3600'
+      'Cache-Control': (ext === '.html' || ext === '.css' || ext === '.js') ? 'no-store' : 'public, max-age=3600'
     };
     res.writeHead(200, headers);
     if (req.method === 'HEAD') {
