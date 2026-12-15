@@ -7943,3 +7943,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: styles.css menambahkan override min-width 900px `.unit-detail-page-container { overflow: visible }` agar navbar 100vw bisa melukis sampai tepi viewport. Tinggi 61px, padding gutter max(24px, (100vw - 1240px)/2 + 24px), dan posisi sticky tetap sama seperti Beranda.
 - Verification: node --check app.js dan server.js lulus, brace styles.css depth 0. Playwright 768/900/1024/1280/1440/1920: header x=0, width=viewport, height=61, back/logo x 24/24/44/124/364 sama, actionsRight sama, sticky y=0 setelah scroll, overflowX false, pageErrors 0. Detail consistency dan saved/addons regression tetap lulus.
 - Status: done
+
+### [2026-12-15] Progress #345: Margin navbar dan bottom bar Site Plan serta Detail Unit mengikuti body desktop
+
+- Context: Di desktop, navbar dan bottom bar Site Plan masih full viewport dengan padding 16px, dan bottom bar Detail Unit selebar layar, sehingga tepinya tidak sejajar kolom body 1240px seperti halaman lain.
+- Changes: styles.css menambah blok min-width 900px. Navbar Site Plan dan bottom bar-nya kini memakai frame min(1192px, 100% - 48px) terpusat dengan padding 0, tombol kembali di tepi frame, dan animasi translateY tetap. Bottom bar Detail Unit memakai frame yang sama dengan posisi tengah. Mobile dan tablet di bawah 900px tidak berubah.
+- Verification: node --check app.js dan server.js lulus, brace styles.css depth 0. Playwright 390/768/900/1024/1280/1440/1920: pada 900+ tepi nav/bar sama persis dengan body (x/w 24/852, 44/1192, 124/1192, 364/1192), sticky dan transform tetap, target 44x44, overflowX false, error hanya tile peta eksternal yang diblokir. verify-siteplan-action-full lulus untuk geometri mobile 360/375/390/414 (tidak berubah).
+- Status: done
