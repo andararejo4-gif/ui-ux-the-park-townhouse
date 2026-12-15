@@ -7750,3 +7750,12 @@
 - Changes: `styles.css` menambahkan aturan `@media (min-width: 768px)` untuk `.landing-content-scroll` (`scrollbar-width: none !important; -ms-overflow-style: none !important`) dan `.landing-content-scroll::-webkit-scrollbar` (`display: none !important; width: 0 !important; height: 0 !important`). `index.html` memperbarui cache `20261215_hide_landing_scrollbar`.
 - Verification: Playwright di `1440x900` mengonfirmasi `display: "flex"`, `scrollbarWidth: "none"`, `clientW: 1440 === offsetW: 1440`, `overflow: 0`, `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #322: Kembalikan Beranda Sebelumnya & Terapkan Copy Soft Selling (`index.html`, `app.js`)
+
+- Context: User meminta tampilan halaman Beranda dikembalikan seperti sebelumnya dan seluruh copy menggunakan prinsip soft selling.
+- Changes: `index.html` mengembalikan `#berandaTopVideoBanner` (`.top-photo-viewport`, `.top-photo-overlay-green`, `.top-photo-glow-radial`, `.top-photo-cloud-mist`, `.top-photo-content`, `.top-video-info-bar`) dan `.beranda-hero-box` tanpa `.bth-editorial-hero` maupun `#berandaHowItWorks`, serta mengganti copy hard-selling (`Harga Perdana Mulai` -> `Harga Mulai`, `Unit Terbatas` -> `Skala Kawasan Tenang`, `Lihat Unit Presale · Booking Rp 5 Juta` -> `Lihat Pilihan Unit & Rincian Harga`, kalimat FAQ presale promo -> penjelasan tenang tanda jadi, dan `Pesan Kavling + Denah Ini` -> `Pilih Kavling & Denah Ini`); memperbarui cache `20261215_beranda_soft_selling`.
+- Changes: `app.js` mengganti CTA kartu unit di `renderLandingUnits()` dari `Pesan Kavling Ini` menjadi `Pilih Kavling Ini`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS; `node scratch/check-desktop-navbar-gap.js` lulus semua cek gap 16px dan overflow 0 (`40/42`, hanya transient `ERR_CONNECTION_RESET` resource eksternal di `@768`/`@1440`); Playwright `390x844` dan `1440x900` mengonfirmasi hero lama aktif (`hasOldHero: true`), `overflow: 0`, `errs: []`.
+- Status: done.

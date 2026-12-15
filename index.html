@@ -18,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261215_hide_landing_scrollbar" />
+  <link rel="stylesheet" href="styles.css?v=20261215_beranda_soft_selling" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -1413,64 +1413,35 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
             <!-- 0. TOP EDITORIAL LUXURY HERO & RUNNING MARQUEE -->
             <div class="beranda-top-hero-unit">
               <div class="beranda-top-video-banner" id="berandaTopVideoBanner">
-                <div class="top-video-viewport top-photo-viewport bth-editorial-hero">
+                <div class="top-video-viewport top-photo-viewport">
                   <img src="assets/drive/house.jpeg?v=20261203_official_renders" alt="The Park Townhouse"
                     class="top-photo-img" />
-                  <div class="bth-hero-scrim" aria-hidden="true"></div>
-                  <div class="bth-hero-grid">
-                    <div class="bth-hero-left">
-                      <span class="top-photo-eyebrow">THE PARK TOWNHOUSE · SUKOHARJO</span>
-                      <h2 class="top-photo-title">
-                        <span class="title-line-1">Ada Rumah</span>
-                        <span class="title-line-2">Ada Rasa Pulang</span>
-                      </h2>
-                      <p class="top-photo-sub">Kawasan hunian eksklusif dua lantai diapit keteduhan alam dan kemudahan
-                        koridor Sukoharjo.</p>
-                      <div class="bth-hero-cta-row">
-                        <button type="button" class="bth-hero-cta" onclick="switchLandingTab('Unit')">
-                          <span>Lihat Pilihan Unit</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    <div class="bth-hero-right">
-                      <button type="button" class="bth-residency-card" onclick="openUnitDetail('nagoya', 'B.02')"
-                        aria-label="Lihat detail Klaster Nagoya">
-                        <span class="bth-residency-stack" aria-hidden="true"></span>
-                        <div class="bth-residency-inner">
-                          <div class="bth-residency-meta">
-                            <strong class="bth-residency-name">Klaster Nagoya</strong>
-                            <span class="bth-residency-sub">Tipe Diamond · 2 Lantai</span>
-                            <span class="bth-residency-price">Mulai Rp 645 Jt</span>
-                          </div>
-                          <div class="bth-residency-thumb">
-                            <img src="assets/drive/nagoya-facade.jpg?v=20261203_official_renders"
-                              alt="Fasad Klaster Nagoya" loading="lazy" />
-                          </div>
-                        </div>
-                      </button>
-
-                      <div class="bth-hero-facts">
-                        <span class="bth-facts-kicker">HUNIAN JAPANDI MODERN</span>
-                        <p class="bth-facts-line">30 Unit Eksklusif · SHM Siap Balik Nama</p>
-                        <p class="bth-facts-sub">One-Gate 24 Jam &amp; Clubhouse 177 m² di jantung Sukoharjo</p>
-                        <button type="button" class="bth-hero-link" onclick="openQuickModal('visit')">
-                          <span>Jadwalkan Survei</span>
-                        </button>
-                      </div>
-                    </div>
+                  <div class="top-photo-overlay-green"></div>
+                  <div class="top-photo-glow-radial"></div>
+                  <div class="top-photo-cloud-mist" aria-hidden="true"></div>
+                  <div class="top-photo-content">
+                    <span class="top-photo-eyebrow">THE PARK TOWNHOUSE</span>
+                    <h2 class="top-photo-title">
+                      <span class="title-line-1">Ada Rumah</span>
+                      <span class="title-line-2">Ada Rasa Pulang</span>
+                    </h2>
+                    <p class="top-photo-sub">Ruang teduh untuk melepaskan lelah &amp; merayakan tawa keluarga.</p>
+                  </div>
+                  <div class="top-video-info-bar">
+                    <p class="top-video-caption" id="topVideoCaption">Kawasan hunian dua lantai yang tenang, diapit
+                      keteduhan alam dan kemudahan koridor Sukoharjo.</p>
                   </div>
                 </div>
               </div>
 
-              <!-- 2. PRESALE EXCLUSIVE HERO HEADER -->
+              <!-- 2. EDITORIAL HERO HEADER -->
               <div class="beranda-hero-box">
                 <!-- 4 Stat Badges Grid with Dynamic Counter Animation -->
                 <div class="beranda-metrics-grid" id="berandaMetricsGrid">
                   <div class="b-metric-cell">
                     <strong class="count-up-stat" data-target="645" data-prefix="Rp " data-suffix=" Jt">Rp 645
                       Jt</strong>
-                    <span>Harga Perdana Mulai</span>
+                    <span>Harga Mulai</span>
                   </div>
                   <div class="b-metric-cell">
                     <strong class="count-up-stat" data-target="30" data-prefix="" data-suffix=" Unit">30 Unit</strong>
@@ -1483,54 +1454,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   <div class="b-metric-cell">
                     <strong class="count-up-stat" data-target="100" data-prefix="± " data-suffix=" m">± 100 m</strong>
                     <span>Ke Gelora Merdeka</span>
-                  </div>
-                </div>
-
-                <!-- 3-Step Editorial Process Section -->
-                <div class="beranda-how-it-works" id="berandaHowItWorks">
-                  <span class="bhw-accent-rule" aria-hidden="true"></span>
-                  <h3 class="bhw-title">Tiga Langkah Menuju Rumah</h3>
-                  <p class="bhw-sub">Semua kebutuhan Anda mulai dari memilih unit, mengecek site plan, hingga
-                    menjadwalkan survei dalam satu alur yang tenang.</p>
-                  <div class="bhw-steps-grid">
-                    <button type="button" class="bhw-step-card" onclick="switchLandingTab('Unit')">
-                      <span class="bhw-step-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                          <polyline points="9 22 9 12 15 12 15 22" />
-                        </svg>
-                      </span>
-                      <strong class="bhw-step-title">Pilih Klaster &amp; Unit</strong>
-                      <span class="bhw-step-desc">Bandingkan Nagoya, Osaka, dan Tokyo lengkap dengan denah dan posisi
-                        kavling.</span>
-                    </button>
-
-                    <button type="button" class="bhw-step-card" onclick="switchLandingTab('SitePlan')">
-                      <span class="bhw-step-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <rect x="3" y="4" width="18" height="16" rx="2" />
-                          <path d="M3 10h18M9 4v16" />
-                        </svg>
-                      </span>
-                      <strong class="bhw-step-title">Tinjau Site Plan</strong>
-                      <span class="bhw-step-desc">Lihat status kavling tersedia dan hitung estimasi skema pembayaran
-                        Anda.</span>
-                    </button>
-
-                    <button type="button" class="bhw-step-card" onclick="openQuickModal('visit')">
-                      <span class="bhw-step-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <circle cx="12" cy="12" r="9" />
-                          <path d="M12 7v5l3 2" />
-                        </svg>
-                      </span>
-                      <strong class="bhw-step-title">Survei &amp; Booking</strong>
-                      <span class="bhw-step-desc">Kunjungi lokasi bersama tim kami dan amankan kavling pilihan
-                        keluarga.</span>
-                    </button>
                   </div>
                 </div>
 
@@ -1633,12 +1556,12 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               <div class="invest-pillars-grid">
                 <div class="invest-pillar-item">
                   <div class="pillar-img-box">
-                    <img src="assets/drive/aerial-drone.jpeg?v=20261203_official_renders" alt="30 Unit Terbatas"
+                    <img src="assets/drive/aerial-drone.jpeg?v=20261203_official_renders" alt="30 Keluarga Bertetangga"
                       class="pillar-thumb-img" />
                     <span class="pillar-num-badge">30 Unit</span>
                   </div>
                   <div class="pillar-content">
-                    <div class="pillar-title">Unit Terbatas</div>
+                    <div class="pillar-title">Skala Kawasan Tenang</div>
                     <div class="pillar-desc">Privasi dan ketenangan maksimal dalam enclave mandiri Japandi.</div>
                   </div>
                 </div>
@@ -1697,7 +1620,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
             <!-- Primary Hero CTA -->
             <div class="hero-cta-action">
               <button type="button" class="btn-primary-forest btn-block" onclick="switchLandingTab('Unit')">
-                <span>Lihat Unit Presale · Booking Rp 5 Juta</span>
+                <span>Lihat Pilihan Unit &amp; Rincian Harga</span>
               </button>
             </div>
 
@@ -2263,7 +2186,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <span class="faq-toggle-icon">+</span>
                   </button>
                   <div class="faq-answer-pane" style="display: none;">
-                    <p>Booking fee sebesar Rp 5.000.000 untuk mengunci nomor kavling dan harga presale promo perdana.
+                    <p>Booking fee sebesar Rp 5.000.000 menjadi tanda jadi resmi untuk memilih nomor kavling dan mengunci skema harga yang Anda pilih.
                       Booking fee sudah memotong harga jual rumah.</p>
                   </div>
                 </div>
@@ -5030,7 +4953,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
         <div class="drawer-cta-actions" style="margin-top: 14px;">
           <button class="btn-primary-forest" type="button" id="btnSelectFromDenahModal"
             onclick="confirmUnitFromDenahModal()">
-            <span id="denahSpecCtaText">Pesan Kavling + Denah Ini</span>
+            <span id="denahSpecCtaText">Pilih Kavling &amp; Denah Ini</span>
           </button>
         </div>
       </div>
@@ -5476,7 +5399,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261215_detail_bookmark_btn"></script>
+  <script src="app.js?v=20261215_beranda_soft_selling"></script>
 </body>
 
 </html>

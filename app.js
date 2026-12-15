@@ -4407,7 +4407,7 @@ function renderLandingUnits() {
             </div>
             ${isAvail ? `
               <button class="uic-action-btn" type="button" onclick="event.stopPropagation(); selectUnitFromLanding('${clusterKey}', '${u.id}', ${u.priceMillion})">
-                <span>Pesan Kavling Ini</span>
+                <span>Pilih Kavling Ini</span>
               </button>
             ` : `
               <button class="uic-action-btn is-disabled" type="button" disabled onclick="event.stopPropagation();">
