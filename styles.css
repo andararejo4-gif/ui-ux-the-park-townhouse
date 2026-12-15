@@ -12779,8 +12779,9 @@ body {
 }
 
 .kpr-sim-income-label {
+  grid-column: 1 / -1;
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 2px;
 }
 
 .kpr-sim-income-form .kpr-sim-money {
@@ -36940,5 +36941,87 @@ html[data-persona-hook] .top-header {
   .social-latest-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
+  }
+}
+
+
+/* Auto-layout safeguards for p5/p6 and all persona hooks */
+html[data-persona-hook] .landing-navbar,
+html[data-persona-hook] .landing-navbar.is-scrolled {
+  min-height: 61px !important;
+  height: auto !important;
+  align-items: center !important;
+}
+
+html[data-persona-hook] .landing-navbar .landing-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  flex-wrap: nowrap !important;
+}
+
+html[data-persona-hook] .landing-navbar .landing-brand-text {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  gap: 2px;
+}
+
+html[data-persona-hook] .landing-navbar .brand-name {
+  font-size: clamp(13px, 1.25vw, 16px) !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+html[data-persona-hook] .landing-navbar .brand-loc {
+  font-size: clamp(9px, 0.85vw, 11px) !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-persona-hook] .landing-navbar .landing-desktop-nav-link {
+  white-space: nowrap !important;
+}
+
+html[data-persona-hook] .kpr-sim-income-form {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  gap: 10px !important;
+  align-items: end !important;
+}
+
+html[data-persona-hook] .kpr-sim-income-label {
+  grid-column: 1 / -1 !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+html[data-persona-hook] .kpr-sim-income-btn {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  min-width: 104px;
+}
+
+html[data-persona-hook] .room-card,
+html[data-persona-hook] .landing-section-card,
+html[data-persona-hook] .unit-detail-section-card {
+  display: flex !important;
+  flex-direction: column !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+@media (max-width: 560px) {
+  html[data-persona-hook] .kpr-sim-income-form {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html[data-persona-hook] .kpr-sim-income-btn {
+    width: 100% !important;
   }
 }
