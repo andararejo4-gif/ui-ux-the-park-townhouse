@@ -7875,3 +7875,15 @@ avH: 61, randNameH: 18-21, randLocH: 17-21, labelW: 326 (mobile) / 626 (deskto
 - Verification: 
 ode --check app.js dan brace balance styles.css (depth: 0) lulus; Playwright (1440x900) lulus: default odyFont: 16px, pkgBadgeRowHeights: [48,48,48]; p5 odyFont: 18.88px, pkgBadgeRowHeights: [57,57,57]; p6 odyFont: 19.84px, pkgBadgeRowHeights: [60,60,60]; overflow: 0, pageErrors: 0.
 - Status: done
+
+### [2026-12-15] Progress #337: Ubah soft selling menjadi poster bergambar klik ke WA dan samakan lebar navbar detail unit
+
+- Context: Pengguna meminta blok soft selling tampil seperti poster bergambar dengan bahasa puitis tanpa tombol "WhatsApp Mr. Andara" yang terlihat namun seluruh frame tetap mengarah ke WA Mr. Andara, serta menyamakan ukuran navbar detail unit dengan halaman lain.
+- Changes:
+  - Menambahkan SOFT_SELL_POSTER_MEDIA (foto kawasan asli di ssets/drive/) dan mengubah uildSoftSellFrameHtml di [app.js](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/app.js#L6320-L6363) menjadi <a class="soft-sell-frame soft-sell-poster" href="https://wa.me/628174983251?text=..."> tanpa .ssf-cta/.ssf-wa.
+  - Memperbarui gaya poster .soft-sell-frame (2 kolom visual + teks forest/champagne di desktop, 1 kolom di mobile, .ssf-cta, .ssf-wa { display: none !important; }) dan menambahkan full-bleed width untuk .unit-detail-page-container .unit-detail-floating-header di @media (min-width: 900px) pada [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css).
+  - Memperbarui query aset di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html) (styles.css?v=20261215_poster_softsell_and_unit_nav, pp.js?v=20261215_poster_softsell).
+- Verification: 
+ode --check app.js dan brace balance styles.css (depth: 0) lulus; Playwright (390x844 dan 1440x900) lulus: llAnchorsToWa: true, hasImages: true, 
+oVisibleButtons: true, unitNavW: 390/1440, unitNavH: 61, overflow: 0, pageErrors: 0.
+- Status: done

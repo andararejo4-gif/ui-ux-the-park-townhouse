@@ -6317,28 +6317,46 @@ const SOFT_SELL_FRAMES = [
   }
 ];
 
+const SOFT_SELL_POSTER_MEDIA = {
+  'beranda-mid': { img: 'assets/drive/nagoya-gate.jpg', kicker: 'LANGKAH YANG TENANG' },
+  'beranda-bottom': { img: 'assets/drive/tokyo-facade.jpg', kicker: 'RUMAH & KETEDUHAN' },
+  'unit-bottom': { img: 'assets/drive/int-r-tamu-1.jpg', kicker: 'RITME RUANG KELUARGA' },
+  'siteplan-mid': { img: 'assets/drive/osaka-gate.jpg', kicker: 'POSISI YANG MENENANGKAN' },
+  'siteplan-bottom': { img: 'assets/drive/nagoya-facade.jpg', kicker: 'SUDUT TERBAIK KAWASAN' },
+  'fasilitas-clubhouse-mid': { img: 'assets/drive/osaka-facade.jpg', kicker: 'RUANG BERTEMU & BERNAPAS' },
+  'fasilitas-clubhouse-bottom': { img: 'assets/drive/tokyo-gate.jpg', kicker: 'HARI BIASA YANG RINGAN' },
+  'fasilitas-superapp-bottom': { img: 'assets/drive/int-dapur-1.jpg', kicker: 'KEMUDAHAN DALAM GENGGAMAN' },
+  'fasilitas-hospitality-bottom': { img: 'assets/drive/int-km-tidur-1.jpg', kicker: 'LAYANAN YANG MENJAGA' },
+  'suratcinta-bottom': { img: 'assets/drive/nagoya-facade.jpg', kicker: 'SEPUCUK CERITA RUANG' },
+  'mitra-mid': { img: 'assets/drive/tokyo-gate.jpg', kicker: 'TUMBUH SEIRING WAKTU' },
+  'mitra-bottom': { img: 'assets/drive/osaka-gate.jpg', kicker: 'JALINAN KEMITRAAN' },
+  'unitdetail-mid': { img: 'assets/drive/int-r-tamu-1.jpg', kicker: 'DITATA SESUAI KEBIASAAN' },
+  'unitdetail-bottom': { img: 'assets/drive/int-km-tidur-1.jpg', kicker: 'RUMAH YANG TUMBUH BERSAMA' }
+};
+
 function buildSoftSellFrameHtml(frame) {
   const waText = encodeURIComponent(`Halo Mr. Andara, saya ingin bertanya tentang ${frame.ask} di The Park Townhouse.`);
   const isMid = /-mid$/.test(frame.slot);
+  const media = SOFT_SELL_POSTER_MEDIA[frame.slot] || { img: 'assets/drive/nagoya-facade.jpg', kicker: 'THE PARK TOWNHOUSE' };
   return `
-    <section class="soft-sell-frame${isMid ? ' is-mid' : ''}" data-soft-sell-page="${frame.page}" data-soft-sell-slot="${frame.slot}" aria-label="Ajakan bertanya tentang ${frame.page}">
+    <a class="soft-sell-frame soft-sell-poster${isMid ? ' is-mid' : ''}"
+       href="https://wa.me/${SOFT_SELL_WA_NUMBER}?text=${waText}"
+       target="_blank"
+       rel="noopener"
+       data-soft-sell-page="${frame.page}"
+       data-soft-sell-slot="${frame.slot}"
+       aria-label="${frame.title} - Terhubung ke WhatsApp Mr. Andara">
+      <div class="ssf-poster-media">
+        <img src="${media.img}" alt="${frame.title}" loading="lazy" />
+        <div class="ssf-poster-vignette" aria-hidden="true"></div>
+      </div>
       <div class="ssf-copy">
-        <span class="ssf-kicker">CATATAN UNTUK ANDA</span>
+        <span class="ssf-kicker">${media.kicker}</span>
         <h2 class="ssf-title">${frame.title}</h2>
         <p class="ssf-text">${frame.text}</p>
+        <span class="ssf-poster-whisper">Ketuk poster ini untuk menyapa dengan tenang</span>
       </div>
-      <div class="ssf-cta">
-        <span class="ssf-cta-label">Ingin bertanya dengan tenang?</span>
-        <a class="ssf-wa" href="https://wa.me/${SOFT_SELL_WA_NUMBER}?text=${waText}" target="_blank" rel="noopener"
-          aria-label="Buka WhatsApp Mr. Andara untuk bertanya tentang ${frame.ask}">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.65 4.2 3.72.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.18-.47-.3z"></path>
-          </svg>
-          <span>WhatsApp Mr. Andara</span>
-        </a>
-        <span class="ssf-note">Tanyakan ketersediaan, denah, atau jadwal survei. Kami bantu menjawab tanpa tergesa-gesa.</span>
-      </div>
-    </section>
+    </a>
   `;
 }
 
