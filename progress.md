@@ -7671,3 +7671,12 @@
 - Changes: `index.html` membersihkan sisa tag `.sa-luxe-*`/`.sa-tile` yang tercampur dan tag `<svg>`/`<div>` yang belum tertutup di `#fasilitasDetail_superapp` serta menutup `#fasilitasDetail_hospitality` sebelum `</section>` `#panelFasilitas` (sehingga `divOpen === divClose`); memperbarui cache ke `20261215_fix_map_and_superapp_html`.
 - Verification: `divOpen: 955, divClose: 955, secOpen: 20, secClose: 20`; `node --check app.js` LULUS; Playwright di `390x844` dan `1440x900` mengonfirmasi `#panelFasilitas` `display: none` di Beranda, tile peta termuat (`6` dan `18` tile) dengan `blockedTiles: []`, `overflow: 0`, `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #313: Samakan Peta Ruang 3/7 dengan Peta Beranda (`index.html`, `app.js`)
+
+- Context: User meminta peta pada Ruang Peta 3/7 (`#room-3` / `#parkLeafletMap`) disamakan dengan peta di halaman Beranda.
+- Changes: `index.html` menyamakan opsi `#mapRadiusSelect` (`all`, `1`, `2`, `3`) dan `#mapFacilitySelect` (`all`, `internal`, `olahraga`, `ibadah`, `edukasi`, `kesehatan`, `pemerintahan`, `rekreasi`, `belanja`, `transportasi`) di `#room-3` agar identik dengan Beranda; memperbarui cache ke `20261215_room3_map_parity`.
+- Changes: `app.js` menyamakan `setupLeafletMap` untuk `#parkLeafletMap` (zoom awal `14.5`, sumber 28 titik `NEARBY_17_LOCATIONS`, plus `parkClusterMarkersList`), mengekstrak helper bersama `filterLeafletMapLayers()` + `normalizeRadiusKey()` agar `handleMapRadiusFilter()` dan `handleMapFacilityFilter()` menggabungkan filter radius dan kategori persis seperti `applyBerandaMapFilters()`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `390x844` dan `1440x900` mengonfirmasi Ruang 3 memiliki `30` marker fasilitas + `3` marker klaster, `rMatch: true`, `fMatch: true`, Radius 2 menyaring ke `24` marker, `overflow: 0`, `errs: []`.
+- Status: done.

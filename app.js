@@ -8070,6 +8070,7 @@ let activeClusterFocus = 'all';
 let mapCircleLayers = [];
 let modalCircleLayers = [];
 let parkFacilityMarkersList = [];
+let parkClusterMarkersList = [];
 let berandaCircleLayers = [];
 let berandaFacilityMarkersList = [];
 let berandaClusterMarkersList = [];
@@ -8131,7 +8132,7 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
 
   const map = L.map(containerId, {
     center: SUKOHARJO_CENTER,
-    zoom: isBeranda ? 14.5 : 14.2,
+    zoom: isModal ? 14.2 : 14.5,
     scrollWheelZoom: true,
     zoomControl: true,
     attributionControl: true
@@ -8206,6 +8207,8 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
 
   if (isBeranda) {
     berandaClusterMarkersList = [];
+  } else if (!isModal) {
+    parkClusterMarkersList = [];
   }
 
   MAP_CLUSTERS.forEach((c) => {
@@ -8221,6 +8224,8 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     });
     if (isBeranda) {
       berandaClusterMarkersList.push({ marker, data: c });
+    } else if (!isModal) {
+      parkClusterMarkersList.push({ marker, data: c });
     }
   });
 
@@ -8237,7 +8242,7 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     berandaFacilityMarkersList = [];
   }
 
-  const sourceFacilities = (isBeranda && typeof NEARBY_17_LOCATIONS !== 'undefined') ? NEARBY_17_LOCATIONS : MAP_FACILITIES;
+  const sourceFacilities = (!isModal && typeof NEARBY_17_LOCATIONS !== 'undefined') ? NEARBY_17_LOCATIONS : MAP_FACILITIES;
   sourceFacilities.forEach((f) => {
     const marker = L.marker(f.latLng, { icon: facilityIcon(f) }).addTo(map);
     marker.on('click', () => {
@@ -8289,10 +8294,18 @@ function openSiteplanFromClusterMap(clusterId) {
 }
 
 function getBerandaMaxRadiusKm(radVal) {
-  if (radVal === '1') return 1.0;
-  if (radVal === '2') return 2.5;
-  if (radVal === '3') return 4.5;
+  if (radVal === '1' || radVal === '1000') return 1.0;
+  if (radVal === '2' || radVal === '2500') return 2.5;
+  if (radVal === '3' || radVal === '4500') return 4.5;
+  if (radVal === '10000') return 10.0;
   return 999;
+}
+
+function normalizeRadiusKey(radVal) {
+  if (radVal === '1' || radVal === '1000') return '1';
+  if (radVal === '2' || radVal === '2500') return '2';
+  if (radVal === '3' || radVal === '4500') return '3';
+  return 'all';
 }
 
 function mapSelectToNearbySlug(facVal) {
@@ -8304,8 +8317,65 @@ function mapSelectToNearbySlug(facVal) {
   if (facVal === 'olahraga' || facVal === 'OLAHRAGA & REKREASI') return 'olahraga';
   if (facVal === 'ibadah' || facVal === 'IBADAH') return 'ibadah';
   if (facVal === 'rekreasi' || facVal === 'REKREASI') return 'rekreasi';
-  if (facVal === 'internal') return 'internal';
+  if (facVal === 'internal' || facVal === 'AKSES UTAMA') return 'internal';
   return 'all';
+}
+
+function filterLeafletMapLayers(map, facilityMarkers, clusterMarkers, circleLayers, radVal, facVal) {
+  if (!map) return;
+  const maxDist = getBerandaMaxRadiusKm(radVal);
+  const targetSlug = mapSelectToNearbySlug(facVal);
+
+  if (facilityMarkers && facilityMarkers.length > 0) {
+    facilityMarkers.forEach(item => {
+      const distMatch = radVal === 'all' || item.data.distance <= maxDist;
+      const itemSlug = item.data.catSlug ? item.data.catSlug.toLowerCase() : mapSelectToNearbySlug(item.data.category);
+      let catMatch = targetSlug === 'all';
+      if (!catMatch) {
+        if (targetSlug === 'internal') {
+          catMatch = (item.data.category === 'AKSES UTAMA' || item.data.iconType === 'cluster');
+        } else {
+          catMatch = (itemSlug === targetSlug);
+        }
+      }
+
+      if (distMatch && catMatch) {
+        if (!map.hasLayer(item.marker)) map.addLayer(item.marker);
+      } else if (map.hasLayer(item.marker)) {
+        map.removeLayer(item.marker);
+      }
+    });
+  }
+
+  if (clusterMarkers && clusterMarkers.length > 0) {
+    clusterMarkers.forEach(item => {
+      const catMatch = (facVal === 'all' || facVal === 'internal');
+      if (catMatch) {
+        if (!map.hasLayer(item.marker)) map.addLayer(item.marker);
+      } else if (map.hasLayer(item.marker)) {
+        map.removeLayer(item.marker);
+      }
+    });
+  }
+
+  const rKey = normalizeRadiusKey(radVal);
+  if (circleLayers && circleLayers.length > 0) {
+    if (rKey === '1') {
+      map.flyTo(SUKOHARJO_CENTER, 15.2, { animate: true, duration: 0.6 });
+      if (circleLayers[2] && !map.hasLayer(circleLayers[2])) map.addLayer(circleLayers[2]);
+    } else if (rKey === '2') {
+      map.flyTo(SUKOHARJO_CENTER, 14.3, { animate: true, duration: 0.6 });
+      if (circleLayers[1] && !map.hasLayer(circleLayers[1])) map.addLayer(circleLayers[1]);
+    } else if (rKey === '3') {
+      map.flyTo(SUKOHARJO_CENTER, 13.2, { animate: true, duration: 0.6 });
+      if (circleLayers[0] && !map.hasLayer(circleLayers[0])) map.addLayer(circleLayers[0]);
+    } else {
+      map.flyTo(SUKOHARJO_CENTER, 14.2, { animate: true, duration: 0.6 });
+      circleLayers.forEach(c => {
+        if (c && !map.hasLayer(c)) map.addLayer(c);
+      });
+    }
+  }
 }
 
 function applyBerandaMapFilters() {
@@ -8325,135 +8395,32 @@ function applyBerandaMapFilters() {
   }
   renderBerandaNearbyList(targetSlug, radVal);
 
-  if (!berandaLeafletMapInstance) return;
-
-  const maxDist = getBerandaMaxRadiusKm(radVal);
-
-  // 1. Filter facilities
-  if (berandaFacilityMarkersList && berandaFacilityMarkersList.length > 0) {
-    berandaFacilityMarkersList.forEach(item => {
-      const distMatch = radVal === 'all' || item.data.distance <= maxDist;
-      const itemSlug = item.data.catSlug ? item.data.catSlug.toLowerCase() : mapSelectToNearbySlug(item.data.category);
-      let catMatch = targetSlug === 'all';
-      if (!catMatch) {
-        if (targetSlug === 'internal') {
-          catMatch = (item.data.category === 'AKSES UTAMA' || item.data.iconType === 'cluster');
-        } else {
-          catMatch = (itemSlug === targetSlug);
-        }
-      }
-
-      if (distMatch && catMatch) {
-        if (!berandaLeafletMapInstance.hasLayer(item.marker)) {
-          berandaLeafletMapInstance.addLayer(item.marker);
-        }
-      } else {
-        if (berandaLeafletMapInstance.hasLayer(item.marker)) {
-          berandaLeafletMapInstance.removeLayer(item.marker);
-        }
-      }
-    });
-  }
-
-  // 2. Filter clusters
-  if (berandaClusterMarkersList && berandaClusterMarkersList.length > 0) {
-    berandaClusterMarkersList.forEach(item => {
-      const distMatch = true; // all clusters are located inside Circle 1
-      const catMatch = (facVal === 'all' || facVal === 'internal');
-      if (distMatch && catMatch) {
-        if (!berandaLeafletMapInstance.hasLayer(item.marker)) {
-          berandaLeafletMapInstance.addLayer(item.marker);
-        }
-      } else {
-        if (berandaLeafletMapInstance.hasLayer(item.marker)) {
-          berandaLeafletMapInstance.removeLayer(item.marker);
-        }
-      }
-    });
-  }
-
-  // 3. Adjust circles & view
-  if (berandaCircleLayers && berandaCircleLayers.length > 0) {
-    if (radVal === '1') {
-      berandaLeafletMapInstance.flyTo(SUKOHARJO_CENTER, 15.2, { animate: true, duration: 0.6 });
-      if (berandaCircleLayers[2] && !berandaLeafletMapInstance.hasLayer(berandaCircleLayers[2])) berandaLeafletMapInstance.addLayer(berandaCircleLayers[2]);
-    } else if (radVal === '2') {
-      berandaLeafletMapInstance.flyTo(SUKOHARJO_CENTER, 14.3, { animate: true, duration: 0.6 });
-      if (berandaCircleLayers[1] && !berandaLeafletMapInstance.hasLayer(berandaCircleLayers[1])) berandaLeafletMapInstance.addLayer(berandaCircleLayers[1]);
-    } else if (radVal === '3') {
-      berandaLeafletMapInstance.flyTo(SUKOHARJO_CENTER, 13.2, { animate: true, duration: 0.6 });
-      if (berandaCircleLayers[0] && !berandaLeafletMapInstance.hasLayer(berandaCircleLayers[0])) berandaLeafletMapInstance.addLayer(berandaCircleLayers[0]);
-    } else {
-      berandaLeafletMapInstance.flyTo(SUKOHARJO_CENTER, 14.2, { animate: true, duration: 0.6 });
-      berandaCircleLayers.forEach(c => {
-        if (c && !berandaLeafletMapInstance.hasLayer(c)) berandaLeafletMapInstance.addLayer(c);
-      });
-    }
-  }
+  filterLeafletMapLayers(
+    berandaLeafletMapInstance,
+    berandaFacilityMarkersList,
+    berandaClusterMarkersList,
+    berandaCircleLayers,
+    radVal,
+    facVal
+  );
 }
 
 function handleMapRadiusFilter(radiusVal) {
   if (!parkMap) return;
   const radSelect = document.getElementById('mapRadiusSelect');
+  const facSelect = document.getElementById('mapFacilitySelect');
   if (radSelect && radSelect.value !== radiusVal) radSelect.value = radiusVal;
-
-  if (radiusVal === 'all') {
-    parkMap.flyTo(SUKOHARJO_CENTER, 13.8, { animate: true, duration: 0.6 });
-    if (mapCircleLayers && mapCircleLayers.length > 0) {
-      mapCircleLayers.forEach(c => {
-        if (!parkMap.hasLayer(c)) parkMap.addLayer(c);
-      });
-      mapCircleLayers[0].setRadius(4500);
-      mapCircleLayers[1].setRadius(2500);
-      mapCircleLayers[2].setRadius(1000);
-    }
-  } else {
-    const radM = parseInt(radiusVal, 10);
-    const zoomMap = { 1000: 15.2, 2500: 14.3, 4500: 13.2, 10000: 12 };
-    parkMap.flyTo(SUKOHARJO_CENTER, zoomMap[radM] || 14, { animate: true, duration: 0.6 });
-
-    if (mapCircleLayers && mapCircleLayers.length > 0) {
-      // Highlight focused circle
-      if (radM <= 1000) {
-        mapCircleLayers[2].setRadius(1000);
-        if (!parkMap.hasLayer(mapCircleLayers[2])) parkMap.addLayer(mapCircleLayers[2]);
-      } else if (radM <= 2500) {
-        mapCircleLayers[1].setRadius(2500);
-        if (!parkMap.hasLayer(mapCircleLayers[1])) parkMap.addLayer(mapCircleLayers[1]);
-      } else {
-        mapCircleLayers[0].setRadius(radM);
-        if (!parkMap.hasLayer(mapCircleLayers[0])) parkMap.addLayer(mapCircleLayers[0]);
-      }
-    }
-  }
+  const facVal = facSelect ? facSelect.value : 'all';
+  filterLeafletMapLayers(parkMap, parkFacilityMarkersList, parkClusterMarkersList, mapCircleLayers, radiusVal, facVal);
 }
 
 function handleMapFacilityFilter(catVal) {
   if (!parkMap || !parkFacilityMarkersList) return;
+  const radSelect = document.getElementById('mapRadiusSelect');
   const facSelect = document.getElementById('mapFacilitySelect');
   if (facSelect && facSelect.value !== catVal) facSelect.value = catVal;
-
-  let firstMatch = null;
-  parkFacilityMarkersList.forEach(item => {
-    const match = (catVal === 'all' || item.data.category === catVal);
-    if (match) {
-      if (!parkMap.hasLayer(item.marker)) {
-        parkMap.addLayer(item.marker);
-      }
-      if (!firstMatch) firstMatch = item;
-    } else {
-      if (parkMap.hasLayer(item.marker)) {
-        parkMap.removeLayer(item.marker);
-      }
-    }
-  });
-
-  if (firstMatch && catVal !== 'all') {
-    parkMap.flyTo(firstMatch.data.latLng, 14.8, { animate: true, duration: 0.6 });
-    setTimeout(() => {
-      openFacilityDetail(firstMatch.data.id, null, false);
-    }, 650);
-  }
+  const radVal = radSelect ? radSelect.value : 'all';
+  filterLeafletMapLayers(parkMap, parkFacilityMarkersList, parkClusterMarkersList, mapCircleLayers, radVal, catVal);
 }
 
 function setSearchRadius(radiusMeters, btnEl) {
