@@ -7849,3 +7849,10 @@ o-store (tidak di-cache 3600 detik).
 - Verification: 
 ode --check server.js lulus; Playwright di http://127.0.0.1:3000/?p1 (1440x900) mengonfirmasi ovDisplay: flex, ovFlexDir: column, .opening-brand terpusat (x: 644, y: 153), .opening-caption terpusat (x: 546, y: 680).
 - Status: done
+
+### [2026-12-15] Progress #334: Rapatkan badge .bookmark-badge ke ikon bookmark pada .landing-bookmark-btn
+
+- Context: Badge angka pada .landing-bookmark-btn.has-saved masih berjarak dari ikon bookmark karena offset 	op/ight terlalu keluar.
+- Changes: Menambahkan .landing-navbar .landing-bookmark-btn .bookmark-badge dan .unit-detail-floating-header .landing-bookmark-btn .bookmark-badge dengan 	op: 7px; right: 7px; min-width: 17px; height: 17px; padding: 0 4px; border: 1.5px solid #11332a serta menyamakan SVG 22x22px di [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css#L31426-L31450), lalu memperbarui query CSS ke styles.css?v=20261215_bookmark_badge_tight di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html#L22).
+- Verification: Playwright (390x844 dan 1440x900) pada #landingBookmarkBtn dan #detailSavedUnitsBtn lulus: 44x44px, svg: 22x22px, adgeTop: 7px, adgeRight: 7px, adgeH: 17px, overflow: 0, pageErrors: 0.
+- Status: done

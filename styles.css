@@ -19640,6 +19640,7 @@ body {
 }
 
 @media (min-width: 768px) {
+
   .landing-content-scroll,
   .landing-page-view.has-saved-config .landing-content-scroll {
     max-width: 100% !important;
@@ -19654,6 +19655,7 @@ body {
 }
 
 @media (min-width: 1024px) {
+
   .landing-content-scroll,
   .landing-page-view.has-saved-config .landing-content-scroll {
     max-width: 100% !important;
@@ -31436,8 +31438,8 @@ body,
 
 .landing-navbar .landing-bookmark-btn .bookmark-badge,
 .unit-detail-floating-header .landing-bookmark-btn .bookmark-badge {
-  top: 4px !important;
-  right: 4px !important;
+  top: 7px !important;
+  right: 7px !important;
   min-width: 17px !important;
   width: auto !important;
   height: 17px !important;
