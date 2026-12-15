@@ -8,7 +8,9 @@ const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
 const COOKIE_NAME = 'tpt_admin';
+const VISITOR_COOKIE_NAME = 'tpt_visitor';
 const SESSION_HOURS = 12;
+const VISITOR_SESSION_DAYS = 30;
 const MAX_BODY = 64 * 1024;
 const PRICE_MAX = 50000000000;
 const STATUSES = new Set(['Tersedia', 'Booking', 'Terjual']);
@@ -95,6 +97,27 @@ function sessionCookie(token, maxAge) {
   ];
   if (secure) parts.push('Secure');
   return parts.join('; ');
+}
+
+function visitorSessionCookie(token, maxAge) {
+  const secure = String(process.env.COOKIE_SECURE || '').toLowerCase() === 'true';
+  const parts = [
+    `${VISITOR_COOKIE_NAME}=${encodeURIComponent(token)}`,
+    'HttpOnly',
+    'SameSite=Lax',
+    'Path=/',
+    `Max-Age=${maxAge}`
+  ];
+  if (secure) parts.push('Secure');
+  return parts.join('; ');
+}
+
+function getOrCreateVisitorSession(req) {
+  const raw = parseCookies(req)[VISITOR_COOKIE_NAME];
+  if (typeof raw === 'string' && /^[a-f0-9]{24,96}$/i.test(raw)) {
+    return { sessionId: raw, isNew: false };
+  }
+  return { sessionId: crypto.randomBytes(24).toString('hex'), isNew: true };
 }
 
 function getClientIp(req) {
@@ -245,6 +268,52 @@ async function handleApi(req, res, pathname) {
     };
     res.on('close', cleanup);
     res.on('error', cleanup);
+    return true;
+  }
+
+  if (pathname === '/api/saved-units' && req.method === 'GET') {
+    const visitor = getOrCreateVisitorSession(req);
+    const units = db.listVisitorSavedUnits(visitor.sessionId);
+    const maxAge = VISITOR_SESSION_DAYS * 24 * 60 * 60;
+    sendJson(res, 200, {
+      ok: true,
+      sessionActive: true,
+      units: units.map((item) => item.unitId),
+      items: units
+    }, { 'Set-Cookie': visitorSessionCookie(visitor.sessionId, maxAge) });
+    return true;
+  }
+
+  if (pathname === '/api/saved-units' && req.method === 'POST') {
+    if (!originAllowed(req)) {
+      sendError(res, 403, 'origin_forbidden', 'Origin request tidak diizinkan.');
+      return true;
+    }
+    if (!requireJsonContentType(req, res)) return true;
+    const body = await readJsonBody(req, res);
+    if (!body) return true;
+    const visitor = getOrCreateVisitorSession(req);
+    const action = typeof body.action === 'string' ? body.action.trim() : 'add';
+    const unitId = typeof body.unitId === 'string' ? body.unitId.trim().slice(0, 64) : '';
+    const cluster = typeof body.cluster === 'string' ? body.cluster.trim().slice(0, 32) : '';
+    let units;
+    if (action === 'sync' && Array.isArray(body.units)) {
+      units = db.syncVisitorSavedUnits(visitor.sessionId, body.units);
+    } else if (!unitId) {
+      sendError(res, 400, 'invalid_unit', 'ID unit harus diisi.');
+      return true;
+    } else if (action === 'remove') {
+      units = db.removeVisitorSavedUnit(visitor.sessionId, unitId);
+    } else {
+      units = db.addVisitorSavedUnit(visitor.sessionId, unitId, cluster);
+    }
+    const maxAge = VISITOR_SESSION_DAYS * 24 * 60 * 60;
+    sendJson(res, 200, {
+      ok: true,
+      sessionActive: true,
+      units: units.map((item) => item.unitId),
+      items: units
+    }, { 'Set-Cookie': visitorSessionCookie(visitor.sessionId, maxAge) });
     return true;
   }
 

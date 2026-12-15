@@ -37053,3 +37053,45 @@ html[data-persona-hook] .unit-detail-section-card {
     width: 100% !important;
   }
 }
+
+
+/* Save Unit CTA button inside #unitDetailView */
+.detail-save-action-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.btn-detail-save-unit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid #1b4538;
+  background: #fbf9f4;
+  color: #11332a;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-detail-save-unit:hover {
+  background: #f0eadc;
+  transform: translateY(-1px);
+}
+
+.btn-detail-save-unit.has-saved {
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
+  border-color: #dfb96d;
+  color: #f7ecd6;
+}
+
+.btn-detail-save-unit:focus-visible {
+  outline: 3px solid #dfb96d;
+  outline-offset: 2px;
+}

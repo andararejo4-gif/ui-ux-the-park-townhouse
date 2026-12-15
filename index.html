@@ -19,7 +19,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="styles.css?v=20261215_beranda_soft_selling" />
-  <link rel="stylesheet" href="styles.css?v=20261215_poster_softsell_and_unit_nav" />
+  <link rel="stylesheet" href="styles.css?v=20261215_save_unit_db_cookie" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -2680,6 +2680,16 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <span class="spec-tag-item">KM Basah & Kering</span>
                     <span class="spec-tag-dot">•</span>
                     <span class="spec-tag-item highlight-shm">SHM Siap Balik Nama</span>
+                  </div>
+                  <div class="detail-save-action-row">
+                    <button type="button" class="btn-detail-save-unit" id="detailSaveUnitBtn"
+                      onclick="toggleCurrentDetailUnitSaved()" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+                      </svg>
+                      <span id="detailSaveUnitBtnLabel">Simpan Unit Ini</span>
+                    </button>
                   </div>
                 </div>
 
@@ -5465,7 +5475,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261215_poster_softsell"></script>
+  <script src="app.js?v=20261215_save_unit_db_cookie"></script>
 </body>
 
 </html>

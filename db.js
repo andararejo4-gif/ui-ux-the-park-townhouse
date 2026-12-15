@@ -106,8 +106,16 @@ function openDatabase() {
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS visitor_saved_units (
+      session_id TEXT NOT NULL,
+      unit_id TEXT NOT NULL,
+      cluster TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (session_id, unit_id)
+    );
     CREATE INDEX IF NOT EXISTS idx_lots_cluster ON lots(cluster);
     CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
+    CREATE INDEX IF NOT EXISTS idx_visitor_saved_session ON visitor_saved_units(session_id);
   `);
   ensureLotColumns();
   seedLots();
@@ -266,6 +274,53 @@ function updateLot(cluster, code, fields) {
   return getLot(cluster, code);
 }
 
+function listVisitorSavedUnits(sessionId) {
+  return db.prepare(`
+    SELECT unit_id AS unitId, cluster, created_at AS createdAt
+    FROM visitor_saved_units
+    WHERE session_id = ?
+    ORDER BY created_at ASC
+  `).all(sessionId);
+}
+
+function addVisitorSavedUnit(sessionId, unitId, cluster = '') {
+  db.prepare(`
+    INSERT OR IGNORE INTO visitor_saved_units (session_id, unit_id, cluster, created_at)
+    VALUES (?, ?, ?, ?)
+  `).run(sessionId, unitId, cluster, nowIso());
+  return listVisitorSavedUnits(sessionId);
+}
+
+function removeVisitorSavedUnit(sessionId, unitId) {
+  db.prepare('DELETE FROM visitor_saved_units WHERE session_id = ? AND unit_id = ?')
+    .run(sessionId, unitId);
+  return listVisitorSavedUnits(sessionId);
+}
+
+function syncVisitorSavedUnits(sessionId, unitIds) {
+  if (!Array.isArray(unitIds) || !unitIds.length) {
+    return listVisitorSavedUnits(sessionId);
+  }
+  const insert = db.prepare(`
+    INSERT OR IGNORE INTO visitor_saved_units (session_id, unit_id, cluster, created_at)
+    VALUES (?, ?, '', ?)
+  `);
+  const stamp = nowIso();
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    for (const unitId of unitIds) {
+      if (typeof unitId === 'string' && unitId.trim()) {
+        insert.run(sessionId, unitId.trim().slice(0, 64), stamp);
+      }
+    }
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+  return listVisitorSavedUnits(sessionId);
+}
+
 function closeDatabase() {
   if (db) {
     db.close();
@@ -288,5 +343,9 @@ module.exports = {
   hashPassword,
   makeSalt,
   getLot,
-  updateLot
+  updateLot,
+  listVisitorSavedUnits,
+  addVisitorSavedUnit,
+  removeVisitorSavedUnit,
+  syncVisitorSavedUnits
 };

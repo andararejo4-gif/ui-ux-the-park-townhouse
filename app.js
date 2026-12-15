@@ -7341,18 +7341,63 @@ function isUnitSaved(unitId) {
   return list.includes(unitId);
 }
 
+function syncSavedUnitToServer(action, unitId, clusterKey, unitsList) {
+  if (typeof fetch !== 'function') return;
+  const payload = action === 'sync'
+    ? { action: 'sync', units: unitsList || [] }
+    : { action, unitId, cluster: clusterKey || '' };
+  fetch('/api/saved-units', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data || !Array.isArray(data.units)) return;
+      try { localStorage.setItem('theParkSavedUnits', JSON.stringify(data.units)); } catch (_) { }
+      updateSavedUnitsBadge();
+      if (typeof renderCatalogGrid === 'function') renderCatalogGrid();
+      updateDetailBookmarkBtnUI();
+    })
+    .catch(() => { });
+}
+
+function hydrateSavedUnitsFromServer() {
+  if (typeof fetch !== 'function') return;
+  fetch('/api/saved-units', { credentials: 'same-origin' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data || !Array.isArray(data.units)) return;
+      const localList = getSavedUnits();
+      if (data.units.length > 0) {
+        try { localStorage.setItem('theParkSavedUnits', JSON.stringify(data.units)); } catch (_) { }
+        updateSavedUnitsBadge();
+        if (typeof renderCatalogGrid === 'function') renderCatalogGrid();
+        updateDetailBookmarkBtnUI();
+      } else if (localList.length > 0) {
+        syncSavedUnitToServer('sync', '', '', localList);
+      }
+    })
+    .catch(() => { });
+}
+
 function toggleSaveUnit(unitId, clusterKey) {
   let list = getSavedUnits();
+  let isNowSaved = false;
   if (list.includes(unitId)) {
     list = list.filter(id => id !== unitId);
+    isNowSaved = false;
   } else {
     list.push(unitId);
+    isNowSaved = true;
   }
   try { localStorage.setItem('theParkSavedUnits', JSON.stringify(list)); } catch (_) { }
 
   updateSavedUnitsBadge();
   if (typeof renderCatalogGrid === 'function') renderCatalogGrid();
   updateDetailBookmarkBtnUI();
+  syncSavedUnitToServer(isNowSaved ? 'add' : 'remove', unitId, clusterKey);
 
   const modal = document.getElementById('savedUnitsModal');
   if (modal && modal.style.display !== 'none') {
@@ -7370,9 +7415,16 @@ function updateDetailBookmarkBtnUI() {
   if (!btn || !currentDetailUnitObj) return;
   const saved = isUnitSaved(currentDetailUnitObj.id);
   btn.classList.toggle('has-saved', saved);
+  btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+  const label = document.getElementById('detailSaveUnitBtnLabel');
+  if (label) {
+    label.textContent = saved ? 'Unit Tersimpan' : 'Simpan Unit Ini';
+  }
   const svg = btn.querySelector('svg');
   if (svg) svg.setAttribute('fill', saved ? '#dfb96d' : 'none');
 }
+
+document.addEventListener('DOMContentLoaded', hydrateSavedUnitsFromServer);
 
 function updateSavedUnitsBadge() {
   const list = getSavedUnits();
