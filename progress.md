@@ -7723,3 +7723,12 @@
 - Changes: `styles.css` menambahkan aturan khusus `.room-section .beranda-nearby-facilities-block.room3-nearby-block` agar container luar transparan (`background: transparent; border: 0`), eyebrow `#dfb96d`, judul `#f6f3ec`, subjudul krem transparan, chip filter `min-height: 44px` bergaya kaca forest dengan status aktif gradien emas `#dfb96d -> #c59b48` berteks `#11332a`, serta kartu `.nearby-facility-card` forest gelap `rgba(17, 51, 42, 0.62)` bertepi emas tipis; grid kartu memakai `repeat(auto-fill, minmax(min(100%, 260px), 1fr))` dengan `gap: 10px`. `index.html` memperbarui cache `20261215_room3_theme_sync`.
 - Verification: Playwright di `360x800`, `390x844`, `1280x800`, dan `1440x900` mengonfirmasi `blkBg: rgba(0, 0, 0, 0)`, `titleColor: rgb(246, 243, 236)`, `chipH: 44`, `cardBg: rgba(17, 51, 42, 0.62)`, `mapW` sejajar `blkW`, `overflow: 0`, `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #319: Redesign Hero Beranda & Section 3 Langkah Mengikuti Referensi (`index.html`, `styles.css`)
+
+- Context: User meminta tampilan Beranda disusun ulang mengikuti komposisi visual referensi (hero 2 kolom dengan kartu preview bertumpuk di kanan + strip metrik + 3 langkah di bawahnya) dengan tetap memakai palet forest green, gold, dan cream `DESIGN.md`.
+- Changes: `index.html` memperbarui `#berandaTopVideoBanner` menjadi `.bth-editorial-hero` dengan `.bth-hero-left` (eyebrow, judul Cormorant Garamond, subjudul, tombol CTA `Lihat Pilihan Unit`) dan `.bth-hero-right` (kartu bertumpuk `.bth-residency-card` untuk `Klaster Nagoya` yang membuka detail unit serta `.bth-hero-facts` + tombol `Jadwalkan Survei`), serta menambah `.beranda-how-it-works` (`Tiga Langkah Menuju Rumah`) dengan 3 kartu interaktif (`Pilih Klaster & Unit`, `Tinjau Site Plan`, `Survei & Booking`) di bawah `#berandaMetricsGrid`; memperbarui cache `20261215_beranda_hero_editorial`.
+- Changes: `styles.css` menambahkan styling `.bth-editorial-hero`, `.bth-hero-grid`, `.bth-residency-card` + `.bth-residency-stack`, `.bth-hero-facts`, dan `.beranda-how-it-works` / `.bhw-steps-grid` responsif (1 kolom mobile, 2 kolom hero & 3 kolom langkah di `>= 768px`) dengan target sentuh minimal `44px`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `360/375/390/414/768/1440 px` mengonfirmasi `ctaH: 44`, `linkH: 44`, `stepsCount: 3`, `overflow: 0`, `errs: []`.
+- Status: done.
