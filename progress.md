@@ -7816,3 +7816,10 @@
 - Changes: Mengubah `background` pada `.room-bottom-bar .room-bar-pane .btn-primary-forest` menjadi `rgba(223, 185, 109, 0.85) !important` (`:hover` `rgba(223, 185, 109, 0.95) !important`) di [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css#L3007-L3023) dan memperbarui query CSS ke `styles.css?v=20261215_room_gold_rgba` di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html#L22).
 - Verification: Playwright di `http://127.0.0.1:3000/` (`390x844` dan `1440x900`) pada ruang 1-7 lulus: `backgroundColor: rgba(223, 185, 109, 0.85)`, `backgroundImage: none`, `color: rgb(17, 51, 42)`, `height: 44`, `overflow: 0`, `pageErrors: 0`.
 - Status: done
+
+### [2026-12-15] Progress #330: Sesuaikan skala font mode desktop untuk default dan semua hooks p1-p6
+
+- Context: Pengguna meminta ukuran font pada mode desktop untuk semua hooks dan default diperbesar agar tidak terlalu kecil tanpa mengubah mode mobile.
+- Changes: Menambahkan `PERSONA_TYPOGRAPHY_DESKTOP` (`default`, `p1`..`p6`), `isDesktopTypographyViewport()` (`min-width: 768px`), dan listener perubahan breakpoint di `initPersonaTypographyObserver()` dalam [app.js](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/app.js#L1442-L1638), serta memperbarui query JS ke `app.js?v=20261215_desktop_font_scale` di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html#L5419).
+- Verification: `node --check app.js` lulus; Playwright (`390x844` dan `1440x900`) untuk `default` dan `p1`..`p6` lulus dengan `overflow: 0` dan `pageErrors: 0` (mobile tetap identik `default` 16px/`10.5px` min; desktop naik ke min `14px` pada `default` hingga `17.55px` pada `p6`).
+- Status: done

@@ -1447,15 +1447,36 @@ const PERSONA_TYPOGRAPHY = {
   p5: { scale: 1.18, lineHeight: 1.68, minBase: 12.0 },
   p6: { scale: 1.24, lineHeight: 1.72, minBase: 12.5 }
 };
+const PERSONA_TYPOGRAPHY_DESKTOP = {
+  default: { scale: 1.12, lineHeight: 1.60, minBase: 12.5 },
+  p1: { scale: 1.15, lineHeight: 1.60, minBase: 12.5 },
+  p2: { scale: 1.21, lineHeight: 1.66, minBase: 13.0 },
+  p3: { scale: 1.19, lineHeight: 1.64, minBase: 12.5 },
+  p4: { scale: 1.17, lineHeight: 1.62, minBase: 12.5 },
+  p5: { scale: 1.26, lineHeight: 1.70, minBase: 13.0 },
+  p6: { scale: 1.30, lineHeight: 1.74, minBase: 13.5 }
+};
 const PERSONA_FONT_ATTR = 'data-persona-hook';
 
+let activePersonaTypographyKey = null;
 let activePersonaTypographyScale = 1;
 let activePersonaTypographyConf = { scale: 1 };
 let personaInlineFontOriginals = new Map();
 let personaInlineObserver = null;
 let personaInlineRefreshTimer = 0;
+let personaViewportMedia = null;
+
+function isDesktopTypographyViewport() {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    && window.matchMedia('(min-width: 768px)').matches;
+}
 
 function getPersonaTypography(key) {
+  if (isDesktopTypographyViewport()) {
+    return key && PERSONA_TYPOGRAPHY_DESKTOP[key]
+      ? PERSONA_TYPOGRAPHY_DESKTOP[key]
+      : PERSONA_TYPOGRAPHY_DESKTOP.default;
+  }
   return key && PERSONA_TYPOGRAPHY[key] ? PERSONA_TYPOGRAPHY[key] : null;
 }
 
@@ -1565,9 +1586,11 @@ function scaleInlineFontsIn(root) {
 }
 
 function applyPersonaTypography(key) {
-  const conf = getPersonaTypography(key);
+  const normalizedKey = key && PERSONA_TYPOGRAPHY[key] ? key : null;
+  activePersonaTypographyKey = normalizedKey;
+  const conf = getPersonaTypography(normalizedKey);
   const scale = conf ? conf.scale : 1;
-  const activeKey = conf ? key : 'default';
+  const activeKey = normalizedKey || 'default';
   const html = document.documentElement;
   html.dataset.personaHook = activeKey;
   if (document.body) document.body.dataset.personaHook = activeKey;
@@ -1597,6 +1620,18 @@ function applyPersonaTypography(key) {
 }
 
 function initPersonaTypographyObserver() {
+  if (!personaViewportMedia && typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    personaViewportMedia = window.matchMedia('(min-width: 768px)');
+    const handleViewportChange = () => applyPersonaTypography(activePersonaTypographyKey);
+    if (typeof personaViewportMedia.addEventListener === 'function') {
+      personaViewportMedia.addEventListener('change', handleViewportChange);
+    } else if (typeof personaViewportMedia.addListener === 'function') {
+      personaViewportMedia.addListener(handleViewportChange);
+    }
+    if (!document.documentElement.dataset.personaHook) {
+      applyPersonaTypography(activePersonaTypographyKey);
+    }
+  }
   if (personaInlineObserver || !document.body) return;
   personaInlineObserver = new MutationObserver((mutations) => {
     if (activePersonaTypographyScale <= 1) return;
