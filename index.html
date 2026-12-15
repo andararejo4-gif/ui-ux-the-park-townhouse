@@ -18,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261215_room3_map_parity" />
+  <link rel="stylesheet" href="styles.css?v=20261215_room3_nearby_sync" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -457,6 +457,39 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
             <p class="next-door-prompt">"Sekarang lihat rumah yang menunggu di ujung perjalanan itu."</p>
             <!-- Navigasi dipindahkan ke .room-bottom-bar -->
+          </div>
+
+          <div class="beranda-nearby-facilities-block room3-nearby-block" id="room3NearbyBlock">
+            <div class="nearby-section-header">
+              <span class="nearby-eyebrow">RADIUS KONEKTIVITAS RESMI</span>
+              <h3 class="nearby-title">Lokasi &amp; Fasilitas Terdekat</h3>
+              <p class="nearby-sub" id="room3NearbyRadiusSub">Jarak tempuh terukur dari gerbang Klaster Nagoya &amp; Klaster Tokyo/Osaka</p>
+            </div>
+
+            <div class="nearby-filter-chips" id="room3NearbyFilterChips">
+              <button type="button" class="nearby-filter-chip is-active" id="room3NearbyAllCountBtn"
+                onclick="filterRoom3NearbyFacilities('all', this)">Semua</button>
+              <button type="button" class="nearby-filter-chip" data-cat="olahraga"
+                onclick="filterRoom3NearbyFacilities('olahraga', this)">Olahraga</button>
+              <button type="button" class="nearby-filter-chip" data-cat="ibadah"
+                onclick="filterRoom3NearbyFacilities('ibadah', this)">Ibadah</button>
+              <button type="button" class="nearby-filter-chip" data-cat="pendidikan"
+                onclick="filterRoom3NearbyFacilities('pendidikan', this)">Pendidikan</button>
+              <button type="button" class="nearby-filter-chip" data-cat="kesehatan"
+                onclick="filterRoom3NearbyFacilities('kesehatan', this)">Kesehatan</button>
+              <button type="button" class="nearby-filter-chip" data-cat="pemerintahan"
+                onclick="filterRoom3NearbyFacilities('pemerintahan', this)">Pemerintahan</button>
+              <button type="button" class="nearby-filter-chip" data-cat="rekreasi"
+                onclick="filterRoom3NearbyFacilities('rekreasi', this)">Rekreasi</button>
+              <button type="button" class="nearby-filter-chip" data-cat="belanja"
+                onclick="filterRoom3NearbyFacilities('belanja', this)">Belanja</button>
+              <button type="button" class="nearby-filter-chip" data-cat="transportasi"
+                onclick="filterRoom3NearbyFacilities('transportasi', this)">Transportasi</button>
+            </div>
+
+            <div class="nearby-facilities-scroll-wrap">
+              <div class="nearby-facilities-grid" id="room3NearbyListGrid"></div>
+            </div>
           </div>
         </section>
 
@@ -5411,7 +5444,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261215_room3_map_parity"></script>
+  <script src="app.js?v=20261215_room3_nearby_sync"></script>
 </body>
 
 </html>

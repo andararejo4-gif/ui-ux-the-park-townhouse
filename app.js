@@ -8386,14 +8386,7 @@ function applyBerandaMapFilters() {
   const targetSlug = mapSelectToNearbySlug(facVal);
 
   activeNearbyCategoryFilter = targetSlug;
-  const chipContainer = document.getElementById('nearbyFilterChips');
-  if (chipContainer) {
-    chipContainer.querySelectorAll('.nearby-filter-chip').forEach((b) => {
-      const chipCat = b.dataset.cat || 'all';
-      b.classList.toggle('is-active', chipCat === targetSlug);
-    });
-  }
-  renderBerandaNearbyList(targetSlug, radVal);
+  syncNearbyChipsAndList('beranda', targetSlug, radVal);
 
   filterLeafletMapLayers(
     berandaLeafletMapInstance,
@@ -8411,6 +8404,7 @@ function handleMapRadiusFilter(radiusVal) {
   const facSelect = document.getElementById('mapFacilitySelect');
   if (radSelect && radSelect.value !== radiusVal) radSelect.value = radiusVal;
   const facVal = facSelect ? facSelect.value : 'all';
+  syncNearbyChipsAndList('room3', mapSelectToNearbySlug(facVal), radiusVal);
   filterLeafletMapLayers(parkMap, parkFacilityMarkersList, parkClusterMarkersList, mapCircleLayers, radiusVal, facVal);
 }
 
@@ -8420,6 +8414,7 @@ function handleMapFacilityFilter(catVal) {
   const facSelect = document.getElementById('mapFacilitySelect');
   if (facSelect && facSelect.value !== catVal) facSelect.value = catVal;
   const radVal = radSelect ? radSelect.value : 'all';
+  syncNearbyChipsAndList('room3', mapSelectToNearbySlug(catVal), radVal);
   filterLeafletMapLayers(parkMap, parkFacilityMarkersList, parkClusterMarkersList, mapCircleLayers, radVal, catVal);
 }
 
@@ -8593,13 +8588,11 @@ function openFacilityDetail(id, btnEl, isBeranda = false) {
       chipsContainer.scrollTo({ left: Math.max(0, scrollPos), behavior: 'smooth' });
     }
   }
-  if (isBeranda) {
-    const nearbyGrid = document.getElementById('berandaNearbyListGrid');
-    if (nearbyGrid) {
-      nearbyGrid.querySelectorAll('.nearby-facility-card').forEach((c) => {
-        c.classList.toggle('is-active', c.dataset.facility === id);
-      });
-    }
+  const nearbyGrid = document.getElementById(isBeranda ? 'berandaNearbyListGrid' : 'room3NearbyListGrid');
+  if (nearbyGrid) {
+    nearbyGrid.querySelectorAll('.nearby-facility-card').forEach((c) => {
+      c.classList.toggle('is-active', c.dataset.facility === id);
+    });
   }
 
   // 2. Fly smoothly to target spot
@@ -8694,8 +8687,9 @@ function handleRoom3Enter() {
       parkMap = setupLeafletMap('parkLeafletMap', false);
     } else {
       parkMap.invalidateSize();
-      parkMap.setView(SUKOHARJO_CENTER, 14, { animate: false });
+      parkMap.setView(SUKOHARJO_CENTER, 14.5, { animate: false });
     }
+    renderRoom3NearbyList();
   }, 220);
 }
 
@@ -19292,31 +19286,63 @@ const NEARBY_17_LOCATIONS = [
   }
 ];
 
-let activeNearbyCategoryFilter = 'all';
+const NEARBY_CONTEXTS = {
+  beranda: {
+    gridId: 'berandaNearbyListGrid',
+    chipsId: 'nearbyFilterChips',
+    allBtnId: 'nearbyAllCountBtn',
+    subId: 'berandaNearbyRadiusSub',
+    radSelectId: 'berandaMapRadiusSelect',
+    facSelectId: 'berandaMapFacilitySelect',
+    isBeranda: true
+  },
+  room3: {
+    gridId: 'room3NearbyListGrid',
+    chipsId: 'room3NearbyFilterChips',
+    allBtnId: 'room3NearbyAllCountBtn',
+    subId: 'room3NearbyRadiusSub',
+    radSelectId: 'mapRadiusSelect',
+    facSelectId: 'mapFacilitySelect',
+    isBeranda: false
+  }
+};
 
-function renderBerandaNearbyList(filterCategory = 'all', filterRadius = null) {
-  const grid = document.getElementById('berandaNearbyListGrid');
+function syncNearbyChipsAndList(ctxKey, catSlug, radVal) {
+  const cfg = NEARBY_CONTEXTS[ctxKey] || NEARBY_CONTEXTS.beranda;
+  const chipContainer = document.getElementById(cfg.chipsId);
+  if (chipContainer) {
+    chipContainer.querySelectorAll('.nearby-filter-chip').forEach((b) => {
+      const chipCat = b.dataset.cat || 'all';
+      b.classList.toggle('is-active', chipCat === catSlug);
+    });
+  }
+  renderNearbyListForContext(ctxKey, catSlug, radVal);
+}
+
+function renderNearbyListForContext(ctxKey, filterCategory = 'all', filterRadius = null) {
+  const cfg = NEARBY_CONTEXTS[ctxKey] || NEARBY_CONTEXTS.beranda;
+  const grid = document.getElementById(cfg.gridId);
   if (!grid) return;
 
-  const radVal = filterRadius !== null
-    ? filterRadius
-    : (document.getElementById('berandaMapRadiusSelect') ? document.getElementById('berandaMapRadiusSelect').value : 'all');
+  const radEl = document.getElementById(cfg.radSelectId);
+  const radVal = filterRadius !== null ? filterRadius : (radEl ? radEl.value : 'all');
   const maxDist = getBerandaMaxRadiusKm(radVal);
 
   const byRadius = radVal === 'all'
     ? NEARBY_17_LOCATIONS
     : NEARBY_17_LOCATIONS.filter(loc => loc.distance <= maxDist);
 
-  const allBtn = document.getElementById('nearbyAllCountBtn');
+  const allBtn = document.getElementById(cfg.allBtnId);
   if (allBtn) {
     allBtn.textContent = `Semua (${byRadius.length})`;
   }
 
-  const subEl = document.getElementById('berandaNearbyRadiusSub');
+  const subEl = document.getElementById(cfg.subId);
   if (subEl) {
-    const radLabel = radVal === '1'
+    const rKey = normalizeRadiusKey(radVal);
+    const radLabel = rKey === '1'
       ? 'Circle 1 (Radius 1,0 km)'
-      : (radVal === '2' ? 'Circle 2 (Radius 2,5 km)' : (radVal === '3' ? 'Circle 3 (Radius 4,5 km)' : 'Semua Radius'));
+      : (rKey === '2' ? 'Circle 2 (Radius 2,5 km)' : (rKey === '3' ? 'Circle 3 (Radius 4,5 km)' : 'Semua Radius'));
     subEl.textContent = `Jarak tempuh terukur dari gerbang Klaster Nagoya & Tokyo/Osaka · ${radLabel}`;
   }
 
@@ -19330,7 +19356,7 @@ function renderBerandaNearbyList(filterCategory = 'all', filterRadius = null) {
   }
 
   grid.innerHTML = filtered.map(loc => `
-    <div class="nearby-facility-card" data-facility="${loc.id}" onclick="openFacilityDetail('${loc.id}', null, true)" role="button" tabindex="0">
+    <div class="nearby-facility-card" data-facility="${loc.id}" onclick="openFacilityDetail('${loc.id}', null, ${cfg.isBeranda})" role="button" tabindex="0">
       <div class="nearby-facility-top">
         <span class="nearby-facility-name">${loc.name}</span>
         <span class="nearby-cat-pill cat-${loc.catSlug}">${loc.category.split(' ')[0]}</span>
@@ -19344,6 +19370,14 @@ function renderBerandaNearbyList(filterCategory = 'all', filterRadius = null) {
       </div>
     </div>
   `).join('');
+}
+
+function renderBerandaNearbyList(filterCategory = 'all', filterRadius = null) {
+  renderNearbyListForContext('beranda', filterCategory, filterRadius);
+}
+
+function renderRoom3NearbyList(filterCategory = 'all', filterRadius = null) {
+  renderNearbyListForContext('room3', filterCategory, filterRadius);
 }
 
 function filterNearbyFacilities(catSlug, btnEl) {
@@ -19362,6 +19396,21 @@ function filterNearbyFacilities(catSlug, btnEl) {
     }
   }
   applyBerandaMapFilters();
+}
+
+function filterRoom3NearbyFacilities(catSlug, btnEl) {
+  const container = document.getElementById('room3NearbyFilterChips');
+  if (container) {
+    container.querySelectorAll('.nearby-filter-chip').forEach(b => b.classList.remove('is-active'));
+  }
+  if (btnEl) btnEl.classList.add('is-active');
+
+  const facSelect = document.getElementById('mapFacilitySelect');
+  const selectVal = catSlug === 'pendidikan' ? 'edukasi' : catSlug;
+  if (facSelect && [...facSelect.options].some(o => o.value === selectVal)) {
+    facSelect.value = selectVal;
+  }
+  handleMapFacilityFilter(selectVal);
 }
 
 

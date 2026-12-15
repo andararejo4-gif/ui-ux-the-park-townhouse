@@ -35114,6 +35114,11 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
     grid-template-columns: minmax(0, clamp(400px, 42%, 520px)) minmax(420px, 1fr);
   }
 
+  #room-3>.beranda-nearby-facilities-block {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+
   #room-1>.hero-dual-arch-stage,
   #room-2>.room-visual-frame,
   #room-3>.map-visual-card,

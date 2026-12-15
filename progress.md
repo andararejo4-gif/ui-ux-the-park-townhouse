@@ -7680,3 +7680,13 @@
 - Changes: `app.js` menyamakan `setupLeafletMap` untuk `#parkLeafletMap` (zoom awal `14.5`, sumber 28 titik `NEARBY_17_LOCATIONS`, plus `parkClusterMarkersList`), mengekstrak helper bersama `filterLeafletMapLayers()` + `normalizeRadiusKey()` agar `handleMapRadiusFilter()` dan `handleMapFacilityFilter()` menggabungkan filter radius dan kategori persis seperti `applyBerandaMapFilters()`.
 - Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `390x844` dan `1440x900` mengonfirmasi Ruang 3 memiliki `30` marker fasilitas + `3` marker klaster, `rMatch: true`, `fMatch: true`, Radius 2 menyaring ke `24` marker, `overflow: 0`, `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #314: Tambahkan Frame `beranda-nearby-facilities-block` Tersinkron di Ruang Peta 3/7 (`index.html`, `styles.css`, `app.js`)
+
+- Context: User meminta agar Ruang Peta 3/7 (`#room-3`) menyertakan frame `class="beranda-nearby-facilities-block"` yang tersinkron dengan petanya seperti di halaman Beranda.
+- Changes: `index.html` menambahkan `#room3NearbyBlock` (`class="beranda-nearby-facilities-block room3-nearby-block"`) beserta `#room3NearbyFilterChips` (9 chip kategori + counter dinamis `#room3NearbyAllCountBtn`) dan `#room3NearbyListGrid` di `#room-3`; memperbarui cache ke `20261215_room3_nearby_sync`.
+- Changes: `styles.css` menempatkan `#room-3 > .beranda-nearby-facilities-block` full-width (`grid-column: 1 / -1`) di bawah pasangan peta & kartu pada desktop (`>= 900px`).
+- Changes: `app.js` mengekstrak `NEARBY_CONTEXTS`, `syncNearbyChipsAndList()`, dan `renderNearbyListForContext()` untuk merender dan menyinkronkan Beranda dan Ruang 3 tanpa duplikasi, menambah `renderRoom3NearbyList()` di `handleRoom3Enter()` serta `filterRoom3NearbyFacilities()`, dan menyinkronkan `handleMapRadiusFilter()`, `handleMapFacilityFilter()`, dan `openFacilityDetail()` dengan `#room3NearbyBlock`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `390x844` dan `1440x900` mengonfirmasi `#room3NearbyBlock` tampil (`blkW: 361` dan `1193`), 28 kartu awal (`Semua (28)`), Radius 2 menyaring ke 22 kartu (`Semua (22)`) / 24 marker, klik chip `Transportasi` menyinkronkan `#mapFacilitySelect` ke `transportasi` (2 kartu & 2 marker), `overflow: 0`, `errs: []`.
+- Status: done.
