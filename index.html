@@ -19,7 +19,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="styles.css?v=20261215_beranda_soft_selling" />
-  <link rel="stylesheet" href="styles.css?v=20261215_room_label_and_bg" />
+  <link rel="stylesheet" href="styles.css?v=20261215_unit_detail_concise" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -2633,21 +2633,26 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </div>
                 </div>
 
-                <!-- Description Section -->
-                <div class="detail-desc-block">
-                  <h3 class="detail-block-title">Description</h3>
-                  <p class="detail-desc-paragraph" id="detailStoryDesc">
-                    Kavling B.02 di Klaster Nagoya menghadirkan hunian 2 lantai T80 (LT 63m² / LB 60m²) dengan sirkulasi
-                    udara alami dan pencahayaan matahari pagi berkonsep Japandi Modern.
-                  </p>
-
-                  <!-- ============================================================
-                       2. KEUNGGULAN KOMPARATIF VS UNIT LAIN DALAM SATU KLASTER
-                       ============================================================ -->
-                  <div class="unit-detail-section-card" id="detailClusterComparisonSec">
-                    <!-- Populated via renderUnitDetailFullExtensions() -->
+                <!-- Description Dropdown -->
+                <details class="detail-desc-block detail-desc-dropdown" id="detailDescDropdown">
+                  <summary class="detail-desc-summary">
+                    <span class="detail-block-title">Deskripsi &amp; Keunggulan Unit</span>
+                    <svg class="detail-desc-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                      stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </summary>
+                  <div class="detail-desc-dropdown-body">
+                    <p class="detail-desc-paragraph" id="detailStoryDesc">
+                      Kavling B.02 di Klaster Nagoya menghadirkan hunian 2 lantai T80 (LT 63m² / LB 60m²) dengan
+                      sirkulasi udara alami dan pencahayaan matahari pagi berkonsep Japandi Modern.
+                    </p>
+                    <div class="unit-detail-section-card" id="detailClusterComparisonSec">
+                      <!-- Populated via renderUnitDetailFullExtensions() -->
+                    </div>
                   </div>
-                </div>
+                </details>
 
                 <!-- Bagikan Unit & Kode Referal (Simbol) -->
                 <div class="unit-share-referral-card unit-share-referral-card--symbols" id="unitShareSection"
@@ -2758,24 +2763,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   <!-- Populated via renderUnitDetailFloorplanAndCustomizer() in app.js -->
                 </div>
 
-                <!-- ============================================================
-                     1. ISI DARI SURAT CINTA TERKAIT UNIT TERSEBUT
-                     ============================================================ -->
-                <div class="unit-detail-section-card" id="detailSuratCintaSec">
-                  <!-- Populated via renderUnitDetailFullExtensions() -->
-                </div>
-
-                <!-- ============================================================
-                     3. SITE PLAN KAVLING & POSISI UNIT BERDASARKAN MASTERPLAN
-                     ============================================================ -->
+                <!-- SITE PLAN KAVLING & POSISI UNIT BERDASARKAN MASTERPLAN -->
                 <div class="unit-detail-section-card" id="detailSitePlanSec">
-                  <!-- Populated via renderUnitDetailFullExtensions() -->
-                </div>
-
-                <!-- ============================================================
-                     4. RADIUS FASILITAS TERDEKAT & ESTIMASI WAKTU TEMPUH (RUANG PETA)
-                     ============================================================ -->
-                <div class="unit-detail-section-card" id="detailNearbyRadiusSec">
                   <!-- Populated via renderUnitDetailFullExtensions() -->
                 </div>
 
@@ -2803,8 +2792,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       </span>
                       <div class="df-text">
                         <strong>Cross Ventilation &amp; Pencahayaan Alami</strong>
-                        <p>Jendela kaca lebar menghadirkan udara sejuk Sukoharjo tanpa ketergantungan pendingin ruangan
-                          sepanjang hari.</p>
+                        <p>Sirkulasi udara silang dan cahaya alami sepanjang hari.</p>
                       </div>
                     </div>
                     <div class="detail-feature-row">
@@ -2819,8 +2807,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       </span>
                       <div class="df-text">
                         <strong>Carport Teduh &amp; Row Jalan Lebar</strong>
-                        <p>Kapasitas mobil leluasa dengan jalan depan klaster 7–8 meter yang nyaman untuk papasan dua
-                          kendaraan.</p>
+                        <p>Jalan klaster 7-8 meter untuk dua kendaraan.</p>
                       </div>
                     </div>
                     <div class="detail-feature-row">
@@ -2833,8 +2820,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       </span>
                       <div class="df-text">
                         <strong>One-Gate System &amp; Keamanan 24 Jam</strong>
-                        <p>Terhubung langsung dengan pos sekuriti terpadu dan akses Super App untuk kenyamanan keluarga.
-                        </p>
+                        <p>Pos sekuriti 24 jam dan akses gerbang terpadu.</p>
                       </div>
                     </div>
                     <div class="detail-feature-row">
@@ -2850,7 +2836,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       </span>
                       <div class="df-text">
                         <strong>Legalitas SHM &amp; PBG Terbit</strong>
-                        <p>Sertifikat per kavling siap balik nama dengan izin resmi dari Pemkab Sukoharjo.</p>
+                        <p>Sertifikat per kavling siap balik nama.</p>
                       </div>
                     </div>
                   </div>
@@ -5429,7 +5415,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261215_room_label_and_bg"></script>
+  <script src="app.js?v=20261215_unit_detail_concise"></script>
 </body>
 
 </html>

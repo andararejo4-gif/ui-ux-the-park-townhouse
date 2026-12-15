@@ -6299,7 +6299,7 @@ const SOFT_SELL_FRAMES = [
     slot: 'unitdetail-mid',
     mount: '#unitDetailView',
     host: '.unit-detail-dome-sheet',
-    anchor: '#detailSuratCintaSec',
+    anchor: '#detailSitePlanSec',
     position: 'after',
     page: 'UnitDetail',
     title: 'Ruang yang bisa mengikuti kebiasaan',

@@ -7776,3 +7776,13 @@
 - Changes: `app.js` memastikan `parallaxBgStage.style.display = 'block'` di seluruh alur masuk room (termasuk `goToRoom()`). `index.html` memperbarui cache `20261215_room_label_and_bg`.
 - Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `390x844` dan `1440x900` untuk Room 1-7 mengonfirmasi `lblColor: rgb(242, 223, 192)`, `shellBg: rgb(11, 28, 21)`, `bgDisp: block` sebelum dan sesudah `page.reload()`, `overflow: 0`, `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #325: Hapus Peta Detail Unit, Ringkas Konten, & Jadikan Deskripsi Dropdown (`index.html`, `app.js`, `styles.css`)
+
+- Context: User meminta peta di halaman Detail Unit (`.unit-detail-section-card` `#detailNearbyRadiusSec`) dihapus, konten dibuat ringkas (hanya yang penting), dan bagian deskripsi dimasukkan ke dropdown.
+- Changes: `index.html` menghapus `#detailNearbyRadiusSec` (peta radius unit) dan `#detailSuratCintaSec` (prosa panjang), meringkas 4 poin `Kenyamanan Hidup & Spesifikasi` menjadi satu baris inti per item, serta mengubah `.detail-desc-block` menjadi `<details class="detail-desc-dropdown" id="detailDescDropdown">` (tertutup default, berisi `#detailStoryDesc` dan `#detailClusterComparisonSec`); memperbarui cache `20261215_unit_detail_concise`.
+- Changes: `app.js` memindahkan anchor `unitdetail-mid` di `SOFT_SELL_FRAMES` ke `#detailSitePlanSec`.
+- Changes: `styles.css` menambahkan styling `.detail-desc-dropdown`, `.detail-desc-summary` (`min-height: 44px`), rotasi chevron saat terbuka, dan `.detail-desc-dropdown-body`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `390x844` dan `1440x900` mengonfirmasi `hasMap: false`, `hasSurat: false`, `isOpenInit: false`, `sumH: 44`, `isOpenAfter: true`, `overflow: 0`, `errs: []`.
+- Status: done.

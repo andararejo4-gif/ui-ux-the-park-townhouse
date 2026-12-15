@@ -36797,3 +36797,52 @@ html[data-persona-hook] .top-header {
     height: 0 !important;
   }
 }
+
+
+/* Collapsible Description Dropdown on Unit Detail */
+.detail-desc-dropdown {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.detail-desc-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #e6dfd2;
+  background: #fbf9f4;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.detail-desc-summary::-webkit-details-marker {
+  display: none;
+}
+
+.detail-desc-summary:hover {
+  border-color: #9d7837;
+  background: #f5efe2;
+}
+
+.detail-desc-chevron {
+  flex-shrink: 0;
+  color: #11332a;
+  transition: transform 0.2s ease;
+}
+
+.detail-desc-dropdown[open] .detail-desc-chevron {
+  transform: rotate(180deg);
+}
+
+.detail-desc-dropdown-body {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
