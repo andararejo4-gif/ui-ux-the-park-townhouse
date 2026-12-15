@@ -7936,3 +7936,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: Hero dan dome detail kini memakai gutter 14-18px di mobile, 24px di tablet, 24px plus frame 1240px di desktop, jarak atas 12/16px, dan card radius 18-24px. Section addons-section dirender di detailAddonsSec dengan total +Rp dan pilihan tersimpan per kavling di theParkDetailAddons. Simpan unit kini butuh akun: tombol menampilkan Masuk untuk Simpan, klik membuka login, lalu menyimpan unit yang tertunda. API /api/saved-units memakai header X-TPT-User, menolak POST tanpa akun dengan 401, dan data disimpan per scope akun di DB.
 - Verification: node --check app.js, server.js, db.js dan brace styles.css depth 0 lulus. Playwright: gate login tampil, register menerapkan pending save (badge 1), logout mengosongkan badge, akun B mulai kosong, login ulang memulihkan daftar akun A, reload tetap tersimpan. Addons +Rp 15 Juta tersimpan setelah reopen detail. Layout 360/375/390/414/768/900/1440 px: x hero sama dengan katalog, overflow 0, pageErrors 0. API A.01 hanya terlihat untuk akun pengirim, akun lain kosong.
 - Status: done
+
+### [2026-12-15] Progress #344: Navbar detail unit full width dan gutter sama dengan Beranda di desktop
+
+- Context: Di desktop, container detail unit dibatasi 1240px dengan overflow-x hidden, sehingga navbar hijau terpotong selebar 1240px walaupun isinya sudah sejajar Beranda.
+- Changes: styles.css menambahkan override min-width 900px `.unit-detail-page-container { overflow: visible }` agar navbar 100vw bisa melukis sampai tepi viewport. Tinggi 61px, padding gutter max(24px, (100vw - 1240px)/2 + 24px), dan posisi sticky tetap sama seperti Beranda.
+- Verification: node --check app.js dan server.js lulus, brace styles.css depth 0. Playwright 768/900/1024/1280/1440/1920: header x=0, width=viewport, height=61, back/logo x 24/24/44/124/364 sama, actionsRight sama, sticky y=0 setelah scroll, overflowX false, pageErrors 0. Detail consistency dan saved/addons regression tetap lulus.
+- Status: done

@@ -37145,6 +37145,13 @@ html[data-persona-hook] .unit-detail-section-card {
   }
 }
 
+/* The centered 1240px container clips the full-bleed navbar; let it paint edge to edge */
+@media (min-width: 900px) {
+  .unit-detail-page-container {
+    overflow: visible !important;
+  }
+}
+
 /* Unit detail adopts the same page gutter, top gap, and card rhythm as other pages */
 .unit-detail-page-container {
   padding-bottom: calc(104px + env(safe-area-inset-bottom, 24px)) !important;
