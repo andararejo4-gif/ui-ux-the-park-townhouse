@@ -7732,3 +7732,13 @@
 - Changes: `styles.css` menambahkan styling `.bth-editorial-hero`, `.bth-hero-grid`, `.bth-residency-card` + `.bth-residency-stack`, `.bth-hero-facts`, dan `.beranda-how-it-works` / `.bhw-steps-grid` responsif (1 kolom mobile, 2 kolom hero & 3 kolom langkah di `>= 768px`) dengan target sentuh minimal `44px`.
 - Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `360/375/390/414/768/1440 px` mengonfirmasi `ctaH: 44`, `linkH: 44`, `stepsCount: 3`, `overflow: 0`, `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #320: Ganti `.unit-detail-guide-btn` ke `class="landing-bookmark-btn has-saved"` (`index.html`, `styles.css`, `app.js`)
+
+- Context: User meminta tombol `class="unit-detail-guide-btn"` di header Detail Unit diganti menjadi tombol `class="landing-bookmark-btn has-saved"` untuk unit tersimpan.
+- Changes: `index.html` mengganti tombol `.unit-detail-guide-btn` di `#unitDetailView` menjadi `<button type="button" class="landing-bookmark-btn has-saved" id="detailSavedUnitsBtn" onclick="openSavedUnitsModal()">` dengan ikon bookmark dan badge `#detailSavedUnitsCountBadge`; memperbarui cache `20261215_detail_bookmark_btn`.
+- Changes: `styles.css` menambahkan `.unit-detail-floating-header .landing-bookmark-btn` ke aturan tombol navbar `44x44 px` agar sejajar dengan header beranda.
+- Changes: `app.js` menyinkronkan `#detailSavedUnitsCountBadge` di `updateSavedUnitsBadge()`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `390x844` dan `1440x900` mengonfirmasi `oldBtn: false`, `cls: "landing-bookmark-btn has-saved"`, `44x44 px`, `badgeText: "2"`, klik membuka `#savedUnitsModal` (`aria-hidden="false"`), `overflow: 0`, `errs: []`.
+- Status: done.
