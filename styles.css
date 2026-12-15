@@ -16022,6 +16022,11 @@ body {
   animation: fadeIn 0.2s ease-out;
 }
 
+.photo-lightbox-backdrop[hidden],
+.floorplan-lightbox-backdrop[hidden] {
+  display: none !important;
+}
+
 .photo-lightbox-dialog {
   max-width: 580px;
   width: 100%;

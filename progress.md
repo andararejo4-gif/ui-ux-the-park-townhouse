@@ -5982,3 +5982,12 @@
 - Changes: Menambahkan rule `.room-bottom-bar .room-bar-pane .btn-primary-forest` dan `:hover` di [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css), menutup blok `.pso-badge` yang sebelumnya terpotong/belum tertutup, serta memperbarui query CSS ke `styles.css?v=20261215_room_gold_cta` di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html).
 - Verification: Playwright di `http://127.0.0.1:3000/` (`390x844` dan `1440x900`) pada ruang 1-7 lulus: `color: rgb(17, 51, 42)`, `backgroundImage: linear-gradient(135deg, rgb(243, 205, 130) 0%, rgb(231, 189, 109) 100%)`, `borderRadius: 12px`, `fontWeight: 700`, `height: 46`, `overflow: 0`, `pageerror: 0`.
 - Status: done
+
+... [truncated for diff preview]
+
+### [2026-12-15] Progress #328: Perbaiki #floorplanLightbox yang muncul saat refresh
+
+- Context: Saat halaman di-refresh, modal #floorplanLightbox (Denah Arsitektur) tampil menutupi layar meskipun atribut hidden aktif, karena rule .photo-lightbox-backdrop { display: flex; } menimpa UA stylesheet [hidden].
+- Changes: Menambahkan `.photo-lightbox-backdrop[hidden], .floorplan-lightbox-backdrop[hidden] { display: none !important; }` di [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css) dan memperbarui query CSS menjadi `styles.css?v=20261215_fix_lightbox_hidden` di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html).
+- Verification: Playwright di `http://127.0.0.1:3000/` (`390x844` dan `1440x900`) lulus: `floorplanDisplay: none`, klik `#openingOverlay` sukses (`aria-hidden="true"`), `overflow: 0`, `pageerror: 0`.
+- Status: done
