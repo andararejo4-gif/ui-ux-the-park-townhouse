@@ -5973,6 +5973,7 @@
 - **Changes**:
   - `app.js` (`ROOM_PROPERTY_CATALOG`, `getPropertyPixelSize`): Added explicit `widthMm` and `depthMm` (`MM_TO_PX = 0.05`, `PX_TO_MM = 20`) and `rotation` (`0–360`) to all catalog and placed furniture items.
   - `app.js` (`getRotatedPropCorners`, `getRotatedPropAABB`, `rotatedRectsOverlap`, `checkPropertiesCollision`, `findRoomFullyContainingRect`): Added SAT rotated-rectangle collision detection and rotated AABB room containment.
+... [truncated for diff preview]
   - `app.js` (`onPropertyPaletteDragStart`, `onCanvasPropertyDragOver`, `onCanvasPropertyDrop`): Implemented native HTML5 drag-and-drop placing furniture at exact drop coordinates with red collision preview (`.canvas-drop-preview.is-collision`) and placement rejection on overlap.
   - `app.js` (`renderDenahkuStudio`, `updateStudioMouseCoords`): Added `.studio-telemetry-bar` displaying live mouse coordinates in `mm` and current zoom `%`.
   - `app.js` & `styles.css` (`.studio-canvas-workspace`, `.studio-prop-panel`, `renderFurniturePropertyPanelHtml`): Added right-side properties panel with real-time `widthMm`, `depthMm`, and `rotation` (0–360°) inputs + delete button.
@@ -7653,11 +7654,11 @@
 - Status: done.
 
 
-### [2026-12-14] Progress #310: Rapikan Halaman Detail Unit & Ganti Tombol Guide ke Unit Tersimpan (`index.html`, `styles.css`, `app.js`)
+### [2026-12-15] Progress #311: Hapus Distance Chips Peta, Tambah Titik Radius 2 & 3, dan Sinkronkan dengan Nearby Facilities (`index.html`, `app.js`, `styles.css`)
 
-- Context: User meminta halaman detail unit dibuat lebih rapi dan tombol `.unit-detail-guide-btn` diganti menjadi tombol unit yang disimpan.
-- Changes: `index.html` mengganti tombol `.unit-detail-guide-btn` pada `#unitDetailView` menjadi `#detailSavedUnitsBtn` yang memanggil `openSavedUnitsModal()` dengan ikon bookmark dan badge `#detailSavedUnitsCountBadge`; memperbarui cache `styles.css` dan `app.js` ke `20261214_unit_detail_polish`.
-- Changes: `app.js` memperbarui `updateSavedUnitsBadge()` agar ikut menyinkronkan `#detailSavedUnitsCountBadge` dan status `.has-saved` pada `#detailSavedUnitsBtn`.
-- Changes: `styles.css` merapikan `.unit-detail-dome-sheet` di desktop (`>= 900px`) dengan `padding: 32px 32px ...` dan `border-radius: 28px 28px 16px 16px`, memberi `border-radius: 20px` pada `.unit-detail-hero-stage`, memisahkan `.detail-dome-header` dengan garis tipis bawah, merapikan jarak `.detail-desc-block` (`gap: 12px`), serta menyamakan padding/tipografi `.unit-detail-section-card` (`16px 18px` mobile, `20px 24px` desktop).
-- Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `360/375/390/414/1440 px` mengonfirmasi `#detailSavedUnitsBtn` berukuran `44x44 px`, badge `flex` tersinkron, klik membuka `#savedUnitsModal` (`aria-hidden="false"`), `domePadL/R` `18px` (mobile) dan `32px` (desktop, `cardW: 1128`), `overflow: 0`, `errs: []`.
+- Context: User meminta frame `class="distance-chips"` pada bagian peta dihapus, titik pada radius 2 dan 3 ditambah di peta, serta disinkronkan dua arah dengan `class="beranda-nearby-facilities-block"`.
+- Changes: `index.html` menghapus `#berandaDistanceChipsContainer` (`class="distance-chips"`) di peta Beranda, menambah opsi `Ibadah` dan `Rekreasi` di `#berandaMapFacilitySelect`, serta menambah chip `Transportasi` dan counter dinamis `#nearbyAllCountBtn` di `#nearbyFilterChips`; memperbarui cache `styles.css` dan `app.js` ke `20261215_map_radius_sync`.
+- Changes: `app.js` menambah 5 titik Radius 2 (`pasar-ir-soekarno`, `polres-sukoharjo`, `pemkab-sukoharjo`, `masjid-agung-baiturrahmah`, `sman1-sukoharjo`) dan 6 titik Radius 3 (`stasiun-sukoharjo`, `smpn1-sukoharjo`, `rs-nirmala-suri`, `terminal-sukoharjo`, `taman-pakujoyo`, `sentra-niaga-telukan`) ke `NEARBY_17_LOCATIONS` (total 28 lokasi) beserta ikon `mosque` dan `park` di `getCategoryIconSvg()`; menyinkronkan `applyBerandaMapFilters()`, `filterNearbyFacilities()`, `renderBerandaNearbyList()`, dan `openFacilityDetail()` agar filter radius dan kategori antara peta Leaflet dan `#berandaNearbyBlock` selalu sama.
+- Changes: `styles.css` menambah state `.nearby-facility-card.is-active` dan badge `.nearby-cat-pill.cat-transportasi`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `360/390/414/1440 px` mengonfirmasi `#berandaDistanceChipsContainer` hilang (`false`), Radius 2 menampilkan 22 kartu / 24 marker (`Semua (22)`), Radius 3 menampilkan 28 kartu / 30 marker (`Semua (28)`), klik chip `Transportasi` menyinkronkan `#berandaMapFacilitySelect` ke `transportasi` (2 kartu & 2 marker), `overflow: 0`, dan zero page error.
 - Status: done.

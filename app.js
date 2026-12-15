@@ -6360,6 +6360,7 @@ const LOVE_LETTER_POSTER_GROUPS = [
   { page: 'Unit', slot: 'unit', copyOffset: 3, mount: '#unitCatalogHub', frames: ':scope > .katalog-package-section', ask: 'tipe unit dan detail ruang' },
   { page: 'SitePlan', slot: 'siteplan', copyOffset: 2, mount: '#siteplanPageContainer', frames: ':scope > .landing-section-card', ask: 'posisi kavling' },
   { page: 'Fasilitas', slot: 'fasilitas-clubhouse', copyOffset: 5, mount: '#fasilitasDetail_clubhouse', frames: ':scope > .landing-section-card', ask: 'fasilitas kawasan' },
+  { page: 'Fasilitas', slot: 'fasilitas-superapp', copyOffset: 4, mount: '#fasilitasDetail_superapp', frames: ':scope > .sa-luxe-hero, :scope > .sa-luxe-gallery, :scope > .sa-luxe-letter, :scope > .sa-luxe-features', ask: 'fasilitas kawasan' },
   { page: 'Fasilitas', slot: 'fasilitas-superapp', copyOffset: 4, mount: '#fasilitasDetail_superapp', frames: ':scope > .landing-section-card', ask: 'fasilitas kawasan' },
   { page: 'Fasilitas', slot: 'fasilitas-hospitality', copyOffset: 4, mount: '#fasilitasDetail_hospitality', frames: ':scope > .landing-section-card', fallbackAnchor: ':scope > .fasilitas-cluster-bar-wrap', ask: 'fasilitas kawasan' },
   { page: 'SuratCinta', slot: 'surat', copyOffset: 1, mount: '.surat-magazine-container', frames: ':scope > .theme-showcase-box', ask: 'konsep dan cerita kawasan' },
@@ -7333,19 +7334,15 @@ function updateDetailBookmarkBtnUI() {
 
 function updateSavedUnitsBadge() {
   const list = getSavedUnits();
-  ['savedUnitsCountBadge', 'detailSavedUnitsCountBadge'].forEach((id) => {
-    const badge = document.getElementById(id);
-    if (badge) {
-      badge.textContent = list.length;
-      badge.style.display = list.length > 0 ? 'flex' : 'none';
-    }
-  });
-  ['landingBookmarkBtn', 'detailSavedUnitsBtn'].forEach((id) => {
-    const btn = document.getElementById(id);
-    if (btn) {
-      btn.classList.toggle('has-saved', list.length > 0);
-    }
-  });
+  const badge = document.getElementById('savedUnitsCountBadge');
+  const btn = document.getElementById('landingBookmarkBtn');
+  if (badge) {
+    badge.textContent = list.length;
+    badge.style.display = list.length > 0 ? 'flex' : 'none';
+  }
+  if (btn) {
+    btn.classList.toggle('has-saved', list.length > 0);
+  }
   const headerCount = document.getElementById('savedUnitsHeaderCount');
   if (headerCount) {
     headerCount.textContent = list.length;
@@ -8091,6 +8088,10 @@ function getCategoryIconSvg(iconType) {
       return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 1 0 20M2 12a15 15 0 0 1 20 0"/></svg>`;
     case 'market':
       return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`;
+    case 'mosque':
+      return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-2.5 2-4 4.2-4 6.5V11h8V9.5C16 7.2 14.5 5 12 3z"/><path d="M5 11v9h14v-9"/><path d="M10 20v-4h4v4"/></svg>`;
+    case 'park':
+      return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l5 7h-3l4 6H6l4-6H7l5-7z"/><line x1="12" y1="16" x2="12" y2="21"/></svg>`;
     case 'cluster':
     default:
       return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`;
@@ -8285,38 +8286,58 @@ function openSiteplanFromClusterMap(clusterId) {
   updateSiteplanPackageBanner(currentSelectedPackageTier);
 }
 
+function getBerandaMaxRadiusKm(radVal) {
+  if (radVal === '1') return 1.0;
+  if (radVal === '2') return 2.5;
+  if (radVal === '3') return 4.5;
+  return 999;
+}
+
+function mapSelectToNearbySlug(facVal) {
+  if (facVal === 'edukasi' || facVal === 'PENDIDIKAN') return 'pendidikan';
+  if (facVal === 'kesehatan' || facVal === 'KESEHATAN') return 'kesehatan';
+  if (facVal === 'pemerintahan' || facVal === 'PEMERINTAHAN') return 'pemerintahan';
+  if (facVal === 'transportasi' || facVal === 'TRANSPORTASI') return 'transportasi';
+  if (facVal === 'belanja' || facVal === 'PERBELANJAAN' || facVal === 'BELANJA') return 'belanja';
+  if (facVal === 'olahraga' || facVal === 'OLAHRAGA & REKREASI') return 'olahraga';
+  if (facVal === 'ibadah' || facVal === 'IBADAH') return 'ibadah';
+  if (facVal === 'rekreasi' || facVal === 'REKREASI') return 'rekreasi';
+  if (facVal === 'internal') return 'internal';
+  return 'all';
+}
+
 function applyBerandaMapFilters() {
   const radSelect = document.getElementById('berandaMapRadiusSelect');
   const facSelect = document.getElementById('berandaMapFacilitySelect');
   const radVal = radSelect ? radSelect.value : 'all';
   const facVal = facSelect ? facSelect.value : 'all';
+  const targetSlug = mapSelectToNearbySlug(facVal);
+
+  activeNearbyCategoryFilter = targetSlug;
+  const chipContainer = document.getElementById('nearbyFilterChips');
+  if (chipContainer) {
+    chipContainer.querySelectorAll('.nearby-filter-chip').forEach((b) => {
+      const chipCat = b.dataset.cat || 'all';
+      b.classList.toggle('is-active', chipCat === targetSlug);
+    });
+  }
+  renderBerandaNearbyList(targetSlug, radVal);
 
   if (!berandaLeafletMapInstance) return;
 
-  const maxDist = radVal === '1' ? 1.0 : (radVal === '2' ? 2.5 : (radVal === '3' ? 4.5 : 999));
+  const maxDist = getBerandaMaxRadiusKm(radVal);
 
   // 1. Filter facilities
   if (berandaFacilityMarkersList && berandaFacilityMarkersList.length > 0) {
     berandaFacilityMarkersList.forEach(item => {
       const distMatch = radVal === 'all' || item.data.distance <= maxDist;
-      let catMatch = facVal === 'all';
+      const itemSlug = item.data.catSlug ? item.data.catSlug.toLowerCase() : mapSelectToNearbySlug(item.data.category);
+      let catMatch = targetSlug === 'all';
       if (!catMatch) {
-        if (facVal === 'internal') {
+        if (targetSlug === 'internal') {
           catMatch = (item.data.category === 'AKSES UTAMA' || item.data.iconType === 'cluster');
-        } else if (facVal === 'edukasi' || facVal === 'PENDIDIKAN') {
-          catMatch = (item.data.category === 'PENDIDIKAN' || item.data.iconType === 'school');
-        } else if (facVal === 'kesehatan' || facVal === 'KESEHATAN') {
-          catMatch = (item.data.category === 'KESEHATAN' || item.data.iconType === 'hospital');
-        } else if (facVal === 'belanja' || facVal === 'PERBELANJAAN') {
-          catMatch = (item.data.category === 'PERBELANJAAN' || item.data.iconType === 'market');
-        } else if (facVal === 'transportasi' || facVal === 'TRANSPORTASI') {
-          catMatch = (item.data.category === 'TRANSPORTASI' || item.data.iconType === 'train');
-        } else if (facVal === 'olahraga' || facVal === 'OLAHRAGA & REKREASI') {
-          catMatch = (item.data.category === 'OLAHRAGA & REKREASI' || item.data.iconType === 'sports');
-        } else if (facVal === 'pemerintahan' || facVal === 'PEMERINTAHAN') {
-          catMatch = (item.data.category === 'PEMERINTAHAN' || item.data.iconType === 'government');
         } else {
-          catMatch = (item.data.category === facVal);
+          catMatch = (itemSlug === targetSlug);
         }
       }
 
@@ -8601,6 +8622,14 @@ function openFacilityDetail(id, btnEl, isBeranda = false) {
     if (chipsContainer) {
       const scrollPos = targetChip.offsetLeft - (chipsContainer.clientWidth / 2) + (targetChip.clientWidth / 2);
       chipsContainer.scrollTo({ left: Math.max(0, scrollPos), behavior: 'smooth' });
+    }
+  }
+  if (isBeranda) {
+    const nearbyGrid = document.getElementById('berandaNearbyListGrid');
+    if (nearbyGrid) {
+      nearbyGrid.querySelectorAll('.nearby-facility-card').forEach((c) => {
+        c.classList.toggle('is-active', c.dataset.facility === id);
+      });
     }
   }
 
@@ -19137,21 +19166,202 @@ const NEARBY_17_LOCATIONS = [
     iconType: 'market',
     desc: 'Sentra belanja kebutuhan harian, minimarket, pasar segar, dan pertokoan niaga lengkap.',
     sellingPoint: 'Kebutuhan dapur, logistik rumah tangga, dan perbankan terpenuhi tanpa keluar kota.'
+  },
+  {
+    id: 'pasar-ir-soekarno',
+    name: 'Pasar Ir. Soekarno Sukoharjo',
+    short: 'Pasar Ir. Soekarno',
+    category: 'BELANJA',
+    catSlug: 'belanja',
+    dualDist: '± 1,3 km (Tokyo/Osaka) / ± 1,4 km (Nagoya)',
+    latLng: [-7.6828, 110.8402],
+    distance: 1.3,
+    duration: '± 1,3 km (Tokyo/Osaka) / ± 1,4 km (Nagoya)',
+    iconType: 'market',
+    desc: 'Pasar induk modern Sukoharjo untuk belanja bahan pangan segar, kuliner lokal, dan kebutuhan rumah tangga.',
+    sellingPoint: 'Belanja kebutuhan harian segar dalam radius Circle 2 hanya 4 menit berkendara.'
+  },
+  {
+    id: 'polres-sukoharjo',
+    name: 'Polres Sukoharjo',
+    short: 'Polres Sukoharjo',
+    category: 'PEMERINTAHAN',
+    catSlug: 'pemerintahan',
+    dualDist: '± 1,4 km (Tokyo/Osaka) / ± 1,3 km (Nagoya)',
+    latLng: [-7.6838, 110.8442],
+    distance: 1.4,
+    duration: '± 1,4 km (Tokyo/Osaka) / ± 1,3 km (Nagoya)',
+    iconType: 'government',
+    desc: 'Markas Kepolisian Resor Sukoharjo di koridor utama kota dengan layanan publik dan keamanan wilayah.',
+    sellingPoint: 'Lingkungan hunian terjaga dengan kehadiran fasilitas keamanan tingkat kabupaten.'
+  },
+  {
+    id: 'pemkab-sukoharjo',
+    name: 'Kompleks Pemkab Sukoharjo',
+    short: 'Pemkab Sukoharjo',
+    category: 'PEMERINTAHAN',
+    catSlug: 'pemerintahan',
+    dualDist: '± 1,7 km (Tokyo/Osaka) / ± 1,8 km (Nagoya)',
+    latLng: [-7.6860, 110.8372],
+    distance: 1.7,
+    duration: '± 1,7 km (Tokyo/Osaka) / ± 1,8 km (Nagoya)',
+    iconType: 'government',
+    desc: 'Pusat pemerintahan Kabupaten Sukoharjo dan layanan administrasi kependudukan serta perizinan.',
+    sellingPoint: 'Akses cepat ke pusat layanan publik daerah di radius Circle 2.'
+  },
+  {
+    id: 'masjid-agung-baiturrahmah',
+    name: 'Masjid Agung Baiturrahmah',
+    short: 'Masjid Agung',
+    category: 'IBADAH',
+    catSlug: 'ibadah',
+    dualDist: '± 1,8 km (Tokyo/Osaka) / ± 1,9 km (Nagoya)',
+    latLng: [-7.6869, 110.8364],
+    distance: 1.8,
+    duration: '± 1,8 km (Tokyo/Osaka) / ± 1,9 km (Nagoya)',
+    iconType: 'mosque',
+    desc: 'Masjid Agung Kabupaten Sukoharjo di sisi barat Alun-Alun Satya Negara dengan area parkir luas.',
+    sellingPoint: 'Pusat ibadah dan kegiatan keagamaan besar kota dalam jangkauan 5 menit.'
+  },
+  {
+    id: 'sman1-sukoharjo',
+    name: 'SMA Negeri 1 Sukoharjo',
+    short: 'SMAN 1',
+    category: 'PENDIDIKAN',
+    catSlug: 'pendidikan',
+    dualDist: '± 1,9 km (Tokyo/Osaka) / ± 2,0 km (Nagoya)',
+    latLng: [-7.6882, 110.8398],
+    distance: 1.9,
+    duration: '± 1,9 km (Tokyo/Osaka) / ± 2,0 km (Nagoya)',
+    iconType: 'school',
+    desc: 'Sekolah menengah atas negeri unggulan terfavorit dengan akreditasi A dan fasilitas belajar modern.',
+    sellingPoint: 'Pendidikan anak dekat dari rumah di koridor utama kota.'
+  },
+  {
+    id: 'stasiun-sukoharjo',
+    name: 'Stasiun Sukoharjo',
+    short: 'Stasiun',
+    category: 'TRANSPORTASI',
+    catSlug: 'transportasi',
+    dualDist: '± 2,7 km (Tokyo/Osaka) / ± 2,6 km (Nagoya)',
+    latLng: [-7.6928, 110.8432],
+    distance: 2.7,
+    duration: '± 2,7 km (Tokyo/Osaka) / ± 2,6 km (Nagoya)',
+    iconType: 'train',
+    desc: 'Stasiun kereta api aktif melayani komuter rute Solo-Wonogiri dengan akses cepat ke pusat Solo.',
+    sellingPoint: 'Alternatif mobilitas rel bebas macet dalam radius Circle 3.'
+  },
+  {
+    id: 'smpn1-sukoharjo',
+    name: 'SMP Negeri 1 Sukoharjo',
+    short: 'SMPN 1',
+    category: 'PENDIDIKAN',
+    catSlug: 'pendidikan',
+    dualDist: '± 2,8 km (Tokyo/Osaka) / ± 2,9 km (Nagoya)',
+    latLng: [-7.6958, 110.8415],
+    distance: 2.8,
+    duration: '± 2,8 km (Tokyo/Osaka) / ± 2,9 km (Nagoya)',
+    iconType: 'school',
+    desc: 'Sekolah menengah pertama negeri rujukan di pusat kota Sukoharjo dengan rekam prestasi akademik.',
+    sellingPoint: 'Pilihan lengkap jenjang pendidikan dasar hingga menengah di radius Circle 3.'
+  },
+  {
+    id: 'rs-nirmala-suri',
+    name: 'RSU Nirmala Suri Sukoharjo',
+    short: 'RS Nirmala Suri',
+    category: 'KESEHATAN',
+    catSlug: 'kesehatan',
+    dualDist: '± 2,8 km (Tokyo/Osaka) / ± 3,1 km (Nagoya)',
+    latLng: [-7.6505, 110.8315],
+    distance: 2.8,
+    duration: '± 2,8 km (Tokyo/Osaka) / ± 3,1 km (Nagoya)',
+    iconType: 'hospital',
+    desc: 'Rumah sakit umum di koridor utara arah Solo Baru dengan layanan poliklinik dan rawat inap lengkap.',
+    sellingPoint: 'Opsi layanan kesehatan tambahan yang mudah dijangkau di radius Circle 3.'
+  },
+  {
+    id: 'terminal-sukoharjo',
+    name: 'Terminal Bus Sukoharjo',
+    short: 'Terminal',
+    category: 'TRANSPORTASI',
+    catSlug: 'transportasi',
+    dualDist: '± 2,9 km (Tokyo/Osaka) / ± 3,0 km (Nagoya)',
+    latLng: [-7.6948, 110.8388],
+    distance: 2.9,
+    duration: '± 2,9 km (Tokyo/Osaka) / ± 3,0 km (Nagoya)',
+    iconType: 'train',
+    desc: 'Simpul transportasi bus antarkota dan angkutan kawasan yang menghubungkan koridor Solo Raya.',
+    sellingPoint: 'Konektivitas angkutan umum antarwilayah mudah diakses di radius Circle 3.'
+  },
+  {
+    id: 'taman-pakujoyo',
+    name: 'Taman Pakujoyo Sukoharjo',
+    short: 'Taman Pakujoyo',
+    category: 'REKREASI',
+    catSlug: 'rekreasi',
+    dualDist: '± 3,1 km (Tokyo/Osaka) / ± 2,9 km (Nagoya)',
+    latLng: [-7.6615, 110.8655],
+    distance: 3.1,
+    duration: '± 3,1 km (Tokyo/Osaka) / ± 2,9 km (Nagoya)',
+    iconType: 'park',
+    desc: 'Ruang terbuka hijau kota dan taman rekreasi keluarga di sisi timur dengan lintasan jalan santai.',
+    sellingPoint: 'Destinasi ruang terbuka hijau alternatif untuk akhir pekan di radius Circle 3.'
+  },
+  {
+    id: 'sentra-niaga-telukan',
+    name: 'Sentra Niaga & Kuliner Telukan',
+    short: 'Niaga Telukan',
+    category: 'BELANJA',
+    catSlug: 'belanja',
+    dualDist: '± 3,8 km (Tokyo/Osaka) / ± 4,0 km (Nagoya)',
+    latLng: [-7.6410, 110.8280],
+    distance: 3.8,
+    duration: '± 3,8 km (Tokyo/Osaka) / ± 4,0 km (Nagoya)',
+    iconType: 'market',
+    desc: 'Koridor komersial penghubung Sukoharjo menuju Solo Baru dengan pertokoan, perbankan, dan kuliner.',
+    sellingPoint: 'Menghubungkan kawasan langsung ke sentra bisnis Telukan dan Solo Baru.'
   }
 ];
 
 let activeNearbyCategoryFilter = 'all';
 
-function renderBerandaNearbyList(filterCategory = 'all') {
+function renderBerandaNearbyList(filterCategory = 'all', filterRadius = null) {
   const grid = document.getElementById('berandaNearbyListGrid');
   if (!grid) return;
 
-  const filtered = filterCategory === 'all'
+  const radVal = filterRadius !== null
+    ? filterRadius
+    : (document.getElementById('berandaMapRadiusSelect') ? document.getElementById('berandaMapRadiusSelect').value : 'all');
+  const maxDist = getBerandaMaxRadiusKm(radVal);
+
+  const byRadius = radVal === 'all'
     ? NEARBY_17_LOCATIONS
-    : NEARBY_17_LOCATIONS.filter(loc => loc.catSlug.toLowerCase() === filterCategory.toLowerCase());
+    : NEARBY_17_LOCATIONS.filter(loc => loc.distance <= maxDist);
+
+  const allBtn = document.getElementById('nearbyAllCountBtn');
+  if (allBtn) {
+    allBtn.textContent = `Semua (${byRadius.length})`;
+  }
+
+  const subEl = document.getElementById('berandaNearbyRadiusSub');
+  if (subEl) {
+    const radLabel = radVal === '1'
+      ? 'Circle 1 (Radius 1,0 km)'
+      : (radVal === '2' ? 'Circle 2 (Radius 2,5 km)' : (radVal === '3' ? 'Circle 3 (Radius 4,5 km)' : 'Semua Radius'));
+    subEl.textContent = `Jarak tempuh terukur dari gerbang Klaster Nagoya & Tokyo/Osaka · ${radLabel}`;
+  }
+
+  const filtered = (filterCategory === 'all' || filterCategory === 'internal')
+    ? byRadius
+    : byRadius.filter(loc => loc.catSlug.toLowerCase() === filterCategory.toLowerCase());
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="nearby-empty-state" style="grid-column: 1 / -1; text-align: center; padding: 14px; font-size: 12px; color: #5c6860;">Tidak ada titik fasilitas kategori ini pada radius terpilih.</div>`;
+    return;
+  }
 
   grid.innerHTML = filtered.map(loc => `
-    <div class="nearby-facility-card" onclick="openFacilityDetail('${loc.id}', null, true)" role="button" tabindex="0">
+    <div class="nearby-facility-card" data-facility="${loc.id}" onclick="openFacilityDetail('${loc.id}', null, true)" role="button" tabindex="0">
       <div class="nearby-facility-top">
         <span class="nearby-facility-name">${loc.name}</span>
         <span class="nearby-cat-pill cat-${loc.catSlug}">${loc.category.split(' ')[0]}</span>
@@ -19174,7 +19384,15 @@ function filterNearbyFacilities(catSlug, btnEl) {
     container.querySelectorAll('.nearby-filter-chip').forEach(b => b.classList.remove('is-active'));
   }
   if (btnEl) btnEl.classList.add('is-active');
-  renderBerandaNearbyList(catSlug);
+
+  const facSelect = document.getElementById('berandaMapFacilitySelect');
+  if (facSelect) {
+    const selectVal = catSlug === 'pendidikan' ? 'edukasi' : catSlug;
+    if ([...facSelect.options].some(o => o.value === selectVal)) {
+      facSelect.value = selectVal;
+    }
+  }
+  applyBerandaMapFilters();
 }
 
 

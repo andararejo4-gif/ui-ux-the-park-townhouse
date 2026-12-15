@@ -25345,7 +25345,8 @@ body,
   box-sizing: border-box;
 }
 
-.nearby-facility-card:hover {
+.nearby-facility-card:hover,
+.nearby-facility-card.is-active {
   background: #f4efe4;
   border-color: #dfb96d;
   transform: translateY(-1px);
@@ -25410,6 +25411,11 @@ body,
 .nearby-cat-pill.cat-belanja {
   background: #fbe9e7;
   color: #d84315;
+}
+
+.nearby-cat-pill.cat-transportasi {
+  background: #ede7f6;
+  color: #4527a0;
 }
 
 .nearby-distance-box {

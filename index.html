@@ -18,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261214_unit_detail_polish" />
+  <link rel="stylesheet" href="styles.css?v=20261215_map_radius_sync" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -236,7 +236,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 <p class="cermin-frame-headline" id="cerminFrameHeadline" hidden></p>
               </div>
               <span class="room-visual-tag" id="cerminVisualTag">Ritme Pagi Anda</span>
-              
+
             </div>
           </div>
 
@@ -573,8 +573,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               <div class="siteplan-map-container" id="siteplanMapContainer">
                 <div class="siteplan-zoom-viewport" id="siteplanZoomViewport">
                   <div class="siteplan-zoom-stage" id="siteplanZoomStage">
-                    <img src="assets/drive/siteplan-nagoya.jpg?v=20261203_whatsapp2"
-                      alt="Site Plan Kawasan Cluster" class="siteplan-img" id="siteplanImg" />
+                    <img src="assets/drive/siteplan-nagoya.jpg?v=20261203_whatsapp2" alt="Site Plan Kawasan Cluster"
+                      class="siteplan-img" id="siteplanImg" />
                     <div class="siteplan-lots-overlay" id="siteplanLotsOverlay">
                       <!-- Dynamically rendered kavling interactive buttons -->
                     </div>
@@ -608,7 +608,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <strong id="kavlingPriceVal">Rp 650 Juta</strong>
                   </div>
                 </div>
-                
+
               </div>
 
               <!-- Clickable Kavling Lots Quick Selector -->
@@ -1387,8 +1387,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               onclick="switchLandingTab('SuratCinta')">Surat Cinta</button>
           </nav>
           <div class="landing-nav-actions">
-            <button class="landing-bookmark-btn landing-guide-btn" onclick="openPageGuideForCurrent()"
-              type="button" title="Panduan halaman" aria-label="Panduan halaman">
+            <button class="landing-bookmark-btn landing-guide-btn" onclick="openPageGuideForCurrent()" type="button"
+              title="Panduan halaman" aria-label="Panduan halaman">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M9.6 9a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.8" stroke-linecap="round" />
@@ -1738,12 +1738,14 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <select id="berandaMapFacilitySelect" class="map-filter-select" onchange="applyBerandaMapFilters()">
                       <option value="all">Semua Fasilitas</option>
                       <option value="internal">Klaster &amp; Fasilitas Internal</option>
-                      <option value="kesehatan">Kesehatan &amp; Rumah Sakit</option>
+                      <option value="olahraga">Olahraga</option>
+                      <option value="ibadah">Ibadah</option>
                       <option value="edukasi">Pendidikan &amp; Sekolah</option>
+                      <option value="kesehatan">Kesehatan &amp; Rumah Sakit</option>
                       <option value="pemerintahan">Pemerintahan &amp; Sipil</option>
+                      <option value="rekreasi">Rekreasi &amp; Taman</option>
+                      <option value="belanja">Perbelanjaan &amp; Pasar</option>
                       <option value="transportasi">Transportasi &amp; Stasiun</option>
-                      <option value="belanja">Perbelanjaan &amp; Mall</option>
-                      <option value="olahraga">Olahraga &amp; Rekreasi</option>
                     </select>
                   </div>
                 </div>
@@ -1809,70 +1811,34 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 </div>
               </div>
 
-              <!-- Distance Chips Row (Sama Persis dengan Ruang Peta) -->
-              <div class="distance-chips" id="berandaDistanceChipsContainer"
-                aria-label="Pilihan lokasi fasilitas terdekat">
-                <button class="dist-chip is-active" data-facility="sudirman"
-                  onclick="openFacilityDetail('sudirman', this, true)" type="button">
-                  Sudirman <strong>1 mnt</strong>
-                </button>
-                <button class="dist-chip" data-facility="gelora" onclick="openFacilityDetail('gelora', this, true)"
-                  type="button">
-                  Gelora Merdeka <strong>2 mnt</strong>
-                </button>
-                <button class="dist-chip" data-facility="alun-alun"
-                  onclick="openFacilityDetail('alun-alun', this, true)" type="button">
-                  Alun-Alun <strong>3 mnt</strong>
-                </button>
-                <button class="dist-chip" data-facility="sman1" onclick="openFacilityDetail('sman1', this, true)"
-                  type="button">
-                  SMAN 1 <strong>5 mnt</strong>
-                </button>
-                <button class="dist-chip" data-facility="rsud" onclick="openFacilityDetail('rsud', this, true)"
-                  type="button">
-                  RSUD Soekarno <strong>6 mnt</strong>
-                </button>
-                <button class="dist-chip" data-facility="stasiun" onclick="openFacilityDetail('stasiun', this, true)"
-                  type="button">
-                  Stasiun <strong>7 mnt</strong>
-                </button>
-                <button class="dist-chip" data-facility="rs-indriati"
-                  onclick="openFacilityDetail('rs-indriati', this, true)" type="button">
-                  RS Indriati <strong>12 mnt</strong>
-                </button>
-                <button class="dist-chip" data-facility="pakuwon" onclick="openFacilityDetail('pakuwon', this, true)"
-                  type="button">
-                  Pakuwon Mall <strong>14 mnt</strong>
-                </button>
-              </div>
-
-
-              <!-- 17 LOKASI & FASILITAS TERDEKAT DUAL DISTANCE (NAGOYA VS TOKYO/OSAKA) -->
+              <!-- LOKASI & FASILITAS TERDEKAT DUAL DISTANCE (NAGOYA VS TOKYO/OSAKA) -->
               <div class="beranda-nearby-facilities-block" id="berandaNearbyBlock">
                 <div class="nearby-section-header">
                   <span class="nearby-eyebrow">RADIUS KONEKTIVITAS RESMI</span>
                   <h3 class="nearby-title">Lokasi &amp; Fasilitas Terdekat</h3>
-                  <p class="nearby-sub">Jarak tempuh terukur dari gerbang Klaster Nagoya &amp; Klaster Tokyo/Osaka</p>
+                  <p class="nearby-sub" id="berandaNearbyRadiusSub">Jarak tempuh terukur dari gerbang Klaster Nagoya &amp; Klaster Tokyo/Osaka</p>
                 </div>
 
                 <!-- Quick Filter Category Chips -->
                 <div class="nearby-filter-chips" id="nearbyFilterChips">
-                  <button type="button" class="nearby-filter-chip is-active"
-                    onclick="filterNearbyFacilities('all', this)">Semua (17)</button>
-                  <button type="button" class="nearby-filter-chip"
+                  <button type="button" class="nearby-filter-chip is-active" id="nearbyAllCountBtn"
+                    onclick="filterNearbyFacilities('all', this)">Semua</button>
+                  <button type="button" class="nearby-filter-chip" data-cat="olahraga"
                     onclick="filterNearbyFacilities('olahraga', this)">Olahraga</button>
-                  <button type="button" class="nearby-filter-chip"
+                  <button type="button" class="nearby-filter-chip" data-cat="ibadah"
                     onclick="filterNearbyFacilities('ibadah', this)">Ibadah</button>
-                  <button type="button" class="nearby-filter-chip"
+                  <button type="button" class="nearby-filter-chip" data-cat="pendidikan"
                     onclick="filterNearbyFacilities('pendidikan', this)">Pendidikan</button>
-                  <button type="button" class="nearby-filter-chip"
+                  <button type="button" class="nearby-filter-chip" data-cat="kesehatan"
                     onclick="filterNearbyFacilities('kesehatan', this)">Kesehatan</button>
-                  <button type="button" class="nearby-filter-chip"
+                  <button type="button" class="nearby-filter-chip" data-cat="pemerintahan"
                     onclick="filterNearbyFacilities('pemerintahan', this)">Pemerintahan</button>
-                  <button type="button" class="nearby-filter-chip"
+                  <button type="button" class="nearby-filter-chip" data-cat="rekreasi"
                     onclick="filterNearbyFacilities('rekreasi', this)">Rekreasi</button>
-                  <button type="button" class="nearby-filter-chip"
+                  <button type="button" class="nearby-filter-chip" data-cat="belanja"
                     onclick="filterNearbyFacilities('belanja', this)">Belanja</button>
+                  <button type="button" class="nearby-filter-chip" data-cat="transportasi"
+                    onclick="filterNearbyFacilities('transportasi', this)">Transportasi</button>
                 </div>
 
                 <!-- Compact Scrollable Grid Wrap -->
@@ -2466,7 +2432,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 <div class="katalog-pkg-head">
                   <span class="section-tag-gold">PILIHAN KATEGORI PAKET</span>
                   <h3 class="katalog-pkg-title">Temukan paket yang terasa paling pas</h3>
-                  <p class="katalog-pkg-sub">Setiap paket punya ritme ruang dan anggaran sendiri. Mulai dari yang paling dekat
+                  <p class="katalog-pkg-sub">Setiap paket punya ritme ruang dan anggaran sendiri. Mulai dari yang paling
+                    dekat
                     dengan kebutuhan Anda, lalu sesuaikan perlahan.</p>
                 </div>
 
@@ -2488,7 +2455,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                         <span class="pkg-price-val">Rp 990 Jt – Rp 1,24 M</span>
                         <span class="pkg-price-note">Kavling Hook / Boulevard</span>
                       </div>
-                      <p class="pkg-desc">Pilihan dengan ruang paling lapang: tata ruang lega 4 KT, 3 KM, dan opsi private rooftop
+                      <p class="pkg-desc">Pilihan dengan ruang paling lapang: tata ruang lega 4 KT, 3 KM, dan opsi
+                        private rooftop
                         untuk keluarga yang ingin lebih banyak ruang bersama.</p>
                       <div class="pkg-spec-mini-grid">
                         <div class="psmg-col"><span class="psmg-k">Pilihan LB</span><strong class="psmg-v">95 &amp; 110
@@ -2616,12 +2584,13 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </svg>
                 </button>
                 <h2 class="unit-detail-header-title" id="detailNavClusterTitle">Nagoya B.02</h2>
-                <button type="button" class="unit-detail-guide-btn unit-detail-saved-btn" id="detailSavedUnitsBtn"
-                  onclick="openSavedUnitsModal()" title="Unit Tersimpan" aria-label="Unit Tersimpan">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                    <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+                <button type="button" class="unit-detail-guide-btn" onclick="openPageGuideForCurrent()"
+                  title="Panduan detail unit" aria-label="Panduan detail unit">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M9.6 9a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.8" stroke-linecap="round" />
+                    <line x1="12" y1="17" x2="12" y2="17.01" stroke-linecap="round" stroke-width="2.6" />
                   </svg>
-                  <span class="bookmark-badge" id="detailSavedUnitsCountBadge" style="display: none;">0</span>
                 </button>
               </div>
 
@@ -3490,7 +3459,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
 
 
-                  
+
 
                   <div class="kavling-specs-clean">
                     <div class="kavling-clean-row">
@@ -3872,1597 +3841,1728 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
                   <button type="button" class="f-sub-pill is-active" onclick="openFasilitasDetail('superapp')">Super
                     App</button>
+
                 </div>
               </div>
 
-              <!-- Hero Card -->
-              <div class="landing-section-card">
-                <div class="f-detail-hero-wrap">
-                  <img src="assets/drive/superapp-smart-home.jpeg?v=20261203_superapp_single"
-                    alt="Andara Imperial Super App" class="f-detail-hero-img" loading="lazy" />
+              <!-- HERO LUXE -->
+              <section class="sa-luxe-hero">
+                <span class="sa-luxe-eyebrow">Andara Imperial Super App</span>
+                <h2 class="sa-luxe-title">Rumah yang mengenal Anda, sebelum Anda mengetuk.</h2>
+                <p class="sa-luxe-sub">Satu aplikasi untuk gerbang, fasilitas, tagihan, tamu, darurat, dan
+                  seluruh kendali rumah. Dirancang untuk hidup yang lebih tenang.</p>
+
+                <figure class="sa-luxe-device">
+                  <!-- Hero Card -->
+                  <div class="landing-section-card">
+                    <div class="f-detail-hero-wrap">
+                      <img src="assets/drive/superapp-smart-home.jpeg?v=20261203_superapp_single"
+                        alt="Tampilan beranda dan Smart Home Andara Imperial Super App" loading="lazy" />
+                </figure>
+
+                <div class="sa-luxe-chip-row">
+                  <span class="sa-luxe-chip">Face Recognition</span>
+                  <span class="sa-luxe-chip">Booking Fasilitas</span>
+                  <span class="sa-luxe-chip">Bayar IPL</span>
+                  <span class="sa-luxe-chip">Guest Pass</span>
+                  <span class="sa-luxe-chip">Panic Button</span>
+                  <span class="sa-luxe-chip">Smart Home</span>
+                  alt="Andara Imperial Super App" class="f-detail-hero-img" loading="lazy" />
                   <div class="f-detail-hero-overlay">
                     <span class="section-tag-gold">SMART LIVING ECOSYSTEM</span>
-                    <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">Andara Imperial Super App</h2>
+                    <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">Andara Imperial Super App
+                    </h2>
                     <p style="color: #e3ede6; font-size: 11.5px; line-height: 1.5; margin: 0;">
                       Satu aplikasi untuk gerbang, fasilitas, tagihan, tamu, darurat, dan seluruh kendali rumah.
                     </p>
                   </div>
                 </div>
+              </section>
 
-                <!-- Stats Bar & Badges -->
-                <div class="f-detail-stats-bar">
-                  <div class="f-stat-item">
-                    <strong class="stat-num">6 Fitur Inti</strong>
-                    <span class="stat-lbl">Ekosistem Terintegrasi</span>
+              <!-- MOSAIK EKOSISTEM -->
+              <section class="sa-luxe-gallery">
+                <figure class="sa-luxe-photo sa-luxe-photo--wide">
+                  <img src="assets/drive/gate-senja.jpg?v=20261203_official_renders"
+                    alt="Gerbang kawasan The Park Townhouse" loading="lazy" />
+                  <figcaption class="sa-luxe-caption">Gerbang mengenali wajah Anda</figcaption>
+                </figure>
+                <figure class="sa-luxe-photo">
+                  <img src="assets/drive/clubhouse-pool-minigolf.jpg" alt="Kolam renang dan mini golf clubhouse"
+                    loading="lazy" />
+                  <figcaption class="sa-luxe-caption">Fasilitas dipesan dari ponsel</figcaption>
+                </figure>
+                <figure class="sa-luxe-photo">
+                  <img src="assets/drive/interior-living.jpg?v=20261203_official_renders"
+                    alt="Ruang keluarga dengan pencahayaan hangat" loading="lazy" />
+                  <figcaption class="sa-luxe-caption">Lampu menyala sebelum Anda tiba</figcaption>
+                </figure>
+              </section>
+
+              <!-- SURAT UNTUK PENGHUNI -->
+              <section class="sa-luxe-letter">
+                <span class="section-tag-gold">SURAT UNTUK ANDA</span>
+                <h3 class="section-card-title">Untuk Anda yang sedang membayangkan pulang</h3>
+                <div class="superapp-letter-body">
+                  <p>Ada satu hal yang kami percaya: rumah yang baik bukan hanya soal dinding dan atap. Ia
+                    adalah rasa tenang yang menyambut Anda bahkan sebelum kunci berputar.</p>
+                  <p>Karena itu kami menitipkan seluruh kawasan ini ke dalam satu aplikasi sederhana. Bukan
+                    untuk memamerkan teknologi, tetapi supaya hal-hal kecil tidak lagi mengambil waktu yang
+                    seharusnya Anda habiskan bersama keluarga.</p>
+                  <!-- Stats Bar & Badges -->
+                  <div class="f-detail-stats-bar">
+                    <div class="f-stat-item">
+                      <strong class="stat-num">6 Fitur Inti</strong>
+                      <span class="stat-lbl">Ekosistem Terintegrasi</span>
+                    </div>
+                    <div class="f-badge-pills-row">
+                      <span class="f-badge-pill">Face Recognition</span>
+                      <span class="f-badge-pill">Booking Fasilitas</span>
+                      <span class="f-badge-pill">Bayar IPL</span>
+                      <span class="f-badge-pill">Smart Home</span>
+                    </div>
                   </div>
-                  <div class="f-badge-pills-row">
-                    <span class="f-badge-pill">Face Recognition</span>
-                    <span class="f-badge-pill">Booking Fasilitas</span>
-                    <span class="f-badge-pill">Bayar IPL</span>
-                    <span class="f-badge-pill">Smart Home</span>
-                  </div>
+              </section>
+
+              <!-- ENAM FITUR BERWARNA -->
+              <section class="sa-luxe-features">
+                <div class="sa-luxe-head">
+                  <span class="section-tag-gold">ENAM KEMUDAHAN</span>
+                  <h3>Hal kecil yang membuat pulang terasa ringan</h3>
                 </div>
 
-                <!-- 3 Highlight Ecosystem Tiles -->
-                <div class="clubhouse-areas-grid">
-                  <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
-                    title="Buka Katalog Unit">
-                    <div class="ch-area-img-box">
-                      <img src="assets/drive/gate-senja.jpg?v=20261203_official_renders"
-                        alt="Gerbang kawasan The Park Townhouse" class="ch-area-img" loading="lazy" />
-                      <span class="ch-area-badge">Akses Gerbang</span>
-                    </div>
-                    <div class="ch-area-content">
-                      <strong>Gerbang Wajah</strong>
-                      <small>Mengenali penghuni otomatis tanpa kartu</small>
-                    </div>
-                  </div>
+                <div class="sa-tiles">
+                  <article class="sa-tile is-gold">
+                    <span class="sa-tile-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M9 9.5h.01M15 9.5h.01M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8" />
+                      </svg>
+                    </span>
+                    <div class="sa-tile-body">
+                      <span class="sa-tile-tag">Face Recognition</span>
+                      <h4>Wajah Anda adalah kuncinya</h4>
+                      <p>Tidak perlu mencari kartu di depan gerbang. Cukup datang, dan wajah Anda dikenali
+                        seperti tetangga yang hafal senyum Anda.</p>
+                      <!-- 3 Highlight Ecosystem Tiles -->
+                      <div class="clubhouse-areas-grid">
+                        <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                          title="Buka Katalog Unit">
+                          <div class="ch-area-img-box">
+                            <img src="assets/drive/gate-senja.jpg?v=20261203_official_renders"
+                              alt="Gerbang kawasan The Park Townhouse" class="ch-area-img" loading="lazy" />
+                            <span class="ch-area-badge">Akses Gerbang</span>
+                          </div>
+                  </article>
 
-                  <div class="ch-area-tile" onclick="openFasilitasDetail('clubhouse')" role="button" tabindex="0"
-                    title="Lihat Clubhouse">
-                    <div class="ch-area-img-box">
-                      <img src="assets/drive/clubhouse-pool-minigolf.jpg"
-                        alt="Kolam renang dan mini golf clubhouse" class="ch-area-img" loading="lazy" />
-                      <span class="ch-area-badge">Reservasi</span>
-                    </div>
+                  <article class="sa-tile is-sapphire">
+                    <span class="sa-tile-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="16" rx="2" />
+                        <path d="M16 3v4M8 3v4M3 11h18" />
+                        <path d="M8 15h3M8 18h5" />
+                      </svg>
+                    </span>
+                    <div class="sa-tile-body">
+                      <span class="sa-tile-tag">Booking Fasilitas</span>
+                      <h4>Sore yang Anda pesan lebih dulu</h4>
+                      <p>Kolam renang, gym, atau main hall dipilih dari ponsel. Slot itu menunggu Anda seperti
+                        kursi yang sengaja disisihkan.</p>
+                      <div class="ch-area-content">
+                        <strong>Gerbang Wajah</strong>
+                        <small>Mengenali penghuni otomatis tanpa kartu</small>
+                      </div>
+                  </article>
+                </div>
+
+                <article class="sa-tile is-jade">
+                  <span class="sa-tile-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <rect x="3" y="6" width="18" height="13" rx="2" />
+                      <path d="M3 10h18M16 14h2" />
+                    </svg>
+                  </span>
+                  <div class="sa-tile-body">
+                    <span class="sa-tile-tag">Bayar IPL</span>
+                    <h4>Tagihan yang tidak perlu membuat gelisah</h4>
+                    <p>IPL, air, dan listrik kawasan tercatat rapi dalam satu halaman, lalu dibayar tanpa
+                      antre dan tanpa rasa khawatir besok.</p>
+                    <div class="ch-area-tile" onclick="openFasilitasDetail('clubhouse')" role="button" tabindex="0"
+                      title="Lihat Clubhouse">
+                      <div class="ch-area-img-box">
+                        <img src="assets/drive/clubhouse-pool-minigolf.jpg" alt="Kolam renang dan mini golf clubhouse"
+                          class="ch-area-img" loading="lazy" />
+                        <span class="ch-area-badge">Reservasi</span>
+                      </div>
+                </article>
+
+                <article class="sa-tile is-terracotta">
+                  <span class="sa-tile-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path
+                        d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z" />
+                      <path d="M13 6v12" />
+                    </svg>
+                  </span>
+                  <div class="sa-tile-body">
+                    <span class="sa-tile-tag">Guest Pass</span>
+                    <h4>Tamu yang Anda tunggu di gerbang</h4>
+                    <p>Kirim pass digital lewat pesan, dan gerbang membuka seolah sudah mengenal mereka.
+                      Tanpa perlu menelepon satpam berkali-kali.</p>
                     <div class="ch-area-content">
                       <strong>Booking Fasilitas</strong>
                       <small>Pesan slot kolam dan gym dari ponsel</small>
                     </div>
-                  </div>
+                </article>
+            </div>
 
-                  <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
-                    title="Buka Katalog Unit">
-                    <div class="ch-area-img-box">
-                      <img src="assets/drive/interior-living.jpg?v=20261203_official_renders"
-                        alt="Ruang keluarga dengan pencahayaan hangat" class="ch-area-img" loading="lazy" />
-                      <span class="ch-area-badge">Smart Home</span>
-                    </div>
-                    <div class="ch-area-content">
-                      <strong>Kendali Rumah</strong>
-                      <small>Lampu dan AC menyala sebelum Anda tiba</small>
-                    </div>
+            <article class="sa-tile is-crimson">
+              <span class="sa-tile-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 3l9 16H3z" />
+                  <path d="M12 9v4M12 16h.01" />
+                </svg>
+              </span>
+              <div class="sa-tile-body">
+                <span class="sa-tile-tag">Panic Button</span>
+                <h4>Untuk malam yang tidak Anda duga</h4>
+                <p>Dengan satu ketukan, pos keamanan menerima sinyal dan lokasi unit Anda. Bantuan
+                  bergerak, dan Anda tidak sendirian.</p>
+                <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                  title="Buka Katalog Unit">
+                  <div class="ch-area-img-box">
+                    <img src="assets/drive/interior-living.jpg?v=20261203_official_renders"
+                      alt="Ruang keluarga dengan pencahayaan hangat" class="ch-area-img" loading="lazy" />
+                    <span class="ch-area-badge">Smart Home</span>
                   </div>
-                </div>
+            </article>
+            <div class="ch-area-content">
+              <strong>Kendali Rumah</strong>
+              <small>Lampu dan AC menyala sebelum Anda tiba</small>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <article class="sa-tile is-plum">
+      <span class="sa-tile-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <!-- EKOSISTEM METRICS -->
+          <div class="landing-section-card">
+            <div class="section-card-head">
+              <span class="section-tag-gold">SURAT UNTUK ANDA</span>
+              <h3 class="section-card-title">Rumah yang mengenal Anda, sebelum mengetuk</h3>
+              <p class="section-card-sub">
+                Seluruh kawasan dalam satu aplikasi sederhana, agar waktu Anda tetap utuh bersama keluarga.
+              </p>
+            </div>
+            <div class="spacious-metrics-grid">
+              <div class="spacious-metric-card">
+                <span class="metric-val">24 Jam</span>
+                <strong class="metric-label">Keamanan Gerbang</strong>
               </div>
-
-              <!-- EKOSISTEM METRICS -->
-              <div class="landing-section-card">
-                <div class="section-card-head">
-                  <span class="section-tag-gold">SURAT UNTUK ANDA</span>
-                  <h3 class="section-card-title">Rumah yang mengenal Anda, sebelum mengetuk</h3>
-                  <p class="section-card-sub">
-                    Seluruh kawasan dalam satu aplikasi sederhana, agar waktu Anda tetap utuh bersama keluarga.
-                  </p>
-                </div>
-                <div class="spacious-metrics-grid">
-                  <div class="spacious-metric-card">
-                    <span class="metric-val">24 Jam</span>
-                    <strong class="metric-label">Keamanan Gerbang</strong>
-                  </div>
-                  <div class="spacious-metric-card">
-                    <span class="metric-val">1 Ketukan</span>
-                    <strong class="metric-label">Pesan Fasilitas</strong>
-                  </div>
-                  <div class="spacious-metric-card">
-                    <span class="metric-val">0 Antre</span>
-                    <strong class="metric-label">Bayar IPL &amp; Utilitas</strong>
-                  </div>
-                  <div class="spacious-metric-card highlight-card">
-                    <span class="metric-val">100%</span>
-                    <strong class="metric-label">Terhubung Smart Home</strong>
-                  </div>
-                </div>
+              <div class="spacious-metric-card">
+                <span class="metric-val">1 Ketukan</span>
+                <strong class="metric-label">Pesan Fasilitas</strong>
               </div>
-
-              <!-- ENAM KEMUDAHAN -->
-              <div class="landing-section-card">
-                <div class="section-card-head">
-                  <span class="section-tag-gold">ENAM KEMUDAHAN</span>
-                  <h3 class="section-card-title">Akses &amp; Tamu</h3>
-                </div>
-                <div class="floors-specs-grid">
-                  <div class="floor-spec-card">
-                    <div class="floor-tag">Face Recognition</div>
-                    <h4>Wajah Anda adalah kuncinya</h4>
-                    <p>Tidak perlu mencari kartu di depan gerbang. Wajah Anda dikenali otomatis saat tiba.</p>
-                  </div>
-                  <div class="floor-spec-card">
-                    <div class="floor-tag">Guest Pass</div>
-                    <h4>Tamu yang Anda tunggu di gerbang</h4>
-                    <p>Kirim pass digital lewat pesan, gerbang membuka tanpa perlu menelepon satpam berulang.</p>
-                  </div>
-                </div>
-
-                <div class="section-card-head" style="margin-top: 14px;">
-                  <h4 class="section-card-title" style="font-size: 13.5px;">Fasilitas &amp; Tagihan</h4>
-                </div>
-                <div class="floors-specs-grid">
-                  <div class="floor-spec-card">
-                    <div class="floor-tag-sub">Booking Fasilitas</div>
-                    <h4>Sore yang Anda pesan lebih dulu</h4>
-                    <p>Kolam renang, gym, atau main hall dipilih dari ponsel sesuai jadwal keluarga Anda.</p>
-                  </div>
-                  <div class="floor-spec-card">
-                    <div class="floor-tag-sub">Bayar IPL</div>
-                    <h4>Tagihan tanpa rasa gelisah</h4>
-                    <p>IPL, air, dan listrik kawasan tercatat rapi dalam satu halaman tanpa antre.</p>
-                  </div>
-                </div>
-
-                <div class="section-card-head" style="margin-top: 14px;">
-                  <h4 class="section-card-title" style="font-size: 13.5px;">Keamanan &amp; Rumah</h4>
-                </div>
-                <div class="floors-specs-grid">
-                  <div class="floor-spec-card">
-                    <div class="floor-tag-sub">Panic Button</div>
-                    <h4>Untuk malam yang tidak Anda duga</h4>
-                    <p>Satu ketukan mengirim sinyal dan lokasi unit Anda langsung ke pos keamanan.</p>
-                  </div>
-                  <div class="floor-spec-card">
-                    <div class="floor-tag-sub">Kontrol Smart Home</div>
-                    <h4>Rumah menyala sebelum Anda tiba</h4>
-                    <p>Atur lampu, AC, tirai, dan pintu dari mana pun dengan Mode Pulang dan Mode Tidur.</p>
-                  </div>
-                </div>
+              <div class="spacious-metric-card">
+                <span class="metric-val">0 Antre</span>
+                <strong class="metric-label">Bayar IPL &amp; Utilitas</strong>
               </div>
+              <div class="spacious-metric-card highlight-card">
+                <span class="metric-val">100%</span>
+                <strong class="metric-label">Terhubung Smart Home</strong>
+              </div>
+            </div>
+          </div>
 
-              <!-- KENYAMANAN HARIAN & CTA -->
-              <div class="landing-section-card">
-                <div class="section-card-head">
-                  <span class="section-tag-gold">HIDUP NYAMAN, SETIAP HARI</span>
-                  <h3 class="section-card-title">Lebih banyak waktu untuk hal yang penting</h3>
-                  <p class="section-card-sub">
-                    Makan malam bersama, cerita sebelum tidur, dan pagi yang tidak terburu-buru.
-                  </p>
-                </div>
-                <div class="comfort-pillars-grid">
-                  <div class="comfort-pillar-card">
-                    <span class="cp-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      </svg></span>
-                    <strong>Privasi &amp; Kendali Penuh</strong>
-                    <p>Data penghuni dan akses gerbang terlindungi dalam ekosistem kawasan tertutup.</p>
-                  </div>
-                  <div class="comfort-pillar-card">
-                    <span class="cp-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 11l8-7 8 7" />
-                        <path d="M6 10v9h12v-9" />
-                        <path d="M10 19v-4h4v4" />
-                      </svg></span>
-                    <strong>Praktis Tanpa Kerumitan</strong>
-                    <p>Satu aplikasi ringan untuk seluruh kebutuhan harian di dalam kawasan.</p>
-                  </div>
-                </div>
-
-                <!-- Final CTA -->
-                <div class="f-detail-footer-cta">
-                  <h4>Rasakan kemudahan hidup di The Park Townhouse secara langsung</h4>
-                  <div class="f-cta-btns-row">
-                    <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Unit')">
-                      <span>Lihat Unit</span>
-                    </button>
-                    <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                        <path
-                          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
-                      </svg>
-                      <span>Tanya Marketing</span>
-                    </button>
-                  </div>
-                </div>
+          <!-- ENAM KEMUDAHAN -->
+          <div class="landing-section-card">
+            <div class="section-card-head">
+              <span class="section-tag-gold">ENAM KEMUDAHAN</span>
+              <h3 class="section-card-title">Akses &amp; Tamu</h3>
+            </div>
+            <div class="floors-specs-grid">
+              <div class="floor-spec-card">
+                <div class="floor-tag">Face Recognition</div>
+                <h4>Wajah Anda adalah kuncinya</h4>
+                <p>Tidak perlu mencari kartu di depan gerbang. Wajah Anda dikenali otomatis saat tiba.</p>
+              </div>
+              <div class="floor-spec-card">
+                <div class="floor-tag">Guest Pass</div>
+                <h4>Tamu yang Anda tunggu di gerbang</h4>
+                <p>Kirim pass digital lewat pesan, gerbang membuka tanpa perlu menelepon satpam berulang.</p>
               </div>
             </div>
 
-            <!-- DETAIL SUBPAGE 3: ANDARA MANAJEMEN HOSPITALITY -->
-            <div class="fasilitas-subpage" id="fasilitasDetail_hospitality" style="display: none;">
-              <!-- Navigation Header -->
-              <div class="fasilitas-subpage-header">
-                <h2 class="fasilitas-nav-title">Fasilitas</h2>
+            <div class="section-card-head" style="margin-top: 14px;">
+              <h4 class="section-card-title" style="font-size: 13.5px;">Fasilitas &amp; Tagihan</h4>
+            </div>
+            <div class="floors-specs-grid">
+              <div class="floor-spec-card">
+                <div class="floor-tag-sub">Booking Fasilitas</div>
+                <h4>Sore yang Anda pesan lebih dulu</h4>
+                <p>Kolam renang, gym, atau main hall dipilih dari ponsel sesuai jadwal keluarga Anda.</p>
               </div>
-
-              <!-- Segmented Slide Bar (Detached Below Navbar) -->
-              <div class="fasilitas-cluster-bar-wrap">
-                <div class="fasilitas-subpage-pills">
-                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
-                  <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super
-                    App</button>
-                </div>
+              <div class="floor-spec-card">
+                <div class="floor-tag-sub">Bayar IPL</div>
+                <h4>Tagihan tanpa rasa gelisah</h4>
+                <p>IPL, air, dan listrik kawasan tercatat rapi dalam satu halaman tanpa antre.</p>
               </div>
+            </div>
 
-          </section>
+            <div class="section-card-head" style="margin-top: 14px;">
+              <h4 class="section-card-title" style="font-size: 13.5px;">Keamanan &amp; Rumah</h4>
+            </div>
+            <div class="floors-specs-grid">
+              <div class="floor-spec-card">
+                <div class="floor-tag-sub">Panic Button</div>
+                <h4>Untuk malam yang tidak Anda duga</h4>
+                <p>Satu ketukan mengirim sinyal dan lokasi unit Anda langsung ke pos keamanan.</p>
+              </div>
+              <div class="floor-spec-card">
+                <div class="floor-tag-sub">Kontrol Smart Home</div>
+                <h4>Rumah menyala sebelum Anda tiba</h4>
+                <p>Atur lampu, AC, tirai, dan pintu dari mana pun dengan Mode Pulang dan Mode Tidur.</p>
+              </div>
+            </div>
+          </div>
 
-          <!-- TAB 5: KEMITRAAN & PENDAFTARAN MITRA -->
-          <section class="landing-tab-panel" id="panelMitra" style="display: none;">
-            <div class="mitra-page-container">
+          <!-- KENYAMANAN HARIAN & CTA -->
+          <div class="landing-section-card">
+            <div class="section-card-head">
+              <span class="section-tag-gold">HIDUP NYAMAN, SETIAP HARI</span>
+              <h3 class="section-card-title">Lebih banyak waktu untuk hal yang penting</h3>
+              <p class="section-card-sub">
+                Makan malam bersama, cerita sebelum tidur, dan pagi yang tidak terburu-buru.
+              </p>
+            </div>
+            <div class="comfort-pillars-grid">
+              <div class="comfort-pillar-card">
+                <span class="cp-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg></span>
+                <strong>Privasi &amp; Kendali Penuh</strong>
+                <p>Data penghuni dan akses gerbang terlindungi dalam ekosistem kawasan tertutup.</p>
+              </div>
+              <div class="comfort-pillar-card">
+                <span class="cp-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 11l8-7 8 7" />
+                    <path d="M6 10v9h12v-9" />
+                    <path d="M10 19v-4h4v4" />
+                  </svg></span>
+                <strong>Praktis Tanpa Kerumitan</strong>
+                <p>Satu aplikasi ringan untuk seluruh kebutuhan harian di dalam kawasan.</p>
+              </div>
+            </div>
 
-              <!-- ==============================================================
+            <!-- Final CTA -->
+            <div class="f-detail-footer-cta">
+              <h4>Rasakan kemudahan hidup di The Park Townhouse secara langsung</h4>
+              <div class="f-cta-btns-row">
+                <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Unit')">
+                  <span>Lihat Unit</span>
+                </button>
+                <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                    <path
+                      d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
+                  </svg>
+      </span>
+      <div class="sa-tile-body">
+        <span class="sa-tile-tag">Kontrol Smart Home</span>
+        <h4>Rumah yang menyala sebelum Anda tiba</h4>
+        <p>Atur lampu, AC, tirai, dan pintu dari mana pun. Mode Pulang dan Mode Tidur siap dalam
+          satu ketukan.</p>
+      </div>
+    </article>
+    <span>Tanya Marketing</span>
+    </button>
+  </div>
+  </div>
+  </section>
+
+  <!-- PENUTUP SURAT -->
+  <section class="sa-luxe-signoff">
+    <p>Semua ini bukan tentang teknologi. Ini tentang lebih banyak waktu untuk hal yang
+      benar-benar penting: makan malam bersama, cerita sebelum tidur, dan pagi yang tidak
+      terburu-buru.</p>
+    <p class="superapp-signature">Dengan hangat,<br>The Park Townhouse Sukoharjo</p>
+  </section>
+  </div>
+  </div>
+
+  <!-- DETAIL SUBPAGE 3: ANDARA MANAJEMEN HOSPITALITY -->
+  <div class="fasilitas-subpage" id="fasilitasDetail_hospitality" style="display: none;">
+    <!-- Navigation Header -->
+    <div class="fasilitas-subpage-header">
+      <h2 class="fasilitas-nav-title">Fasilitas</h2>
+    </div>
+
+    <!-- Segmented Slide Bar (Detached Below Navbar) -->
+    <div class="fasilitas-cluster-bar-wrap">
+      <div class="fasilitas-subpage-pills">
+        <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
+        <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('superapp')">Super
+          App</button>
+      </div>
+    </div>
+
+    </section>
+
+    <!-- TAB 5: KEMITRAAN & PENDAFTARAN MITRA -->
+    <section class="landing-tab-panel" id="panelMitra" style="display: none;">
+      <div class="mitra-page-container">
+
+        <!-- ==============================================================
                    VIEW 1: MITRA INFORMATION HUB (Halaman Utama Informasi Mitra)
                    ============================================================== -->
-              <div id="mitraHubView" class="mitra-hub-view" style="display: block;">
-                <!-- Sticky Subpage Navbar Header -->
-                <div class="fasilitas-subpage-header mitra-subpage-header">
-                  <button type="button" class="btn-detail-nav-back btn-back-icon-only"
-                    onclick="switchLandingTab('Beranda')" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-                      <path d="M14 6L8 12L14 18" stroke="#f7ecd6" stroke-width="3.8" stroke-linecap="round"
-                        stroke-linejoin="round" />
+        <div id="mitraHubView" class="mitra-hub-view" style="display: block;">
+          <!-- Sticky Subpage Navbar Header -->
+          <div class="fasilitas-subpage-header mitra-subpage-header">
+            <button type="button" class="btn-detail-nav-back btn-back-icon-only" onclick="switchLandingTab('Beranda')"
+              title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M14 6L8 12L14 18" stroke="#f7ecd6" stroke-width="3.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <h2 class="fasilitas-nav-title">Mitra</h2>
+            <div style="width: 44px; flex-shrink: 0;"></div>
+          </div>
+
+          <!-- Hero Showcase Card -->
+          <div class="landing-section-card" style="padding-top: 12px;">
+            <div class="f-detail-hero-wrap">
+              <img src="assets/drive/gate-nagoya.jpg?v=20261203_official_renders" alt="Kemitraan The Park Townhouse"
+                class="f-detail-hero-img" />
+              <div class="f-detail-hero-overlay">
+                <span class="section-tag-gold">PT ANDARA REJO MAKMUR • DEVELOPER SALES OS</span>
+                <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">
+                  Ekosistem Kemitraan Properti Terpadu
+                </h2>
+                <p class="section-card-sub" style="color: rgba(255, 255, 255, 0.9); margin: 0; font-size: 13px;">
+                  Satu Program, Tiga Jalur, Satu Ledger Transparan. Bangun penghasilan berkelanjutan bersama The
+                  Park Townhouse Sukoharjo.
+                </p>
+              </div>
+            </div>
+
+            <!-- 4 Stat Metrics Grid -->
+            <div class="beranda-metrics-grid" style="margin-top: 16px;">
+              <div class="b-metric-cell">
+                <strong class="count-up-stat">100%</strong>
+                <span>Transparan (Ledger F81)</span>
+              </div>
+              <div class="b-metric-cell">
+                <strong class="count-up-stat">2 Kantong</strong>
+                <span>Model Imbalan (A &amp; B)</span>
+              </div>
+              <div class="b-metric-cell">
+                <strong class="count-up-stat">90 Hari</strong>
+                <span>Proteksi Lead &amp; Atribusi</span>
+              </div>
+              <div class="b-metric-cell">
+                <strong class="count-up-stat">Rp 0,-</strong>
+                <span>Pendaftaran 100% Gratis</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Skema Imbalan Dua Kantong (Adendum Resmi ARM-DSOS-CLK-TPTH-2026-02) -->
+          <div class="landing-section-card">
+            <div class="section-card-head">
+              <span class="section-tag-gold">SKEMA FINANSIAL RESMI</span>
+              <h2 class="section-card-title">Model Imbalan Dua Kantong</h2>
+              <p class="section-card-sub">
+                Struktur kompensasi adil &amp; berjenjang yang membedakan biaya operasional konten dengan komisi
+                hasil transaksi:
+              </p>
+            </div>
+
+            <div class="mitra-two-pocket-grid">
+              <!-- Kantong A -->
+              <div class="mitra-pocket-card pocket-a">
+                <div class="pocket-card-header">
+                  <span class="pocket-pill pill-a">KANTONG A • AKTIVITAS &amp; MEDIA</span>
+                  <h3 class="pocket-title">Biaya Konten &amp; Jangkauan</h3>
+                </div>
+                <p class="pocket-desc">
+                  Kompensasi langsung atas produksi konten, tayangan terverifikasi, dan waktu siaran (berpagu
+                  &amp; berplafon media):
+                </p>
+                <ul class="pocket-feature-list">
+                  <li>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
                     </svg>
+                    <span><strong>Afiliator Clipper:</strong> Reward per tayangan sah <em>(verified views)</em>
+                      terverifikasi F104.</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span><strong>Afiliator Live:</strong> Honor per jam siaran sah terjadwal di
+                      lokasi/studio.</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span><strong>Key Opinion Leader (KOL):</strong> Fee kerja sama tetap per paket karya
+                      berlisensi F76.</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span><strong>Bonus Qualified Lead (QL):</strong> Reward tambahan untuk setiap prospek
+                      tervalidasi F45.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Kantong B -->
+              <div class="mitra-pocket-card pocket-b">
+                <div class="pocket-card-header">
+                  <span class="pocket-pill pill-b">KANTONG B • KOMISI HASIL (CLOSING)</span>
+                  <h3 class="pocket-title">Fee Penjualan Transaksi Unit</h3>
+                </div>
+                <p class="pocket-desc">
+                  Pembagian komisi resmi dari pool mitra developer yang dibayarkan murni atas kas sah
+                  terverifikasi (F77):
+                </p>
+                <ul class="pocket-feature-list">
+                  <li>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span><strong>Referral Partner:</strong> Komisi sumber rujukan <strong>Rp 5 Jt – Rp 10 Jt /
+                        unit</strong> saat akad.</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span><strong>Sales Partner:</strong> Komisi closing penuh <strong>1,5% – 2,5%</strong> dari
+                      nilai transaksi.</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span><strong>Kreator Konten:</strong> Berhak atas fee Kantong B jika penonton bertransaksi
+                      via tautan resmi.</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span><strong>Perlindungan 90 Hari:</strong> Jendela atribusi terkunci tanpa risiko klaim
+                      sepihak.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: 3 Kategori Jalur Kemitraan (Action Cards untuk Daftar & Masuk) -->
+          <div class="landing-section-card">
+            <div class="section-card-head">
+              <span class="section-tag-gold">PILIHAN PERAN KEMITRAAN</span>
+              <h2 class="section-card-title">Pilih Jalur &amp; Akses Meja Kerja Anda</h2>
+              <p class="section-card-sub">
+                Tersedia tiga jalur kemitraan terpadu dengan fasilitas sistem, materi resmi, dan portal mandiri:
+              </p>
+            </div>
+
+            <div class="mitra-role-action-cards-grid">
+              <!-- Kartu 1: Referral Partner -->
+              <div class="mitra-role-action-card card-referral">
+                <div class="mrc-header">
+                  <div class="mrc-badge-row">
+                    <span class="mrc-role-tag tag-ref">REFERRAL PARTNER</span>
+                    <span class="mrc-code-pill">KODE: RP-</span>
+                  </div>
+                  <h3 class="mrc-title">Pemberi Rekomendasi</h3>
+                  <p class="mrc-target">Untuk: Penghuni, keluarga muda, profesional &amp; relasi komunitas</p>
+                </div>
+
+                <p class="mrc-desc">
+                  Cukup kenalkan rekan atau kerabat yang sedang mencari rumah dua lantai di Sukoharjo. Tidak perlu
+                  mengurus survei, negosiasi, atau proses KPR, seluruh closing ditangani tim sales profesional
+                  kami.
+                </p>
+
+                <div class="mrc-benefit-box">
+                  <div class="mrc-benefit-item">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32" stroke-width="2.2">
+                      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                    <span>Komisi: <strong>Rp 5 Jt – Rp 10 Juta / unit akad</strong></span>
+                  </div>
+                  <div class="mrc-benefit-item">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32" stroke-width="2.2">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 14 14" />
+                    </svg>
+                    <span>Atribusi: <strong>90 hari proteksi data lead</strong></span>
+                  </div>
+                  <div class="mrc-benefit-item">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32" stroke-width="2.2">
+                      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                      <polyline points="16 6 12 2 8 6" />
+                      <line x1="12" y1="2" x2="12" y2="15" />
+                    </svg>
+                    <span>Fasilitas: <strong>Share Kit WhatsApp &amp; Tautan Otomatis</strong></span>
+                  </div>
+                </div>
+
+                <div class="mrc-action-btn-group">
+                  <button type="button" class="btn-mrc-register" onclick="openMitraRegisterSubpage('referral')">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="8.5" cy="7" r="4" />
+                      <line x1="20" y1="8" x2="20" y2="14" />
+                      <line x1="23" y1="11" x2="17" y2="11" />
+                    </svg>
+                    <span>Daftar Referral Partner</span>
                   </button>
-                  <h2 class="fasilitas-nav-title">Mitra</h2>
-                  <div style="width: 44px; flex-shrink: 0;"></div>
-                </div>
-
-                <!-- Hero Showcase Card -->
-                <div class="landing-section-card" style="padding-top: 12px;">
-                  <div class="f-detail-hero-wrap">
-                    <img src="assets/drive/gate-nagoya.jpg?v=20261203_official_renders"
-                      alt="Kemitraan The Park Townhouse" class="f-detail-hero-img" />
-                    <div class="f-detail-hero-overlay">
-                      <span class="section-tag-gold">PT ANDARA REJO MAKMUR • DEVELOPER SALES OS</span>
-                      <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">
-                        Ekosistem Kemitraan Properti Terpadu
-                      </h2>
-                      <p class="section-card-sub" style="color: rgba(255, 255, 255, 0.9); margin: 0; font-size: 13px;">
-                        Satu Program, Tiga Jalur, Satu Ledger Transparan. Bangun penghasilan berkelanjutan bersama The
-                        Park Townhouse Sukoharjo.
-                      </p>
-                    </div>
-                  </div>
-
-                  <!-- 4 Stat Metrics Grid -->
-                  <div class="beranda-metrics-grid" style="margin-top: 16px;">
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">100%</strong>
-                      <span>Transparan (Ledger F81)</span>
-                    </div>
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">2 Kantong</strong>
-                      <span>Model Imbalan (A &amp; B)</span>
-                    </div>
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">90 Hari</strong>
-                      <span>Proteksi Lead &amp; Atribusi</span>
-                    </div>
-                    <div class="b-metric-cell">
-                      <strong class="count-up-stat">Rp 0,-</strong>
-                      <span>Pendaftaran 100% Gratis</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Section: Skema Imbalan Dua Kantong (Adendum Resmi ARM-DSOS-CLK-TPTH-2026-02) -->
-                <div class="landing-section-card">
-                  <div class="section-card-head">
-                    <span class="section-tag-gold">SKEMA FINANSIAL RESMI</span>
-                    <h2 class="section-card-title">Model Imbalan Dua Kantong</h2>
-                    <p class="section-card-sub">
-                      Struktur kompensasi adil &amp; berjenjang yang membedakan biaya operasional konten dengan komisi
-                      hasil transaksi:
-                    </p>
-                  </div>
-
-                  <div class="mitra-two-pocket-grid">
-                    <!-- Kantong A -->
-                    <div class="mitra-pocket-card pocket-a">
-                      <div class="pocket-card-header">
-                        <span class="pocket-pill pill-a">KANTONG A • AKTIVITAS &amp; MEDIA</span>
-                        <h3 class="pocket-title">Biaya Konten &amp; Jangkauan</h3>
-                      </div>
-                      <p class="pocket-desc">
-                        Kompensasi langsung atas produksi konten, tayangan terverifikasi, dan waktu siaran (berpagu
-                        &amp; berplafon media):
-                      </p>
-                      <ul class="pocket-feature-list">
-                        <li>
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32"
-                            stroke-width="2.5">
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                          <span><strong>Afiliator Clipper:</strong> Reward per tayangan sah <em>(verified views)</em>
-                            terverifikasi F104.</span>
-                        </li>
-                        <li>
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32"
-                            stroke-width="2.5">
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                          <span><strong>Afiliator Live:</strong> Honor per jam siaran sah terjadwal di
-                            lokasi/studio.</span>
-                        </li>
-                        <li>
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32"
-                            stroke-width="2.5">
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                          <span><strong>Key Opinion Leader (KOL):</strong> Fee kerja sama tetap per paket karya
-                            berlisensi F76.</span>
-                        </li>
-                        <li>
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32"
-                            stroke-width="2.5">
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                          <span><strong>Bonus Qualified Lead (QL):</strong> Reward tambahan untuk setiap prospek
-                            tervalidasi F45.</span>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <!-- Kantong B -->
-                    <div class="mitra-pocket-card pocket-b">
-                      <div class="pocket-card-header">
-                        <span class="pocket-pill pill-b">KANTONG B • KOMISI HASIL (CLOSING)</span>
-                        <h3 class="pocket-title">Fee Penjualan Transaksi Unit</h3>
-                      </div>
-                      <p class="pocket-desc">
-                        Pembagian komisi resmi dari pool mitra developer yang dibayarkan murni atas kas sah
-                        terverifikasi (F77):
-                      </p>
-                      <ul class="pocket-feature-list">
-                        <li>
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0"
-                            stroke-width="2.5">
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                          <span><strong>Referral Partner:</strong> Komisi sumber rujukan <strong>Rp 5 Jt – Rp 10 Jt /
-                              unit</strong> saat akad.</span>
-                        </li>
-                        <li>
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0"
-                            stroke-width="2.5">
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                          <span><strong>Sales Partner:</strong> Komisi closing penuh <strong>1,5% – 2,5%</strong> dari
-                            nilai transaksi.</span>
-                        </li>
-                        <li>
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0"
-                            stroke-width="2.5">
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                          <span><strong>Kreator Konten:</strong> Berhak atas fee Kantong B jika penonton bertransaksi
-                            via tautan resmi.</span>
-                        </li>
-                        <li>
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0"
-                            stroke-width="2.5">
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                          <span><strong>Perlindungan 90 Hari:</strong> Jendela atribusi terkunci tanpa risiko klaim
-                            sepihak.</span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Section: 3 Kategori Jalur Kemitraan (Action Cards untuk Daftar & Masuk) -->
-                <div class="landing-section-card">
-                  <div class="section-card-head">
-                    <span class="section-tag-gold">PILIHAN PERAN KEMITRAAN</span>
-                    <h2 class="section-card-title">Pilih Jalur &amp; Akses Meja Kerja Anda</h2>
-                    <p class="section-card-sub">
-                      Tersedia tiga jalur kemitraan terpadu dengan fasilitas sistem, materi resmi, dan portal mandiri:
-                    </p>
-                  </div>
-
-                  <div class="mitra-role-action-cards-grid">
-                    <!-- Kartu 1: Referral Partner -->
-                    <div class="mitra-role-action-card card-referral">
-                      <div class="mrc-header">
-                        <div class="mrc-badge-row">
-                          <span class="mrc-role-tag tag-ref">REFERRAL PARTNER</span>
-                          <span class="mrc-code-pill">KODE: RP-</span>
-                        </div>
-                        <h3 class="mrc-title">Pemberi Rekomendasi</h3>
-                        <p class="mrc-target">Untuk: Penghuni, keluarga muda, profesional &amp; relasi komunitas</p>
-                      </div>
-
-                      <p class="mrc-desc">
-                        Cukup kenalkan rekan atau kerabat yang sedang mencari rumah dua lantai di Sukoharjo. Tidak perlu
-                        mengurus survei, negosiasi, atau proses KPR, seluruh closing ditangani tim sales profesional
-                        kami.
-                      </p>
-
-                      <div class="mrc-benefit-box">
-                        <div class="mrc-benefit-item">
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32"
-                            stroke-width="2.2">
-                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                          </svg>
-                          <span>Komisi: <strong>Rp 5 Jt – Rp 10 Juta / unit akad</strong></span>
-                        </div>
-                        <div class="mrc-benefit-item">
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32"
-                            stroke-width="2.2">
-                            <circle cx="12" cy="12" r="10" />
-                            <polyline points="12 6 12 12 14 14" />
-                          </svg>
-                          <span>Atribusi: <strong>90 hari proteksi data lead</strong></span>
-                        </div>
-                        <div class="mrc-benefit-item">
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2e7d32"
-                            stroke-width="2.2">
-                            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-                            <polyline points="16 6 12 2 8 6" />
-                            <line x1="12" y1="2" x2="12" y2="15" />
-                          </svg>
-                          <span>Fasilitas: <strong>Share Kit WhatsApp &amp; Tautan Otomatis</strong></span>
-                        </div>
-                      </div>
-
-                      <div class="mrc-action-btn-group">
-                        <button type="button" class="btn-mrc-register" onclick="openMitraRegisterSubpage('referral')">
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                            stroke-width="2.2">
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                            <circle cx="8.5" cy="7" r="4" />
-                            <line x1="20" y1="8" x2="20" y2="14" />
-                            <line x1="23" y1="11" x2="17" y2="11" />
-                          </svg>
-                          <span>Daftar Referral Partner</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    <!-- Kartu 2: Sales Partner -->
-                    <div class="mitra-role-action-card card-sales">
-                      <div class="mrc-header">
-                        <div class="mrc-badge-row">
-                          <span class="mrc-role-tag tag-sales">SALES PARTNER</span>
-                          <span class="mrc-code-pill">KODE: SP-</span>
-                        </div>
-                        <h3 class="mrc-title">Agen &amp; Broker Properti</h3>
-                        <p class="mrc-target">Untuk: Kantor broker (AREBI), agen independen, freelance properti</p>
-                      </div>
-
-                      <p class="mrc-desc">
-                        Akses kemitraan penjualan langsung dengan sistem pendampingan penuh. Dapatkan ketersediaan stok
-                        unit real-time, simulasi harga akurat, fasilitas marketing gallery, dan percepatan
-                        proses KPR di 6 bank rekanan.
-                      </p>
-
-                      <div class="mrc-benefit-box">
-                        <div class="mrc-benefit-item">
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0"
-                            stroke-width="2.2">
-                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                          </svg>
-                          <span>Komisi: <strong>Hingga 2,5% dari nilai transaksi</strong></span>
-                        </div>
-                        <div class="mrc-benefit-item">
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0"
-                            stroke-width="2.2">
-                            <polygon
-                              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                          </svg>
-                          <span>Reward: <strong>Bonus akselerasi kuartalan &amp; insentif volume</strong></span>
-                        </div>
-                        <div class="mrc-benefit-item">
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0"
-                            stroke-width="2.2">
-                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                            <line x1="8" y1="21" x2="16" y2="21" />
-                            <line x1="12" y1="17" x2="12" y2="21" />
-                          </svg>
-                          <span>Fasilitas: <strong>Meja Kerja Sales Partner Desk &amp; E-Brochure</strong></span>
-                        </div>
-                      </div>
-
-                      <div class="mrc-action-btn-group">
-                        <button type="button" class="btn-mrc-register" onclick="openMitraRegisterSubpage('sales')">
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                            stroke-width="2.2">
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                            <circle cx="8.5" cy="7" r="4" />
-                            <line x1="20" y1="8" x2="20" y2="14" />
-                            <line x1="23" y1="11" x2="17" y2="11" />
-                          </svg>
-                          <span>Daftar Sales Partner</span>
-                        </button>
-                      </div>
-                    </div>
-
-
-                  </div>
-                </div>
-
-                <!-- Section: Tata Kelola & Prinsip Integritas Kemitraan -->
-                <div class="landing-section-card">
-                  <div class="section-card-head">
-                    <span class="section-tag-gold">STANDAR PROFESIONAL</span>
-                    <h2 class="section-card-title">Tata Kelola &amp; Integritas Mitra</h2>
-                    <p class="section-card-sub">
-                      Seluruh alur kemitraan dikawal ketat oleh modul Trust &amp; Governance (M16) Developer Sales OS:
-                    </p>
-                  </div>
-
-                  <div class="mitra-rules-grid">
-                    <div class="mitra-rule-item">
-                      <div class="mitra-rule-icon">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2e7d32" stroke-width="2">
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                          <polyline points="14 2 14 8 20 8" />
-                          <line x1="16" y1="13" x2="8" y2="13" />
-                          <line x1="16" y1="17" x2="8" y2="17" />
-                        </svg>
-                      </div>
-                      <div class="mitra-rule-content">
-                        <strong>Bank Fakta Tunggal (F04)</strong>
-                        <p>Klaim harga, spesifikasi, dan jarak hanya merujuk pada Bank Fakta resmi berbukti. Nol
-                          toleransi untuk informasi fiktif.</p>
-                      </div>
-                    </div>
-
-                    <div class="mitra-rule-item">
-                      <div class="mitra-rule-icon">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2e7d32" stroke-width="2">
-                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                        </svg>
-                      </div>
-                      <div class="mitra-rule-content">
-                        <strong>Perlindungan Privasi (UU PDP F92)</strong>
-                        <p>Kerahasiaan nomor kontak konsumen terlindungi aman. Mitra hanya melihat kode status prospek
-                          tanpa data sensitif.</p>
-                      </div>
-                    </div>
-
-                    <div class="mitra-rule-item">
-                      <div class="mitra-rule-icon">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2e7d32" stroke-width="2">
-                          <line x1="18" y1="20" x2="18" y2="10" />
-                          <line x1="12" y1="20" x2="12" y2="4" />
-                          <line x1="6" y1="20" x2="6" y2="14" />
-                        </svg>
-                      </div>
-                      <div class="mitra-rule-content">
-                        <strong>Ledger Terverifikasi (F81)</strong>
-                        <p>Setiap hak komisi dan honor dicatat dalam 7 status audit transparan. Pencairan berkala
-                          langsung ke rekening bank Anda.</p>
-                      </div>
-                    </div>
-
-                    <div class="mitra-rule-item">
-                      <div class="mitra-rule-icon">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2e7d32" stroke-width="2">
-                          <circle cx="12" cy="12" r="10" />
-                          <line x1="12" y1="8" x2="12" y2="12" />
-                          <line x1="12" y1="16" x2="12.01" y2="16" />
-                        </svg>
-                      </div>
-                      <div class="mitra-rule-content">
-                        <strong>Bebas Biaya &amp; Independen</strong>
-                        <p>Pendaftaran 100% gratis tanpa biaya keanggotaan. Perjanjian kemitraan independen tanpa ikatan
-                          jam kerja kaku.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Section: 4 Langkah Mudah Bergabung -->
-                <div class="landing-section-card">
-                  <div class="section-card-head">
-                    <span class="section-tag-gold">ALUR ONBOARDING</span>
-                    <h2 class="section-card-title">4 Langkah Mudah Memulai</h2>
-                    <p class="section-card-sub">
-                      Proses bergabung cepat dan terverifikasi dalam hitungan jam:
-                    </p>
-                  </div>
-
-                  <div class="mitra-steps-grid">
-                    <div class="mitra-step-card">
-                      <div class="mitra-step-num">1</div>
-                      <h4>Pilih Jalur &amp; Isi Data</h4>
-                      <p>Tentukan peran yang sesuai (Referral, Sales, atau Kreator) dan isi formulir pendaftaran daring.
-                      </p>
-                    </div>
-                    <div class="mitra-step-card">
-                      <div class="mitra-step-num">2</div>
-                      <h4>Verifikasi KYC (F74)</h4>
-                      <p>Tim Kemitraan memverifikasi kontak &amp; dokumen rekening bank Anda di brankas data aman.</p>
-                    </div>
-                    <div class="mitra-step-card">
-                      <div class="mitra-step-num">3</div>
-                      <h4>Akses Meja Kerja &amp; Kit</h4>
-                      <p>Dapatkan akun Developer Sales OS, tautan pelacak resmi, materi grafis, serta footage 4K master.
-                      </p>
-                    </div>
-                    <div class="mitra-step-card">
-                      <div class="mitra-step-num">4</div>
-                      <h4>Terima Reward &amp; Fee</h4>
-                      <p>Pantau rekonsiliasi kas (F77) dan terima pencairan komisi hasil closing serta honor aktivitas
-                        berkala.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Standardized Mobile Brand Stamp (Aligned with Other Pages) -->
-                <div class="landing-bottom-brand-stamp" style="text-align: center; padding: 28px 0 16px;">
-                  <p
-                    style="font-family: var(--font-serif), Georgia, serif; font-size: 13px; color: #11332a; font-weight: 700; margin: 0 0 2px;">
-                    THE PARK TOWNHOUSE · SUKOHARJO</p>
-                  <span
-                    style="font-size: 9.5px; color: #857b6f; letter-spacing: 0.08em; text-transform: uppercase;">Japandi
-                    Modern Enclave · PT Andara Rejo Makmur</span>
                 </div>
               </div>
 
+              <!-- Kartu 2: Sales Partner -->
+              <div class="mitra-role-action-card card-sales">
+                <div class="mrc-header">
+                  <div class="mrc-badge-row">
+                    <span class="mrc-role-tag tag-sales">SALES PARTNER</span>
+                    <span class="mrc-code-pill">KODE: SP-</span>
+                  </div>
+                  <h3 class="mrc-title">Agen &amp; Broker Properti</h3>
+                  <p class="mrc-target">Untuk: Kantor broker (AREBI), agen independen, freelance properti</p>
+                </div>
 
-              <!-- ==============================================================
-                   VIEW 2: DEDICATED REGISTRATION SUBPAGE (Formulir Pendaftaran)
-                   ============================================================== -->
-              <div id="mitraRegisterView" class="mitra-register-view" style="display: none;">
-                <!-- Sticky Subpage Navbar Header with Back Button -->
-                <div class="fasilitas-subpage-header mitra-subpage-header">
-                  <button type="button" class="btn-detail-nav-back btn-back-icon-only" onclick="backToMitraHub()"
-                    title="Kembali ke Info Kemitraan" aria-label="Kembali ke Info Kemitraan">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-                      <path d="M14 6L8 12L14 18" stroke="#f7ecd6" stroke-width="3.8" stroke-linecap="round"
-                        stroke-linejoin="round" />
+                <p class="mrc-desc">
+                  Akses kemitraan penjualan langsung dengan sistem pendampingan penuh. Dapatkan ketersediaan stok
+                  unit real-time, simulasi harga akurat, fasilitas marketing gallery, dan percepatan
+                  proses KPR di 6 bank rekanan.
+                </p>
+
+                <div class="mrc-benefit-box">
+                  <div class="mrc-benefit-item">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0" stroke-width="2.2">
+                      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                     </svg>
+                    <span>Komisi: <strong>Hingga 2,5% dari nilai transaksi</strong></span>
+                  </div>
+                  <div class="mrc-benefit-item">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0" stroke-width="2.2">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                    <span>Reward: <strong>Bonus akselerasi kuartalan &amp; insentif volume</strong></span>
+                  </div>
+                  <div class="mrc-benefit-item">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1565c0" stroke-width="2.2">
+                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                      <line x1="8" y1="21" x2="16" y2="21" />
+                      <line x1="12" y1="17" x2="12" y2="21" />
+                    </svg>
+                    <span>Fasilitas: <strong>Meja Kerja Sales Partner Desk &amp; E-Brochure</strong></span>
+                  </div>
+                </div>
+
+                <div class="mrc-action-btn-group">
+                  <button type="button" class="btn-mrc-register" onclick="openMitraRegisterSubpage('sales')">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="8.5" cy="7" r="4" />
+                      <line x1="20" y1="8" x2="20" y2="14" />
+                      <line x1="23" y1="11" x2="17" y2="11" />
+                    </svg>
+                    <span>Daftar Sales Partner</span>
                   </button>
-                  <h2 class="fasilitas-nav-title" id="regPageHeaderTitle">Pendaftaran Mitra</h2>
-                  <span class="reg-role-badge-header" id="regPageHeaderBadge">REFERRAL</span>
-                </div>
-
-                <!-- Registration Container -->
-                <div class="landing-section-card" style="padding-top: 14px;">
-
-                  <!-- Role Guidance Card (Dynamic per Role) -->
-                  <div class="reg-guidance-card" id="regGuidanceCard">
-                    <h3 class="rgc-role-title" id="rgcRoleTitle">Pendaftaran Referral Partner (Pemberi Rekomendasi)</h3>
-                    <p class="rgc-role-desc" id="rgcRoleDesc">
-                      Daftar sebagai pemberi rekomendasi resmi The Park Townhouse. Cukup kenalkan relasi yang sedang
-                      mencari rumah, dapatkan komisi Rp 5–10 Juta per unit tanpa beban proses closing.
-                    </p>
-                    <ul class="rgc-benefits-list" id="rgcBenefitsList">
-                      <li>
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                          stroke-width="2.5">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                        <span>0% beban closing: Edukasi, survei &amp; negosiasi ditangani tim in-house resmi.</span>
-                      </li>
-                      <li>
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                          stroke-width="2.5">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                        <span>Hak komisi tunai Rp 5 Jt – Rp 10 Jt per unit akad ditransfer langsung ke rekening
-                          Anda.</span>
-                      </li>
-                      <li>
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                          stroke-width="2.5">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                        <span>Perlindungan prospek terkunci 90 hari di Developer Sales OS dengan notifikasi WhatsApp
-                          real-time.</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <!-- Role Selector Pills -->
-                  <div class="mitra-form-box" style="margin-top: 10px;">
-                    <label class="mitra-form-label" style="margin-bottom: 8px;">Pilih Peran Pendaftaran:</label>
-                    <div class="mitra-form-role-pills">
-                      <label class="mitra-role-pill is-active" id="rolePillReferral"
-                        onclick="handleProgramChange('Referral Partner')">
-                        <input type="radio" name="programKemitraan" value="Referral Partner" checked />
-                        <span class="role-pill-title">Referral Partner</span>
-                        <span class="role-pill-desc">Rekomendasi Relasi</span>
-                      </label>
-                      <label class="mitra-role-pill" id="rolePillSales" onclick="handleProgramChange('Sales Partner')">
-                        <input type="radio" name="programKemitraan" value="Sales Partner" />
-                        <span class="role-pill-title">Sales Partner</span>
-                        <span class="role-pill-desc">Agen &amp; Broker</span>
-                      </label>
-                      <label class="mitra-role-pill" id="rolePillCreator"
-                        onclick="handleProgramChange('Kreator Konten')">
-                        <input type="radio" name="programKemitraan" value="Kreator Konten" />
-                        <span class="role-pill-title">Konten Kreator</span>
-                        <span class="role-pill-desc">Clipper, Live &amp; KOL</span>
-                      </label>
-                    </div>
-
-                    <!-- Main Form Element -->
-                    <form id="formPendaftaranMitra" onsubmit="return handleMitraSubmit(event)"
-                      style="margin-top: 14px;">
-                      <div class="mitra-form-grid">
-                        <div class="mitra-form-group">
-                          <label class="mitra-form-label" for="mitraNama">Nama Lengkap (Sesuai KTP) <span
-                              style="color:#d9534f;">*</span></label>
-                          <input type="text" id="mitraNama" name="namaMitra" class="mitra-input"
-                            placeholder="Contoh: Budi Santoso" required />
-                        </div>
-
-                        <div class="mitra-form-group">
-                          <label class="mitra-form-label" for="mitraWa">Nomor WhatsApp Aktif <span
-                              style="color:#d9534f;">*</span></label>
-                          <input type="tel" id="mitraWa" name="waMitra" class="mitra-input"
-                            placeholder="Contoh: 081234567890" required />
-                        </div>
-
-                        <div class="mitra-form-group">
-                          <label class="mitra-form-label" for="mitraEmail">Alamat Email <span
-                              style="color:#d9534f;">*</span></label>
-                          <input type="email" id="mitraEmail" name="emailMitra" class="mitra-input"
-                            placeholder="Contoh: budi@gmail.com" required />
-                        </div>
-
-                        <div class="mitra-form-group">
-                          <label class="mitra-form-label" for="mitraKota">Domisili / Kota Aktivitas <span
-                              style="color:#d9534f;">*</span></label>
-                          <input type="text" id="mitraKota" name="kotaMitra" class="mitra-input"
-                            placeholder="Contoh: Solo / Sukoharjo / Surakarta" required />
-                        </div>
-
-                        <!-- Dynamic Field for Referral vs Sales vs Creator -->
-                        <div class="mitra-form-group" id="groupFieldDynamic">
-                          <label class="mitra-form-label" for="mitraFieldDynamic" id="labelFieldDynamic">Profesi / Latar
-                            Belakang Relasi <span style="color:#d9534f;">*</span></label>
-                          <input type="text" id="mitraFieldDynamic" name="fieldDynamic" class="mitra-input"
-                            placeholder="Contoh: Karyawan BUMN / Dokter / Wirausaha" required />
-                        </div>
-
-                        <div class="mitra-form-group" id="groupFieldKantor" style="display: none;">
-                          <label class="mitra-form-label" for="mitraKantor">Nama Kantor / Agensi Properti</label>
-                          <input type="text" id="mitraKantor" name="kantorMitra" class="mitra-input"
-                            placeholder="Contoh: ERA Solo / Brighton / Independent" />
-                        </div>
-
-                        <!-- Sub-Role for Content Creator -->
-                        <div class="mitra-form-group" id="groupFieldCreatorSub" style="display: none;">
-                          <label class="mitra-form-label" for="mitraSubRole">Fokus Kreator Konten</label>
-                          <select id="mitraSubRole" name="subRoleMitra" class="mitra-input">
-                            <option value="Afiliator Clipper (TikTok / Reels / Shorts)">Afiliator Clipper (TikTok /
-                              Reels / Shorts)</option>
-                            <option value="Host Live Streaming Properti">Host Live Streaming Properti</option>
-                            <option value="Key Opinion Leader (KOL / Reviewer)">Key Opinion Leader (KOL / Reviewer)
-                            </option>
-                            <option value="Kombinasi (Clipper & Live Streaming)">Kombinasi (Clipper &amp; Live
-                              Streaming)</option>
-                          </select>
-                        </div>
-
-                        <div class="mitra-form-group" id="groupFieldCreatorSosmed" style="display: none;">
-                          <label class="mitra-form-label" for="mitraSosmed">Tautan / Username Akun Medsos Utama</label>
-                          <input type="text" id="mitraSosmed" name="sosmedMitra" class="mitra-input"
-                            placeholder="Contoh: @budiproperti (TikTok/Instagram) atau tautan profil" />
-                        </div>
-                      </div>
-
-                      <div class="mitra-form-group" style="margin-top: 10px;">
-                        <label class="mitra-form-label" for="mitraPesan" id="labelFieldPesan">Catatan Tambahan /
-                          Pengalaman Relasi</label>
-                        <textarea id="mitraPesan" name="pesanMitra" class="mitra-input mitra-textarea" rows="3"
-                          placeholder="Ceritakan pengalaman singkat Anda atau calon prospek potensial yang siap Anda rekomendasikan..."></textarea>
-                      </div>
-
-                      <div class="mitra-form-group" style="margin-top: 10px;">
-                        <label class="mitra-consent-label"
-                          style="display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; color: #556b60; line-height: 1.4; cursor: pointer;">
-                          <input type="checkbox" id="mitraConsent" name="consentMitra" required
-                            style="margin-top: 2px;" />
-                          <span>Saya menyetujui Kode Etik Kemitraan resmi PT Andara Rejo Makmur, bersedia merujuk pada
-                            Bank Fakta resmi, dan mengizinkan data kontak digunakan untuk koordinasi kemitraan Developer
-                            Sales OS.</span>
-                        </label>
-                      </div>
-
-                      <div style="margin-top: 16px;">
-                        <button type="submit" id="btnSubmitMitra" class="btn-primary-forest btn-block"
-                          style="min-height: 48px; font-size: 13.5px; width: 100%;">
-                          <span>Kirim Pendaftaran Referral Partner</span>
-                        </button>
-                      </div>
-                    </form>
-
-                    <!-- Success Alert Box (Hidden Initially) -->
-                    <div class="mitra-success-card" id="mitraSuccessAlert" style="display: none; margin-top: 16px;">
-                      <div class="mitra-success-icon">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1d5138" stroke-width="2.5">
-                          <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                      </div>
-                      <h3 class="mitra-success-title" id="mitraSuccessTitle">Pendaftaran Berhasil Dikirim!</h3>
-                      <p class="mitra-success-desc" id="mitraSuccessDesc">
-                        Terima kasih atas minat Anda bergabung sebagai mitra The Park Townhouse. Tim Kemitraan PT Andara
-                        Rejo Makmur akan memverifikasi data Anda dan mengirimkan konfirmasi melalui WhatsApp.
-                      </p>
-                      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
-                        <a id="btnMitraWaDirect" href="https://wa.me/628174983251" target="_blank"
-                          rel="noopener noreferrer" class="btn-back-outline btn-block"
-                          style="min-height: 44px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; width: 100%;">
-                          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                            <path
-                              d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.947 2.796.947 3.179 0 5.766-2.587 5.766-5.768 0-3.18-2.587-5.766-5.766-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.823 0-3.539-.49-5.032-1.344l-5.968 1.563 1.594-5.828c-.934-1.547-1.47-3.349-1.47-5.266 0-5.514 4.486-10 10-10 5.514 0 10 4.486 10 10z" />
-                          </svg>
-                          <span>Konfirmasi Langsung via WhatsApp</span>
-                        </a>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-
-                <!-- Standardized Mobile Brand Stamp (Aligned with Other Pages) -->
-                <div class="landing-bottom-brand-stamp" style="text-align: center; padding: 28px 0 16px;">
-                  <p
-                    style="font-family: var(--font-serif), Georgia, serif; font-size: 13px; color: #11332a; font-weight: 700; margin: 0 0 2px;">
-                    THE PARK TOWNHOUSE · SUKOHARJO</p>
-                  <span
-                    style="font-size: 9.5px; color: #857b6f; letter-spacing: 0.08em; text-transform: uppercase;">Japandi
-                    Modern Enclave · PT Andara Rejo Makmur</span>
                 </div>
               </div>
+
 
             </div>
-          </section>
+          </div>
 
+          <!-- Section: Tata Kelola & Prinsip Integritas Kemitraan -->
+          <div class="landing-section-card">
+            <div class="section-card-head">
+              <span class="section-tag-gold">STANDAR PROFESIONAL</span>
+              <h2 class="section-card-title">Tata Kelola &amp; Integritas Mitra</h2>
+              <p class="section-card-sub">
+                Seluruh alur kemitraan dikawal ketat oleh modul Trust &amp; Governance (M16) Developer Sales OS:
+              </p>
+            </div>
 
+            <div class="mitra-rules-grid">
+              <div class="mitra-rule-item">
+                <div class="mitra-rule-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2e7d32" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                  </svg>
+                </div>
+                <div class="mitra-rule-content">
+                  <strong>Bank Fakta Tunggal (F04)</strong>
+                  <p>Klaim harga, spesifikasi, dan jarak hanya merujuk pada Bank Fakta resmi berbukti. Nol
+                    toleransi untuk informasi fiktif.</p>
+                </div>
+              </div>
+
+              <div class="mitra-rule-item">
+                <div class="mitra-rule-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2e7d32" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </div>
+                <div class="mitra-rule-content">
+                  <strong>Perlindungan Privasi (UU PDP F92)</strong>
+                  <p>Kerahasiaan nomor kontak konsumen terlindungi aman. Mitra hanya melihat kode status prospek
+                    tanpa data sensitif.</p>
+                </div>
+              </div>
+
+              <div class="mitra-rule-item">
+                <div class="mitra-rule-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2e7d32" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                  </svg>
+                </div>
+                <div class="mitra-rule-content">
+                  <strong>Ledger Terverifikasi (F81)</strong>
+                  <p>Setiap hak komisi dan honor dicatat dalam 7 status audit transparan. Pencairan berkala
+                    langsung ke rekening bank Anda.</p>
+                </div>
+              </div>
+
+              <div class="mitra-rule-item">
+                <div class="mitra-rule-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2e7d32" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                </div>
+                <div class="mitra-rule-content">
+                  <strong>Bebas Biaya &amp; Independen</strong>
+                  <p>Pendaftaran 100% gratis tanpa biaya keanggotaan. Perjanjian kemitraan independen tanpa ikatan
+                    jam kerja kaku.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: 4 Langkah Mudah Bergabung -->
+          <div class="landing-section-card">
+            <div class="section-card-head">
+              <span class="section-tag-gold">ALUR ONBOARDING</span>
+              <h2 class="section-card-title">4 Langkah Mudah Memulai</h2>
+              <p class="section-card-sub">
+                Proses bergabung cepat dan terverifikasi dalam hitungan jam:
+              </p>
+            </div>
+
+            <div class="mitra-steps-grid">
+              <div class="mitra-step-card">
+                <div class="mitra-step-num">1</div>
+                <h4>Pilih Jalur &amp; Isi Data</h4>
+                <p>Tentukan peran yang sesuai (Referral, Sales, atau Kreator) dan isi formulir pendaftaran daring.
+                </p>
+              </div>
+              <div class="mitra-step-card">
+                <div class="mitra-step-num">2</div>
+                <h4>Verifikasi KYC (F74)</h4>
+                <p>Tim Kemitraan memverifikasi kontak &amp; dokumen rekening bank Anda di brankas data aman.</p>
+              </div>
+              <div class="mitra-step-card">
+                <div class="mitra-step-num">3</div>
+                <h4>Akses Meja Kerja &amp; Kit</h4>
+                <p>Dapatkan akun Developer Sales OS, tautan pelacak resmi, materi grafis, serta footage 4K master.
+                </p>
+              </div>
+              <div class="mitra-step-card">
+                <div class="mitra-step-num">4</div>
+                <h4>Terima Reward &amp; Fee</h4>
+                <p>Pantau rekonsiliasi kas (F77) dan terima pencairan komisi hasil closing serta honor aktivitas
+                  berkala.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Standardized Mobile Brand Stamp (Aligned with Other Pages) -->
+          <div class="landing-bottom-brand-stamp" style="text-align: center; padding: 28px 0 16px;">
+            <p
+              style="font-family: var(--font-serif), Georgia, serif; font-size: 13px; color: #11332a; font-weight: 700; margin: 0 0 2px;">
+              THE PARK TOWNHOUSE · SUKOHARJO</p>
+            <span style="font-size: 9.5px; color: #857b6f; letter-spacing: 0.08em; text-transform: uppercase;">Japandi
+              Modern Enclave · PT Andara Rejo Makmur</span>
+          </div>
         </div>
 
-        <!-- Mandatory Bottom Navigation Bar (Primary Mobile Navigation) -->
-        <nav class="landing-bottom-bar is-visible" id="landingBottomBar">
-          <div class="bottom-bar-tabs">
-            <button class="bottom-nav-tab is-active" id="tabBtnBeranda" onclick="switchLandingTab('Beranda', this)"
-              type="button" aria-label="Beranda">
-              <span class="b-icon">
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 20V10.5z" />
-                  <path d="M9 21V12h6v9" />
-                </svg>
-              </span>
-              <span class="b-text">Beranda</span>
-            </button>
-            <button class="bottom-nav-tab" id="tabBtnUnit" onclick="switchLandingTab('Unit', this)" type="button"
-              aria-label="Katalog Unit">
-              <span class="b-icon">
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
-                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
-                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
-                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
-                </svg>
-              </span>
-              <span class="b-text">Katalog Unit</span>
-            </button>
-            <button class="bottom-nav-tab" id="tabBtnFasilitas" onclick="switchLandingTab('Fasilitas', this)"
-              type="button" aria-label="Fasilitas">
-              <span class="b-icon">
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-              </span>
-              <span class="b-text">Fasilitas</span>
-            </button>
-            <button class="bottom-nav-tab" id="tabBtnSuratCinta" onclick="switchLandingTab('SuratCinta', this)"
-              type="button" aria-label="Surat Cinta">
-              <span class="b-icon">
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-              </span>
-              <span class="b-text">Surat Cinta</span>
-            </button>
-          </div>
-          <div class="bottom-bar-siteplan-action" id="bottomBarSiteplanAction">
-            <button type="button" class="btn-primary-forest siteplan-bottom-cta" id="btnSiteplanBottomDetail"
-              onclick="openSiteplanSelectedUnitDetail()">
-              <span id="btnSiteplanBottomDetailText">Lihat Detail Unit</span>
-            </button>
-          </div>
-        </nav>
 
-        <!-- Floating Quick Navigation Action Button (Return to Welcome / Tour) -->
-        <div class="floating-return-widget has-bottom-bar" id="floatingReturnWidget" style="display: block;">
-          <!-- Popover Menu -->
-          <div class="floating-return-menu" id="floatingReturnMenu" aria-hidden="true">
-            <div class="return-menu-header">
-              <span class="return-menu-title">NAVIGASI CEPAT</span>
-              <button class="return-menu-close" id="closeReturnMenuBtn" type="button" aria-label="Tutup menu">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
+        <!-- ==============================================================
+                   VIEW 2: DEDICATED REGISTRATION SUBPAGE (Formulir Pendaftaran)
+                   ============================================================== -->
+        <div id="mitraRegisterView" class="mitra-register-view" style="display: none;">
+          <!-- Sticky Subpage Navbar Header with Back Button -->
+          <div class="fasilitas-subpage-header mitra-subpage-header">
+            <button type="button" class="btn-detail-nav-back btn-back-icon-only" onclick="backToMitraHub()"
+              title="Kembali ke Info Kemitraan" aria-label="Kembali ke Info Kemitraan">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M14 6L8 12L14 18" stroke="#f7ecd6" stroke-width="3.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <h2 class="fasilitas-nav-title" id="regPageHeaderTitle">Pendaftaran Mitra</h2>
+            <span class="reg-role-badge-header" id="regPageHeaderBadge">REFERRAL</span>
+          </div>
+
+          <!-- Registration Container -->
+          <div class="landing-section-card" style="padding-top: 14px;">
+
+            <!-- Role Guidance Card (Dynamic per Role) -->
+            <div class="reg-guidance-card" id="regGuidanceCard">
+              <h3 class="rgc-role-title" id="rgcRoleTitle">Pendaftaran Referral Partner (Pemberi Rekomendasi)</h3>
+              <p class="rgc-role-desc" id="rgcRoleDesc">
+                Daftar sebagai pemberi rekomendasi resmi The Park Townhouse. Cukup kenalkan relasi yang sedang
+                mencari rumah, dapatkan komisi Rp 5–10 Juta per unit tanpa beban proses closing.
+              </p>
+              <ul class="rgc-benefits-list" id="rgcBenefitsList">
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>0% beban closing: Edukasi, survei &amp; negosiasi ditangani tim in-house resmi.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Hak komisi tunai Rp 5 Jt – Rp 10 Jt per unit akad ditransfer langsung ke rekening
+                    Anda.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Perlindungan prospek terkunci 90 hari di Developer Sales OS dengan notifikasi WhatsApp
+                    real-time.</span>
+                </li>
+              </ul>
             </div>
-            <button class="return-menu-item" id="btnReturnToWelcome" type="button">
-              <div class="menu-item-icon">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"></path>
-                  <path d="M9 21V10h6v11"></path>
-                  <circle cx="10" cy="15" r="1" fill="currentColor"></circle>
-                </svg>
+
+            <!-- Role Selector Pills -->
+            <div class="mitra-form-box" style="margin-top: 10px;">
+              <label class="mitra-form-label" style="margin-bottom: 8px;">Pilih Peran Pendaftaran:</label>
+              <div class="mitra-form-role-pills">
+                <label class="mitra-role-pill is-active" id="rolePillReferral"
+                  onclick="handleProgramChange('Referral Partner')">
+                  <input type="radio" name="programKemitraan" value="Referral Partner" checked />
+                  <span class="role-pill-title">Referral Partner</span>
+                  <span class="role-pill-desc">Rekomendasi Relasi</span>
+                </label>
+                <label class="mitra-role-pill" id="rolePillSales" onclick="handleProgramChange('Sales Partner')">
+                  <input type="radio" name="programKemitraan" value="Sales Partner" />
+                  <span class="role-pill-title">Sales Partner</span>
+                  <span class="role-pill-desc">Agen &amp; Broker</span>
+                </label>
+                <label class="mitra-role-pill" id="rolePillCreator" onclick="handleProgramChange('Kreator Konten')">
+                  <input type="radio" name="programKemitraan" value="Kreator Konten" />
+                  <span class="role-pill-title">Konten Kreator</span>
+                  <span class="role-pill-desc">Clipper, Live &amp; KOL</span>
+                </label>
               </div>
-              <div class="menu-item-text">
-                <span class="item-title">Pintu Utama (Welcome)</span>
-                <span class="item-desc">Kembali ke animasi pintu emas The Park</span>
+
+              <!-- Main Form Element -->
+              <form id="formPendaftaranMitra" onsubmit="return handleMitraSubmit(event)" style="margin-top: 14px;">
+                <div class="mitra-form-grid">
+                  <div class="mitra-form-group">
+                    <label class="mitra-form-label" for="mitraNama">Nama Lengkap (Sesuai KTP) <span
+                        style="color:#d9534f;">*</span></label>
+                    <input type="text" id="mitraNama" name="namaMitra" class="mitra-input"
+                      placeholder="Contoh: Budi Santoso" required />
+                  </div>
+
+                  <div class="mitra-form-group">
+                    <label class="mitra-form-label" for="mitraWa">Nomor WhatsApp Aktif <span
+                        style="color:#d9534f;">*</span></label>
+                    <input type="tel" id="mitraWa" name="waMitra" class="mitra-input" placeholder="Contoh: 081234567890"
+                      required />
+                  </div>
+
+                  <div class="mitra-form-group">
+                    <label class="mitra-form-label" for="mitraEmail">Alamat Email <span
+                        style="color:#d9534f;">*</span></label>
+                    <input type="email" id="mitraEmail" name="emailMitra" class="mitra-input"
+                      placeholder="Contoh: budi@gmail.com" required />
+                  </div>
+
+                  <div class="mitra-form-group">
+                    <label class="mitra-form-label" for="mitraKota">Domisili / Kota Aktivitas <span
+                        style="color:#d9534f;">*</span></label>
+                    <input type="text" id="mitraKota" name="kotaMitra" class="mitra-input"
+                      placeholder="Contoh: Solo / Sukoharjo / Surakarta" required />
+                  </div>
+
+                  <!-- Dynamic Field for Referral vs Sales vs Creator -->
+                  <div class="mitra-form-group" id="groupFieldDynamic">
+                    <label class="mitra-form-label" for="mitraFieldDynamic" id="labelFieldDynamic">Profesi / Latar
+                      Belakang Relasi <span style="color:#d9534f;">*</span></label>
+                    <input type="text" id="mitraFieldDynamic" name="fieldDynamic" class="mitra-input"
+                      placeholder="Contoh: Karyawan BUMN / Dokter / Wirausaha" required />
+                  </div>
+
+                  <div class="mitra-form-group" id="groupFieldKantor" style="display: none;">
+                    <label class="mitra-form-label" for="mitraKantor">Nama Kantor / Agensi Properti</label>
+                    <input type="text" id="mitraKantor" name="kantorMitra" class="mitra-input"
+                      placeholder="Contoh: ERA Solo / Brighton / Independent" />
+                  </div>
+
+                  <!-- Sub-Role for Content Creator -->
+                  <div class="mitra-form-group" id="groupFieldCreatorSub" style="display: none;">
+                    <label class="mitra-form-label" for="mitraSubRole">Fokus Kreator Konten</label>
+                    <select id="mitraSubRole" name="subRoleMitra" class="mitra-input">
+                      <option value="Afiliator Clipper (TikTok / Reels / Shorts)">Afiliator Clipper (TikTok /
+                        Reels / Shorts)</option>
+                      <option value="Host Live Streaming Properti">Host Live Streaming Properti</option>
+                      <option value="Key Opinion Leader (KOL / Reviewer)">Key Opinion Leader (KOL / Reviewer)
+                      </option>
+                      <option value="Kombinasi (Clipper & Live Streaming)">Kombinasi (Clipper &amp; Live
+                        Streaming)</option>
+                    </select>
+                  </div>
+
+                  <div class="mitra-form-group" id="groupFieldCreatorSosmed" style="display: none;">
+                    <label class="mitra-form-label" for="mitraSosmed">Tautan / Username Akun Medsos Utama</label>
+                    <input type="text" id="mitraSosmed" name="sosmedMitra" class="mitra-input"
+                      placeholder="Contoh: @budiproperti (TikTok/Instagram) atau tautan profil" />
+                  </div>
+                </div>
+
+                <div class="mitra-form-group" style="margin-top: 10px;">
+                  <label class="mitra-form-label" for="mitraPesan" id="labelFieldPesan">Catatan Tambahan /
+                    Pengalaman Relasi</label>
+                  <textarea id="mitraPesan" name="pesanMitra" class="mitra-input mitra-textarea" rows="3"
+                    placeholder="Ceritakan pengalaman singkat Anda atau calon prospek potensial yang siap Anda rekomendasikan..."></textarea>
+                </div>
+
+                <div class="mitra-form-group" style="margin-top: 10px;">
+                  <label class="mitra-consent-label"
+                    style="display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; color: #556b60; line-height: 1.4; cursor: pointer;">
+                    <input type="checkbox" id="mitraConsent" name="consentMitra" required style="margin-top: 2px;" />
+                    <span>Saya menyetujui Kode Etik Kemitraan resmi PT Andara Rejo Makmur, bersedia merujuk pada
+                      Bank Fakta resmi, dan mengizinkan data kontak digunakan untuk koordinasi kemitraan Developer
+                      Sales OS.</span>
+                  </label>
+                </div>
+
+                <div style="margin-top: 16px;">
+                  <button type="submit" id="btnSubmitMitra" class="btn-primary-forest btn-block"
+                    style="min-height: 48px; font-size: 13.5px; width: 100%;">
+                    <span>Kirim Pendaftaran Referral Partner</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Success Alert Box (Hidden Initially) -->
+              <div class="mitra-success-card" id="mitraSuccessAlert" style="display: none; margin-top: 16px;">
+                <div class="mitra-success-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1d5138" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <h3 class="mitra-success-title" id="mitraSuccessTitle">Pendaftaran Berhasil Dikirim!</h3>
+                <p class="mitra-success-desc" id="mitraSuccessDesc">
+                  Terima kasih atas minat Anda bergabung sebagai mitra The Park Townhouse. Tim Kemitraan PT Andara
+                  Rejo Makmur akan memverifikasi data Anda dan mengirimkan konfirmasi melalui WhatsApp.
+                </p>
+                <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                  <a id="btnMitraWaDirect" href="https://wa.me/628174983251" target="_blank" rel="noopener noreferrer"
+                    class="btn-back-outline btn-block"
+                    style="min-height: 44px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; width: 100%;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                      <path
+                        d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.947 2.796.947 3.179 0 5.766-2.587 5.766-5.768 0-3.18-2.587-5.766-5.766-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.823 0-3.539-.49-5.032-1.344l-5.968 1.563 1.594-5.828c-.934-1.547-1.47-3.349-1.47-5.266 0-5.514 4.486-10 10-10 5.514 0 10 4.486 10 10z" />
+                    </svg>
+                    <span>Konfirmasi Langsung via WhatsApp</span>
+                  </a>
+                </div>
               </div>
-            </button>
-            <button class="return-menu-item" id="btnReturnToTour" type="button">
-              <div class="menu-item-icon">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                </svg>
-              </div>
-              <div class="menu-item-text">
-                <span class="item-title">Mulai Ulang Tur Rumah</span>
-                <span class="item-desc">Mulai dari Ruang 1 sebelum konfigurasi</span>
-              </div>
-            </button>
-            <button class="return-menu-item" id="btnReturnToBeranda" type="button">
-              <div class="menu-item-icon">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="3" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="14" width="7" height="7"></rect>
-                  <rect x="3" y="14" width="7" height="7"></rect>
-                </svg>
-              </div>
-              <div class="menu-item-text">
-                <span class="item-title">Halaman Beranda</span>
-                <span class="item-desc">Katalog unit, 99 keunggulan &amp; fasilitas</span>
-              </div>
-            </button>
-            <button class="return-menu-item" id="btnOpenPageGuide" type="button"
-              onclick="closeReturnMenu(); openPageGuideForCurrent();">
-              <div class="menu-item-icon">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <path d="M9.6 9a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.8" stroke-linecap="round"></path>
-                  <line x1="12" y1="17" x2="12" y2="17.01" stroke-linecap="round" stroke-width="2.6"></line>
-                </svg>
-              </div>
-              <div class="menu-item-text">
-                <span class="item-title">Panduan Halaman</span>
-                <span class="item-desc">Lihat kembali petunjuk singkat halaman ini</span>
-              </div>
-            </button>
+
+            </div>
           </div>
 
-          <!-- Floating Trigger Button (FAB): Arched Door Logo Only -->
-          <button class="floating-return-btn floating-return-door-only" id="floatingReturnBtn" type="button"
-            title="Kembali ke Awal / Pintu Utama" aria-label="Pintu Awal">
-            <span class="floating-door-portal" aria-hidden="true">
-              <img src="assets/drive/logo-door.png" alt="" class="floating-door-logo" />
-            </span>
-          </button>
+          <!-- Standardized Mobile Brand Stamp (Aligned with Other Pages) -->
+          <div class="landing-bottom-brand-stamp" style="text-align: center; padding: 28px 0 16px;">
+            <p
+              style="font-family: var(--font-serif), Georgia, serif; font-size: 13px; color: #11332a; font-weight: 700; margin: 0 0 2px;">
+              THE PARK TOWNHOUSE · SUKOHARJO</p>
+            <span style="font-size: 9.5px; color: #857b6f; letter-spacing: 0.08em; text-transform: uppercase;">Japandi
+              Modern Enclave · PT Andara Rejo Makmur</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+  </div>
+
+  <!-- Mandatory Bottom Navigation Bar (Primary Mobile Navigation) -->
+  <nav class="landing-bottom-bar is-visible" id="landingBottomBar">
+    <div class="bottom-bar-tabs">
+      <button class="bottom-nav-tab is-active" id="tabBtnBeranda" onclick="switchLandingTab('Beranda', this)"
+        type="button" aria-label="Beranda">
+        <span class="b-icon">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 20V10.5z" />
+            <path d="M9 21V12h6v9" />
+          </svg>
+        </span>
+        <span class="b-text">Beranda</span>
+      </button>
+      <button class="bottom-nav-tab" id="tabBtnUnit" onclick="switchLandingTab('Unit', this)" type="button"
+        aria-label="Katalog Unit">
+        <span class="b-icon">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </span>
+        <span class="b-text">Katalog Unit</span>
+      </button>
+      <button class="bottom-nav-tab" id="tabBtnFasilitas" onclick="switchLandingTab('Fasilitas', this)" type="button"
+        aria-label="Fasilitas">
+        <span class="b-icon">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+        </span>
+        <span class="b-text">Fasilitas</span>
+      </button>
+      <button class="bottom-nav-tab" id="tabBtnSuratCinta" onclick="switchLandingTab('SuratCinta', this)" type="button"
+        aria-label="Surat Cinta">
+        <span class="b-icon">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+        </span>
+        <span class="b-text">Surat Cinta</span>
+      </button>
+    </div>
+    <div class="bottom-bar-siteplan-action" id="bottomBarSiteplanAction">
+      <button type="button" class="btn-primary-forest siteplan-bottom-cta" id="btnSiteplanBottomDetail"
+        onclick="openSiteplanSelectedUnitDetail()">
+        <span id="btnSiteplanBottomDetailText">Lihat Detail Unit</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Floating Quick Navigation Action Button (Return to Welcome / Tour) -->
+  <div class="floating-return-widget has-bottom-bar" id="floatingReturnWidget" style="display: block;">
+    <!-- Popover Menu -->
+    <div class="floating-return-menu" id="floatingReturnMenu" aria-hidden="true">
+      <div class="return-menu-header">
+        <span class="return-menu-title">NAVIGASI CEPAT</span>
+        <button class="return-menu-close" id="closeReturnMenuBtn" type="button" aria-label="Tutup menu">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <button class="return-menu-item" id="btnReturnToWelcome" type="button">
+        <div class="menu-item-icon">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"></path>
+            <path d="M9 21V10h6v11"></path>
+            <circle cx="10" cy="15" r="1" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div class="menu-item-text">
+          <span class="item-title">Pintu Utama (Welcome)</span>
+          <span class="item-desc">Kembali ke animasi pintu emas The Park</span>
+        </div>
+      </button>
+      <button class="return-menu-item" id="btnReturnToTour" type="button">
+        <div class="menu-item-icon">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <div class="menu-item-text">
+          <span class="item-title">Mulai Ulang Tur Rumah</span>
+          <span class="item-desc">Mulai dari Ruang 1 sebelum konfigurasi</span>
+        </div>
+      </button>
+      <button class="return-menu-item" id="btnReturnToBeranda" type="button">
+        <div class="menu-item-icon">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+        </div>
+        <div class="menu-item-text">
+          <span class="item-title">Halaman Beranda</span>
+          <span class="item-desc">Katalog unit, 99 keunggulan &amp; fasilitas</span>
+        </div>
+      </button>
+      <button class="return-menu-item" id="btnOpenPageGuide" type="button"
+        onclick="closeReturnMenu(); openPageGuideForCurrent();">
+        <div class="menu-item-icon">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.6 9a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.8" stroke-linecap="round"></path>
+            <line x1="12" y1="17" x2="12" y2="17.01" stroke-linecap="round" stroke-width="2.6"></line>
+          </svg>
+        </div>
+        <div class="menu-item-text">
+          <span class="item-title">Panduan Halaman</span>
+          <span class="item-desc">Lihat kembali petunjuk singkat halaman ini</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Floating Trigger Button (FAB): Arched Door Logo Only -->
+    <button class="floating-return-btn floating-return-door-only" id="floatingReturnBtn" type="button"
+      title="Kembali ke Awal / Pintu Utama" aria-label="Pintu Awal">
+      <span class="floating-door-portal" aria-hidden="true">
+        <img src="assets/drive/logo-door.png" alt="" class="floating-door-logo" />
+      </span>
+    </button>
+  </div>
+  </div>
+
+  <!-- ================================================================
+           SURAT UNTUK CALON PENGHUNI POP UP MODAL
+           ================================================================ -->
+  <div class="surat-modal-backdrop" id="suratPrologueModal" onclick="handleSuratModalBackdropClick(event)">
+    <div class="surat-modal-card" role="dialog" aria-modal="true" aria-label="Surat untuk calon penghuni"
+      onclick="event.stopPropagation()">
+      <button type="button" class="surat-modal-close-btn" aria-label="Tutup Surat" onclick="closeSuratPrologueModal()"
+        title="Tutup Surat">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div class="surat-modal-letter">
+        <div class="surat-wax-seal">
+          <img src="assets/drive/logo-tpt.png" alt="The Park Townhouse Seal" class="wax-seal-img" />
+          <div class="wax-seal-meta">
+            <span class="wax-badge">DOKUMEN RESMI · SUKOHARJO</span>
+            <span class="wax-date">18 November 2026</span>
+          </div>
+        </div>
+
+        <div class="surat-letter-head">
+          <span class="surat-kicker">SURAT UNTUK CALON PENGHUNI</span>
+          <h2 class="surat-headline">Sebuah alamat.<br />Begitu banyak arti.</h2>
+          <p class="surat-subline">Japandi Modern · Nagoya · Osaka · Tokyo · Sukoharjo</p>
+        </div>
+
+        <div class="surat-letter-body">
+          <p class="surat-lead">
+            Untuk Anda yang ingin menemukan tempat pulang,
+          </p>
+          <p>
+            Barangkali rumah yang Anda inginkan sederhana: ruang untuk meletakkan lelah, berkumpul bersama orang
+            terdekat, dan lingkungan yang membuat keseharian mengalir tenang.
+          </p>
+          <blockquote class="surat-pullquote">
+            "Semoga Anda menemukan bukan hanya rumah yang menarik untuk dilihat, tetapi rumah yang terasa tepat untuk
+            dijalani."
+          </blockquote>
+          <p>
+            Dengan arsitektur Japandi Modern dua lantai dan garasi dalam, The Park Townhouse menghadirkan fungsi ruang
+            yang hangat. Tiga klaster membawa ritme tersendiri: <strong>Nagoya</strong> dekat fasilitas bersama,
+            <strong>Osaka</strong> selaras denyut koridor kota, dan <strong>Tokyo</strong> menghadirkan ketenangan
+            privat. Cukup temukan yang paling sesuai dengan cara Anda menjalani hari.
+          </p>
+          <div class="surat-signature-block">
+            <span class="sig-note">Dengan hangat,</span>
+            <strong class="sig-name">The Park Townhouse Sukoharjo</strong>
+            <span class="sig-clusters">NAGOYA · OSAKA · TOKYO</span>
+          </div>
         </div>
       </div>
 
-      <!-- ================================================================
-           SURAT UNTUK CALON PENGHUNI POP UP MODAL
+      <button type="button" class="btn-surat-modal-proceed" onclick="closeSuratPrologueModal()">
+        <span>Lanjut Eksplorasi Kawasan &amp; Keunggulan</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================================================================
+           SAVED CONFIGURATION BOOKMARK DRAWER / MODAL
            ================================================================ -->
-      <div class="surat-modal-backdrop" id="suratPrologueModal" onclick="handleSuratModalBackdropClick(event)">
-        <div class="surat-modal-card" role="dialog" aria-modal="true" aria-label="Surat untuk calon penghuni"
-          onclick="event.stopPropagation()">
-          <button type="button" class="surat-modal-close-btn" aria-label="Tutup Surat" onclick="closeSuratPrologueModal()"
-            title="Tutup Surat">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+  <div class="saved-config-modal-backdrop" id="savedConfigModal" onclick="closeSavedConfigModal(event)"
+    style="display: none;">
+    <div class="saved-config-drawer" onclick="event.stopPropagation()">
+      <div class="drawer-header">
+        <div class="drawer-header-left">
+          <span class="drawer-badge">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"
+              style="display:inline-block; vertical-align:middle; margin-right:4px;">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+            Konfigurasi Rumah Pilihan
+          </span>
+          <h3 class="drawer-title" id="drawerUnitTitle">The Park Townhouse</h3>
+        </div>
+        <button class="drawer-close-btn" onclick="closeSavedConfigModal()" type="button">×</button>
+      </div>
+
+      <div class="drawer-body" id="drawerBody">
+        <div class="saved-item-row">
+          <span>Klaster &amp; Unit:</span>
+          <strong id="savedItemCluster">Nagoya B.02–B.04 (LB 75 m²)</strong>
+        </div>
+        <div class="saved-item-row">
+          <span>Kavling Terpilih:</span>
+          <strong id="savedItemLot">Kavling B.04 · LT 90 m²</strong>
+        </div>
+        <div class="saved-item-row">
+          <span>Harga Cash Keras:</span>
+          <strong id="savedItemPrice">Rp 650 Juta</strong>
+        </div>
+        <div class="saved-item-row">
+          <span>Skema Pembayaran:</span>
+          <strong id="savedItemPayment">Cash Keras (Pelunasan 1 Bulan)</strong>
+        </div>
+        <div class="saved-item-row">
+          <span>Estimasi Angsuran:</span>
+          <strong id="savedItemInstallment">Lunas 30 Hari</strong>
+        </div>
+
+        <!-- Custom Room Renaming Display -->
+        <div class="saved-rooms-box">
+          <span class="saved-rooms-title">Denah &amp; Nama Ruangan Kustom:</span>
+          <ul class="saved-rooms-list" id="savedRoomsList">
+            <li>Ruangan 01: Kamar Utama</li>
+            <li>Ruangan 02: Kamar Anak</li>
+            <li>Ruangan 03: Studio Kreatif</li>
+            <li>Taman: Taman Kering</li>
+          </ul>
+        </div>
+
+        <!-- Add-ons Selection -->
+        <div class="saved-addons-box" id="savedAddonsBox">
+          <span class="saved-rooms-title">Item Tambahan Terpilih:</span>
+          <div id="savedAddonsList" class="saved-addons-list">
+            <span class="addon-tag-pill">Standard Unit Spec</span>
+          </div>
+        </div>
+
+        <!-- Consultation Direct Action -->
+        <div class="drawer-cta-actions">
+          <button class="btn-primary-forest" type="button" onclick="sendSavedConfigToWA()">
+            <span>Kirim Konfigurasi ke WhatsApp Marketing</span>
+          </button>
+          <button class="btn-back-outline" type="button" onclick="reopenStoryTour()">
+            <span>Buka Tur 360 &amp; Kustomisasi Ulang</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DENAH SPEC MODAL (FLOOR PLAN PREVIEW) -->
+  <div class="saved-config-modal-backdrop" id="denahSpecModal" onclick="closeSpecDenahModal(event)"
+    style="display: none;">
+    <div class="saved-config-drawer" onclick="event.stopPropagation()">
+      <div class="drawer-header">
+        <div class="drawer-header-left">
+          <span class="drawer-badge">Denah Arsitektur Resmi</span>
+          <h3 class="drawer-title" id="denahSpecModalTitle">Denah Tipe 60 / 63</h3>
+        </div>
+        <button class="drawer-close-btn" onclick="closeSpecDenahModal()" type="button">×</button>
+      </div>
+      <div class="drawer-body">
+        <div class="spec-image-box"
+          style="margin-bottom: 12px; border-radius: 12px; overflow: hidden; border: 1px solid #e8e2d5; background: #ffffff;">
+          <img id="denahSpecModalImg" src="assets/drive/denah-tipe60.jpg?v=20261203_official_renders"
+            alt="Denah Arsitektur" style="width: 100%; height: auto; display: block;" />
+        </div>
+        <div id="denahSpecModalDetails" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        <div class="drawer-cta-actions" style="margin-top: 14px;">
+          <button class="btn-primary-forest" type="button" id="btnSelectFromDenahModal"
+            onclick="confirmUnitFromDenahModal()">
+            <span id="denahSpecCtaText">Pesan Kavling + Denah Ini</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+           UNIT PHOTO LIGHTBOX MODAL (INTERACTIVE FULLSCREEN VIEWER)
+           ================================================================ -->
+  <div class="photo-lightbox-backdrop" id="unitPhotoLightboxModal" onclick="closeUnitPhotoLightbox(event)"
+    style="display: none;">
+    <div class="photo-lightbox-dialog" onclick="event.stopPropagation()">
+      <div class="photo-lightbox-header">
+        <div class="lightbox-title-wrap">
+          <span class="lightbox-kicker" id="lightboxClusterKicker">KLASTER NAGOYA · KAVLING A.02</span>
+          <h3 class="lightbox-caption" id="lightboxCaption">Fasad Depan Japandi Modern</h3>
+        </div>
+        <div class="lightbox-header-actions">
+          <span class="lightbox-counter" id="lightboxCounter">1 / 5</span>
+          <button type="button" class="btn-lightbox-close" onclick="closeUnitPhotoLightbox()"
+            aria-label="Tutup Tampilan Foto">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
           </button>
-
-          <div class="surat-modal-letter">
-            <div class="surat-wax-seal">
-              <img src="assets/drive/logo-tpt.png" alt="The Park Townhouse Seal" class="wax-seal-img" />
-              <div class="wax-seal-meta">
-                <span class="wax-badge">DOKUMEN RESMI · SUKOHARJO</span>
-                <span class="wax-date">18 November 2026</span>
-              </div>
-            </div>
-
-            <div class="surat-letter-head">
-              <span class="surat-kicker">SURAT UNTUK CALON PENGHUNI</span>
-              <h2 class="surat-headline">Sebuah alamat.<br />Begitu banyak arti.</h2>
-              <p class="surat-subline">Japandi Modern · Nagoya · Osaka · Tokyo · Sukoharjo</p>
-            </div>
-
-            <div class="surat-letter-body">
-              <p class="surat-lead">
-                Untuk Anda yang ingin menemukan tempat pulang,
-              </p>
-              <p>
-                Barangkali rumah yang Anda inginkan sederhana: ruang untuk meletakkan lelah, berkumpul bersama orang
-                terdekat, dan lingkungan yang membuat keseharian mengalir tenang.
-              </p>
-              <blockquote class="surat-pullquote">
-                "Semoga Anda menemukan bukan hanya rumah yang menarik untuk dilihat, tetapi rumah yang terasa tepat untuk
-                dijalani."
-              </blockquote>
-              <p>
-                Dengan arsitektur Japandi Modern dua lantai dan garasi dalam, The Park Townhouse menghadirkan fungsi ruang
-                yang hangat. Tiga klaster membawa ritme tersendiri: <strong>Nagoya</strong> dekat fasilitas bersama,
-                <strong>Osaka</strong> selaras denyut koridor kota, dan <strong>Tokyo</strong> menghadirkan ketenangan
-                privat. Cukup temukan yang paling sesuai dengan cara Anda menjalani hari.
-              </p>
-              <div class="surat-signature-block">
-                <span class="sig-note">Dengan hangat,</span>
-                <strong class="sig-name">The Park Townhouse Sukoharjo</strong>
-                <span class="sig-clusters">NAGOYA · OSAKA · TOKYO</span>
-              </div>
-            </div>
-          </div>
-
-          <button type="button" class="btn-surat-modal-proceed" onclick="closeSuratPrologueModal()">
-            <span>Lanjut Eksplorasi Kawasan &amp; Keunggulan</span>
-          </button>
         </div>
       </div>
 
-      <!-- ================================================================
-           SAVED CONFIGURATION BOOKMARK DRAWER / MODAL
-           ================================================================ -->
-      <div class="saved-config-modal-backdrop" id="savedConfigModal" onclick="closeSavedConfigModal(event)"
-        style="display: none;">
-        <div class="saved-config-drawer" onclick="event.stopPropagation()">
-          <div class="drawer-header">
-            <div class="drawer-header-left">
-              <span class="drawer-badge">
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"
-                  style="display:inline-block; vertical-align:middle; margin-right:4px;">
-                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-                </svg>
-                Konfigurasi Rumah Pilihan
-              </span>
-              <h3 class="drawer-title" id="drawerUnitTitle">The Park Townhouse</h3>
-            </div>
-            <button class="drawer-close-btn" onclick="closeSavedConfigModal()" type="button">×</button>
-          </div>
-
-          <div class="drawer-body" id="drawerBody">
-            <div class="saved-item-row">
-              <span>Klaster &amp; Unit:</span>
-              <strong id="savedItemCluster">Nagoya B.02–B.04 (LB 75 m²)</strong>
-            </div>
-            <div class="saved-item-row">
-              <span>Kavling Terpilih:</span>
-              <strong id="savedItemLot">Kavling B.04 · LT 90 m²</strong>
-            </div>
-            <div class="saved-item-row">
-              <span>Harga Cash Keras:</span>
-              <strong id="savedItemPrice">Rp 650 Juta</strong>
-            </div>
-            <div class="saved-item-row">
-              <span>Skema Pembayaran:</span>
-              <strong id="savedItemPayment">Cash Keras (Pelunasan 1 Bulan)</strong>
-            </div>
-            <div class="saved-item-row">
-              <span>Estimasi Angsuran:</span>
-              <strong id="savedItemInstallment">Lunas 30 Hari</strong>
-            </div>
-
-            <!-- Custom Room Renaming Display -->
-            <div class="saved-rooms-box">
-              <span class="saved-rooms-title">Denah &amp; Nama Ruangan Kustom:</span>
-              <ul class="saved-rooms-list" id="savedRoomsList">
-                <li>Ruangan 01: Kamar Utama</li>
-                <li>Ruangan 02: Kamar Anak</li>
-                <li>Ruangan 03: Studio Kreatif</li>
-                <li>Taman: Taman Kering</li>
-              </ul>
-            </div>
-
-            <!-- Add-ons Selection -->
-            <div class="saved-addons-box" id="savedAddonsBox">
-              <span class="saved-rooms-title">Item Tambahan Terpilih:</span>
-              <div id="savedAddonsList" class="saved-addons-list">
-                <span class="addon-tag-pill">Standard Unit Spec</span>
-              </div>
-            </div>
-
-            <!-- Consultation Direct Action -->
-            <div class="drawer-cta-actions">
-              <button class="btn-primary-forest" type="button" onclick="sendSavedConfigToWA()">
-                <span>Kirim Konfigurasi ke WhatsApp Marketing</span>
-              </button>
-              <button class="btn-back-outline" type="button" onclick="reopenStoryTour()">
-                <span>Buka Tur 360 &amp; Kustomisasi Ulang</span>
-              </button>
-            </div>
-          </div>
+      <div class="photo-lightbox-stage">
+        <div class="photo-lightbox-img-wrap">
+          <img id="lightboxMainImg" src="assets/drive/house.jpeg?v=20261203_official_renders" alt="Foto Unit"
+            class="lightbox-main-img" />
         </div>
       </div>
 
-      <!-- DENAH SPEC MODAL (FLOOR PLAN PREVIEW) -->
-      <div class="saved-config-modal-backdrop" id="denahSpecModal" onclick="closeSpecDenahModal(event)"
-        style="display: none;">
-        <div class="saved-config-drawer" onclick="event.stopPropagation()">
-          <div class="drawer-header">
-            <div class="drawer-header-left">
-              <span class="drawer-badge">Denah Arsitektur Resmi</span>
-              <h3 class="drawer-title" id="denahSpecModalTitle">Denah Tipe 60 / 63</h3>
-            </div>
-            <button class="drawer-close-btn" onclick="closeSpecDenahModal()" type="button">×</button>
-          </div>
-          <div class="drawer-body">
-            <div class="spec-image-box"
-              style="margin-bottom: 12px; border-radius: 12px; overflow: hidden; border: 1px solid #e8e2d5; background: #ffffff;">
-              <img id="denahSpecModalImg" src="assets/drive/denah-tipe60.jpg?v=20261203_official_renders"
-                alt="Denah Arsitektur" style="width: 100%; height: auto; display: block;" />
-            </div>
-            <div id="denahSpecModalDetails" style="display: flex; flex-direction: column; gap: 8px;"></div>
-            <div class="drawer-cta-actions" style="margin-top: 14px;">
-              <button class="btn-primary-forest" type="button" id="btnSelectFromDenahModal"
-                onclick="confirmUnitFromDenahModal()">
-                <span id="denahSpecCtaText">Pesan Kavling + Denah Ini</span>
-              </button>
-            </div>
-          </div>
-        </div>
+      <!-- Bottom Thumbnails Navigation Strip in Lightbox -->
+      <div class="photo-lightbox-thumbs" id="lightboxThumbStrip">
+        <!-- Dynamic thumbnails -->
       </div>
+    </div>
+  </div>
 
-      <!-- ================================================================
-           UNIT PHOTO LIGHTBOX MODAL (INTERACTIVE FULLSCREEN VIEWER)
-           ================================================================ -->
-      <div class="photo-lightbox-backdrop" id="unitPhotoLightboxModal" onclick="closeUnitPhotoLightbox(event)"
-        style="display: none;">
-        <div class="photo-lightbox-dialog" onclick="event.stopPropagation()">
-          <div class="photo-lightbox-header">
-            <div class="lightbox-title-wrap">
-              <span class="lightbox-kicker" id="lightboxClusterKicker">KLASTER NAGOYA · KAVLING A.02</span>
-              <h3 class="lightbox-caption" id="lightboxCaption">Fasad Depan Japandi Modern</h3>
-            </div>
-            <div class="lightbox-header-actions">
-              <span class="lightbox-counter" id="lightboxCounter">1 / 5</span>
-              <button type="button" class="btn-lightbox-close" onclick="closeUnitPhotoLightbox()"
-                aria-label="Tutup Tampilan Foto">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="photo-lightbox-stage">
-            <div class="photo-lightbox-img-wrap">
-              <img id="lightboxMainImg" src="assets/drive/house.jpeg?v=20261203_official_renders" alt="Foto Unit"
-                class="lightbox-main-img" />
-            </div>
-          </div>
-
-          <!-- Bottom Thumbnails Navigation Strip in Lightbox -->
-          <div class="photo-lightbox-thumbs" id="lightboxThumbStrip">
-            <!-- Dynamic thumbnails -->
-          </div>
-        </div>
-      </div>
-
-      <!-- ================================================================
+  <!-- ================================================================
            HALAMAN UNIT TERSIMPAN (SAVED UNITS)
            ================================================================ -->
-      <div class="saved-units-page" id="savedUnitsModal" style="display: none;" aria-hidden="true">
-        <div class="saved-page-topbar">
-          <button type="button" class="btn-detail-nav-back btn-back-icon-only" onclick="closeSavedUnitsModal()"
-            title="Kembali" aria-label="Kembali">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-              <path d="M14 6L8 12L14 18" stroke="#f7ecd6" stroke-width="3.8" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </button>
-          <h2 class="saved-page-title">Unit Tersimpan (<span id="savedUnitsHeaderCount">0</span>)</h2>
-          <div style="width: 44px; flex-shrink: 0;"></div>
-        </div>
-        <div class="saved-page-scroll">
-          <div class="saved-page-hero">
-            <span class="saved-page-eyebrow">UNIT PILIHAN ANDA</span>
-            <p class="saved-page-sub">Bandingkan unit yang Anda simpan, lalu lanjutkan ke detail unit atau WhatsApp
-              tim pemasaran.</p>
-          </div>
-          <div class="saved-page-list" id="savedUnitsListContainer">
-            <!-- Populated dynamically via app.js -->
-          </div>
-        </div>
+  <div class="saved-units-page" id="savedUnitsModal" style="display: none;" aria-hidden="true">
+    <div class="saved-page-topbar">
+      <button type="button" class="btn-detail-nav-back btn-back-icon-only" onclick="closeSavedUnitsModal()"
+        title="Kembali" aria-label="Kembali">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <path d="M14 6L8 12L14 18" stroke="#f7ecd6" stroke-width="3.8" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+      <h2 class="saved-page-title">Unit Tersimpan (<span id="savedUnitsHeaderCount">0</span>)</h2>
+      <div style="width: 44px; flex-shrink: 0;"></div>
+    </div>
+    <div class="saved-page-scroll">
+      <div class="saved-page-hero">
+        <span class="saved-page-eyebrow">UNIT PILIHAN ANDA</span>
+        <p class="saved-page-sub">Bandingkan unit yang Anda simpan, lalu lanjutkan ke detail unit atau WhatsApp
+          tim pemasaran.</p>
       </div>
+      <div class="saved-page-list" id="savedUnitsListContainer">
+        <!-- Populated dynamically via app.js -->
+      </div>
+    </div>
+  </div>
 
-      <!-- ================================================================
+  <!-- ================================================================
            MODAL SHARE & KODE REFERRAL (GLOBAL ACROSS ALL PAGES)
            ================================================================ -->
-      <div class="global-share-modal-backdrop" id="globalShareModal" onclick="closeGlobalShareModal(event)"
-        style="display: none;">
-        <div class="global-share-sheet" onclick="event.stopPropagation()">
-          <div class="share-sheet-header">
-            <div class="share-header-left">
-              <span class="share-eyebrow">PROGRAM REFERRAL RESMI</span>
-              <h3 class="share-sheet-title">Bagikan &amp; Dapatkan Referral</h3>
-            </div>
-            <button class="share-close-btn" onclick="closeGlobalShareModal()" type="button" aria-label="Tutup"
-              style="display:none;"></button>
+  <div class="global-share-modal-backdrop" id="globalShareModal" onclick="closeGlobalShareModal(event)"
+    style="display: none;">
+    <div class="global-share-sheet" onclick="event.stopPropagation()">
+      <div class="share-sheet-header">
+        <div class="share-header-left">
+          <span class="share-eyebrow">PROGRAM REFERRAL RESMI</span>
+          <h3 class="share-sheet-title">Bagikan &amp; Dapatkan Referral</h3>
+        </div>
+        <button class="share-close-btn" onclick="closeGlobalShareModal()" type="button" aria-label="Tutup"
+          style="display:none;"></button>
+      </div>
+      <div class="share-sheet-body">
+        <!-- Referral Code Box -->
+        <div class="share-ref-box">
+          <span class="share-ref-label">KODE REFERRAL ANDA</span>
+          <div class="share-ref-code-row">
+            <span class="share-ref-code" id="globalReferralCode">TPT-REF-8821</span>
+            <button class="share-copy-btn" id="copyRefCodeBtn" onclick="copyReferralCode()" type="button">
+              Salin Kode
+            </button>
           </div>
-          <div class="share-sheet-body">
-            <!-- Referral Code Box -->
-            <div class="share-ref-box">
-              <span class="share-ref-label">KODE REFERRAL ANDA</span>
-              <div class="share-ref-code-row">
-                <span class="share-ref-code" id="globalReferralCode">TPT-REF-8821</span>
-                <button class="share-copy-btn" id="copyRefCodeBtn" onclick="copyReferralCode()" type="button">
-                  Salin Kode
-                </button>
-              </div>
-              <p class="share-ref-desc">Setiap rekomendasi yang bertransaksi berhak atas reward apresiasi referral resmi
-                The Park Townhouse.</p>
-            </div>
+          <p class="share-ref-desc">Setiap rekomendasi yang bertransaksi berhak atas reward apresiasi referral resmi
+            The Park Townhouse.</p>
+        </div>
 
-            <!-- Share Link Box -->
-            <div class="share-link-box">
-              <span class="share-link-label">TAUTAN HALAMAN INI</span>
-              <div class="share-link-row">
-                <input type="text" class="share-link-input" id="sharePageLinkInput" aria-label="Tautan halaman referral"
-                  readonly value="https://theparktownhouse.com/?ref=TPT-REF-8821" />
-                <button class="share-copy-link-btn" id="copyShareLinkBtn" onclick="copySharePageLink()" type="button">
-                  Salin
-                </button>
-              </div>
-            </div>
-
-            <!-- Share Actions (WhatsApp & Web Share) -->
-            <div class="share-actions-grid">
-              <button class="btn-share-wa" onclick="shareViaWhatsApp()" type="button">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                  <path
-                    d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
-                </svg>
-                <span>Bagikan ke WhatsApp</span>
-              </button>
-              <button class="btn-share-native" onclick="shareViaNativeAPI()" type="button">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="18" cy="5" r="3" />
-                  <circle cx="6" cy="12" r="3" />
-                  <circle cx="18" cy="19" r="3" />
-                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-                </svg>
-                <span>Bagikan Lainnya</span>
-              </button>
-            </div>
+        <!-- Share Link Box -->
+        <div class="share-link-box">
+          <span class="share-link-label">TAUTAN HALAMAN INI</span>
+          <div class="share-link-row">
+            <input type="text" class="share-link-input" id="sharePageLinkInput" aria-label="Tautan halaman referral"
+              readonly value="https://theparktownhouse.com/?ref=TPT-REF-8821" />
+            <button class="share-copy-link-btn" id="copyShareLinkBtn" onclick="copySharePageLink()" type="button">
+              Salin
+            </button>
           </div>
         </div>
-      </div>
 
-      <!-- ================================================================
+        <!-- Share Actions (WhatsApp & Web Share) -->
+        <div class="share-actions-grid">
+          <button class="btn-share-wa" onclick="shareViaWhatsApp()" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path
+                d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
+            </svg>
+            <span>Bagikan ke WhatsApp</span>
+          </button>
+          <button class="btn-share-native" onclick="shareViaNativeAPI()" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>Bagikan Lainnya</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
            BUYER AUTH PAGE (Login, Daftar, Akun) - Full Page, Not A Popup
            ================================================================ -->
-      <div class="auth-page-view" id="authView" style="display: none;" aria-hidden="true">
-        <div class="auth-shell">
-          <div class="auth-panel">
-            <div class="auth-panel-top">
-              <button type="button" class="auth-back-btn" onclick="closeAuthPage()" title="Kembali"
-                aria-label="Kembali ke halaman sebelumnya">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
-                  <path d="M14 6L8 12L14 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </button>
-              <span class="auth-brand">THE PARK TOWNHOUSE</span>
-            </div>
-
-            <div class="auth-scroll">
-              <div class="auth-hero">
-                <span class="auth-eyebrow" id="authEyebrow">AKUN PEMBELI</span>
-                <h3 class="auth-heading" id="authHeading">Masuk ke Akun Anda</h3>
-                <p class="auth-sub" id="authSubheading">Lanjutkan booking unit dan pantau proses pembayaran.</p>
-              </div>
-
-              <div class="auth-pending" id="authPendingChip" style="display: none;">
-                <span class="auth-pending-label">Booking menunggu</span>
-                <strong id="authPendingText"></strong>
-              </div>
-
-              <form class="auth-form" id="authLoginForm" onsubmit="submitLogin(event)" novalidate>
-                <label class="auth-label" for="authLoginEmail">Email</label>
-                <input class="auth-input" type="email" id="authLoginEmail" autocomplete="email" inputmode="email"
-                  placeholder="nama@email.com" required />
-                <label class="auth-label" for="authLoginPassword">Kata Sandi</label>
-                <input class="auth-input" type="password" id="authLoginPassword" autocomplete="current-password"
-                  placeholder="Minimal 6 karakter" required />
-                <div class="auth-inline-row">
-                  <button type="button" class="auth-forgot-btn" onclick="handleForgotPassword()">Lupa kata
-                    sandi?</button>
-                </div>
-                <p class="auth-error" id="authLoginError" role="alert" style="display: none;"></p>
-                <button type="submit" class="auth-submit">Masuk</button>
-                <div class="auth-divider" role="separator" aria-label="atau"><span>atau</span></div>
-                <div class="auth-social-row">
-                  <button type="button" class="auth-social-btn" disabled aria-disabled="true" title="Segera hadir">
-                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                      <path fill="#4285F4"
-                        d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.09 3.57-5.17 3.57-8.82z" />
-                      <path fill="#34A853"
-                        d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.87-3.01c-1.08.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.29v3.11A12 12 0 0 0 12 24z" />
-                      <path fill="#FBBC05"
-                        d="M5.27 14.27a7.2 7.2 0 0 1 0-4.54V6.62H1.29a12 12 0 0 0 0 10.76l3.98-3.11z" />
-                      <path fill="#EA4335"
-                        d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44A11.95 11.95 0 0 0 12 0 12 12 0 0 0 1.29 6.62l3.98 3.11C6.22 6.88 8.87 4.77 12 4.77z" />
-                    </svg>
-                    <span>Google</span>
-                    <small>Segera</small>
-                  </button>
-                  <button type="button" class="auth-social-btn" disabled aria-disabled="true" title="Segera hadir">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="#1877F2" aria-hidden="true">
-                      <path
-                        d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.49h-2.79V24C19.61 23.09 24 18.1 24 12.07z" />
-                    </svg>
-                    <span>Facebook</span>
-                    <small>Segera</small>
-                  </button>
-                </div>
-                <p class="auth-switch">Belum punya akun?
-                  <button type="button" class="auth-switch-btn" onclick="setAuthMode('register')">Daftar
-                    sekarang</button>
-                </p>
-              </form>
-
-              <form class="auth-form" id="authRegisterForm" onsubmit="submitRegister(event)" novalidate
-                style="display: none;">
-                <label class="auth-label" for="authRegName">Nama Lengkap</label>
-                <input class="auth-input" type="text" id="authRegName" autocomplete="name" placeholder="Nama sesuai KTP"
-                  required />
-                <label class="auth-label" for="authRegEmail">Email</label>
-                <input class="auth-input" type="email" id="authRegEmail" autocomplete="email" inputmode="email"
-                  placeholder="nama@email.com" required />
-                <label class="auth-label" for="authRegPhone">Nomor WhatsApp</label>
-                <input class="auth-input" type="tel" id="authRegPhone" autocomplete="tel" inputmode="tel"
-                  placeholder="08xxxxxxxxxx" required />
-                <label class="auth-label" for="authRegPassword">Kata Sandi</label>
-                <input class="auth-input" type="password" id="authRegPassword" autocomplete="new-password"
-                  placeholder="Minimal 6 karakter" required />
-                <label class="auth-label" for="authRegConfirm">Ulangi Kata Sandi</label>
-                <input class="auth-input" type="password" id="authRegConfirm" autocomplete="new-password"
-                  placeholder="Ulangi kata sandi" required />
-                <p class="auth-error" id="authRegisterError" role="alert" style="display: none;"></p>
-                <button type="submit" class="auth-submit">Buat Akun</button>
-                <p class="auth-switch">Sudah punya akun?
-                  <button type="button" class="auth-switch-btn" onclick="setAuthMode('login')">Masuk di sini</button>
-                </p>
-              </form>
-
-              <form class="auth-form" id="authResetForm" onsubmit="submitPasswordReset(event)" novalidate
-                style="display: none;">
-                <label class="auth-label" for="authResetEmail">Email</label>
-                <input class="auth-input" type="email" id="authResetEmail" autocomplete="email" inputmode="email"
-                  placeholder="nama@email.com" required />
-                <label class="auth-label" for="authResetPassword">Kata Sandi Baru</label>
-                <input class="auth-input" type="password" id="authResetPassword" autocomplete="new-password"
-                  placeholder="Minimal 6 karakter" required />
-                <label class="auth-label" for="authResetConfirm">Ulangi Kata Sandi Baru</label>
-                <input class="auth-input" type="password" id="authResetConfirm" autocomplete="new-password"
-                  placeholder="Ulangi kata sandi baru" required />
-                <p class="auth-error" id="authResetError" role="alert" style="display: none;"></p>
-                <button type="submit" class="auth-submit">Simpan Kata Sandi</button>
-                <p class="auth-switch">Sudah ingat kata sandi?
-                  <button type="button" class="auth-switch-btn" onclick="setAuthMode('login')">Kembali masuk</button>
-                </p>
-              </form>
-
-              <div class="auth-account" id="authAccountPanel" style="display: none;">
-                <div class="auth-account-card">
-                  <span class="auth-account-label">Nama</span>
-                  <strong id="authAccountName">-</strong>
-                  <span class="auth-account-label">Email</span>
-                  <strong id="authAccountEmail">-</strong>
-                  <span class="auth-account-label">Nomor WhatsApp</span>
-                  <strong id="authAccountPhone">-</strong>
-                </div>
-                <button type="button" class="auth-submit" id="authContinuePendingBtn" onclick="continuePendingOrder()"
-                  style="display: none;">Lanjutkan ke Pembayaran</button>
-                <button type="button" class="auth-secondary-btn" onclick="startNewBookingFromAccount()">Lihat Katalog
-                  Unit</button>
-                <button type="button" class="auth-logout-btn" onclick="logoutUser()">Keluar Akun</button>
-              </div>
-
-              <p class="auth-note" id="authNote">Akun ini disimpan di perangkat Anda untuk keperluan demo. Kata sandi
-                disimpan sebagai hash, bukan teks asli. Jangan gunakan kata sandi akun penting Anda.</p>
-            </div>
-
-            <p class="auth-copyright">&copy; 2026 The Park Townhouse · PT Andara Rejo Makmur</p>
-          </div>
-
-          <aside class="auth-visual">
-            <img src="assets/drive/gate-senja.jpg" width="1651" height="953" fetchpriority="high"
-              alt="Gerbang utama The Park Townhouse saat senja" />
-            <div class="auth-visual-overlay">
-              <p class="auth-visual-eyebrow">SUKOHARJO · JAWA TENGAH</p>
-              <p class="auth-visual-quote">Hunian Japandi dengan one-gate RFID dan clubhouse pribadi.</p>
-            </div>
-          </aside>
-        </div>
-      </div>
-
-      <!-- ================================================================
-           PAYMENT PAGE (Ringkasan Booking + Midtrans Ready)
-           ================================================================ -->
-      <div class="payment-page-view" id="paymentView" style="display: none;" aria-hidden="true">
-        <div class="auth-topbar">
-          <button type="button" class="btn-detail-nav-back btn-back-icon-only" onclick="closePaymentPage()"
-            title="Kembali" aria-label="Kembali">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-              <path d="M14 6L8 12L14 18" stroke="#f7ecd6" stroke-width="3.8" stroke-linecap="round"
+  <div class="auth-page-view" id="authView" style="display: none;" aria-hidden="true">
+    <div class="auth-shell">
+      <div class="auth-panel">
+        <div class="auth-panel-top">
+          <button type="button" class="auth-back-btn" onclick="closeAuthPage()" title="Kembali"
+            aria-label="Kembali ke halaman sebelumnya">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+              <path d="M14 6L8 12L14 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
                 stroke-linejoin="round" />
             </svg>
           </button>
-          <h2 class="auth-topbar-title">Pembayaran</h2>
-          <div style="width: 44px; flex-shrink: 0;"></div>
+          <span class="auth-brand">THE PARK TOWNHOUSE</span>
         </div>
 
         <div class="auth-scroll">
           <div class="auth-hero">
-            <span class="auth-eyebrow">RINGKASAN BOOKING</span>
-            <h3 class="pay-unit-title" id="payUnitTitle">Unit</h3>
-            <p class="auth-sub">Periksa detail unit sebelum melanjutkan pembayaran booking fee.</p>
+            <span class="auth-eyebrow" id="authEyebrow">AKUN PEMBELI</span>
+            <h3 class="auth-heading" id="authHeading">Masuk ke Akun Anda</h3>
+            <p class="auth-sub" id="authSubheading">Lanjutkan booking unit dan pantau proses pembayaran.</p>
           </div>
 
-          <section class="pay-card" aria-label="Detail unit booking">
-            <span class="pay-card-eyebrow">DETAIL UNIT</span>
-            <div class="saved-item-row"><span>Paket</span><strong id="payTier">-</strong></div>
-            <div class="saved-item-row"><span>Luas Tanah</span><strong id="payLt">-</strong></div>
-            <div class="saved-item-row"><span>Luas Bangunan</span><strong id="payLb">-</strong></div>
-            <div class="saved-item-row"><span>Harga Pricelist</span><strong id="payPrice">-</strong></div>
-            <div class="saved-item-row"><span>Booking Fee</span><strong id="payFee">-</strong></div>
-          </section>
+          <div class="auth-pending" id="authPendingChip" style="display: none;">
+            <span class="auth-pending-label">Booking menunggu</span>
+            <strong id="authPendingText"></strong>
+          </div>
 
-          <section class="pay-card pay-visual-card" aria-label="Denah unit">
-            <span class="pay-card-eyebrow">DENAH UNIT</span>
-            <div class="pay-visual-head">
-              <strong id="payDenahTitle">Denah unit</strong>
-              <span class="pay-visual-pill" id="payDenahPill">-</span>
+          <form class="auth-form" id="authLoginForm" onsubmit="submitLogin(event)" novalidate>
+            <label class="auth-label" for="authLoginEmail">Email</label>
+            <input class="auth-input" type="email" id="authLoginEmail" autocomplete="email" inputmode="email"
+              placeholder="nama@email.com" required />
+            <label class="auth-label" for="authLoginPassword">Kata Sandi</label>
+            <input class="auth-input" type="password" id="authLoginPassword" autocomplete="current-password"
+              placeholder="Minimal 6 karakter" required />
+            <div class="auth-inline-row">
+              <button type="button" class="auth-forgot-btn" onclick="handleForgotPassword()">Lupa kata
+                sandi?</button>
             </div>
-            <figure class="pay-denah-frame" id="payDenahFrame"></figure>
-            <p class="pay-visual-note" id="payDenahNote"></p>
-          </section>
-
-          <section class="pay-card pay-visual-card" aria-label="Posisi kavling di site plan">
-            <span class="pay-card-eyebrow">POSISI KAVLING</span>
-            <div class="pay-visual-head">
-              <strong id="paySiteplanTitle">Site plan</strong>
-              <span class="pay-visual-pill" id="payLotPill">-</span>
+            <p class="auth-error" id="authLoginError" role="alert" style="display: none;"></p>
+            <button type="submit" class="auth-submit">Masuk</button>
+            <div class="auth-divider" role="separator" aria-label="atau"><span>atau</span></div>
+            <div class="auth-social-row">
+              <button type="button" class="auth-social-btn" disabled aria-disabled="true" title="Segera hadir">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path fill="#4285F4"
+                    d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.09 3.57-5.17 3.57-8.82z" />
+                  <path fill="#34A853"
+                    d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.87-3.01c-1.08.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.29v3.11A12 12 0 0 0 12 24z" />
+                  <path fill="#FBBC05" d="M5.27 14.27a7.2 7.2 0 0 1 0-4.54V6.62H1.29a12 12 0 0 0 0 10.76l3.98-3.11z" />
+                  <path fill="#EA4335"
+                    d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44A11.95 11.95 0 0 0 12 0 12 12 0 0 0 1.29 6.62l3.98 3.11C6.22 6.88 8.87 4.77 12 4.77z" />
+                </svg>
+                <span>Google</span>
+                <small>Segera</small>
+              </button>
+              <button type="button" class="auth-social-btn" disabled aria-disabled="true" title="Segera hadir">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="#1877F2" aria-hidden="true">
+                  <path
+                    d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.49h-2.79V24C19.61 23.09 24 18.1 24 12.07z" />
+                </svg>
+                <span>Facebook</span>
+                <small>Segera</small>
+              </button>
             </div>
-            <figure class="pay-siteplan-canvas" id="paySiteplanCanvas"></figure>
-            <div class="pay-siteplan-meta">
-              <span id="paySiteplanStatus">-</span>
-              <strong id="paySiteplanArea">-</strong>
+            <p class="auth-switch">Belum punya akun?
+              <button type="button" class="auth-switch-btn" onclick="setAuthMode('register')">Daftar
+                sekarang</button>
+            </p>
+          </form>
+
+          <form class="auth-form" id="authRegisterForm" onsubmit="submitRegister(event)" novalidate
+            style="display: none;">
+            <label class="auth-label" for="authRegName">Nama Lengkap</label>
+            <input class="auth-input" type="text" id="authRegName" autocomplete="name" placeholder="Nama sesuai KTP"
+              required />
+            <label class="auth-label" for="authRegEmail">Email</label>
+            <input class="auth-input" type="email" id="authRegEmail" autocomplete="email" inputmode="email"
+              placeholder="nama@email.com" required />
+            <label class="auth-label" for="authRegPhone">Nomor WhatsApp</label>
+            <input class="auth-input" type="tel" id="authRegPhone" autocomplete="tel" inputmode="tel"
+              placeholder="08xxxxxxxxxx" required />
+            <label class="auth-label" for="authRegPassword">Kata Sandi</label>
+            <input class="auth-input" type="password" id="authRegPassword" autocomplete="new-password"
+              placeholder="Minimal 6 karakter" required />
+            <label class="auth-label" for="authRegConfirm">Ulangi Kata Sandi</label>
+            <input class="auth-input" type="password" id="authRegConfirm" autocomplete="new-password"
+              placeholder="Ulangi kata sandi" required />
+            <p class="auth-error" id="authRegisterError" role="alert" style="display: none;"></p>
+            <button type="submit" class="auth-submit">Buat Akun</button>
+            <p class="auth-switch">Sudah punya akun?
+              <button type="button" class="auth-switch-btn" onclick="setAuthMode('login')">Masuk di sini</button>
+            </p>
+          </form>
+
+          <form class="auth-form" id="authResetForm" onsubmit="submitPasswordReset(event)" novalidate
+            style="display: none;">
+            <label class="auth-label" for="authResetEmail">Email</label>
+            <input class="auth-input" type="email" id="authResetEmail" autocomplete="email" inputmode="email"
+              placeholder="nama@email.com" required />
+            <label class="auth-label" for="authResetPassword">Kata Sandi Baru</label>
+            <input class="auth-input" type="password" id="authResetPassword" autocomplete="new-password"
+              placeholder="Minimal 6 karakter" required />
+            <label class="auth-label" for="authResetConfirm">Ulangi Kata Sandi Baru</label>
+            <input class="auth-input" type="password" id="authResetConfirm" autocomplete="new-password"
+              placeholder="Ulangi kata sandi baru" required />
+            <p class="auth-error" id="authResetError" role="alert" style="display: none;"></p>
+            <button type="submit" class="auth-submit">Simpan Kata Sandi</button>
+            <p class="auth-switch">Sudah ingat kata sandi?
+              <button type="button" class="auth-switch-btn" onclick="setAuthMode('login')">Kembali masuk</button>
+            </p>
+          </form>
+
+          <div class="auth-account" id="authAccountPanel" style="display: none;">
+            <div class="auth-account-card">
+              <span class="auth-account-label">Nama</span>
+              <strong id="authAccountName">-</strong>
+              <span class="auth-account-label">Email</span>
+              <strong id="authAccountEmail">-</strong>
+              <span class="auth-account-label">Nomor WhatsApp</span>
+              <strong id="authAccountPhone">-</strong>
             </div>
-          </section>
+            <button type="button" class="auth-submit" id="authContinuePendingBtn" onclick="continuePendingOrder()"
+              style="display: none;">Lanjutkan ke Pembayaran</button>
+            <button type="button" class="auth-secondary-btn" onclick="startNewBookingFromAccount()">Lihat Katalog
+              Unit</button>
+            <button type="button" class="auth-logout-btn" onclick="logoutUser()">Keluar Akun</button>
+          </div>
 
-          <section class="pay-card" id="paymentClaimReferralCard" aria-label="Klaim kode referal">
-            <span class="pay-card-eyebrow">PROGRAM REFERRAL</span>
-            <label class="usr-label" for="unitClaimRefInput">Klaim kode referal</label>
-            <div class="usr-claim-row">
-              <input type="text" class="usr-input" id="unitClaimRefInput" placeholder="Masukkan kode referal"
-                maxlength="24" autocomplete="off" />
-              <button type="button" class="usr-btn usr-btn--gold" id="unitClaimRefBtn"
-                onclick="claimUnitReferralCode()">Klaim</button>
-            </div>
-            <p class="usr-claim-status" id="unitClaimStatus" role="status" aria-live="polite">Belum ada kode
-              referal diklaim untuk unit ini.</p>
-          </section>
-
-          <section class="pay-card" aria-label="Metode pembayaran">
-            <span class="pay-card-eyebrow">PEMBAYARAN</span>
-            <div class="pay-midtrans">
-              <strong>Gateway Midtrans (Snap)</strong>
-              <p>Versi statis ini belum terhubung ke Midtrans. Integrasi produksi memerlukan client key dan server token
-                Midtrans yang tidak boleh ditanam di kode front-end.</p>
-              <span class="pay-midtrans-pill">Menunggu konfigurasi</span>
-            </div>
-            <button type="button" class="auth-submit" onclick="confirmBookingViaWhatsApp()">Konfirmasi Booking via
-              WhatsApp</button>
-            <button type="button" class="auth-secondary-btn" onclick="copyBookingSummary()">Salin Ringkasan
-              Booking</button>
-            <p class="pay-status-line" id="payStatusLine" role="status" aria-live="polite"></p>
-          </section>
-
-
-
-          <p class="auth-note">Booking fee dikonfirmasi oleh tim marketing PT Andara Rejo Makmur. Halaman ini tidak
-            memproses pembayaran tanpa kredensial Midtrans yang valid.</p>
+          <p class="auth-note" id="authNote">Akun ini disimpan di perangkat Anda untuk keperluan demo. Kata sandi
+            disimpan sebagai hash, bukan teks asli. Jangan gunakan kata sandi akun penting Anda.</p>
         </div>
+
+        <p class="auth-copyright">&copy; 2026 The Park Townhouse · PT Andara Rejo Makmur</p>
       </div>
 
-      <!-- ================================================================
-           MODAL SHEET
-           ================================================================ -->
-      <div class="modal-backdrop" id="modalBackdrop" onclick="closeQuickModal(event)">
-        <div class="modal-sheet" onclick="event.stopPropagation()">
-          <div class="modal-header">
-            <h3 class="modal-title" id="modalTitle">Rumah Saya</h3>
-            <button class="modal-close" onclick="closeQuickModal()" type="button">×</button>
-          </div>
-          <div id="modalBody"></div>
+      <aside class="auth-visual">
+        <img src="assets/drive/gate-senja.jpg" width="1651" height="953" fetchpriority="high"
+          alt="Gerbang utama The Park Townhouse saat senja" />
+        <div class="auth-visual-overlay">
+          <p class="auth-visual-eyebrow">SUKOHARJO · JAWA TENGAH</p>
+          <p class="auth-visual-quote">Hunian Japandi dengan one-gate RFID dan clubhouse pribadi.</p>
         </div>
-      </div>
-
-      <div class="photo-lightbox-backdrop floorplan-lightbox-backdrop" id="floorplanLightbox" hidden
-        onclick="closeFloorplanLightbox(event)" role="dialog" aria-modal="true" aria-labelledby="floorplanLightboxTitle">
-        <div class="photo-lightbox-dialog floorplan-lightbox-dialog" onclick="event.stopPropagation()">
-          <div class="photo-lightbox-header">
-            <div class="lightbox-title-wrap">
-              <span class="lightbox-kicker">DENAH ARSITEKTUR</span>
-              <h3 class="lightbox-caption" id="floorplanLightboxTitle">Denah Rumah</h3>
-            </div>
-            <div class="lightbox-header-actions">
-              <div class="floorplan-lightbox-zoom-controls" role="group" aria-label="Kontrol zoom denah">
-                <button type="button" class="floorplan-lightbox-zoom-btn" onclick="setFloorplanLightboxZoom(-1)"
-                  aria-label="Perkecil denah">-</button>
-                <span class="floorplan-lightbox-zoom-label" id="floorplanLightboxZoomLabel">100%</span>
-                <button type="button" class="floorplan-lightbox-zoom-btn" onclick="setFloorplanLightboxZoom(1)"
-                  aria-label="Perbesar denah">+</button>
-              </div>
-              <button type="button" class="btn-lightbox-close" onclick="closeFloorplanLightbox()"
-                aria-label="Tutup denah">&times;</button>
-            </div>
-          </div>
-          <div class="photo-lightbox-stage floorplan-lightbox-stage">
-            <img id="floorplanLightboxImg" class="lightbox-main-img" src="" alt="" />
-          </div>
-        </div>
-      </div>
-
-      <div class="cluster-lightbox-backdrop" id="clusterPhotoLightbox" hidden onclick="closeClusterPhotoLightbox(event)"
-        role="dialog" aria-modal="true" aria-labelledby="clusterLightboxTitle">
-        <div class="cluster-lightbox-dialog" onclick="event.stopPropagation()">
-          <div class="cluster-lightbox-header">
-            <div class="cluster-lightbox-heading">
-              <strong id="clusterLightboxTitle">Cluster Nagoya</strong>
-              <span id="clusterLightboxCounter">1 / 4</span>
-            </div>
-            <button type="button" class="cluster-lightbox-close" onclick="closeClusterPhotoLightbox()"
-              aria-label="Tutup foto">&times;</button>
-          </div>
-          <div class="cluster-lightbox-stage">
-            <button type="button" class="cluster-lightbox-nav is-prev" onclick="stepClusterLightbox(-1)"
-              aria-label="Foto sebelumnya">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-            <img id="clusterLightboxImg" src="" alt="" />
-            <button type="button" class="cluster-lightbox-nav is-next" onclick="stepClusterLightbox(1)"
-              aria-label="Foto berikutnya">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-          </div>
-          <p class="cluster-lightbox-caption" id="clusterLightboxCaption"></p>
-        </div>
-      </div>
-
+      </aside>
     </div>
   </div>
 
+  <!-- ================================================================
+           PAYMENT PAGE (Ringkasan Booking + Midtrans Ready)
+           ================================================================ -->
+  <div class="payment-page-view" id="paymentView" style="display: none;" aria-hidden="true">
+    <div class="auth-topbar">
+      <button type="button" class="btn-detail-nav-back btn-back-icon-only" onclick="closePaymentPage()" title="Kembali"
+        aria-label="Kembali">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <path d="M14 6L8 12L14 18" stroke="#f7ecd6" stroke-width="3.8" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+      <h2 class="auth-topbar-title">Pembayaran</h2>
+      <div style="width: 44px; flex-shrink: 0;"></div>
+    </div>
+
+    <div class="auth-scroll">
+      <div class="auth-hero">
+        <span class="auth-eyebrow">RINGKASAN BOOKING</span>
+        <h3 class="pay-unit-title" id="payUnitTitle">Unit</h3>
+        <p class="auth-sub">Periksa detail unit sebelum melanjutkan pembayaran booking fee.</p>
+      </div>
+
+      <section class="pay-card" aria-label="Detail unit booking">
+        <span class="pay-card-eyebrow">DETAIL UNIT</span>
+        <div class="saved-item-row"><span>Paket</span><strong id="payTier">-</strong></div>
+        <div class="saved-item-row"><span>Luas Tanah</span><strong id="payLt">-</strong></div>
+        <div class="saved-item-row"><span>Luas Bangunan</span><strong id="payLb">-</strong></div>
+        <div class="saved-item-row"><span>Harga Pricelist</span><strong id="payPrice">-</strong></div>
+        <div class="saved-item-row"><span>Booking Fee</span><strong id="payFee">-</strong></div>
+      </section>
+
+      <section class="pay-card pay-visual-card" aria-label="Denah unit">
+        <span class="pay-card-eyebrow">DENAH UNIT</span>
+        <div class="pay-visual-head">
+          <strong id="payDenahTitle">Denah unit</strong>
+          <span class="pay-visual-pill" id="payDenahPill">-</span>
+        </div>
+        <figure class="pay-denah-frame" id="payDenahFrame"></figure>
+        <p class="pay-visual-note" id="payDenahNote"></p>
+      </section>
+
+      <section class="pay-card pay-visual-card" aria-label="Posisi kavling di site plan">
+        <span class="pay-card-eyebrow">POSISI KAVLING</span>
+        <div class="pay-visual-head">
+          <strong id="paySiteplanTitle">Site plan</strong>
+          <span class="pay-visual-pill" id="payLotPill">-</span>
+        </div>
+        <figure class="pay-siteplan-canvas" id="paySiteplanCanvas"></figure>
+        <div class="pay-siteplan-meta">
+          <span id="paySiteplanStatus">-</span>
+          <strong id="paySiteplanArea">-</strong>
+        </div>
+      </section>
+
+      <section class="pay-card" id="paymentClaimReferralCard" aria-label="Klaim kode referal">
+        <span class="pay-card-eyebrow">PROGRAM REFERRAL</span>
+        <label class="usr-label" for="unitClaimRefInput">Klaim kode referal</label>
+        <div class="usr-claim-row">
+          <input type="text" class="usr-input" id="unitClaimRefInput" placeholder="Masukkan kode referal" maxlength="24"
+            autocomplete="off" />
+          <button type="button" class="usr-btn usr-btn--gold" id="unitClaimRefBtn"
+            onclick="claimUnitReferralCode()">Klaim</button>
+        </div>
+        <p class="usr-claim-status" id="unitClaimStatus" role="status" aria-live="polite">Belum ada kode
+          referal diklaim untuk unit ini.</p>
+      </section>
+
+      <section class="pay-card" aria-label="Metode pembayaran">
+        <span class="pay-card-eyebrow">PEMBAYARAN</span>
+        <div class="pay-midtrans">
+          <strong>Gateway Midtrans (Snap)</strong>
+          <p>Versi statis ini belum terhubung ke Midtrans. Integrasi produksi memerlukan client key dan server token
+            Midtrans yang tidak boleh ditanam di kode front-end.</p>
+          <span class="pay-midtrans-pill">Menunggu konfigurasi</span>
+        </div>
+        <button type="button" class="auth-submit" onclick="confirmBookingViaWhatsApp()">Konfirmasi Booking via
+          WhatsApp</button>
+        <button type="button" class="auth-secondary-btn" onclick="copyBookingSummary()">Salin Ringkasan
+          Booking</button>
+        <p class="pay-status-line" id="payStatusLine" role="status" aria-live="polite"></p>
+      </section>
+
+
+
+      <p class="auth-note">Booking fee dikonfirmasi oleh tim marketing PT Andara Rejo Makmur. Halaman ini tidak
+        memproses pembayaran tanpa kredensial Midtrans yang valid.</p>
+    </div>
+  </div>
+
+  <!-- ================================================================
+           MODAL SHEET
+           ================================================================ -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeQuickModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Rumah Saya</h3>
+        <button class="modal-close" onclick="closeQuickModal()" type="button">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="photo-lightbox-backdrop floorplan-lightbox-backdrop" id="floorplanLightbox" hidden
+    onclick="closeFloorplanLightbox(event)" role="dialog" aria-modal="true" aria-labelledby="floorplanLightboxTitle">
+    <div class="photo-lightbox-dialog floorplan-lightbox-dialog" onclick="event.stopPropagation()">
+      <div class="photo-lightbox-header">
+        <div class="lightbox-title-wrap">
+          <span class="lightbox-kicker">DENAH ARSITEKTUR</span>
+          <h3 class="lightbox-caption" id="floorplanLightboxTitle">Denah Rumah</h3>
+        </div>
+        <div class="lightbox-header-actions">
+          <div class="floorplan-lightbox-zoom-controls" role="group" aria-label="Kontrol zoom denah">
+            <button type="button" class="floorplan-lightbox-zoom-btn" onclick="setFloorplanLightboxZoom(-1)"
+              aria-label="Perkecil denah">-</button>
+            <span class="floorplan-lightbox-zoom-label" id="floorplanLightboxZoomLabel">100%</span>
+            <button type="button" class="floorplan-lightbox-zoom-btn" onclick="setFloorplanLightboxZoom(1)"
+              aria-label="Perbesar denah">+</button>
+          </div>
+          <button type="button" class="btn-lightbox-close" onclick="closeFloorplanLightbox()"
+            aria-label="Tutup denah">&times;</button>
+        </div>
+      </div>
+      <div class="photo-lightbox-stage floorplan-lightbox-stage">
+        <img id="floorplanLightboxImg" class="lightbox-main-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <div class="cluster-lightbox-backdrop" id="clusterPhotoLightbox" hidden onclick="closeClusterPhotoLightbox(event)"
+    role="dialog" aria-modal="true" aria-labelledby="clusterLightboxTitle">
+    <div class="cluster-lightbox-dialog" onclick="event.stopPropagation()">
+      <div class="cluster-lightbox-header">
+        <div class="cluster-lightbox-heading">
+          <strong id="clusterLightboxTitle">Cluster Nagoya</strong>
+          <span id="clusterLightboxCounter">1 / 4</span>
+        </div>
+        <button type="button" class="cluster-lightbox-close" onclick="closeClusterPhotoLightbox()"
+          aria-label="Tutup foto">&times;</button>
+      </div>
+      <div class="cluster-lightbox-stage">
+        <button type="button" class="cluster-lightbox-nav is-prev" onclick="stepClusterLightbox(-1)"
+          aria-label="Foto sebelumnya">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <img id="clusterLightboxImg" src="" alt="" />
+        <button type="button" class="cluster-lightbox-nav is-next" onclick="stepClusterLightbox(1)"
+          aria-label="Foto berikutnya">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+      <p class="cluster-lightbox-caption" id="clusterLightboxCaption"></p>
+    </div>
+  </div>
+
+  </div>
+  </div>
+
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261214_unit_detail_polish"></script>
+  <script src="app.js?v=20261215_map_radius_sync"></script>
 </body>
 
 </html>
