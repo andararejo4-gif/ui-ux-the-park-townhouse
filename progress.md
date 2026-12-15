@@ -7833,3 +7833,10 @@
   - Menambahkan `.social-latest-posts-wrap` berisi 3 kartu pratinjau postingan terakhir dummy `@theparktownhouse` (Instagram, TikTok, YouTube) di `#secMediaSosialResmi` pada [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html#L1867-L1904) dan CSS-nya di [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css#L36808-L36915).
 - Verification: `node --check app.js` dan brace balance `styles.css` (`depth: 0`) lulus; Playwright (`390x844` dan `1440x900`) lulus: `hasLogoEmblem: true`, `hasStageGrid: false`, `cartoRequests: []`, `loadedTiles: 7/7` (mobile) & `19/19` (desktop), `socialCardCount: 3`, `overflow: 0`, `pageErrors: 0`; ketiga aset gambar medsos `200 image/jpeg`.
 - Status: done
+
+### [2026-12-15] Progress #332: Rapikan posisi badge dan ukuran ikon .landing-bookmark-btn
+
+- Context: Badge angka pada `.landing-bookmark-btn.has-saved` sebelumnya memakai `top: -4px; right: -4px` terhadap kotak tombol 44x44px sehingga tampak melayang jauh dari ikon bookmark.
+- Changes: Menyamakan ukuran SVG `22x22px` untuk `.landing-navbar` dan `.unit-detail-floating-header`, serta memposisikan `.bookmark-badge` ke `top: 4px; right: 4px` dengan `min-width: 17px; height: 17px; padding: 0 4px; border: 1.5px solid #11332a` di [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css#L31424-L31448), lalu memperbarui query CSS ke `styles.css?v=20261215_bookmark_badge_align` di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html#L22).
+- Verification: Brace balance `styles.css` (`depth: 0`); Playwright (`390x844` dan `1440x900`) untuk `#landingBookmarkBtn` dan `#detailSavedUnitsBtn` lulus: `44x44px`, `svg: 22x22px`, `badgeTop: 4px`, `badgeRight: 4px`, `badgeH: 17px`, `overflow: 0`, `pageErrors: 0`.
+- Status: done

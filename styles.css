@@ -31422,9 +31422,30 @@ body,
 }
 
 .landing-navbar .landing-bookmark-btn svg,
-.landing-navbar .global-share-btn svg {
+.landing-navbar .global-share-btn svg,
+.unit-detail-floating-header .landing-bookmark-btn svg {
   width: 22px !important;
   height: 22px !important;
+  display: block !important;
+}
+
+.landing-navbar .landing-bookmark-btn.has-saved,
+.unit-detail-floating-header .landing-bookmark-btn.has-saved {
+  color: #f7ecd6 !important;
+}
+
+.landing-navbar .landing-bookmark-btn .bookmark-badge,
+.unit-detail-floating-header .landing-bookmark-btn .bookmark-badge {
+  top: 4px !important;
+  right: 4px !important;
+  min-width: 17px !important;
+  width: auto !important;
+  height: 17px !important;
+  padding: 0 4px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  border: 1.5px solid #11332a !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28) !important;
 }
 
 .landing-navbar .landing-account-btn.is-logged-in::after {
