@@ -7796,16 +7796,9 @@
 - Verification: Playwright di `390x844`, `1280x800`, dan `1440x900` mengonfirmasi `hasLogo: false`, `sideBySide: true` di desktop (`hintH: 44`, `doorW: 307/336`), `enteredRoom1: true` setelah klik pintu, `overflow: 0`, `errs: []`.
 - Status: done.
 
-### [2026-12-15] Progress #327: Rollback styles.css dan index.html ke kondisi 4d5f410
+### [2026-12-15] Progress #327: Kembalikan website ke kondisi commit 4d5f410
 
-- Context: Commit b93c449 sempat memotong 12.961 baris di styles.css sehingga lightbox dan style halaman lain rusak saat refresh.
-- Changes: Mengembalikan [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html), [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css), dan [progress.md](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/progress.md) ke kondisi commit `4d5f410`.
-- Verification: Playwright di `http://127.0.0.1:3000/` (`390x844` dan `1440x900`) lulus: `floorplanDisplay: none`, klik `#openingOverlay` sukses (`aria-hidden="true"`), `overflow: 0`, `pageerror: 0`.
-- Status: done
-
-### [2026-12-15] Progress #328: Style bottom bar CTA ruang 1-7 menjadi warm champagne gold
-
-- Context: Pengguna meminta tombol primary action di bottom bar ruang 1-7 memakai gaya warm champagne gold seperti gambar referensi tanpa merusak file styles.css.
-- Changes: Menambahkan `.room-bottom-bar .room-bar-pane .btn-primary-forest` dan `:hover` di akhir [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css) serta memperbarui link CSS ke `styles.css?v=20261215_room_gold_cta` di [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html).
-- Verification: Playwright di `http://127.0.0.1:3000/` (`390x844` dan `1440x900`) lulus: `fpDisplay: none`, klik `#openingOverlay` sukses, tombol ruang 1-7 `color: rgb(17, 51, 42)`, `backgroundImage: linear-gradient(135deg, rgb(243, 205, 130) 0%, rgb(231, 189, 109) 100%)`, `borderRadius: 12px`, `fontWeight: 700`, `height: 46`, `overflow: 0`, `pageerror: 0`.
+- Context: Pengguna meminta mengembalikan website ke kondisi sebelum perubahan tombol bottom bar ruang 1-7.
+- Changes: Mengembalikan [index.html](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/index.html), [styles.css](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/styles.css), dan [progress.md](file:///c:/Users/ASUS/.gemini/antigravity/scratch/the-park-townhouse/progress.md) ke commit `4d5f410`.
+- Verification: Playwright di `http://127.0.0.1:3000/` (`390x844` dan `1440x900`) lulus: `fpDisplay: none`, klik `#openingOverlay` sukses (`aria-hidden="true"`), `overflow: 0`, `pageErrors: 0`.
 - Status: done

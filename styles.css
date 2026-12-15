@@ -36898,22 +36898,3 @@ html[data-persona-hook] .top-header {
     border-radius: 172px 172px 16px 16px;
   }
 }
-
-
-/* Room 1-7 bottom bar primary CTA matches warm champagne gold button */
-.room-bottom-bar .room-bar-pane .btn-primary-forest {
-  background: linear-gradient(135deg, #f3cd82 0%, #e7bd6d 100%) !important;
-  color: #11332a !important;
-  border: 1px solid rgba(247, 236, 214, 0.75) !important;
-  border-radius: 12px !important;
-  min-height: 46px !important;
-  font-weight: 700 !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24) !important;
-  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
-}
-
-.room-bottom-bar .room-bar-pane .btn-primary-forest:hover {
-  background: linear-gradient(135deg, #f7d996 0%, #efc77a 100%) !important;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3) !important;
-}
