@@ -7706,3 +7706,12 @@
 - Changes: `styles.css` (`@media (min-width: 900px)`) mengeluarkan `#room-3` dari aturan 2-baris `grid-template-rows: auto minmax(0, 1fr); align-content: stretch` agar `#room-3` memakai `grid-auto-rows: max-content; align-content: start` (seperti `#room-4`), serta memberi `margin-top: 8px; margin-bottom: calc(var(--bottom-bar-h, 72px) + 12px)` pada `#room-3 > .beranda-nearby-facilities-block` agar tidak tertutup bottom bar. `index.html` memperbarui cache `20261215_room3_desktop_fix`.
 - Verification: Playwright di `390x844`, `1280x800`, dan `1440x900` mengonfirmasi `noHeaderOverlap: true`, `noMapNearbyOverlap: true`, `noCardNearbyOverlap: true`, `overflow: 0`, `errs: []` (`1440x900`: `hdrBottom: 61`, `progTop: 83`, `mapBottom: 637`, `blkTop: 646`).
 - Status: done.
+
+
+### [2026-12-15] Progress #317: Hapus `.room-card` di Ruang Peta 3/7 & Rapikan Layout Full-Width (`index.html`, `styles.css`)
+
+- Context: User meminta elemen `.room-card.compact-card.stagger-item` pada Ruang Peta 3/7 (`#room-3`) dihapus dan layout halamannya dirapikan.
+- Changes: `index.html` menghapus `.room-card.compact-card` (beserta `#distanceChipsContainer` lama dan prompt teks) dari `#room-3`, menyisakan progress row, peta `#mapVisualCard`, dan `#room3NearbyBlock`; memperbarui cache `20261215_room3_full_map`.
+- Changes: `styles.css` (`@media (min-width: 900px)`) membuat `#room-3 > .map-visual-card` dan `#room-3 > .beranda-nearby-facilities-block` membentang penuh (`grid-column: 1 / -1; width: 100%`) dengan tinggi peta `clamp(360px, calc(100dvh - 280px), 480px)` agar sejajar dengan blok fasilitas di bawahnya tanpa ruang kosong di kanan.
+- Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `360x800`, `390x844`, `1280x800`, dan `1440x900` mengonfirmasi `hasRoomCard: false`, `mapW === blkW` (`332`, `360`, `1193`), `noHeaderOverlap: true`, `noMapNearbyOverlap: true`, `overflow: 0`, `errs: []`.
+- Status: done.

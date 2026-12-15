@@ -35113,9 +35113,14 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
     grid-template-columns: minmax(0, clamp(400px, 42%, 520px)) minmax(420px, 1fr);
   }
 
+  #room-3>.map-visual-card,
   #room-3>.beranda-nearby-facilities-block {
     grid-column: 1 / -1;
-    margin-top: 8px;
+    width: 100%;
+  }
+
+  #room-3>.beranda-nearby-facilities-block {
+    margin-top: 4px;
     margin-bottom: calc(var(--bottom-bar-h, 72px) + 12px);
   }
 
@@ -35183,8 +35188,8 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 
   /* Leaflet needs a real height; cap it on short viewports */
   #room-3>.map-visual-card {
-    height: clamp(360px, calc(100dvh - 260px), 520px) !important;
-    min-height: clamp(360px, calc(100dvh - 260px), 520px) !important;
+    height: clamp(360px, calc(100dvh - 280px), 480px) !important;
+    min-height: clamp(360px, calc(100dvh - 280px), 480px) !important;
     aspect-ratio: auto;
   }
 
