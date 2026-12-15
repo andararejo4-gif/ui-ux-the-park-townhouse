@@ -651,6 +651,8 @@ function finishOpening() {
 
   const landingPage = document.getElementById('landingPageView');
   if (landingPage) landingPage.style.display = 'none';
+  const bgParallax = document.getElementById('parallaxBgStage');
+  if (bgParallax) bgParallax.style.display = 'block';
 
   const mainTour = document.getElementById('appMain');
   if (mainTour) mainTour.style.display = 'flex';
@@ -1162,6 +1164,8 @@ function goToRoomImmediate(roomNum) {
   }
   const landingPage = document.getElementById('landingPageView');
   if (landingPage) landingPage.style.display = 'none';
+  const bgParallax = document.getElementById('parallaxBgStage');
+  if (bgParallax) bgParallax.style.display = 'block';
   const bottomBar = document.getElementById('landingBottomBar');
   if (bottomBar) {
     bottomBar.classList.remove('is-visible');
@@ -1209,6 +1213,8 @@ function goToRoom(roomNum) {
   }
   const landingPage = document.getElementById('landingPageView');
   if (landingPage) landingPage.style.display = 'none';
+  const bgParallax = document.getElementById('parallaxBgStage');
+  if (bgParallax) bgParallax.style.display = 'block';
   const bottomBar = document.getElementById('landingBottomBar');
   if (bottomBar) {
     bottomBar.classList.remove('is-visible');
@@ -5194,6 +5200,8 @@ function normalizeLandingTab(tabName) {
 function replayOpeningSequence() {
   const landingPage = document.getElementById('landingPageView');
   if (landingPage) landingPage.style.display = 'none';
+  const bgParallax = document.getElementById('parallaxBgStage');
+  if (bgParallax) bgParallax.style.display = 'block';
   const mainTour = document.getElementById('appMain');
   if (mainTour) mainTour.style.display = 'none';
   prepareOpeningStandby();
@@ -5202,6 +5210,8 @@ function replayOpeningSequence() {
 function goToTourFromPintu() {
   const landingPage = document.getElementById('landingPageView');
   if (landingPage) landingPage.style.display = 'none';
+  const bgParallax = document.getElementById('parallaxBgStage');
+  if (bgParallax) bgParallax.style.display = 'block';
   const mainTour = document.getElementById('appMain');
   if (mainTour) mainTour.style.display = 'flex';
   const topHeader = document.querySelector('.top-header');

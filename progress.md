@@ -7767,3 +7767,12 @@
 - Changes: `styles.css` (`@media (min-width: 768px)` dan `@media (min-width: 1024px)`) mengubah `padding-bottom` pada `.landing-content-scroll`, `.landing-page-view.has-saved-config .landing-content-scroll`, dan `#panelSitePlan` dari `110px` menjadi `28px`, tanpa mengubah clearance `96px` pada mobile. `index.html` memperbarui cache `20261215_desktop_bottom_padding`.
 - Verification: Playwright di `390x844` (`barDisp: flex`, `scrollPadB: 96px`) serta `768x1024`, `1280x800`, dan `1440x900` (`barDisp: none`, `scrollPadB: 28px`, `siteplanPadB: 28px`), `overflow: 0`, `errs: []`.
 - Status: done.
+
+
+### [2026-12-15] Progress #324: Perbaiki Warna `.room-step-label` & Latar Putih Saat Refresh Room 1-7 (`styles.css`, `app.js`, `index.html`)
+
+- Context: User melaporkan tulisan `.room-step-label` di Room 1-7 terlihat mati/redup, dan saat refresh di halaman room kadang muncul dengan latar belakang putih dan teks tidak terlihat.
+- Changes: `styles.css` mengganti `.room-section .room-step-label` di mobile dan `@media (min-width: 900px)` (sebelumnya `#6f5420`) menjadi `#f2dfc0 !important` dengan `text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45)`, menyamakan `.step-dot` menjadi `rgba(247, 236, 214, 0.38)` / `#f0d79a`, serta mengunci `#phoneShell:not(.has-landing-active) { background-color: #0b1c15 !important }` agar latar Room 1-7 tidak pernah jatuh ke `#ffffff`.
+- Changes: `app.js` memastikan `parallaxBgStage.style.display = 'block'` di seluruh alur masuk room (termasuk `goToRoom()`). `index.html` memperbarui cache `20261215_room_label_and_bg`.
+- Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `390x844` dan `1440x900` untuk Room 1-7 mengonfirmasi `lblColor: rgb(242, 223, 192)`, `shellBg: rgb(11, 28, 21)`, `bgDisp: block` sebelum dan sesudah `page.reload()`, `overflow: 0`, `errs: []`.
+- Status: done.
