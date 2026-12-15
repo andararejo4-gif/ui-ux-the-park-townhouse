@@ -18,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=20261215_map_radius_sync" />
+  <link rel="stylesheet" href="styles.css?v=20261215_fix_map_and_superapp_html" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -3841,33 +3841,14 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   <button type="button" class="f-sub-pill" onclick="openFasilitasDetail('clubhouse')">Clubhouse</button>
                   <button type="button" class="f-sub-pill is-active" onclick="openFasilitasDetail('superapp')">Super
                     App</button>
-
                 </div>
               </div>
 
-              <!-- HERO LUXE -->
-              <section class="sa-luxe-hero">
-                <span class="sa-luxe-eyebrow">Andara Imperial Super App</span>
-                <h2 class="sa-luxe-title">Rumah yang mengenal Anda, sebelum Anda mengetuk.</h2>
-                <p class="sa-luxe-sub">Satu aplikasi untuk gerbang, fasilitas, tagihan, tamu, darurat, dan
-                  seluruh kendali rumah. Dirancang untuk hidup yang lebih tenang.</p>
-
-                <figure class="sa-luxe-device">
-                  <!-- Hero Card -->
-                  <div class="landing-section-card">
-                    <div class="f-detail-hero-wrap">
-                      <img src="assets/drive/superapp-smart-home.jpeg?v=20261203_superapp_single"
-                        alt="Tampilan beranda dan Smart Home Andara Imperial Super App" loading="lazy" />
-                </figure>
-
-                <div class="sa-luxe-chip-row">
-                  <span class="sa-luxe-chip">Face Recognition</span>
-                  <span class="sa-luxe-chip">Booking Fasilitas</span>
-                  <span class="sa-luxe-chip">Bayar IPL</span>
-                  <span class="sa-luxe-chip">Guest Pass</span>
-                  <span class="sa-luxe-chip">Panic Button</span>
-                  <span class="sa-luxe-chip">Smart Home</span>
-                  alt="Andara Imperial Super App" class="f-detail-hero-img" loading="lazy" />
+              <!-- Hero Card -->
+              <div class="landing-section-card">
+                <div class="f-detail-hero-wrap">
+                  <img src="assets/drive/superapp-smart-home.jpeg?v=20261203_superapp_single"
+                    alt="Andara Imperial Super App" class="f-detail-hero-img" loading="lazy" />
                   <div class="f-detail-hero-overlay">
                     <span class="section-tag-gold">SMART LIVING ECOSYSTEM</span>
                     <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">Andara Imperial Super App
@@ -3877,327 +3858,193 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     </p>
                   </div>
                 </div>
-              </section>
 
-              <!-- MOSAIK EKOSISTEM -->
-              <section class="sa-luxe-gallery">
-                <figure class="sa-luxe-photo sa-luxe-photo--wide">
-                  <img src="assets/drive/gate-senja.jpg?v=20261203_official_renders"
-                    alt="Gerbang kawasan The Park Townhouse" loading="lazy" />
-                  <figcaption class="sa-luxe-caption">Gerbang mengenali wajah Anda</figcaption>
-                </figure>
-                <figure class="sa-luxe-photo">
-                  <img src="assets/drive/clubhouse-pool-minigolf.jpg" alt="Kolam renang dan mini golf clubhouse"
-                    loading="lazy" />
-                  <figcaption class="sa-luxe-caption">Fasilitas dipesan dari ponsel</figcaption>
-                </figure>
-                <figure class="sa-luxe-photo">
-                  <img src="assets/drive/interior-living.jpg?v=20261203_official_renders"
-                    alt="Ruang keluarga dengan pencahayaan hangat" loading="lazy" />
-                  <figcaption class="sa-luxe-caption">Lampu menyala sebelum Anda tiba</figcaption>
-                </figure>
-              </section>
+                <!-- Stats Bar & Badges -->
+                <div class="f-detail-stats-bar">
+                  <div class="f-stat-item">
+                    <strong class="stat-num">6 Fitur Inti</strong>
+                    <span class="stat-lbl">Ekosistem Terintegrasi</span>
+                  </div>
+                  <div class="f-badge-pills-row">
+                    <span class="f-badge-pill">Face Recognition</span>
+                    <span class="f-badge-pill">Booking Fasilitas</span>
+                    <span class="f-badge-pill">Bayar IPL</span>
+                    <span class="f-badge-pill">Smart Home</span>
+                  </div>
+                </div>
 
-              <!-- SURAT UNTUK PENGHUNI -->
-              <section class="sa-luxe-letter">
-                <span class="section-tag-gold">SURAT UNTUK ANDA</span>
-                <h3 class="section-card-title">Untuk Anda yang sedang membayangkan pulang</h3>
-                <div class="superapp-letter-body">
-                  <p>Ada satu hal yang kami percaya: rumah yang baik bukan hanya soal dinding dan atap. Ia
-                    adalah rasa tenang yang menyambut Anda bahkan sebelum kunci berputar.</p>
-                  <p>Karena itu kami menitipkan seluruh kawasan ini ke dalam satu aplikasi sederhana. Bukan
-                    untuk memamerkan teknologi, tetapi supaya hal-hal kecil tidak lagi mengambil waktu yang
-                    seharusnya Anda habiskan bersama keluarga.</p>
-                  <!-- Stats Bar & Badges -->
-                  <div class="f-detail-stats-bar">
-                    <div class="f-stat-item">
-                      <strong class="stat-num">6 Fitur Inti</strong>
-                      <span class="stat-lbl">Ekosistem Terintegrasi</span>
+                <!-- 3 Highlight Ecosystem Tiles -->
+                <div class="clubhouse-areas-grid">
+                  <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                    title="Buka Katalog Unit">
+                    <div class="ch-area-img-box">
+                      <img src="assets/drive/gate-senja.jpg?v=20261203_official_renders"
+                        alt="Gerbang kawasan The Park Townhouse" class="ch-area-img" loading="lazy" />
+                      <span class="ch-area-badge">Akses Gerbang</span>
                     </div>
-                    <div class="f-badge-pills-row">
-                      <span class="f-badge-pill">Face Recognition</span>
-                      <span class="f-badge-pill">Booking Fasilitas</span>
-                      <span class="f-badge-pill">Bayar IPL</span>
-                      <span class="f-badge-pill">Smart Home</span>
+                    <div class="ch-area-content">
+                      <strong>Gerbang Wajah</strong>
+                      <small>Mengenali penghuni otomatis tanpa kartu</small>
                     </div>
                   </div>
-              </section>
 
-              <!-- ENAM FITUR BERWARNA -->
-              <section class="sa-luxe-features">
-                <div class="sa-luxe-head">
-                  <span class="section-tag-gold">ENAM KEMUDAHAN</span>
-                  <h3>Hal kecil yang membuat pulang terasa ringan</h3>
-                </div>
-
-                <div class="sa-tiles">
-                  <article class="sa-tile is-gold">
-                    <span class="sa-tile-icon">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9" />
-                        <path d="M9 9.5h.01M15 9.5h.01M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8" />
-                      </svg>
-                    </span>
-                    <div class="sa-tile-body">
-                      <span class="sa-tile-tag">Face Recognition</span>
-                      <h4>Wajah Anda adalah kuncinya</h4>
-                      <p>Tidak perlu mencari kartu di depan gerbang. Cukup datang, dan wajah Anda dikenali
-                        seperti tetangga yang hafal senyum Anda.</p>
-                      <!-- 3 Highlight Ecosystem Tiles -->
-                      <div class="clubhouse-areas-grid">
-                        <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
-                          title="Buka Katalog Unit">
-                          <div class="ch-area-img-box">
-                            <img src="assets/drive/gate-senja.jpg?v=20261203_official_renders"
-                              alt="Gerbang kawasan The Park Townhouse" class="ch-area-img" loading="lazy" />
-                            <span class="ch-area-badge">Akses Gerbang</span>
-                          </div>
-                  </article>
-
-                  <article class="sa-tile is-sapphire">
-                    <span class="sa-tile-icon">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="5" width="18" height="16" rx="2" />
-                        <path d="M16 3v4M8 3v4M3 11h18" />
-                        <path d="M8 15h3M8 18h5" />
-                      </svg>
-                    </span>
-                    <div class="sa-tile-body">
-                      <span class="sa-tile-tag">Booking Fasilitas</span>
-                      <h4>Sore yang Anda pesan lebih dulu</h4>
-                      <p>Kolam renang, gym, atau main hall dipilih dari ponsel. Slot itu menunggu Anda seperti
-                        kursi yang sengaja disisihkan.</p>
-                      <div class="ch-area-content">
-                        <strong>Gerbang Wajah</strong>
-                        <small>Mengenali penghuni otomatis tanpa kartu</small>
-                      </div>
-                  </article>
-                </div>
-
-                <article class="sa-tile is-jade">
-                  <span class="sa-tile-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <rect x="3" y="6" width="18" height="13" rx="2" />
-                      <path d="M3 10h18M16 14h2" />
-                    </svg>
-                  </span>
-                  <div class="sa-tile-body">
-                    <span class="sa-tile-tag">Bayar IPL</span>
-                    <h4>Tagihan yang tidak perlu membuat gelisah</h4>
-                    <p>IPL, air, dan listrik kawasan tercatat rapi dalam satu halaman, lalu dibayar tanpa
-                      antre dan tanpa rasa khawatir besok.</p>
-                    <div class="ch-area-tile" onclick="openFasilitasDetail('clubhouse')" role="button" tabindex="0"
-                      title="Lihat Clubhouse">
-                      <div class="ch-area-img-box">
-                        <img src="assets/drive/clubhouse-pool-minigolf.jpg" alt="Kolam renang dan mini golf clubhouse"
-                          class="ch-area-img" loading="lazy" />
-                        <span class="ch-area-badge">Reservasi</span>
-                      </div>
-                </article>
-
-                <article class="sa-tile is-terracotta">
-                  <span class="sa-tile-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path
-                        d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z" />
-                      <path d="M13 6v12" />
-                    </svg>
-                  </span>
-                  <div class="sa-tile-body">
-                    <span class="sa-tile-tag">Guest Pass</span>
-                    <h4>Tamu yang Anda tunggu di gerbang</h4>
-                    <p>Kirim pass digital lewat pesan, dan gerbang membuka seolah sudah mengenal mereka.
-                      Tanpa perlu menelepon satpam berkali-kali.</p>
+                  <div class="ch-area-tile" onclick="openFasilitasDetail('clubhouse')" role="button" tabindex="0"
+                    title="Lihat Clubhouse">
+                    <div class="ch-area-img-box">
+                      <img src="assets/drive/clubhouse-pool-minigolf.jpg"
+                        alt="Kolam renang dan mini golf clubhouse" class="ch-area-img" loading="lazy" />
+                      <span class="ch-area-badge">Reservasi</span>
+                    </div>
                     <div class="ch-area-content">
                       <strong>Booking Fasilitas</strong>
                       <small>Pesan slot kolam dan gym dari ponsel</small>
                     </div>
-                </article>
-            </div>
-
-            <article class="sa-tile is-crimson">
-              <span class="sa-tile-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M12 3l9 16H3z" />
-                  <path d="M12 9v4M12 16h.01" />
-                </svg>
-              </span>
-              <div class="sa-tile-body">
-                <span class="sa-tile-tag">Panic Button</span>
-                <h4>Untuk malam yang tidak Anda duga</h4>
-                <p>Dengan satu ketukan, pos keamanan menerima sinyal dan lokasi unit Anda. Bantuan
-                  bergerak, dan Anda tidak sendirian.</p>
-                <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
-                  title="Buka Katalog Unit">
-                  <div class="ch-area-img-box">
-                    <img src="assets/drive/interior-living.jpg?v=20261203_official_renders"
-                      alt="Ruang keluarga dengan pencahayaan hangat" class="ch-area-img" loading="lazy" />
-                    <span class="ch-area-badge">Smart Home</span>
                   </div>
-            </article>
-            <div class="ch-area-content">
-              <strong>Kendali Rumah</strong>
-              <small>Lampu dan AC menyala sebelum Anda tiba</small>
-            </div>
-        </div>
-      </div>
-    </div>
 
-    <article class="sa-tile is-plum">
-      <span class="sa-tile-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-          stroke-linejoin="round">
-          <!-- EKOSISTEM METRICS -->
-          <div class="landing-section-card">
-            <div class="section-card-head">
-              <span class="section-tag-gold">SURAT UNTUK ANDA</span>
-              <h3 class="section-card-title">Rumah yang mengenal Anda, sebelum mengetuk</h3>
-              <p class="section-card-sub">
-                Seluruh kawasan dalam satu aplikasi sederhana, agar waktu Anda tetap utuh bersama keluarga.
-              </p>
-            </div>
-            <div class="spacious-metrics-grid">
-              <div class="spacious-metric-card">
-                <span class="metric-val">24 Jam</span>
-                <strong class="metric-label">Keamanan Gerbang</strong>
+                  <div class="ch-area-tile" onclick="switchLandingTab('Unit')" role="button" tabindex="0"
+                    title="Buka Katalog Unit">
+                    <div class="ch-area-img-box">
+                      <img src="assets/drive/interior-living.jpg?v=20261203_official_renders"
+                        alt="Ruang keluarga dengan pencahayaan hangat" class="ch-area-img" loading="lazy" />
+                      <span class="ch-area-badge">Smart Home</span>
+                    </div>
+                    <div class="ch-area-content">
+                      <strong>Kendali Rumah</strong>
+                      <small>Lampu dan AC menyala sebelum Anda tiba</small>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="spacious-metric-card">
-                <span class="metric-val">1 Ketukan</span>
-                <strong class="metric-label">Pesan Fasilitas</strong>
-              </div>
-              <div class="spacious-metric-card">
-                <span class="metric-val">0 Antre</span>
-                <strong class="metric-label">Bayar IPL &amp; Utilitas</strong>
-              </div>
-              <div class="spacious-metric-card highlight-card">
-                <span class="metric-val">100%</span>
-                <strong class="metric-label">Terhubung Smart Home</strong>
-              </div>
-            </div>
-          </div>
 
-          <!-- ENAM KEMUDAHAN -->
-          <div class="landing-section-card">
-            <div class="section-card-head">
-              <span class="section-tag-gold">ENAM KEMUDAHAN</span>
-              <h3 class="section-card-title">Akses &amp; Tamu</h3>
-            </div>
-            <div class="floors-specs-grid">
-              <div class="floor-spec-card">
-                <div class="floor-tag">Face Recognition</div>
-                <h4>Wajah Anda adalah kuncinya</h4>
-                <p>Tidak perlu mencari kartu di depan gerbang. Wajah Anda dikenali otomatis saat tiba.</p>
+              <!-- EKOSISTEM METRICS -->
+              <div class="landing-section-card">
+                <div class="section-card-head">
+                  <span class="section-tag-gold">SURAT UNTUK ANDA</span>
+                  <h3 class="section-card-title">Rumah yang mengenal Anda, sebelum mengetuk</h3>
+                  <p class="section-card-sub">
+                    Seluruh kawasan dalam satu aplikasi sederhana, agar waktu Anda tetap utuh bersama keluarga.
+                  </p>
+                </div>
+                <div class="spacious-metrics-grid">
+                  <div class="spacious-metric-card">
+                    <span class="metric-val">24 Jam</span>
+                    <strong class="metric-label">Keamanan Gerbang</strong>
+                  </div>
+                  <div class="spacious-metric-card">
+                    <span class="metric-val">1 Ketukan</span>
+                    <strong class="metric-label">Pesan Fasilitas</strong>
+                  </div>
+                  <div class="spacious-metric-card">
+                    <span class="metric-val">0 Antre</span>
+                    <strong class="metric-label">Bayar IPL &amp; Utilitas</strong>
+                  </div>
+                  <div class="spacious-metric-card highlight-card">
+                    <span class="metric-val">100%</span>
+                    <strong class="metric-label">Terhubung Smart Home</strong>
+                  </div>
+                </div>
               </div>
-              <div class="floor-spec-card">
-                <div class="floor-tag">Guest Pass</div>
-                <h4>Tamu yang Anda tunggu di gerbang</h4>
-                <p>Kirim pass digital lewat pesan, gerbang membuka tanpa perlu menelepon satpam berulang.</p>
-              </div>
-            </div>
 
-            <div class="section-card-head" style="margin-top: 14px;">
-              <h4 class="section-card-title" style="font-size: 13.5px;">Fasilitas &amp; Tagihan</h4>
-            </div>
-            <div class="floors-specs-grid">
-              <div class="floor-spec-card">
-                <div class="floor-tag-sub">Booking Fasilitas</div>
-                <h4>Sore yang Anda pesan lebih dulu</h4>
-                <p>Kolam renang, gym, atau main hall dipilih dari ponsel sesuai jadwal keluarga Anda.</p>
-              </div>
-              <div class="floor-spec-card">
-                <div class="floor-tag-sub">Bayar IPL</div>
-                <h4>Tagihan tanpa rasa gelisah</h4>
-                <p>IPL, air, dan listrik kawasan tercatat rapi dalam satu halaman tanpa antre.</p>
-              </div>
-            </div>
+              <!-- ENAM KEMUDAHAN -->
+              <div class="landing-section-card">
+                <div class="section-card-head">
+                  <span class="section-tag-gold">ENAM KEMUDAHAN</span>
+                  <h3 class="section-card-title">Akses &amp; Tamu</h3>
+                </div>
+                <div class="floors-specs-grid">
+                  <div class="floor-spec-card">
+                    <div class="floor-tag">Face Recognition</div>
+                    <h4>Wajah Anda adalah kuncinya</h4>
+                    <p>Tidak perlu mencari kartu di depan gerbang. Wajah Anda dikenali otomatis saat tiba.</p>
+                  </div>
+                  <div class="floor-spec-card">
+                    <div class="floor-tag">Guest Pass</div>
+                    <h4>Tamu yang Anda tunggu di gerbang</h4>
+                    <p>Kirim pass digital lewat pesan, gerbang membuka tanpa perlu menelepon satpam berulang.</p>
+                  </div>
+                </div>
 
-            <div class="section-card-head" style="margin-top: 14px;">
-              <h4 class="section-card-title" style="font-size: 13.5px;">Keamanan &amp; Rumah</h4>
-            </div>
-            <div class="floors-specs-grid">
-              <div class="floor-spec-card">
-                <div class="floor-tag-sub">Panic Button</div>
-                <h4>Untuk malam yang tidak Anda duga</h4>
-                <p>Satu ketukan mengirim sinyal dan lokasi unit Anda langsung ke pos keamanan.</p>
-              </div>
-              <div class="floor-spec-card">
-                <div class="floor-tag-sub">Kontrol Smart Home</div>
-                <h4>Rumah menyala sebelum Anda tiba</h4>
-                <p>Atur lampu, AC, tirai, dan pintu dari mana pun dengan Mode Pulang dan Mode Tidur.</p>
-              </div>
-            </div>
-          </div>
+                <div class="section-card-head" style="margin-top: 14px;">
+                  <h4 class="section-card-title" style="font-size: 13.5px;">Fasilitas &amp; Tagihan</h4>
+                </div>
+                <div class="floors-specs-grid">
+                  <div class="floor-spec-card">
+                    <div class="floor-tag-sub">Booking Fasilitas</div>
+                    <h4>Sore yang Anda pesan lebih dulu</h4>
+                    <p>Kolam renang, gym, atau main hall dipilih dari ponsel sesuai jadwal keluarga Anda.</p>
+                  </div>
+                  <div class="floor-spec-card">
+                    <div class="floor-tag-sub">Bayar IPL</div>
+                    <h4>Tagihan tanpa rasa gelisah</h4>
+                    <p>IPL, air, dan listrik kawasan tercatat rapi dalam satu halaman tanpa antre.</p>
+                  </div>
+                </div>
 
-          <!-- KENYAMANAN HARIAN & CTA -->
-          <div class="landing-section-card">
-            <div class="section-card-head">
-              <span class="section-tag-gold">HIDUP NYAMAN, SETIAP HARI</span>
-              <h3 class="section-card-title">Lebih banyak waktu untuk hal yang penting</h3>
-              <p class="section-card-sub">
-                Makan malam bersama, cerita sebelum tidur, dan pagi yang tidak terburu-buru.
-              </p>
-            </div>
-            <div class="comfort-pillars-grid">
-              <div class="comfort-pillar-card">
-                <span class="cp-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  </svg></span>
-                <strong>Privasi &amp; Kendali Penuh</strong>
-                <p>Data penghuni dan akses gerbang terlindungi dalam ekosistem kawasan tertutup.</p>
+                <div class="section-card-head" style="margin-top: 14px;">
+                  <h4 class="section-card-title" style="font-size: 13.5px;">Keamanan &amp; Rumah</h4>
+                </div>
+                <div class="floors-specs-grid">
+                  <div class="floor-spec-card">
+                    <div class="floor-tag-sub">Panic Button</div>
+                    <h4>Untuk malam yang tidak Anda duga</h4>
+                    <p>Satu ketukan mengirim sinyal dan lokasi unit Anda langsung ke pos keamanan.</p>
+                  </div>
+                  <div class="floor-spec-card">
+                    <div class="floor-tag-sub">Kontrol Smart Home</div>
+                    <h4>Rumah menyala sebelum Anda tiba</h4>
+                    <p>Atur lampu, AC, tirai, dan pintu dari mana pun dengan Mode Pulang dan Mode Tidur.</p>
+                  </div>
+                </div>
               </div>
-              <div class="comfort-pillar-card">
-                <span class="cp-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 11l8-7 8 7" />
-                    <path d="M6 10v9h12v-9" />
-                    <path d="M10 19v-4h4v4" />
-                  </svg></span>
-                <strong>Praktis Tanpa Kerumitan</strong>
-                <p>Satu aplikasi ringan untuk seluruh kebutuhan harian di dalam kawasan.</p>
+
+              <!-- KENYAMANAN HARIAN & CTA -->
+              <div class="landing-section-card">
+                <div class="section-card-head">
+                  <span class="section-tag-gold">HIDUP NYAMAN, SETIAP HARI</span>
+                  <h3 class="section-card-title">Lebih banyak waktu untuk hal yang penting</h3>
+                  <p class="section-card-sub">
+                    Makan malam bersama, cerita sebelum tidur, dan pagi yang tidak terburu-buru.
+                  </p>
+                </div>
+                <div class="comfort-pillars-grid">
+                  <div class="comfort-pillar-card">
+                    <span class="cp-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      </svg></span>
+                    <strong>Privasi &amp; Kendali Penuh</strong>
+                    <p>Data penghuni dan akses gerbang terlindungi dalam ekosistem kawasan tertutup.</p>
+                  </div>
+                  <div class="comfort-pillar-card">
+                    <span class="cp-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 11l8-7 8 7" />
+                        <path d="M6 10v9h12v-9" />
+                        <path d="M10 19v-4h4v4" />
+                      </svg></span>
+                    <strong>Praktis Tanpa Kerumitan</strong>
+                    <p>Satu aplikasi ringan untuk seluruh kebutuhan harian di dalam kawasan.</p>
+                  </div>
+                </div>
+
+                <!-- Final CTA -->
+                <div class="f-detail-footer-cta">
+                  <h4>Rasakan kemudahan hidup di The Park Townhouse secara langsung</h4>
+                  <div class="f-cta-btns-row">
+                    <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Unit')">
+                      <span>Lihat Unit</span>
+                    </button>
+                    <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                        <path
+                          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
+                      </svg>
+                      <span>Tanya Marketing</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-
-            <!-- Final CTA -->
-            <div class="f-detail-footer-cta">
-              <h4>Rasakan kemudahan hidup di The Park Townhouse secara langsung</h4>
-              <div class="f-cta-btns-row">
-                <button type="button" class="btn-primary-forest" onclick="switchLandingTab('Unit')">
-                  <span>Lihat Unit</span>
-                </button>
-                <button type="button" class="btn-secondary-link" onclick="openQuickModal('wa')">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                    <path
-                      d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
-                  </svg>
-      </span>
-      <div class="sa-tile-body">
-        <span class="sa-tile-tag">Kontrol Smart Home</span>
-        <h4>Rumah yang menyala sebelum Anda tiba</h4>
-        <p>Atur lampu, AC, tirai, dan pintu dari mana pun. Mode Pulang dan Mode Tidur siap dalam
-          satu ketukan.</p>
-      </div>
-    </article>
-    <span>Tanya Marketing</span>
-    </button>
-  </div>
-  </div>
-  </section>
-
-  <!-- PENUTUP SURAT -->
-  <section class="sa-luxe-signoff">
-    <p>Semua ini bukan tentang teknologi. Ini tentang lebih banyak waktu untuk hal yang
-      benar-benar penting: makan malam bersama, cerita sebelum tidur, dan pagi yang tidak
-      terburu-buru.</p>
-    <p class="superapp-signature">Dengan hangat,<br>The Park Townhouse Sukoharjo</p>
-  </section>
-  </div>
-  </div>
 
   <!-- DETAIL SUBPAGE 3: ANDARA MANAJEMEN HOSPITALITY -->
   <div class="fasilitas-subpage" id="fasilitasDetail_hospitality" style="display: none;">
@@ -4214,6 +4061,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
           App</button>
       </div>
     </div>
+  </div>
 
     </section>
 
@@ -5562,7 +5410,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
   </div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261215_map_radius_sync"></script>
+  <script src="app.js?v=20261215_fix_map_and_superapp_html"></script>
 </body>
 
 </html>

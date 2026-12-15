@@ -8100,21 +8100,23 @@ function getCategoryIconSvg(iconType) {
 
 const BASE_TILE_URL = 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
 const BASE_TILE_ATTRIBUTION = 'Tiles &copy; Esri';
-const FALLBACK_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const FALLBACK_TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const FALLBACK_TILE_URL = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+const FALLBACK_TILE_ATTRIBUTION = '&copy; <a href="https://carto.com/attributions">CARTO</a>';
 
 function addBaseTileLayer(map) {
   const layer = L.tileLayer(BASE_TILE_URL, {
     maxZoom: 19,
     attribution: BASE_TILE_ATTRIBUTION
   }).addTo(map);
+  let tileErrorCount = 0;
   let fallbackApplied = false;
-  // Swap to OSM only if the Esri host fails; OSM can block high-volume clients.
   layer.on('tileerror', () => {
-    if (fallbackApplied) return;
+    tileErrorCount += 1;
+    if (fallbackApplied || tileErrorCount < 3) return;
     fallbackApplied = true;
     map.removeLayer(layer);
     L.tileLayer(FALLBACK_TILE_URL, {
+      subdomains: 'abcd',
       maxZoom: 19,
       attribution: FALLBACK_TILE_ATTRIBUTION
     }).addTo(map);

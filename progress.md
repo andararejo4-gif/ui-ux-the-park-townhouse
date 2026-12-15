@@ -7662,3 +7662,12 @@
 - Changes: `styles.css` menambah state `.nearby-facility-card.is-active` dan badge `.nearby-cat-pill.cat-transportasi`.
 - Verification: `node --check app.js/server.js/admin.js` LULUS; Playwright di `360/390/414/1440 px` mengonfirmasi `#berandaDistanceChipsContainer` hilang (`false`), Radius 2 menampilkan 22 kartu / 24 marker (`Semua (22)`), Radius 3 menampilkan 28 kartu / 30 marker (`Semua (28)`), klik chip `Transportasi` menyinkronkan `#berandaMapFacilitySelect` ke `transportasi` (2 kartu & 2 marker), `overflow: 0`, dan zero page error.
 - Status: done.
+
+
+### [2026-12-15] Progress #312: Perbaiki Tile Fallback Peta (403 OSM) dan Tag HTML Super App (`index.html`, `app.js`)
+
+- Context: User melaporkan peta menampilkan tile `403 Access blocked (osm.wiki/Blocked)` dan sisi kanan halaman Beranda menampilkan potongan teks sempit (`Tanya Marketing` dan teks Super App).
+- Changes: `app.js` mengganti `FALLBACK_TILE_URL` dari `tile.openstreetmap.org` (yang memblokir request localhost/burst dengan HTTP 403) menjadi CartoDB Voyager (`basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png`) serta memicu fallback hanya setelah minimal 3 kali `tileerror`.
+- Changes: `index.html` membersihkan sisa tag `.sa-luxe-*`/`.sa-tile` yang tercampur dan tag `<svg>`/`<div>` yang belum tertutup di `#fasilitasDetail_superapp` serta menutup `#fasilitasDetail_hospitality` sebelum `</section>` `#panelFasilitas` (sehingga `divOpen === divClose`); memperbarui cache ke `20261215_fix_map_and_superapp_html`.
+- Verification: `divOpen: 955, divClose: 955, secOpen: 20, secClose: 20`; `node --check app.js` LULUS; Playwright di `390x844` dan `1440x900` mengonfirmasi `#panelFasilitas` `display: none` di Beranda, tile peta termuat (`6` dan `18` tile) dengan `blockedTiles: []`, `overflow: 0`, `errs: []`.
+- Status: done.
