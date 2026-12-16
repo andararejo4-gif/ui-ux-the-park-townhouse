@@ -5941,3 +5941,10 @@
 - Changes: `index.html` menghapus `.katalog-pkg-head` dan seluruh `.pkg-desc` pada `#pkgCardDiamond`, `#pkgCardPlatinum`, `#pkgCardGold`. `styles.css` mengganti gradien kartu paket dengan permukaan putih `#ffffff`, border halus sesuai tier (gold/forest), `.psmg-col` neutral `#f7f7f7`, dan badge tier (`.tier-diamond`, `.tier-platinum`, `.tier-gold`) selaras palet forest green & gold.
 - Verification: `node css_check.js` (`depth: 0, bad: []`) dan Playwright di `390` & `1440` px lulus (`headCount: 0`, `descCount: 0`, semua kartu `#ffffff` tanpa gradien, `overflow: false`).
 - Status: done
+
+### [2026-12-16] Progress #367: Hapus .surat-compact-banner di halaman Surat Cinta
+
+- Context: Pengguna meminta frame `.surat-compact-banner` dihapus dari halaman Surat Cinta.
+- Changes: `index.html` menghapus blok `<div class="surat-compact-banner">` beserta isi prolog di `#panelSuratCinta`.
+- Verification: Playwright di `390` dan `1440` px lulus (`bannerCount: 0`, `overflow: false`).
+- Status: done
