@@ -3972,6 +3972,250 @@ const SHOWCASE_CLUSTER_DATA = {
   }
 };
 
+const CAROUSEL_PREV_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>';
+const CAROUSEL_NEXT_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>';
+const CAROUSEL_PAUSE_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.4" height="14" rx="1"></rect><rect x="13.6" y="5" width="3.4" height="14" rx="1"></rect></svg>';
+const CAROUSEL_PLAY_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"></path></svg>';
+
+function setupLandingCarousel(track, options = {}) {
+  if (!track || track.dataset.carouselReady === '1') return;
+  const slides = Array.from(track.children);
+  if (slides.length < 2) return;
+
+  track.dataset.carouselReady = '1';
+  track.classList.add('is-carousel-track');
+  track.setAttribute('role', 'region');
+  track.setAttribute('aria-roledescription', 'carousel');
+  track.setAttribute('aria-label', options.label || 'Galeri geser');
+
+  slides.forEach((slide, index) => {
+    slide.classList.add('is-carousel-slide');
+    slide.setAttribute('role', 'group');
+    slide.setAttribute('aria-roledescription', 'slide');
+    slide.setAttribute('aria-label', `${index + 1} dari ${slides.length}`);
+  });
+
+  const auto = !!options.auto && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const controls = document.createElement('div');
+  controls.className = 'carousel-controls';
+  controls.innerHTML = `
+    <button type="button" class="carousel-btn is-prev" aria-label="Slide sebelumnya">${CAROUSEL_PREV_ICON}</button>
+    <div class="carousel-dots" role="group" aria-label="Pilih slide"></div>
+    <button type="button" class="carousel-btn is-next" aria-label="Slide berikutnya">${CAROUSEL_NEXT_ICON}</button>
+    ${auto ? `<button type="button" class="carousel-btn is-toggle" aria-label="Jeda geser otomatis">${CAROUSEL_PAUSE_ICON}</button>` : ''}
+  `;
+  track.insertAdjacentElement('afterend', controls);
+
+  const prevBtn = controls.querySelector('.is-prev');
+  const nextBtn = controls.querySelector('.is-next');
+  const toggleBtn = controls.querySelector('.is-toggle');
+  const dotsWrap = controls.querySelector('.carousel-dots');
+  let dots = [];
+
+  const renderDots = () => {
+    const count = maxIndex() + 1;
+    if (dotsWrap.dataset.count === String(count)) return;
+    dotsWrap.dataset.count = String(count);
+    dotsWrap.innerHTML = '';
+    dots = [];
+    for (let index = 0; index < count; index += 1) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', `Ke posisi ${index + 1} dari ${count}`);
+      dot.addEventListener('click', () => goTo(index));
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    }
+  };
+
+  let userPaused = false;
+  let hovered = false;
+  let focused = false;
+  let timer = null;
+
+  const slideStart = (index) => slides[index].offsetLeft - slides[0].offsetLeft;
+
+  const currentIndex = () => {
+    let best = 0;
+    let bestDelta = Infinity;
+    slides.forEach((_, index) => {
+      const delta = Math.abs(slideStart(index) - track.scrollLeft);
+      if (delta < bestDelta) {
+        bestDelta = delta;
+        best = index;
+      }
+    });
+    return best;
+  };
+
+  const maxIndex = () => {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    let index = 0;
+    slides.forEach((_, i) => {
+      if (slideStart(i) <= maxScroll + 6) index = i;
+    });
+    return index;
+  };
+
+  const sync = () => {
+    const index = currentIndex();
+    dots.forEach((dot, i) => {
+      const active = i === index;
+      dot.classList.toggle('is-active', active);
+      if (active) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    prevBtn.disabled = index <= 0;
+    nextBtn.disabled = index >= maxIndex();
+  };
+
+  function goTo(index) {
+    if (!track.clientWidth) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const target = Math.max(0, Math.min(slideStart(Math.max(0, Math.min(index, slides.length - 1))), maxScroll));
+    track.scrollTo({ left: target, behavior: 'smooth' });
+    window.setTimeout(sync, 320);
+  }
+
+  const refresh = () => {
+    const hasOverflow = track.clientWidth > 0 && track.scrollWidth > track.clientWidth + 4;
+    controls.hidden = !hasOverflow;
+    if (hasOverflow) {
+      renderDots();
+      sync();
+    }
+  };
+
+  prevBtn.addEventListener('click', () => goTo(currentIndex() - 1));
+  nextBtn.addEventListener('click', () => goTo(currentIndex() + 1));
+  track.addEventListener('scroll', () => window.requestAnimationFrame(sync), { passive: true });
+
+  const setHover = (value) => { hovered = value; };
+  [track, controls].forEach((node) => {
+    node.addEventListener('pointerenter', () => setHover(true));
+    node.addEventListener('pointerleave', () => setHover(false));
+    node.addEventListener('focusin', () => { focused = true; });
+    node.addEventListener('focusout', () => { focused = false; });
+  });
+
+  const updateToggle = () => {
+    if (!toggleBtn) return;
+    toggleBtn.innerHTML = userPaused ? CAROUSEL_PLAY_ICON : CAROUSEL_PAUSE_ICON;
+    toggleBtn.setAttribute('aria-label', userPaused ? 'Lanjutkan geser otomatis' : 'Jeda geser otomatis');
+  };
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      updateToggle();
+      startAuto();
+    });
+    updateToggle();
+  }
+
+  function startAuto() {
+    if (!auto) return;
+    if (timer) window.clearInterval(timer);
+    timer = window.setInterval(() => {
+      if (userPaused || hovered || focused || document.hidden || !track.offsetParent) return;
+      const total = maxIndex();
+      if (total <= 0) return;
+      const index = currentIndex();
+      goTo(index >= total ? 0 : index + 1);
+    }, options.interval || 6500);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+  });
+
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(refresh).observe(track);
+  } else {
+    window.addEventListener('resize', refresh);
+  }
+
+  refresh();
+  startAuto();
+}
+
+function initLandingCarousels() {
+  setupLandingCarousel(document.querySelector('#panelBeranda .social-latest-grid'), {
+    label: 'Postingan terbaru media sosial'
+  });
+  setupLandingCarousel(document.querySelector('#panelBeranda .testimonial-cards-grid'), {
+    auto: true,
+    interval: 6500,
+    label: 'Testimoni pembeli'
+  });
+}
+
+function initPillarDialog() {
+  const dialog = document.getElementById('pillarDialog');
+  if (!dialog || dialog.dataset.ready === '1') return;
+  const items = Array.from(document.querySelectorAll('#secNilaiLebihInvestasi .invest-pillar-item'));
+  if (!items.length) return;
+  dialog.dataset.ready = '1';
+
+  const imgEl = document.getElementById('pillarDialogImg');
+  const badgeEl = document.getElementById('pillarDialogBadge');
+  const titleEl = document.getElementById('pillarDialogTitle');
+  const descEl = document.getElementById('pillarDialogDesc');
+  const ctaBtn = document.getElementById('pillarDialogCta');
+
+  const actions = {
+    units: { label: 'Lihat Pilihan Unit', run: () => switchLandingTab('Unit') },
+    surat: { label: 'Telusuri 99 Keunggulan', run: () => switchLandingTab('SuratCinta') },
+    map: {
+      label: 'Buka Peta Lokasi',
+      run: () => {
+        switchLandingTab('Beranda');
+        const section = document.getElementById('secLokasiRadius');
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    whatsapp: {
+      label: 'Tanya Kavling via WhatsApp',
+      run: () => window.open(`https://wa.me/628174983251?text=${encodeURIComponent('Halo, saya ingin bertanya tentang kavling The Park Townhouse.')}`, '_blank', 'noopener')
+    }
+  };
+
+  const open = (item) => {
+    const img = item.querySelector('.pillar-thumb-img');
+    const title = item.querySelector('.pillar-title');
+    const desc = item.querySelector('.pillar-desc');
+    const badge = item.querySelector('.pillar-num-badge');
+    const action = actions[item.dataset.cta] || actions.units;
+
+    imgEl.src = img ? (img.currentSrc || img.src) : '';
+    imgEl.alt = img ? img.alt : '';
+    titleEl.textContent = title ? title.textContent.trim() : '';
+    descEl.textContent = desc ? desc.textContent.trim() : '';
+    badgeEl.textContent = badge ? badge.textContent.trim() : '';
+    badgeEl.hidden = !badge;
+    ctaBtn.textContent = action.label;
+    ctaBtn.onclick = () => {
+      dialog.close();
+      action.run();
+    };
+
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  };
+
+  items.forEach((item) => {
+    const trigger = item.querySelector('.pillar-open-btn');
+    if (trigger) trigger.addEventListener('click', () => open(item));
+  });
+
+  document.getElementById('pillarDialogClose')?.addEventListener('click', () => dialog.close());
+  document.getElementById('pillarDialogDismiss')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
 function initLandingPage() {
   updateBottomBarVisibility();
   setTimeout(initBerandaLeafletMap, 300);
@@ -3985,6 +4229,8 @@ function initLandingPage() {
   initMetricsCounterAnimation();
   initProductCardAutoSliders();
   bindSlideshowPauseTargets();
+  initLandingCarousels();
+  initPillarDialog();
 }
 
 function bindSlideshowPauseTargets() {
@@ -6248,7 +6494,7 @@ const PAGE_GUIDE_CONFIG = {
   Unit: {
     title: 'Panduan Katalog Unit',
     steps: [
-      { selector: '#katalogPackageSection .katalog-pkg-head', title: 'Pilih Paket', text: 'Mulai dari salah satu paket hunian untuk membuka kavling yang sesuai.' },
+      { selector: '#pkgCardDiamond .pkg-card-badge-row', title: 'Pilih Paket', text: 'Mulai dari salah satu paket hunian untuk membuka kavling yang sesuai.' },
       { selector: '#pkgCardDiamond .btn-select-pkg', title: 'Buka Detail Paket', text: 'Buka paket yang paling dekat dengan kebutuhan Anda, lalu bandingkan kavling yang tersedia.' }
     ]
   },
@@ -6270,7 +6516,7 @@ const PAGE_GUIDE_CONFIG = {
   SuratCinta: {
     title: 'Panduan Surat Cinta',
     steps: [
-      { selector: '#suratNavbarHeader', title: 'Surat Cinta Kawasan', text: 'Baca cerita dan 99 keunggulan yang dirangkum untuk setiap kavling.' },
+      { selector: '.surat-banner-title', title: 'Surat Cinta Kawasan', text: 'Baca cerita dan 99 keunggulan yang dirangkum untuk setiap kavling.' },
       { selector: '#suratConceptFilterBar', title: 'Filter Konsep', text: 'Saring cerita sesuai konsep yang ingin Anda dalami.' }
     ]
   },
@@ -8594,7 +8840,7 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     iconAnchor: [18, 18]
   });
 
-  const centerMarker = L.marker(SUKOHARJO_CENTER, { icon: centerHomeIcon }).addTo(map);
+  const centerMarker = L.marker(SUKOHARJO_CENTER, { icon: centerHomeIcon });
   centerMarker.on('click', () => {
     openLocationCard({
       name: 'THE PARK TOWNHOUSE',
@@ -8620,23 +8866,21 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     parkClusterMarkersList = [];
   }
 
-  MAP_CLUSTERS.forEach((c) => {
-    const marker = L.marker(c.latLng, { icon: clusterIcon(c.short) }).addTo(map);
-    marker.on('click', () => {
-      if (isBeranda) {
-        // Direct navigation to Site Plan tab for the clicked cluster
-        openSiteplanFromClusterMap(c.id);
-      } else {
+  // Beranda uses one clustered layer for the estate pin and every POI, so the
+  // three cluster labels do not stack on the same coordinate. The Ruang maps
+  // keep the labelled cluster pills because they have room around the estate.
+  if (!isBeranda) {
+    MAP_CLUSTERS.forEach((c) => {
+      const marker = L.marker(c.latLng, { icon: clusterIcon(c.short) }).addTo(map);
+      marker.on('click', () => {
         openLocationCard(c, isModal, isBeranda);
         map.panTo(c.latLng, { animate: true, duration: 0.5 });
+      });
+      if (!isModal) {
+        parkClusterMarkersList.push({ marker, data: c });
       }
     });
-    if (isBeranda) {
-      berandaClusterMarkersList.push({ marker, data: c });
-    } else if (!isModal) {
-      parkClusterMarkersList.push({ marker, data: c });
-    }
-  });
+  }
 
   const facilityIcon = (item) => L.divIcon({
     className: '',
@@ -8644,6 +8888,50 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
     iconSize: [90, 26],
     iconAnchor: [45, 13]
   });
+
+  // Nearby pins sit close together. Clustering keeps the map readable at every zoom,
+  // and spiderfy separates pins that share the same coordinate at max zoom.
+  const facilityCluster = typeof L.markerClusterGroup === 'function'
+    ? L.markerClusterGroup({
+      maxClusterRadius: 80,
+      showCoverageOnHover: false,
+      spiderfyOnMaxZoom: true,
+      spiderfyDistanceMultiplier: 1.8,
+      zoomToBoundsOnClick: true,
+      animate: true,
+      iconCreateFunction: (cluster) => {
+        const count = cluster.getChildCount();
+        const size = count >= 10 ? 38 : 32;
+        return L.divIcon({
+          className: '',
+          html: `<div class="map-cluster-badge">${count}</div>`,
+          iconSize: [size, size],
+          iconAnchor: [size / 2, size / 2]
+        });
+      }
+    })
+    : null;
+
+  if (facilityCluster) {
+    facilityCluster.addTo(map);
+  }
+
+  if (isBeranda && facilityCluster) {
+    centerMarker._tptClusterGroup = facilityCluster;
+    facilityCluster.addLayer(centerMarker);
+  } else {
+    centerMarker.addTo(map);
+  }
+
+  const addFacilityMarker = (marker) => {
+    if (facilityCluster) {
+      marker._tptClusterGroup = facilityCluster;
+      facilityCluster.addLayer(marker);
+    } else {
+      marker.addTo(map);
+    }
+    return marker;
+  };
 
   if (!isModal && !isBeranda) {
     parkFacilityMarkersList = [];
@@ -8653,7 +8941,7 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
 
   const sourceFacilities = (!isModal && typeof NEARBY_17_LOCATIONS !== 'undefined') ? NEARBY_17_LOCATIONS : MAP_FACILITIES;
   sourceFacilities.forEach((f) => {
-    const marker = L.marker(f.latLng, { icon: facilityIcon(f) }).addTo(map);
+    const marker = addFacilityMarker(L.marker(f.latLng, { icon: facilityIcon(f) }));
     marker.on('click', () => {
       openFacilityDetail(f.id, null, isBeranda);
     });
@@ -8665,7 +8953,7 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
   });
 
   MAP_EXTRA_SPOTS.forEach((s) => {
-    const marker = L.marker(s.latLng, { icon: facilityIcon(s) }).addTo(map);
+    const marker = addFacilityMarker(L.marker(s.latLng, { icon: facilityIcon(s) }));
     marker.on('click', () => {
       openFacilityDetail(s.id, null, isBeranda);
     });
@@ -8730,6 +9018,17 @@ function mapSelectToNearbySlug(facVal) {
   return 'all';
 }
 
+function setMapMarkerVisible(map, marker, visible) {
+  if (!map || !marker) return;
+  const layer = marker._tptClusterGroup || map;
+  const present = layer.hasLayer(marker);
+  if (visible && !present) {
+    layer.addLayer(marker);
+  } else if (!visible && present) {
+    layer.removeLayer(marker);
+  }
+}
+
 function filterLeafletMapLayers(map, facilityMarkers, clusterMarkers, circleLayers, radVal, facVal) {
   if (!map) return;
   const maxDist = getBerandaMaxRadiusKm(radVal);
@@ -8748,11 +9047,7 @@ function filterLeafletMapLayers(map, facilityMarkers, clusterMarkers, circleLaye
         }
       }
 
-      if (distMatch && catMatch) {
-        if (!map.hasLayer(item.marker)) map.addLayer(item.marker);
-      } else if (map.hasLayer(item.marker)) {
-        map.removeLayer(item.marker);
-      }
+      setMapMarkerVisible(map, item.marker, distMatch && catMatch);
     });
   }
 
@@ -19735,6 +20030,16 @@ function syncNearbyChipsAndList(ctxKey, catSlug, radVal) {
   renderNearbyListForContext(ctxKey, catSlug, radVal);
 }
 
+// Rough travel time from the estate gate. Short hops stay on foot, longer ones
+// assume a 24 km/h town drive, then round up so the estimate never undercuts.
+function estimateNearbyEta(distanceKm) {
+  const km = Number(distanceKm);
+  if (!Number.isFinite(km) || km <= 0) return '';
+  const onFoot = km <= 1.2;
+  const minutes = Math.max(1, Math.ceil((km / (onFoot ? 4.8 : 24)) * 60));
+  return `± ${minutes} mnt ${onFoot ? 'jalan kaki' : 'berkendara'}`;
+}
+
 function renderNearbyListForContext(ctxKey, filterCategory = 'all', filterRadius = null) {
   const cfg = NEARBY_CONTEXTS[ctxKey] || NEARBY_CONTEXTS.beranda;
   const grid = document.getElementById(cfg.gridId);
@@ -19771,21 +20076,23 @@ function renderNearbyListForContext(ctxKey, filterCategory = 'all', filterRadius
     return;
   }
 
-  grid.innerHTML = filtered.map(loc => `
+  grid.innerHTML = filtered.map(loc => {
+    const distanceMatch = (loc.dualDist || '').match(/±\s*[\d.,]+\s*(?:km|m)\b/);
+    const distanceText = distanceMatch ? distanceMatch[0].replace(/\s+/g, ' ') : '';
+    const etaText = estimateNearbyEta(loc.distance);
+    return `
     <div class="nearby-facility-card" data-facility="${loc.id}" onclick="openFacilityDetail('${loc.id}', null, ${cfg.isBeranda})" role="button" tabindex="0">
       <div class="nearby-facility-top">
         <span class="nearby-facility-name">${loc.name}</span>
         <span class="nearby-cat-pill cat-${loc.catSlug}">${loc.category.split(' ')[0]}</span>
       </div>
       <div class="nearby-distance-box">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="12" cy="12" r="10"/>
-          <polyline points="12 6 12 12 16 14"/>
-        </svg>
-        <span>${loc.dualDist}</span>
+        <span class="nearby-distance-val">${distanceText}</span>
+        <span class="nearby-distance-eta">${etaText}</span>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function renderBerandaNearbyList(filterCategory = 'all', filterRadius = null) {
