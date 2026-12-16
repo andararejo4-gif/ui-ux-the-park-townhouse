@@ -5948,3 +5948,10 @@
 - Changes: `index.html` menghapus blok `<div class="surat-compact-banner">` beserta isi prolog di `#panelSuratCinta`.
 - Verification: Playwright di `390` dan `1440` px lulus (`bannerCount: 0`, `overflow: false`).
 - Status: done
+
+### [2026-12-16] Progress #368: Hapus .castle-carousel-dots
+
+- Context: Pengguna meminta bagian `.castle-carousel-dots` dihapus dari showcase klaster Beranda.
+- Changes: `index.html` menghapus `<div class="castle-carousel-dots" id="castleCarouselDots" ...></div>` di `#showcaseHeroCard` (`app.js` sudah memiliki guard null pada `#castleCarouselDots`).
+- Verification: Playwright di `390` dan `1440` px lulus (`dotsCount: 0`, `overflow: false`).
+- Status: done
