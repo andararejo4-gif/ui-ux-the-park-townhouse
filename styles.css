@@ -10922,6 +10922,58 @@ textarea,
   gap: 6px;
 }
 
+.beranda-visit-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 4px;
+  padding: 9px 12px;
+  background: #fbf9f4;
+  border: 1px solid rgba(157, 120, 55, 0.22);
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.4;
+  color: #5b6b62;
+  text-align: center;
+}
+
+.beranda-visit-strip .bvs-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7a5c24;
+}
+
+.beranda-visit-strip .bvs-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.beranda-visit-strip strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #11332a;
+  font-variant-numeric: tabular-nums;
+}
+
+.beranda-visit-strip .bvs-sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(17, 51, 42, 0.16);
+}
+
+@media (max-width: 520px) {
+  .beranda-visit-strip .bvs-sep {
+    display: none;
+  }
+}
+
 .b-metric-cell {
   background: #ffffff;
   border: 1px solid #ede8de;

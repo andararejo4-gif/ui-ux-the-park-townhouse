@@ -4,7 +4,12 @@ const state = {
   mustChangePassword: false,
   passwordForced: false,
   editingLot: null,
-  loading: false
+  loading: false,
+  activeTab: 'lots',
+  visitStats: null,
+  visits: [],
+  visitors: [],
+  visitsLoading: false
 };
 
 const el = (id) => document.getElementById(id);
@@ -27,12 +32,27 @@ const passwordDialog = el('passwordDialog');
 const passwordForm = el('passwordForm');
 const passwordError = el('passwordError');
 const toast = el('toast');
+const tabLots = el('tabLots');
+const tabVisits = el('tabVisits');
+const lotsPanel = el('lotsPanel');
+const visitsPanel = el('visitsPanel');
+const visitsError = el('visitsError');
+const visitsLoading = el('visitsLoading');
+const visitTableBody = el('visitTableBody');
+const visitCardList = el('visitCardList');
+const visitsTableWrap = el('visitsTableWrap');
+const visitsEmpty = el('visitsEmpty');
+const visitorTableBody = el('visitorTableBody');
+const visitorCardList = el('visitorCardList');
+const visitorsTableWrap = el('visitorsTableWrap');
+const visitorsEmpty = el('visitorsEmpty');
 
 const currency = new Intl.NumberFormat('id-ID', {
   style: 'currency',
   currency: 'IDR',
   maximumFractionDigits: 0
 });
+const countNumber = new Intl.NumberFormat('id-ID');
 const dateTime = new Intl.DateTimeFormat('id-ID', {
   day: '2-digit',
   month: 'short',
@@ -51,6 +71,28 @@ function formatDate(value) {
   if (!value) return '-';
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? '-' : dateTime.format(date);
+}
+
+function formatCount(value) {
+  return countNumber.format(Number(value) || 0);
+}
+
+function deviceLabel(value) {
+  if (value === 'mobile') return 'Ponsel';
+  if (value === 'tablet') return 'Tablet';
+  if (value === 'desktop') return 'Desktop';
+  return '-';
+}
+
+function referrerText(value) {
+  if (!value) return 'Langsung';
+  try {
+    const url = new URL(value);
+    const pathPart = url.pathname && url.pathname !== '/' ? url.pathname : '';
+    return `${url.hostname}${pathPart}`;
+  } catch {
+    return value;
+  }
 }
 
 function escapeHtml(value) {
@@ -130,8 +172,40 @@ function enterDashboard(profile) {
   loginView.hidden = true;
   adminTopbar.hidden = false;
   dashboardView.hidden = false;
+  switchAdminTab('lots');
   loadLots();
+  loadVisits();
   if (state.mustChangePassword) openPasswordDialog(true);
+}
+
+const TAB_COPY = {
+  lots: {
+    eyebrow: 'MANAJEMEN UNIT',
+    title: 'Status dan Harga Kavling',
+    sub: 'Perubahan langsung tersimpan ke database dan dipakai situs publik setelah halaman dimuat ulang.'
+  },
+  visits: {
+    eyebrow: 'KUNJUNGAN SITUS',
+    title: 'Data Kunjungan Website',
+    sub: 'Ringkasan kunjungan dan cache pengunjung dari situs publik.'
+  }
+};
+
+function switchAdminTab(tab) {
+  const target = tab === 'visits' ? 'visits' : 'lots';
+  const showVisits = target === 'visits';
+  state.activeTab = target;
+  lotsPanel.hidden = showVisits;
+  visitsPanel.hidden = !showVisits;
+  for (const [button, active] of [[tabLots, !showVisits], [tabVisits, showVisits]]) {
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-selected', active ? 'true' : 'false');
+    button.tabIndex = active ? 0 : -1;
+  }
+  const copy = TAB_COPY[target];
+  el('dashboardEyebrow').textContent = copy.eyebrow;
+  el('dashboardTitle').textContent = copy.title;
+  el('dashboardSub').textContent = copy.sub;
 }
 
 async function loadLots() {
@@ -157,6 +231,154 @@ async function loadLots() {
     state.loading = false;
     loadingState.hidden = true;
   }
+}
+
+async function loadVisits() {
+  visitsError.hidden = true;
+  visitsError.textContent = '';
+  state.visitsLoading = true;
+  visitsLoading.hidden = false;
+  try {
+    const data = await api('/api/admin/visits');
+    state.visitStats = data.stats || null;
+    state.visits = Array.isArray(data.visits) ? data.visits : [];
+    state.visitors = Array.isArray(data.visitors) ? data.visitors : [];
+    renderVisits();
+  } catch (error) {
+    if (error.status === 401) {
+      showLogin();
+      loginError.textContent = 'Sesi berakhir. Silakan masuk lagi.';
+      loginError.hidden = false;
+      return;
+    }
+    visitsError.textContent = `${error.message} Muat ulang halaman untuk mencoba lagi.`;
+    visitsError.hidden = false;
+  } finally {
+    state.visitsLoading = false;
+    visitsLoading.hidden = true;
+  }
+}
+
+function renderVisitSummary() {
+  const stats = state.visitStats || {};
+  el('visitTotal').textContent = formatCount(stats.totalVisits);
+  el('visitUnique').textContent = formatCount(stats.uniqueVisitors);
+  el('visitToday').textContent = formatCount(stats.visitsToday);
+  el('visitWeek').textContent = formatCount(stats.visitsWeek);
+}
+
+function visitRowsHtml(visit) {
+  const code = escapeHtml(visit.visitorCode || '-');
+  const path = escapeHtml(visit.path || '/');
+  const referrer = escapeHtml(referrerText(visit.referrer));
+  return {
+    code,
+    path,
+    referrer,
+    device: deviceLabel(visit.deviceType),
+    time: formatDate(visit.visitedAt)
+  };
+}
+
+function visitorRowsHtml(visitor) {
+  const code = escapeHtml(visitor.visitorCode || '-');
+  return {
+    code,
+    count: formatCount(visitor.visitCount),
+    first: formatDate(visitor.firstSeenAt),
+    last: formatDate(visitor.lastSeenAt),
+    path: escapeHtml(visitor.lastPath || '/'),
+    referrer: escapeHtml(referrerText(visitor.lastReferrer)),
+    device: deviceLabel(visitor.deviceType)
+  };
+}
+
+function renderVisits() {
+  renderVisitSummary();
+
+  const visits = state.visits;
+  const hasVisits = visits.length > 0;
+  visitsEmpty.hidden = hasVisits;
+  visitsTableWrap.hidden = !hasVisits;
+  visitCardList.hidden = !hasVisits;
+
+  if (!hasVisits) {
+    visitTableBody.innerHTML = '';
+    visitCardList.innerHTML = '';
+  } else {
+    visitTableBody.innerHTML = visits.map((visit) => {
+      const row = visitRowsHtml(visit);
+      return `
+        <tr>
+          <td>${row.time}</td>
+          <td class="admin-visit-code">${row.code}</td>
+          <td class="admin-visit-path" title="${row.path}">${row.path}</td>
+          <td>${row.device}</td>
+          <td class="admin-visit-referrer" title="${escapeHtml(visit.referrer || 'Langsung')}">${row.referrer}</td>
+        </tr>
+      `;
+    }).join('');
+    visitCardList.innerHTML = visits.map((visit) => {
+      const row = visitRowsHtml(visit);
+      return `
+        <article class="admin-card admin-visit-card">
+          <div class="admin-card-head">
+            <span class="admin-card-code">${row.code}</span>
+            <span class="admin-card-cluster">${row.device}</span>
+          </div>
+          <div class="admin-card-rows">
+            <div class="admin-card-row"><span>Waktu</span><strong>${row.time}</strong></div>
+            <div class="admin-card-row"><span>Halaman</span><strong>${row.path}</strong></div>
+            <div class="admin-card-row"><span>Referrer</span><strong>${row.referrer}</strong></div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  const visitors = state.visitors;
+  const hasVisitors = visitors.length > 0;
+  visitorsEmpty.hidden = hasVisitors;
+  visitorsTableWrap.hidden = !hasVisitors;
+  visitorCardList.hidden = !hasVisitors;
+
+  if (!hasVisitors) {
+    visitorTableBody.innerHTML = '';
+    visitorCardList.innerHTML = '';
+    return;
+  }
+
+  visitorTableBody.innerHTML = visitors.map((visitor) => {
+    const row = visitorRowsHtml(visitor);
+    return `
+      <tr>
+        <td class="admin-visit-code">${row.code}</td>
+        <td>${row.count}</td>
+        <td>${row.first}</td>
+        <td>${row.last}</td>
+        <td class="admin-visit-path" title="${row.path}">${row.path}</td>
+        <td>${row.device}</td>
+      </tr>
+    `;
+  }).join('');
+  visitorCardList.innerHTML = visitors.map((visitor) => {
+    const row = visitorRowsHtml(visitor);
+    return `
+      <article class="admin-card admin-visit-card">
+        <div class="admin-card-head">
+          <span class="admin-card-code">${row.code}</span>
+          <span class="admin-card-cluster">${row.device}</span>
+        </div>
+        <div class="admin-card-rows">
+          <div class="admin-card-row"><span>Kunjungan</span><strong>${row.count}</strong></div>
+          <div class="admin-card-row"><span>Pertama</span><strong>${row.first}</strong></div>
+          <div class="admin-card-row"><span>Terakhir</span><strong>${row.last}</strong></div>
+          <div class="admin-card-row"><span>Halaman</span><strong>${row.path}</strong></div>
+          <div class="admin-card-row"><span>Referrer</span><strong>${row.referrer}</strong></div>
+        </div>
+      </article>
+    `;
+  }).join('');
 }
 
 function getFilteredLots() {
@@ -422,6 +644,10 @@ async function handleLogout() {
   state.username = '';
   state.mustChangePassword = false;
   state.passwordForced = false;
+  state.visitStats = null;
+  state.visits = [];
+  state.visitors = [];
+  state.activeTab = 'lots';
   if (priceDialog.open) priceDialog.close();
   if (passwordDialog.open) passwordDialog.close();
   showLogin();
@@ -466,6 +692,10 @@ function bindEvents() {
       submit.disabled = false;
     }
   });
+
+  tabLots.addEventListener('click', () => switchAdminTab('lots'));
+  tabVisits.addEventListener('click', () => switchAdminTab('visits'));
+  el('refreshVisitsBtn').addEventListener('click', loadVisits);
 
   el('logoutBtn').addEventListener('click', handleLogout);
   el('logoutForcedBtn').addEventListener('click', handleLogout);

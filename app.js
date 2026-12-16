@@ -13193,7 +13193,37 @@ function applySuratCalcOverrides() {
   }
 }
 
+const siteVisitNumberFormatter = new Intl.NumberFormat('id-ID');
+
+function renderBerandaVisitStats(stats) {
+  if (!stats) return;
+  const totalEl = document.getElementById('berandaVisitTotal');
+  const uniqueEl = document.getElementById('berandaVisitUnique');
+  if (totalEl) totalEl.textContent = siteVisitNumberFormatter.format(Number(stats.totalVisits) || 0);
+  if (uniqueEl) uniqueEl.textContent = siteVisitNumberFormatter.format(Number(stats.uniqueVisitors) || 0);
+}
+
+function recordWebsiteVisit() {
+  if (typeof fetch !== 'function') return;
+  const payload = {
+    path: `${window.location.pathname || '/'}${window.location.search || ''}`.slice(0, 160),
+    referrer: (document.referrer || '').slice(0, 240)
+  };
+  fetch('/api/visits', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data && data.stats) renderBerandaVisitStats(data.stats);
+    })
+    .catch(() => { });
+}
+
 window.addEventListener('DOMContentLoaded', async () => {
+  recordWebsiteVisit();
   await loadLotOverrides();
   refreshAccountButton();
   initRoomBottomBarObserver();

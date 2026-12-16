@@ -133,6 +133,32 @@ function getClientIp(req) {
   return req.socket.remoteAddress || 'unknown';
 }
 
+function sanitizeVisitPath(value) {
+  if (typeof value !== 'string') return '/';
+  let cleaned = value.replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  if (!cleaned.startsWith('/')) cleaned = `/${cleaned.replace(/^\/+/, '')}`;
+  cleaned = cleaned.slice(0, 160);
+  return cleaned || '/';
+}
+
+function sanitizeVisitReferrer(value) {
+  if (typeof value !== 'string') return '';
+  const cleaned = value.replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  if (!cleaned) return '';
+  return cleaned.slice(0, 240);
+}
+
+function detectDeviceType(userAgent) {
+  const ua = String(userAgent || '');
+  if (/ipad|tablet|playbook|silk/i.test(ua) || (/android/i.test(ua) && !/mobi/i.test(ua))) return 'tablet';
+  if (/mobi|iphone|ipod|android/i.test(ua)) return 'mobile';
+  return ua ? 'desktop' : 'unknown';
+}
+
+function visitorCodeFor(sessionId) {
+  return `V-${hashToken(String(sessionId)).slice(0, 8).toUpperCase()}`;
+}
+
 function originAllowed(req) {
   const origin = req.headers.origin;
   if (!origin) return false;
@@ -338,6 +364,34 @@ async function handleApi(req, res, pathname) {
     return true;
   }
 
+  if (pathname === '/api/visits' && req.method === 'GET') {
+    sendJson(res, 200, { ok: true, stats: db.getVisitStats() });
+    return true;
+  }
+
+  if (pathname === '/api/visits' && req.method === 'POST') {
+    if (!originAllowed(req)) {
+      sendError(res, 403, 'origin_forbidden', 'Origin request tidak diizinkan.');
+      return true;
+    }
+    if (!requireJsonContentType(req, res)) return true;
+    const body = await readJsonBody(req, res);
+    if (!body) return true;
+    const visitor = getOrCreateVisitorSession(req);
+    const userAgent = String(req.headers['user-agent'] || '').replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 240);
+    const result = db.recordSiteVisit(visitor.sessionId, {
+      path: sanitizeVisitPath(body.path),
+      referrer: sanitizeVisitReferrer(body.referrer),
+      deviceType: detectDeviceType(userAgent),
+      userAgent
+    });
+    const maxAge = VISITOR_SESSION_DAYS * 24 * 60 * 60;
+    sendJson(res, 200, { ok: true, recorded: result.recorded, stats: result.stats }, {
+      'Set-Cookie': visitorSessionCookie(visitor.sessionId, maxAge)
+    });
+    return true;
+  }
+
   if (pathname === '/api/admin/login' && req.method === 'POST') {
     if (!originAllowed(req)) {
       sendError(res, 403, 'origin_forbidden', 'Origin request tidak diizinkan.');
@@ -438,6 +492,38 @@ async function handleApi(req, res, pathname) {
     const session = requireAdmin(req, res);
     if (!session) return true;
     sendJson(res, 200, { ok: true, lots: db.getPublicLots() });
+    return true;
+  }
+
+  if (pathname === '/api/admin/visits' && req.method === 'GET') {
+    const session = requireAdmin(req, res);
+    if (!session) return true;
+    const visits = db.listSiteVisits(100).map((row) => ({
+      id: row.id,
+      visitedAt: row.visited_at,
+      visitorCode: visitorCodeFor(row.session_id),
+      path: row.path,
+      referrer: row.referrer,
+      deviceType: row.device_type
+    }));
+    const visitors = db.listVisitorCache(100).map((row) => ({
+      visitorCode: visitorCodeFor(row.session_id),
+      firstSeenAt: row.first_seen_at,
+      lastSeenAt: row.last_seen_at,
+      visitCount: row.visit_count,
+      firstPath: row.first_path,
+      lastPath: row.last_path,
+      lastReferrer: row.last_referrer,
+      deviceType: row.device_type,
+      userAgent: row.user_agent
+    }));
+    sendJson(res, 200, {
+      ok: true,
+      generatedAt: new Date().toISOString(),
+      stats: db.getVisitStats(),
+      visits,
+      visitors
+    });
     return true;
   }
 

@@ -19,7 +19,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css" />
-  <link rel="stylesheet" href="styles.css?v=20261216_refine_polish" />
+  <link rel="stylesheet" href="styles.css?v=20261216_visit_tracking" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -1457,6 +1457,13 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <strong class="count-up-stat" data-target="100" data-prefix="± " data-suffix=" m">± 100 m</strong>
                     <span>Ke Gelora Merdeka</span>
                   </div>
+                </div>
+
+                <div class="beranda-visit-strip" id="berandaVisitStrip" aria-live="polite">
+                  <span class="bvs-label">Kunjungan Website</span>
+                  <span class="bvs-item"><strong id="berandaVisitTotal">-</strong> kunjungan</span>
+                  <span class="bvs-sep" aria-hidden="true"></span>
+                  <span class="bvs-item"><strong id="berandaVisitUnique">-</strong> pengunjung unik</span>
                 </div>
 
                 <!-- Site Plan Beranda: belum terikat paket, semua kavling tampil -->
@@ -5435,7 +5442,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
   <script src="assets/leaflet/leaflet.js"></script>
   <script src="assets/leaflet/leaflet.markercluster.js"></script>
-  <script src="app.js?v=20261216_refine_polish"></script>
+  <script src="app.js?v=20261216_visit_tracking"></script>
 </body>
 
 </html>

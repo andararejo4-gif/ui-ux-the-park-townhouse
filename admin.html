@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Admin Kavling The Park Townhouse</title>
+  <title>Admin The Park Townhouse</title>
   <link rel="icon" type="image/png" href="assets/drive/logo-tpt.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +20,7 @@
     <header class="admin-topbar" id="adminTopbar" hidden>
       <div class="admin-brand">
         <span class="admin-brand-mark">TPT</span>
-        <span class="admin-brand-text">Admin Kavling</span>
+        <span class="admin-brand-text">Admin Panel</span>
       </div>
       <div class="admin-topbar-actions">
         <button type="button" class="admin-btn admin-btn-ghost" id="openPasswordBtn">Ubah Kata Sandi</button>
@@ -33,7 +33,7 @@
         <div class="admin-login-card">
           <p class="admin-eyebrow">THE PARK TOWNHOUSE</p>
           <h1 class="admin-title">Masuk Admin</h1>
-          <p class="admin-sub">Kelola status dan harga kavling. Halaman ini tidak ditautkan dari situs publik.</p>
+          <p class="admin-sub">Kelola kavling dan pantau kunjungan situs. Halaman ini tidak ditautkan dari situs publik.</p>
           <form id="loginForm" class="admin-form" novalidate>
             <label class="admin-label" for="loginUsername">Username</label>
             <input class="admin-input" type="text" id="loginUsername" autocomplete="username" required />
@@ -49,12 +49,20 @@
       <section class="admin-dashboard" id="dashboardView" hidden>
         <div class="admin-page-head">
           <div>
-            <p class="admin-eyebrow">MANAJEMEN UNIT</p>
-            <h1 class="admin-title">Status dan Harga Kavling</h1>
-            <p class="admin-sub">Perubahan langsung tersimpan ke database dan dipakai situs publik setelah halaman dimuat ulang.</p>
+            <p class="admin-eyebrow" id="dashboardEyebrow">MANAJEMEN UNIT</p>
+            <h1 class="admin-title" id="dashboardTitle">Status dan Harga Kavling</h1>
+            <p class="admin-sub" id="dashboardSub">Perubahan langsung tersimpan ke database dan dipakai situs publik setelah halaman dimuat ulang.</p>
           </div>
         </div>
 
+        <div class="admin-tabs" role="tablist" aria-label="Bagian admin">
+          <button type="button" class="admin-tab is-active" id="tabLots" role="tab" aria-selected="true"
+            aria-controls="lotsPanel" data-tab="lots">Data Kavling</button>
+          <button type="button" class="admin-tab" id="tabVisits" role="tab" aria-selected="false"
+            aria-controls="visitsPanel" data-tab="visits">Kunjungan Situs</button>
+        </div>
+
+        <div id="lotsPanel" role="tabpanel" aria-labelledby="tabLots">
         <div class="admin-summary" id="summaryRow">
           <article class="admin-stat">
             <span class="admin-stat-label">Tersedia</span>
@@ -126,6 +134,73 @@
         </div>
 
         <div class="admin-cards" id="lotCardList"></div>
+        </div>
+
+        <div id="visitsPanel" role="tabpanel" aria-labelledby="tabVisits" hidden>
+          <div class="admin-summary" id="visitSummaryRow">
+            <article class="admin-stat">
+              <span class="admin-stat-label">Total Kunjungan</span>
+              <strong class="admin-stat-value" id="visitTotal">0</strong>
+            </article>
+            <article class="admin-stat">
+              <span class="admin-stat-label">Pengunjung Unik</span>
+              <strong class="admin-stat-value" id="visitUnique">0</strong>
+            </article>
+            <article class="admin-stat">
+              <span class="admin-stat-label">Hari Ini</span>
+              <strong class="admin-stat-value" id="visitToday">0</strong>
+            </article>
+            <article class="admin-stat">
+              <span class="admin-stat-label">7 Hari Terakhir</span>
+              <strong class="admin-stat-value" id="visitWeek">0</strong>
+            </article>
+          </div>
+
+          <div class="admin-visit-toolbar">
+            <p class="admin-visit-note">Kunjungan dihitung dari situs publik. Pengunjung yang sama dihitung ulang setelah jeda 30 menit.</p>
+            <button type="button" class="admin-btn admin-btn-ghost" id="refreshVisitsBtn">Muat Ulang</button>
+          </div>
+
+          <div class="admin-error admin-error-wide" id="visitsError" role="alert" hidden></div>
+          <p class="admin-loading" id="visitsLoading">Memuat data kunjungan...</p>
+
+          <h2 class="admin-section-title">Kunjungan Terbaru</h2>
+          <p class="admin-empty" id="visitsEmpty" hidden>Belum ada kunjungan tercatat.</p>
+          <div class="admin-table-wrap" id="visitsTableWrap">
+            <table class="admin-table admin-table-visits">
+              <thead>
+                <tr>
+                  <th scope="col">Waktu</th>
+                  <th scope="col">Pengunjung</th>
+                  <th scope="col">Halaman</th>
+                  <th scope="col">Perangkat</th>
+                  <th scope="col">Referrer</th>
+                </tr>
+              </thead>
+              <tbody id="visitTableBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-cards" id="visitCardList"></div>
+
+          <h2 class="admin-section-title">Cache Pengunjung</h2>
+          <p class="admin-empty" id="visitorsEmpty" hidden>Belum ada pengunjung di cache.</p>
+          <div class="admin-table-wrap" id="visitorsTableWrap">
+            <table class="admin-table admin-table-visits">
+              <thead>
+                <tr>
+                  <th scope="col">Pengunjung</th>
+                  <th scope="col">Kunjungan</th>
+                  <th scope="col">Pertama</th>
+                  <th scope="col">Terakhir</th>
+                  <th scope="col">Halaman Terakhir</th>
+                  <th scope="col">Perangkat</th>
+                </tr>
+              </thead>
+              <tbody id="visitorTableBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-cards" id="visitorCardList"></div>
+        </div>
       </section>
     </main>
   </div>

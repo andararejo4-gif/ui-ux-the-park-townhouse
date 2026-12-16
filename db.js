@@ -113,9 +113,30 @@ function openDatabase() {
       created_at TEXT NOT NULL,
       PRIMARY KEY (session_id, unit_id)
     );
+    CREATE TABLE IF NOT EXISTS visitor_cache (
+      session_id TEXT PRIMARY KEY,
+      first_seen_at TEXT NOT NULL,
+      last_seen_at TEXT NOT NULL,
+      visit_count INTEGER NOT NULL DEFAULT 0,
+      first_path TEXT NOT NULL DEFAULT '/',
+      last_path TEXT NOT NULL DEFAULT '/',
+      last_referrer TEXT NOT NULL DEFAULT '',
+      device_type TEXT NOT NULL DEFAULT 'unknown',
+      user_agent TEXT NOT NULL DEFAULT ''
+    );
+    CREATE TABLE IF NOT EXISTS site_visits (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      session_id TEXT NOT NULL,
+      visited_at TEXT NOT NULL,
+      path TEXT NOT NULL DEFAULT '/',
+      referrer TEXT NOT NULL DEFAULT '',
+      device_type TEXT NOT NULL DEFAULT 'unknown'
+    );
     CREATE INDEX IF NOT EXISTS idx_lots_cluster ON lots(cluster);
     CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
     CREATE INDEX IF NOT EXISTS idx_visitor_saved_session ON visitor_saved_units(session_id);
+    CREATE INDEX IF NOT EXISTS idx_site_visits_visited ON site_visits(visited_at);
+    CREATE INDEX IF NOT EXISTS idx_site_visits_session ON site_visits(session_id);
   `);
   ensureLotColumns();
   seedLots();
@@ -337,6 +358,99 @@ function claimVisitorSavedUnits(fromSessionId, toSessionId) {
   }
 }
 
+const VISIT_SESSION_GAP_MS = 30 * 60 * 1000;
+const JAKARTA_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+function startOfJakartaDayIso(now) {
+  const shifted = new Date(now.getTime() + JAKARTA_OFFSET_MS);
+  const startShifted = Date.UTC(shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate());
+  return new Date(startShifted - JAKARTA_OFFSET_MS).toISOString();
+}
+
+function getVisitStats(now = new Date()) {
+  const todayStart = startOfJakartaDayIso(now);
+  const weekStart = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const totalVisits = db.prepare('SELECT COUNT(*) AS total FROM site_visits').get().total;
+  const uniqueVisitors = db.prepare('SELECT COUNT(*) AS total FROM visitor_cache').get().total;
+  const visitsToday = db.prepare('SELECT COUNT(*) AS total FROM site_visits WHERE visited_at >= ?').get(todayStart).total;
+  const visitsWeek = db.prepare('SELECT COUNT(*) AS total FROM site_visits WHERE visited_at >= ?').get(weekStart).total;
+  return { totalVisits, uniqueVisitors, visitsToday, visitsWeek };
+}
+
+function recordSiteVisit(sessionId, details = {}) {
+  const stamp = nowIso();
+  const path = details.path || '/';
+  const referrer = details.referrer || '';
+  const deviceType = details.deviceType || 'unknown';
+  const userAgent = details.userAgent || '';
+  const existing = db.prepare('SELECT last_seen_at FROM visitor_cache WHERE session_id = ?').get(sessionId);
+  let recorded = false;
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    if (!existing) {
+      db.prepare(`
+        INSERT INTO visitor_cache
+          (session_id, first_seen_at, last_seen_at, visit_count, first_path, last_path, last_referrer, device_type, user_agent)
+        VALUES (?, ?, ?, 1, ?, ?, ?, ?, ?)
+      `).run(sessionId, stamp, stamp, path, path, referrer, deviceType, userAgent);
+      recorded = true;
+    } else {
+      const gap = nowIsoMs(stamp) - nowIsoMs(existing.last_seen_at);
+      if (!Number.isFinite(gap) || gap < 0 || gap >= VISIT_SESSION_GAP_MS) {
+        db.prepare(`
+          UPDATE visitor_cache SET last_seen_at = ?, visit_count = visit_count + 1,
+            last_path = ?, last_referrer = ?, device_type = ?, user_agent = ?
+          WHERE session_id = ?
+        `).run(stamp, path, referrer, deviceType, userAgent, sessionId);
+        recorded = true;
+      } else {
+        db.prepare(`
+          UPDATE visitor_cache SET last_seen_at = ?, last_path = ?, last_referrer = ?,
+            device_type = ?, user_agent = ?
+          WHERE session_id = ?
+        `).run(stamp, path, referrer, deviceType, userAgent, sessionId);
+      }
+    }
+    if (recorded) {
+      db.prepare(`
+        INSERT INTO site_visits (session_id, visited_at, path, referrer, device_type)
+        VALUES (?, ?, ?, ?, ?)
+      `).run(sessionId, stamp, path, referrer, deviceType);
+    }
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+  return { recorded, stats: getVisitStats() };
+}
+
+function nowIsoMs(iso) {
+  const value = new Date(iso).getTime();
+  return Number.isFinite(value) ? value : NaN;
+}
+
+function listSiteVisits(limit = 100) {
+  const safeLimit = Math.min(Math.max(Number(limit) || 100, 1), 200);
+  return db.prepare(`
+    SELECT id, session_id, visited_at, path, referrer, device_type
+    FROM site_visits
+    ORDER BY visited_at DESC, id DESC
+    LIMIT ?
+  `).all(safeLimit);
+}
+
+function listVisitorCache(limit = 100) {
+  const safeLimit = Math.min(Math.max(Number(limit) || 100, 1), 200);
+  return db.prepare(`
+    SELECT session_id, first_seen_at, last_seen_at, visit_count, first_path, last_path,
+      last_referrer, device_type, user_agent
+    FROM visitor_cache
+    ORDER BY last_seen_at DESC
+    LIMIT ?
+  `).all(safeLimit);
+}
+
 function closeDatabase() {
   if (db) {
     db.close();
@@ -364,5 +478,9 @@ module.exports = {
   addVisitorSavedUnit,
   removeVisitorSavedUnit,
   syncVisitorSavedUnits,
-  claimVisitorSavedUnits
+  claimVisitorSavedUnits,
+  getVisitStats,
+  recordSiteVisit,
+  listSiteVisits,
+  listVisitorCache
 };
