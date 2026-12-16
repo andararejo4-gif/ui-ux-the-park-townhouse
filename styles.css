@@ -38408,10 +38408,18 @@ h2,
   outline-offset: 3px;
 }
 
-/* The next slide arrow sits directly on the photo without a button skin. */
+/* Slide arrows sit directly without a button skin. */
+.castle-carousel-arrow,
+.castle-carousel-arrow.is-prev,
 .castle-carousel-arrow.is-next,
+.castle-carousel-arrow:hover,
+.castle-carousel-arrow:active,
+.castle-carousel-arrow.is-prev:hover,
+.castle-carousel-arrow.is-prev:active,
 .castle-carousel-arrow.is-next:hover,
-.castle-carousel-arrow.is-next:active {
+.castle-carousel-arrow.is-next:active,
+.carousel-btn,
+.carousel-btn:hover:not(:disabled) {
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;

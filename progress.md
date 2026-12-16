@@ -8027,3 +8027,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: index.html menghapus #berandaPkgDots (.castle-carousel-dots.bpu-dots). styles.css menyembunyikan .bpu-dots, merapikan hierarki ketebalan font (700 judul utama, 600 kartu/strong, 500 tag/label) dengan font-smoothing tanpa mengubah font-family, menghapus seluruh warna krem di #unitDetailView (mengikuti permukaan putih #ffffff, sage netral #f4f6f5/#f7f9f8, border #e5e8e6, aksen forest/gold ala Beranda), serta menyeragamkan navbar mobile (Site Plan, Fasilitas, Surat Cinta, Detail Unit, Katalog Unit) menjadi position: fixed, top: 0, left: 0, 100%, height 61px dengan padding-top: 61px pada container.
 - Verification: node css_check.js (depth 0, bad []), git diff --check styles.css bersih, dan node scratch/ui-polish-check.js lulus di 360/375/390/414/1440 px (bpuDots removed, semua navbar mobile fixed 61px top 0 left 0 full-width, hasCream false, overflowX false, 0 error).
 - Status: done
+
+### [2026-12-16] Progress #357: Seluruh tombol geser carousel transparan
+
+- Context: Tombol panah kanan (.castle-carousel-arrow.is-next) sudah transparan, sedangkan panah kiri (.is-prev) dan .carousel-btn masih memiliki latar putih, border, dan bayangan.
+- Changes: styles.css memperluas aturan transparan (background transparent, border-color transparent, box-shadow none, backdrop-filter none) ke .castle-carousel-arrow, .is-prev, .is-next (termasuk :hover/:active), dan .carousel-btn.
+- Verification: node css_check.js (depth 0, bad []), git diff --check styles.css bersih, dan node scratch/carousel-arrows-check.js lulus di 360/390/1440 px (bg rgba(0,0,0,0), shadow none, border transparent, blur none, 0 error).
+- Status: done
