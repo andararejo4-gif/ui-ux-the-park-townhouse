@@ -6516,7 +6516,7 @@ const PAGE_GUIDE_CONFIG = {
   SuratCinta: {
     title: 'Panduan Surat Cinta',
     steps: [
-      { selector: '.surat-banner-title', title: 'Surat Cinta Kawasan', text: 'Baca cerita dan 99 keunggulan yang dirangkum untuk setiap kavling.' },
+      { selector: '#themeShowcaseBox .theme-banner-wrap', title: 'Surat Cinta Kawasan', text: 'Baca cerita dan 99 keunggulan yang dirangkum untuk setiap kavling.' },
       { selector: '#suratConceptFilterBar', title: 'Filter Konsep', text: 'Saring cerita sesuai konsep yang ingin Anda dalami.' }
     ]
   },
@@ -6736,7 +6736,7 @@ function mountSoftSellFrames() {
 document.addEventListener('DOMContentLoaded', mountSoftSellFrames);
 
 const LOVE_LETTER_POSTER_GROUPS = [
-  { page: 'Beranda', slot: 'beranda', copyOffset: 0, mount: '#panelBeranda', frames: ':scope > .landing-section-card', ask: 'kawasan dan pilihan kavling' },
+  { page: 'Beranda', slot: 'beranda', copyOffset: 0, mount: '#panelBeranda', frames: ':scope > .landing-section-card', skipSlots: ['beranda-2'], ask: 'kawasan dan pilihan kavling' },
   { page: 'Unit', slot: 'unit', copyOffset: 3, mount: '#unitCatalogHub', frames: ':scope > .katalog-package-section', ask: 'tipe unit dan detail ruang' },
   { page: 'SitePlan', slot: 'siteplan', copyOffset: 2, mount: '#siteplanPageContainer', frames: ':scope > .landing-section-card', ask: 'posisi kavling' },
   { page: 'Fasilitas', slot: 'fasilitas-clubhouse', copyOffset: 5, mount: '#fasilitasDetail_clubhouse', frames: ':scope > .landing-section-card', ask: 'fasilitas kawasan' },
@@ -6889,11 +6889,14 @@ function mountLoveLetterPosters() {
     let inserted = 0;
     frames.forEach((frame, index) => {
       if ((index + 1) % 2 !== 0) return;
+      const slotId = `${group.slot}-${index + 1}`;
+      // Skipped slots keep the hero video and CTA flow uninterrupted.
+      if (group.skipSlots && group.skipSlots.includes(slotId)) return;
       const copyIndex = (group.copyOffset + inserted) % LOVE_LETTER_POSTER_COPY.length;
       insertPosterWithGap(frame, createLoveLetterPoster(
         group,
         LOVE_LETTER_POSTER_COPY[copyIndex],
-        `${group.slot}-${index + 1}`,
+        slotId,
         copyIndex
       ));
       inserted += 1;

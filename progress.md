@@ -7992,3 +7992,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: styles.css memindahkan sheen dari .theme-showcase-box ke .theme-banner-wrap, overlay banner diberi z-index 2 agar judul tetap di atas cahaya, dan badan kartu kembali putih bersih. spacious-metrics-grid kini rail tanpa kartu: dua kolom di mobile, empat kolom mulai 600 px, pemisah garis tipis, nilai 15 px bobot 500, label 10 px, nilai total berwarna gold. index.html memendekkan label menjadi Keamanan, Pesan Fasilitas, Bayar IPL, Smart Home dan menaikkan query aset ke 20261216_compact_surat.
 - Verification: css-tree 0 error, brace 0 masalah, git diff --check bersih. Cek browser 360/390/414/1440: overflow 0, kartu transparan tanpa border, sheen hanya di banner. poppins-feature dan type-refine lulus, font-clip 0, font-uniform 0, verify-softsell 87/88, WA frame 185/185, surface-refine dan detail addons lulus.
 - Status: done
+
+### [2026-12-16] Progress #352: Hapus love-letter-poster di antara video dan CTA Beranda
+
+- Context: Poster love-letter "Ruang untuk pulang" muncul tepat setelah frame video dan sebelum hero CTA, sehingga alur hero terpotong.
+- Changes: app.js menambah skipSlots pada grup Beranda dan melewati slot yang diblokir saat mount, jadi slot beranda-2 tidak diisi poster. Selector guide SuratCinta dipindah ke #themeShowcaseBox .theme-banner-wrap karena banner prologue sudah tidak ada di index.html. Query aset naik ke 20261216_no_hero_poster.
+- Verification: node --check app.js lulus, brace 0 masalah, git diff --check bersih. Pengecekan DOM: tidak ada love-letter-poster di antara #landingVideoCard dan .hero-cta-action, poster tersisa di slot beranda-4 dan beranda-6, overflow 0, tanpa error console. verify-softsell 87/88, WA frame 185/185.
+- Status: done
