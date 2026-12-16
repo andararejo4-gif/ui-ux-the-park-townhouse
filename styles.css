@@ -4,21 +4,24 @@
    Unhurried Luxury Transitions
    ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
 :root {
   --bg-cream: #ffffff;
   --bg-card: #ffffff;
-  --bg-soft: #f8f9fa;
+  --bg-soft: #f5f5f5;
   --green-deep: #16241c;
   --green-primary: #22362b;
   --green-hover: #2d4739;
   --green-muted: #5a665e;
-  --text-dark: #1d2b23;
-  --text-muted: #6b746d;
-  --border-subtle: #dedbd2;
+  --text-dark: #171717;
+  --text-muted: #525252;
+  --border-subtle: #e5e5e5;
   --gold-spark: #f5cf87;
   --gold-glow: #d99b43;
 
-  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Commissioner', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Crimson Pro', Georgia, serif;
   --font-brand: 'Cormorant Garamond', Georgia, serif;
 
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1802,7 +1805,7 @@ textarea,
   align-items: center;
   gap: 4px;
   color: #dfb96d;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;
   white-space: nowrap;
@@ -1810,10 +1813,10 @@ textarea,
 
 .map-filter-select {
   flex: 1;
-  background: #f7ecd6;
-  border: 1px solid #dfb96d;
-  color: #11332a;
-  font-family: 'Poppins', sans-serif;
+  background: #f5f5f5;
+  border: 1px solid #d4d4d4;
+  color: #171717;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;
   padding: 5px 8px;
@@ -37440,88 +37443,172 @@ html[data-persona-hook] .unit-detail-section-card.is-hidden {
 }
 
 /* ==========================================================================
-   POPPINS TYPE SCALE
-   Poppins has a wider stance than the previous sans, so headings and quotes
-   get a slightly tighter size and line height to keep the editorial rhythm.
+   CRIMSON PRO + COMMISSIONER TYPE SCALE & NEUTRAL THEME
+   Crimson Pro handles editorial headings; Commissioner handles UI & body.
+   Wordmark THE PARK TOWNHOUSE stays Cormorant Garamond (--font-brand).
    ========================================================================== */
 body {
-  letter-spacing: -0.004em;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: -0.002em;
+  color: #171717;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Poppins draws heavier than the previous sans, so strong text settles at the
-   semibold step instead of browser bold. */
 strong,
 b {
   font-weight: 600;
 }
 
+h1,
+h2,
+h3,
+.section-card-title,
+#panelBeranda .section-card-title,
+.detail-dome-title,
+.detail-sec-title,
+.detail-block-title,
+.social-post-title,
+.pkg-name,
+.bpu-title,
+.bhs-title,
+.top-photo-title,
+.surat-banner-title,
+.pillar-dialog-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.014em;
+}
+
+.brand-name,
+.brand-title,
+.brand-subtitle,
+.opening-brand-title,
+.opening-brand-sub,
+.footer-title {
+  font-family: var(--font-brand) !important;
+}
+
 .section-card-title {
-  font-size: 16.5px;
-  line-height: 1.32;
+  font-size: 20px;
+  line-height: 1.22;
 }
 
 #panelBeranda .section-card-title {
-  font-size: clamp(18px, 4.9vw, 24px);
-  line-height: 1.28;
-  letter-spacing: -0.012em;
+  font-size: clamp(22px, 5.4vw, 30px);
+  line-height: 1.18;
+  letter-spacing: -0.016em;
 }
 
 .section-card-sub {
+  font-family: var(--font-sans);
+  font-weight: 400;
   line-height: 1.58;
+  color: #525252;
 }
 
 .detail-sec-title {
-  font-size: 15.5px;
-  letter-spacing: -0.01em;
+  font-size: 19px;
+  line-height: 1.22;
 }
 
 .social-post-title {
-  font-size: 15.5px;
-  letter-spacing: -0.01em;
+  font-size: 18px;
+  line-height: 1.24;
 }
 
 .pkg-name {
-  font-size: 15.5px;
-  letter-spacing: -0.015em;
+  font-size: 19px;
+  line-height: 1.2;
 }
 
 .pkg-price-val {
+  font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .pkg-tier-badge {
+  font-family: var(--font-sans);
   font-size: 10px;
-  letter-spacing: 0.05em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
 .detail-dome-title {
-  font-size: clamp(21px, 5.4vw, 26px);
+  font-size: clamp(26px, 6.2vw, 34px);
+  line-height: 1.12;
   letter-spacing: -0.015em;
 }
 
 .room-title {
+  font-family: var(--font-display);
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 
 .t-quote {
-  font-size: 11.5px;
-  line-height: 1.62;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
   font-style: normal;
+  color: #262626;
 }
 
 @media (min-width: 768px) {
   .section-card-title {
-    font-size: 19px;
+    font-size: 23px;
+  }
+
+  #panelBeranda .section-card-title {
+    font-size: clamp(26px, 2.5vw, 34px);
   }
 
   .social-post-title {
-    font-size: 16px;
+    font-size: 20px;
   }
 
   .detail-dome-title {
-    font-size: clamp(26px, 2.1vw, 32px);
+    font-size: clamp(30px, 2.6vw, 38px);
   }
+}
+
+/* Neutral Theme: clean white/stone surfaces & neutral borders */
+.landing-page-view,
+.landing-scroll-content,
+#panelBeranda,
+#panelUnit,
+#panelSitePlan,
+#panelFasilitas,
+#panelSuratCinta {
+  background: #ffffff;
+}
+
+.landing-section-card,
+.bhs-card,
+.beranda-paket-unit,
+.showcase-stats-panel,
+.sp-lot-inspector-card,
+.nearby-facilities-scroll-wrap {
+  background: #ffffff !important;
+  border-color: #e5e5e5 !important;
+}
+
+.cluster-pill-btn,
+.bank-chip {
+  background: #f5f5f5 !important;
+  border-color: #e5e5e5 !important;
+  color: #262626 !important;
+}
+
+.cluster-pill-btn.is-active {
+  background: #11332a !important;
+  border-color: #11332a !important;
+  color: #ffffff !important;
 }
 
 /* ==========================================================================
@@ -38094,18 +38181,10 @@ b {
   .landing-navbar,
   .landing-navbar.is-scrolled,
   .unit-navbar-header,
-  .unit-catalog-page-container .unit-navbar-header,
-  #panelUnit .unit-catalog-page-container .unit-navbar-header,
   .fasilitas-subpage-header,
-  .fasilitas-subpage .fasilitas-subpage-header,
-  .fasilitas-main-hub .fasilitas-subpage-header,
-  #panelFasilitas .fasilitas-subpage .fasilitas-subpage-header,
   .siteplan-navbar-header,
-  #panelSitePlan .siteplan-navbar-header,
   .surat-navbar-header,
-  #panelSuratCinta .surat-navbar-header,
-  .unit-detail-floating-header,
-  #unitDetailView .unit-detail-floating-header {
+  .unit-detail-floating-header {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -38166,9 +38245,9 @@ b {
     white-space: nowrap;
     font-family: var(--font-sans) !important;
     font-size: clamp(13.5px, 3.9vw, 16px) !important;
-    font-weight: 500 !important;
+    font-weight: 600 !important;
     line-height: 1.2 !important;
-    letter-spacing: 0 !important;
+    letter-spacing: -0.01em !important;
     text-align: center !important;
     color: #f7ecd6 !important;
   }
@@ -38387,18 +38466,10 @@ b {
   outline-offset: 3px;
 }
 
-/* Slide arrows sit directly without a button skin. */
-.castle-carousel-arrow,
-.castle-carousel-arrow.is-prev,
+/* The next slide arrow sits directly on the photo without a button skin. */
 .castle-carousel-arrow.is-next,
-.castle-carousel-arrow:hover,
-.castle-carousel-arrow:active,
-.castle-carousel-arrow.is-prev:hover,
-.castle-carousel-arrow.is-prev:active,
 .castle-carousel-arrow.is-next:hover,
-.castle-carousel-arrow.is-next:active,
-.carousel-btn,
-.carousel-btn:hover:not(:disabled) {
+.castle-carousel-arrow.is-next:active {
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;

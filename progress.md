@@ -8048,3 +8048,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: styles.css mengembalikan body letter-spacing -0.004em dan judul navbar mobile font-weight 500 tanpa aturan bobot tambahan, sekaligus memastikan selector spesifisitas tinggi navbar mobile fixed (Site Plan, Fasilitas, Surat Cinta, Detail Unit, Katalog Unit) dan seluruh panah carousel transparan tetap aktif.
 - Verification: node css_check.js (depth 0, bad []), git diff --check styles.css bersih, node scratch/ui-polish-check.js lulus (360/375/390/414/1440 px, titleWeight 500, semua navbar mobile fixed 61px, hasCream false, overflowX false), dan node scratch/carousel-arrows-check.js lulus (360/390/1440 px, semua panah transparan, 0 error).
 - Status: done
+
+### [2026-12-16] Progress #360: Pairing font Crimson Pro + Commissioner dan tema neutral
+
+- Context: Pengguna meminta pairing font Crimson Pro + Commissioner (kecuali wordmark THE PARK TOWNHOUSE yang tetap Cormorant Garamond), penyesuaian ukuran dan ketebalan, serta tema neutral.
+- Changes: index.html dan styles.css memuat Google Fonts Crimson Pro dan Commissioner. styles.css mendefinisikan --font-display (Crimson Pro) untuk judul/heading editorial dengan weight 600 dan skala clamp yang proporsional, --font-sans (Commissioner) untuk body/kontrol/label dengan weight 400/500/600, mempertahankan --font-brand (Cormorant Garamond) khusus wordmark, serta menerapkan token dan permukaan tema neutral (#ffffff, #f5f5f5, border #e5e5e5, teks #171717/#525252) dengan aksen forest green dan gold.
+- Verification: node css_check.js (depth 0, bad []), git diff --check styles.css bersih, dan node scratch/crimson-commissioner-check.js lulus di 360/375/390/414/1440 px (body Commissioner, heading Crimson Pro 600, wordmark Cormorant Garamond, background putih neutral, overflowX false, 0 error).
+- Status: done
