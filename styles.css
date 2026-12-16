@@ -9792,39 +9792,69 @@ textarea,
   line-height: 1.35;
 }
 
-/* Spacious Metrics Grid */
+/* Spacious Metrics Grid: one compact rail, dividers instead of boxed cards */
 .spacious-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid #ece4d5;
+  border-bottom: 1px solid #ece4d5;
 }
 
 .spacious-metric-card {
-  background: #ffffff;
-  border: 1px solid #e8e2d5;
-  border-radius: 10px;
-  padding: 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 10px 8px;
   display: flex;
   flex-direction: column;
   gap: 2px;
   text-align: center;
 }
 
+.spacious-metric-card:nth-child(even) {
+  border-left: 1px solid #ece4d5;
+}
+
+.spacious-metric-card:nth-child(n + 3) {
+  border-top: 1px solid #ece4d5;
+}
+
 .spacious-metric-card.highlight-card {
-  background: rgba(17, 51, 42, 0.04);
-  border-color: #2e7d32;
+  background: transparent;
 }
 
 .spacious-metric-card .metric-val {
   font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
   color: #11332a;
+}
+
+.spacious-metric-card.highlight-card .metric-val {
+  color: #9d7837;
 }
 
 .spacious-metric-card .metric-label {
   font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
   color: #5c6860;
+}
+
+@media (min-width: 600px) {
+  .spacious-metrics-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .spacious-metric-card:nth-child(n + 3) {
+    border-top: 0;
+  }
+
+  .spacious-metric-card:not(:first-child) {
+    border-left: 1px solid #ece4d5;
+  }
 }
 
 /* Floor Specs Grid */
@@ -10371,7 +10401,6 @@ textarea,
 @media (max-width: 600px) {
 
   .clubhouse-areas-grid,
-  .spacious-metrics-grid,
   .floors-specs-grid,
   .comfort-pillars-grid,
   .sa-features-grid,
@@ -35099,10 +35128,6 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .spacious-metrics-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  }
-
   .floors-specs-grid,
   .comfort-pillars-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -38145,7 +38170,7 @@ b {
 .ch-area-img-box,
 .f-detail-hero-wrap,
 .cluster-photo-card,
-.theme-showcase-box,
+.theme-banner-wrap,
 .llp-card--photo,
 .ufg-card,
 .unit-detail-media-wrap,
@@ -38165,7 +38190,7 @@ b {
 .ch-area-img-box::after,
 .f-detail-hero-wrap::after,
 .cluster-photo-card::after,
-.theme-showcase-box::after,
+.theme-banner-wrap::after,
 .llp-card--photo::after,
 .ufg-card::after,
 .unit-detail-media-wrap::after,
@@ -38188,6 +38213,7 @@ b {
 .ssf-poster-media > :not(img),
 .f-detail-hero-wrap > :not(img),
 .cluster-photo-card > :not(img),
+.theme-banner-wrap > :not(img),
 .castle-visual-banner > :not(img),
 .unit-detail-media-wrap > :not(img),
 .top-video-viewport > :not(img) {

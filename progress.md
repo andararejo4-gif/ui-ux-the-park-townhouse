@@ -7985,3 +7985,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: styles.css mengembalikan #unitDetailView, .unit-detail-page-container, .unit-detail-dome-sheet ke #fbf9f4, kartu section ke #fffdf9, dan border header ke #e9e1d4. Blok .mitra-hub-card dipindah ke top-level, aturan hover tidak lagi ganda, dan baris .mhc-top-banner dibersihkan menjadi padding plus gradasi hijau. Gradasi cahaya putih gold, border emas tipis kartu paket, dan judul Poppins tetap.
 - Verification: parser css-tree 0 error (sebelumnya 2), brace styles.css 0 masalah, git diff --check bersih. surface-refine-check lulus overflow, sheen, package, detail krem, dan tanpa error. poppins-feature dan type-refine semua lulus, font-clip 0, font-uniform 0, verify-softsell 87/88, WA frame 185/185, detail addons dan auth bersih.
 - Status: done
+
+### [2026-12-16] Progress #351: Sheen surat cinta hanya di banner dan metrik fasilitas jadi rail ringkas
+
+- Context: Gradasi cahaya pada theme-showcase-box menutup seluruh kartu termasuk area teks putih, sehingga warna gold terlihat bocor ke konten. Grid spacious-metrics-grid masih berupa empat kartu berbingkai dengan label panjang.
+- Changes: styles.css memindahkan sheen dari .theme-showcase-box ke .theme-banner-wrap, overlay banner diberi z-index 2 agar judul tetap di atas cahaya, dan badan kartu kembali putih bersih. spacious-metrics-grid kini rail tanpa kartu: dua kolom di mobile, empat kolom mulai 600 px, pemisah garis tipis, nilai 15 px bobot 500, label 10 px, nilai total berwarna gold. index.html memendekkan label menjadi Keamanan, Pesan Fasilitas, Bayar IPL, Smart Home dan menaikkan query aset ke 20261216_compact_surat.
+- Verification: css-tree 0 error, brace 0 masalah, git diff --check bersih. Cek browser 360/390/414/1440: overflow 0, kartu transparan tanpa border, sheen hanya di banner. poppins-feature dan type-refine lulus, font-clip 0, font-uniform 0, verify-softsell 87/88, WA frame 185/185, surface-refine dan detail addons lulus.
+- Status: done
