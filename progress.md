@@ -8055,3 +8055,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: index.html dan styles.css memuat Google Fonts Crimson Pro dan Commissioner. styles.css mendefinisikan --font-display (Crimson Pro) untuk judul/heading editorial dengan weight 600 dan skala clamp yang proporsional, --font-sans (Commissioner) untuk body/kontrol/label dengan weight 400/500/600, mempertahankan --font-brand (Cormorant Garamond) khusus wordmark, serta menerapkan token dan permukaan tema neutral (#ffffff, #f5f5f5, border #e5e5e5, teks #171717/#525252) dengan aksen forest green dan gold.
 - Verification: node css_check.js (depth 0, bad []), git diff --check styles.css bersih, dan node scratch/crimson-commissioner-check.js lulus di 360/375/390/414/1440 px (body Commissioner, heading Crimson Pro 600, wordmark Cormorant Garamond, background putih neutral, overflowX false, 0 error).
 - Status: done
+
+### [2026-12-16] Progress #361: Tampilan lebih simple, skala font seimbang, dan frame unit detail digabung
+
+- Context: Pengguna meminta tampilan tidak seperti WordPress, lebih ringkas dan tidak banyak tulisan di semua halaman, ukuran font seimbang, serta seluruh `.unit-detail-section-card` di halaman detail unit digabung dalam satu frame.
+- Changes: `app.js` menonaktifkan injeksi `mountSoftSellFrames` dan `mountLoveLetterPosters`. `index.html` meringkas teks subjudul/deskripsi di semua halaman, menggabung seluruh blok detail unit ke dalam satu `#unitDetailUnifiedCard.unit-detail-section-card` dengan `.unit-detail-section-item`, serta memperbarui versi query aset. `styles.css` menghilangkan bayangan dan tumpukan kartu berat, menyeimbangkan skala font (body 14px, heading 20-28px, tag >= 11.5px), dan memisahkan item detail unit dengan garis tipis.
+- Verification: `node --check app.js`, `node css_check.js` (depth 0, bad []), dan `node scratch/simple-unified-check.js` lulus di 360/375/390/414/1440 px (0 error, overflow false, 1 `.unit-detail-section-card` terpadu, `softSellCount: 0`).
+- Status: done

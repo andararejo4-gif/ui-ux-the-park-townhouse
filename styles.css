@@ -38476,3 +38476,171 @@ h3,
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+/* ==========================================================================
+   SIMPLE MODERN EDITORIAL & UNIFIED UNIT DETAIL CARD
+   Removes WordPress-style heavy card stacks, balances font scale, and
+   merges unit detail sections into a single clean .unit-detail-section-card.
+   ========================================================================== */
+.soft-sell-frame,
+.love-letter-poster {
+  display: none !important;
+}
+
+body {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#panelBeranda .section-card-title {
+  font-size: clamp(20px, 3.8vw, 24px) !important;
+  line-height: 1.24 !important;
+}
+
+.section-card-title,
+.katalog-pkg-title {
+  font-size: clamp(18px, 3.4vw, 22px) !important;
+  line-height: 1.25 !important;
+}
+
+.detail-dome-title {
+  font-size: clamp(22px, 4.4vw, 26px) !important;
+  line-height: 1.18 !important;
+}
+
+.detail-sec-title,
+.pkg-name,
+.bhs-title,
+.bpu-title {
+  font-size: 17px !important;
+  line-height: 1.28 !important;
+}
+
+.section-card-sub,
+.katalog-pkg-sub,
+.pkg-desc,
+.detail-desc-paragraph,
+.surat-banner-sub {
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+}
+
+.section-tag-gold,
+.pkg-tier-badge,
+.pkg-status-pill,
+.spec-tag-item,
+.psmg-k,
+.calc__hint,
+.kpr-sim-help,
+.kpr-sim-disclaimer,
+.pillar-desc,
+.t-author span {
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+}
+
+@media (min-width: 768px) {
+  #panelBeranda .section-card-title {
+    font-size: clamp(22px, 2vw, 26px) !important;
+  }
+
+  .section-card-title,
+  .katalog-pkg-title {
+    font-size: 22px !important;
+  }
+
+  .detail-dome-title {
+    font-size: clamp(24px, 2.2vw, 28px) !important;
+  }
+
+  .detail-sec-title,
+  .pkg-name {
+    font-size: 18px !important;
+  }
+}
+
+.landing-section-card,
+.bhs-card,
+.beranda-paket-unit,
+.showcase-stats-panel,
+.sp-lot-inspector-card,
+.theme-showcase-box,
+.surat-compact-banner,
+.facility-showcase-box,
+.superapp-showcase-box {
+  background: #ffffff !important;
+  border: 1px solid #eaeaea !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+.katalog-pkg-card,
+.katalog-pkg-card.package-diamond,
+.katalog-pkg-card.package-platinum,
+.katalog-pkg-card.package-gold,
+.katalog-pkg-card.package-ekonomis,
+.katalog-pkg-card.is-cta-compact,
+.katalog-pkg-card.is-featured {
+  box-shadow: 0 2px 8px rgba(17, 51, 42, 0.04) !important;
+}
+
+.section-card-head {
+  margin-bottom: 14px;
+}
+
+.unit-detail-section-card,
+.unit-detail-section-card.unit-detail-unified-card {
+  background: #ffffff !important;
+  border: 1px solid #e5e5e5 !important;
+  border-top: 1px solid #e5e5e5 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  padding: 18px !important;
+}
+
+.unit-detail-section-card:nth-of-type(even) {
+  background: #ffffff !important;
+  border-color: #e5e5e5 !important;
+  border-top: 1px solid #e5e5e5 !important;
+}
+
+@media (hover: hover) {
+  .unit-detail-section-card:hover {
+    border-color: #d4d4d4 !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .unit-detail-section-card,
+  .unit-detail-section-card.unit-detail-unified-card {
+    padding: 24px !important;
+  }
+}
+
+.unit-detail-section-item {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.unit-detail-section-item + .unit-detail-section-item:not(.is-hidden) {
+  margin-top: 22px !important;
+  padding-top: 22px !important;
+  border-top: 1px solid #ececec !important;
+}
+
+.unit-detail-section-item .detail-sec-head {
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+#unitDetailView .detail-desc-dropdown {
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}

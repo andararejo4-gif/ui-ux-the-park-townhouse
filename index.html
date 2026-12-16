@@ -15,11 +15,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css" />
-  <link rel="stylesheet" href="styles.css?v=20261216_visit_tracking" />
+  <link rel="stylesheet" href="styles.css?v=20261216_simple_unified" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -1459,13 +1458,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </div>
                 </div>
 
-                <div class="beranda-visit-strip" id="berandaVisitStrip" aria-live="polite">
-                  <span class="bvs-label">Kunjungan Website</span>
-                  <span class="bvs-item"><strong id="berandaVisitTotal">-</strong> kunjungan</span>
-                  <span class="bvs-sep" aria-hidden="true"></span>
-                  <span class="bvs-item"><strong id="berandaVisitUnique">-</strong> pengunjung unik</span>
-                </div>
-
                 <!-- Site Plan Beranda: belum terikat paket, semua kavling tampil -->
                 <div class="beranda-home-siteplan" id="berandaHomeSiteplan">
                   <div class="bhs-head">
@@ -1556,12 +1548,11 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               <div class="section-card-head">
                 <span class="section-tag-gold">ALASAN MEMILIH</span>
                 <h2 class="section-card-title">Mengapa The Park Townhouse?</h2>
-                <p class="section-card-sub">Ketenangan hidup privat, kawasan yang tertata, dan akses yang dekat dengan
-                  keseharian di koridor Sukoharjo.</p>
+                <p class="section-card-sub">Kawasan privat di koridor utama Sukoharjo.</p>
               </div>
 
               <div class="invest-pillars-grid">
-                <div class="invest-pillar-item" data-cta="units">
+                <div class="invest-pillar-item">
                   <div class="pillar-img-box">
                     <img src="assets/drive/aerial-drone.jpeg?v=20261203_official_renders" alt="30 Keluarga Bertetangga"
                       class="pillar-thumb-img" />
@@ -1571,10 +1562,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <div class="pillar-title">Skala Kawasan Tenang</div>
                     <div class="pillar-desc">Privasi dan ketenangan maksimal dalam enclave mandiri Japandi.</div>
                   </div>
-                  <button type="button" class="pillar-open-btn" aria-label="Baca selengkapnya: Skala Kawasan Tenang"
-                    aria-haspopup="dialog"></button>
                 </div>
-                <div class="invest-pillar-item" data-cta="surat">
+                <div class="invest-pillar-item">
                   <div class="pillar-img-box">
                     <img src="assets/drive/clubhouse-official.jpg?v=20261203_official_renders"
                       alt="99 Keunggulan Kawasan" class="pillar-thumb-img" />
@@ -1584,11 +1573,9 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <div class="pillar-title">Keunggulan Kawasan</div>
                     <div class="pillar-desc">Fasilitas lengkap tanpa biaya keanggotaan terpisah.</div>
                   </div>
-                  <button type="button" class="pillar-open-btn" aria-label="Baca selengkapnya: Keunggulan Kawasan"
-                    aria-haspopup="dialog"></button>
                 </div>
 
-                <div class="invest-pillar-item" data-cta="whatsapp">
+                <div class="invest-pillar-item">
                   <div class="pillar-img-box">
                     <img src="assets/drive/house.jpeg?v=20261203_official_renders" alt="Booking Perdana Rp 5 Juta"
                       class="pillar-thumb-img" />
@@ -1598,10 +1585,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <div class="pillar-title">Booking Perdana</div>
                     <div class="pillar-desc">Tanyakan kavling yang Anda sukai sebelum tahap berikutnya.</div>
                   </div>
-                  <button type="button" class="pillar-open-btn" aria-label="Baca selengkapnya: Booking Perdana"
-                    aria-haspopup="dialog"></button>
                 </div>
-                <div class="invest-pillar-item" data-cta="map">
+                <div class="invest-pillar-item">
                   <div class="pillar-img-box">
                     <img src="assets/drive/gate-senja.jpg?v=20261203_official_renders"
                       alt="Berada di Pusat Kota Sukoharjo" class="pillar-thumb-img" loading="lazy" />
@@ -1611,8 +1596,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <div class="pillar-title">Berada di Pusat Kota</div>
                     <div class="pillar-desc">Akses cepat ke pusat pemerintahan, pendidikan, dan kuliner Sukoharjo.</div>
                   </div>
-                  <button type="button" class="pillar-open-btn" aria-label="Baca selengkapnya: Berada di Pusat Kota"
-                    aria-haspopup="dialog"></button>
                 </div>
               </div>
             </div>
@@ -1644,8 +1627,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               <div class="section-card-head">
                 <span class="section-tag-gold">PILIHAN UNIT PER CLUSTER</span>
                 <h2 class="section-card-title">Koleksi Hunian Japandi Modern</h2>
-                <p class="section-card-sub">30 unit hunian terkurasi dalam 3 karakter klaster: Nagoya, Tokyo, dan Osaka.
-                  Temukan yang paling selaras bagi keluarga.</p>
+                <p class="section-card-sub">30 unit dalam 3 klaster: Nagoya, Tokyo, dan Osaka.</p>
               </div>
 
               <!-- Cluster Selector Tabs -->
@@ -1686,6 +1668,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       </svg>
                     </button>
                   </div>
+                  <div class="castle-carousel-dots" id="castleCarouselDots" role="tablist" aria-label="Pilih klaster">
+                  </div>
 
                   <!-- Unified Primary Action Button at Bottom of Card -->
                   <button type="button" class="btn-castle-detail" onclick="switchLandingTab('Unit')">
@@ -1699,9 +1683,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
             <div class="landing-section-card" id="secLokasiRadius">
               <div class="section-card-head">
                 <span class="section-tag-gold">03 · RUANG PETA</span>
-                <h2 class="section-card-title">Dekat ke mana-mana, tetap teduh untuk pulang.</h2>
-                <p class="section-card-sub">Tepat di koridor emas Jl. Jenderal Sudirman. Sentuh penanda lokasi untuk
-                  menjelajahi jarak tempuh dan keunggulan konektivitas kawasan.</p>
+                <h2 class="section-card-title">Lokasi &amp; Akses Sekitar</h2>
+                <p class="section-card-sub">Koridor Jl. Jenderal Sudirman, Sukoharjo. Ketuk penanda untuk jarak tempuh.</p>
               </div>
 
               <!-- Interactive Leaflet Map Visual Card (Sama Persis dengan Ruang Peta) -->
@@ -1925,6 +1908,58 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               </div>
 
               <div class="social-links-grid">
+                <a href="https://instagram.com/theparktownhouse" target="_blank" rel="noopener noreferrer"
+                  class="social-link-pill">
+                  <div class="social-left">
+                    <span class="social-brand-icon icon-ig">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <path
+                          d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                      </svg>
+                    </span>
+                    <span class="social-name">Instagram</span>
+                  </div>
+                  <span class="social-handle">@theparktownhouse</span>
+                </a>
+                <a href="https://tiktok.com/@theparktownhouse" target="_blank" rel="noopener noreferrer"
+                  class="social-link-pill">
+                  <div class="social-left">
+                    <span class="social-brand-icon icon-tiktok">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <path
+                          d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+                      </svg>
+                    </span>
+                    <span class="social-name">TikTok</span>
+                  </div>
+                  <span class="social-handle">@theparktownhouse</span>
+                </a>
+                <a href="https://facebook.com/theparktownhouse" target="_blank" rel="noopener noreferrer"
+                  class="social-link-pill">
+                  <div class="social-left">
+                    <span class="social-brand-icon icon-fb">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <path
+                          d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                      </svg>
+                    </span>
+                    <span class="social-name">Facebook</span>
+                  </div>
+                  <span class="social-handle">The Park Townhouse</span>
+                </a>
+                <a href="https://youtube.com/@theparktownhouse" target="_blank" rel="noopener noreferrer"
+                  class="social-link-pill">
+                  <div class="social-left">
+                    <span class="social-brand-icon icon-yt">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <path
+                          d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                      </svg>
+                    </span>
+                    <span class="social-name">YouTube</span>
+                  </div>
+                  <span class="social-handle">@theparktownhouse</span>
+                </a>
                 <a href="https://wa.me/628174983251" target="_blank" rel="noopener noreferrer"
                   class="social-link-pill whatsapp-pill">
                   <div class="social-left">
@@ -2117,9 +2152,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               <div class="section-card-head">
                 <span class="section-tag-gold">TESTIMONI PEMBELI</span>
                 <h2 class="section-card-title">Kata Mereka</h2>
-                <p class="section-card-sub">Kisah nyata para pembeli awal yang memilih pulang dan bertumbuh di The
-                  Park
-                  Townhouse.</p>
+                <p class="section-card-sub">Pengalaman penghuni dan pembeli awal The Park Townhouse.</p>
               </div>
 
               <div class="testimonial-cards-grid">
@@ -2160,14 +2193,15 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
             <div class="landing-section-card">
               <div class="section-card-head">
                 <span class="section-tag-gold">TANYA JAWAB</span>
-                <h2 class="section-card-title">Pusat Informasi (FAQ)</h2>
-                <p class="section-card-sub">Jawaban transparan seputar legalitas SHM, fleksibilitas kustomisasi denah,
-                  dan kemudahan pembayaran.</p>
+                <h2 class="section-card-title">Pertanyaan Umum</h2>
+                <p class="section-card-sub">Legalitas SHM, kustomisasi denah, dan skema pembayaran.</p>
               </div>
 
               <!-- FAQ Category Tabs -->
               <div class="faq-category-pills">
-                <button type="button" class="faq-cat-btn is-active"
+                <button type="button" class="faq-cat-btn is-active" onclick="filterFaqCategory('all', this)">Semua
+                  Pertanyaan</button>
+                <button type="button" class="faq-cat-btn"
                   onclick="filterFaqCategory('legalitas', this)">Legalitas</button>
                 <button type="button" class="faq-cat-btn"
                   onclick="filterFaqCategory('pembayaran', this)">Pembayaran</button>
@@ -2359,24 +2393,12 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               <div class="bank-partners-row">
                 <span class="bank-lead">Didukung Bank Rekanan KPR:</span>
                 <div class="bank-badges-wrap">
-                  <span class="bank-chip bank-chip-logo">
-                    <img src="assets/banks/mandiri.svg" alt="Bank Mandiri" loading="lazy" decoding="async" />
-                  </span>
-                  <span class="bank-chip bank-chip-logo">
-                    <img src="assets/banks/bca.svg" alt="Bank BCA" loading="lazy" decoding="async" />
-                  </span>
-                  <span class="bank-chip bank-chip-logo">
-                    <img src="assets/banks/bri.svg" alt="Bank BRI" loading="lazy" decoding="async" />
-                  </span>
-                  <span class="bank-chip bank-chip-logo">
-                    <img src="assets/banks/bni.png" alt="Bank BNI" loading="lazy" decoding="async" />
-                  </span>
-                  <span class="bank-chip bank-chip-logo">
-                    <img src="assets/banks/btn-syariah.png" alt="BTN Syariah" loading="lazy" decoding="async" />
-                  </span>
-                  <span class="bank-chip bank-chip-logo">
-                    <img src="assets/banks/bsi.svg" alt="Bank BSI" loading="lazy" decoding="async" />
-                  </span>
+                  <span class="bank-chip">BANK MANDIRI</span>
+                  <span class="bank-chip">BANK BCA</span>
+                  <span class="bank-chip">BANK BRI</span>
+                  <span class="bank-chip">BANK BNI</span>
+                  <span class="bank-chip">BTN SYARIAH</span>
+                  <span class="bank-chip">BANK BSI</span>
                 </div>
               </div>
             </div>
@@ -2442,7 +2464,11 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                    3 PILIHAN PAKET HUNIAN: GOLD, DIAMOND, PLATINUM
                    ============================================================ -->
               <div class="katalog-package-section" id="katalogPackageSection">
-
+                <div class="katalog-pkg-head">
+                  <span class="section-tag-gold">PILIHAN PAKET</span>
+                  <h3 class="katalog-pkg-title">Pilih Paket Hunian</h3>
+                  <p class="katalog-pkg-sub">Bandingkan luas bangunan, lahan, dan harga per klaster.</p>
+                </div>
 
                 <div class="katalog-packages-grid">
                   <!-- PAKET 1: DIAMOND (Rp 990 Jt - Rp 1.24 M) -->
@@ -2462,9 +2488,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                         <span class="pkg-price-val">Rp 990 Jt – Rp 1,24 M</span>
                         <span class="pkg-price-note">Kavling Hook / Boulevard</span>
                       </div>
-                      <p class="pkg-desc">Pilihan dengan ruang paling lapang: tata ruang lega 4 KT, 3 KM, dan opsi
-                        private rooftop
-                        untuk keluarga yang ingin lebih banyak ruang bersama.</p>
+                      <p class="pkg-desc">Tata ruang 4 KT, 3 KM, dengan opsi rooftop.</p>
                       <div class="pkg-spec-mini-grid">
                         <div class="psmg-col"><span class="psmg-k">Pilihan LB</span><strong class="psmg-v">95 &amp; 110
                             m²</strong></div>
@@ -2501,8 +2525,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                         <span class="pkg-price-val">Rp 860 Jt – Rp 1,17 M</span>
                         <span class="pkg-price-note">Ideal 3-4 Kamar Tidur</span>
                       </div>
-                      <p class="pkg-desc">Keseimbangan yang tenang antara estetika Japandi, ruang keluarga lapang, dan
-                        pencahayaan alami untuk keseharian keluarga.</p>
+                      <p class="pkg-desc">Tata ruang 3-4 KT dengan pencahayaan alami.</p>
                       <div class="pkg-spec-mini-grid">
                         <div class="psmg-col"><span class="psmg-k">Pilihan LB</span><strong class="psmg-v">80 &amp; 95
                             m²</strong></div>
@@ -2539,8 +2562,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                         <span class="pkg-price-val">Rp 698 Juta</span>
                         <span class="pkg-price-note">Khusus Lahan LT 63 m²</span>
                       </div>
-                      <p class="pkg-desc">Desain efisien 2 lantai dengan pemanfaatan ruang maksimal pada kavling 63 m²
-                        di Klaster Nagoya. Cocok untuk memulai tanpa melebihkan anggaran.</p>
+                      <p class="pkg-desc">Desain 2 lantai efisien di kavling 63 m² Klaster Nagoya.</p>
                       <div class="pkg-spec-mini-grid">
                         <div class="psmg-col"><span class="psmg-k">Luas Bangunan</span><strong class="psmg-v">75
                             m²</strong></div>
@@ -2571,7 +2593,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               <!-- Standardized Mobile Brand Stamp (Aligned with Other Pages) -->
               <div class="landing-bottom-brand-stamp" style="text-align: center; padding: 24px 0 16px;">
                 <p
-                  style="font-family: var(--font-sans); font-size: 13px; color: #11332a; font-weight: 700; margin: 0 0 2px;">
+                  style="font-family: var(--font-serif), Georgia, serif; font-size: 13px; color: #11332a; font-weight: 700; margin: 0 0 2px;">
                   THE PARK TOWNHOUSE · SUKOHARJO</p>
                 <span
                   style="font-size: 9.5px; color: #857b6f; letter-spacing: 0.08em; text-transform: uppercase;">Japandi
@@ -2619,24 +2641,30 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
               <!-- Signature Arch Dome White Bottom Sheet -->
               <div class="unit-detail-dome-sheet">
-                <!-- Dome Header: identity, save action, and key specs -->
+                <!-- Dome Header: Centered Title & Location in the Dome -->
                 <div class="detail-dome-header">
-                  <div class="detail-dome-identity">
-                    <h1 class="detail-dome-title" id="detailHeroTitle">Nagoya B.02</h1>
-                    <div class="detail-dome-location">
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                        stroke-width="2" aria-hidden="true">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg>
-                      <span class="detail-location-lot">
-                        <span id="detailNavCluster">Klaster Nagoya</span>
-                        <span class="detail-location-sep" aria-hidden="true">·</span>
-                        <strong id="detailNavId">Kavling B.02</strong>
-                      </span>
-                      <span class="detail-location-city">Sukoharjo, Solo Baru</span>
-                    </div>
-                    <span class="detail-type-pill" id="detailHeroType">Tipe T80 · 2 Lantai · Japandi Modern</span>
+                  <h1 class="detail-dome-title" id="detailHeroTitle">Nagoya B.02</h1>
+                  <div class="detail-dome-location">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span id="detailNavCluster">Klaster Nagoya</span> · <strong id="detailNavId">Kavling B.02</strong> ·
+                    <span>Sukoharjo, Solo Baru</span>
+                  </div>
+                  <span class="detail-type-pill" id="detailHeroType">Tipe T80 · 2 Lantai · Japandi Modern</span>
+                  <div class="detail-key-specs-tags">
+                    <span class="spec-tag-item"><strong id="detailLbVal">60</strong> m² LB</span>
+                    <span class="spec-tag-dot">•</span>
+                    <span class="spec-tag-item"><strong id="detailLtVal">63</strong> m² LT</span>
+                    <span class="spec-tag-dot">•</span>
+                    <span class="spec-tag-item" id="detailFloorsVal">2 Lantai</span>
+                    <span class="spec-tag-dot">•</span>
+                    <span class="spec-tag-item highlight-boulevard" id="detailAccessTag">Akses Boulevard Row 10m</span>
+                    <span class="spec-tag-dot">•</span>
+                    <span class="spec-tag-item">KM Basah & Kering</span>
+                    <span class="spec-tag-dot">•</span>
+                    <span class="spec-tag-item highlight-shm">SHM Siap Balik Nama</span>
                   </div>
                   <div class="detail-save-action-row">
                     <button type="button" class="btn-detail-save-unit" id="detailSaveUnitBtn"
@@ -2647,14 +2675,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       </svg>
                       <span id="detailSaveUnitBtnLabel">Simpan Unit Ini</span>
                     </button>
-                  </div>
-                  <div class="detail-key-specs-tags">
-                    <span class="spec-tag-item"><strong id="detailLbVal">60</strong> m² LB</span>
-                    <span class="spec-tag-item"><strong id="detailLtVal">63</strong> m² LT</span>
-                    <span class="spec-tag-item" id="detailFloorsVal">2 Lantai</span>
-                    <span class="spec-tag-item highlight-boulevard" id="detailAccessTag">Akses Boulevard Row 10m</span>
-                    <span class="spec-tag-item">KM Basah & Kering</span>
-                    <span class="spec-tag-item highlight-shm">SHM Siap Balik Nama</span>
                   </div>
                 </div>
 
@@ -2673,14 +2693,11 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       Kavling B.02 di Klaster Nagoya menghadirkan hunian 2 lantai T80 (LT 63m² / LB 60m²) dengan
                       sirkulasi udara alami dan pencahayaan matahari pagi berkonsep Japandi Modern.
                     </p>
-                    <div class="unit-detail-section-card" id="detailClusterComparisonSec">
+                    <div class="unit-detail-section-item" id="detailClusterComparisonSec">
                       <!-- Populated via renderUnitDetailFullExtensions() -->
                     </div>
                   </div>
                 </details>
-
-                <!-- Opsi Item Tambahan & Upgrade -->
-                <div class="unit-detail-section-card" id="detailAddonsSec"></div>
 
                 <!-- Bagikan Unit & Kode Referal (Simbol) -->
                 <div class="unit-share-referral-card unit-share-referral-card--symbols" id="unitShareSection"
@@ -2733,7 +2750,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 <div class="detail-specs-circle-row">
                   <div class="spec-circle-col">
                     <div class="spec-circle-icon">
-                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2f4a3c" stroke-width="1.8">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
                         <path d="M2 9v11M22 9v11M2 14h20M4 14V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M6 8h4M14 8h4" />
                       </svg>
                       <span class="spec-badge-count" id="detailBedsVal">3</span>
@@ -2743,7 +2760,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
                   <div class="spec-circle-col">
                     <div class="spec-circle-icon">
-                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2f4a3c" stroke-width="1.8">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
                         <path
                           d="M9 6h6a3 3 0 0 1 3 3v2H6V9a3 3 0 0 1 3-3zM4 11h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM5 19v2M19 19v2" />
                       </svg>
@@ -2754,7 +2771,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
                   <div class="spec-circle-col">
                     <div class="spec-circle-icon">
-                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2f4a3c" stroke-width="1.8">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
                         <path
                           d="M4 18v3M20 18v3M2 11a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7H2v-7zM6 9V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" />
                       </svg>
@@ -2765,7 +2782,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
                   <div class="spec-circle-col">
                     <div class="spec-circle-icon">
-                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2f4a3c" stroke-width="1.8">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
                         <rect x="5" y="2" width="14" height="20" rx="2" />
                         <line x1="5" y1="10" x2="19" y2="10" />
                         <line x1="9" y1="5" x2="9" y2="8" />
@@ -2777,22 +2794,23 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </div>
                 </div>
 
+                <div class="unit-detail-section-card unit-detail-unified-card" id="unitDetailUnifiedCard">
                 <!-- ============================================================
                      0. GAMBAR DENAH UNIT PER LANTAI
                      ============================================================ -->
-                <div class="unit-detail-section-card" id="detailFloorplanGallerySec">
+                <div class="unit-detail-section-item" id="detailFloorplanGallerySec">
                   <!-- Populated via renderUnitDetailFloorplanAndCustomizer() in app.js -->
                 </div>
 
                 <!-- ============================================================
                      0b. STUDIO KUSTOMISASI RUANGAN INTERAKTIF
                      ============================================================ -->
-                <div class="unit-detail-section-card" id="detailCustomDenahSec">
+                <div class="unit-detail-section-item" id="detailCustomDenahSec">
                   <!-- Populated via renderUnitDetailFloorplanAndCustomizer() in app.js -->
                 </div>
 
                 <!-- SITE PLAN KAVLING & POSISI UNIT BERDASARKAN MASTERPLAN -->
-                <div class="unit-detail-section-card" id="detailSitePlanSec">
+                <div class="unit-detail-section-item" id="detailSitePlanSec">
                   <!-- Populated via renderUnitDetailFullExtensions() -->
                 </div>
 
@@ -2804,7 +2822,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 </div>
 
                 <!-- Ruang Hidup & Keunggulan Kavling Ini -->
-                <div class="unit-detail-section-card">
+                <div class="unit-detail-section-item">
                   <div class="detail-sec-head">
                     <h3 class="detail-sec-title">Kenyamanan Hidup &amp; Spesifikasi</h3>
                   </div>
@@ -2871,7 +2889,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 </div>
 
                 <!-- 2. Kalkulator Hitung Investasi & Skema Pembayaran -->
-                <div class="unit-detail-section-card unit-detail-calc-wrapper" id="secDetailCalculator">
+                <div class="unit-detail-section-item unit-detail-calc-wrapper" id="secDetailCalculator">
                   <div class="detail-sec-head">
                     <h3 class="detail-sec-title">Kalkulator Cash Keras &amp; Pay Later</h3>
                   </div>
@@ -2988,7 +3006,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 </div>
 
                 <!-- Simulasi KPR Interaktif (Mengikuti Simulator Halaman Beranda) -->
-                <div class="unit-detail-section-card kpr-sim-section is-hidden" id="secDetailKprSim">
+                <div class="unit-detail-section-item kpr-sim-section is-hidden" id="secDetailKprSim">
                   <div class="detail-sec-head">
                     <h3 class="detail-sec-title">Simulasi KPR Bank Mitra</h3>
                   </div>
@@ -3158,6 +3176,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     </div>
                   </section>
                 </div>
+                </div><!-- /unitDetailUnifiedCard -->
 
                 <!-- Sticky Floating Action Bar for Unit Detail (Matching Reference Image) -->
                 <div class="unit-detail-sticky-bar">
@@ -3239,6 +3258,30 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 <!-- Populated via renderSuratTheme() in app.js -->
               </div>
 
+              <!-- COMPACT PROLOGUE BANNER (Click to Open Letter Modal) -->
+              <!-- SURAT RESMI DARI PENGEMBANG BANNER (Refined Japandi Luxury Card) -->
+              <div class="surat-compact-banner">
+                <div class="surat-banner-badge-row">
+                  <div class="surat-wax-badge-mini">
+                    <img src="assets/drive/logo-tpt.png" alt="Seal" class="wax-seal-mini-img" />
+                    <span>SURAT RESMI DARI PENGEMBANG</span>
+                  </div>
+                  <span class="surat-banner-tag">Pesan Calon Penghuni</span>
+                </div>
+                <div class="surat-banner-body">
+                  <h2 class="surat-banner-title">Sebuah Alamat. Begitu Banyak Arti.</h2>
+                  <p class="surat-banner-sub">Pesan pengembang untuk calon penghuni The Park Townhouse.</p>
+                </div>
+                <div class="surat-banner-action-wrap">
+                  <button type="button" class="btn-open-surat-modal" onclick="openSuratPrologueModal()">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                    <span>Buka Surat untuk Calon Penghuni</span>
+                  </button>
+                </div>
+              </div>
 
 
             </div>
@@ -3635,8 +3678,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   <div class="f-detail-hero-overlay">
                     <span class="section-tag-gold">FASILITAS KAWASAN</span>
                     <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">The Park Clubhouse</h2>
-                    <p style="color: #e3ede6; font-size: 11.5px; line-height: 1.5; margin: 0;">
-                      Clubhouse seluas 177,25 m² untuk bersantai, berolahraga, dan menghabiskan waktu bersama keluarga.
+                    <p style="color: #e3ede6; font-size: 13px; line-height: 1.45; margin: 0;">
+                      Clubhouse 177,25 m² untuk olahraga, santai, dan acara keluarga.
                     </p>
                   </div>
                 </div>
@@ -3764,11 +3807,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               <div class="landing-section-card">
                 <div class="section-card-head">
                   <span class="section-tag-gold">HIDUP NYAMAN, SETIAP HARI</span>
-                  <h3 class="section-card-title">Ruang untuk hari yang lebih ringan</h3>
-                  <p class="section-card-sub">
-                    Clubhouse hadir untuk melengkapi keseharian penghuni: tempat berolahraga, bersantai, dan berkumpul
-                    tanpa harus keluar kawasan.
-                  </p>
+                  <h3 class="section-card-title">Fasilitas Harian Penghuni</h3>
+                  <p class="section-card-sub">Olahraga, santai, dan berkumpul di dalam kawasan.</p>
                 </div>
                 <div class="comfort-pillars-grid">
                   <div class="comfort-pillar-card">
@@ -3834,8 +3874,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <span class="section-tag-gold">SMART LIVING ECOSYSTEM</span>
                     <h2 class="section-card-title" style="color: #ffffff; margin: 4px 0 6px;">Andara Imperial Super App
                     </h2>
-                    <p style="color: #e3ede6; font-size: 11.5px; line-height: 1.5; margin: 0;">
-                      Satu aplikasi untuk gerbang, fasilitas, tagihan, tamu, darurat, dan seluruh kendali rumah.
+                    <p style="color: #e3ede6; font-size: 13px; line-height: 1.45; margin: 0;">
+                      Satu aplikasi untuk gerbang, fasilitas, tagihan, tamu, dan rumah.
                     </p>
                   </div>
                 </div>
@@ -3909,7 +3949,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 <div class="spacious-metrics-grid">
                   <div class="spacious-metric-card">
                     <span class="metric-val">24 Jam</span>
-                    <strong class="metric-label">Keamanan</strong>
+                    <strong class="metric-label">Keamanan Gerbang</strong>
                   </div>
                   <div class="spacious-metric-card">
                     <span class="metric-val">1 Ketukan</span>
@@ -3917,11 +3957,11 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </div>
                   <div class="spacious-metric-card">
                     <span class="metric-val">0 Antre</span>
-                    <strong class="metric-label">Bayar IPL</strong>
+                    <strong class="metric-label">Bayar IPL &amp; Utilitas</strong>
                   </div>
                   <div class="spacious-metric-card highlight-card">
                     <span class="metric-val">100%</span>
-                    <strong class="metric-label">Smart Home</strong>
+                    <strong class="metric-label">Terhubung Smart Home</strong>
                   </div>
                 </div>
               </div>
@@ -4455,7 +4495,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 <!-- Standardized Mobile Brand Stamp (Aligned with Other Pages) -->
                 <div class="landing-bottom-brand-stamp" style="text-align: center; padding: 28px 0 16px;">
                   <p
-                    style="font-family: var(--font-sans); font-size: 13px; color: #11332a; font-weight: 700; margin: 0 0 2px;">
+                    style="font-family: var(--font-serif), Georgia, serif; font-size: 13px; color: #11332a; font-weight: 700; margin: 0 0 2px;">
                     THE PARK TOWNHOUSE · SUKOHARJO</p>
                   <span
                     style="font-size: 9.5px; color: #857b6f; letter-spacing: 0.08em; text-transform: uppercase;">Japandi
@@ -4665,7 +4705,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 <!-- Standardized Mobile Brand Stamp (Aligned with Other Pages) -->
                 <div class="landing-bottom-brand-stamp" style="text-align: center; padding: 28px 0 16px;">
                   <p
-                    style="font-family: var(--font-sans); font-size: 13px; color: #11332a; font-weight: 700; margin: 0 0 2px;">
+                    style="font-family: var(--font-serif), Georgia, serif; font-size: 13px; color: #11332a; font-weight: 700; margin: 0 0 2px;">
                     THE PARK TOWNHOUSE · SUKOHARJO</p>
                   <span
                     style="font-size: 9.5px; color: #857b6f; letter-spacing: 0.08em; text-transform: uppercase;">Japandi
@@ -5416,33 +5456,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
     </div>
   </div>
 
-  <dialog class="pillar-dialog" id="pillarDialog" aria-labelledby="pillarDialogTitle">
-    <div class="pillar-dialog-panel">
-      <button type="button" class="pillar-dialog-close" id="pillarDialogClose" aria-label="Tutup dialog">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
-          aria-hidden="true">
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-        </svg>
-      </button>
-      <div class="pillar-dialog-media">
-        <img id="pillarDialogImg" src="" alt="" width="640" height="420" />
-        <span class="pillar-dialog-badge" id="pillarDialogBadge"></span>
-      </div>
-      <div class="pillar-dialog-body">
-        <h3 class="pillar-dialog-title" id="pillarDialogTitle"></h3>
-        <p class="pillar-dialog-desc" id="pillarDialogDesc"></p>
-        <div class="pillar-dialog-actions">
-          <button type="button" class="btn-primary-forest" id="pillarDialogCta"></button>
-          <button type="button" class="pillar-dialog-dismiss" id="pillarDialogDismiss">Tutup</button>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="assets/leaflet/leaflet.markercluster.js"></script>
-  <script src="app.js?v=20261216_visit_tracking"></script>
+  <script src="app.js?v=20261216_simple_unified"></script>
 </body>
 
 </html>

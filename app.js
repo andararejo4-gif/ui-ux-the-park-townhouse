@@ -5310,7 +5310,6 @@ function openUnitDetail(clusterKey, unitId) {
     if (opt) calcUnitSelect.value = opt.value;
   }
   recalculateDetailCalc();
-  syncDetailKprSim();
 
   const scrollContainer = document.getElementById('landingScrollContent');
   if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5383,12 +5382,6 @@ function recalculateDetailCalc() {
   const schemeVal = schemeGroup
     ? (schemeGroup.querySelector('input[name="detailCalcScheme"]:checked')?.value || 'cash-keras')
     : 'cash-keras';
-
-  const isKprScheme = schemeVal === 'kpr';
-  const detailCalcResult = document.querySelector('#secDetailCalculator .calc__result');
-  const detailKprSection = document.getElementById('secDetailKprSim');
-  if (detailCalcResult) detailCalcResult.classList.toggle('is-hidden', isKprScheme);
-  if (detailKprSection) detailKprSection.classList.toggle('is-hidden', !isKprScheme);
 
   const unitVal = unitSelect ? unitSelect.value : (currentDetailUnitObj ? currentDetailUnitObj.id : 'B.02');
   const unitObj = SURAT_CALC_UNITS.find(u => u.id === unitVal) ||
@@ -5474,7 +5467,7 @@ function recalculateDetailCalc() {
   if (elHeadlineLabel) elHeadlineLabel.textContent = headlineLabel;
   if (elHeadlineValue) elHeadlineValue.textContent = formatRupiahCur(headlineAmount);
   if (elHeadlineSub) {
-    const schemeText = schemeVal === 'cash-keras' ? 'Cash Keras' : schemeVal === 'cash-12' ? 'Pay Later 12 Bln' : schemeVal === 'cash-24' ? 'Pay Later 24 Bln' : 'KPR Bank';
+    const schemeText = schemeVal === 'cash-12' ? 'Pay Later 12 Bln' : schemeVal === 'cash-24' ? 'Pay Later 24 Bln' : 'Cash Keras';
     elHeadlineSub.textContent = `${unitObj.id} · ${schemeText} · ${stageLabel}`;
   }
 
@@ -5508,21 +5501,6 @@ function recalculateDetailCalc() {
   if (elBphtb) elBphtb.textContent = formatRupiahCur(bphtb);
   if (elTotalTambahan) elTotalTambahan.textContent = formatRupiahCur(totalTambahan);
   if (elGrandTotal) elGrandTotal.textContent = formatRupiahCur(grandTotal);
-
-  if (isKprScheme) {
-    const priceInput = document.getElementById('detailKprPriceInput');
-    if (priceInput) priceInput.value = basePriceAtStage.toLocaleString('id-ID');
-    updateKprFromSlider('detail');
-    const kprMonthlyEl = document.getElementById('detailKprMonthlyInstallment');
-    if (stickyCicilanEl && kprMonthlyEl) stickyCicilanEl.textContent = 'KPR ' + kprMonthlyEl.textContent;
-  }
-}
-
-function syncDetailKprSim() {
-  const priceInput = document.getElementById('detailKprPriceInput');
-  if (!priceInput || !currentDetailCalcBasePrice) return;
-  priceInput.value = currentDetailCalcBasePrice.toLocaleString('id-ID');
-  updateKprFromSlider('detail');
 }
 
 function orderDetailCalculatedUnit() {
@@ -6604,7 +6582,7 @@ const PAGE_GUIDE_CONFIG = {
     steps: [
       { selector: '#detailHeroMediaWrap', title: 'Galeri Unit', text: 'Geser foto atau ketuk thumbnail untuk melihat unit dari berbagai sisi.' },
       { selector: '#detailCustomDenahSec', title: 'Kustomisasi Ruang', text: 'Atur tata ruang 2 lantai. Simpan desain sebelum lanjut ke pembayaran.' },
-      { selector: '#detailCalcSchemeSelect', title: 'Simulasi Pembayaran', text: 'Bandingkan Cash Keras, Pay Later, dan KPR sebelum memesan unit.' }
+      { selector: '#detailCalcSchemeSelect', title: 'Simulasi Pembayaran', text: 'Bandingkan Cash Keras dan Pay Later sebelum memesan unit.' }
     ]
   }
 };
@@ -6775,6 +6753,7 @@ function buildSoftSellFrameHtml(frame) {
 }
 
 function mountSoftSellFrames() {
+  return;
   SOFT_SELL_FRAMES.forEach((frame) => {
     const mount = document.querySelector(frame.mount);
     if (!mount) return;
@@ -6938,6 +6917,7 @@ function insertPosterWithGap(anchor, posterEl) {
 }
 
 function mountLoveLetterPosters() {
+  return;
   LOVE_LETTER_POSTER_GROUPS.forEach((group) => {
     const mount = document.querySelector(group.mount);
     if (!mount) return;
