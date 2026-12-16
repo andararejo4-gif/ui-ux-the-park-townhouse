@@ -24319,23 +24319,16 @@ body,
   margin: 10px 0 12px 0;
   border: 1px solid rgba(17, 51, 42, 0.15);
   box-shadow: 0 3px 12px rgba(17, 51, 42, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
 
-  .mitra-hub-card {
-    background: #ffffff;
-    border: 1px solid #dfd7c5;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(17, 51, 42, 0.06);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .mitra-hub-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(17, 51, 42, 0.12);
-  }
-
-  transition: transform 0.25s ease,
-  box-shadow 0.25s ease;
+.mitra-hub-card {
+  background: #ffffff;
+  border: 1px solid #dfd7c5;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(17, 51, 42, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .mitra-hub-card:hover {
@@ -24345,7 +24338,7 @@ body,
 
 .mhc-top-banner {
   padding: 12px 14px;
-  ... [truncated for diff preview] background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -37939,8 +37932,9 @@ b {
 
 /* ==========================================================================
    UNIT DETAIL PALETTE
-   The detail page now sits on the same cream surface as the rest of the site.
+   Detail keeps its warm cream page, distinct from the white Beranda surface.
    ========================================================================== */
+#unitDetailView,
 .unit-detail-page-container {
   background: #fbf9f4 !important;
   padding-top: 0 !important;
@@ -38081,9 +38075,9 @@ b {
 .katalog-pkg-card.package-ekonomis,
 .katalog-pkg-card.is-cta-compact,
 .katalog-pkg-card.is-featured {
-  border: 0 !important;
+  border: 1px solid rgba(199, 160, 88, 0.32) !important;
   border-radius: 18px !important;
-  box-shadow: 0 12px 30px rgba(17, 51, 42, 0.08) !important;
+  box-shadow: 0 10px 26px rgba(17, 51, 42, 0.07), 0 2px 6px rgba(17, 51, 42, 0.04) !important;
 }
 
 .katalog-pkg-card.package-diamond {
@@ -38105,9 +38099,8 @@ b {
 
 .katalog-pkg-card:hover,
 .katalog-pkg-card.is-cta-compact:hover {
-  border: 0 !important;
-  border-color: transparent !important;
-  box-shadow: 0 18px 40px rgba(17, 51, 42, 0.12) !important;
+  border-color: rgba(199, 160, 88, 0.58) !important;
+  box-shadow: 0 18px 38px rgba(17, 51, 42, 0.11), 0 3px 8px rgba(17, 51, 42, 0.05) !important;
 }
 
 .katalog-pkg-card .pkg-card-badge-row,
@@ -38134,4 +38127,73 @@ b {
 
 .katalog-pkg-card .pkg-status-pill {
   background: rgba(255, 255, 255, 0.62);
+}
+
+/* ==========================================================================
+   MEDIA SHEEN
+   Every photo carries the same thin white-gold light so images read as one set
+   across Beranda, Katalog, Fasilitas, Site Plan, Surat Cinta, Mitra, and Detail.
+   ========================================================================== */
+.pillar-img-box,
+.castle-visual-banner,
+.social-post-media,
+.ssf-poster-media,
+.top-video-viewport.top-photo-viewport,
+.showcase-diamond-card,
+.video-viewport-frame,
+.pkg-card-img-wrap,
+.ch-area-img-box,
+.f-detail-hero-wrap,
+.cluster-photo-card,
+.theme-showcase-box,
+.llp-card--photo,
+.ufg-card,
+.unit-detail-media-wrap,
+.pillar-dialog-media {
+  position: relative;
+  isolation: isolate;
+}
+
+.pillar-img-box::after,
+.castle-visual-banner::after,
+.social-post-media::after,
+.ssf-poster-media::after,
+.top-video-viewport.top-photo-viewport::after,
+.showcase-diamond-card::after,
+.video-viewport-frame::after,
+.pkg-card-img-wrap::after,
+.ch-area-img-box::after,
+.f-detail-hero-wrap::after,
+.cluster-photo-card::after,
+.theme-showcase-box::after,
+.llp-card--photo::after,
+.ufg-card::after,
+.unit-detail-media-wrap::after,
+.pillar-dialog-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(146deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.1) 24%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(0deg, rgba(226, 188, 116, 0.18) 0%, rgba(226, 188, 116, 0) 46%);
+}
+
+/* Labels, badges, and captions stay above the sheen. */
+.pillar-img-box > :not(img),
+.pkg-card-img-wrap > :not(img),
+.social-post-media > :not(img),
+.ssf-poster-media > :not(img),
+.f-detail-hero-wrap > :not(img),
+.cluster-photo-card > :not(img),
+.castle-visual-banner > :not(img),
+.unit-detail-media-wrap > :not(img),
+.top-video-viewport > :not(img) {
+  z-index: 2;
+}
+
+.katalog-pkg-card .pkg-card-img-wrap {
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
 }
