@@ -5927,3 +5927,10 @@
 - Changes: `index.html` memuat `assets/leaflet/MarkerCluster.css` dan `assets/leaflet/leaflet.markercluster.js`, menghapus 6 `.bank-chip` teks polos di `.bank-badges-wrap` (menyisakan 6 `.bank-chip-logo`), serta meringkas teks pilar, testimoni, footer, dan Super App. `app.js` menaikkan `maxClusterRadius` pada `L.markerClusterGroup` menjadi `95` agar pin `90px` tidak saling bertumpuk saat zoom-out.
 - Verification: `node --check app.js`, `node --check server.js`, `node --check admin.js`, `node css_check.js` (`depth: 0, bad: []`), dan Playwright di `390px` lulus (`bankChips: 6`, `bankLogoChips: 6`, `hasClusterFn: true`, `clusterBadges: 7` saat zoom `12`, `overflow: false`).
 - Status: done
+
+### [2026-12-16] Progress #365: Filter langsung .faq-accordion-list sesuai kategori aktif
+
+- Context: Item FAQ kategori `pembayaran` dan `fasilitas` masih memiliki inline `style="display: block;"` di HTML awal sehingga tampil sebelum klik filter.
+- Changes: `index.html` menyetel `style="display: none;"` pada seluruh `.faq-item` non-`legalitas`. `app.js` menambahkan `initActiveFaqFilter()` yang membaca `.faq-cat-btn.is-active` dan langsung memanggil `filterFaqCategory()` saat skrip dimuat maupun `DOMContentLoaded`.
+- Verification: `node --check app.js` dan Playwright di `390px` lulus (`initial`: 5 item `legalitas`, klik `Pembayaran`: 4 item `pembayaran`, klik `Fasilitas`: 4 item `fasilitas`).
+- Status: done

@@ -14394,6 +14394,20 @@ function filterFaqCategory(category, btnEl) {
   });
 }
 
+function initActiveFaqFilter() {
+  const activeBtn = document.querySelector('.faq-category-pills .faq-cat-btn.is-active')
+    || document.querySelector('.faq-category-pills .faq-cat-btn');
+  if (!activeBtn) return;
+  const onclickAttr = activeBtn.getAttribute('onclick') || '';
+  const match = onclickAttr.match(/filterFaqCategory\(\s*'([^']+)'/);
+  const category = match ? match[1] : 'legalitas';
+  filterFaqCategory(category, activeBtn);
+}
+
+if (document.readyState !== 'loading') {
+  initActiveFaqFilter();
+}
+
 /* --------------------------------------------------------------------------
    SURAT CINTA KALKULATOR PEMBAYARAN & KPR (/antislop-layoutmobile)
    -------------------------------------------------------------------------- */
