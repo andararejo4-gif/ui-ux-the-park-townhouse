@@ -13200,7 +13200,7 @@ textarea,
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .bank-chip {
@@ -13212,6 +13212,27 @@ textarea,
   padding: 3px 6px;
   border-radius: 4px;
   color: #e2ede6;
+}
+
+.bank-chip-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  min-height: 30px;
+  padding: 4px 9px;
+  background: #fffdf8;
+  border: 1px solid rgba(223, 185, 109, 0.4);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(6, 20, 12, 0.14);
+}
+
+.bank-chip-logo img {
+  display: block;
+  width: auto;
+  max-width: 78px;
+  height: 16px;
+  object-fit: contain;
 }
 
 #landingPageWrapper,
@@ -34439,42 +34460,6 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
   color: rgba(251, 249, 244, 0.85);
 }
 
-.cluster-photo-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 2px 10px 6px;
-  background: #11332a;
-}
-
-.cluster-photo-dot {
-  position: relative;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cluster-photo-dot::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(229, 211, 175, 0.35);
-  transition: width 0.2s ease, background-color 0.2s ease;
-}
-
-.cluster-photo-dot.is-active::after {
-  width: 22px;
-  background: #e5d3af;
-}
-
 .cluster-lightbox-backdrop[hidden] {
   display: none !important;
 }
@@ -37957,16 +37942,17 @@ b {
 
 /* ==========================================================================
    UNIT DETAIL PALETTE
-   Detail keeps its warm cream page, distinct from the white Beranda surface.
+   Detail shares the white Beranda page surface, so the arches and section
+   cards float on the same ground as the rest of the site.
    ========================================================================== */
 #unitDetailView,
 .unit-detail-page-container {
-  background: #fbf9f4 !important;
+  background: #ffffff !important;
   padding-top: 0 !important;
 }
 
 .unit-detail-dome-sheet {
-  background: #fbf9f4 !important;
+  background: #ffffff !important;
   box-shadow: 0 -12px 36px rgba(17, 51, 42, 0.12) !important;
 }
 
@@ -37982,8 +37968,8 @@ b {
 
 /* ==========================================================================
    MOBILE SUBPAGE NAVBAR PARITY
-   Katalog Unit, Fasilitas, Surat Cinta, Site Plan, and Detail Unit share one
-   56px full-bleed bar with a centered Poppins title and 44px icon actions.
+   Katalog Unit, Fasilitas, Surat Cinta, Site Plan, and Detail Unit share the
+   same 61px full-bleed bar, 12px side padding, and gold hairline as Beranda.
    ========================================================================== */
 @media (max-width: 767px) {
 
@@ -37998,12 +37984,14 @@ b {
     right: auto !important;
     width: 100vw !important;
     max-width: 100vw !important;
-    height: 56px !important;
-    min-height: 56px !important;
-    max-height: 56px !important;
+    height: 61px !important;
+    min-height: 61px !important;
+    max-height: 61px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
     margin-left: calc(50% - 50vw) !important;
     margin-right: calc(50% - 50vw) !important;
-    padding: 0 16px !important;
+    padding: 0 12px !important;
     box-sizing: border-box !important;
     display: flex !important;
     flex-direction: row !important;
@@ -38011,10 +37999,14 @@ b {
     justify-content: center !important;
     background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
     border: 0 !important;
-    border-bottom: 1px solid rgba(223, 185, 109, 0.3) !important;
+    border-bottom: 1px solid rgba(223, 185, 109, 0.28) !important;
     border-radius: 0 !important;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18) !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25) !important;
     z-index: 99999 !important;
+  }
+
+  #panelUnit .unit-catalog-page-container {
+    padding-top: 0 !important;
   }
 
   .unit-navbar-header .unit-nav-title,
@@ -38090,8 +38082,8 @@ b {
 
 /* ==========================================================================
    PACKAGE CARDS: QUIET LUXURY SURFACES
-   Hairlines are gone. Each tier carries its own soft gradient so the cards read
-   like pressed paper, with translucent spec wells instead of boxed cells.
+   Each tier carries its own soft pressed-paper gradient and a frame tuned to
+   that surface: brand gold for Diamond and Gold, forest sage for Platinum.
    ========================================================================== */
 .katalog-pkg-card,
 .katalog-pkg-card.package-diamond,
@@ -38100,32 +38092,48 @@ b {
 .katalog-pkg-card.package-ekonomis,
 .katalog-pkg-card.is-cta-compact,
 .katalog-pkg-card.is-featured {
-  border: 1px solid rgba(199, 160, 88, 0.32) !important;
+  border: 1px solid rgba(157, 120, 55, 0.38) !important;
   border-radius: 18px !important;
   box-shadow: 0 10px 26px rgba(17, 51, 42, 0.07), 0 2px 6px rgba(17, 51, 42, 0.04) !important;
 }
 
 .katalog-pkg-card.package-diamond {
   background: linear-gradient(162deg, #fffdf8 0%, #f8efe0 48%, #efe1c6 100%) !important;
+  border-color: rgba(157, 120, 55, 0.46) !important;
 }
 
 .katalog-pkg-card.package-platinum {
   background: linear-gradient(162deg, #fdfefc 0%, #edf2ee 50%, #dfe8e1 100%) !important;
+  border-color: rgba(27, 69, 56, 0.28) !important;
 }
 
 .katalog-pkg-card.package-gold {
   background: linear-gradient(162deg, #fffaf0 0%, #f9efd7 50%, #f1dfbb 100%) !important;
+  border-color: rgba(196, 150, 54, 0.46) !important;
 }
 
 .katalog-pkg-card.package-ekonomis,
 .katalog-pkg-card.is-cta-compact {
   background: linear-gradient(162deg, #fdfefb 0%, #f2f5f1 100%) !important;
+  border-color: rgba(17, 51, 42, 0.18) !important;
 }
 
 .katalog-pkg-card:hover,
 .katalog-pkg-card.is-cta-compact:hover {
-  border-color: rgba(199, 160, 88, 0.58) !important;
+  border-color: rgba(157, 120, 55, 0.68) !important;
   box-shadow: 0 18px 38px rgba(17, 51, 42, 0.11), 0 3px 8px rgba(17, 51, 42, 0.05) !important;
+}
+
+.katalog-pkg-card.package-platinum:hover {
+  border-color: rgba(27, 69, 56, 0.5) !important;
+}
+
+.katalog-pkg-card.package-gold:hover {
+  border-color: rgba(178, 130, 32, 0.7) !important;
+}
+
+.katalog-pkg-card.is-cta-compact:hover {
+  border-color: rgba(17, 51, 42, 0.34) !important;
 }
 
 .katalog-pkg-card .pkg-card-badge-row,
@@ -38222,4 +38230,25 @@ b {
 
 .katalog-pkg-card .pkg-card-img-wrap {
   background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
+}
+
+/* Beranda carousels keep swipe only: no arrow, dot, or autoplay chrome. */
+#panelBeranda .carousel-controls {
+  display: none !important;
+}
+
+#panelBeranda .is-carousel-track:focus-visible {
+  outline: 2px solid #c59b4f;
+  outline-offset: 3px;
+}
+
+/* The next slide arrow sits directly on the photo without a button skin. */
+.castle-carousel-arrow.is-next,
+.castle-carousel-arrow.is-next:hover,
+.castle-carousel-arrow.is-next:active {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }

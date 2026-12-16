@@ -19,7 +19,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css" />
-  <link rel="stylesheet" href="styles.css?v=20261216_no_hero_poster" />
+  <link rel="stylesheet" href="styles.css?v=20261216_refine_polish" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -2160,9 +2160,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
               <!-- FAQ Category Tabs -->
               <div class="faq-category-pills">
-                <button type="button" class="faq-cat-btn is-active" onclick="filterFaqCategory('all', this)">Semua
-                  Pertanyaan</button>
-                <button type="button" class="faq-cat-btn"
+                <button type="button" class="faq-cat-btn is-active"
                   onclick="filterFaqCategory('legalitas', this)">Legalitas</button>
                 <button type="button" class="faq-cat-btn"
                   onclick="filterFaqCategory('pembayaran', this)">Pembayaran</button>
@@ -2354,12 +2352,24 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               <div class="bank-partners-row">
                 <span class="bank-lead">Didukung Bank Rekanan KPR:</span>
                 <div class="bank-badges-wrap">
-                  <span class="bank-chip">BANK MANDIRI</span>
-                  <span class="bank-chip">BANK BCA</span>
-                  <span class="bank-chip">BANK BRI</span>
-                  <span class="bank-chip">BANK BNI</span>
-                  <span class="bank-chip">BTN SYARIAH</span>
-                  <span class="bank-chip">BANK BSI</span>
+                  <span class="bank-chip bank-chip-logo">
+                    <img src="assets/banks/mandiri.svg" alt="Bank Mandiri" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="bank-chip bank-chip-logo">
+                    <img src="assets/banks/bca.svg" alt="Bank BCA" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="bank-chip bank-chip-logo">
+                    <img src="assets/banks/bri.svg" alt="Bank BRI" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="bank-chip bank-chip-logo">
+                    <img src="assets/banks/bni.png" alt="Bank BNI" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="bank-chip bank-chip-logo">
+                    <img src="assets/banks/btn-syariah.png" alt="BTN Syariah" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="bank-chip bank-chip-logo">
+                    <img src="assets/banks/bsi.svg" alt="Bank BSI" loading="lazy" decoding="async" />
+                  </span>
                 </div>
               </div>
             </div>
@@ -3407,7 +3417,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <strong class="cluster-photo-title" id="pageClusterPhotoTitle">Cluster Nagoya</strong>
                     <span class="cluster-photo-sub" id="pageClusterPhotoLabel">Fasad Klaster Nagoya</span>
                   </div>
-                  <div class="cluster-photo-dots" id="pageClusterPhotoDots" aria-label="Pilih foto klaster"></div>
                 </div>
 
                 <!-- Selected Lot Inspector Card -->
@@ -5426,7 +5435,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
   <script src="assets/leaflet/leaflet.js"></script>
   <script src="assets/leaflet/leaflet.markercluster.js"></script>
-  <script src="app.js?v=20261216_no_hero_poster"></script>
+  <script src="app.js?v=20261216_refine_polish"></script>
 </body>
 
 </html>

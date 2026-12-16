@@ -82,6 +82,69 @@ function checkIsTourCompleted() {
   return false;
 }
 
+const LANDING_LAST_TAB_KEY = 'theParkLastLandingTab';
+const LANDING_LAST_DETAIL_KEY = 'theParkLastLandingDetail';
+const LANDING_LAST_FASILITAS_KEY = 'theParkLastFasilitasView';
+const LANDING_RESTORABLE_TABS = ['Beranda', 'Unit', 'SuratCinta', 'SitePlan', 'Fasilitas', 'Mitra'];
+const FASILITAS_VIEW_KEYS = ['clubhouse', 'superapp', 'hospitality'];
+let landingRestoringView = false;
+
+function saveLandingTabSnapshot(tab) {
+  if (!LANDING_RESTORABLE_TABS.includes(tab)) return;
+  try { localStorage.setItem(LANDING_LAST_TAB_KEY, tab); } catch (_) { }
+}
+
+function readLandingTabSnapshot() {
+  try {
+    const saved = localStorage.getItem(LANDING_LAST_TAB_KEY);
+    return LANDING_RESTORABLE_TABS.includes(saved) ? saved : 'Beranda';
+  } catch (_) { return 'Beranda'; }
+}
+
+function saveUnitDetailSnapshot(cluster, unitId) {
+  try { localStorage.setItem(LANDING_LAST_DETAIL_KEY, JSON.stringify({ cluster, unitId })); } catch (_) { }
+}
+
+function clearUnitDetailSnapshot() {
+  try { localStorage.removeItem(LANDING_LAST_DETAIL_KEY); } catch (_) { }
+}
+
+function readUnitDetailSnapshot() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LANDING_LAST_DETAIL_KEY) || 'null');
+    if (!saved || !['nagoya', 'osaka', 'tokyo'].includes(saved.cluster) || typeof saved.unitId !== 'string') return null;
+    return saved;
+  } catch (_) { return null; }
+}
+
+function saveFasilitasViewSnapshot(slug) {
+  if (!FASILITAS_VIEW_KEYS.includes(slug)) return;
+  try { localStorage.setItem(LANDING_LAST_FASILITAS_KEY, slug); } catch (_) { }
+}
+
+function readFasilitasViewSnapshot() {
+  try {
+    const saved = localStorage.getItem(LANDING_LAST_FASILITAS_KEY);
+    return FASILITAS_VIEW_KEYS.includes(saved) ? saved : 'clubhouse';
+  } catch (_) { return 'clubhouse'; }
+}
+
+function restoreLandingViewOnLoad() {
+  const tab = readLandingTabSnapshot();
+  const detail = tab === 'Unit' ? readUnitDetailSnapshot() : null;
+  const fasilitasSlug = tab === 'Fasilitas' ? readFasilitasViewSnapshot() : null;
+  landingRestoringView = true;
+  switchLandingTab(tab);
+  landingRestoringView = false;
+  if (detail) {
+    openUnitDetail(detail.cluster, detail.unitId);
+  } else if (fasilitasSlug && fasilitasSlug !== 'clubhouse') {
+    openFasilitasDetail(fasilitasSlug);
+  }
+  const guidePage = detail ? 'UnitDetail' : tab;
+  setTimeout(() => maybeShowPageGuide(guidePage), 750);
+}
+
 function directToBerandaOnLoad() {
   const openingOverlay = document.getElementById('openingOverlay');
   const appMain = document.getElementById('appMain');
@@ -115,8 +178,7 @@ function directToBerandaOnLoad() {
 
   initLandingPage();
   resetToDefaultBeranda();
-  switchLandingTab('Beranda');
-  setTimeout(() => maybeShowPageGuide('Beranda'), 750);
+  restoreLandingViewOnLoad();
 }
 
 function saveCurrentConfigToStorage() {
@@ -3987,6 +4049,8 @@ function setupLandingCarousel(track, options = {}) {
   track.setAttribute('role', 'region');
   track.setAttribute('aria-roledescription', 'carousel');
   track.setAttribute('aria-label', options.label || 'Galeri geser');
+  // Swipe-only carousels stay reachable and scrollable from the keyboard.
+  if (options.controls === false) track.setAttribute('tabindex', '0');
 
   slides.forEach((slide, index) => {
     slide.classList.add('is-carousel-slide');
@@ -4004,7 +4068,7 @@ function setupLandingCarousel(track, options = {}) {
     <button type="button" class="carousel-btn is-next" aria-label="Slide berikutnya">${CAROUSEL_NEXT_ICON}</button>
     ${auto ? `<button type="button" class="carousel-btn is-toggle" aria-label="Jeda geser otomatis">${CAROUSEL_PAUSE_ICON}</button>` : ''}
   `;
-  track.insertAdjacentElement('afterend', controls);
+  if (options.controls !== false) track.insertAdjacentElement('afterend', controls);
 
   const prevBtn = controls.querySelector('.is-prev');
   const nextBtn = controls.querySelector('.is-next');
@@ -4142,11 +4206,11 @@ function setupLandingCarousel(track, options = {}) {
 
 function initLandingCarousels() {
   setupLandingCarousel(document.querySelector('#panelBeranda .social-latest-grid'), {
+    controls: false,
     label: 'Postingan terbaru media sosial'
   });
   setupLandingCarousel(document.querySelector('#panelBeranda .testimonial-cards-grid'), {
-    auto: true,
-    interval: 6500,
+    controls: false,
     label: 'Testimoni pembeli'
   });
 }
@@ -5126,6 +5190,8 @@ function openUnitDetail(clusterKey, unitId) {
   setTimeout(initDetailGallerySwipe, 50);
   const psRoot = document.getElementById("phoneShell"); if (psRoot) psRoot.scrollLeft = 0;
   const unit = resolveCatalogUnit(clusterKey, unitId);
+  saveLandingTabSnapshot('Unit');
+  saveUnitDetailSnapshot(unit.cluster, unit.id);
   currentDetailUnitObj = unit;
   detailCustomDenahExpanded = false;
   detailCustomLayoutBaseline = null;
@@ -5474,6 +5540,7 @@ function orderDetailCalculatedUnit() {
 
 function closeUnitDetail() {
   closeUnitPhotoLightbox();
+  clearUnitDetailSnapshot();
   const hub = document.getElementById('unitCatalogHub');
   const detail = document.getElementById('unitDetailView');
   const unitNavHeader = document.getElementById('unitNavbarHeader');
@@ -6380,6 +6447,9 @@ function switchLandingTab(tabName, btnEl) {
   const th = document.querySelector('.top-header');
   if (th) th.style.display = 'none';
   const norm = normalizeLandingTab(tabName);
+  const openDetailView = document.getElementById('unitDetailView');
+  if (openDetailView && getComputedStyle(openDetailView).display !== 'none') clearUnitDetailSnapshot();
+  saveLandingTabSnapshot(norm);
   const embeddedSiteplan = document.getElementById('panelSitePlan');
   if (embeddedSiteplan && embeddedSiteplan.classList.contains('is-embedded-overlay')) {
     closeEmbeddedSiteplan();
@@ -6426,6 +6496,7 @@ function switchLandingTab(tabName, btnEl) {
     allSubpages.forEach(sub => sub.style.setProperty('display', 'none', 'important'));
     const ch = document.getElementById('fasilitasDetail_clubhouse');
     if (ch) ch.style.setProperty('display', 'flex', 'important');
+    saveFasilitasViewSnapshot('clubhouse');
     document.querySelectorAll('.f-sub-pill').forEach(btn => {
       btn.classList.toggle('is-active', !!(btn.getAttribute('onclick') && btn.getAttribute('onclick').includes('clubhouse')));
     });
@@ -6477,7 +6548,7 @@ function switchLandingTab(tabName, btnEl) {
     openFasilitasDetail('clubhouse');
   }
 
-  maybeShowPageGuide(norm);
+  if (!landingRestoringView) maybeShowPageGuide(norm);
 }
 
 const PAGE_GUIDE_STORAGE_PREFIX = 'theParkPageGuideSeen_v2_';
@@ -6550,14 +6621,6 @@ const SOFT_SELL_FRAMES = [
     title: 'Tidak perlu memutuskan semuanya hari ini',
     text: 'Kunjungi dulu, rasakan suasananya, lalu tanyakan hal yang masih mengganjal. Kami menemani prosesnya perlahan.',
     ask: 'jadwal kunjungan dan suasana kawasan'
-  },
-  {
-    slot: 'beranda-bottom',
-    mount: '#panelBeranda',
-    page: 'Beranda',
-    title: 'Rumah yang tumbuh bersama penghuninya',
-    text: 'Kami membuka kawasan dengan tenang: lihat posisi kavling, bayangkan ruangnya, lalu tanyakan hal yang belum jelas. Tidak perlu terburu-buru.',
-    ask: 'kawasan dan pilihan kavling'
   },
   {
     slot: 'unit-bottom',
@@ -6671,7 +6734,6 @@ const SOFT_SELL_FRAMES = [
 
 const SOFT_SELL_POSTER_MEDIA = {
   'beranda-mid': { img: 'assets/drive/nagoya-gate.jpg', kicker: 'LANGKAH YANG TENANG' },
-  'beranda-bottom': { img: 'assets/drive/tokyo-facade.jpg', kicker: 'RUMAH & KETEDUHAN' },
   'unit-bottom': { img: 'assets/drive/int-r-tamu-1.jpg', kicker: 'RITME RUANG KELUARGA' },
   'siteplan-mid': { img: 'assets/drive/osaka-gate.jpg', kicker: 'POSISI YANG MENENANGKAN' },
   'siteplan-bottom': { img: 'assets/drive/nagoya-facade.jpg', kicker: 'SUDUT TERBAIK KAWASAN' },
@@ -6736,7 +6798,7 @@ function mountSoftSellFrames() {
 document.addEventListener('DOMContentLoaded', mountSoftSellFrames);
 
 const LOVE_LETTER_POSTER_GROUPS = [
-  { page: 'Beranda', slot: 'beranda', copyOffset: 0, mount: '#panelBeranda', frames: ':scope > .landing-section-card', skipSlots: ['beranda-2'], ask: 'kawasan dan pilihan kavling' },
+  { page: 'Beranda', slot: 'beranda', copyOffset: 0, mount: '#panelBeranda', frames: ':scope > .landing-section-card', ask: 'kawasan dan pilihan kavling' },
   { page: 'Unit', slot: 'unit', copyOffset: 3, mount: '#unitCatalogHub', frames: ':scope > .katalog-package-section', ask: 'tipe unit dan detail ruang' },
   { page: 'SitePlan', slot: 'siteplan', copyOffset: 2, mount: '#siteplanPageContainer', frames: ':scope > .landing-section-card', ask: 'posisi kavling' },
   { page: 'Fasilitas', slot: 'fasilitas-clubhouse', copyOffset: 5, mount: '#fasilitasDetail_clubhouse', frames: ':scope > .landing-section-card', ask: 'fasilitas kawasan' },
@@ -6888,39 +6950,21 @@ function mountLoveLetterPosters() {
 
     let inserted = 0;
     frames.forEach((frame, index) => {
-      if ((index + 1) % 2 !== 0) return;
-      const slotId = `${group.slot}-${index + 1}`;
-      // Skipped slots keep the hero video and CTA flow uninterrupted.
-      if (group.skipSlots && group.skipSlots.includes(slotId)) return;
+      if ((index + 1) % 4 !== 0) return;
       const copyIndex = (group.copyOffset + inserted) % LOVE_LETTER_POSTER_COPY.length;
       insertPosterWithGap(frame, createLoveLetterPoster(
         group,
         LOVE_LETTER_POSTER_COPY[copyIndex],
-        slotId,
+        `${group.slot}-${index + 1}`,
         copyIndex
       ));
       inserted += 1;
     });
-
-    if (!inserted) {
-      mountFallbackLoveLetterPoster(group, mount, frames[frames.length - 1]);
-    }
   });
 }
 
-function mountFallbackLoveLetterPoster(group, mount, anchor) {
-  if (!anchor || mount.querySelector(`.love-letter-poster[data-love-letter-slot^="${group.slot}"]`)) return;
-  const copyIndex = group.copyOffset % LOVE_LETTER_POSTER_COPY.length;
-  insertPosterWithGap(anchor, createLoveLetterPoster(
-    group,
-    LOVE_LETTER_POSTER_COPY[copyIndex],
-    `${group.slot}-fallback`,
-    copyIndex
-  ));
-}
-
-// Keep at least three content frames between WhatsApp posters so they never stack.
-const SOFT_SELL_MIN_BLOCKS_GAP = 3;
+// Keep four content frames between WhatsApp posters so the reading rhythm stays open.
+const SOFT_SELL_MIN_BLOCKS_GAP = 4;
 
 function isSoftSellFlowBlock(el) {
   if (!el || isSoftSellBlock(el)) return false;
@@ -8497,6 +8541,7 @@ function openFasilitasDetail(slug) {
   const target = document.getElementById(`fasilitasDetail_${slug}`);
   if (target) {
     target.style.setProperty('display', 'flex', 'important');
+    saveFasilitasViewSnapshot(slug);
   }
 
   document.querySelectorAll('.f-sub-pill').forEach(btn => {
