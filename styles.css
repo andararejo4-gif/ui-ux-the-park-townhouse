@@ -38115,18 +38115,10 @@ h2,
   .landing-navbar,
   .landing-navbar.is-scrolled,
   .unit-navbar-header,
-  .unit-catalog-page-container .unit-navbar-header,
-  #panelUnit .unit-catalog-page-container .unit-navbar-header,
   .fasilitas-subpage-header,
-  .fasilitas-subpage .fasilitas-subpage-header,
-  .fasilitas-main-hub .fasilitas-subpage-header,
-  #panelFasilitas .fasilitas-subpage .fasilitas-subpage-header,
   .siteplan-navbar-header,
-  #panelSitePlan .siteplan-navbar-header,
   .surat-navbar-header,
-  #panelSuratCinta .surat-navbar-header,
-  .unit-detail-floating-header,
-  #unitDetailView .unit-detail-floating-header {
+  .unit-detail-floating-header {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -38381,16 +38373,16 @@ h2,
 }
 
 /* Labels, badges, and captions stay above the sheen. */
-.pillar-img-box > :not(img),
-.pkg-card-img-wrap > :not(img),
-.social-post-media > :not(img),
-.ssf-poster-media > :not(img),
-.f-detail-hero-wrap > :not(img),
-.cluster-photo-card > :not(img),
-.theme-banner-wrap > :not(img),
-.castle-visual-banner > :not(img),
-.unit-detail-media-wrap > :not(img),
-.top-video-viewport > :not(img) {
+.pillar-img-box> :not(img),
+.pkg-card-img-wrap> :not(img),
+.social-post-media> :not(img),
+.ssf-poster-media> :not(img),
+.f-detail-hero-wrap> :not(img),
+.cluster-photo-card> :not(img),
+.theme-banner-wrap> :not(img),
+.castle-visual-banner> :not(img),
+.unit-detail-media-wrap> :not(img),
+.top-video-viewport> :not(img) {
   z-index: 2;
 }
 
@@ -38408,18 +38400,10 @@ h2,
   outline-offset: 3px;
 }
 
-/* Slide arrows sit directly without a button skin. */
-.castle-carousel-arrow,
-.castle-carousel-arrow.is-prev,
+/* The next slide arrow sits directly on the photo without a button skin. */
 .castle-carousel-arrow.is-next,
-.castle-carousel-arrow:hover,
-.castle-carousel-arrow:active,
-.castle-carousel-arrow.is-prev:hover,
-.castle-carousel-arrow.is-prev:active,
 .castle-carousel-arrow.is-next:hover,
-.castle-carousel-arrow.is-next:active,
-.carousel-btn,
-.carousel-btn:hover:not(:disabled) {
+.castle-carousel-arrow.is-next:active {
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;

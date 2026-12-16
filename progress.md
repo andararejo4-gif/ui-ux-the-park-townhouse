@@ -8034,3 +8034,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: styles.css memperluas aturan transparan (background transparent, border-color transparent, box-shadow none, backdrop-filter none) ke .castle-carousel-arrow, .is-prev, .is-next (termasuk :hover/:active), dan .carousel-btn.
 - Verification: node css_check.js (depth 0, bad []), git diff --check styles.css bersih, dan node scratch/carousel-arrows-check.js lulus di 360/390/1440 px (bg rgba(0,0,0,0), shadow none, border transparent, blur none, 0 error).
 - Status: done
+
+### [2026-12-16] Progress #358: Kembalikan ketebalan font ke kondisi sebelum laporan harian
+
+- Context: Pengguna meminta ketebalan dan style font dikembalikan persis seperti sebelum prompt laporan harian (commit 5575da4), sambil mempertahankan semua perbaikan layout lainnya.
+- Changes: styles.css mengembalikan body letter-spacing ke -0.004em (menghapus font-smoothing dan aturan font-weight tambahan pada h1/h2/kartu/tag) serta mengembalikan judul navbar subhalaman mobile ke font-weight 500 dan letter-spacing 0.
+- Verification: node css_check.js (depth 0, bad []), git diff --check styles.css bersih, dan node scratch/ui-polish-check.js lulus di 360/375/390/414/1440 px (titleWeight 500, semua navbar mobile fixed 61px, hasCream false, overflowX false, 0 error).
+- Status: done
