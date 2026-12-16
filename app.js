@@ -3627,7 +3627,7 @@ function openQuickModal(type) {
       <div style="margin-bottom:14px; background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(229,211,175,0.22);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <span style="font-size:10.5px; color:rgba(243,239,230,0.7); text-transform:uppercase; letter-spacing:0.08em; font-weight:700;">Keunggulan Terbuka</span>
-          <strong style="font-size:14px; color:#e5d3af; font-family:var(--font-serif);">${unlockedKeunggulanCount} / 99 Poin (${pct}%)</strong>
+          <strong style="font-size:14px; color:#e5d3af; font-family:var(--font-sans);">${unlockedKeunggulanCount} / 99 Poin (${pct}%)</strong>
         </div>
         <div style="width:100%; height:7px; background:rgba(255,255,255,0.1); border-radius:999px; overflow:hidden;">
           <div style="width:${pct}%; height:100%; background:linear-gradient(90deg, #81c784, #e5d3af); border-radius:999px; transition:width 0.4s ease;"></div>
@@ -10239,7 +10239,7 @@ function initDetailUnitLeafletMap(unit) {
 
     const cMarker = L.marker(c.coords, { icon: cPinIcon, zIndexOffset: 2500 }).addTo(map);
     cMarker.bindPopup(`
-      <div style="padding:6px 8px; font-family:sans-serif; text-align:center;">
+      <div style="padding:6px 8px; font-family:var(--font-sans); text-align:center;">
         <strong style="color:#11332a; font-size:12px; display:block; margin-bottom:6px;">Klaster ${c.name}</strong>
         <button type="button" class="btn-primary-forest" onclick="selectClusterFromMapAndGoToPackages('${c.key}')" style="padding:4px 10px; font-size:10.5px; border-radius:4px; cursor:pointer;">
           Pilih Paket Klaster Ini (Kembali ke Pilihan Paket)

@@ -11,7 +11,6 @@
   --admin-amber: #7a5410;
   --admin-radius: 14px;
   --admin-font: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --admin-serif: 'Cormorant Garamond', Georgia, serif;
 }
 
 * {
@@ -78,14 +77,14 @@ select {
   height: 40px;
   border: 1px solid rgba(245, 207, 135, 0.55);
   border-radius: 10px;
-  font-family: var(--admin-serif);
+  font-family: var(--admin-font);
   font-size: 16px;
   font-weight: 700;
   color: #f5cf87;
 }
 
 .admin-brand-text {
-  font-family: var(--admin-serif);
+  font-family: var(--admin-font);
   font-size: 17px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -193,7 +192,7 @@ select {
 
 .admin-title {
   margin: 0 0 8px;
-  font-family: var(--admin-serif);
+  font-family: var(--admin-font);
   font-size: clamp(24px, 4vw, 30px);
   line-height: 1.2;
   color: var(--admin-green);
@@ -302,7 +301,7 @@ select {
 }
 
 .admin-stat-value {
-  font-family: var(--admin-serif);
+  font-family: var(--admin-font);
   font-size: 28px;
   line-height: 1;
   color: var(--admin-green);
@@ -471,7 +470,7 @@ select {
 
 .admin-dialog-title {
   margin: 0;
-  font-family: var(--admin-serif);
+  font-family: var(--admin-font);
   font-size: 24px;
   line-height: 1.2;
   color: var(--admin-green);
@@ -587,7 +586,7 @@ select {
   }
 
   .admin-card-code {
-    font-family: var(--admin-serif);
+    font-family: var(--admin-font);
     font-size: 22px;
     font-weight: 700;
     color: var(--admin-green);

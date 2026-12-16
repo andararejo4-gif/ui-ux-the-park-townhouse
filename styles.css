@@ -18,8 +18,8 @@
   --gold-spark: #f5cf87;
   --gold-glow: #d99b43;
 
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-brand: 'Cormorant Garamond', Georgia, serif;
 
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
@@ -42,6 +42,18 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
+}
+
+/* Form controls and map chrome do not inherit the page family by default. */
+button,
+input,
+select,
+textarea,
+.leaflet-container,
+.leaflet-control,
+.leaflet-control-zoom a,
+.leaflet-popup-content {
+  font-family: var(--font-sans);
 }
 
 .app-viewport {
@@ -209,7 +221,7 @@ body {
 }
 
 .opening-brand-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-brand);
   font-size: 20px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -218,6 +230,7 @@ body {
 }
 
 .opening-brand-sub {
+  font-family: var(--font-brand);
   font-size: 9.5px;
   letter-spacing: 0.36em;
   color: rgba(226, 208, 173, 0.78);
@@ -394,7 +407,7 @@ body {
   position: relative;
   z-index: 4;
   margin-top: 24px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-style: italic;
   font-size: 16px;
   font-weight: 400;
@@ -943,7 +956,7 @@ body {
 }
 
 .brand-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-brand);
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -952,7 +965,7 @@ body {
 }
 
 .brand-subtitle {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-brand);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: normal;
@@ -2423,7 +2436,7 @@ body {
 
 /* Room 01 Typography & Buttons */
 .hero-headline {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17.5px;
   font-weight: 600;
   line-height: 1.2;
@@ -2531,7 +2544,7 @@ body {
 }
 
 .room-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17.5px;
   font-weight: 600;
   line-height: 1.2;
@@ -2628,7 +2641,7 @@ body {
 }
 
 .opt-index {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
   color: #d8c092;
@@ -2806,7 +2819,7 @@ body {
 }
 
 .house-spec-val {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 600;
   color: #e5d3af;
@@ -2863,7 +2876,7 @@ body {
 }
 
 .calc-fixed-price-box strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 600;
   color: #e5d3af;
@@ -2944,7 +2957,7 @@ body {
 }
 
 .calc-result-value {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17px;
   font-weight: 700;
   color: #ffffff;
@@ -2962,7 +2975,7 @@ body {
 }
 
 .next-door-prompt {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-style: italic;
   font-size: 14.5px;
   color: #e5d3af;
@@ -3224,7 +3237,7 @@ body {
 }
 
 .modal-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16.5px;
   font-weight: 700;
   color: var(--text-dark);
@@ -4681,7 +4694,7 @@ body {
 }
 
 .step-lock-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   color: #ffffff;
   margin: 0 0 8px 0;
@@ -5592,7 +5605,7 @@ body {
 }
 
 .closing-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16.5px;
   font-weight: 700;
   color: #e5d3af;
@@ -5673,7 +5686,7 @@ body {
 }
 
 .brand-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-brand);
   font-size: 13px;
   font-weight: 700;
   color: #f3efe6;
@@ -5815,7 +5828,7 @@ body {
 }
 
 .hero-headline {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17.5px;
   font-weight: 700;
   color: #ffffff;
@@ -5910,7 +5923,7 @@ body {
 }
 
 .video-head-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17.5px;
   color: #16241c;
   margin: 3px 0 0;
@@ -6037,7 +6050,7 @@ body {
 }
 
 .section-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   color: #16241c;
   margin: 0;
@@ -6234,7 +6247,7 @@ body {
 }
 
 .product-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 700;
   color: #16241c;
@@ -6586,7 +6599,7 @@ body {
 }
 
 .cluster-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   color: #16241c;
   margin: 0;
@@ -7015,7 +7028,7 @@ body {
 }
 
 .surat-banner-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(16px, 2.8vw, 18px);
   font-weight: 700;
   color: #fdfbf7;
@@ -7125,7 +7138,7 @@ body {
 }
 
 .surat-headline {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17.5px;
   font-weight: 700;
   line-height: 1.25;
@@ -7150,7 +7163,7 @@ body {
 }
 
 .surat-lead {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 14px;
   font-style: italic;
   color: #b39255;
@@ -7161,7 +7174,7 @@ body {
   padding: 12px 16px;
   border-left: 3px solid #b39255;
   background: #f5f2eb;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-style: italic;
   font-size: 13.5px;
   line-height: 1.6;
@@ -7213,7 +7226,7 @@ body {
 }
 
 .section-lead-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   color: #16241c;
   margin: 0;
@@ -7347,7 +7360,7 @@ body {
 }
 
 .cluster-card-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: #11332a;
@@ -7451,7 +7464,7 @@ body {
 }
 
 .cluster-card-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: #11332a;
@@ -7539,7 +7552,7 @@ body {
 }
 
 .philo-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17px;
   color: #16241c;
   margin: 0;
@@ -7643,7 +7656,7 @@ body {
 }
 
 .theme-banner-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   color: #ffffff;
   margin: 2px 0 0;
@@ -7661,7 +7674,7 @@ body {
   padding: 6px 10px;
   border-left: 3px solid #b39255;
   background: #f7f4ed;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-style: italic;
   font-size: 10.5px;
   color: #16241c;
@@ -7692,7 +7705,7 @@ body {
 }
 
 .point-num {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 700;
   color: #9d7837;
@@ -7868,7 +7881,7 @@ body {
 }
 
 .spec-main-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 15px;
   color: #16241c;
   margin: 0;
@@ -8055,7 +8068,7 @@ body {
 }
 
 .price-unit-id {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 13.5px;
   color: #ffffff;
   font-weight: 700;
@@ -8137,7 +8150,7 @@ body {
 }
 
 .step-guide-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 12.5px;
   color: #16241c;
   margin: 0;
@@ -8203,7 +8216,7 @@ body {
 }
 
 .consultant-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 13.5px;
   color: #16241c;
   line-height: 1.2;
@@ -8346,7 +8359,7 @@ body {
 }
 
 .calc-card-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 14.5px;
   font-weight: 700;
   color: #16241c;
@@ -8557,7 +8570,7 @@ body {
 }
 
 .slider-label-row strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: 700;
   color: #11332a;
@@ -8636,7 +8649,7 @@ body {
 }
 
 .calc-hero-amount {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(20px, 3vw, 26px);
   font-weight: 700;
   color: #ffffff;
@@ -8694,7 +8707,7 @@ body {
 }
 
 .calc-breakdown-row.is-total strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 14px;
   color: #11332a;
   font-weight: 700;
@@ -8711,7 +8724,7 @@ body {
 
 .calc-breakdown-row.is-highlight strong {
   color: #876427;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 12.5px;
 }
 
@@ -8833,7 +8846,7 @@ body {
 }
 
 .calc-grand-total-callout strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 15px;
   color: #11332a;
   font-weight: 700;
@@ -8905,7 +8918,7 @@ body {
 }
 
 .compare-cicilan {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 700;
   color: #11332a;
@@ -8966,7 +8979,7 @@ body {
 }
 
 .facility-hero-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   color: #ffffff;
   margin: 0 0 4px;
@@ -9042,7 +9055,7 @@ body {
 }
 
 .superapp-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17px;
   color: #16241c;
   margin: 0;
@@ -9117,7 +9130,7 @@ body {
 }
 
 .superapp-letter-item h4 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 15px;
   color: #16241c;
   margin: 2px 0 4px;
@@ -9131,7 +9144,7 @@ body {
 }
 
 .superapp-signature {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 14px;
   color: #16241c;
   line-height: 1.5;
@@ -9175,7 +9188,7 @@ body {
 }
 
 .mockup-greeting h4 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 14px;
   color: #e5d3af;
   margin: 0;
@@ -9279,7 +9292,7 @@ body {
 }
 
 .hospitality-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17px;
   color: #16241c;
   margin: 0;
@@ -9371,7 +9384,7 @@ body {
 }
 
 .footer-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-brand);
   font-size: 14px;
   color: #16241c;
   letter-spacing: 0.08em;
@@ -9387,7 +9400,7 @@ body {
 }
 
 .estate-footer-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 13.5px;
   color: #16241c;
   letter-spacing: 0.06em;
@@ -9500,7 +9513,7 @@ body {
 .surat-nav-title,
 .fasilitas-nav-title,
 .siteplan-nav-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(18px, 4.2vw, 22px);
   font-weight: 600;
   color: #e5d3af !important;
@@ -9631,7 +9644,7 @@ body {
 }
 
 .f-stat-item .stat-num {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   color: #11332a;
 }
@@ -9803,7 +9816,7 @@ body {
 }
 
 .spacious-metric-card .metric-val {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: #11332a;
@@ -9913,7 +9926,7 @@ body {
 }
 
 .f-detail-footer-cta h4 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 14px;
   color: #11332a;
   margin: 0 0 10px;
@@ -10189,7 +10202,7 @@ body {
 }
 
 .hs-step-num {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: #2e7d32;
@@ -10309,7 +10322,7 @@ body {
 }
 
 .roi-item strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 14px;
   color: #2e7d32;
 }
@@ -10337,7 +10350,7 @@ body {
 }
 
 .profit-num {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17px;
   color: #11332a;
 }
@@ -10613,7 +10626,7 @@ body {
 }
 
 .drawer-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 15.5px;
   color: #16241c;
   margin: 0;
@@ -10774,12 +10787,12 @@ body {
 
 .eyebrow-jp {
   font-size: 11px;
-  font-family: serif;
+  font-family: var(--font-sans);
   color: #8c734b;
 }
 
 .beranda-hero-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17.5px;
   line-height: 1.25;
   font-weight: 700;
@@ -10954,7 +10967,7 @@ body {
 }
 
 .section-card-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 600;
   color: #11332a;
@@ -11020,7 +11033,7 @@ body {
   background: rgba(17, 51, 42, 0.85);
   backdrop-filter: blur(4px);
   color: #e5d3af;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 700;
   padding: 2px 8px;
@@ -11879,7 +11892,7 @@ body {
   font-size: 14px;
   font-weight: 800;
   color: #a67c2e;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   flex-shrink: 0;
   padding-top: 1px;
 }
@@ -11923,7 +11936,7 @@ body {
 .stat-val {
   font-size: 16.5px;
   font-weight: 700;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   color: #16241c;
   margin: 0;
 }
@@ -12061,7 +12074,7 @@ body {
 }
 
 .f-six-content h4 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 700;
   color: #16241c;
@@ -12220,7 +12233,7 @@ body {
 }
 
 #secKalkulatorKpr .section-card-title {
-  font-family: var(--font-serif) !important;
+  font-family: var(--font-sans) !important;
   font-size: clamp(22px, 3.5vw, 30px) !important;
   line-height: 1.2 !important;
   color: #11332a !important;
@@ -12623,7 +12636,7 @@ body {
 }
 
 .kpr-sim-installment>strong {
-  font-family: var(--font-serif) !important;
+  font-family: var(--font-sans) !important;
   font-size: clamp(30px, 7vw, 38px);
   line-height: 1.05;
   color: #e5d3af;
@@ -12756,7 +12769,7 @@ body {
 
 .kpr-sim-income-head h4 {
   margin: 0 0 4px;
-  font-family: var(--font-serif) !important;
+  font-family: var(--font-sans) !important;
   font-size: 18px;
   line-height: 1.25;
   color: #11332a;
@@ -13121,7 +13134,7 @@ body {
 }
 
 .cta-banner-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17.5px;
   font-weight: 700;
   color: #ffffff;
@@ -13266,7 +13279,7 @@ body {
 }
 
 .sync-masterplan-card .siteplan-cluster-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 19px;
   font-weight: 700;
   color: #16241c;
@@ -13569,7 +13582,7 @@ body {
 }
 
 .sync-masterplan-card .kavling-id-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 600;
   color: #11332a;
@@ -13653,7 +13666,7 @@ body {
 }
 
 .sync-masterplan-card .kavling-clean-row.price-row .price-val {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   color: #11332a;
   font-size: 15px;
   font-weight: 700;
@@ -14283,7 +14296,7 @@ body {
 }
 
 .castle-name {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 22px;
   font-weight: 700;
   color: #123324;
@@ -14359,7 +14372,7 @@ body {
 }
 
 .castle-price-val {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 22px;
   font-weight: 700;
   color: #ffffff;
@@ -14597,7 +14610,7 @@ body {
 }
 
 .unit-nav-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: clamp(16px, 2.5vw, 18px);
   font-weight: 700;
   margin: 0;
@@ -14671,7 +14684,7 @@ body {
 }
 
 .unit-metric-card .m-val {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 700;
   color: #16241c;
@@ -15074,7 +15087,7 @@ body {
 }
 
 .uic-id {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: 700;
   color: #11332a;
@@ -15118,7 +15131,7 @@ body {
 }
 
 .uic-price-val {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 700;
   color: #11332a;
@@ -15185,7 +15198,7 @@ body {
 }
 
 .uf-brand-name {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   display: block;
@@ -15529,7 +15542,7 @@ body {
 }
 
 .detail-dome-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: clamp(28px, 7vw, 32px);
   font-weight: 600;
   color: #16241c;
@@ -15755,7 +15768,7 @@ body {
 }
 
 .usr-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-sans);
   font-size: 13px;
   letter-spacing: 0.06em;
   color: #11332a;
@@ -16111,7 +16124,7 @@ body {
 }
 
 .lightbox-caption {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: #ffffff;
@@ -16293,7 +16306,7 @@ body {
 }
 
 .detail-strip-col .price-val {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   color: #11332a;
 }
@@ -16332,7 +16345,7 @@ body {
 }
 
 .detail-metric-card .dm-val {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: #16241c;
@@ -16369,7 +16382,7 @@ body {
 }
 
 .detail-sec-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 17px;
   font-weight: 700;
   line-height: 1.28;
@@ -16508,7 +16521,7 @@ body {
 }
 
 .ds-unit-price {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 700;
   color: #11332a;
@@ -16663,7 +16676,7 @@ body {
 }
 
 .recom-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: 700;
   color: #16241c;
@@ -16975,7 +16988,7 @@ body {
 }
 
 .calc__headline-value {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 22px;
   font-weight: 700;
   color: #ffffff;
@@ -17125,7 +17138,7 @@ body {
 }
 
 .extra h2 {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 700;
   color: #16241c;
@@ -17220,7 +17233,7 @@ body {
 }
 
 .compare-main-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 15.5px;
   font-weight: 700;
   color: #11332a;
@@ -17377,7 +17390,7 @@ body {
 }
 
 .dcc-cicilan-val {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: 700;
   color: #11332a;
@@ -18244,7 +18257,7 @@ body {
 }
 
 .fkey-main-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 24px;
   color: #fff9e6;
   font-weight: 600;
@@ -18402,7 +18415,7 @@ body {
 }
 
 .top-photo-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-sans);
   margin: 0 0 8px;
   line-height: 1.1;
   text-align: left;
@@ -18458,7 +18471,7 @@ body {
 }
 
 #panelBeranda .b-title-line-1 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(20px, 4.5vw, 26px);
   font-weight: 400;
   color: #55695f;
@@ -18466,7 +18479,7 @@ body {
 }
 
 #panelBeranda .b-title-line-2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(30px, 7vw, 40px);
   font-weight: 700;
   color: #11332a;
@@ -18494,7 +18507,7 @@ body {
 }
 
 #panelBeranda .beranda-hero-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(26px, 5.8vw, 36px);
   font-weight: 500;
   color: #11332a;
@@ -18541,7 +18554,7 @@ body {
 }
 
 #panelBeranda .b-metric-cell strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(18px, 4.2vw, 24px);
   font-weight: 600;
   line-height: 1.2;
@@ -18576,7 +18589,7 @@ body {
 }
 
 #panelBeranda .section-card-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(22px, 5vw, 28px);
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -19021,7 +19034,7 @@ body {
 
 #room-2 .cermin-frame-quote {
   margin: 0;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: clamp(11.5px, 3vw, 13px);
   font-style: italic;
   line-height: 1.4;
@@ -19032,7 +19045,7 @@ body {
 
 #room-2 .cermin-frame-headline {
   margin: 0;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: clamp(14px, 3.6vw, 17px);
   font-weight: 500;
   line-height: 1.35;
@@ -19138,7 +19151,7 @@ body {
 .siteplan-navbar-header .siteplan-nav-title,
 .unit-navbar-header .unit-nav-title {
   color: #11332a !important;
-  font-family: var(--font-serif), serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 18px !important;
   font-weight: 600 !important;
   letter-spacing: 0.02em !important;
@@ -19361,7 +19374,7 @@ body {
 
 #panelBeranda .b-metric-cell strong,
 .b-metric-cell strong {
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: clamp(12px, 2.9vw, 15px) !important;
   font-weight: 700 !important;
   line-height: 1.15 !important;
@@ -19935,7 +19948,7 @@ body,
 }
 
 .mitra-benefit-text h4 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 15px;
   color: #16241c;
   margin: 0 0 4px;
@@ -20042,7 +20055,7 @@ body,
 }
 
 .mitra-success-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17px;
   color: #1b4938;
   margin: 0 0 6px;
@@ -20168,7 +20181,7 @@ body,
 }
 
 .mitra-step-num {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 700;
   color: #b48a3c;
@@ -20177,7 +20190,7 @@ body,
 }
 
 .mitra-step-card h4 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 14px;
   color: #16241c;
   margin: 0;
@@ -20304,7 +20317,7 @@ body,
 }
 
 .mitra-rule-content h5 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
   color: #16241c;
@@ -20601,7 +20614,7 @@ body,
 }
 
 .salesos-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 22px;
   font-weight: 600;
   color: #f7ecd6;
@@ -20675,7 +20688,7 @@ body,
 }
 
 .salesos-card-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 17px;
   font-weight: 600;
   color: #16241c;
@@ -20746,7 +20759,7 @@ body,
 }
 
 .salesos-m-val {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 700;
   color: #123324;
@@ -20915,7 +20928,7 @@ body,
 .surat-navbar-header .surat-nav-title,
 .unit-detail-floating-header .unit-detail-header-title {
   color: #f7ecd6 !important;
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 17px !important;
   font-weight: 600 !important;
   letter-spacing: 0.03em !important;
@@ -21113,7 +21126,7 @@ body,
 
 .saved-page-title {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -21337,7 +21350,7 @@ body,
 }
 
 .saved-empty-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-sans);
   font-size: 20px;
   color: #11332a;
   margin: 0;
@@ -21409,7 +21422,7 @@ body,
 
 .share-sheet-title {
   margin: 2px 0 0;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-sans);
   font-size: 21px;
   font-weight: 600;
   color: #f7ecd6;
@@ -21714,7 +21727,7 @@ body,
 
 .unit-surat-quote {
   margin: 0;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-style: italic;
   line-height: 1.5;
@@ -22812,7 +22825,7 @@ body,
 }
 
 .packages-title {
-  font-family: var(--font-serif, "Cinzel", Georgia, serif);
+  font-family: var(--font-sans);
   font-size: clamp(17px, 4.5vw, 21px);
   font-weight: 700;
   color: #11332a;
@@ -22927,7 +22940,7 @@ body,
 }
 
 .pkg-name {
-  font-family: var(--font-serif, "Cinzel", Georgia, serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: #11332a;
@@ -23784,7 +23797,7 @@ body,
 }
 
 .katalog-pkg-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 20px;
   font-weight: 600;
   color: #11332a;
@@ -24168,7 +24181,7 @@ body,
 }
 
 .pkg-name {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 17px;
   font-weight: 600;
   color: #11332a;
@@ -24381,7 +24394,7 @@ body,
 }
 
 .mhc-title-wrap h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: #16241c;
@@ -24484,7 +24497,7 @@ body,
 }
 
 .rgc-role-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: #11332a;
@@ -24608,7 +24621,7 @@ body,
 .persona-subpage-header .persona-nav-title,
 .persona-subpage-header .fasilitas-nav-title {
   color: #f7ecd6 !important;
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 15px !important;
   font-weight: 600 !important;
   letter-spacing: 0.02em !important;
@@ -24689,7 +24702,7 @@ body,
 }
 
 .persona-hero-heading {
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 21px !important;
   font-weight: 600 !important;
   color: #ffffff !important;
@@ -24715,7 +24728,7 @@ body,
 }
 
 .persona-quote-text {
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 15px !important;
   color: #f7ecd6 !important;
   font-style: italic !important;
@@ -24779,7 +24792,7 @@ body,
 }
 
 .persona-sec-title {
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 18px !important;
   font-weight: 700 !important;
   color: #11332a !important;
@@ -24973,7 +24986,7 @@ body,
 }
 
 .persona-unit-name {
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 18px !important;
   font-weight: 700 !important;
   color: #11332a !important;
@@ -25341,7 +25354,7 @@ body,
 }
 
 .nearby-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 700;
   color: #11332a;
@@ -25723,7 +25736,7 @@ body,
 }
 
 .pocket-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: #11332a;
@@ -25823,7 +25836,7 @@ body,
 }
 
 .mrc-code-pill {
-  font-family: monospace;
+  font-family: var(--font-sans);
   font-size: 10.5px;
   font-weight: 700;
   color: #8a6d3b;
@@ -25834,7 +25847,7 @@ body,
 }
 
 .mrc-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 19px;
   font-weight: 700;
   color: #11332a;
@@ -25961,7 +25974,7 @@ body,
   background: rgba(223, 185, 109, 0.08);
   border: 1px dashed rgba(223, 185, 109, 0.4);
   border-radius: 6px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -26084,7 +26097,7 @@ body,
 }
 
 .cpc-hook-tag {
-  font-family: monospace;
+  font-family: var(--font-sans);
   font-size: 10.5px;
   color: #94a3b8;
   background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
@@ -27524,7 +27537,7 @@ body,
 }
 
 .supc-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 14.5px;
   font-weight: 700;
   color: #ffffff;
@@ -29233,7 +29246,7 @@ body,
 }
 
 #panelMitra .b-metric-cell .count-up-stat {
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 19px !important;
   font-weight: 700 !important;
   color: #11332a !important;
@@ -29360,7 +29373,7 @@ body,
 
 .mitra-rule-content strong {
   display: block !important;
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 13.5px !important;
   font-weight: 700 !important;
   color: #11332a !important;
@@ -29413,7 +29426,7 @@ body,
   border-radius: 50% !important;
   background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
   color: #dfb96d !important;
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   display: flex !important;
@@ -29423,7 +29436,7 @@ body,
 }
 
 .mitra-step-card h4 {
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
   color: #11332a !important;
@@ -29447,7 +29460,7 @@ body,
 }
 
 .rgc-role-title {
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 16px !important;
   font-weight: 700 !important;
   color: #11332a !important;
@@ -29558,7 +29571,7 @@ body,
 }
 
 .plc-code {
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 13.5px !important;
   font-weight: 700 !important;
   color: #11332a !important;
@@ -29838,7 +29851,7 @@ body,
 }
 
 .psmg-v {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 11.5px;
   line-height: 1.3;
   font-weight: 600;
@@ -30145,7 +30158,7 @@ body,
 
 .auth-topbar-title {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -30182,7 +30195,7 @@ body,
 
 .auth-heading {
   margin: 0 0 6px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 22px;
   line-height: 1.25;
   color: #11332a;
@@ -30642,7 +30655,7 @@ body,
 .auth-visual-quote {
   margin: 0;
   max-width: 34ch;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   line-height: 1.45;
 }
@@ -30755,7 +30768,7 @@ body,
 
 .pay-unit-title {
   margin: 0 0 6px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.3;
   color: #11332a;
@@ -30944,7 +30957,7 @@ body,
 
 .booking-unit-name {
   margin: 0 0 8px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 14.5px;
   font-weight: 700;
   color: #11332a;
@@ -31091,7 +31104,7 @@ body,
 }
 
 .sdc-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 19px;
   font-weight: 700;
   line-height: 1.2;
@@ -31120,7 +31133,7 @@ body,
 }
 
 .sdc-price {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 700;
   color: #ffffff;
@@ -31539,7 +31552,7 @@ body,
   }
 }
 
-/* Navbar parity with Surat Cinta: 61px height, serif, champagne text */
+/* Navbar parity with Surat Cinta: 61px height, one family, champagne text */
 .landing-navbar,
 .landing-navbar.is-scrolled,
 .fasilitas-subpage-header,
@@ -31558,7 +31571,11 @@ body,
   box-sizing: border-box !important;
 }
 
-.landing-navbar .brand-name,
+.landing-navbar .brand-name {
+  font-family: var(--font-brand) !important;
+  color: #f7ecd6 !important;
+}
+
 .landing-navbar .brand-loc,
 .fasilitas-subpage-header .fasilitas-nav-title,
 .siteplan-navbar-header .siteplan-nav-title,
@@ -31568,7 +31585,7 @@ body,
 .mitra-subpage-header .fasilitas-nav-title,
 .salesos-subpage-header .salesos-nav-title,
 .persona-subpage-header .persona-nav-title {
-  font-family: var(--font-serif), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   color: #f7ecd6 !important;
 }
 
@@ -31743,7 +31760,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 
 .studio-drawer-head h4 {
   margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
@@ -32208,7 +32225,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 .sa-luxe-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(22px, 5.6vw, 30px);
   font-weight: 600;
   line-height: 1.15;
@@ -32340,7 +32357,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 .sa-luxe-head h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(19px, 4.8vw, 24px);
   color: #16241c;
   line-height: 1.25;
@@ -32424,7 +32441,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 .sa-tile h4 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 14.5px;
   line-height: 1.3;
   color: #16241c;
@@ -32454,7 +32471,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 .sa-luxe-signoff .superapp-signature {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.55;
   color: #16241c;
@@ -33414,7 +33431,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 
 .bhs-title {
   margin: 2px 0 0;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: clamp(18px, 4.4vw, 22px);
   font-weight: 500;
   line-height: 1.15;
@@ -33556,7 +33573,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 .cluster-photo-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
 }
@@ -33707,7 +33724,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 
 .bpu-title {
   margin: 2px 0 0;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: clamp(18px, 4.4vw, 22px);
   font-weight: 500;
   line-height: 1.15;
@@ -34478,7 +34495,7 @@ body.is-palette-dragging .studio-drawer-backdrop.is-open {
 }
 
 .cluster-lightbox-heading strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 20px;
   color: #e5d3af;
 }
@@ -35451,7 +35468,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 
 .ssf-title {
   margin: 0;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: clamp(22px, 2.2vw, 31px);
   font-weight: 500;
   line-height: 1.22;
@@ -35859,7 +35876,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   max-width: none;
   margin: 0 0 6px;
   color: #11332a;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: clamp(20px, 1.7vw, 24px);
   font-weight: 600;
   line-height: 1.12;
@@ -35891,7 +35908,7 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 
 .llp-sign-name {
   color: #11332a;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 700;
 }
@@ -36605,7 +36622,7 @@ html[data-persona-hook] .top-header {
 
 .bth-editorial-hero .top-photo-title {
   margin: 0;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: clamp(32px, 5.2vw, 52px);
   font-weight: 600;
   line-height: 1.06;
@@ -36709,7 +36726,7 @@ html[data-persona-hook] .top-header {
 }
 
 .bth-residency-name {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 19px;
   font-weight: 700;
   line-height: 1.15;
@@ -36815,7 +36832,7 @@ html[data-persona-hook] .top-header {
 
 .bhw-title {
   margin: 0 0 8px;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: clamp(24px, 3.6vw, 32px);
   font-weight: 700;
   line-height: 1.2;
@@ -36870,7 +36887,7 @@ html[data-persona-hook] .top-header {
 }
 
 .bhw-step-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 700;
   color: #11332a;
@@ -37003,7 +37020,7 @@ html[data-persona-hook] .top-header {
 
 .social-post-title {
   margin: 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 600;
   line-height: 1.25;
