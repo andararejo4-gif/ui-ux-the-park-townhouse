@@ -8921,7 +8921,7 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
   // and spiderfy separates pins that share the same coordinate at max zoom.
   const facilityCluster = typeof L.markerClusterGroup === 'function'
     ? L.markerClusterGroup({
-      maxClusterRadius: 80,
+      maxClusterRadius: 95,
       showCoverageOnHover: false,
       spiderfyOnMaxZoom: true,
       spiderfyDistanceMultiplier: 1.8,
@@ -13204,8 +13204,6 @@ function recordWebsiteVisit() {
 
 window.addEventListener('DOMContentLoaded', async () => {
   recordWebsiteVisit();
-  const initialFaqBtn = document.querySelector('.faq-category-pills .faq-cat-btn.is-active');
-  if (initialFaqBtn) filterFaqCategory('legalitas', initialFaqBtn);
   await loadLotOverrides();
   refreshAccountButton();
   initRoomBottomBarObserver();
