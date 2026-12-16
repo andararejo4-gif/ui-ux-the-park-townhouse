@@ -8069,3 +8069,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: `index.html` mengembalikan 6 `<span class="bank-chip bank-chip-logo">` dengan `<img>` ke `assets/banks/` (`mandiri.svg`, `bca.svg`, `bri.svg`, `bni.png`, `btn-syariah.png`, `bsi.svg`). `styles.css` memastikan latar `#ffffff`, border `#e5e5e5`, dan tinggi logo proporsional pada `.bank-badges-wrap .bank-chip.bank-chip-logo`.
 - Verification: `node css_check.js` (`depth: 0, bad: []`) dan verifikasi Playwright di `390px` memastikan 6 logo bank termuat (`complete: true`, `naturalWidth > 0`), latar `rgb(255, 255, 255)`, dan `overflow: false`.
 - Status: done
+
+### [2026-12-16] Progress #363: Filter FAQ 3 kategori, hapus social-links-grid, tampilkan kunjungan Beranda, dan haluskan shine bottom bar
+
+- Context: Pengguna meminta kategori "Semua Pertanyaan" di `.faq-category-pills` dihapus, `.social-links-grid` dihapus, Beranda menampilkan statistik kunjungan user yang tersimpan di database cache pengunjung dan terlihat di admin, serta shine bottom bar lebih halus.
+- Changes: `index.html` menghapus tombol "Semua Pertanyaan" (menyisakan Legalitas aktif default, Pembayaran, Fasilitas), menghapus `.social-links-grid`, dan memasang `#berandaVisitStrip` (`#berandaVisitTotal`, `#berandaVisitUnique`) di `#panelBeranda` yang terhubung ke `/api/visits`, `visitor_cache`, `site_visits`, dan tab Kunjungan Situs admin. `app.js` menginisialisasi `filterFaqCategory('legalitas', ...)` saat `DOMContentLoaded` dan membersihkan baris placeholder yang sempat tersisip di baris 11554. `styles.css` menghaluskan `.landing-bottom-bar::before` shine, transisi tab, dan glow ikon aktif serta menata `.beranda-visit-strip` dengan tema neutral.
+- Verification: `node --check app.js`, `node --check server.js`, `node --check admin.js`, `node css_check.js` (`depth: 0, bad: []`), dan Playwright di `390px` lulus (`faqBtns: ["Legalitas","Pembayaran","Fasilitas"]`, `visibleFaqCats` hanya `legalitas`, `socialLinksGridCount: 0`, `visitTotal: 116`, `visitUnique: 116`, `pageOverflow: false`).
+- Status: done

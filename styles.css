@@ -38662,3 +38662,47 @@ body {
   height: 18px;
   object-fit: contain;
 }
+
+.beranda-visit-strip {
+  background: #f7f7f7 !important;
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 10px !important;
+  margin: 0 0 12px !important;
+  padding: 9px 14px !important;
+  font-size: 12px !important;
+  color: #525252 !important;
+}
+
+.beranda-visit-strip .bvs-label {
+  font-size: 11px !important;
+  color: #11332a !important;
+}
+
+/* Smooth feathered shine and active icon glow on mobile bottom bar */
+.landing-bottom-bar {
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(17, 51, 42, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.14) !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+.landing-bottom-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 15%, rgba(223, 185, 109, 0.14) 50%, transparent 85%);
+  opacity: 0.75;
+}
+
+.landing-bottom-bar .bottom-nav-tab {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease !important;
+}
+
+.landing-bottom-bar .bottom-nav-tab .b-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+.landing-bottom-bar .bottom-nav-tab.is-active .b-icon {
+  box-shadow: 0 0 18px rgba(223, 185, 109, 0.22), 0 4px 12px rgba(223, 185, 109, 0.14) !important;
+}

@@ -3076,8 +3076,8 @@ function renderDetailAddonsSection(unit) {
       </div>
       <div class="addons-grid">
         ${DETAIL_ADDON_CATALOG.map((addon) => {
-          const checked = !!selection[addon.id];
-          return `
+    const checked = !!selection[addon.id];
+    return `
             <label class="addon-card" for="${addon.id}">
               <div class="addon-card-left">
                 <div class="addon-checkbox-wrap">
@@ -3102,7 +3102,7 @@ function renderDetailAddonsSection(unit) {
               </div>
             </label>
           `;
-        }).join('')}
+  }).join('')}
       </div>
     </div>
   `;
@@ -13204,6 +13204,8 @@ function recordWebsiteVisit() {
 
 window.addEventListener('DOMContentLoaded', async () => {
   recordWebsiteVisit();
+  const initialFaqBtn = document.querySelector('.faq-category-pills .faq-cat-btn.is-active');
+  if (initialFaqBtn) filterFaqCategory('legalitas', initialFaqBtn);
   await loadLotOverrides();
   refreshAccountButton();
   initRoomBottomBarObserver();
