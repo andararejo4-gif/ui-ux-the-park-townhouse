@@ -8041,3 +8041,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: styles.css mengembalikan body letter-spacing ke -0.004em (menghapus font-smoothing dan aturan font-weight tambahan pada h1/h2/kartu/tag) serta mengembalikan judul navbar subhalaman mobile ke font-weight 500 dan letter-spacing 0.
 - Verification: node css_check.js (depth 0, bad []), git diff --check styles.css bersih, dan node scratch/ui-polish-check.js lulus di 360/375/390/414/1440 px (titleWeight 500, semua navbar mobile fixed 61px, hasCream false, overflowX false, 0 error).
 - Status: done
+
+### [2026-12-16] Progress #359: Pastikan font kembali ke pre-report dan pertahankan navbar fixed serta panah transparan
+
+- Context: File styles.css sempat tertimpa buffer lama saat commit 2c5c54f sehingga bobot font 700, selector navbar sticky, dan panah kiri putih muncul kembali.
+- Changes: styles.css mengembalikan body letter-spacing -0.004em dan judul navbar mobile font-weight 500 tanpa aturan bobot tambahan, sekaligus memastikan selector spesifisitas tinggi navbar mobile fixed (Site Plan, Fasilitas, Surat Cinta, Detail Unit, Katalog Unit) dan seluruh panah carousel transparan tetap aktif.
+- Verification: node css_check.js (depth 0, bad []), git diff --check styles.css bersih, node scratch/ui-polish-check.js lulus (360/375/390/414/1440 px, titleWeight 500, semua navbar mobile fixed 61px, hasCream false, overflowX false), dan node scratch/carousel-arrows-check.js lulus (360/390/1440 px, semua panah transparan, 0 error).
+- Status: done
