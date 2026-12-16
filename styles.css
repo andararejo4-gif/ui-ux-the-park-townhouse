@@ -38707,22 +38707,12 @@ body {
   color: #525252 !important;
 }
 
-.katalog-pkg-card .pkg-tier-badge.tier-diamond {
+.katalog-pkg-card .pkg-tier-badge.tier-diamond,
+.katalog-pkg-card .pkg-tier-badge.tier-platinum,
+.katalog-pkg-card .pkg-tier-badge.tier-gold {
   background: #11332a !important;
   color: #f7ecd6 !important;
   border: 1px solid #11332a !important;
-}
-
-.katalog-pkg-card .pkg-tier-badge.tier-platinum {
-  background: #f3f6f4 !important;
-  color: #11332a !important;
-  border: 1px solid rgba(17, 51, 42, 0.22) !important;
-}
-
-.katalog-pkg-card .pkg-tier-badge.tier-gold {
-  background: #fdf8ee !important;
-  color: #8a672c !important;
-  border: 1px solid rgba(157, 120, 55, 0.32) !important;
 }
 
 .katalog-pkg-card .pkg-price-val {

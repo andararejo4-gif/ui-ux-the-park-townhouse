@@ -5955,3 +5955,10 @@
 - Changes: `index.html` menghapus `<div class="castle-carousel-dots" id="castleCarouselDots" ...></div>` di `#showcaseHeroCard` (`app.js` sudah memiliki guard null pada `#castleCarouselDots`).
 - Verification: Playwright di `390` dan `1440` px lulus (`dotsCount: 0`, `overflow: false`).
 - Status: done
+
+### [2026-12-16] Progress #369: Samakan warna .pkg-tier-badge dan hapus .section-tag-gold serta .section-card-sub
+
+- Context: Pengguna meminta warna badge tier paket (`tier-diamond`, `tier-platinum`, `tier-gold`) dibuat seragam dan seluruh `.section-tag-gold` serta `.section-card-sub` dihapus.
+- Changes: `styles.css` menyamakan warna `.katalog-pkg-card .pkg-tier-badge.tier-diamond`, `.tier-platinum`, dan `.tier-gold` menjadi latar `#11332a` dengan teks `#f7ecd6`. `index.html` menghapus seluruh `<span class="section-tag-gold">` dan `<p class="section-card-sub">`.
+- Verification: `node css_check.js` (`depth: 0, bad: []`) dan Playwright di `390` & `1440` px lulus (`tagCount: 0`, `subCount: 0`, ketiga badge `rgb(17, 51, 42)` / `rgb(247, 236, 214)`, `overflow: false`).
+- Status: done
