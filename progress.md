@@ -8062,3 +8062,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: `app.js` menonaktifkan injeksi `mountSoftSellFrames` dan `mountLoveLetterPosters`. `index.html` meringkas teks subjudul/deskripsi di semua halaman, menggabung seluruh blok detail unit ke dalam satu `#unitDetailUnifiedCard.unit-detail-section-card` dengan `.unit-detail-section-item`, serta memperbarui versi query aset. `styles.css` menghilangkan bayangan dan tumpukan kartu berat, menyeimbangkan skala font (body 14px, heading 20-28px, tag >= 11.5px), dan memisahkan item detail unit dengan garis tipis.
 - Verification: `node --check app.js`, `node css_check.js` (depth 0, bad []), dan `node scratch/simple-unified-check.js` lulus di 360/375/390/414/1440 px (0 error, overflow false, 1 `.unit-detail-section-card` terpadu, `softSellCount: 0`).
 - Status: done
+
+### [2026-12-16] Progress #362: Kembalikan logo bank pada .bank-badges-wrap
+
+- Context: `.bank-badges-wrap` hanya menampilkan chip teks polos alih-alih logo resmi masing-masing bank.
+- Changes: `index.html` mengembalikan 6 `<span class="bank-chip bank-chip-logo">` dengan `<img>` ke `assets/banks/` (`mandiri.svg`, `bca.svg`, `bri.svg`, `bni.png`, `btn-syariah.png`, `bsi.svg`). `styles.css` memastikan latar `#ffffff`, border `#e5e5e5`, dan tinggi logo proporsional pada `.bank-badges-wrap .bank-chip.bank-chip-logo`.
+- Verification: `node css_check.js` (`depth: 0, bad: []`) dan verifikasi Playwright di `390px` memastikan 6 logo bank termuat (`complete: true`, `naturalWidth > 0`), latar `rgb(255, 255, 255)`, dan `overflow: false`.
+- Status: done

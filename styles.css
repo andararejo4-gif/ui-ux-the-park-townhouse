@@ -38644,3 +38644,21 @@ body {
   border-radius: 14px !important;
   box-shadow: none !important;
 }
+
+.bank-badges-wrap .bank-chip.bank-chip-logo {
+  background: #ffffff !important;
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 8px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 5px 10px !important;
+  box-shadow: none !important;
+}
+
+.bank-badges-wrap .bank-chip.bank-chip-logo img {
+  display: block;
+  width: auto;
+  max-width: 82px;
+  height: 18px;
+  object-fit: contain;
+}
