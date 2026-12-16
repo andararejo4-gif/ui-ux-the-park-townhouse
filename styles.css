@@ -38612,6 +38612,7 @@ body {
 }
 
 @media (min-width: 768px) {
+
   .unit-detail-section-card,
   .unit-detail-section-card.unit-detail-unified-card {
     padding: 24px !important;
@@ -38627,7 +38628,7 @@ body {
   margin: 0 !important;
 }
 
-.unit-detail-section-item + .unit-detail-section-item:not(.is-hidden) {
+.unit-detail-section-item+.unit-detail-section-item:not(.is-hidden) {
   margin-top: 22px !important;
   padding-top: 22px !important;
   border-top: 1px solid #ececec !important;
@@ -38663,46 +38664,67 @@ body {
   object-fit: contain;
 }
 
-.beranda-visit-strip {
-  background: #f7f7f7 !important;
+/* Clean neutral + forest/gold palette for Katalog Unit package cards */
+.katalog-pkg-card,
+.katalog-pkg-card.package-diamond,
+.katalog-pkg-card.package-platinum,
+.katalog-pkg-card.package-gold,
+.katalog-pkg-card.package-ekonomis,
+.katalog-pkg-card.is-cta-compact,
+.katalog-pkg-card.is-featured {
+  background: #ffffff !important;
   border: 1px solid #e5e5e5 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+.katalog-pkg-card.package-diamond,
+.katalog-pkg-card.package-gold {
+  border-color: rgba(157, 120, 55, 0.34) !important;
+}
+
+.katalog-pkg-card.package-platinum {
+  border-color: rgba(17, 51, 42, 0.22) !important;
+}
+
+.katalog-pkg-card:hover,
+.katalog-pkg-card.package-diamond:hover,
+.katalog-pkg-card.package-platinum:hover,
+.katalog-pkg-card.package-gold:hover {
+  border-color: rgba(17, 51, 42, 0.42) !important;
+  box-shadow: 0 4px 14px rgba(17, 51, 42, 0.06) !important;
+}
+
+.katalog-pkg-card .psmg-col {
+  background: #f7f7f7 !important;
+  border: 1px solid #ececec !important;
   border-radius: 10px !important;
-  margin: 0 0 12px !important;
-  padding: 9px 14px !important;
-  font-size: 12px !important;
+}
+
+.katalog-pkg-card .pkg-status-pill {
+  background: #f5f5f5 !important;
+  border: 1px solid #e5e5e5 !important;
   color: #525252 !important;
 }
 
-.beranda-visit-strip .bvs-label {
-  font-size: 11px !important;
+.katalog-pkg-card .pkg-tier-badge.tier-diamond {
+  background: #11332a !important;
+  color: #f7ecd6 !important;
+  border: 1px solid #11332a !important;
+}
+
+.katalog-pkg-card .pkg-tier-badge.tier-platinum {
+  background: #f3f6f4 !important;
   color: #11332a !important;
+  border: 1px solid rgba(17, 51, 42, 0.22) !important;
 }
 
-/* Smooth feathered shine and active icon glow on mobile bottom bar */
-.landing-bottom-bar {
-  overflow: hidden;
-  box-shadow: 0 12px 32px rgba(17, 51, 42, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.14) !important;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, box-shadow 0.35s ease !important;
+.katalog-pkg-card .pkg-tier-badge.tier-gold {
+  background: #fdf8ee !important;
+  color: #8a672c !important;
+  border: 1px solid rgba(157, 120, 55, 0.32) !important;
 }
 
-.landing-bottom-bar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 15%, rgba(223, 185, 109, 0.14) 50%, transparent 85%);
-  opacity: 0.75;
-}
-
-.landing-bottom-bar .bottom-nav-tab {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease !important;
-}
-
-.landing-bottom-bar .bottom-nav-tab .b-icon {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease !important;
-}
-
-.landing-bottom-bar .bottom-nav-tab.is-active .b-icon {
-  box-shadow: 0 0 18px rgba(223, 185, 109, 0.22), 0 4px 12px rgba(223, 185, 109, 0.14) !important;
+.katalog-pkg-card .pkg-price-val {
+  color: #11332a !important;
 }

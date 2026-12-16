@@ -5934,3 +5934,10 @@
 - Changes: `index.html` menyetel `style="display: none;"` pada seluruh `.faq-item` non-`legalitas`. `app.js` menambahkan `initActiveFaqFilter()` yang membaca `.faq-cat-btn.is-active` dan langsung memanggil `filterFaqCategory()` saat skrip dimuat maupun `DOMContentLoaded`.
 - Verification: `node --check app.js` dan Playwright di `390px` lulus (`initial`: 5 item `legalitas`, klik `Pembayaran`: 4 item `pembayaran`, klik `Fasilitas`: 4 item `fasilitas`).
 - Status: done
+
+### [2026-12-16] Progress #366: Rapikan Katalog Unit (hapus .katalog-pkg-head & .pkg-desc, perbaiki warna kartu paket)
+
+- Context: Pengguna meminta `.katalog-pkg-head` dan `.pkg-desc` dihapus dari halaman Katalog Unit serta warna kartu paket dirapikan.
+- Changes: `index.html` menghapus `.katalog-pkg-head` dan seluruh `.pkg-desc` pada `#pkgCardDiamond`, `#pkgCardPlatinum`, `#pkgCardGold`. `styles.css` mengganti gradien kartu paket dengan permukaan putih `#ffffff`, border halus sesuai tier (gold/forest), `.psmg-col` neutral `#f7f7f7`, dan badge tier (`.tier-diamond`, `.tier-platinum`, `.tier-gold`) selaras palet forest green & gold.
+- Verification: `node css_check.js` (`depth: 0, bad: []`) dan Playwright di `390` & `1440` px lulus (`headCount: 0`, `descCount: 0`, semua kartu `#ffffff` tanpa gradien, `overflow: false`).
+- Status: done
