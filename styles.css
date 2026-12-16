@@ -15505,48 +15505,82 @@ body {
 }
 
 .detail-dome-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "identity"
+    "specs"
+    "action";
+  justify-items: center;
   text-align: center;
-  gap: 6px;
-  padding: 4px 0 12px;
+  gap: 14px;
+  padding: 4px 0 14px;
   border-bottom: 1px solid #f0eae1;
 }
 
+.detail-dome-identity {
+  grid-area: identity;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .detail-dome-title {
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 24px;
-  font-weight: 800;
-  color: #0f172a;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(28px, 7vw, 32px);
+  font-weight: 600;
+  color: #16241c;
   margin: 0;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
 }
 
 .detail-dome-location {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 2px 10px;
+  max-width: 100%;
   font-size: 12.5px;
-  color: #64748b;
+  color: #5c6860;
   font-weight: 500;
+  line-height: 1.45;
 }
 
 .detail-dome-location svg {
-  stroke: #64748b;
+  flex: 0 0 auto;
+  stroke: #8a938a;
+}
+
+.detail-location-lot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.detail-location-sep {
+  color: #b8b2a5;
+}
+
+.detail-location-city {
+  white-space: nowrap;
 }
 
 .detail-type-pill {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
-  color: #9d7837;
+  color: #8a672c;
   background: #fbf7ee;
-  border: 1px solid rgba(223, 185, 109, 0.35);
-  padding: 2px 10px;
-  border-radius: 999px;
+  border: 1px solid rgba(223, 185, 109, 0.4);
+  padding: 3px 10px;
+  border-radius: 8px;
   margin-top: 2px;
+  max-width: 100%;
 }
 
 /* Description Section */
@@ -15778,9 +15812,10 @@ body {
 /* 3. Circular Spec Badges (Bedrooms, Bathrooms, Living, Kitchen) */
 .detail-specs-circle-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  padding: 8px 0;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 10px 8px;
+  padding: 10px 0 4px;
+  align-items: start;
 }
 
 .spec-circle-col {
@@ -15788,6 +15823,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
 
 .spec-circle-icon {
@@ -15795,16 +15831,10 @@ body {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: #f1f5f9;
+  background: #f4f0e6;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.spec-circle-icon:hover {
-  background: #e2e8f0;
-  transform: translateY(-2px);
 }
 
 .spec-badge-count {
@@ -15829,9 +15859,11 @@ body {
 .spec-circle-label {
   font-size: 11px;
   font-weight: 500;
-  color: #64748b;
+  color: #5c6860;
   text-align: center;
-  line-height: 1.2;
+  line-height: 1.3;
+  max-width: 92px;
+  text-wrap: balance;
 }
 
 /* 4. Fixed Action Bar (Matching Reference Image) */
@@ -15983,41 +16015,47 @@ body {
 
 /* Key Specs Tags Row */
 .detail-key-specs-tags {
+  grid-area: specs;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px 8px;
   flex-wrap: wrap;
-  margin-top: 6px;
+  width: 100%;
+  margin-top: 0;
 }
 
 .spec-tag-item {
   font-size: 11.5px;
   font-weight: 600;
-  color: #334155;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  padding: 3px 10px;
-  border-radius: 999px;
+  color: #5c6860;
+  background: #fbf9f4;
+  border: 1px solid #e6dfd2;
+  padding: 4px 10px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   gap: 3px;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .spec-tag-item strong {
-  color: #0f172a;
+  color: #16241c;
   font-weight: 700;
 }
 
-.spec-tag-item.highlight-shm {
-  background: #f0fdf4;
-  border-color: #bbf7d0;
-  color: #166534;
+.spec-tag-item.highlight-boulevard {
+  background: #fbf6ea;
+  border-color: #e5d3af;
+  color: #7a5f2c;
 }
 
-.spec-tag-dot {
-  color: #cbd5e1;
-  font-size: 10px;
+.spec-tag-item.highlight-shm {
+  background: #f1f6ee;
+  border-color: #cbdbc0;
+  color: #2f5a3a;
 }
 
 /* Photo Lightbox Modal (Interactive Fullscreen Viewer) */
@@ -21540,7 +21578,7 @@ body,
 
 .uic-spec-pill.highlight-boulevard,
 .spec-tag-item.highlight-boulevard {
-  color: #dfb96d !important;
+  color: #8a672c;
   font-weight: 600;
 }
 
@@ -35340,7 +35378,8 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
   gap: 0;
   align-items: stretch;
-  margin: 32px 0 18px;
+  flex-shrink: 0;
+  margin: clamp(18px, 2.4vw, 24px) 0;
   border: 1px solid rgba(223, 185, 109, 0.45);
   border-radius: 20px;
   background: linear-gradient(135deg, #11332a 0%, #194438 58%, #102b23 100%);
@@ -35442,16 +35481,9 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   display: none !important;
 }
 
-#unitDetailView>.soft-sell-frame,
-.unit-detail-dome-sheet>.soft-sell-frame {
-  margin-top: 14px;
-  margin-bottom: 4px;
-}
-
 @media (max-width: 767px) {
   .soft-sell-frame {
     grid-template-columns: minmax(0, 1fr);
-    margin: 26px 0 12px;
     border-radius: 16px;
   }
 
@@ -35515,12 +35547,6 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   .unit-detail-dome-sheet .unit-detail-section-card {
     padding: 20px 24px;
   }
-}
-
-/* Mid-page soft selling frame keeps the same language with a quieter rhythm */
-.soft-sell-frame.is-mid {
-  margin-top: 26px;
-  margin-bottom: 26px;
 }
 
 /* Economis is an alternative, not a fourth headline package */
@@ -35734,9 +35760,10 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 /* Love-letter posters, mounted every two content frames and sized by their contents. */
 .love-letter-poster {
   container-type: inline-size;
+  flex-shrink: 0;
   width: 100%;
   max-width: 720px;
-  margin: clamp(14px, 2.2vw, 24px) auto;
+  margin: clamp(18px, 2.4vw, 24px) auto;
   padding: 0 clamp(14px, 2.6vw, 20px);
   box-sizing: border-box;
   justify-self: center;
@@ -36130,7 +36157,6 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   .love-letter-poster {
     width: 100%;
     max-width: 540px;
-    margin: 14px auto 18px;
     padding: 0 12px;
   }
 
@@ -37070,6 +37096,10 @@ html[data-persona-hook] .unit-detail-section-card {
   overflow-wrap: break-word !important;
 }
 
+html[data-persona-hook] .unit-detail-section-card.is-hidden {
+  display: none !important;
+}
+
 @media (max-width: 560px) {
   html[data-persona-hook] .kpr-sim-income-form {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -37083,9 +37113,10 @@ html[data-persona-hook] .unit-detail-section-card {
 
 /* Save Unit CTA button inside #unitDetailView */
 .detail-save-action-row {
+  grid-area: action;
   display: flex;
   justify-content: center;
-  margin-top: 14px;
+  margin-top: 0;
 }
 
 .btn-detail-save-unit {
@@ -37292,5 +37323,50 @@ html[data-persona-hook] .unit-detail-section-card {
     transform: none !important;
     padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
     padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+  }
+}
+
+/* Detail dome header becomes a two-track auto layout on desktop */
+@media (min-width: 900px) {
+  .detail-dome-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "identity action"
+      "specs specs";
+    justify-items: start;
+    align-items: start;
+    text-align: left;
+    column-gap: 28px;
+    row-gap: 16px;
+    padding: 6px 0 20px;
+  }
+
+  .detail-dome-identity {
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .detail-dome-title {
+    font-size: clamp(32px, 2.4vw, 38px);
+  }
+
+  .detail-dome-location {
+    justify-content: flex-start;
+    font-size: 13px;
+  }
+
+  .detail-location-city::before {
+    content: "·";
+    margin-right: 10px;
+    color: #b8b2a5;
+  }
+
+  .detail-save-action-row {
+    align-self: center;
+    justify-content: flex-end;
+  }
+
+  .detail-key-specs-tags {
+    justify-content: flex-start;
   }
 }

@@ -7957,3 +7957,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: styles.css menghapus frame inset dan memakai pola Beranda: bar selebar viewport, padding kiri/kanan max(24px, (100vw - 1240px)/2 + 24px). Navbar Site Plan full-bleed dengan tombol kembali di gutter, action bottom bar memakai padding gutter, bottom bar Detail Unit full-bleed dengan harga dan Book Now di gutter. Navbar Detail Unit kembali memakai aturan 768px yang sudah sama dengan Beranda. Mobile dan tablet di bawah 900px tidak berubah.
 - Verification: node --check app.js dan server.js lulus, brace styles.css depth 0. Playwright 390/768/900/1024/1280/1440/1920: pada 900+ padding nav/bar sama dengan padding Beranda dan x body (24/24, 44/44, 124/124, 364/364), back/save/CTA/harga/Book Now tepat di tepi body, bar x=0 selebar viewport, sticky aman setelah scroll, overflowX false, pageErrors 0. Regresi detail layout 360-1440, addons dan gate login lulus.
 - Status: done
+
+### [2026-12-16] Progress #347: Auto layout header detail unit dan rhythm frame WhatsApp
+
+- Context: Header detail unit masih menumpuk identity, harga, dan aksi tanpa grid yang rapi. Frame WhatsApp juga berdekatan dan punya margin atas/bawah tidak seimbang.
+- Changes: index.html dan styles.css memakai grid auto layout untuk detail-dome-header, memisahkan identity, specs, dan action, lalu merapikan tag spesifikasi serta ikon lingkaran. app.js menjaga minimal 3 frame konten di antara poster WhatsApp dan hanya membuang poster berlebih bila host tidak cukup. styles.css menyamakan margin vertikal poster 18-24px, menambah flex-shrink 0, dan menyembunyikan kartu KPR detail saat is-hidden.
+- Verification: node --check app.js, server.js, admin.js lulus; brace styles.css 0 masalah; git diff --check bersih. Playwright 360/390/414/900/1440: 185/185 cek frame WhatsApp lulus, selalu 3 frame konten, margin atas/bawah sama, overflow 0, pageErrors 0. detail-consistency 360-1440 dan addons/auth lulus; kartu KPR detail tetap tampil saat skema KPR dipilih.
+- Status: done

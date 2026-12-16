@@ -6670,7 +6670,118 @@ function mountFallbackLoveLetterPoster(group, mount, anchor) {
   ));
 }
 
-document.addEventListener('DOMContentLoaded', mountLoveLetterPosters);
+// Keep at least three content frames between WhatsApp posters so they never stack.
+const SOFT_SELL_MIN_BLOCKS_GAP = 3;
+
+function isSoftSellFlowBlock(el) {
+  if (!el || isSoftSellBlock(el)) return false;
+  const style = getComputedStyle(el);
+  if (style.display === 'none' || style.visibility === 'hidden') return false;
+  return !['fixed', 'absolute', 'sticky'].includes(style.position);
+}
+
+function slotCombinations(maxSlot, count, minGap) {
+  const combos = [];
+  function walk(nextSlot, chosen) {
+    if (chosen.length === count) {
+      combos.push(chosen.slice());
+      return;
+    }
+    const remaining = count - chosen.length;
+    for (let slot = nextSlot; slot <= maxSlot; slot++) {
+      if (slot + (remaining - 1) * minGap > maxSlot) break;
+      chosen.push(slot);
+      walk(slot + minGap, chosen);
+      chosen.pop();
+    }
+  }
+  walk(1, []);
+  return combos;
+}
+
+function frameIndexCombinations(total, count) {
+  const combos = [];
+  function walk(start, chosen) {
+    if (chosen.length === count) {
+      combos.push(chosen.slice());
+      return;
+    }
+    for (let i = start; i <= total - (count - chosen.length); i++) {
+      chosen.push(i);
+      walk(i + 1, chosen);
+      chosen.pop();
+    }
+  }
+  walk(0, []);
+  return combos;
+}
+
+// Re-slot posters across content frames, dropping extras only when the host cannot fit the rhythm.
+function spaceSoftSellHost(host) {
+  const blocks = [...host.children].filter(isSoftSellFlowBlock);
+  const frameInfo = [];
+  let blockCount = 0;
+  for (const child of host.children) {
+    if (blocks.includes(child)) {
+      blockCount += 1;
+      continue;
+    }
+    if (!isSoftSellBlock(child)) continue;
+    frameInfo.push({
+      el: child,
+      origSlot: blockCount,
+      type: child.classList.contains('soft-sell-frame') ? 'soft' : 'love'
+    });
+  }
+  if (frameInfo.length < 2 || !blocks.length) return;
+
+  const maxFrames = Math.floor((blocks.length + 2) / SOFT_SELL_MIN_BLOCKS_GAP);
+  const keepCount = Math.min(frameInfo.length, Math.max(1, maxFrames));
+  const slotsList = slotCombinations(blocks.length, keepCount, SOFT_SELL_MIN_BLOCKS_GAP);
+  const subsets = frameIndexCombinations(frameInfo.length, keepCount);
+  let best = null;
+
+  for (const kept of subsets) {
+    const types = new Set(kept.map(i => frameInfo[i].type));
+    const softCount = kept.filter(i => frameInfo[i].type === 'soft').length;
+    for (const slots of slotsList) {
+      let moveCost = 0;
+      kept.forEach((frameIdx, j) => {
+        const weight = frameInfo[frameIdx].type === 'soft' ? 4 : 1;
+        moveCost += weight * Math.abs(slots[j] - frameInfo[frameIdx].origSlot);
+      });
+      const score = types.size * 100000 + softCount * 1000 - moveCost;
+      if (!best || score > best.score) {
+        best = { score, kept, slots };
+      }
+    }
+  }
+  if (!best) return;
+
+  const keptEls = new Set(best.kept.map(i => frameInfo[i].el));
+  frameInfo.forEach(info => {
+    if (!keptEls.has(info.el)) info.el.remove();
+  });
+  best.kept.forEach((frameIdx, j) => {
+    const el = frameInfo[frameIdx].el;
+    const slot = best.slots[j];
+    const after = blocks[slot - 1] || blocks[0];
+    if (after) after.insertAdjacentElement('afterend', el);
+  });
+}
+
+function enforceSoftSellSpacing() {
+  const hosts = new Set();
+  document.querySelectorAll('.soft-sell-frame, .love-letter-poster').forEach((el) => {
+    if (el.parentElement) hosts.add(el.parentElement);
+  });
+  hosts.forEach(spaceSoftSellHost);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  mountLoveLetterPosters();
+  enforceSoftSellSpacing();
+});
 
 let pageGuideState = null;
 
