@@ -8020,3 +8020,10 @@ oWaBtn: true, unitNavW: 390/1440 (unitNavH: 61), #detailSaveUnitBtn Unit Tersimp
 - Changes: styles.css menetapkan background #ffffff pada #unitDetailView, .unit-detail-page-container, dan .unit-detail-page-container.has-unit-showcase; .unit-detail-dome-sheet dibuat transparan tanpa bayangan dengan padding horizontal 0 agar sejajar hero stage; .unit-detail-section-card memakai gradasi halus, radius 16 px, garis atas aksen gold/forest bergantian (:nth-of-type(even)), highlight khusus .unit-detail-calc-wrapper, pemisah .detail-sec-head, serta transisi hover.
 - Verification: node css_check.js (depth 0, bad []), git diff --check bersih, dan node scratch/detail-dome-transparent-check.js lulus di 360/375/390/414/1440 px (container #ffffff, dome transparan, kartu bergantian aktif, overflowX false, 0 error).
 - Status: done
+
+### [2026-12-16] Progress #356: Ketebalan font, hapus bpu-dots, detail unit tanpa krem, dan navbar fixed mobile
+
+- Context: Ketebalan font belum terstruktur, frame castle-carousel-dots.bpu-dots masih tampil, detail unit masih memakai warna krem, dan navbar subhalaman mobile belum fixed seperti Beranda.
+- Changes: index.html menghapus #berandaPkgDots (.castle-carousel-dots.bpu-dots). styles.css menyembunyikan .bpu-dots, merapikan hierarki ketebalan font (700 judul utama, 600 kartu/strong, 500 tag/label) dengan font-smoothing tanpa mengubah font-family, menghapus seluruh warna krem di #unitDetailView (mengikuti permukaan putih #ffffff, sage netral #f4f6f5/#f7f9f8, border #e5e8e6, aksen forest/gold ala Beranda), serta menyeragamkan navbar mobile (Site Plan, Fasilitas, Surat Cinta, Detail Unit, Katalog Unit) menjadi position: fixed, top: 0, left: 0, 100%, height 61px dengan padding-top: 61px pada container.
+- Verification: node css_check.js (depth 0, bad []), git diff --check styles.css bersih, dan node scratch/ui-polish-check.js lulus di 360/375/390/414/1440 px (bpuDots removed, semua navbar mobile fixed 61px top 0 left 0 full-width, hasCream false, overflowX false, 0 error).
+- Status: done
