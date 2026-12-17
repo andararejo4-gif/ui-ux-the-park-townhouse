@@ -6018,3 +6018,10 @@
 - Changes: `styles.css` menyamakan seluruh navbar subhalaman (termasuk `.saved-page-topbar`) pada tinggi `61px` fixed di mobile dengan `padding-top: 75px` (`gap: 14px`) pada kontainer scroll dan reset `margin-top`/`padding-top` anak pertama. Di desktop (`>= 768px`), tab dengan `.landing-navbar` memakai `padding-top: 16px`, sedangkan halaman dengan header fixed (`.siteplan-navbar-header`, `.unit-detail-floating-header`, `.saved-page-topbar`) memakai `padding-top: 77px` (`gap: 16px`). `index.html` menghapus tag `<script src="app.js">` duplikat.
 - Verification: `node css_check.js` (`depth: 0, bad: []`), `node --check app.js`, dan Playwright di `390` & `1440` px lulus untuk seluruh 6 halaman (`navH: 61`, `gap: 14` mobile / `16` desktop, `errs: []`, `overflow: false`).
 - Status: done
+
+### [2026-12-17] Progress #377: Samakan jarak navbar ke scroll di Beranda–Site Plan dan kembalikan Detail Unit
+
+- Context: Pengguna meminta jarak layar scroll dan navbar disamakan untuk Beranda, Katalog Unit, Fasilitas, Surat Cinta, dan Site Plan (serta Unit Tersimpan), sedangkan halaman Detail Unit dikembalikan seperti sebelumnya.
+- Changes: `styles.css` memasukkan `#panelBeranda` dan `#panelBeranda .beranda-top-hero-unit` ke aturan jarak seragam (`padding-top: 75px` mobile / `16px` desktop dengan `margin-top: 0`) dan melepas override `padding-top: 75px / 77px` serta `margin-top: 0` dari `#unitDetailView` sehingga Detail Unit kembali ke kondisi semula (`padding-top: 61px` mobile, `0px` desktop).
+- Verification: `node css_check.js` (`depth: 0, bad: []`), `node --check app.js`, dan Playwright di `390` & `1440` px lulus (`Beranda`, `Unit`, `Fasilitas`, `SuratCinta`, `SitePlan`, `SavedUnits` semua `navH: 61`, `gap: 14` mobile / `16` desktop; `UnitDetail` `padTop: 61px` mobile / `0px` desktop; `errs: []`, `overflow: false`).
+- Status: done

@@ -38844,6 +38844,7 @@ body {
   text-align: center !important;
 }
 
+#panelBeranda,
 #panelUnit,
 #panelFasilitas,
 #panelSuratCinta,
@@ -38851,30 +38852,29 @@ body {
   padding-top: 0 !important;
 }
 
+#panelBeranda,
 #panelUnit .unit-catalog-page-container,
 #panelFasilitas .fasilitas-main-hub,
 #panelFasilitas .fasilitas-subpage,
 #panelSuratCinta .surat-magazine-container,
 #panelSitePlan .siteplan-page-container,
-#unitDetailView,
-#unitDetailView.unit-detail-page-container,
-#unitDetailView.unit-detail-page-container.has-unit-showcase,
 .saved-units-page .saved-page-scroll {
   padding-top: 75px !important;
   margin-top: 0 !important;
 }
 
+#panelBeranda .beranda-top-hero-unit,
 #panelUnit .katalog-package-section,
 #panelFasilitas .fasilitas-cluster-bar-wrap,
 #panelSuratCinta .surat-concept-filter-wrap,
 #panelSitePlan .siteplan-cluster-bar-wrap,
-#unitDetailView .unit-detail-hero-stage,
 .saved-units-page .saved-page-hero {
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
 
 @media (min-width: 768px) {
+
   .unit-navbar-header,
   .fasilitas-subpage-header,
   .surat-navbar-header {
@@ -38888,6 +38888,7 @@ body {
     padding: 0 24px !important;
   }
 
+  #panelBeranda,
   #panelUnit .unit-catalog-page-container,
   #panelFasilitas .fasilitas-main-hub,
   #panelFasilitas .fasilitas-subpage,
@@ -38895,17 +38896,15 @@ body {
     padding-top: 16px !important;
   }
 
-  #panelUnit .unit-catalog-page-container > .katalog-package-section,
+  #panelBeranda .beranda-top-hero-unit,
+  #panelUnit .unit-catalog-page-container>.katalog-package-section,
   #panelFasilitas .fasilitas-subpage .fasilitas-cluster-bar-wrap,
-  #panelSuratCinta .surat-magazine-container > .surat-concept-filter-wrap,
-  #panelSitePlan .siteplan-page-container > .siteplan-cluster-bar-wrap {
+  #panelSuratCinta .surat-magazine-container>.surat-concept-filter-wrap,
+  #panelSitePlan .siteplan-page-container>.siteplan-cluster-bar-wrap {
     margin-top: 0 !important;
   }
 
   #panelSitePlan .siteplan-page-container,
-  #unitDetailView,
-  #unitDetailView.unit-detail-page-container,
-  #unitDetailView.unit-detail-page-container.has-unit-showcase,
   .saved-units-page .saved-page-scroll {
     padding-top: 77px !important;
   }
