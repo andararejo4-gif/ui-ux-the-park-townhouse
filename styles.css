@@ -41167,4 +41167,79 @@ body {
     margin: -28px 20px 22px !important;
     padding: 16px 12px !important;
   }
+
+  #panelBeranda .testimonial-cards-grid,
+  #panelBeranda .testimonial-cards-grid.is-carousel-track {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+    gap: 14px !important;
+    max-width: none !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    scroll-snap-type: none !important;
+  }
+
+  #panelBeranda .testimonial-cards-grid .testimonial-item,
+  #panelBeranda .testimonial-cards-grid.is-carousel-track .testimonial-item {
+    width: auto !important;
+    flex: initial !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  #panelBeranda .testimonial-cards-grid + .carousel-controls,
+  #panelBeranda .testimonial-cards-grid.is-carousel-track + .carousel-controls {
+    display: none !important;
+  }
+}
+
+@media (min-width: 960px) {
+  #secNilaiLebihInvestasi .invest-pillars-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] {
+    grid-column: 1 / span 2 !important;
+    grid-row: 1 !important;
+    grid-template-columns: 44% minmax(0, 1fr) !important;
+    min-height: 196px !important;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] .pillar-img-box {
+    min-height: 196px !important;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    min-height: 196px !important;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="surat"] {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    min-height: 224px !important;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    min-height: 224px !important;
+  }
+
+  #secNilaiLebihInvestasi .landing-video-card {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+    min-height: 224px !important;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="surat"] .pillar-img-box,
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] .pillar-img-box {
+    height: 132px !important;
+    min-height: 132px !important;
+  }
 }
