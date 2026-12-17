@@ -1171,14 +1171,16 @@ function updateRoomBottomBarUI(roomNum) {
   const closingOverlay = document.getElementById('doorClosingOverlay');
   const isClosing = closingOverlay && closingOverlay.style.display !== 'none';
 
-  if (isOpeningVisible || isLandingVisible || isFloatingKey || isClosing) {
+  const targetRoom = (roomNum !== undefined && roomNum !== null) ? roomNum : (currentRoom !== undefined ? currentRoom : 2);
+  const room4AwaitingSiteplan = targetRoom === 4 && !hasSelectedSiteplanLot;
+
+  if (isOpeningVisible || isLandingVisible || isFloatingKey || isClosing || room4AwaitingSiteplan) {
     bar.classList.add('is-hidden');
     return;
   }
 
   bar.classList.remove('is-hidden');
 
-  const targetRoom = (roomNum !== undefined && roomNum !== null) ? roomNum : (currentRoom !== undefined ? currentRoom : 2);
   for (let i = 0; i <= 7; i++) {
     const pane = document.getElementById(`roomBarPane${i}`);
     if (pane) {
@@ -2414,6 +2416,21 @@ function checkUnlockProgress() {
   if (siteplanCard) siteplanCard.classList.remove('step-locked-blur');
   if (lockCurtain) lockCurtain.classList.add('is-unlocked');
 
+  const roomBottomBar = document.getElementById('roomBottomBar');
+  if (roomBottomBar && currentRoom === 4) {
+    if (hasSelectedSiteplanLot) {
+      updateRoomBottomBarUI(4);
+    } else {
+      roomBottomBar.classList.add('is-hidden');
+    }
+  }
+
+  const hideNextBtn = () => {
+    if (!nextBtn) return;
+    nextBtn.classList.add('is-hidden');
+    nextBtn.classList.remove('is-unlocked');
+  };
+
   if (hasSelectedSiteplanLot && hasSavedRoomCustomization) {
     if (nextBtn) {
       nextBtn.classList.remove('is-hidden');
@@ -2423,22 +2440,22 @@ function checkUnlockProgress() {
       lockedHint.classList.add('is-hidden');
     }
   } else if (hasSelectedSiteplanLot && !hasSavedRoomCustomization) {
-    if (nextBtn) nextBtn.classList.add('is-hidden');
+    hideNextBtn();
     if (lockedHint) {
       lockedHint.classList.remove('is-hidden');
       lockedHint.innerHTML = '<span>Kavling terkonfirmasi! Gulir ke bawah &amp; tekan "Simpan Desain Ruangan" untuk membuka tombol lanjut.</span>';
     }
   } else if (!hasSelectedSiteplanLot && hasSavedRoomCustomization) {
-    if (nextBtn) nextBtn.classList.add('is-hidden');
+    hideNextBtn();
     if (lockedHint) {
       lockedHint.classList.remove('is-hidden');
       lockedHint.innerHTML = '<span>Kustomisasi ruangan tersimpan! Tekan "Konfirmasi &amp; Simpan Kavling" di Site Plan atas untuk membuka tombol lanjut.</span>';
     }
   } else {
-    if (nextBtn) nextBtn.classList.add('is-hidden');
+    hideNextBtn();
     if (lockedHint) {
       lockedHint.classList.remove('is-hidden');
-      lockedHint.innerHTML = '<span>Selesaikan kustomisasi tata ruang &amp; konfirmasi kavling di site plan untuk membuka tombol lanjut</span>';
+      lockedHint.innerHTML = '<span>Tekan "Konfirmasi &amp; Simpan Kavling" lalu "Simpan Desain Ruangan" untuk membuka tombol lanjut.</span>';
     }
   }
 }
