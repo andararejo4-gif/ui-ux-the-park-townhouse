@@ -4580,36 +4580,6 @@ textarea,
   }
 }
 
-.custom-success-banner {
-  display: none;
-  background: rgba(46, 125, 50, 0.25);
-  border: 1px solid #4caf50;
-  color: #c8e6c9;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 11px;
-  line-height: 1.4;
-  text-align: center;
-  animation: fadeInSuccess 0.4s ease;
-  margin-top: 6px;
-}
-
-.custom-success-banner.is-shown {
-  display: block !important;
-}
-
-@keyframes fadeInSuccess {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Site Plan Interactive Section & Progressive Step Blur */
 .siteplan-card {
   position: relative;
@@ -18963,13 +18933,13 @@ textarea,
   background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
 }
 
-/* 2. Front Arch Frame (Bottom-Right: Curved Bowl Arch) */
+/* 2. Front Frame (Bottom-Right: Rounded Rectangle Box) */
 .dual-arch-item.arch-bottom-frame {
   bottom: 0 !important;
   right: clamp(4px, 2.5vw, 16px) !important;
   width: clamp(215px, 65vw, 295px) !important;
   height: clamp(260px, 37dvh, 340px) !important;
-  border-radius: 36px 36px 140px 140px / 36px 36px 140px 140px !important;
+  border-radius: 32px !important;
   border: 3.5px solid #ffffff !important;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42), 0 4px 14px rgba(0, 0, 0, 0.22) !important;
   z-index: 4 !important;
@@ -30177,12 +30147,6 @@ body,
   width: 100%;
   justify-content: center;
   min-height: 44px;
-}
-
-.siteplan-success-banner {
-  margin-top: 10px;
-  text-align: center;
-  font-size: 11px;
 }
 
 /* 8. Header modal share & label tombol melayang */

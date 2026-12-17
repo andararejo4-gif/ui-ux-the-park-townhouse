@@ -6081,3 +6081,10 @@
 - Changes: `styles.css` mengubah override akhir `.room-bottom-bar` menjadi `background: #ffffff !important`, border atas `#e6dfd2`, dan shadow tipis `rgba(17, 51, 42, 0.08)`. `index.html` memperbarui query versi `styles.css?v=20261217_room_bottom_bar_white`.
 - Verification: `node css_check.js` lulus (`depth: 0, bad: []`); `node --check app.js` lulus; Playwright di 390 dan 1440 px untuk Room 1-7 menunjukkan background `rgb(255, 255, 255)`, `backgroundImage: none`, tanpa overflow horizontal, dan nol console error.
 - Status: done
+
+### [2026-12-17] Progress #382: Kotak membulat arch-bottom-frame dan hapus banner sukses Ruang 4
+
+- Context: Pengguna meminta frame `dual-arch-item arch-bottom-frame` berbentuk kotak membulat seperti screenshot dan menghapus banner `custom-success-banner` serta `siteplan-success-banner` di Ruang 4.
+- Changes: `styles.css` mengubah `.dual-arch-item.arch-bottom-frame` menjadi `border-radius: 32px !important` dan menghapus CSS `.custom-success-banner`, `@keyframes fadeInSuccess`, serta `.siteplan-success-banner`. `index.html` menghapus `#siteplanSuccessBanner` dan `#customSuccessBanner`, memperbarui query `styles.css` dan `app.js` ke `v=20261217_room1_box_room4_no_banners`. `app.js` menghapus blok yang menampilkan kedua banner di `checkUnlockProgress`, `saveSiteplanChoice`, `saveRoomCustomization`, dan simpan denah 2 lantai.
+- Verification: `node --check app.js` dan `node css_check.js` (`depth: 0, bad: []`) lulus; Playwright 390 px menunjukkan radius `32px`, nol elemen banner sebelum/sesudah aksi simpan, nol overflow horizontal, nol console error; screenshot `scratch/room1-bottom-frame-box.png` direview.
+- Status: done

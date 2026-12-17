@@ -2407,7 +2407,6 @@ function scrollToRoom4Section(sectionId) {
 function checkUnlockProgress() {
   const nextBtn = document.getElementById('btnNextToRoom5');
   const lockedHint = document.getElementById('navHintLocked');
-  const banner = document.getElementById('customSuccessBanner');
   const siteplanCard = document.getElementById('siteplanCard');
   const lockCurtain = document.getElementById('siteplanLockCurtain');
 
@@ -2422,10 +2421,6 @@ function checkUnlockProgress() {
     }
     if (lockedHint) {
       lockedHint.classList.add('is-hidden');
-    }
-    if (banner) {
-      banner.innerHTML = '<span>Denah interior tersimpan &amp; kavling terkonfirmasi! Tombol perjalanan terbuka di bawah.</span>';
-      banner.classList.add('is-shown');
     }
   } else if (hasSelectedSiteplanLot && !hasSavedRoomCustomization) {
     if (nextBtn) nextBtn.classList.add('is-hidden');
@@ -3207,12 +3202,6 @@ function saveRoomCustomization() {
   hasSavedRoomCustomization = true;
   saveCurrentConfigToStorage();
 
-  const banner = document.getElementById('customSuccessBanner');
-  if (banner) {
-    banner.innerHTML = '<span>Desain ruangan tersimpan! Konfigurasi rumah lengkap.</span>';
-    banner.classList.add('is-shown');
-  }
-
   checkUnlockProgress();
 
   setKeunggulanCount(49, 'Kustomisasi Denah Interior Tersimpan');
@@ -3227,12 +3216,6 @@ function saveSiteplanChoice() {
   const data = SITEPLAN_DATA[currentClusterKey] || SITEPLAN_DATA.nagoya;
   const lot = data.lots.find((l) => l.id === selectedLotId) || data.lots[0];
   const lotLabel = lot ? lot.name : (selectedLotId || 'Kavling');
-
-  const banner = document.getElementById('siteplanSuccessBanner');
-  if (banner) {
-    banner.innerHTML = `<span>Pilihan <strong>${lotLabel}</strong> berhasil dikonfirmasi!</span>`;
-    banner.classList.add('is-shown');
-  }
 
   const btnText = document.getElementById('btnSaveSiteplanText');
   if (btnText) {
@@ -17913,12 +17896,6 @@ function saveCustomRoomLayout(containerId) {
     toast.textContent = `Desain Tata Ruang LB ${cfg.lb} m² (Total ${total.toFixed(1)} m²) berhasil disimpan!`;
     toast.classList.add('is-show');
     setTimeout(() => toast.classList.remove('is-show'), 2800);
-  }
-
-  const banner = document.getElementById('customSuccessBanner');
-  if (banner) {
-    banner.innerHTML = `<span>Desain tata ruang 2 lantai (LB ${cfg.lb} m²) tersimpan!</span>`;
-    banner.classList.add('is-shown');
   }
 
   if (typeof checkUnlockProgress === 'function') {
