@@ -6046,3 +6046,10 @@
 - Changes: `index.html` menghapus blok `<dialog class="pillar-dialog" id="pillarDialog">` duplikat yang berisi `<button type="button" class="pillar-dialog-dismiss" id="pillarDialogDismiss">Tutup</button>`, menyisakan satu `#pillarDialog` tanpa tombol `Tutup`.
 - Verification: `Select-String` pada `index.html` memastikan hanya satu `id="pillarDialog"` (baris 1607) dan nol `.pillar-dialog-dismiss`, serta `node css_check.js` lulus (`depth: 0, bad: []`).
 - Status: done
+
+### [2026-12-17] Progress #381: Percantik .theme-banner-overlay pada halaman Surat Cinta
+
+- Context: Pengguna meminta tampilan `class="theme-banner-overlay"` pada halaman Surat Cinta dibuat lebih bagus.
+- Changes: `styles.css` memperbarui `.theme-banner-wrap` (`height: clamp(136px, 22vw, 180px)`, `overflow: hidden`), `.theme-banner-overlay` (scrim forest green multi-stop `#11332a` / `#0d261f`, garis bawah aksen gold `#9d7837`, padding `16px 18px`), `.theme-banner-badge` (pil gelap dengan teks gold muda `#e5d3af` dan border halus), serta `.theme-banner-title` (`clamp(17px, 2.4vw, 21px)`, warna `#fbf9f4`). `index.html` memperbarui query versi `styles.css?v=20261217_theme_banner_overlay`.
+- Verification: `node css_check.js` lulus (`depth: 0, bad: []`).
+- Status: done
