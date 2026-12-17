@@ -38720,46 +38720,71 @@ body {
 }
 
 /* Compact, aligned .landing-section-card layout and tighter spacing between frames */
+#mitraHubView:not([style*="display: none"]) {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
 .landing-tab-panel,
 #panelBeranda,
 #panelFasilitas .fasilitas-subpage,
-#panelSitePlan .siteplan-page-container {
-  gap: 10px !important;
+#panelSitePlan .siteplan-page-container,
+#mitraHubView {
+  gap: 8px !important;
+}
+
+#panelSitePlan:has(> #secBerandaUnitShowcase) > .siteplan-page-container,
+#panelFasilitas:has(> #secBerandaUnitShowcase) > .fasilitas-main-hub,
+#panelFasilitas:has(> #secBerandaUnitShowcase) > .fasilitas-subpage {
+  padding-bottom: 0 !important;
+}
+
+#panelSitePlan > #secBerandaUnitShowcase,
+#panelFasilitas > #secBerandaUnitShowcase {
+  margin-top: 0 !important;
 }
 
 .landing-section-card,
 #panelBeranda .landing-section-card,
 #panelFasilitas .landing-section-card,
+#panelFasilitas .fasilitas-subpage .landing-section-card,
 #panelFasilitas #fasilitasDetail_superapp .landing-section-card,
 #panelSitePlan .landing-section-card,
 #panelMitra .landing-section-card {
   background: #ffffff !important;
   border: 1px solid #eaeaea !important;
   border-radius: 14px !important;
-  padding: 16px !important;
+  padding: 14px 16px !important;
   margin: 0 !important;
-  gap: 12px !important;
+  gap: 10px !important;
   box-shadow: none !important;
 }
 
 .landing-section-card .section-card-head {
-  margin-bottom: 2px !important;
+  margin-bottom: 0 !important;
+  gap: 2px !important;
+}
+
+.landing-section-card .section-card-title {
+  margin: 0 !important;
 }
 
 @media (min-width: 768px) {
   .landing-tab-panel,
   #panelBeranda,
   #panelFasilitas .fasilitas-subpage,
-  #panelSitePlan .siteplan-page-container {
-    gap: 12px !important;
+  #panelSitePlan .siteplan-page-container,
+  #mitraHubView {
+    gap: 10px !important;
   }
 
   .landing-section-card,
   #panelBeranda .landing-section-card,
   #panelFasilitas .landing-section-card,
+  #panelFasilitas .fasilitas-subpage .landing-section-card,
   #panelFasilitas #fasilitasDetail_superapp .landing-section-card,
   #panelSitePlan .landing-section-card,
   #panelMitra .landing-section-card {
-    padding: 20px 22px !important;
+    padding: 18px 20px !important;
   }
 }

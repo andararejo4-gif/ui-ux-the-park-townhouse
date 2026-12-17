@@ -5983,3 +5983,10 @@
 - Changes: `styles.css` menyeragamkan `.landing-section-card` (padding `16px` mobile / `20px 22px` desktop, radius `14px`, border `1px solid #eaeaea`, `box-shadow: none`, `gap: 12px`) dan merapatkan jarak antar frame pada `.landing-tab-panel`, `#panelBeranda`, `#panelFasilitas .fasilitas-subpage`, serta `#panelSitePlan .siteplan-page-container` menjadi `10px` (mobile) dan `12px` (desktop).
 - Verification: `node css_check.js` (`depth: 0, bad: []`) dan Playwright di `390` & `1440` px lulus (`panelGap: 10px` / `12px`, `cardPad: 16px` / `20px 22px`, `cardRadius: 14px`, `overflow: false`).
 - Status: done
+
+### [2026-12-17] Progress #372: Rapikan layout .landing-section-card dan rapatkan jarak antar frame
+
+- Context: Pengguna meminta layout `.landing-section-card` lebih rapi dan jarak antar 2 frame tidak terlalu renggang.
+- Changes: `styles.css` menyamakan padding card (`14px 16px` mobile, `18px 20px` desktop), menyatukan override `#panelFasilitas .fasilitas-subpage .landing-section-card`, mengaktifkan flex gap di `#mitraHubView`, dan merapatkan jarak antar frame menjadi `8px` (mobile) dan `10px` (desktop) termasuk `#secBerandaUnitShowcase` di SitePlan dan Fasilitas; `index.html` memperbarui query versi `styles.css?v=20261217_compact_section_cards`.
+- Verification: `node css_check.js` (`depth: 0, bad: []`) dan Playwright di `360`, `375`, `390`, `414`, dan `1440` px lulus (`OVERFLOW_ANY: false`, gap konsisten `8px` di `390px` dan `10px` di `1440px` pada Beranda, Fasilitas, dan Mitra).
+- Status: done
