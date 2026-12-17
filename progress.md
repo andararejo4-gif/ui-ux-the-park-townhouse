@@ -6053,3 +6053,10 @@
 - Changes: `styles.css` memperbarui `.theme-banner-wrap` (`height: clamp(136px, 22vw, 180px)`, `overflow: hidden`), `.theme-banner-overlay` (scrim forest green multi-stop `#11332a` / `#0d261f`, garis bawah aksen gold `#9d7837`, padding `16px 18px`), `.theme-banner-badge` (pil gelap dengan teks gold muda `#e5d3af` dan border halus), serta `.theme-banner-title` (`clamp(17px, 2.4vw, 21px)`, warna `#fbf9f4`). `index.html` memperbarui query versi `styles.css?v=20261217_theme_banner_overlay`.
 - Verification: `node css_check.js` lulus (`depth: 0, bad: []`).
 - Status: done
+
+### [2026-12-17] Progress #382: Tema netral portal properti ala Rumah123
+
+- Context: Pengguna meminta tampilan website dibuat netral dan menyerupai portal properti Rumah123.
+- Changes: `styles.css` me-remap warna hijau/emas/krem/coklat ke zinc netral, kanvas `#f4f4f5`, kartu putih border `#e4e4e7`, header charcoal `#18181b` ke `#27272a`, bottom bar putih dengan tab aktif charcoal, tombol utama charcoal radius 12px, status kavling tersedia tetap hijau, ikon/logo/door di-grayscale, dan hero Beranda dibuat kartu rounded tanpa pita putih. `index.html` memuat Plus Jakarta Sans plus Cormorant Garamond, guard navbar charcoal, dan query aset `styles.css?v=20261217_neutral_portal_v2` serta `app.js?v=20261217_neutral_portal_v2`.
+- Verification: `node --check app.js` lulus; `node css_check.js` lulus (`depth: 0, bad: [], bytes: 855762`); `node scratch/theme-overflow-check.js` SUMMARY PASS untuk 360/375/390/414/1440 semua tab (nol overflow horizontal, nol console error non-jaringan); screenshot 390/1440 dan opening overlay sudah direview.
+- Status: done
