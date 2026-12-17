@@ -37098,149 +37098,150 @@ html[data-persona-hook] .landing-navbar.is-scrolled {
   align-items: center !important;
 }
 
-/* ==========================================================================
-   3D COVERFLOW CAROUSEL SOSIAL
-   Setiap kartu memiliki perspektif, card tengah aktif, sisi miring belakang
-   ========================================================================== */
-
-/* Container coverflow dengan perspektif 3D */
-.social-latest-grid.is-coverflow {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: stretch !important;
-  gap: 8px !important;
-  width: 100% !important;
-  margin: 0 !important;
-  padding: 2px 1px 6px !important;
-  overflow-x: visible !important;
-  overflow-y: hidden !important;
-  scroll-snap-type: none !important;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
+/* 3D Coverflow Carousel Sosial */
+#secMediaSosialResmi .section-card-head {
   position: relative;
-  perspective: 1200px;
-  transform-style: preserve-3d;
+  margin-bottom: 4px;
 }
 
-.social-latest-grid.is-coverflow::-webkit-scrollbar,
-.social-latest-grid.is-coverflow::-moz-scrollbar,
-.social-latest-grid.is-coverflow::-ms-scrollbar {
+#secMediaSosialResmi .social-latest-posts-wrap {
+  margin-bottom: 0;
+  overflow: hidden;
+}
+
+#secMediaSosialResmi .social-latest-head {
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e6dfd2;
+}
+
+#secMediaSosialResmi .social-latest-label {
   display: none;
 }
 
-/* Setiap card sosial dengan transformasi 3D */
-.social-post-card {
-  flex: 0 0 auto !important;
-  min-width: 0 !important;
+#secMediaSosialResmi .social-latest-note {
+  font-size: 12.5px;
+  color: #5c6860;
+}
+
+.social-latest-grid.is-coverflow {
+  display: block !important;
   position: relative;
+  width: 100% !important;
+  height: clamp(235px, 60vw, 320px);
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  perspective: 1000px;
   transform-style: preserve-3d;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s ease,
-              z-index 0.15s ease !important;
-  /* Fokus-visible untuk accessibility */
 }
 
-.social-post-card.is-active {
-  /* Card aktif di tengah */
-  transform: scale(1) rotateY(0deg) translateZ(0);
-  z-index: 10;
-  box-shadow: 0 12px 32px rgba(22, 36, 28, 0.15);
-}
-
-/* Kartu kedua dari tengah (kanan) */
-.social-post-card:nth-child(2) {
-  transform: rotateY(35deg) scale(0.82) translateZ(-100px);
-}
-
-/* Ketiga dari tengah (kanan) */
-.social-post-card:nth-child(3) {
-  transform: rotateY(55deg) scale(0.68) translateZ(-200px);
-}
-
-/* Keempat dari tengah (kanan) */
-.social-post-card:nth-child(4) {
-  transform: rotateY(70deg) scale(0.55) translateZ(-300px);
-}
-
-/* Kartu kiri */
-.social-post-card:nth-last-child(2) {
-  transform: rotateY(-35deg) scale(0.82) translateZ(-100px);
-}
-
-.social-post-card:nth-last-child(3) {
-  transform: rotateY(-55deg) scale(0.68) translateZ(-200px);
-}
-
-.social-post-card:nth-last-child(4) {
-  transform: rotateY(-70deg) scale(0.55) translateZ(-300px);
-}
-
-/* Tombol navigasi di atas coverflow */
-.social-coverflow-controls {
+.social-latest-grid.is-coverflow .social-post-card {
   position: absolute;
-  top: -52px;
   left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 8px;
-  z-index: 100;
+  top: 50%;
+  width: clamp(190px, 50vw, 270px);
+  height: clamp(205px, 54vw, 290px);
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  overflow: hidden;
+  background: #e7e1d6;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.35s ease,
+              filter 0.35s ease,
+              box-shadow 0.35s ease !important;
+}
+
+.social-latest-grid.is-coverflow .social-post-card .social-post-media {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+
+.social-latest-grid.is-coverflow .social-post-card .social-post-body {
+  display: none !important;
+}
+
+.social-latest-grid.is-coverflow .social-post-card .social-post-platform {
+  left: auto;
+  bottom: auto;
+  top: 10px;
+  right: 10px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgba(22, 36, 28, 0.65);
+  color: #ffffff;
+  font-size: 9.5px !important;
+  letter-spacing: 0.08em !important;
+}
+
+.social-latest-grid.is-coverflow .social-post-card[data-pos="center"] {
+  transform: translate3d(-50%, -50%, 0) scale(1) rotateY(0deg);
+  z-index: 10;
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 14px 32px rgba(22, 36, 28, 0.22);
+}
+
+.social-latest-grid.is-coverflow .social-post-card[data-pos="prev"] {
+  transform: translate3d(calc(-50% - 66%), -50%, -110px) rotateY(-22deg) scale(0.84);
+  z-index: 4;
+  opacity: 0.94;
+  filter: brightness(0.92);
+  box-shadow: 0 8px 20px rgba(22, 36, 28, 0.12);
+}
+
+.social-latest-grid.is-coverflow .social-post-card[data-pos="next"] {
+  transform: translate3d(calc(-50% + 66%), -50%, -110px) rotateY(22deg) scale(0.84);
+  z-index: 4;
+  opacity: 0.94;
+  filter: brightness(0.92);
+  box-shadow: 0 8px 20px rgba(22, 36, 28, 0.12);
+}
+
+.social-latest-grid.is-coverflow .social-post-card[data-pos="hidden"] {
+  transform: translate3d(-50%, -50%, -220px) scale(0.65);
+  z-index: 1;
+  opacity: 0;
   pointer-events: none;
 }
 
-.social-coverflow-controls .social-coverflow-btn {
-  pointer-events: auto;
-}
-
-.social-coverflow-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid #c59b48;
-  background: #fff;
-  color: #16241c;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 20px;
-  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-}
-
-.social-coverflow-btn:hover:not(:disabled) {
-  background: #f5f0eb;
-  border-color: #9d7837;
-}
-
-.social-coverflow-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-/* Area meta di bawah coverflow (judul + byline aktif) */
 .social-coverflow-meta {
-  margin-top: 12px;
-  padding-top: 8px;
-  border-top: 1px solid #eaeaea;
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
-  color: #5c6860;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
 }
 
 .social-coverflow-meta .title-text {
   font-family: var(--font-sans) !important;
-  font-size: 16px !important;
-  font-weight: 600 !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
   color: #16241c !important;
-  line-height: 1.2 !important;
+  line-height: 1.25 !important;
   margin: 0 !important;
 }
 
 .social-coverflow-meta .meta-text {
-  font-size: 12px !important;
-  color: #5c6860 !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: #9d7837 !important;
   margin: 0 !important;
+}
+
+.social-coverflow-meta .excerpt-text {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  color: #5c6860 !important;
+  max-width: 340px;
+  margin: 2px 0 0 !important;
 }
 
 html[data-persona-hook] .landing-navbar .landing-brand {

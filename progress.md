@@ -6124,3 +6124,10 @@
 ode --check app.js (depth: 0, bad: [], bytes 888874) lulus; 
 ode css_check.js (depth: 0, bad: []) lulus; Playwright di 360/375/390/414/768/1280 px: semua PASS styles=true, interactions=true, errors=0; coverflow menampilkan perspektif 3D, card tengah aktif dengan shadow, klik card berfungsi bergeser center, tombol panah atas berfungsi, judul+byline ikut mengikuti card aktif, nol overflow horizontal, nol console error non-jaringan; screenshot 360/390/1280 px direview.
 - Status: done
+
+### [2026-12-17] Progress #388: 3D Coverflow auto-scroll tanpa tombol panah
+
+- Context: Pengguna meminta 3D Coverflow media sosial di Beranda sesuai referensi dengan auto-scroll pada `social-latest-posts-wrap` dan menghapus tombol `social-coverflow-controls`.
+- Changes: `app.js` menulis ulang `initLandingCoverflow()` dengan posisi relatif melingkar (`data-pos="center|prev|next"`), kartu awal indeks 0, auto-scroll 3800 ms yang jeda saat hover/focus/touch, klik kartu samping memusatkan kartu, dan menghapus pembuatan `.social-coverflow-controls`. `styles.css` menghapus rule `.social-coverflow-controls`/`.social-coverflow-btn` dan menyempurnakan stage 3D Coverflow serta meta terpusat di bawah kartu. `index.html` memperbarui eyebrow ke `POSTINGAN TERAKHIR` dan query aset ke `v=20261217_social_coverflow_autoscroll`.
+- Verification: `node --check app.js` dan `node css_check.js` (`depth: 0, bad: [], bytes: 888816`) lulus; Playwright di 360/375/390/414/768/1280 px lulus dengan `controlsCount: 0`, auto-advance terverifikasi, klik kartu samping memusatkan kartu, nol overflow horizontal, nol console error; screenshot 390 px dan 1280 px direview.
+- Status: done

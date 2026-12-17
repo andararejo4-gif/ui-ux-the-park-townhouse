@@ -4256,181 +4256,143 @@ function setupLandingCarousel(track, options = {}) {
 }
 
 function initLandingCarousels() {
-  setupLandingCarousel(document.querySelector('#panelBeranda .social-latest-grid'), {
-    controls: false,
-    auto: true,
-    interval: 4200,
-    label: 'Postingan terbaru media sosial'
-  });
   setupLandingCarousel(document.querySelector('#panelBeranda .testimonial-cards-grid'), {
     controls: false,
     auto: true,
     interval: 4500,
     label: 'Testimoni pembeli'
   });
-  // Inisialisasi 3D coverflow setelah carousel dasar siap
   if (document.querySelector('#panelBeranda .social-latest-grid')) {
     initLandingCoverflow();
   }
 }
 
 function initLandingCoverflow() {
-  const track = document.querySelector('#panelBeranda .social-latest-grid');
+  const section = document.getElementById('secMediaSosialResmi');
+  const track = section?.querySelector('.social-latest-grid');
   if (!track || track.dataset.coverflowReady === '1') return;
-  
+
   track.dataset.coverflowReady = '1';
-  track.classList.add('is-coverflow');
-  
-  // Menghapus class carousel lama jika ada (tanpa menampakkan scroll)
   track.classList.remove('is-carousel-track');
-  
-  // Menambahkan tombol navigasi di atas coverflow
-  const controls = document.createElement('div');
-  controls.className = 'social-coverflow-controls';
-  controls.innerHTML = `
-    <button type="button" class="social-coverflow-btn is-prev" aria-label="Kartu sebelumnya">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M15 18l-6-6 6-6"></path>
-      </svg>
-    </button>
-    <button type="button" class="social-coverflow-btn is-next" aria-label="Kartu selanjutnya">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M9 6l6 6-6 6"></path>
-      </svg>
-    </button>
-  `;
-  // Insert sebelum track di dalam parent
-  const parent = track.parentElement;
-  if (parent && !parent.querySelector('.social-coverflow-controls')) {
-    parent.insertBefore(controls, track);
-  }
-  
+  track.classList.add('is-coverflow');
+
+  const wrap = track.parentElement;
+  section?.querySelectorAll('.social-coverflow-controls').forEach((el) => el.remove());
+
   const cards = Array.from(track.querySelectorAll('.social-post-card'));
-  
-  // Inisialisasi: card ketiga (index 2) jadi aktif di tengah
-  let activeIndex = 2;
-  if (cards.length > 0) {
-    // Remove is-active dari semua card dulu
-    cards.forEach(c => c.classList.remove('is-active'));
-    // Set card tengah aktif
-    if (cards[activeIndex]) {
-      cards[activeIndex].classList.add('is-active');
-    }
-  }
-  
-  // Fungsi update visual card berdasarkan index aktif
-  function updateCoverflow(index) {
-    activeIndex = index;
-    cards.forEach((card, i) => {
-      card.classList.toggle('is-active', i === index);
-    });
-    
-    // Update meta area (judul + byline)
-    updateCoverflowMeta(track, cards[index]);
-  }
-  
-  // Update meta (judul + byline) sesuai card aktif
-  function updateCoverflowMeta(track, activeCard) {
-    const metaEl = activeCard?.querySelector('.social-post-meta');
-    const titleEl = activeCard?.querySelector('.social-post-title');
-    const excerptEl = activeCard?.querySelector('.social-post-excerpt');
-    
-    // Cari area meta di parent
-    let metaContainer = parent?.querySelector('.social-coverflow-meta');
-    
-    // Buat jika belum ada
+  if (!cards.length) return;
+
+  cards.forEach((card, i) => {
+    card.dataset.index = String(i);
+  });
+
+  let activeIndex = 0;
+  let autoTimer = null;
+
+  function updateCoverflowMeta(activeCard) {
+    if (!wrap || !activeCard) return;
+    const platformEl = activeCard.querySelector('.social-post-platform');
+    const metaEl = activeCard.querySelector('.social-post-meta');
+    const titleEl = activeCard.querySelector('.social-post-title');
+    const excerptEl = activeCard.querySelector('.social-post-excerpt');
+
+    let metaContainer = wrap.querySelector('.social-coverflow-meta');
     if (!metaContainer) {
       metaContainer = document.createElement('div');
       metaContainer.className = 'social-coverflow-meta';
-      metaContainer.style.marginTop = '12px';
-      metaContainer.style.paddingTop = '8px';
-      metaContainer.style.borderTop = '1px solid #eaeaea';
-      metaContainer.style.display = 'flex';
-      metaContainer.style.flexDirection = 'column';
-      metaContainer.style.gap = '4px';
-      metaContainer.style.fontSize = '12px';
-      metaContainer.style.color = '#5c6860';
-      // Letakkan di bawah track
-      if (parent && track.nextSibling) {
-        parent.insertBefore(metaContainer, track.nextSibling);
-      } else if (parent) {
-        parent.appendChild(metaContainer);
-      }
+      wrap.appendChild(metaContainer);
     }
-    
-    // Isi meta
-    if (metaContainer) {
-      // Clear existing
-      metaContainer.innerHTML = '';
-      
-      const titleSpan = document.createElement('span');
-      titleSpan.className = 'title-text';
-      if (titleEl) titleSpan.textContent = titleEl.textContent;
-      metaContainer.appendChild(titleSpan);
-      
+
+    const platform = (platformEl?.textContent || '').trim().toUpperCase();
+    const rawMeta = (metaEl?.textContent || '').split('·')[0].trim().toUpperCase();
+    const byline = [platform, rawMeta].filter(Boolean).join(' \u00b7 ');
+
+    metaContainer.innerHTML = '';
+
+    const titleSpan = document.createElement('h3');
+    titleSpan.className = 'title-text';
+    titleSpan.textContent = titleEl?.textContent?.trim() || '';
+    metaContainer.appendChild(titleSpan);
+
+    if (byline) {
       const metaSpan = document.createElement('span');
       metaSpan.className = 'meta-text';
-      if (metaEl) metaSpan.textContent = metaEl.textContent;
+      metaSpan.textContent = byline;
       metaContainer.appendChild(metaSpan);
-      
-      if (excerptEl) {
-        const excerptSpan = document.createElement('span');
-        excerptSpan.textContent = excerptEl.textContent;
-        excerptSpan.style.fontSize = '12px';
-        excerptSpan.style.color = '#5c6860';
-        metaContainer.appendChild(excerptSpan);
-      }
+    }
+
+    if (excerptEl?.textContent?.trim()) {
+      const excerptSpan = document.createElement('p');
+      excerptSpan.className = 'excerpt-text';
+      excerptSpan.textContent = excerptEl.textContent.trim();
+      metaContainer.appendChild(excerptSpan);
     }
   }
-  
-  // Event: click card jadi aktif
+
+  function updateCoverflow(index) {
+    const total = cards.length;
+    activeIndex = ((index % total) + total) % total;
+    const half = Math.floor(total / 2);
+
+    cards.forEach((card, i) => {
+      let offset = i - activeIndex;
+      if (offset > half) offset -= total;
+      if (offset < -half) offset += total;
+
+      const isActive = offset === 0;
+      card.classList.toggle('is-active', isActive);
+      card.setAttribute('aria-current', isActive ? 'true' : 'false');
+
+      if (offset === 0) {
+        card.dataset.pos = 'center';
+      } else if (offset === -1) {
+        card.dataset.pos = 'prev';
+      } else if (offset === 1) {
+        card.dataset.pos = 'next';
+      } else {
+        card.dataset.pos = 'hidden';
+      }
+    });
+
+    updateCoverflowMeta(cards[activeIndex]);
+  }
+
+  function stopAuto() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  function startAuto() {
+    stopAuto();
+    if (cards.length < 2) return;
+    autoTimer = setInterval(() => {
+      updateCoverflow(activeIndex + 1);
+    }, 3800);
+  }
+
   cards.forEach((card, i) => {
     card.addEventListener('click', (e) => {
-      // Jika klik di area media (gambar/platform), jangan toggle
-      if (e.target.closest('.social-post-media')) return;
-      
-      // Remove active dari semua card
-      cards.forEach(c => c.classList.remove('is-active'));
-      
-      // Add active ke card diklik
-      card.classList.add('is-active');
-      activeIndex = i;
-      
-      // Update meta area
-      updateCoverflowMeta(track, card);
+      if (i !== activeIndex) {
+        e.preventDefault();
+        updateCoverflow(i);
+        startAuto();
+      }
     });
   });
-  
-  // Tombol next - pindah ke kanan
-  const nextBtn = controls.querySelector('.is-next');
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      // Cari card aktif saat ini
-      const currentActive = track.querySelector('.social-post-card.is-active');
-      let currentIdx = 0;
-      if (currentActive) {
-        currentIdx = parseInt(currentActive.dataset.index || '0');
-      }
-      // Pindah ke kanan (index selanjutnya), batas max cards.length - 1
-      const nextIdx = Math.min(currentIdx + 1, cards.length - 1);
-      updateCoverflow(nextIdx);
-    });
+
+  if (wrap) {
+    wrap.addEventListener('mouseenter', stopAuto);
+    wrap.addEventListener('mouseleave', startAuto);
+    wrap.addEventListener('focusin', stopAuto);
+    wrap.addEventListener('focusout', startAuto);
+    wrap.addEventListener('touchstart', stopAuto, { passive: true });
+    wrap.addEventListener('touchend', startAuto, { passive: true });
   }
-  
-  // Tombol prev - pindah ke kiri
-  const prevBtn = controls.querySelector('.is-prev');
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      const currentActive = track.querySelector('.social-post-card.is-active');
-      let currentIdx = 0;
-      if (currentActive) {
-        currentIdx = parseInt(currentActive.dataset.index || '0');
-      }
-      // Pindah ke kiri (index sebelumnya), batas min 0
-      const prevIdx = Math.max(currentIdx - 1, 0);
-      updateCoverflow(prevIdx);
-    });
-  }
+
+  updateCoverflow(activeIndex);
+  startAuto();
 }
 
 function initPillarDialog() {
