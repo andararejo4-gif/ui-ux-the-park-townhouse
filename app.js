@@ -7832,6 +7832,12 @@ function switchBerandaHomeSiteplan(clusterKey, btnEl) {
   renderBerandaHomeSiteplan(currentBerandaHomeCluster);
 }
 
+const BERANDA_SITEPLAN_BAR_TITLES = {
+  nagoya: 'NAGOYA AVENUE · LEBAR 7M',
+  osaka: 'OSAKA AVENUE · LEBAR 5M',
+  tokyo: 'TOKYO AVENUE · LEBAR 5M'
+};
+
 // Peta Beranda sengaja tidak memakai filter paket: paket belum dipilih di halaman ini.
 function renderBerandaHomeSiteplan(clusterKey) {
   const cluster = SITEPLAN_DATA[clusterKey] ? clusterKey : 'nagoya';
@@ -7839,6 +7845,18 @@ function renderBerandaHomeSiteplan(clusterKey) {
   const imgEl = document.getElementById('berandaHomeSpImg');
   const overlayEl = document.getElementById('berandaHomeSpLotsOverlay');
   if (!imgEl || !overlayEl) return;
+
+  const barTitleEl = document.getElementById('berandaHomeSpBarTitle');
+  const barAvailEl = document.getElementById('berandaHomeSpBarAvail');
+  if (barTitleEl) {
+    barTitleEl.textContent = BERANDA_SITEPLAN_BAR_TITLES[cluster] || `${String(data.title || cluster).toUpperCase()} AVENUE`;
+  }
+  if (barAvailEl) {
+    const availCount = Array.isArray(data.lots)
+      ? data.lots.filter((lot) => !isLotLockedStatus(lot.status)).length
+      : 0;
+    barAvailEl.textContent = `${availCount} Tersedia`;
+  }
 
   const dims = BERANDA_HOME_SITEPLAN_DIMS[cluster];
   if (dims) {

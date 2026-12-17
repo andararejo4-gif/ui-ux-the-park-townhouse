@@ -19,10 +19,10 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css" />
-  <link rel="stylesheet" href="styles.css?v=20261217_beranda_pillars_card_grid" />
-  <link rel="stylesheet" href="styles.css?v=20261217_beranda_pillars_card_grid" />
-  <link rel="stylesheet" href="styles.css?v=20261217_beranda_pillars_card_grid" />
-  <link rel="stylesheet" href="styles.css?v=20261217_beranda_pillars_card_grid" />
+  <link rel="stylesheet" href="styles.css?v=20261217_beranda_hero_siteplan_v2" />
+  <link rel="stylesheet" href="styles.css?v=20261217_beranda_hero_siteplan_v2" />
+  <link rel="stylesheet" href="styles.css?v=20261217_beranda_hero_siteplan_v2" />
+  <link rel="stylesheet" href="styles.css?v=20261217_beranda_hero_siteplan_v2" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -1419,10 +1419,10 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   <div class="top-photo-content">
                     <span class="top-photo-eyebrow">THE PARK TOWNHOUSE</span>
                     <h2 class="top-photo-title">
-                      <span class="title-line-1">Ada Rumah</span>
+                      <span class="title-line-1">Ada Rumah,</span>
                       <span class="title-line-2">Ada Rasa Pulang</span>
                     </h2>
-                    <p class="top-photo-sub">Ruang teduh untuk melepaskan lelah &amp; merayakan tawa keluarga.</p>
+                    <p class="top-photo-sub">Ruang teduh untuk melepaskan lelah &amp; merayakan tawa keluarga di koridor Sukoharjo.</p>
                   </div>
                   <div class="top-video-info-bar">
                     <p class="top-video-caption" id="topVideoCaption">Kawasan hunian dua lantai yang tenang, diapit
@@ -1436,35 +1436,28 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                 <!-- 4 Stat Badges Grid with Dynamic Counter Animation -->
                 <div class="beranda-metrics-grid" id="berandaMetricsGrid">
                   <div class="b-metric-cell">
-                    <strong class="count-up-stat" data-target="645" data-prefix="Rp " data-suffix=" Jt">Rp 645
-                      Jt</strong>
+                    <strong class="count-up-stat" data-target="645" data-prefix="Rp " data-suffix=" Jt">Rp 645 Jt</strong>
                     <span>Harga Mulai</span>
                   </div>
                   <div class="b-metric-cell">
                     <strong class="count-up-stat" data-target="30" data-prefix="" data-suffix=" Unit">30 Unit</strong>
-                    <span>Keluarga Bertetangga</span>
+                    <span>Eksklusif</span>
                   </div>
                   <div class="b-metric-cell">
                     <strong class="count-up-stat" data-target="177" data-prefix="" data-suffix=" m²">177 m²</strong>
-                    <span>Clubhouse Bersama</span>
+                    <span>Clubhouse</span>
                   </div>
                   <div class="b-metric-cell">
                     <strong class="count-up-stat" data-target="100" data-prefix="± " data-suffix=" m">± 100 m</strong>
-                    <span>Ke Gelora Merdeka</span>
+                    <span>Gelora</span>
                   </div>
-                </div>
-
-                <div class="beranda-visit-strip" id="berandaVisitStrip" aria-live="polite">
-                  <span class="bvs-label">Kunjungan Website</span>
-                  <span class="bvs-item"><strong id="berandaVisitTotal">-</strong> kunjungan</span>
-                  <span class="bvs-sep" aria-hidden="true"></span>
-                  <span class="bvs-item"><strong id="berandaVisitUnique">-</strong> pengunjung unik</span>
                 </div>
 
                 <!-- Site Plan Beranda: belum terikat paket, semua kavling tampil -->
                 <div class="beranda-home-siteplan" id="berandaHomeSiteplan">
                   <div class="bhs-head">
                     <div class="bhs-title-block">
+                      <span class="section-tag-gold">KETERSEDIAAN KAVLING</span>
                       <h3 class="bhs-title">Master Site Plan</h3>
                     </div>
                     <span class="bhs-count">30 unit · 3 klaster</span>
@@ -1479,19 +1472,34 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       onclick="switchBerandaHomeSiteplan('tokyo', this)">Tokyo</button>
                   </div>
                   <div class="siteplan-map-container bhs-map" id="berandaHomeMapContainer">
-                    <img src="assets/drive/siteplan-nagoya.jpg?v=20261203_whatsapp2" alt="Site plan Klaster Nagoya"
-                      class="siteplan-img" id="berandaHomeSpImg" width="1600" height="426" />
-                    <div class="siteplan-lots-overlay" id="berandaHomeSpLotsOverlay"></div>
+                    <div class="bhs-map-header">
+                      <span class="bhs-map-bar-title" id="berandaHomeSpBarTitle">NAGOYA AVENUE · LEBAR 7M</span>
+                      <span class="bhs-map-bar-avail" id="berandaHomeSpBarAvail">11 Tersedia</span>
+                    </div>
+                    <div class="bhs-map-canvas">
+                      <img src="assets/drive/siteplan-nagoya.jpg?v=20261203_whatsapp2" alt="Site plan Klaster Nagoya"
+                        class="siteplan-img" id="berandaHomeSpImg" width="1600" height="426" />
+                      <div class="siteplan-lots-overlay" id="berandaHomeSpLotsOverlay"></div>
+                    </div>
                   </div>
                   <div class="psd-map-legend bhs-legend" aria-label="Arti warna status kavling">
-                    <span class="psd-legend-item"><i class="psd-legend-dot is-tersedia"></i>Tersedia</span>
-                    <span class="psd-legend-item"><i class="psd-legend-dot is-booking"></i>Booking</span>
-                    <span class="psd-legend-item"><i class="psd-legend-dot is-terjual"></i>Terjual</span>
-                    <span class="psd-legend-note">Ketuk kavling untuk membuka site plan lengkap</span>
+                    <div class="bhs-legend-dots">
+                      <span class="psd-legend-item"><i class="psd-legend-dot is-tersedia"></i>Tersedia</span>
+                      <span class="psd-legend-item"><i class="psd-legend-dot is-booking"></i>Booking</span>
+                      <span class="psd-legend-item"><i class="psd-legend-dot is-terjual"></i>Terjual</span>
+                    </div>
+                    <span class="psd-legend-note">Ketuk kavling</span>
                   </div>
                   <button type="button" class="btn-primary-forest btn-block bhs-open-btn"
                     onclick="openFullSiteplanFromBeranda()">
                     <span>Buka Site Plan Lengkap</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <polyline points="9 21 3 21 3 15"></polyline>
+                      <line x1="21" y1="3" x2="14" y2="10"></line>
+                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
                   </button>
                 </div>
 
@@ -2055,6 +2063,13 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </div>
                 </div>
               </section>
+            </div>
+
+            <div class="beranda-visit-strip" id="berandaVisitStrip" aria-live="polite">
+              <span class="bvs-label">Kunjungan Website</span>
+              <span class="bvs-item"><strong id="berandaVisitTotal">-</strong> kunjungan</span>
+              <span class="bvs-sep" aria-hidden="true"></span>
+              <span class="bvs-item"><strong id="berandaVisitUnique">-</strong> pengunjung unik</span>
             </div>
 
             <!-- 15. TESTIMONI "KATA MEREKA" -->
@@ -5312,7 +5327,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
   <script src="assets/leaflet/leaflet.js"></script>
   <script src="assets/leaflet/leaflet.markercluster.js"></script>
-  <script src="app.js?v=20261217_beranda_pillars_card_grid"></script>
+  <script src="app.js?v=20261217_beranda_hero_siteplan_v2"></script>
 </body>
 
 </html>
