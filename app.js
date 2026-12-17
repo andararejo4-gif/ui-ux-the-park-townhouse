@@ -660,7 +660,7 @@ function startHeroSparks() {
       const alpha = 0.22 + (Math.sin(f.phase * 1.5) + 1) * 0.22;
       const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 3.5);
       g.addColorStop(0, `rgba(255, 232, 175, ${alpha})`);
-      g.addColorStop(1, 'rgba(213, 213, 217, 0)');
+      g.addColorStop(1, 'rgba(255, 232, 175, 0)');
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r * 3.5, 0, Math.PI * 2);
@@ -2569,8 +2569,8 @@ function selectKavlingLot(lotId, isUserClick = true) {
     const isAvailable = statusClass === 'is-status-tersedia';
     const isBooking = statusClass === 'is-status-booking';
     status.textContent = lot.status;
-    status.style.color = isAvailable ? '#9f9fa9' : isBooking ? '#ffb74d' : '#ef9a9a';
-    status.style.background = isAvailable ? 'rgba(81, 81, 90, 0.25)' : isBooking ? 'rgba(161, 161, 171, 0.2)' : 'rgba(198, 40, 40, 0.22)';
+    status.style.color = isAvailable ? '#81c784' : isBooking ? '#ffb74d' : '#ef9a9a';
+    status.style.background = isAvailable ? 'rgba(46, 125, 50, 0.25)' : isBooking ? 'rgba(255, 183, 77, 0.2)' : 'rgba(198, 40, 40, 0.22)';
   }
   if (area) area.textContent = lot.area;
   if (type) type.textContent = lot.type;
@@ -3737,13 +3737,13 @@ function openQuickModal(type) {
     const unlockedList = allPointsFlat.slice(0, unlockedKeunggulanCount);
 
     body.innerHTML = `
-      <div style="margin-bottom:14px; background: linear-gradient(135deg, #202024 0%, #333338 100%) !important; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(199, 199, 205, 0.22);">
+      <div style="margin-bottom:14px; background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(229,211,175,0.22);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span style="font-size:10.5px; color:rgba(236, 236, 237, 0.7); text-transform:uppercase; letter-spacing:0.08em; font-weight:700;">Keunggulan Terbuka</span>
-          <strong style="font-size:14px; color:#c7c7cd; font-family:var(--font-sans);">${unlockedKeunggulanCount} / 99 Poin (${pct}%)</strong>
+          <span style="font-size:10.5px; color:rgba(243,239,230,0.7); text-transform:uppercase; letter-spacing:0.08em; font-weight:700;">Keunggulan Terbuka</span>
+          <strong style="font-size:14px; color:#e5d3af; font-family:var(--font-sans);">${unlockedKeunggulanCount} / 99 Poin (${pct}%)</strong>
         </div>
         <div style="width:100%; height:7px; background:rgba(255,255,255,0.1); border-radius:999px; overflow:hidden;">
-          <div style="width:${pct}%; height:100%; background:linear-gradient(90deg, #9f9fa9, #c7c7cd); border-radius:999px; transition:width 0.4s ease;"></div>
+          <div style="width:${pct}%; height:100%; background:linear-gradient(90deg, #81c784, #e5d3af); border-radius:999px; transition:width 0.4s ease;"></div>
         </div>
       </div>
 
@@ -3755,12 +3755,12 @@ function openQuickModal(type) {
         ${unlockedList
         .map(
           (item) => `
-          <div class="info-row" style="align-items:flex-start; padding:8px 0; border-bottom:1px solid rgba(199, 199, 205, 0.12);">
+          <div class="info-row" style="align-items:flex-start; padding:8px 0; border-bottom:1px solid rgba(229,211,175,0.12);">
             <div style="display:flex; flex-direction:column; gap:2px; flex:1; padding-right:8px;">
               <strong style="font-size:11.5px; color:#ffffff;">${item.head}</strong>
-              <span style="font-size:10px; color:rgba(236, 236, 237, 0.68); line-height:1.4;">${item.desc}</span>
+              <span style="font-size:10px; color:rgba(243,239,230,0.68); line-height:1.4;">${item.desc}</span>
             </div>
-            <strong style="font-size:11px; color:#9f9fa9; background:rgba(159, 159, 169, 0.12); padding:2px 6px; border-radius:4px; flex-shrink:0;">#${item.num}</strong>
+            <strong style="font-size:11px; color:#81c784; background:rgba(129,199,132,0.12); padding:2px 6px; border-radius:4px; flex-shrink:0;">#${item.num}</strong>
           </div>`
         )
         .join('')}
@@ -4883,7 +4883,7 @@ function renderLandingUnits() {
             <img src="${img}" alt="Kavling ${u.id}" loading="lazy" />
             <span class="uic-badge ${badgeClass}">${u.status}</span>
             <button class="uic-bookmark-btn ${saved ? 'is-saved' : ''}" onclick="event.stopPropagation(); toggleSaveUnit('${u.id}', '${clusterKey}')" type="button" title="${saved ? 'Hapus dari Simpan' : 'Simpan Unit'}" aria-label="Simpan Unit ${u.id}">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="${saved ? '#a1a1ab' : 'none'}" stroke="currentColor" stroke-width="2">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="${saved ? '#dfb96d' : 'none'}" stroke="currentColor" stroke-width="2">
                 <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
               </svg>
             </button>
@@ -5636,7 +5636,7 @@ function openSalesLoginModal() {
     body.innerHTML = `
       <div style="padding: 12px 0; text-align: center;">
         <div style="font-size: 28px; margin-bottom: 8px;"></div>
-        <p style="font-size: 13px; color: #333338; line-height: 1.5; margin-bottom: 16px;">
+        <p style="font-size: 13px; color: #2e3d36; line-height: 1.5; margin-bottom: 16px;">
           Akses khusus staf pemasaran PT Andara Rejo Makmur. Silakan hubungi koordinator marketing untuk otentikasi akun.
         </p>
         <button type="button" class="btn-primary" onclick="closeQuickModal()" style="width: 100%; justify-content: center; padding: 10px 16px; border-radius: 8px; font-weight: 600;">
@@ -8071,7 +8071,7 @@ function updateDetailBookmarkBtnUI() {
     label.textContent = !loggedIn ? 'Masuk untuk Simpan' : saved ? 'Unit Tersimpan' : 'Simpan Unit Ini';
   }
   const svg = btn.querySelector('svg');
-  if (svg) svg.setAttribute('fill', saved ? '#a1a1ab' : 'none');
+  if (svg) svg.setAttribute('fill', saved ? '#dfb96d' : 'none');
 }
 
 document.addEventListener('DOMContentLoaded', () => hydrateSavedUnitsFromServer());
@@ -8205,7 +8205,7 @@ function renderSavedUnitsDrawer() {
               <button class="btn-suc-detail" type="button" onclick="openUnitDetailFromSaved('${unit.cluster}', '${unit.id}')">
                 Detail
               </button>
-              <a href="https://api.whatsapp.com/send?phone=6281234567890&text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-suc-detail" style="background:#25D366; color:#0c0c0d; text-decoration:none;">
+              <a href="https://api.whatsapp.com/send?phone=6281234567890&text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-suc-detail" style="background:#25D366; color:#07120e; text-decoration:none;">
                 WhatsApp
               </a>
               <button class="btn-suc-remove" type="button" onclick="removeSavedUnit('${unit.id}', '${unit.cluster}')" title="Hapus Kavling ${unit.id} dari simpan" aria-label="Hapus Kavling ${unit.id} dari unit tersimpan">
@@ -8486,7 +8486,7 @@ function copyReferralCode() {
         const orig = btn.textContent;
         btn.textContent = 'Tersalin!';
         btn.style.background = '#25D366';
-        btn.style.color = '#0c0c0d';
+        btn.style.color = '#07120e';
         setTimeout(() => {
           btn.textContent = orig;
           btn.style.background = '';
@@ -8511,7 +8511,7 @@ function copySharePageLink() {
         const orig = btn.textContent;
         btn.textContent = 'Tersalin!';
         btn.style.background = '#25D366';
-        btn.style.color = '#0c0c0d';
+        btn.style.color = '#07120e';
         setTimeout(() => {
           btn.textContent = orig;
           btn.style.background = '';
@@ -8903,29 +8903,29 @@ function setupLeafletMap(containerId, isModal, isBeranda = false) {
   // Concentric Group Circles (Circle 1 - 3 based on region distance)
   const circle3 = L.circle(SUKOHARJO_CENTER, {
     radius: 4500,
-    color: '#34343a',
+    color: '#1d5138',
     weight: 2,
     dashArray: '8, 6',
-    fillColor: '#a1a1aa',
+    fillColor: '#80cbc4',
     fillOpacity: 0.08
   }).addTo(map)
     .bindTooltip('<b>Circle 3 · Radius Regional (4.5 km)</b><br>Sentra Solo Baru, Stasiun & Tol', { permanent: false, direction: 'top' });
 
   const circle2 = L.circle(SUKOHARJO_CENTER, {
     radius: 2500,
-    color: '#51515a',
+    color: '#2e7d32',
     weight: 2,
-    fillColor: '#babac1',
+    fillColor: '#a5d6a7',
     fillOpacity: 0.12
   }).addTo(map)
     .bindTooltip('<b>Circle 2 · Radius Urban (2.5 km)</b><br>Pusat Pemerintahan, RSUD & Pendidikan', { permanent: false, direction: 'top' });
 
   const circle1 = L.circle(SUKOHARJO_CENTER, {
     radius: 1000,
-    color: '#71717f',
+    color: '#b48a3c',
     weight: 2,
     dashArray: '5, 5',
-    fillColor: '#a1a1ab',
+    fillColor: '#dfb96d',
     fillOpacity: 0.16
   }).addTo(map)
     .bindTooltip('<b>Circle 1 · Radius Inti (1.0 km)</b><br>Jalan Kaki & Aktivitas Harian', { permanent: false, direction: 'top' });
@@ -9484,7 +9484,7 @@ function renderFacilityItems() {
           <span class="facility-card-dist">${f.distance} km</span>
         </div>
         <div class="facility-progress-track">
-          <div class="facility-progress-fill" style="width: ${percent}%; background: ${inRadius ? '#51515a' : '#aaaab3'};"></div>
+          <div class="facility-progress-fill" style="width: ${percent}%; background: ${inRadius ? '#2e7d32' : '#a8b5ab'};"></div>
         </div>
         <div class="facility-card-meta">~${f.distance} km · ${f.duration}</div>
       </div>
@@ -10597,27 +10597,27 @@ function initDetailUnitLeafletMap(unit) {
   // Concentric Group Circles (Circle 1 - 3 radiating from this unit)
   const circle3 = L.circle(centerCoords, {
     radius: 4500,
-    color: '#34343a',
+    color: '#1d5138',
     weight: 2,
     dashArray: '8, 6',
-    fillColor: '#a1a1aa',
+    fillColor: '#80cbc4',
     fillOpacity: 0.08
   }).addTo(map).bindTooltip(`<b>Circle 3 · Radius Regional (4.5 km)</b><br>Sentra Solo Baru & Tol`, { direction: 'top' });
 
   const circle2 = L.circle(centerCoords, {
     radius: 2500,
-    color: '#51515a',
+    color: '#2e7d32',
     weight: 2,
-    fillColor: '#babac1',
+    fillColor: '#a5d6a7',
     fillOpacity: 0.12
   }).addTo(map).bindTooltip(`<b>Circle 2 · Radius Urban (2.5 km)</b><br>RSUD, Pendidikan & Kota`, { direction: 'top' });
 
   const circle1 = L.circle(centerCoords, {
     radius: 1000,
-    color: '#71717f',
+    color: '#b48a3c',
     weight: 2.2,
     dashArray: '5, 5',
-    fillColor: '#a1a1ab',
+    fillColor: '#dfb96d',
     fillOpacity: 0.18
   }).addTo(map).bindTooltip(`<b>Circle 1 · Radius Inti (1.0 km)</b><br>Akses Jalan Kaki dari Kavling ${unit.id}`, { direction: 'top' });
 
@@ -10646,7 +10646,7 @@ function initDetailUnitLeafletMap(unit) {
       <strong class="umpc-title">Kavling ${unit.id} (${unit.type})</strong>
       <p class="umpc-meta">Luas Bangunan ${unit.lb} m² · Luas Tanah ${unit.lt} m²</p>
       <div class="umpc-status-row">
-        <span class="umpc-status" style="color:${unit.status === 'Tersedia' ? '#474750' : '#b91c1c'};">${unit.status}</span>
+        <span class="umpc-status" style="color:${unit.status === 'Tersedia' ? '#2d6a4f' : '#b91c1c'};">${unit.status}</span>
         <span class="umpc-price">Rp ${unit.priceMillion} Juta</span>
       </div>
     </div>
@@ -10676,7 +10676,7 @@ function initDetailUnitLeafletMap(unit) {
     const cMarker = L.marker(c.coords, { icon: cPinIcon, zIndexOffset: 2500 }).addTo(map);
     cMarker.bindPopup(`
       <div style="padding:6px 8px; font-family:var(--font-sans); text-align:center;">
-        <strong style="color:#202024; font-size:12px; display:block; margin-bottom:6px;">Klaster ${c.name}</strong>
+        <strong style="color:#11332a; font-size:12px; display:block; margin-bottom:6px;">Klaster ${c.name}</strong>
         <button type="button" class="btn-primary-forest" onclick="selectClusterFromMapAndGoToPackages('${c.key}')" style="padding:4px 10px; font-size:10.5px; border-radius:4px; cursor:pointer;">
           Pilih Paket Klaster Ini (Kembali ke Pilihan Paket)
         </button>
@@ -10695,7 +10695,7 @@ function initDetailUnitLeafletMap(unit) {
       : [-7.6706, 110.8393]; // Tokyo Gate
 
   L.polyline([centerCoords, nearestTargetCoords], {
-    color: '#a1a1ab',
+    color: '#dfb96d',
     weight: 3.5,
     dashArray: '6, 6',
     opacity: 0.95
@@ -11000,7 +11000,7 @@ function renderUnitDetailFullExtensions(unit) {
         </div>
 
         <div class="comp-position-highlight">
-          <div class="cph-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#474750" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="cph-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
           <div class="cph-body">
             <strong class="cph-title">${compData.positionTitle}</strong>
             <p class="cph-text">${compData.positionAdvantage}</p>
@@ -11012,7 +11012,7 @@ function renderUnitDetailFullExtensions(unit) {
           <ul class="cdb-list">
             ${compData.uniquePoints.map(pt => `
               <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#474750" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2d6a4f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>${pt}</span>
               </li>
             `).join('')}
@@ -11052,7 +11052,7 @@ function renderUnitDetailFullExtensions(unit) {
         </div>
         <div class="sp-meta-item">
           <span class="sp-lbl">Status Unit:</span>
-          <strong class="sp-val" style="color: ${unit.status === 'Tersedia' ? '#474750' : '#b91c1c'};">${unit.status}</strong>
+          <strong class="sp-val" style="color: ${unit.status === 'Tersedia' ? '#2d6a4f' : '#b91c1c'};">${unit.status}</strong>
         </div>
       </div>
       <div class="siteplan-action-row">
@@ -12861,14 +12861,14 @@ function buildCustomDenahSvg(layout) {
       const dim = getRoomPixelDimensions(room);
       const color = room.color || '#5c6860';
       const text = dim.w > 55 && dim.h > 45
-        ? `<text x="${(room.x + dim.w / 2).toFixed(1)}" y="${(room.y + dim.h / 2).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${Math.max(12, Math.min(20, dim.h / 3)).toFixed(0)}" fill="#2d2d33">${escapeBookingText(room.name || '')}</text>`
+        ? `<text x="${(room.x + dim.w / 2).toFixed(1)}" y="${(room.y + dim.h / 2).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${Math.max(12, Math.min(20, dim.h / 3)).toFixed(0)}" fill="#204035">${escapeBookingText(room.name || '')}</text>`
         : '';
       return `<rect x="${room.x}" y="${room.y}" width="${dim.w}" height="${dim.h}" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="3"></rect>${text}`;
     }).join('');
-    return `<g><text x="${x}" y="15" font-size="10.5" font-weight="700" letter-spacing="2" fill="#575762">LANTAI ${fl}</text><svg x="${x}" y="24" width="160" height="176" viewBox="0 0 ${bw} ${bh}" preserveAspectRatio="xMidYMin meet">${rects}</svg></g>`;
+    return `<g><text x="${x}" y="15" font-size="10.5" font-weight="700" letter-spacing="2" fill="#8a6a2f">LANTAI ${fl}</text><svg x="${x}" y="24" width="160" height="176" viewBox="0 0 ${bw} ${bh}" preserveAspectRatio="xMidYMin meet">${rects}</svg></g>`;
   }).join('');
   const width = 10 + floorNums.length * 180;
-  return `<svg class="pay-denah-svg" viewBox="0 0 ${width} 212" role="img" aria-label="Denah kustom tersimpan"><rect x="0" y="0" width="${width}" height="212" rx="8" fill="#efefef"></rect>${parts}</svg>`;
+  return `<svg class="pay-denah-svg" viewBox="0 0 ${width} 212" role="img" aria-label="Denah kustom tersimpan"><rect x="0" y="0" width="${width}" height="212" rx="8" fill="#f7f2e7"></rect>${parts}</svg>`;
 }
 
 function findSiteplanLotForOrder(data, unitId) {
@@ -15246,24 +15246,24 @@ const DENAHKU_LB_CONFIGS = {
     floors: {
       1: {
         rooms: [
-          { id: 'f1_r1', floor: 1, name: 'Taman Belakang', w: 3.5, l: 1.0, x: 0, y: 0, image: 'zen-garden.svg', type: 'garden', color: '#51515a', properties: [{ name: 'Batu Koral Zen', icon: '' }] },
+          { id: 'f1_r1', floor: 1, name: 'Taman Belakang', w: 3.5, l: 1.0, x: 0, y: 0, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Batu Koral Zen', icon: '' }] },
           { id: 'f1_r2', floor: 1, name: 'Kamar 1', w: 2.5, l: 2.0, x: 175, y: 0, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75', properties: [{ name: 'Kasur Single', icon: '' }] },
-          { id: 'f1_r3', floor: 1, name: 'Garasi Dalam', w: 2.5, l: 5.0, x: 0, y: 50, image: 'carport.svg', type: 'carport', color: '#42424a', properties: [{ name: 'Mobil SUV', icon: '' }] },
-          { id: 'f1_r4', floor: 1, name: 'Dapur Dining', w: 2.0, l: 2.0, x: 125, y: 100, image: 'kitchen-dining.svg', type: 'kitchen', color: '#494951', properties: [{ name: 'Kitchen Set', icon: '' }, { name: 'Meja Makan', icon: '' }] },
-          { id: 'f1_r5', floor: 1, name: 'Toilet 1', w: 1.5, l: 1.3, x: 225, y: 100, image: 'master-bathroom.svg', type: 'bathroom', color: '#45454c', properties: [{ name: 'Kloset & Shower', icon: '' }] },
-          { id: 'f1_r6', floor: 1, name: 'Toilet 2', w: 1.5, l: 1.3, x: 225, y: 165, image: 'master-bathroom.svg', type: 'bathroom', color: '#45454c', properties: [{ name: 'Kloset Sanitair', icon: '' }] },
-          { id: 'f1_r7', floor: 1, name: 'Ruang Tamu', w: 2.0, l: 2.0, x: 125, y: 200, image: 'living-room.svg', type: 'living', color: '#4a4a52', properties: [{ name: 'Sofa Japandi', icon: '' }] },
+          { id: 'f1_r3', floor: 1, name: 'Garasi Dalam', w: 2.5, l: 5.0, x: 0, y: 50, image: 'carport.svg', type: 'carport', color: '#3d4f45', properties: [{ name: 'Mobil SUV', icon: '' }] },
+          { id: 'f1_r4', floor: 1, name: 'Dapur Dining', w: 2.0, l: 2.0, x: 125, y: 100, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f', properties: [{ name: 'Kitchen Set', icon: '' }, { name: 'Meja Makan', icon: '' }] },
+          { id: 'f1_r5', floor: 1, name: 'Toilet 1', w: 1.5, l: 1.3, x: 225, y: 100, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371', properties: [{ name: 'Kloset & Shower', icon: '' }] },
+          { id: 'f1_r6', floor: 1, name: 'Toilet 2', w: 1.5, l: 1.3, x: 225, y: 165, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371', properties: [{ name: 'Kloset Sanitair', icon: '' }] },
+          { id: 'f1_r7', floor: 1, name: 'Ruang Tamu', w: 2.0, l: 2.0, x: 125, y: 200, image: 'living-room.svg', type: 'living', color: '#7a5a22', properties: [{ name: 'Sofa Japandi', icon: '' }] },
           { id: 'f1_r8', floor: 1, name: 'Tangga Bordes', w: 1.5, l: 1.4, x: 225, y: 230, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Akses Lantai 2', icon: '' }] },
-          { id: 'f1_r9', floor: 1, name: 'Carport 1', w: 2.5, l: 4.5, x: 0, y: 300, image: 'carport.svg', type: 'carport', color: '#42424a', properties: [{ name: 'Mobil Sedan', icon: '' }] },
-          { id: 'f1_r10', floor: 1, name: 'Teras Tabebuya', w: 3.5, l: 4.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#51515a', properties: [{ name: 'Pohon Tabebuya', icon: '' }] }
+          { id: 'f1_r9', floor: 1, name: 'Carport 1', w: 2.5, l: 4.5, x: 0, y: 300, image: 'carport.svg', type: 'carport', color: '#3d4f45', properties: [{ name: 'Mobil Sedan', icon: '' }] },
+          { id: 'f1_r10', floor: 1, name: 'Teras Tabebuya', w: 3.5, l: 4.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Pohon Tabebuya', icon: '' }] }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Kamar Utama', w: 3.5, l: 2.0, x: 125, y: 50, image: 'master-bedroom.svg', type: 'master_bed', color: '#474750', properties: [{ name: 'Kasur King Size', icon: '' }, { name: 'Meja Kerja', icon: '' }] },
-          { id: 'f2_r2', floor: 2, name: 'Kamar 2', w: 2.6, l: 3.0, x: 125, y: 150, image: 'master-bedroom.svg', type: 'master_bed', color: '#474750', properties: [{ name: 'Kasur Queen', icon: '' }, { name: 'Wardrobe', icon: '' }] },
+          { id: 'f2_r1', floor: 2, name: 'Kamar Utama', w: 3.5, l: 2.0, x: 125, y: 50, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur King Size', icon: '' }, { name: 'Meja Kerja', icon: '' }] },
+          { id: 'f2_r2', floor: 2, name: 'Kamar 2', w: 2.6, l: 3.0, x: 125, y: 150, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur Queen', icon: '' }, { name: 'Wardrobe', icon: '' }] },
           { id: 'f2_r3', floor: 2, name: 'Tangga Void', w: 0.9, l: 3.0, x: 255, y: 150, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Void Railing', icon: '' }] },
-          { id: 'f2_r4', floor: 2, name: 'Balkon Fasad', w: 2.6, l: 1.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#51515a', properties: [{ name: 'Area Santai', icon: '' }] }
+          { id: 'f2_r4', floor: 2, name: 'Balkon Fasad', w: 2.6, l: 1.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Area Santai', icon: '' }] }
         ]
       }
     },
@@ -15285,17 +15285,17 @@ const DENAHKU_LB_CONFIGS = {
     floors: {
       1: {
         rooms: [
-          { id: 'f1_r1', floor: 1, name: 'Living Room', w: 4.5, l: 3.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#4a4a52' },
-          { id: 'f1_r2', floor: 1, name: 'Dapur Dining', w: 3.5, l: 2.5, x: 175, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#494951' },
+          { id: 'f1_r1', floor: 1, name: 'Living Room', w: 4.5, l: 3.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Dapur Dining', w: 3.5, l: 2.5, x: 175, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
           { id: 'f1_r3', floor: 1, name: 'Kamar Tamu', w: 3.0, l: 2.5, x: 175, y: 120, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-          { id: 'f1_r4', floor: 1, name: 'Carport Teduh', w: 4.5, l: 3.0, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#42424a' }
+          { id: 'f1_r4', floor: 1, name: 'Carport Teduh', w: 4.5, l: 3.0, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Master Suite', w: 4.0, l: 3.5, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#474750' },
+          { id: 'f2_r1', floor: 2, name: 'Master Suite', w: 4.0, l: 3.5, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
           { id: 'f2_r2', floor: 2, name: 'Kamar Anak', w: 3.0, l: 3.0, x: 165, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-          { id: 'f2_r3', floor: 2, name: 'Kamar Mandi', w: 2.5, l: 2.0, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#45454c' }
+          { id: 'f2_r3', floor: 2, name: 'Kamar Mandi', w: 2.5, l: 2.0, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
         ]
       }
     },
@@ -15317,24 +15317,24 @@ const DENAHKU_LB_CONFIGS = {
     floors: {
       1: {
         rooms: [
-          { id: 'f1_r1', floor: 1, name: 'Taman Belakang', w: 3.5, l: 1.0, x: 0, y: 0, image: 'zen-garden.svg', type: 'garden', color: '#51515a', properties: [{ name: 'Batu Koral Zen', icon: '' }] },
+          { id: 'f1_r1', floor: 1, name: 'Taman Belakang', w: 3.5, l: 1.0, x: 0, y: 0, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Batu Koral Zen', icon: '' }] },
           { id: 'f1_r2', floor: 1, name: 'Kamar 1', w: 2.5, l: 2.0, x: 175, y: 0, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75', properties: [{ name: 'Kasur Single', icon: '' }] },
-          { id: 'f1_r3', floor: 1, name: 'Garasi Dalam', w: 2.5, l: 5.0, x: 0, y: 50, image: 'carport.svg', type: 'carport', color: '#42424a', properties: [{ name: 'Mobil SUV', icon: '' }] },
-          { id: 'f1_r4', floor: 1, name: 'Dapur Dining', w: 2.0, l: 2.0, x: 125, y: 100, image: 'kitchen-dining.svg', type: 'kitchen', color: '#494951', properties: [{ name: 'Kitchen Set', icon: '' }, { name: 'Meja Makan', icon: '' }] },
-          { id: 'f1_r5', floor: 1, name: 'Toilet 1', w: 1.5, l: 1.3, x: 225, y: 100, image: 'master-bathroom.svg', type: 'bathroom', color: '#45454c', properties: [{ name: 'Kloset & Shower', icon: '' }] },
-          { id: 'f1_r6', floor: 1, name: 'Toilet 2', w: 1.5, l: 1.3, x: 225, y: 165, image: 'master-bathroom.svg', type: 'bathroom', color: '#45454c', properties: [{ name: 'Kloset Sanitair', icon: '' }] },
-          { id: 'f1_r7', floor: 1, name: 'Ruang Tamu', w: 2.0, l: 2.0, x: 125, y: 200, image: 'living-room.svg', type: 'living', color: '#4a4a52', properties: [{ name: 'Sofa Japandi', icon: '' }] },
+          { id: 'f1_r3', floor: 1, name: 'Garasi Dalam', w: 2.5, l: 5.0, x: 0, y: 50, image: 'carport.svg', type: 'carport', color: '#3d4f45', properties: [{ name: 'Mobil SUV', icon: '' }] },
+          { id: 'f1_r4', floor: 1, name: 'Dapur Dining', w: 2.0, l: 2.0, x: 125, y: 100, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f', properties: [{ name: 'Kitchen Set', icon: '' }, { name: 'Meja Makan', icon: '' }] },
+          { id: 'f1_r5', floor: 1, name: 'Toilet 1', w: 1.5, l: 1.3, x: 225, y: 100, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371', properties: [{ name: 'Kloset & Shower', icon: '' }] },
+          { id: 'f1_r6', floor: 1, name: 'Toilet 2', w: 1.5, l: 1.3, x: 225, y: 165, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371', properties: [{ name: 'Kloset Sanitair', icon: '' }] },
+          { id: 'f1_r7', floor: 1, name: 'Ruang Tamu', w: 2.0, l: 2.0, x: 125, y: 200, image: 'living-room.svg', type: 'living', color: '#7a5a22', properties: [{ name: 'Sofa Japandi', icon: '' }] },
           { id: 'f1_r8', floor: 1, name: 'Tangga Bordes', w: 1.5, l: 1.4, x: 225, y: 230, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Akses Lantai 2', icon: '' }] },
-          { id: 'f1_r9', floor: 1, name: 'Carport 1', w: 2.5, l: 4.5, x: 0, y: 300, image: 'carport.svg', type: 'carport', color: '#42424a', properties: [{ name: 'Mobil Sedan', icon: '' }] },
-          { id: 'f1_r10', floor: 1, name: 'Teras Tabebuya', w: 3.5, l: 4.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#51515a', properties: [{ name: 'Pohon Tabebuya', icon: '' }] }
+          { id: 'f1_r9', floor: 1, name: 'Carport 1', w: 2.5, l: 4.5, x: 0, y: 300, image: 'carport.svg', type: 'carport', color: '#3d4f45', properties: [{ name: 'Mobil Sedan', icon: '' }] },
+          { id: 'f1_r10', floor: 1, name: 'Teras Tabebuya', w: 3.5, l: 4.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Pohon Tabebuya', icon: '' }] }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Kamar Utama', w: 3.5, l: 2.0, x: 125, y: 50, image: 'master-bedroom.svg', type: 'master_bed', color: '#474750', properties: [{ name: 'Kasur King Size', icon: '' }, { name: 'Meja Kerja', icon: '' }] },
-          { id: 'f2_r2', floor: 2, name: 'Kamar 2', w: 2.6, l: 3.0, x: 125, y: 150, image: 'master-bedroom.svg', type: 'master_bed', color: '#474750', properties: [{ name: 'Kasur Queen', icon: '' }, { name: 'Wardrobe', icon: '' }] },
+          { id: 'f2_r1', floor: 2, name: 'Kamar Utama', w: 3.5, l: 2.0, x: 125, y: 50, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur King Size', icon: '' }, { name: 'Meja Kerja', icon: '' }] },
+          { id: 'f2_r2', floor: 2, name: 'Kamar 2', w: 2.6, l: 3.0, x: 125, y: 150, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f', properties: [{ name: 'Kasur Queen', icon: '' }, { name: 'Wardrobe', icon: '' }] },
           { id: 'f2_r3', floor: 2, name: 'Tangga Void', w: 0.9, l: 3.0, x: 255, y: 150, image: 'home-office.svg', type: 'office', color: '#4a4063', properties: [{ name: 'Void Railing', icon: '' }] },
-          { id: 'f2_r4', floor: 2, name: 'Balkon Fasad', w: 2.6, l: 1.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#51515a', properties: [{ name: 'Area Santai', icon: '' }] }
+          { id: 'f2_r4', floor: 2, name: 'Balkon Fasad', w: 2.6, l: 1.5, x: 125, y: 300, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32', properties: [{ name: 'Area Santai', icon: '' }] }
         ]
       }
     },
@@ -15356,17 +15356,17 @@ const DENAHKU_LB_CONFIGS = {
     floors: {
       1: {
         rooms: [
-          { id: 'f1_r1', floor: 1, name: 'Ruang Keluarga', w: 4.5, l: 3.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#4a4a52' },
-          { id: 'f1_r2', floor: 1, name: 'Dapur Bar', w: 3.5, l: 3.0, x: 175, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#494951' },
-          { id: 'f1_r3', floor: 1, name: 'Taman Belakang', w: 3.5, l: 2.0, x: 175, y: 130, image: 'zen-garden.svg', type: 'garden', color: '#51515a' },
-          { id: 'f1_r4', floor: 1, name: 'Carport 2', w: 5.0, l: 3.0, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#42424a' }
+          { id: 'f1_r1', floor: 1, name: 'Ruang Keluarga', w: 4.5, l: 3.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Dapur Bar', w: 3.5, l: 3.0, x: 175, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+          { id: 'f1_r3', floor: 1, name: 'Taman Belakang', w: 3.5, l: 2.0, x: 175, y: 130, image: 'zen-garden.svg', type: 'garden', color: '#2e7d32' },
+          { id: 'f1_r4', floor: 1, name: 'Carport 2', w: 5.0, l: 3.0, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Kamar Utama', w: 4.5, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#474750' },
+          { id: 'f2_r1', floor: 2, name: 'Kamar Utama', w: 4.5, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
           { id: 'f2_r2', floor: 2, name: 'Kamar Anak', w: 3.5, l: 3.0, x: 175, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-          { id: 'f2_r3', floor: 2, name: 'Kamar Mandi', w: 2.5, l: 2.0, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#45454c' }
+          { id: 'f2_r3', floor: 2, name: 'Kamar Mandi', w: 2.5, l: 2.0, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
         ]
       }
     },
@@ -15388,18 +15388,18 @@ const DENAHKU_LB_CONFIGS = {
     floors: {
       1: {
         rooms: [
-          { id: 'f1_r1', floor: 1, name: 'Grand Living', w: 5.0, l: 4.0, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#4a4a52' },
-          { id: 'f1_r2', floor: 1, name: 'Dapur Island', w: 4.0, l: 3.0, x: 180, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#494951' },
+          { id: 'f1_r1', floor: 1, name: 'Grand Living', w: 5.0, l: 4.0, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Dapur Island', w: 4.0, l: 3.0, x: 180, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
           { id: 'f1_r3', floor: 1, name: 'Kamar Tamu', w: 3.5, l: 3.0, x: 180, y: 130, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
-          { id: 'f1_r4', floor: 1, name: 'Carport Kanopi', w: 5.0, l: 3.5, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#42424a' }
+          { id: 'f1_r4', floor: 1, name: 'Carport Kanopi', w: 5.0, l: 3.5, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Master Suite', w: 5.0, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#474750' },
+          { id: 'f2_r1', floor: 2, name: 'Master Suite', w: 5.0, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
           { id: 'f2_r2', floor: 2, name: 'Kamar Anak', w: 3.5, l: 3.0, x: 180, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
           { id: 'f2_r3', floor: 2, name: 'Kamar Studio', w: 3.0, l: 3.0, x: 180, y: 130, image: 'home-office.svg', type: 'office', color: '#4a4063' },
-          { id: 'f2_r4', floor: 2, name: 'Kamar Mandi', w: 2.5, l: 2.5, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#45454c' }
+          { id: 'f2_r4', floor: 2, name: 'Kamar Mandi', w: 2.5, l: 2.5, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
         ]
       }
     },
@@ -15421,18 +15421,18 @@ const DENAHKU_LB_CONFIGS = {
     floors: {
       1: {
         rooms: [
-          { id: 'f1_r1', floor: 1, name: 'Living Foyer', w: 5.5, l: 4.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#4a4a52' },
-          { id: 'f1_r2', floor: 1, name: 'Kitchen Dining', w: 4.5, l: 3.5, x: 180, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#494951' },
-          { id: 'f1_r3', floor: 1, name: 'Kamar VIP', w: 4.0, l: 3.0, x: 180, y: 140, image: 'master-bedroom.svg', type: 'master_bed', color: '#474750' },
-          { id: 'f1_r4', floor: 1, name: 'Garasi Dalam', w: 5.5, l: 3.5, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#42424a' }
+          { id: 'f1_r1', floor: 1, name: 'Living Foyer', w: 5.5, l: 4.5, x: 15, y: 15, image: 'living-room.svg', type: 'living', color: '#7a5a22' },
+          { id: 'f1_r2', floor: 1, name: 'Kitchen Dining', w: 4.5, l: 3.5, x: 180, y: 15, image: 'kitchen-dining.svg', type: 'kitchen', color: '#556b2f' },
+          { id: 'f1_r3', floor: 1, name: 'Kamar VIP', w: 4.0, l: 3.0, x: 180, y: 140, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
+          { id: 'f1_r4', floor: 1, name: 'Garasi Dalam', w: 5.5, l: 3.5, x: 15, y: 220, image: 'carport.svg', type: 'carport', color: '#3d4f45' }
         ]
       },
       2: {
         rooms: [
-          { id: 'f2_r1', floor: 2, name: 'Presidential Suite', w: 5.5, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#474750' },
+          { id: 'f2_r1', floor: 2, name: 'Presidential Suite', w: 5.5, l: 4.0, x: 15, y: 20, image: 'master-bedroom.svg', type: 'master_bed', color: '#2d6a4f' },
           { id: 'f2_r2', floor: 2, name: 'Kamar Anak', w: 4.0, l: 3.5, x: 180, y: 20, image: 'kid-bedroom.svg', type: 'kid_bed', color: '#2b5f75' },
           { id: 'f2_r3', floor: 2, name: 'Studio WFH', w: 3.5, l: 3.0, x: 180, y: 140, image: 'home-office.svg', type: 'office', color: '#4a4063' },
-          { id: 'f2_r4', floor: 2, name: 'Master Bath', w: 3.0, l: 2.5, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#45454c' }
+          { id: 'f2_r4', floor: 2, name: 'Master Bath', w: 3.0, l: 2.5, x: 15, y: 160, image: 'master-bathroom.svg', type: 'bathroom', color: '#206371' }
         ]
       }
     },
@@ -15529,21 +15529,21 @@ function switchPropertyCatalogCategory(catId, containerId) {
 }
 
 const ROOM_CATALOG_PALETTE = [
-  { type: 'master_bed', name: 'Kamar Utama', w: 3.5, l: 2.0, image: 'master-bedroom.svg', color: '#474750' },
+  { type: 'master_bed', name: 'Kamar Utama', w: 3.5, l: 2.0, image: 'master-bedroom.svg', color: '#2d6a4f' },
   { type: 'kid_bed', name: 'Kamar Anak', w: 2.5, l: 2.0, image: 'kid-bedroom.svg', color: '#2b5f75' },
-  { type: 'guest_bed', name: 'Kamar Tamu', w: 2.5, l: 2.5, image: 'master-bedroom.svg', color: '#4b4b53' },
-  { type: 'living', name: 'Ruang Keluarga', w: 2.5, l: 2.0, image: 'living-room.svg', color: '#4a4a52' },
-  { type: 'foyer', name: 'Foyer Depan', w: 2.0, l: 2.0, image: 'living-room.svg', color: '#5e5e69' },
-  { type: 'kitchen', name: 'Dapur Makan', w: 2.0, l: 2.0, image: 'kitchen-dining.svg', color: '#494951' },
-  { type: 'bathroom', name: 'Kamar Mandi', w: 1.5, l: 1.3, image: 'master-bathroom.svg', color: '#45454c' },
-  { type: 'ensuite_bath', name: 'KM Dalam', w: 2.0, l: 1.5, image: 'master-bathroom.svg', color: '#38383e' },
-  { type: 'carport', name: 'Carport 1', w: 2.5, l: 4.5, image: 'carport.svg', color: '#42424a' },
-  { type: 'carport_2', name: 'Carport 2', w: 5.0, l: 4.5, image: 'carport.svg', color: '#303035' },
-  { type: 'garden', name: 'Taman Belakang', w: 3.5, l: 1.0, image: 'zen-garden.svg', color: '#51515a' },
-  { type: 'front_garden', name: 'Taman Depan', w: 2.5, l: 1.5, image: 'zen-garden.svg', color: '#4b4b53' },
-  { type: 'balcony', name: 'Balkon Fasad', w: 2.6, l: 1.5, image: 'zen-garden.svg', color: '#51515a' },
+  { type: 'guest_bed', name: 'Kamar Tamu', w: 2.5, l: 2.5, image: 'master-bedroom.svg', color: '#386641' },
+  { type: 'living', name: 'Ruang Keluarga', w: 2.5, l: 2.0, image: 'living-room.svg', color: '#7a5a22' },
+  { type: 'foyer', name: 'Foyer Depan', w: 2.0, l: 2.0, image: 'living-room.svg', color: '#8c6d3b' },
+  { type: 'kitchen', name: 'Dapur Makan', w: 2.0, l: 2.0, image: 'kitchen-dining.svg', color: '#556b2f' },
+  { type: 'bathroom', name: 'Kamar Mandi', w: 1.5, l: 1.3, image: 'master-bathroom.svg', color: '#206371' },
+  { type: 'ensuite_bath', name: 'KM Dalam', w: 2.0, l: 1.5, image: 'master-bathroom.svg', color: '#1a535c' },
+  { type: 'carport', name: 'Carport 1', w: 2.5, l: 4.5, image: 'carport.svg', color: '#3d4f45' },
+  { type: 'carport_2', name: 'Carport 2', w: 5.0, l: 4.5, image: 'carport.svg', color: '#2b3a32' },
+  { type: 'garden', name: 'Taman Belakang', w: 3.5, l: 1.0, image: 'zen-garden.svg', color: '#2e7d32' },
+  { type: 'front_garden', name: 'Taman Depan', w: 2.5, l: 1.5, image: 'zen-garden.svg', color: '#386641' },
+  { type: 'balcony', name: 'Balkon Fasad', w: 2.6, l: 1.5, image: 'zen-garden.svg', color: '#2e7d32' },
   { type: 'office', name: 'Ruang Kerja', w: 2.0, l: 2.0, image: 'home-office.svg', color: '#4a4063' },
-  { type: 'stairs', name: 'Tangga Void', w: 1.5, l: 1.5, image: 'home-office.svg', color: '#4a4a53' },
+  { type: 'stairs', name: 'Tangga Void', w: 1.5, l: 1.5, image: 'home-office.svg', color: '#5e503f' },
   { type: 'laundry', name: 'Ruang Cuci', w: 2.0, l: 1.5, image: 'zen-garden.svg', color: '#4361ee' }
 ];
 
@@ -16273,7 +16273,7 @@ function renderDrawerRoomListHtml(containerId) {
       ${rooms.map(room => {
     const selected = room.id === selectedCustomRoomId;
     const propCount = (room.properties || []).length;
-    const swatchColor = /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(room.color || '') ? room.color : '#474750';
+    const swatchColor = /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(room.color || '') ? room.color : '#2d6a4f';
     return `
           <button type="button" class="studio-drawer-room-row ${selected ? 'is-active' : ''}" onclick="selectCustomRoomFromDrawer('${room.id}', '${containerId}')">
             <span class="studio-drawer-room-swatch" style="background:${swatchColor};"></span>
@@ -16640,9 +16640,9 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
 
       <!-- View 1: Standard Blueprint Render -->
       <div id="${targetContainerId}_denahStandardView" style="display: ${!isCustomDenahStudioActive ? 'block' : 'none'};">
-        <div class="standard-denah-img-wrap" style="position:relative; border-radius:10px; overflow:hidden; border:1px solid rgba(32, 32, 36, 0.15); background:#1a1a1d; text-align:center;">
+        <div class="standard-denah-img-wrap" style="position:relative; border-radius:10px; overflow:hidden; border:1px solid rgba(17,51,42,0.15); background:#15221b; text-align:center;">
           <img src="${cfg.blueprintImg}" alt="Denah Arsitek ${cfg.title}" style="width:100%; max-height:420px; object-fit:contain; display:block; margin:0 auto;" />
-          <div style="position:absolute; bottom:10px; right:12px; background:rgba(32, 32, 36, 0.85); color:#a1a1ab; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:700;">
+          <div style="position:absolute; bottom:10px; right:12px; background:rgba(17,51,42,0.85); color:#dfb96d; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:700;">
             ${cfg.title} · 2 Lantai
           </div>
         </div>
@@ -16651,8 +16651,8 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
 
         <div class="denah-room-breakdown-list" style="margin-top:12px; display:grid; grid-template-columns:repeat(2, 1fr); gap:6px;">
           ${cfg.specs.map(s => `
-            <div class="spec-pill" style="background:#f4f4f4; padding:8px 10px; border-radius:6px; font-size:11px;">
-              <strong style="display:block; color:#202024;">${s.name}</strong>
+            <div class="spec-pill" style="background:#f2f6f4; padding:8px 10px; border-radius:6px; font-size:11px;">
+              <strong style="display:block; color:#11332a;">${s.name}</strong>
               <span style="color:#6a7c71;">${s.dim}</span>
             </div>
           `).join('')}
@@ -16951,14 +16951,14 @@ function renderRoomInspectorHtml(containerId = 'room4DenahkuStudioContainer') {
   return `
     <div class="rib-header">
       <span class="rib-title">PENGATURAN RUANGAN TERPILIH (LT. ${currentCustomizerFloor}):</span>
-      <span style="font-size:10px; color:#474750; font-weight:700;">${(room.w * room.l).toFixed(1)} m²</span>
+      <span style="font-size:10px; color:#2d6a4f; font-weight:700;">${(room.w * room.l).toFixed(1)} m²</span>
     </div>
 
     <!-- 4-Side Room Stepper Controls (Utara, Selatan, Barat, Timur) -->
     <div class="rib-side-steppers-container">
       <div class="rib-side-steppers-title">
         <span>UBAH UKURAN PER SISI (4 ARAH):</span>
-        <span style="font-size:8.5px; color:#474750; font-weight:700;">± 0.5 m / klik</span>
+        <span style="font-size:8.5px; color:#2d6a4f; font-weight:700;">± 0.5 m / klik</span>
       </div>
       <div class="rib-side-steppers-grid">
         <div class="rib-side-card">
@@ -17697,7 +17697,7 @@ function placeCustomRoomOnFloor(spec, containerId, dropPoint = null) {
     x: validPos.x,
     y: validPos.y,
     type: spec.type,
-    color: spec.color || '#42424a',
+    color: spec.color || '#3d4f45',
     properties: initialProp
   };
 
