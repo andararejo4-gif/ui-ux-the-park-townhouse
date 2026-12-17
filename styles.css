@@ -40513,3 +40513,17 @@ body {
     font-size: 13.5px !important;
   }
 }
+
+#panelBeranda h2.section-card-title,
+#panelBeranda h3.section-card-title,
+#panelBeranda .landing-section-card h2.section-card-title,
+#panelBeranda .landing-section-card h3.section-card-title,
+#panelBeranda h3.bpu-title,
+#panelBeranda .beranda-paket-unit h3.bpu-title {
+  font-family: var(--font-display) !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.014em !important;
+  color: #11332a !important;
+}

@@ -6131,3 +6131,10 @@ ode css_check.js (depth: 0, bad: []) lulus; Playwright di 360/375/390/414/768/12
 - Changes: `app.js` menulis ulang `initLandingCoverflow()` dengan posisi relatif melingkar (`data-pos="center|prev|next"`), kartu awal indeks 0, auto-scroll 3800 ms yang jeda saat hover/focus/touch, klik kartu samping memusatkan kartu, dan menghapus pembuatan `.social-coverflow-controls`. `styles.css` menghapus rule `.social-coverflow-controls`/`.social-coverflow-btn` dan menyempurnakan stage 3D Coverflow serta meta terpusat di bawah kartu. `index.html` memperbarui eyebrow ke `POSTINGAN TERAKHIR` dan query aset ke `v=20261217_social_coverflow_autoscroll`.
 - Verification: `node --check app.js` dan `node css_check.js` (`depth: 0, bad: [], bytes: 888816`) lulus; Playwright di 360/375/390/414/768/1280 px lulus dengan `controlsCount: 0`, auto-advance terverifikasi, klik kartu samping memusatkan kartu, nol overflow horizontal, nol console error; screenshot 390 px dan 1280 px direview.
 - Status: done
+
+### [2026-12-17] Progress #389: Samakan font judul section Beranda dengan h3.bhs-title
+
+- Context: Pengguna meminta font `h2.section-card-title`, `h3.bpu-title`, dan `h3.section-card-title` di halaman Beranda diubah agar sama dengan `h3.bhs-title`.
+- Changes: `styles.css` menambah aturan akhir pada `#panelBeranda` untuk `h2.section-card-title`, `h3.section-card-title`, dan `h3.bpu-title` agar memakai `font-family: var(--font-display)`, `font-size: 17px`, `font-weight: 600`, `line-height: 1.28`, `letter-spacing: -0.014em`, dan `color: #11332a`. `index.html` memperbarui query `styles.css?v=20261217_beranda_heading_bhs_font`.
+- Verification: `node css_check.js` (`depth: 0, bad: []`, bytes 889312) lulus; Playwright (Edge headless) di 360/375/390/414/1280 px mengonfirmasi 7 target judul di `#panelBeranda` identik dengan `h3.bhs-title` (`mismatches: []`) dan `overflowX: false` (terdapat 1 error pra-ada di `app.js:4417` yang tidak terkait).
+- Status: done
