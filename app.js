@@ -4273,8 +4273,13 @@ function initPillarDialog() {
   };
 
   items.forEach((item) => {
-    const trigger = item.querySelector('.pillar-open-btn');
-    if (trigger) trigger.addEventListener('click', () => open(item));
+    item.addEventListener('click', () => open(item));
+    item.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open(item);
+      }
+    });
   });
 
   document.getElementById('pillarDialogClose')?.addEventListener('click', () => dialog.close());
@@ -13243,6 +13248,7 @@ function recordWebsiteVisit() {
 
 window.addEventListener('DOMContentLoaded', async () => {
   recordWebsiteVisit();
+  initPillarDialog();
   await loadLotOverrides();
   refreshAccountButton();
   initRoomBottomBarObserver();

@@ -1557,7 +1557,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               </div>
 
               <div class="invest-pillars-grid">
-                <div class="invest-pillar-item">
+                <div class="invest-pillar-item" data-cta="units" role="button" tabindex="0">
                   <div class="pillar-img-box">
                     <img src="assets/drive/aerial-drone.jpeg?v=20261203_official_renders" alt="30 Keluarga Bertetangga"
                       class="pillar-thumb-img" />
@@ -1568,7 +1568,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <div class="pillar-desc">Enclave privat Japandi 30 unit.</div>
                   </div>
                 </div>
-                <div class="invest-pillar-item">
+                <div class="invest-pillar-item" data-cta="surat" role="button" tabindex="0">
                   <div class="pillar-img-box">
                     <img src="assets/drive/clubhouse-official.jpg?v=20261203_official_renders"
                       alt="99 Keunggulan Kawasan" class="pillar-thumb-img" />
@@ -1580,7 +1580,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </div>
                 </div>
 
-                <div class="invest-pillar-item">
+                <div class="invest-pillar-item" data-cta="whatsapp" role="button" tabindex="0">
                   <div class="pillar-img-box">
                     <img src="assets/drive/house.jpeg?v=20261203_official_renders" alt="Booking Perdana Rp 5 Juta"
                       class="pillar-thumb-img" />
@@ -1591,7 +1591,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <div class="pillar-desc">Pilih dan kunci kavling favorit Anda.</div>
                   </div>
                 </div>
-                <div class="invest-pillar-item">
+                <div class="invest-pillar-item" data-cta="map" role="button" tabindex="0">
                   <div class="pillar-img-box">
                     <img src="assets/drive/gate-senja.jpg?v=20261203_official_renders"
                       alt="Berada di Pusat Kota Sukoharjo" class="pillar-thumb-img" loading="lazy" />
@@ -1603,6 +1603,30 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </div>
                 </div>
               </div>
+
+              <dialog class="pillar-dialog" id="pillarDialog" aria-labelledby="pillarDialogTitle">
+                <div class="pillar-dialog-panel">
+                  <div class="pillar-dialog-media">
+                    <img id="pillarDialogImg" src="" alt="" />
+                    <span class="pillar-dialog-badge" id="pillarDialogBadge"></span>
+                    <button type="button" class="pillar-dialog-close" id="pillarDialogClose" aria-label="Tutup dialog">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                        aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="pillar-dialog-body">
+                    <h3 class="pillar-dialog-title" id="pillarDialogTitle"></h3>
+                    <p class="pillar-dialog-desc" id="pillarDialogDesc"></p>
+                    <div class="pillar-dialog-actions">
+                      <button type="button" class="btn-primary-forest" id="pillarDialogCta"></button>
+                      <button type="button" class="pillar-dialog-dismiss" id="pillarDialogDismiss">Tutup</button>
+                    </div>
+                  </div>
+                </div>
+              </dialog>
             </div>
 
             <!-- Compact Cinematic Atmosphere Showcase (Aspect 16:9, max-height 220px) -->

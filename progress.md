@@ -6032,3 +6032,10 @@
 - Changes: `index.html` menghapus 6 tag pembuka duplikat `.unit-detail-section-card` dan merapikan penutup `</div>` di `#unitDetailUnifiedCard` sehingga seluruh section berada sejajar sebagai `.unit-detail-section-item`.
 - Verification: Playwright di `390` & `1440` px lulus (`errs: []`, `overflow: false`, seluruh 6 blok detail unit dan `.unit-detail-sticky-bar` tampil penuh dengan tinggi `2038px` / `2312px`).
 - Status: done
+
+### [2026-12-17] Progress #379: Aktifkan pop-up dialog pada 4 kartu .invest-pillars-grid
+
+- Context: Pengguna meminta klik pada 4 item di `.invest-pillars-grid` memunculkan pop-up detail (`#pillarDialog`).
+- Changes: `index.html` menambahkan `data-cta`, `role="button"`, `tabindex="0"` pada 4 `.invest-pillar-item` serta elemen `<dialog class="pillar-dialog" id="pillarDialog">` dengan `#pillarDialogImg`, `#pillarDialogBadge`, `#pillarDialogTitle`, `#pillarDialogDesc`, `#pillarDialogCta`, `#pillarDialogClose`, `#pillarDialogDismiss`. `app.js` mengikat event click dan keyboard (`Enter`/`Space`) langsung pada `.invest-pillar-item` di `initPillarDialog()` serta memanggilnya saat `DOMContentLoaded`. `styles.css` memberi `cursor: pointer` pada `.invest-pillar-item` dan latar `#ffffff` neutral pada `.pillar-dialog-panel`.
+- Verification: `node --check app.js`, `node css_check.js` (`depth: 0, bad: []`), dan Playwright di `390px` lulus untuk seluruh 4 kartu (`errs: []`, `open: true`, `closedAfter: false`).
+- Status: done

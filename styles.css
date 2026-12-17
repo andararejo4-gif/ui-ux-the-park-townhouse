@@ -38909,3 +38909,16 @@ body {
     padding-top: 77px !important;
   }
 }
+
+.invest-pillars-grid .invest-pillar-item {
+  cursor: pointer;
+}
+
+.pillar-dialog {
+  margin: auto;
+}
+
+.pillar-dialog-panel {
+  background: #ffffff !important;
+  border-color: #e5e5e5 !important;
+}
