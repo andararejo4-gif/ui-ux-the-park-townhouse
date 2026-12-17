@@ -38961,14 +38961,24 @@ body {
 
 .phone-shell,
 #phoneShell:not(.has-landing-active) {
-  background-color: #f6f3ec !important;
+  background-color: #ffffff !important;
 }
 
-.app-main {
-  background: transparent;
+.app-main,
+#appMain {
+  background: #ffffff !important;
 }
 
-.room-section {
+.room-section,
+.room-section.room-peta-section,
+#room-1,
+#room-2,
+#room-3,
+#room-4,
+#room-5,
+#room-6,
+#room-7 {
+  background: #ffffff !important;
   color: #16241c;
 }
 

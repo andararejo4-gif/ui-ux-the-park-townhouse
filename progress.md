@@ -6067,3 +6067,10 @@
 - Changes: `styles.css` di-restore dari backup pre-neutral lalu ditambah override light theme Room 1-7 (kanvas krem `#f6f3ec`, kartu putih border `#e6dfd2`, teks `#16241c`/`#5c6860`, aksen forest green `#11332a` dan gold `#9d7837`, filter/quiz/payment/tab/chip/kavling pill terang, bottom bar hijau gradien). Semua `'Poppins'`/`'Crimson Pro'` diganti Commissioner (`--font-display: var(--font-sans)`), Google Fonts hanya Commissioner + Cormorant Garamond; ukuran/ketebalan wordmark `.brand-name`, `.brand-title`, `.brand-subtitle`, `.opening-brand-title`, `.opening-brand-sub`, `.footer-title` disesuaikan. `index.html` query aset `styles.css?v=20261217_restored_palette_light_rooms` dan `app.js?v=20261217_restored_palette_light_rooms`. `app.js` memuat ulang fix bug count-up `target`. `admin.html`/`admin.css` memakai Commissioner.
 - Verification: `node --check app.js`, `node --check admin.js`, `node --check server.js` lulus; `node css_check.js` lulus (`depth: 0, bad: [], bytes: 864873`); `node scratch/light-theme-check.js` SUMMARY PASS untuk 360/375/390/414/1440 (landing 5 tab + Room 1-7: nol overflow horizontal, font Commissioner semua teks kecuali wordmark, nol kontras rusak, nol console error); screenshot `scratch/room-{1..7}-*.png` dan `scratch/room-{2..7}-*-s*.png` direview.
 - Status: done
+
+### [2026-12-17] Progress #380: Samakan background Room 1–7 dengan Beranda (#ffffff)
+
+- Context: Pengguna meminta background Room 1–7 disamakan dengan halaman Beranda menggunakan warna `#ffffff`.
+- Changes: `styles.css` mengganti background `.phone-shell`, `#phoneShell:not(.has-landing-active)`, `.app-main`, `#appMain`, `.room-section`, `.room-section.room-peta-section`, dan `#room-1`..`#room-7` menjadi `#ffffff`.
+- Verification: `node css_check.js` (`depth: 0, bad: []`) dan Playwright di `390` & `1440` px lulus untuk Room 1–7 (`shellBg`, `mainBg`, `secBg` semua `rgb(255, 255, 255)`, `overflow: false`).
+- Status: done
