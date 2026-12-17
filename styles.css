@@ -38789,3 +38789,124 @@ body {
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
+
+/* Unified 61px fixed navbar and identical navbar-to-scroll gap across
+   Katalog Unit, Fasilitas, Surat Cinta, Site Plan, Detail Unit, and Unit Tersimpan */
+.unit-navbar-header,
+.fasilitas-subpage-header,
+.siteplan-navbar-header,
+#panelSitePlan .siteplan-navbar-header,
+.surat-navbar-header,
+.unit-detail-floating-header,
+.saved-page-topbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 61px !important;
+  min-height: 61px !important;
+  max-height: 61px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(223, 185, 109, 0.28) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25) !important;
+  z-index: 99999 !important;
+}
+
+.saved-page-topbar .btn-detail-nav-back {
+  position: absolute !important;
+  left: 8px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.saved-page-topbar .saved-page-title {
+  max-width: calc(100% - 112px) !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+
+#panelUnit,
+#panelFasilitas,
+#panelSuratCinta,
+#panelSitePlan {
+  padding-top: 0 !important;
+}
+
+#panelUnit .unit-catalog-page-container,
+#panelFasilitas .fasilitas-main-hub,
+#panelFasilitas .fasilitas-subpage,
+#panelSuratCinta .surat-magazine-container,
+#panelSitePlan .siteplan-page-container,
+#unitDetailView,
+#unitDetailView.unit-detail-page-container,
+#unitDetailView.unit-detail-page-container.has-unit-showcase,
+.saved-units-page .saved-page-scroll {
+  padding-top: 75px !important;
+  margin-top: 0 !important;
+}
+
+#panelUnit .katalog-package-section,
+#panelFasilitas .fasilitas-cluster-bar-wrap,
+#panelSuratCinta .surat-concept-filter-wrap,
+#panelSitePlan .siteplan-cluster-bar-wrap,
+#unitDetailView .unit-detail-hero-stage,
+.saved-units-page .saved-page-hero {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+@media (min-width: 768px) {
+  .unit-navbar-header,
+  .fasilitas-subpage-header,
+  .surat-navbar-header {
+    display: none !important;
+  }
+
+  .siteplan-navbar-header,
+  #panelSitePlan .siteplan-navbar-header,
+  .unit-detail-floating-header,
+  .saved-page-topbar {
+    padding: 0 24px !important;
+  }
+
+  #panelUnit .unit-catalog-page-container,
+  #panelFasilitas .fasilitas-main-hub,
+  #panelFasilitas .fasilitas-subpage,
+  #panelSuratCinta .surat-magazine-container {
+    padding-top: 16px !important;
+  }
+
+  #panelUnit .unit-catalog-page-container > .katalog-package-section,
+  #panelFasilitas .fasilitas-subpage .fasilitas-cluster-bar-wrap,
+  #panelSuratCinta .surat-magazine-container > .surat-concept-filter-wrap,
+  #panelSitePlan .siteplan-page-container > .siteplan-cluster-bar-wrap {
+    margin-top: 0 !important;
+  }
+
+  #panelSitePlan .siteplan-page-container,
+  #unitDetailView,
+  #unitDetailView.unit-detail-page-container,
+  #unitDetailView.unit-detail-page-container.has-unit-showcase,
+  .saved-units-page .saved-page-scroll {
+    padding-top: 77px !important;
+  }
+}

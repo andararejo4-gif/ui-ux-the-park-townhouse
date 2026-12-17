@@ -6011,3 +6011,10 @@
 - Changes: `app.js` meneruskan `this` dari `.nearby-facility-card` ke `openFacilityDetail()`, melakukan `scrollIntoView({ behavior: 'smooth', block: 'center' })` ke `#berandaMapVisualCard` / `#mapVisualCard`, memakai `zoomToShowLayer` (bila di dalam cluster) + `flyTo`, serta menerapkan `.is-active-pin` setelah `moveend`.
 - Verification: `node --check app.js` dan Playwright di `390px` lulus (`targetId: "stadion-gelora"`, `inView: true`, `activePinId: "stadion-gelora"`, `zoom: 16`, `overflow: false`).
 - Status: done
+
+### [2026-12-17] Progress #376: Samakan jarak layar scroll dan navbar di 6 halaman (mobile & desktop)
+
+- Context: Jarak antara navbar dan area scroll belum seragam antara Katalog Unit, Fasilitas, Surat Cinta, Site Plan, Detail Unit, dan Unit Tersimpan pada mobile maupun desktop.
+- Changes: `styles.css` menyamakan seluruh navbar subhalaman (termasuk `.saved-page-topbar`) pada tinggi `61px` fixed di mobile dengan `padding-top: 75px` (`gap: 14px`) pada kontainer scroll dan reset `margin-top`/`padding-top` anak pertama. Di desktop (`>= 768px`), tab dengan `.landing-navbar` memakai `padding-top: 16px`, sedangkan halaman dengan header fixed (`.siteplan-navbar-header`, `.unit-detail-floating-header`, `.saved-page-topbar`) memakai `padding-top: 77px` (`gap: 16px`). `index.html` menghapus tag `<script src="app.js">` duplikat.
+- Verification: `node css_check.js` (`depth: 0, bad: []`), `node --check app.js`, dan Playwright di `390` & `1440` px lulus untuk seluruh 6 halaman (`navH: 61`, `gap: 14` mobile / `16` desktop, `errs: []`, `overflow: false`).
+- Status: done
