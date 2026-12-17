@@ -4611,18 +4611,21 @@ function initBerandaPackageRotation() {
   stage.innerHTML = BERANDA_PACKAGES.map((pkg, i) => `
     <button type="button" class="showcase-diamond-card"${i === 0 ? ' id="berandaPackageCard"' : ''}
       onclick="switchLandingTab('Unit')" aria-label="Buka katalog unit untuk ${pkg.title}">
-      <img src="${pkg.img}" alt="${pkg.alt}" class="sdc-bg" loading="lazy" />
-      <span class="sdc-scrim"></span>
-      <span class="sdc-content">
+      <span class="sdc-media">
+        <img src="${pkg.img}" alt="${pkg.alt}" class="sdc-bg" loading="lazy" />
         <span class="sdc-badge">${pkg.badge}</span>
-        <span class="sdc-title">${pkg.title}</span>
-        <span class="sdc-specs">${pkg.specs}</span>
-        <span class="sdc-price-row">
-          <span class="sdc-price-prefix">Mulai</span>
-          <strong class="sdc-price">${pkg.price}</strong>
+      </span>
+      <span class="sdc-content">
+        <span class="sdc-text">
+          <span class="sdc-title">${pkg.title}</span>
+          <span class="sdc-specs">${pkg.specs}</span>
+          <span class="sdc-price-row">
+            <span class="sdc-price-prefix">Mulai</span>
+            <strong class="sdc-price">${pkg.price}</strong>
+          </span>
         </span>
-        <span class="sdc-cta">Buka Katalog Unit
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+        <span class="sdc-cta" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M5 12h14"></path>
             <path d="M13 6l6 6-6 6"></path>
           </svg>
