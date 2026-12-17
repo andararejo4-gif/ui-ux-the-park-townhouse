@@ -5969,3 +5969,10 @@
 - Changes: `index.html` menghapus elemen `#showcaseStatsKicker` di dalam `#showcaseStatsPanel` (`app.js` sudah memiliki guard `if (kicker)`).
 - Verification: Playwright di `390` dan `1440` px lulus (`kickerCount: 0`, `gridItems: 6`, `overflow: false`).
 - Status: done
+
+### [2026-12-17] Progress #371: Aktifkan auto-scroll horizontal pada .social-latest-grid dan .testimonial-cards-grid
+
+- Context: Pengguna meminta `.social-latest-grid.is-carousel-track` dan `.testimonial-cards-grid.is-carousel-track` melakukan auto-scroll ke samping.
+- Changes: `app.js` mengaktifkan `auto: true` (`interval: 4200` untuk `.social-latest-grid` dan `interval: 4500` untuk `.testimonial-cards-grid`) di `initLandingCarousels()`.
+- Verification: `node --check app.js` dan Playwright di `390px` lulus (`before: {socialLeft: 1, testLeft: 1}`, `after: {socialLeft: 321, testLeft: 371, overflow: false}`).
+- Status: done

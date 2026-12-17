@@ -4207,10 +4207,14 @@ function setupLandingCarousel(track, options = {}) {
 function initLandingCarousels() {
   setupLandingCarousel(document.querySelector('#panelBeranda .social-latest-grid'), {
     controls: false,
+    auto: true,
+    interval: 4200,
     label: 'Postingan terbaru media sosial'
   });
   setupLandingCarousel(document.querySelector('#panelBeranda .testimonial-cards-grid'), {
     controls: false,
+    auto: true,
+    interval: 4500,
     label: 'Testimoni pembeli'
   });
 }
