@@ -6039,3 +6039,10 @@
 - Changes: `index.html` menambahkan `data-cta`, `role="button"`, `tabindex="0"` pada 4 `.invest-pillar-item` serta elemen `<dialog class="pillar-dialog" id="pillarDialog">` dengan `#pillarDialogImg`, `#pillarDialogBadge`, `#pillarDialogTitle`, `#pillarDialogDesc`, `#pillarDialogCta`, `#pillarDialogClose`, `#pillarDialogDismiss`. `app.js` mengikat event click dan keyboard (`Enter`/`Space`) langsung pada `.invest-pillar-item` di `initPillarDialog()` serta memanggilnya saat `DOMContentLoaded`. `styles.css` memberi `cursor: pointer` pada `.invest-pillar-item` dan latar `#ffffff` neutral pada `.pillar-dialog-panel`.
 - Verification: `node --check app.js`, `node css_check.js` (`depth: 0, bad: []`), dan Playwright di `390px` lulus untuk seluruh 4 kartu (`errs: []`, `open: true`, `closedAfter: false`).
 - Status: done
+
+### [2026-12-17] Progress #380: Hapus tombol Tutup .pillar-dialog-dismiss dan duplikat #pillarDialog
+
+- Context: Pengguna meminta menghapus tulisan `Tutup` (`class="pillar-dialog-dismiss"`) pada pop-up `.pillar-dialog-panel`.
+- Changes: `index.html` menghapus blok `<dialog class="pillar-dialog" id="pillarDialog">` duplikat yang berisi `<button type="button" class="pillar-dialog-dismiss" id="pillarDialogDismiss">Tutup</button>`, menyisakan satu `#pillarDialog` tanpa tombol `Tutup`.
+- Verification: `Select-String` pada `index.html` memastikan hanya satu `id="pillarDialog"` (baris 1607) dan nol `.pillar-dialog-dismiss`, serta `node css_check.js` lulus (`depth: 0, bad: []`).
+- Status: done
