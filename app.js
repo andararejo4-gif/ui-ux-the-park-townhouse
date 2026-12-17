@@ -9348,17 +9348,14 @@ function openFacilityDetail(id, btnEl, isBeranda = false) {
     });
   }
 
-  // 2. Fly smoothly to target spot
-  const activeMap = isBeranda ? berandaLeafletMapInstance : parkMap;
-  if (activeMap) {
-    const latOffset = item.latLng[0] - 0.0022;
-    const targetZoom = item.distance > 5 ? 14.5 : 15.5;
-    activeMap.flyTo([latOffset, item.latLng[1]], targetZoom, { animate: true, duration: 0.8 });
+  // 2. Scroll map card into view when triggered from nearby list, then focus marker
+  const rootContainer = isBeranda ? document.getElementById('berandaMapVisualCard') : document.getElementById('mapVisualCard');
+  if (rootContainer && btnEl && btnEl.classList && btnEl.classList.contains('nearby-facility-card')) {
+    rootContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  // 3. Highlight pin on active map container
-  const rootContainer = isBeranda ? document.getElementById('berandaMapVisualCard') : document.getElementById('mapVisualCard');
-  if (rootContainer) {
+  const highlightActivePin = () => {
+    if (!rootContainer) return;
     rootContainer.querySelectorAll('.facility-pin-divicon').forEach((pin) => {
       pin.classList.remove('is-active-pin');
     });
@@ -9366,7 +9363,28 @@ function openFacilityDetail(id, btnEl, isBeranda = false) {
     if (activePinEl) {
       activePinEl.classList.add('is-active-pin');
     }
+  };
+
+  const activeMap = isBeranda ? berandaLeafletMapInstance : parkMap;
+  const markerList = isBeranda ? berandaFacilityMarkersList : parkFacilityMarkersList;
+  const matchedEntry = Array.isArray(markerList) ? markerList.find((m) => m && m.data && m.data.id === id) : null;
+
+  if (activeMap) {
+    const latOffset = item.latLng[0] - 0.0014;
+    const targetZoom = item.distance > 5 ? 15 : 16;
+    const focusTarget = () => {
+      activeMap.flyTo([latOffset, item.latLng[1]], targetZoom, { animate: true, duration: 0.75 });
+      activeMap.once('moveend', highlightActivePin);
+    };
+    if (matchedEntry && matchedEntry.marker && matchedEntry.marker._tptClusterGroup && typeof matchedEntry.marker._tptClusterGroup.zoomToShowLayer === 'function') {
+      matchedEntry.marker._tptClusterGroup.zoomToShowLayer(matchedEntry.marker, focusTarget);
+    } else {
+      focusTarget();
+    }
   }
+
+  // 3. Highlight pin immediately if already visible
+  highlightActivePin();
 
   // 4. Open location detail card
   openLocationCard(item, false, isBeranda);
@@ -20174,7 +20192,7 @@ function renderNearbyListForContext(ctxKey, filterCategory = 'all', filterRadius
     const distanceText = distanceMatch ? distanceMatch[0].replace(/\s+/g, ' ') : '';
     const etaText = estimateNearbyEta(loc.distance);
     return `
-    <div class="nearby-facility-card" data-facility="${loc.id}" onclick="openFacilityDetail('${loc.id}', null, ${cfg.isBeranda})" role="button" tabindex="0">
+    <div class="nearby-facility-card" data-facility="${loc.id}" onclick="openFacilityDetail('${loc.id}', this, ${cfg.isBeranda})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFacilityDetail('${loc.id}',this,${cfg.isBeranda});}" role="button" tabindex="0">
       <div class="nearby-facility-top">
         <span class="nearby-facility-name">${loc.name}</span>
         <span class="nearby-cat-pill cat-${loc.catSlug}">${loc.category.split(' ')[0]}</span>

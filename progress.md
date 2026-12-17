@@ -6004,3 +6004,10 @@
 - Changes: `app.js` memperbarui `initBerandaPackageRotation()` untuk merender seluruh 3 kartu paket (`BERANDA_PACKAGES`: Platinum, Diamond, Gold) ke dalam `.bpu-stage` dan menghubungkannya ke `setupLandingCarousel` (`auto: true, interval: 4200, controls: false`). `styles.css` menata `.beranda-paket-unit .bpu-stage.is-carousel-track` sebagai track scroll-snap horizontal penuh per kartu.
 - Verification: `node --check app.js`, `node css_check.js` (`depth: 0, bad: []`), dan Playwright di `390px` lulus (`slides: 3`, `["PAKET PLATINUM","PAKET DIAMOND","PAKET GOLD"]`, `left` bergeser `0 -> 370`, `overflow: false`).
 - Status: done
+
+### [2026-12-17] Progress #375: Scroll ke .map-visual-card dan fokus pin saat titik .nearby-facilities-grid diklik
+
+- Context: Pengguna meminta klik pada item di `.nearby-facilities-grid` otomatis scroll ke `.map-visual-card.is-hero-tall` dan memfokuskan peta pada titik yang dipilih.
+- Changes: `app.js` meneruskan `this` dari `.nearby-facility-card` ke `openFacilityDetail()`, melakukan `scrollIntoView({ behavior: 'smooth', block: 'center' })` ke `#berandaMapVisualCard` / `#mapVisualCard`, memakai `zoomToShowLayer` (bila di dalam cluster) + `flyTo`, serta menerapkan `.is-active-pin` setelah `moveend`.
+- Verification: `node --check app.js` dan Playwright di `390px` lulus (`targetId: "stadion-gelora"`, `inView: true`, `activePinId: "stadion-gelora"`, `zoom: 16`, `overflow: false`).
+- Status: done
