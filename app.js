@@ -11834,6 +11834,12 @@ function initProductCardAutoSliders() {
    -------------------------------------------------------------------------- */
 const LANDING_VIDEO_SCENES = [
   {
+    img: 'assets/drive/house.jpeg?v=20261203_official_renders',
+    label: 'FASAD JAPANDI',
+    meta: 'Japandi',
+    desc: 'Kayu ulin, semen ekspos aci & Tabebuya.'
+  },
+  {
     img: 'assets/drive/interior-living.jpg?v=20261203_official_renders',
     label: 'INTERIOR',
     meta: '2 Lantai',
@@ -11850,12 +11856,6 @@ const LANDING_VIDEO_SCENES = [
     label: 'GERBANG',
     meta: 'One Gate',
     desc: 'Akses gerbang masuk megah satu pintu (one-gate) dengan palang RFID dan pos sekuriti 24 jam.'
-  },
-  {
-    img: 'assets/drive/house.jpeg?v=20261203_official_renders',
-    label: 'FASAD',
-    meta: 'Japandi',
-    desc: 'Arsitektur modern perpaduan kayu ulin, dinding semen ekspos aci, dan taman Tabebuya bermekaran.'
   },
   {
     img: 'assets/drive/clubhouse-official.jpg?v=20261203_official_renders',

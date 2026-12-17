@@ -19,10 +19,10 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css" />
-  <link rel="stylesheet" href="styles.css?v=20261217_beranda_heading_bhs_font" />
-  <link rel="stylesheet" href="styles.css?v=20261217_beranda_heading_bhs_font" />
-  <link rel="stylesheet" href="styles.css?v=20261217_beranda_heading_bhs_font" />
-  <link rel="stylesheet" href="styles.css?v=20261217_beranda_heading_bhs_font" />
+  <link rel="stylesheet" href="styles.css?v=20261217_beranda_pillars_card_grid" />
+  <link rel="stylesheet" href="styles.css?v=20261217_beranda_pillars_card_grid" />
+  <link rel="stylesheet" href="styles.css?v=20261217_beranda_pillars_card_grid" />
+  <link rel="stylesheet" href="styles.css?v=20261217_beranda_pillars_card_grid" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -1546,11 +1546,14 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               </div>
             </div>
 
-            <!-- 3. NILAI LEBIH INVESTASI (4 PILLARS) -->
+            <!-- 3. NILAI LEBIH INVESTASI (5 PILLARS) -->
             <div class="landing-section-card" id="secNilaiLebihInvestasi">
               <div class="section-card-head">
-                <span class="section-tag-gold">POSTINGAN TERAKHIR</span>
-                <h2 class="section-card-title">Mengapa The Park Townhouse?</h2>
+                <span class="section-tag-gold">KEUNGGULAN UTAMA</span>
+                <div class="section-card-title-row">
+                  <h2 class="section-card-title">Kurasi Hidup Tenang</h2>
+                  <span class="bhs-count">5 Pilar</span>
+                </div>
               </div>
 
               <div class="invest-pillars-grid">
@@ -1560,10 +1563,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       class="pillar-thumb-img" />
                   </div>
                   <div class="pillar-content">
-                    <div class="pillar-title-row">
-                      <div class="pillar-title">Skala Tenang</div>
-                      <span class="pillar-num-badge">30 Unit</span>
-                    </div>
+                    <span class="pillar-num-badge">30 UNIT EKSKLUSIF</span>
+                    <div class="pillar-title">Skala Tenang</div>
                     <div class="pillar-desc">Enclave privat Japandi untuk kenyamanan bertetangga.</div>
                   </div>
                 </div>
@@ -1573,7 +1574,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       alt="Clubhouse The Park Townhouse" class="pillar-thumb-img" />
                   </div>
                   <div class="pillar-content">
-                    <span class="pillar-num-badge">99 Nilai</span>
+                    <span class="pillar-num-badge">99 NILAI</span>
                     <div class="pillar-title">Clubhouse</div>
                     <div class="pillar-desc">Gratis tanpa iuran terpisah.</div>
                   </div>
@@ -1581,26 +1582,48 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
                 <div class="invest-pillar-item" data-cta="whatsapp" role="button" tabindex="0">
                   <div class="pillar-img-box">
-                    <img src="assets/drive/house.jpeg?v=20261203_official_renders" alt="Booking Perdana Rp 5 Juta"
+                    <img src="assets/drive/house.jpeg?v=20261203_official_renders" alt="Booking Fee Rp 5 Jt"
                       class="pillar-thumb-img" />
                   </div>
                   <div class="pillar-content">
-                    <div class="pillar-title-row">
-                      <div class="pillar-title">Booking</div>
-                      <span class="pillar-num-badge">Rp 5 Jt</span>
+                    <span class="pillar-num-badge">BOOKING FEE</span>
+                    <div class="pillar-title">Rp 5 Jt</div>
+                    <div class="pillar-desc">Kunci kavling sebelum klaster penuh.</div>
+                    <div class="pillar-card-action">
+                      <span>Amankan</span>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"></path>
+                        <path d="M13 6l6 6-6 6"></path>
+                      </svg>
                     </div>
-                    <div class="pillar-desc">Kunci kavling favorit Anda sebelum klaster penuh.</div>
                   </div>
                 </div>
                 <div class="invest-pillar-item" data-cta="map" role="button" tabindex="0">
                   <div class="pillar-img-box">
                     <img src="assets/drive/gate-senja.jpg?v=20261203_official_renders"
-                      alt="Berada di Pusat Kota Sukoharjo" class="pillar-thumb-img" loading="lazy" />
+                      alt="Sukoharjo Pusat Kota" class="pillar-thumb-img" loading="lazy" />
                   </div>
                   <div class="pillar-content">
-                    <span class="pillar-num-badge">Pusat Kota · Sukoharjo</span>
-                    <div class="pillar-title">Berada di Pusat Kota</div>
-                    <div class="pillar-desc">Akses cepat ke pusat pemerintahan, pendidikan, dan kuliner.</div>
+                    <span class="pillar-num-badge">PUSAT KOTA</span>
+                    <div class="pillar-title">Sukoharjo</div>
+                    <div class="pillar-desc">Dekat pemerintahan &amp; kuliner.</div>
+                  </div>
+                </div>
+
+                <!-- Compact Cinematic Atmosphere Showcase -->
+                <div class="landing-video-card" id="landingVideoCard" onclick="switchLandingTab('Unit')"
+                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchLandingTab('Unit');}"
+                  role="button" tabindex="0" style="cursor: pointer;" aria-label="Buka Katalog Unit">
+                  <div class="video-viewport-frame" id="videoViewportFrame">
+                    <img src="assets/drive/house.jpeg?v=20261203_official_renders" alt="Fasad Japandi The Park Townhouse"
+                      class="video-viewport-media" id="videoDisplayImg" />
+                  </div>
+                  <div class="video-card-body">
+                    <span class="video-card-eyebrow" id="videoSceneLabel">FASAD JAPANDI</span>
+                    <span class="video-card-rule" aria-hidden="true"></span>
+                    <p class="video-scene-desc" id="videoSceneDesc">Kayu ulin, semen ekspos aci &amp; Tabebuya.</p>
+                    <span class="video-card-meta" id="videoSceneMeta">Japandi</span>
                   </div>
                 </div>
               </div>
@@ -1627,23 +1650,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </div>
                 </div>
               </dialog>
-            </div>
-
-            <!-- Compact Cinematic Atmosphere Showcase -->
-            <div class="landing-video-card" id="landingVideoCard" onclick="switchLandingTab('Unit')"
-              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchLandingTab('Unit');}"
-              role="button" tabindex="0" style="cursor: pointer;" aria-label="Buka Katalog Unit">
-              <div class="video-viewport-frame" id="videoViewportFrame">
-                <img src="assets/drive/interior-living.jpg?v=20261203_official_renders" alt="Interior The Park Townhouse"
-                  class="video-viewport-media" id="videoDisplayImg" />
-              </div>
-              <div class="video-card-body">
-                <span class="video-card-eyebrow" id="videoSceneLabel">INTERIOR</span>
-                <span class="video-card-rule" aria-hidden="true"></span>
-                <p class="video-scene-desc" id="videoSceneDesc">Ruang keluarga open-plan lantai granit berpadu tangga
-                  kayu gantung dan cahaya alami.</p>
-                <span class="video-card-meta" id="videoSceneMeta">2 Lantai</span>
-              </div>
             </div>
 
             <!-- Primary Hero CTA -->
@@ -5306,7 +5312,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
   <script src="assets/leaflet/leaflet.js"></script>
   <script src="assets/leaflet/leaflet.markercluster.js"></script>
-  <script src="app.js?v=20261217_social_coverflow_autoscroll"></script>
+  <script src="app.js?v=20261217_beranda_pillars_card_grid"></script>
 </body>
 
 </html>

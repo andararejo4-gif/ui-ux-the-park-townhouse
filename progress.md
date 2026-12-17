@@ -6145,3 +6145,10 @@ ode css_check.js (depth: 0, bad: []) lulus; Playwright di 360/375/390/414/768/12
 - Changes: Memulihkan `app.js` ke versi bersih `HEAD` (`rtk git checkout -- app.js`), karena seluruh diff non-spasi hanya berada di `initLandingCoverflow()`.
 - Verification: `node --check app.js` lulus tanpa error; Playwright (Edge headless) di 360/375/390/414/1280 px mengonfirmasi klik `#openingOverlay` mengubah `data-stage` dari `waiting` ke `spark`, nol console error, nol overflow horizontal.
 - Status: done
+
+### [2026-12-17] Progress #391: Grid 5 pilar, kartu video overlay, dan CTA pill di Beranda
+
+- Context: Pengguna meminta frame `landing-section-card` (`#secNilaiLebihInvestasi`), `invest-pillar-item`, `landing-video-card`, dan `hero-cta-action` di Beranda disesuaikan dengan desain referensi 5 pilar + CTA pill.
+- Changes: `index.html` memperbarui header `#secNilaiLebihInvestasi` (`KEUNGGULAN UTAMA`, `Kurasi Hidup Tenang`, `5 Pilar`), menyusun 4 `.invest-pillar-item` (termasuk kartu gelap `BOOKING FEE` `Rp 5 Jt` dengan aksi `Amankan`), memindahkan `#landingVideoCard` (`FASAD JAPANDI`) ke dalam `.invest-pillars-grid`, dan memperbarui query aset ke `v=20261217_beranda_pillars_card_grid`. `app.js` menempatkan scene `FASAD JAPANDI` di awal `LANDING_VIDEO_SCENES`. `styles.css` menata grid 2 kolom beradius `16px`, kartu gelap `#11332a`, kartu video overlay gradien gelap, serta tombol CTA pill `#11332a` penuh lebar.
+- Verification: `node --check app.js` dan `node css_check.js` (`depth: 0, bad: []`, bytes 898485) lulus; Playwright (Chrome headless) di 360/375/390/414/1280 px mengonfirmasi grid 2 kolom, `#landingVideoCard` di dalam grid, kartu `whatsapp` `#11332a`, CTA pill tinggi 48 px, dialog pilar buka/tutup, nol overflow horizontal, nol console error.
+- Status: done

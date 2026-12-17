@@ -40527,3 +40527,324 @@ body {
   letter-spacing: -0.014em !important;
   color: #11332a !important;
 }
+
+#secNilaiLebihInvestasi .section-card-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#secNilaiLebihInvestasi .section-card-title-row .bhs-count {
+  flex: 0 0 auto;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  color: #5c6860;
+  letter-spacing: 0.01em;
+}
+
+#secNilaiLebihInvestasi .invest-pillars-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: stretch;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item {
+  border-radius: 16px !important;
+  border: 1px solid #e6dfd2 !important;
+  background: #ffffff !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item:hover {
+  border-color: #c9bfae !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] {
+  grid-column: 1 / -1 !important;
+  display: grid !important;
+  grid-template-columns: 42% minmax(0, 1fr) !important;
+  min-height: 122px;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] .pillar-img-box {
+  height: 100% !important;
+  min-height: 122px !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] .pillar-content {
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 16px !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="surat"],
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] {
+  grid-column: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin-top: 0 !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #e6dfd2 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="surat"] .pillar-img-box,
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] .pillar-img-box {
+  position: relative;
+  width: 100% !important;
+  height: 96px !important;
+  min-height: 96px !important;
+  border-radius: 0 !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="surat"] .pillar-content,
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] .pillar-content {
+  flex: 1 1 auto;
+  justify-content: flex-start !important;
+  gap: 3px !important;
+  padding: 12px 13px 14px !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] {
+  background: #11332a !important;
+  border-color: #11332a !important;
+  color: #ffffff !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] .pillar-img-box {
+  display: none !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] .pillar-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 14px 12px !important;
+}
+
+#secNilaiLebihInvestasi .pillar-num-badge {
+  display: block !important;
+  margin: 0 0 2px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #9d7837 !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase;
+  white-space: normal !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] .pillar-num-badge {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: #e5d3af !important;
+}
+
+#secNilaiLebihInvestasi .pillar-title {
+  font-family: var(--font-sans) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.01em !important;
+  color: #16241c !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] .pillar-title {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff !important;
+}
+
+#secNilaiLebihInvestasi .pillar-desc {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  color: #5c6860 !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] .pillar-desc {
+  margin-top: 2px !important;
+  color: rgba(255, 255, 255, 0.84) !important;
+}
+
+#secNilaiLebihInvestasi .pillar-card-action {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #e5d3af;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#secNilaiLebihInvestasi .landing-video-card {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  min-height: 196px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid #1b4538 !important;
+  border-radius: 16px !important;
+  background: #11332a !important;
+  box-shadow: none !important;
+}
+
+#secNilaiLebihInvestasi .landing-video-card .video-viewport-frame {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+#secNilaiLebihInvestasi .landing-video-card .video-viewport-frame::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  background: linear-gradient(
+    to top,
+    rgba(13, 27, 20, 0.94) 0%,
+    rgba(13, 27, 20, 0.62) 48%,
+    rgba(13, 27, 20, 0.1) 100%
+  ) !important;
+  pointer-events: none;
+}
+
+#secNilaiLebihInvestasi .landing-video-card .video-viewport-media {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+#secNilaiLebihInvestasi .landing-video-card .video-card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 14px 13px !important;
+  background: transparent !important;
+}
+
+#secNilaiLebihInvestasi .landing-video-card .video-card-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase;
+  color: #e5d3af !important;
+}
+
+#secNilaiLebihInvestasi .landing-video-card .video-card-rule,
+#secNilaiLebihInvestasi .landing-video-card .video-card-meta {
+  display: none !important;
+}
+
+#secNilaiLebihInvestasi .landing-video-card .video-scene-desc {
+  margin: 0 !important;
+  font-family: var(--font-sans);
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+}
+
+#panelBeranda > .hero-cta-action {
+  display: flex !important;
+  width: 100% !important;
+  margin: 2px 0 6px !important;
+}
+
+#panelBeranda > .hero-cta-action > .btn-primary-forest {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  padding: 0 20px !important;
+  background: #11332a !important;
+  background-image: none !important;
+  border: 1px solid #11332a !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  text-align: center !important;
+}
+
+#panelBeranda > .hero-cta-action > .btn-primary-forest span {
+  color: #ffffff !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+}
+
+#panelBeranda > .hero-cta-action > .btn-primary-forest svg {
+  width: 17px !important;
+  height: 17px !important;
+  color: #e5d3af !important;
+  stroke: #e5d3af !important;
+}
+
+#panelBeranda > .hero-cta-action > .btn-primary-forest:hover {
+  background: #1b4538 !important;
+  border-color: #1b4538 !important;
+}
+
+@media (min-width: 768px) {
+  #secNilaiLebihInvestasi .invest-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] {
+    grid-template-columns: 38% minmax(0, 1fr) !important;
+    min-height: 168px;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] .pillar-img-box {
+    min-height: 168px !important;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="surat"] .pillar-img-box,
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] .pillar-img-box {
+    height: 140px !important;
+    min-height: 140px !important;
+  }
+
+  #secNilaiLebihInvestasi .landing-video-card {
+    min-height: 230px !important;
+  }
+}
