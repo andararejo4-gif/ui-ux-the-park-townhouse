@@ -5962,3 +5962,10 @@
 - Changes: `styles.css` menyamakan warna `.katalog-pkg-card .pkg-tier-badge.tier-diamond`, `.tier-platinum`, dan `.tier-gold` menjadi latar `#11332a` dengan teks `#f7ecd6`. `index.html` menghapus seluruh `<span class="section-tag-gold">` dan `<p class="section-card-sub">`.
 - Verification: `node css_check.js` (`depth: 0, bad: []`) dan Playwright di `390` & `1440` px lulus (`tagCount: 0`, `subCount: 0`, ketiga badge `rgb(17, 51, 42)` / `rgb(247, 236, 214)`, `overflow: false`).
 - Status: done
+
+### [2026-12-17] Progress #370: Hapus .showcase-stats-kicker (#showcaseStatsKicker) di Beranda
+
+- Context: Pengguna meminta `<span class="showcase-stats-kicker" id="showcaseStatsKicker">` dihapus dari halaman Beranda.
+- Changes: `index.html` menghapus elemen `#showcaseStatsKicker` di dalam `#showcaseStatsPanel` (`app.js` sudah memiliki guard `if (kicker)`).
+- Verification: Playwright di `390` dan `1440` px lulus (`kickerCount: 0`, `gridItems: 6`, `overflow: false`).
+- Status: done
