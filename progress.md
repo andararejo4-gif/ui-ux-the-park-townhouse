@@ -6025,3 +6025,10 @@
 - Changes: `styles.css` memasukkan `#panelBeranda` dan `#panelBeranda .beranda-top-hero-unit` ke aturan jarak seragam (`padding-top: 75px` mobile / `16px` desktop dengan `margin-top: 0`) dan melepas override `padding-top: 75px / 77px` serta `margin-top: 0` dari `#unitDetailView` sehingga Detail Unit kembali ke kondisi semula (`padding-top: 61px` mobile, `0px` desktop).
 - Verification: `node css_check.js` (`depth: 0, bad: []`), `node --check app.js`, dan Playwright di `390` & `1440` px lulus (`Beranda`, `Unit`, `Fasilitas`, `SuratCinta`, `SitePlan`, `SavedUnits` semua `navH: 61`, `gap: 14` mobile / `16` desktop; `UnitDetail` `padTop: 61px` mobile / `0px` desktop; `errs: []`, `overflow: false`).
 - Status: done
+
+### [2026-12-17] Progress #378: Perbaiki penutup div bersarang di #unitDetailView agar semua frame bawah tampil
+
+- Context: Frame bagian bawah pada halaman Detail Unit (`#detailCustomDenahSec`, `#detailSitePlanSec`, spesifikasi kenyamanan, `#secDetailCalculator`, `#secDetailKprSim`, `.unit-detail-sticky-bar`) hilang karena adanya 6 pembungkus `<div class="unit-detail-section-card">` duplikat tanpa tag penutup di dalam `#detailFloorplanGallerySec` sehingga `innerHTML` menimpa seluruh bagian bawah.
+- Changes: `index.html` menghapus 6 tag pembuka duplikat `.unit-detail-section-card` dan merapikan penutup `</div>` di `#unitDetailUnifiedCard` sehingga seluruh section berada sejajar sebagai `.unit-detail-section-item`.
+- Verification: Playwright di `390` & `1440` px lulus (`errs: []`, `overflow: false`, seluruh 6 blok detail unit dan `.unit-detail-sticky-bar` tampil penuh dengan tinggi `2038px` / `2312px`).
+- Status: done
