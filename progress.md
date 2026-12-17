@@ -6138,3 +6138,10 @@ ode css_check.js (depth: 0, bad: []) lulus; Playwright di 360/375/390/414/768/12
 - Changes: `styles.css` menambah aturan akhir pada `#panelBeranda` untuk `h2.section-card-title`, `h3.section-card-title`, dan `h3.bpu-title` agar memakai `font-family: var(--font-display)`, `font-size: 17px`, `font-weight: 600`, `line-height: 1.28`, `letter-spacing: -0.014em`, dan `color: #11332a`. `index.html` memperbarui query `styles.css?v=20261217_beranda_heading_bhs_font`.
 - Verification: `node css_check.js` (`depth: 0, bad: []`, bytes 889312) lulus; Playwright (Edge headless) di 360/375/390/414/1280 px mengonfirmasi 7 target judul di `#panelBeranda` identik dengan `h3.bhs-title` (`mismatches: []`) dan `overflowX: false` (terdapat 1 error pra-ada di `app.js:4417` yang tidak terkait).
 - Status: done
+
+### [2026-12-17] Progress #390: Pulihkan app.js agar pintu pembuka dapat diklik
+
+- Context: Pintu pembuka (`#openingOverlay`) tidak bisa diklik karena modifikasi lokal tak ter-commit di `app.js` (`initLandingCoverflow`) menyebabkan `SyntaxError: Identifier 'titleSpan' has already been declared` pada baris 4417 dan merusak struktur blok hingga seluruh script gagal dimuat.
+- Changes: Memulihkan `app.js` ke versi bersih `HEAD` (`rtk git checkout -- app.js`), karena seluruh diff non-spasi hanya berada di `initLandingCoverflow()`.
+- Verification: `node --check app.js` lulus tanpa error; Playwright (Edge headless) di 360/375/390/414/1280 px mengonfirmasi klik `#openingOverlay` mengubah `data-stage` dari `waiting` ke `spark`, nol console error, nol overflow horizontal.
+- Status: done
