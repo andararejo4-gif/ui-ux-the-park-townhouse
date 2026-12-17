@@ -39898,3 +39898,470 @@ body {
   width: 18px;
   height: 18px;
 }
+
+/* Beranda editorial frame set: unboxed section, bento pillars, split video card, outlined CTA */
+#panelBeranda {
+  background: #faf9f7 !important;
+  gap: 12px !important;
+}
+
+#panelBeranda .landing-section-card {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 12px !important;
+}
+
+#panelBeranda .landing-section-card .section-card-head {
+  gap: 4px !important;
+  margin: 0 !important;
+}
+
+#panelBeranda .landing-section-card .section-tag-gold {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: var(--font-sans);
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  line-height: 1.3 !important;
+  text-transform: uppercase;
+  color: #9d7837 !important;
+}
+
+#panelBeranda .landing-section-card .section-card-title {
+  font-family: var(--font-sans) !important;
+  font-size: clamp(22px, 6.4vw, 30px) !important;
+  font-weight: 600 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.015em !important;
+  color: #16241c !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillars-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr) !important;
+  gap: 8px !important;
+  align-items: stretch;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #dfe3df;
+  border-radius: 4px;
+  box-shadow: none !important;
+  color: #16241c;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item:focus-visible {
+  outline: 2px solid #9d7837;
+  outline-offset: 2px;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: #b9c1bb;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"],
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] {
+  grid-column: 1 / -1;
+  display: grid !important;
+  grid-template-columns: 41.5% minmax(0, 1fr);
+  align-items: stretch;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] {
+  grid-template-columns: clamp(72px, 22.5%, 150px) minmax(0, 1fr);
+  margin-top: 2px;
+  padding: 8px 0;
+  overflow: visible;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid #e3e7e3 !important;
+  border-bottom: 1px solid #e3e7e3 !important;
+  border-radius: 0 !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="surat"] {
+  background: #f4f4f1 !important;
+}
+
+#secNilaiLebihInvestasi .pillar-img-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #e7e1d6;
+}
+
+#secNilaiLebihInvestasi .pillar-img-box::after {
+  display: none !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] .pillar-img-box {
+  min-height: 96px;
+  height: 100%;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="surat"] .pillar-img-box,
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] .pillar-img-box {
+  height: clamp(78px, 21vw, 140px);
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] .pillar-img-box {
+  height: auto;
+  min-height: 64px;
+  border-radius: 3px;
+  align-self: stretch;
+}
+
+#secNilaiLebihInvestasi .pillar-thumb-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] .pillar-thumb-img,
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] .pillar-thumb-img {
+  position: absolute;
+  inset: 0;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item:hover .pillar-thumb-img {
+  transform: scale(1.03);
+}
+
+#secNilaiLebihInvestasi .pillar-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 13px 12px;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] .pillar-content {
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="surat"] .pillar-content,
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] .pillar-content {
+  flex: 1 1 auto;
+  padding: 11px 12px 12px;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] .pillar-content {
+  justify-content: center;
+  gap: 3px;
+  padding: 2px 0 2px 12px;
+}
+
+#secNilaiLebihInvestasi .pillar-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+#secNilaiLebihInvestasi .pillar-title {
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 4.2vw, 19px) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em;
+  color: #16241c !important;
+}
+
+#secNilaiLebihInvestasi .pillar-desc {
+  font-family: var(--font-sans);
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: #5c6860 !important;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] .pillar-desc {
+  margin-top: 6px;
+}
+
+#secNilaiLebihInvestasi .pillar-num-badge {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  color: #9d7837 !important;
+  font-family: var(--font-sans);
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] .pillar-num-badge {
+  flex: 0 0 auto;
+  padding-bottom: 2px !important;
+  border-bottom: 1px solid #c59b48 !important;
+  text-transform: uppercase;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="surat"] .pillar-num-badge,
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] .pillar-num-badge {
+  display: block;
+  margin-bottom: 2px !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+}
+
+#secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] .pillar-num-badge {
+  flex: 0 0 auto;
+  padding: 3px 6px !important;
+  border: 1px solid #cfd5d0 !important;
+  border-radius: 3px !important;
+  background: #ffffff !important;
+  color: #16241c !important;
+  font-size: 10px !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1;
+}
+
+#panelBeranda > .landing-video-card {
+  display: grid !important;
+  grid-template-columns: 50% minmax(0, 1fr);
+  align-items: stretch;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: clamp(132px, 34vw, 230px);
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  border: 1px solid #dfe3df !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+#panelBeranda > .landing-video-card .video-viewport-frame {
+  position: relative;
+  align-self: stretch;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 132px !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  overflow: hidden;
+  background: #e7e1d6 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#panelBeranda > .landing-video-card .video-viewport-frame::before,
+#panelBeranda > .landing-video-card .video-viewport-frame::after {
+  display: none !important;
+}
+
+#panelBeranda > .landing-video-card .video-viewport-media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  filter: brightness(1.02) contrast(1.02) saturate(1.02) !important;
+}
+
+#panelBeranda > .landing-video-card .video-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 7px;
+  min-width: 0;
+  padding: 14px 14px 12px;
+  background: #ffffff;
+}
+
+#panelBeranda .video-card-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10px !important;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #9d7837;
+}
+
+#panelBeranda .video-card-rule {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 1px 0;
+  border-radius: 999px;
+  background: #c59b48;
+}
+
+#panelBeranda > .landing-video-card .video-scene-desc {
+  margin: 0 !important;
+  font-family: var(--font-sans);
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: #5c6860 !important;
+  text-shadow: none !important;
+}
+
+#panelBeranda .video-card-meta {
+  margin-top: auto;
+  padding-top: 5px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #16241c;
+}
+
+#panelBeranda > .hero-cta-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100% !important;
+  margin: 0 0 6px !important;
+}
+
+#panelBeranda > .hero-cta-action > .btn-primary-forest {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex: 0 1 auto !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: min(100%, 244px) !important;
+  min-height: 44px !important;
+  padding: 0 14px 0 16px !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid #4f665d !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  color: #16241c !important;
+  text-align: left;
+  transform: none !important;
+}
+
+#panelBeranda > .hero-cta-action > .btn-primary-forest span {
+  color: #16241c !important;
+  font-family: var(--font-sans);
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+}
+
+#panelBeranda > .hero-cta-action > .btn-primary-forest svg {
+  flex: 0 0 auto;
+  width: 18px !important;
+  height: 18px !important;
+  color: #16241c !important;
+  stroke: #16241c !important;
+}
+
+#panelBeranda > .hero-cta-action > .btn-primary-forest:hover {
+  background: #ffffff !important;
+  border-color: #11332a !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+#panelBeranda > .hero-cta-action > .btn-primary-forest:focus-visible {
+  outline: 2px solid #9d7837;
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  #secNilaiLebihInvestasi .invest-pillars-grid {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] {
+    grid-template-columns: 38% minmax(0, 1fr);
+    min-height: 190px;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] .pillar-img-box {
+    min-height: 190px;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="surat"] .pillar-img-box,
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] .pillar-img-box {
+    height: 165px;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] {
+    grid-template-columns: 148px minmax(0, 1fr);
+    padding: 12px 0;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] .pillar-img-box {
+    min-height: 92px;
+  }
+
+  #secNilaiLebihInvestasi .pillar-content {
+    padding: 16px 18px;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="units"] .pillar-content {
+    gap: 8px;
+    padding: 20px 24px;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="surat"] .pillar-content,
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="whatsapp"] .pillar-content {
+    padding: 15px 16px 16px;
+  }
+
+  #secNilaiLebihInvestasi .invest-pillar-item[data-cta="map"] .pillar-content {
+    padding: 2px 0 2px 18px;
+  }
+
+  #secNilaiLebihInvestasi .pillar-title {
+    font-size: 21px !important;
+  }
+
+  #secNilaiLebihInvestasi .pillar-desc {
+    font-size: 13.5px !important;
+  }
+}

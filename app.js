@@ -11709,28 +11709,33 @@ function initProductCardAutoSliders() {
    -------------------------------------------------------------------------- */
 const LANDING_VIDEO_SCENES = [
   {
-    img: 'assets/drive/dalam-6.png?v=20261203_official_renders',
-    tag: 'Scene 01 · Interior Hangat Bersahaja',
-    desc: 'Ruang keluarga open-plan lantai granit berpadu tangga kayu gantung dan pencahayaan alami.'
+    img: 'assets/drive/interior-living.jpg?v=20261203_official_renders',
+    label: 'INTERIOR',
+    meta: '2 Lantai',
+    desc: 'Ruang keluarga open-plan lantai granit berpadu tangga kayu gantung dan cahaya alami.'
   },
   {
     img: 'assets/drive/aerial-drone.jpeg?v=20261203_official_renders',
-    tag: 'Scene 02 · Peta Udara Drone',
+    label: 'UDARA',
+    meta: '30 Unit',
     desc: 'Pemandangan udara 30 unit hunian Japandi Modern diapit keteduhan alam Sukoharjo.'
   },
   {
     img: 'assets/drive/gate-official.jpg?v=20261203_official_renders',
-    tag: 'Scene 03 · Avenue Grand Gate',
+    label: 'GERBANG',
+    meta: 'One Gate',
     desc: 'Akses gerbang masuk megah satu pintu (one-gate) dengan palang RFID dan pos sekuriti 24 jam.'
   },
   {
     img: 'assets/drive/house.jpeg?v=20261203_official_renders',
-    tag: 'Scene 04 · Fasad Senja Japandi',
+    label: 'FASAD',
+    meta: 'Japandi',
     desc: 'Arsitektur modern perpaduan kayu ulin, dinding semen ekspos aci, dan taman Tabebuya bermekaran.'
   },
   {
     img: 'assets/drive/clubhouse-official.jpg?v=20261203_official_renders',
-    tag: 'Scene 05 · The Park Clubhouse & Pool',
+    label: 'FASILITAS',
+    meta: 'Clubhouse',
     desc: 'Fasilitas 177,25 m² bebas biaya: kolam renang infinity, fitness gym, mini golf, dan café komunal.'
   }
 ];
@@ -11745,7 +11750,9 @@ function switchLandingVideoScene(sceneIdx, btnEl) {
   const scene = LANDING_VIDEO_SCENES[sceneIdx];
 
   const imgEl = document.getElementById('videoDisplayImg');
+  const labelEl = document.getElementById('videoSceneLabel');
   const descEl = document.getElementById('videoSceneDesc');
+  const metaEl = document.getElementById('videoSceneMeta');
 
   if (imgEl) {
     imgEl.style.opacity = '0.3';
@@ -11755,7 +11762,9 @@ function switchLandingVideoScene(sceneIdx, btnEl) {
     }, 180);
   }
 
+  if (labelEl) labelEl.textContent = scene.label;
   if (descEl) descEl.textContent = scene.desc;
+  if (metaEl) metaEl.textContent = scene.meta;
 }
 
 function toggleLandingVideoPlay() {
