@@ -5997,3 +5997,10 @@
 - Changes: `index.html` menghapus blok `#secBerandaUnitShowcase` serta membersihkan duplikat `h2` di `#secLokasiRadius`.
 - Verification: Playwright di `390` dan `1440` px lulus (`secCount: 0`, `overflow: false`).
 - Status: done
+
+### [2026-12-17] Progress #374: Aktifkan auto-slide horizontal pada .beranda-paket-unit (Platinum, Diamond, Gold)
+
+- Context: `initBerandaPackageRotation()` sempat terhenti karena `#berandaPkgDots` sudah dihapus sebelumnya, dan pengguna meminta `.beranda-paket-unit` otomatis slide ke samping untuk paket Platinum, Diamond, dan Gold.
+- Changes: `app.js` memperbarui `initBerandaPackageRotation()` untuk merender seluruh 3 kartu paket (`BERANDA_PACKAGES`: Platinum, Diamond, Gold) ke dalam `.bpu-stage` dan menghubungkannya ke `setupLandingCarousel` (`auto: true, interval: 4200, controls: false`). `styles.css` menata `.beranda-paket-unit .bpu-stage.is-carousel-track` sebagai track scroll-snap horizontal penuh per kartu.
+- Verification: `node --check app.js`, `node css_check.js` (`depth: 0, bad: []`), dan Playwright di `390px` lulus (`slides: 3`, `["PAKET PLATINUM","PAKET DIAMOND","PAKET GOLD"]`, `left` bergeser `0 -> 370`, `overflow: false`).
+- Status: done

@@ -4548,22 +4548,39 @@ function stopBerandaPackageRotation() {
 }
 
 function initBerandaPackageRotation() {
-  const dots = document.getElementById('berandaPkgDots');
-  if (!dots || dots.dataset.ready === '1') return;
-  dots.dataset.ready = '1';
-  dots.innerHTML = BERANDA_PACKAGES.map((pkg, i) =>
-    `<button type="button" class="castle-carousel-dot" data-index="${i}" role="tab" aria-label="Tampilkan ${pkg.alt}"></button>`
-  ).join('');
-  dots.addEventListener('click', event => {
-    const dot = event.target.closest('.castle-carousel-dot');
-    if (!dot) return;
-    const animate = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    renderBerandaPackage(Number(dot.dataset.index), animate);
-    stopBerandaPackageRotation();
-  });
+  const stage = document.querySelector('#berandaPaketUnit .bpu-stage');
+  if (!stage || stage.dataset.ready === '1') return;
+  stage.dataset.ready = '1';
 
-  renderBerandaPackage(0, false);
-  startBerandaPackageRotation();
+  stage.innerHTML = BERANDA_PACKAGES.map((pkg, i) => `
+    <button type="button" class="showcase-diamond-card"${i === 0 ? ' id="berandaPackageCard"' : ''}
+      onclick="switchLandingTab('Unit')" aria-label="Buka katalog unit untuk ${pkg.title}">
+      <img src="${pkg.img}" alt="${pkg.alt}" class="sdc-bg" loading="lazy" />
+      <span class="sdc-scrim"></span>
+      <span class="sdc-content">
+        <span class="sdc-badge">${pkg.badge}</span>
+        <span class="sdc-title">${pkg.title}</span>
+        <span class="sdc-specs">${pkg.specs}</span>
+        <span class="sdc-price-row">
+          <span class="sdc-price-prefix">Mulai</span>
+          <strong class="sdc-price">${pkg.price}</strong>
+        </span>
+        <span class="sdc-cta">Buka Katalog Unit
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="M13 6l6 6-6 6"></path>
+          </svg>
+        </span>
+      </span>
+    </button>
+  `).join('');
+
+  setupLandingCarousel(stage, {
+    controls: false,
+    auto: true,
+    interval: 4200,
+    label: 'Pilihan paket hunian'
+  });
 }
 
 function applyShowcaseCarousel(index, options) {
