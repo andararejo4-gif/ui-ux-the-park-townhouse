@@ -5976,3 +5976,10 @@
 - Changes: `app.js` mengaktifkan `auto: true` (`interval: 4200` untuk `.social-latest-grid` dan `interval: 4500` untuk `.testimonial-cards-grid`) di `initLandingCarousels()`.
 - Verification: `node --check app.js` dan Playwright di `390px` lulus (`before: {socialLeft: 1, testLeft: 1}`, `after: {socialLeft: 321, testLeft: 371, overflow: false}`).
 - Status: done
+
+### [2026-12-17] Progress #372: Rapikan layout .landing-section-card dan rapatkan jarak antar frame
+
+- Context: Pengguna meminta layout `.landing-section-card` lebih rapi dan jarak antar 2 frame tidak terlalu berjauhan.
+- Changes: `styles.css` menyeragamkan `.landing-section-card` (padding `16px` mobile / `20px 22px` desktop, radius `14px`, border `1px solid #eaeaea`, `box-shadow: none`, `gap: 12px`) dan merapatkan jarak antar frame pada `.landing-tab-panel`, `#panelBeranda`, `#panelFasilitas .fasilitas-subpage`, serta `#panelSitePlan .siteplan-page-container` menjadi `10px` (mobile) dan `12px` (desktop).
+- Verification: `node css_check.js` (`depth: 0, bad: []`) dan Playwright di `390` & `1440` px lulus (`panelGap: 10px` / `12px`, `cardPad: 16px` / `20px 22px`, `cardRadius: 14px`, `overflow: false`).
+- Status: done

@@ -38718,3 +38718,48 @@ body {
 .katalog-pkg-card .pkg-price-val {
   color: #11332a !important;
 }
+
+/* Compact, aligned .landing-section-card layout and tighter spacing between frames */
+.landing-tab-panel,
+#panelBeranda,
+#panelFasilitas .fasilitas-subpage,
+#panelSitePlan .siteplan-page-container {
+  gap: 10px !important;
+}
+
+.landing-section-card,
+#panelBeranda .landing-section-card,
+#panelFasilitas .landing-section-card,
+#panelFasilitas #fasilitasDetail_superapp .landing-section-card,
+#panelSitePlan .landing-section-card,
+#panelMitra .landing-section-card {
+  background: #ffffff !important;
+  border: 1px solid #eaeaea !important;
+  border-radius: 14px !important;
+  padding: 16px !important;
+  margin: 0 !important;
+  gap: 12px !important;
+  box-shadow: none !important;
+}
+
+.landing-section-card .section-card-head {
+  margin-bottom: 2px !important;
+}
+
+@media (min-width: 768px) {
+  .landing-tab-panel,
+  #panelBeranda,
+  #panelFasilitas .fasilitas-subpage,
+  #panelSitePlan .siteplan-page-container {
+    gap: 12px !important;
+  }
+
+  .landing-section-card,
+  #panelBeranda .landing-section-card,
+  #panelFasilitas .landing-section-card,
+  #panelFasilitas #fasilitasDetail_superapp .landing-section-card,
+  #panelSitePlan .landing-section-card,
+  #panelMitra .landing-section-card {
+    padding: 20px 22px !important;
+  }
+}
