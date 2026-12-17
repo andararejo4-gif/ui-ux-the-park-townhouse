@@ -39557,11 +39557,11 @@ body {
   color: currentColor !important;
 }
 
-/* Room navigation bar mirrors the dashboard bottom bar */
+/* Room navigation bar: white frame for the light Room 1-7 flow */
 .room-bottom-bar {
-  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
-  border-top: 1px solid rgba(223, 185, 109, 0.28) !important;
-  box-shadow: 0 -6px 20px rgba(17, 51, 42, 0.16) !important;
+  background: #ffffff !important;
+  border-top: 1px solid #e6dfd2 !important;
+  box-shadow: 0 -4px 16px rgba(17, 51, 42, 0.08) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }

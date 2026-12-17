@@ -6074,3 +6074,10 @@
 - Changes: `styles.css` mengganti background `.phone-shell`, `#phoneShell:not(.has-landing-active)`, `.app-main`, `#appMain`, `.room-section`, `.room-section.room-peta-section`, dan `#room-1`..`#room-7` menjadi `#ffffff`.
 - Verification: `node css_check.js` (`depth: 0, bad: []`) dan Playwright di `390` & `1440` px lulus untuk Room 1–7 (`shellBg`, `mainBg`, `secBg` semua `rgb(255, 255, 255)`, `overflow: false`).
 - Status: done
+
+### [2026-12-17] Progress #381: Latar putih .room-bottom-bar pada Ruang 1-7
+
+- Context: Pengguna meminta frame bottom bar Ruang 1-7 berwarna `#ffffff`.
+- Changes: `styles.css` mengubah override akhir `.room-bottom-bar` menjadi `background: #ffffff !important`, border atas `#e6dfd2`, dan shadow tipis `rgba(17, 51, 42, 0.08)`. `index.html` memperbarui query versi `styles.css?v=20261217_room_bottom_bar_white`.
+- Verification: `node css_check.js` lulus (`depth: 0, bad: []`); `node --check app.js` lulus; Playwright di 390 dan 1440 px untuk Room 1-7 menunjukkan background `rgb(255, 255, 255)`, `backgroundImage: none`, tanpa overflow horizontal, dan nol console error.
+- Status: done
