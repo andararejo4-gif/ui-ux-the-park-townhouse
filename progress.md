@@ -5990,3 +5990,10 @@
 - Changes: `styles.css` menyamakan padding card (`14px 16px` mobile, `18px 20px` desktop), menyatukan override `#panelFasilitas .fasilitas-subpage .landing-section-card`, mengaktifkan flex gap di `#mitraHubView`, dan merapatkan jarak antar frame menjadi `8px` (mobile) dan `10px` (desktop) termasuk `#secBerandaUnitShowcase` di SitePlan dan Fasilitas; `index.html` memperbarui query versi `styles.css?v=20261217_compact_section_cards`.
 - Verification: `node css_check.js` (`depth: 0, bad: []`) dan Playwright di `360`, `375`, `390`, `414`, dan `1440` px lulus (`OVERFLOW_ANY: false`, gap konsisten `8px` di `390px` dan `10px` di `1440px` pada Beranda, Fasilitas, dan Mitra).
 - Status: done
+
+### [2026-12-17] Progress #373: Hapus #secBerandaUnitShowcase (Koleksi Hunian Japandi Modern) di Beranda
+
+- Context: Pengguna meminta bagian `#secBerandaUnitShowcase` ("Koleksi Hunian Japandi Modern" beserta tab klaster dan carousel-nya) dihapus dari halaman Beranda.
+- Changes: `index.html` menghapus blok `#secBerandaUnitShowcase` serta membersihkan duplikat `h2` di `#secLokasiRadius`.
+- Verification: Playwright di `390` dan `1440` px lulus (`secCount: 0`, `overflow: false`).
+- Status: done
