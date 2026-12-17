@@ -19,10 +19,10 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css" />
-  <link rel="stylesheet" href="styles.css?v=20261217_room1_box_room4_no_banners" />
-  <link rel="stylesheet" href="styles.css?v=20261217_room1_box_room4_no_banners" />
-  <link rel="stylesheet" href="styles.css?v=20261217_room1_box_room4_no_banners" />
-  <link rel="stylesheet" href="styles.css?v=20261217_room1_box_room4_no_banners" />
+  <link rel="stylesheet" href="styles.css?v=20261217_unified_room_frames" />
+  <link rel="stylesheet" href="styles.css?v=20261217_unified_room_frames" />
+  <link rel="stylesheet" href="styles.css?v=20261217_unified_room_frames" />
+  <link rel="stylesheet" href="styles.css?v=20261217_unified_room_frames" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -475,23 +475,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
             </div>
           </div>
 
-          <!-- Unit Selector Tabs -->
-          <div class="unit-tabs stagger-item" data-delay="120">
-            <button class="unit-tab-btn is-active" id="tab-nagoya" onclick="selectHouseUnit('nagoya', this)"
-              type="button">
-              Nagoya
-              <span>LB 75 m²</span>
-            </button>
-            <button class="unit-tab-btn" id="tab-tokyo" onclick="selectHouseUnit('tokyo', this)" type="button">
-              Tokyo
-              <span>LB 80 m²</span>
-            </button>
-            <button class="unit-tab-btn" id="tab-osaka" onclick="selectHouseUnit('osaka', this)" type="button">
-              Osaka
-              <span>LB 110 m²</span>
-            </button>
-          </div>
-
           <!-- 360-Degree Interactive Interior Panorama Viewer -->
           <div class="room-visual-frame room-360-frame is-hero-tall stagger-item" data-delay="180" id="house360Frame">
             <div class="panorama-viewport" id="panoramaViewport">
@@ -534,6 +517,23 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               <span class="room-visual-tag" id="houseVisualTag">Nagoya B.02–B.04 · Gold</span>
               <span class="room-visual-sub" id="houseVisualPrice">Rp 650 jt · 3 unit entry</span>
             </div>
+          </div>
+
+          <!-- Unit Selector Tabs -->
+          <div class="unit-tabs stagger-item" data-delay="120">
+            <button class="unit-tab-btn is-active" id="tab-nagoya" onclick="selectHouseUnit('nagoya', this)"
+              type="button">
+              Nagoya
+              <span>LB 75 m²</span>
+            </button>
+            <button class="unit-tab-btn" id="tab-tokyo" onclick="selectHouseUnit('tokyo', this)" type="button">
+              Tokyo
+              <span>LB 80 m²</span>
+            </button>
+            <button class="unit-tab-btn" id="tab-osaka" onclick="selectHouseUnit('osaka', this)" type="button">
+              Osaka
+              <span>LB 110 m²</span>
+            </button>
           </div>
 
           <!-- Basic Specs Card -->

@@ -39584,3 +39584,108 @@ body {
     letter-spacing: 0.22em !important;
   }
 }
+
+/* Unified image frame geometry across Rooms 2, 4, 5, 6, 7 */
+#room-2 > .room-visual-frame.mirror-frame,
+#room-4 > #house360Frame.room-visual-frame,
+#room-5 > #facilityVisualFrame.room-visual-frame,
+#room-6 > .room-visual-frame.stagger-item,
+#room-7 > .room-visual-frame.is-hero-tall {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: clamp(250px, 38dvh, 420px) !important;
+  min-height: clamp(250px, 38dvh, 420px) !important;
+  max-height: clamp(250px, 38dvh, 420px) !important;
+  margin: 0 !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(229, 211, 175, 0.28) !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
+}
+
+#room-2 > .room-visual-frame.mirror-frame .room-visual-img,
+#room-5 > #facilityVisualFrame .room-visual-img,
+#room-6 > .room-visual-frame .room-visual-img,
+#room-7 > .room-visual-frame .room-visual-img {
+  object-position: center 30% !important;
+}
+
+@media (max-width: 899px) {
+
+  #room-2.room-section,
+  #room-4.room-rumah-section,
+  #room-5.room-bersama-section,
+  #room-6.room-hitung-section,
+  #room-7.room-section {
+    gap: clamp(10px, 1.8dvh, 16px) !important;
+  }
+}
+
+@media (min-width: 900px) {
+
+  #room-2.room-section {
+    grid-template-columns: minmax(0, 1.2fr) minmax(380px, 0.95fr) !important;
+  }
+
+  #room-2.room-section,
+  #room-4.room-rumah-section,
+  #room-5.room-bersama-section,
+  #room-6.room-hitung-section,
+  #room-7.room-section {
+    column-gap: 16px !important;
+    row-gap: 20px !important;
+  }
+
+  #room-2 > .room-visual-frame.mirror-frame,
+  #room-4 > #house360Frame.room-visual-frame,
+  #room-5 > #facilityVisualFrame.room-visual-frame,
+  #room-6 > .room-visual-frame.stagger-item,
+  #room-7 > .room-visual-frame.is-hero-tall {
+    grid-column: 1 !important;
+    align-self: start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  #room-2 > .room-card,
+  #room-4 > .room-card,
+  #room-5 > .room-card,
+  #room-6 > .room-card,
+  #room-7 > .room-card {
+    align-self: start !important;
+  }
+
+  #room-4 > #house360Frame {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+
+  #room-4 > .unit-tabs {
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    margin-bottom: 0 !important;
+  }
+
+  #room-4 > .room-card.compact-card:not(.siteplan-card):not(.customizer-card) {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
+
+  #room-4 > #siteplanCard {
+    grid-column: 1 / -1 !important;
+    grid-row: 4 !important;
+  }
+
+  #room-4 > #customizerCard {
+    grid-column: 1 / -1 !important;
+    grid-row: 5 !important;
+  }
+}

@@ -6088,3 +6088,10 @@
 - Changes: `styles.css` mengubah `.dual-arch-item.arch-bottom-frame` menjadi `border-radius: 32px !important` dan menghapus CSS `.custom-success-banner`, `@keyframes fadeInSuccess`, serta `.siteplan-success-banner`. `index.html` menghapus `#siteplanSuccessBanner` dan `#customSuccessBanner`, memperbarui query `styles.css` dan `app.js` ke `v=20261217_room1_box_room4_no_banners`. `app.js` menghapus blok yang menampilkan kedua banner di `checkUnlockProgress`, `saveSiteplanChoice`, `saveRoomCustomization`, dan simpan denah 2 lantai.
 - Verification: `node --check app.js` dan `node css_check.js` (`depth: 0, bad: []`) lulus; Playwright 390 px menunjukkan radius `32px`, nol elemen banner sebelum/sesudah aksi simpan, nol overflow horizontal, nol console error; screenshot `scratch/room1-bottom-frame-box.png` direview.
 - Status: done
+
+### [2026-12-17] Progress #383: Seragamkan frame gambar Ruang 2, 4, 5, 6, 7
+
+- Context: Pengguna meminta frame gambar di Ruang 2, 4, 5, 6, 7 memiliki ukuran, bentuk, dan penempatan yang sama.
+- Changes: `styles.css` menambahkan override akhir untuk kelima frame menjadi kotak radius `20px`, border `1px solid rgba(229, 211, 175, 0.28)`, shadow `0 16px 38px rgba(0, 0, 0, 0.38)`, tinggi `clamp(250px, 38dvh, 420px)` di mobile, rasio `16 / 10` di desktop, `object-position: center 30%`, serta gap grid seragam. `index.html` memindahkan tab unit Ruang 4 ke bawah frame dan memperbarui query `styles.css?v=20261217_unified_room_frames`. Tab unit, siteplan, dan customizer Ruang 4 diberi posisi grid eksplisit di desktop.
+- Verification: `node css_check.js` lulus (`depth: 0, bad: []`), `node --check app.js` lulus; Playwright di 360/375/390/414/1024/1440 px menunjukkan frame Ruang 2, 4, 5, 6, 7 identik ukuran dan posisinya, tab Tokyo Ruang 4 tetap aktif saat diklik, nol overflow horizontal, nol console error non-jaringan; screenshot mobile dan desktop direview.
+- Status: done
