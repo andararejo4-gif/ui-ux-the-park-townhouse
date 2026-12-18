@@ -43194,87 +43194,24 @@ body {
   }
 }
 
-/* Surat Cinta FAQ soft selling */
-#panelSuratCinta .surat-faq-section {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+/* Surat Cinta closing CTA */
+#panelSuratCinta .surat-cta-section {
   margin-top: 10px;
   padding: 0;
 }
 
-#panelSuratCinta .surat-faq-head {
-  position: relative;
-  padding: 22px 18px 22px 22px;
-  border: 1px solid #ece3d2;
-  border-radius: 18px;
-  background: #faf8f2;
-  overflow: hidden;
-}
-
-#panelSuratCinta .surat-faq-head::before {
-  content: "";
-  position: absolute;
-  top: 18px;
-  bottom: 18px;
-  left: 0;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: linear-gradient(180deg, #c9a45c 0%, #9d7837 100%);
-}
-
-#panelSuratCinta .surat-faq-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 10px;
-  padding: 5px 11px;
-  border: 1px solid #e7dbc2;
-  border-radius: 999px;
-  background: #fbf7ee;
-  color: #7a5c24;
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-#panelSuratCinta .surat-faq-title {
-  margin: 0 0 8px;
-  color: #11332a;
-  font-family: var(--font-sans);
-  font-size: clamp(20px, 5.2vw, 28px);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-#panelSuratCinta .surat-faq-lead {
-  max-width: 62ch;
-  margin: 0;
-  color: #5c6860;
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  line-height: 1.7;
-}
-
-#panelSuratCinta .surat-faq-list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-}
-
-#panelSuratCinta .surat-faq-card {
+#panelSuratCinta .surat-cta-card {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 10px;
   min-height: 44px;
-  padding: 18px 16px 16px;
-  border: 1px solid #ece6da;
-  border-radius: 16px;
-  background: #ffffff;
+  padding: 26px 20px 24px;
+  border: 1px solid rgba(229, 211, 175, 0.24);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(229, 211, 175, 0.16) 0, rgba(229, 211, 175, 0) 36%),
+    linear-gradient(135deg, #11332a 0%, #1b4538 100%);
   color: inherit;
   font-family: var(--font-sans);
   text-decoration: none;
@@ -43282,82 +43219,74 @@ body {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-#panelSuratCinta .surat-faq-card:nth-child(even) {
-  background: #faf8f2;
-}
-
-#panelSuratCinta .surat-faq-card:hover {
-  border-color: #d8cdb8;
-  box-shadow: 0 8px 22px rgba(17, 51, 42, 0.07);
+#panelSuratCinta .surat-cta-card:hover {
+  border-color: rgba(229, 211, 175, 0.5);
+  box-shadow: 0 14px 30px rgba(17, 51, 42, 0.18);
   transform: translateY(-2px);
 }
 
-#panelSuratCinta .surat-faq-card:focus-visible {
+#panelSuratCinta .surat-cta-card:focus-visible {
   outline: 2px solid #9d7837;
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-#panelSuratCinta .surat-faq-q {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-#panelSuratCinta .surat-faq-num {
-  flex: 0 0 auto;
+#panelSuratCinta .surat-cta-kicker {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid #e7dbc2;
-  border-radius: 10px;
-  background: #fbf7ee;
-  color: #9d7837;
-  font-size: 11px;
+  padding: 5px 11px;
+  border: 1px solid rgba(229, 211, 175, 0.35);
+  border-radius: 999px;
+  background: rgba(229, 211, 175, 0.12);
+  color: #e5d3af;
+  font-size: 10px;
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.02em;
-}
-
-#panelSuratCinta .surat-faq-q strong {
-  flex: 1 1 auto;
-  padding-top: 4px;
-  color: #16241c;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-#panelSuratCinta .surat-faq-a {
-  display: block;
-  margin: 0;
-  color: #5c6860;
-  font-size: 11.5px;
-  line-height: 1.7;
-}
-
-#panelSuratCinta .surat-faq-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid #f0e9db;
-  color: #11332a;
-  font-size: 10.5px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: 0.05em;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-#panelSuratCinta .surat-faq-card:hover .surat-faq-cta {
-  color: #9d7837;
+#panelSuratCinta .surat-cta-title {
+  max-width: 24ch;
+  margin: 0;
+  color: #fbf9f4;
+  font-size: clamp(22px, 5.8vw, 30px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
 }
 
-#panelSuratCinta .surat-faq-cta-icon {
+#panelSuratCinta .surat-cta-lead {
+  max-width: 56ch;
+  margin: 0;
+  color: rgba(251, 249, 244, 0.78);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+#panelSuratCinta .surat-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  align-self: stretch;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 7px 8px 7px 20px;
+  border-radius: 999px;
+  background: #e5d3af;
+  color: #11332a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#panelSuratCinta .surat-cta-card:hover .surat-cta-btn {
+  background: #f3e7ce;
+}
+
+#panelSuratCinta .surat-cta-btn-icon {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
@@ -43370,63 +43299,50 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-#panelSuratCinta .surat-faq-card:hover .surat-faq-cta-icon {
+#panelSuratCinta .surat-cta-card:hover .surat-cta-btn-icon {
   background: #9d7837;
   color: #ffffff;
 }
 
-#panelSuratCinta .surat-faq-cta-icon svg {
+#panelSuratCinta .surat-cta-btn-icon svg {
   display: block;
 }
 
 @media (min-width: 768px) {
-  #panelSuratCinta .surat-faq-section {
-    gap: 16px;
+  #panelSuratCinta .surat-cta-section {
     margin-top: 14px;
   }
 
-  #panelSuratCinta .surat-faq-head {
-    padding: 30px 34px 30px 38px;
+  #panelSuratCinta .surat-cta-card {
+    gap: 12px;
+    padding: 36px 40px 34px;
   }
 
-  #panelSuratCinta .surat-faq-head::before {
-    top: 24px;
-    bottom: 24px;
+  #panelSuratCinta .surat-cta-title {
+    max-width: 28ch;
+    font-size: 32px;
   }
 
-  #panelSuratCinta .surat-faq-title {
-    font-size: 30px;
+  #panelSuratCinta .surat-cta-lead {
+    font-size: 14px;
   }
 
-  #panelSuratCinta .surat-faq-lead {
-    font-size: 13.5px;
-  }
-
-  #panelSuratCinta .surat-faq-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  #panelSuratCinta .surat-faq-card {
-    padding: 22px 22px 20px;
-  }
-
-  #panelSuratCinta .surat-faq-q strong {
-    font-size: 15px;
-  }
-
-  #panelSuratCinta .surat-faq-a {
+  #panelSuratCinta .surat-cta-btn {
+    align-self: flex-start;
+    gap: 20px;
+    padding: 7px 8px 7px 24px;
     font-size: 12.5px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #panelSuratCinta .surat-faq-card,
-  #panelSuratCinta .surat-faq-cta-icon {
+  #panelSuratCinta .surat-cta-card,
+  #panelSuratCinta .surat-cta-btn,
+  #panelSuratCinta .surat-cta-btn-icon {
     transition: none !important;
   }
 
-  #panelSuratCinta .surat-faq-card:hover {
+  #panelSuratCinta .surat-cta-card:hover {
     transform: none !important;
   }
 }
