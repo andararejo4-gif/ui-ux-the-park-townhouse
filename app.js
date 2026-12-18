@@ -5119,16 +5119,52 @@ function renderDetailGalleryThumbnails() {
   const strip = document.getElementById('detailGalleryThumbStrip');
   if (!strip) return;
   const total = currentDetailGalleryImages.length;
-  strip.innerHTML = currentDetailGalleryImages.map((img, idx) => {
-    const isLast = idx === total - 1 && total >= 5;
-    return `
-      <button type="button" class="gallery-thumb-item ${idx === currentDetailGalleryIndex ? 'is-active' : ''} ${isLast ? 'has-more-overlay' : ''}" 
+  const visible = Math.min(4, total);
+  let html = currentDetailGalleryImages.slice(0, visible).map((img, idx) => `
+      <button type="button" class="gallery-thumb-item ${idx === currentDetailGalleryIndex ? 'is-active' : ''}" 
         onclick="onDetailThumbClick(${idx})" aria-label="Lihat ${img.title}">
         <img src="${img.src}" alt="${img.title}" loading="lazy" />
-        ${isLast ? `<span class="thumb-more-tag">+${total}</span>` : ''}
+      </button>
+    `).join('');
+  if (total > visible) {
+    html += `
+      <button type="button" class="gallery-thumb-more" onclick="openUnitPhotoLightbox(${visible})"
+        aria-label="Lihat semua ${total} foto unit">
+        <span>+${total}</span>
       </button>
     `;
-  }).join('');
+  }
+  strip.innerHTML = html;
+}
+
+let unitDetailClusterPhotoIdx = 0;
+
+function renderUnitDetailClusterPhoto() {
+  const unit = currentDetailUnitObj;
+  const clusterKey = unit ? unit.cluster : 'nagoya';
+  const entry = (typeof CLUSTER_PHOTOS !== 'undefined' && CLUSTER_PHOTOS[clusterKey]) ? CLUSTER_PHOTOS[clusterKey] : null;
+  const items = entry && Array.isArray(entry.gallery) && entry.gallery.length
+    ? entry.gallery
+    : (entry ? [{ src: entry.src, alt: entry.alt, label: entry.title }] : []);
+  if (!items.length) return;
+  unitDetailClusterPhotoIdx = ((unitDetailClusterPhotoIdx % items.length) + items.length) % items.length;
+  const item = items[unitDetailClusterPhotoIdx];
+  const img = document.getElementById('detailClusterPhotoImg');
+  const title = document.getElementById('detailClusterPhotoTitle');
+  const sub = document.getElementById('detailClusterPhotoSub');
+  const counter = document.getElementById('detailClusterPhotoCounter');
+  if (img) {
+    img.src = item.src;
+    img.alt = item.alt || item.label || 'Gambaran klaster';
+  }
+  if (title) title.textContent = entry.title || 'Cluster Nagoya';
+  if (sub) sub.textContent = item.label || item.alt || '';
+  if (counter) counter.textContent = `${unitDetailClusterPhotoIdx + 1}/${items.length}`;
+}
+
+function stepUnitClusterPhoto() {
+  unitDetailClusterPhotoIdx += 1;
+  renderUnitDetailClusterPhoto();
 }
 
 function onDetailThumbClick(idx) {
@@ -5440,6 +5476,9 @@ function openUnitDetail(clusterKey, unitId) {
   const heroImgEl = document.getElementById('detailHeroImg');
   const heroStatusEl = document.getElementById('detailHeroStatus');
   const heroTypeEl = document.getElementById('detailHeroType');
+  const heroTypePillEl = document.getElementById('detailHeroTypePill');
+  const heroClusterLabelEl = document.getElementById('detailHeroClusterLabel');
+  const specStatusEl = document.getElementById('detailSpecStatusVal');
   const heroTitleEl = document.getElementById('detailHeroTitle');
   const heroPriceEl = document.getElementById('detailHeroPrice');
   const heroCicilanEl = document.getElementById('detailHeroCicilan');
@@ -5466,14 +5505,75 @@ function openUnitDetail(clusterKey, unitId) {
     heroStatusEl.className = 'unit-detail-status-pill ' + statusClass;
   }
   if (heroTypeEl) heroTypeEl.textContent = `${unit.type} · 2 Lantai · Japandi Modern`;
+  if (heroClusterLabelEl) heroClusterLabelEl.textContent = cName.toUpperCase();
   const accessTagEl = document.getElementById('detailAccessTag');
   if (accessTagEl) accessTagEl.textContent = unit.cluster === 'nagoya' ? 'Akses Clubhouse' : 'Akses Boulevard Row 10m';
   if (heroTitleEl) heroTitleEl.textContent = `${cName.replace('Klaster ', '')} ${unit.id}`;
-  if (heroPriceEl) heroPriceEl.textContent = priceFormatted;
+  if (heroPriceEl) {
+    const heroCashPrice = detailPricing && detailPricing.ck > 0 ? detailPricing.ck : (unit.priceMillion * 1000000);
+    heroPriceEl.textContent = heroCashPrice > 0 ? formatRupiahCur(Math.round(heroCashPrice * 0.6)) : 'Terjual';
+  }
   if (heroCicilanEl) heroCicilanEl.textContent = cicilanEst;
 
   const pkgMeta = getUnitPackageMeta(unit);
   const displayLb = pkgMeta ? pkgMeta.displayLb : unit.lb;
+
+  if (heroTypePillEl) heroTypePillEl.textContent = `Tipe ${displayLb}/${unit.lt}`;
+  if (specStatusEl) {
+    specStatusEl.textContent = unit.status;
+    const statusClass = unit.status === 'Tersedia' ? 'is-avail' : unit.status === 'Booking' ? 'is-booking' : 'is-sold';
+    specStatusEl.className = 'ud-spec-status-pill ' + statusClass;
+  }
+
+  const interiorFound = currentDetailGalleryImages.findIndex(img => img.tag === 'Interior');
+  const interiorIdx = interiorFound >= 0 ? interiorFound : Math.min(2, Math.max(0, currentDetailGalleryImages.length - 1));
+  const interiorPreviewImg = document.getElementById('detailInteriorPreviewImg');
+  const interiorPreviewBtn = document.getElementById('detailInteriorPreviewBtn');
+  if (interiorPreviewImg && currentDetailGalleryImages[interiorIdx]) {
+    interiorPreviewImg.src = currentDetailGalleryImages[interiorIdx].src;
+    interiorPreviewImg.alt = currentDetailGalleryImages[interiorIdx].title;
+  }
+  if (interiorPreviewBtn) {
+    interiorPreviewBtn.onclick = () => openUnitPhotoLightbox(interiorIdx);
+  }
+
+  const clusterNameMap = { nagoya: 'Cluster Nagoya', tokyo: 'Cluster Tokyo', osaka: 'Cluster Osaka' };
+  const clusterSectionTitle = document.getElementById('detailClusterSectionTitle');
+  if (clusterSectionTitle) {
+    clusterSectionTitle.textContent = `${clusterNameMap[unit.cluster] || 'Cluster Nagoya'} & Data Kawasan`;
+  }
+  const clusterStats = (typeof SITEPLAN_DATA !== 'undefined' && SITEPLAN_DATA[unit.cluster] && SITEPLAN_DATA[unit.cluster].stats)
+    ? SITEPLAN_DATA[unit.cluster].stats
+    : { kavling: '15 unit', prasarana: '832,30 m²', sarana: '254,25 m²', rth: '119,60 m²' };
+  const statBindings = [
+    ['detailClusterKavling', clusterStats.kavling],
+    ['detailClusterPrasarana', clusterStats.prasarana],
+    ['detailClusterFasilitas', clusterStats.sarana],
+    ['detailClusterRth', clusterStats.rth]
+  ];
+  statBindings.forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  });
+
+  const formatMilyar = (val) => {
+    if (!val || val <= 0) return '-';
+    const num = parseFloat((val / 1000000000).toFixed(3));
+    return `Rp ${String(num).replace('.', ',')} Milyar`;
+  };
+  const schemeBindings = [
+    ['detailSchemeCk', detailPricing ? detailPricing.ck : 0],
+    ['detailSchemeCt12', detailPricing ? detailPricing.ct12 : 0],
+    ['detailSchemeCt24', detailPricing ? detailPricing.ct24 : 0],
+    ['detailSchemeKpr', detailPricing ? detailPricing.kpr : 0]
+  ];
+  schemeBindings.forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = formatMilyar(val);
+  });
+
+  unitDetailClusterPhotoIdx = 0;
+  renderUnitDetailClusterPhoto();
 
   if (bedsVal) bedsVal.textContent = unit.beds;
   if (bathsVal) bathsVal.textContent = unit.baths;
@@ -5492,12 +5592,13 @@ function openUnitDetail(clusterKey, unitId) {
   if (stickyPrice) stickyPrice.textContent = priceFormatted;
   if (stickyCicilanEl) stickyCicilanEl.textContent = `Cicilan ${cicilanEst}`;
   if (stickyOrderBtn) {
+    const stickyOrderLabel = stickyOrderBtn.querySelector('span') || stickyOrderBtn;
     if (unit.status === 'Tersedia') {
-      stickyOrderBtn.textContent = 'Book Now';
+      stickyOrderLabel.textContent = 'Book Now';
       stickyOrderBtn.disabled = false;
       stickyOrderBtn.classList.remove('is-disabled');
     } else {
-      stickyOrderBtn.textContent = unit.status === 'Booking' ? 'Sedang Booking' : 'Sold Out';
+      stickyOrderLabel.textContent = unit.status === 'Booking' ? 'Sedang Booking' : 'Sold Out';
       stickyOrderBtn.disabled = true;
       stickyOrderBtn.classList.add('is-disabled');
     }
@@ -5610,10 +5711,10 @@ function recalculateDetailCalc() {
   let dpPercent = 0.40;
   let dpLabel = 'DP 40% (H+7)';
   let sisaLabel = 'Sisa Dibiayai';
-  let sisaBayarDesc = 'Sisa 60% lunas penuh H+30';
-  let headlineLabel = 'Pembayaran Tunai (maks 1 bln)';
+  let headlineLabel = 'Harga Cash Keras';
   let headlineAmount = 0;
   let sisaAmount = 0;
+  let milestoneSisaText = 'Lunas H+30';
   const bookingFee = 5000000;
 
   if (schemeVal === 'cash-keras') {
@@ -5622,8 +5723,8 @@ function recalculateDetailCalc() {
     const dpVal = Math.round(hargaJual * dpPercent);
     sisaAmount = hargaJual - dpVal;
     headlineAmount = sisaAmount;
-    headlineLabel = 'Pembayaran Tunai (maks 1 bln)';
-    sisaBayarDesc = 'Sisa 60% lunas penuh H+30';
+    headlineLabel = 'Harga Cash Keras';
+    milestoneSisaText = 'Lunas H+30';
   } else if (schemeVal === 'cash-12') {
     hargaJual = ct12Price > 0 ? ct12Price : Math.round(basePriceAtStage * 1.05);
     dpPercent = 0.40;
@@ -5632,7 +5733,7 @@ function recalculateDetailCalc() {
     const monthly = Math.round(sisaAmount / 12);
     headlineAmount = monthly;
     headlineLabel = 'Cicilan per Bulan (12 Bulan)';
-    sisaBayarDesc = 'Cicilan in-house 12x flat (Bunga 0%)';
+    milestoneSisaText = 'Cicilan in-house 12x flat (Bunga 0%)';
   } else if (schemeVal === 'cash-24') {
     hargaJual = ct24Price > 0 ? ct24Price : Math.round(basePriceAtStage * 1.15);
     dpPercent = 0.40;
@@ -5641,7 +5742,19 @@ function recalculateDetailCalc() {
     const monthly = Math.round(sisaAmount / 24);
     headlineAmount = monthly;
     headlineLabel = 'Cicilan per Bulan (24 Bulan)';
-    sisaBayarDesc = 'Cicilan in-house 24x flat (Bunga 0%)';
+    milestoneSisaText = 'Cicilan in-house 24x flat (Bunga 0%)';
+  } else if (schemeVal === 'kpr') {
+    hargaJual = (activePricing && activePricing.kpr > 0) ? activePricing.kpr : Math.round(basePriceAtStage * 1.05);
+    dpPercent = 0.20;
+    dpLabel = 'DP 20% (KPR)';
+    const dpVal = Math.round(hargaJual * dpPercent);
+    sisaAmount = hargaJual - dpVal;
+    const kprRate = 0.075 / 12;
+    const kprTenor = 15 * 12;
+    const monthly = sisaAmount > 0 ? Math.round(sisaAmount * kprRate / (1 - Math.pow(1 + kprRate, -kprTenor))) : 0;
+    headlineAmount = monthly;
+    headlineLabel = 'Estimasi Angsuran KPR';
+    milestoneSisaText = 'Estimasi tenor 15 tahun (bunga 7,5%)';
   }
 
   const dpAmount = Math.round(hargaJual * dpPercent);
@@ -5653,15 +5766,27 @@ function recalculateDetailCalc() {
   const totalTambahan = bphtb + notaris;
   const grandTotal = hargaJual + totalTambahan;
 
+  const kprSimSection = document.getElementById('secDetailKprSim');
+  if (kprSimSection) {
+    kprSimSection.classList.toggle('is-hidden', schemeVal !== 'kpr');
+    if (schemeVal === 'kpr') {
+      const kprPriceInput = document.getElementById('detailKprPriceInput');
+      if (kprPriceInput) kprPriceInput.value = Math.round(hargaJual).toLocaleString('id-ID');
+      if (typeof updateKprFromSlider === 'function') updateKprFromSlider('detail');
+    }
+  }
+
   const stickyPriceEl = document.getElementById('detailStickyPrice');
   const stickyCicilanEl = document.getElementById('detailStickyCicilan');
   if (stickyPriceEl) {
-    stickyPriceEl.textContent = hargaJual >= 1000000 ? `Rp ${Math.round(hargaJual / 1000000)} Juta` : 'Terjual';
+    const stickyValue = headlineAmount;
+    stickyPriceEl.textContent = stickyValue >= 1000000 ? `Rp ${Math.round(stickyValue / 1000000)} Jt` : 'Terjual';
   }
   if (stickyCicilanEl) {
     const subJuta = `Rp ${(headlineAmount / 1000000).toFixed(1).replace('.', ',')} Jt`;
     if (schemeVal === 'cash-12') stickyCicilanEl.textContent = `Cicilan ${subJuta} × 12`;
     else if (schemeVal === 'cash-24') stickyCicilanEl.textContent = `Cicilan ${subJuta} × 24`;
+    else if (schemeVal === 'kpr') stickyCicilanEl.textContent = `KPR ${subJuta}/bln`;
     else stickyCicilanEl.textContent = `Cicilan Rp ${(hargaJual / 1000000 * 0.0076).toFixed(1).replace('.', ',')} Jt/bln`;
   }
 
@@ -5672,8 +5797,12 @@ function recalculateDetailCalc() {
   if (elHeadlineLabel) elHeadlineLabel.textContent = headlineLabel;
   if (elHeadlineValue) elHeadlineValue.textContent = formatRupiahCur(headlineAmount);
   if (elHeadlineSub) {
-    const schemeText = schemeVal === 'cash-12' ? 'Pay Later 12 Bln' : schemeVal === 'cash-24' ? 'Pay Later 24 Bln' : 'Cash Keras';
-    elHeadlineSub.textContent = `${unitObj.id} · ${schemeText} · ${stageLabel}`;
+    let schemeText = 'Cash Keras';
+    let schemeNote = 'Pelunasan Maks 1 Bln';
+    if (schemeVal === 'cash-12') { schemeText = 'Pay Later 12 Bln'; schemeNote = stageLabel; }
+    else if (schemeVal === 'cash-24') { schemeText = 'Pay Later 24 Bln'; schemeNote = stageLabel; }
+    else if (schemeVal === 'kpr') { schemeText = 'KPR Bank'; schemeNote = 'Estimasi 15 Thn'; }
+    elHeadlineSub.textContent = `${unitObj.id} · ${schemeText} · ${schemeNote}`;
   }
 
   const elHarga = document.getElementById('detailBreakdownHarga');
@@ -5697,7 +5826,7 @@ function recalculateDetailCalc() {
   const elMilestoneDp = document.getElementById('detailMilestoneDp');
   const elMilestoneSisa = document.getElementById('detailMilestoneSisa');
   if (elMilestoneDp) elMilestoneDp.textContent = `${dpPercent * 100}% · H+7`;
-  if (elMilestoneSisa) elMilestoneSisa.textContent = sisaBayarDesc;
+  if (elMilestoneSisa) elMilestoneSisa.textContent = milestoneSisaText;
 
   const elBphtb = document.getElementById('detailExtraBphtb');
   const elTotalTambahan = document.getElementById('detailExtraTotal');
@@ -11136,42 +11265,38 @@ function renderUnitDetailFullExtensions(unit) {
   const compContainer = document.getElementById('detailClusterComparisonSec');
   if (compContainer) {
     compContainer.innerHTML = `
-      <div class="detail-sec-head">
-        <h3 class="detail-sec-title">Kelebihan Kavling ${unit.id} vs Unit Lain</h3>
-      </div>
-      <div class="unit-comp-matrix-card">
-        <div class="comp-metric-row">
-          <div class="comp-metric-col">
-            <span class="cm-label">LUAS TANAH</span>
-            <strong class="cm-val">${unit.lt} m²</strong>
-            <span class="cm-sub">${compData.ltComparisonText}</span>
+      <div class="ud-comp-block">
+        <span class="ud-comp-kicker">Kelebihan Kavling ${unit.id} vs Unit Lain</span>
+        <ul class="ud-comp-list">
+          ${compData.uniquePoints.map(pt => `
+            <li>
+              <span class="ud-comp-check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>${pt}</span>
+            </li>
+          `).join('')}
+        </ul>
+        <div class="ud-comp-metrics">
+          <div class="ud-comp-metric">
+            <span class="ud-comp-metric-label">LUAS TANAH</span>
+            <strong>${unit.lt} m²</strong>
+            <small>${compData.ltComparisonText}</small>
           </div>
-          <div class="comp-metric-divider"></div>
-          <div class="comp-metric-col">
-            <span class="cm-label">LUAS BANGUNAN</span>
-            <strong class="cm-val">${unit.lb} m²</strong>
-            <span class="cm-sub">${compData.lbComparisonText}</span>
+          <div class="ud-comp-metric">
+            <span class="ud-comp-metric-label">LUAS BANGUNAN</span>
+            <strong>${unit.lb} m²</strong>
+            <small>${compData.lbComparisonText}</small>
           </div>
         </div>
-
-        <div class="comp-position-highlight">
-          <div class="cph-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-          <div class="cph-body">
-            <strong class="cph-title">${compData.positionTitle}</strong>
-            <p class="cph-text">${compData.positionAdvantage}</p>
+        <div class="ud-comp-position">
+          <span class="ud-comp-position-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <strong>${compData.positionTitle}</strong>
+            <p>${compData.positionAdvantage}</p>
           </div>
-        </div>
-
-        <div class="comp-differentiator-box">
-          <span class="cdb-header">Nilai Unik Kavling Ini:</span>
-          <ul class="cdb-list">
-            ${compData.uniquePoints.map(pt => `
-              <li>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2d6a4f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>${pt}</span>
-              </li>
-            `).join('')}
-          </ul>
         </div>
       </div>
     `;
@@ -11181,42 +11306,85 @@ function renderUnitDetailFullExtensions(unit) {
   const spData = getUnitSitePlanData(unit);
   const spContainer = document.getElementById('detailSitePlanSec');
   if (spContainer) {
+    const facingShort = spData.facing.replace(/\s*\(.*\)\s*/, '');
+    const roadShort = spData.roadRow.replace(/\s*\(.*\)\s*/, '');
+    const clusterRoadLabels = { nagoya: 'NAGOYA ROAD 7 M', tokyo: 'TOKYO ROAD 7 M', osaka: 'OSAKA ROAD 7 M' };
+    const roadLabel = clusterRoadLabels[unit.cluster] || 'NAGOYA ROAD 7 M';
+    const statusClass = unit.status === 'Tersedia' ? 'is-avail' : unit.status === 'Booking' ? 'is-booking' : 'is-sold';
     spContainer.innerHTML = `
-      <div class="detail-sec-head">
-        <h3 class="detail-sec-title">Posisi Kavling ${unit.id} pada Masterplan</h3>
+      <div class="detail-sec-head ud-sec-head">
+        <div>
+          <span class="ud-kicker">LOKASI STRATEGIS</span>
+          <h3 class="detail-sec-title ud-section-title">Posisi Kavling ${unit.id} pada Masterplan</h3>
+        </div>
       </div>
-      
-      <div class="siteplan-frame">
-        <img src="${spData.img}" alt="Site Plan Klaster ${unit.cluster}" class="siteplan-img" />
-        <div class="siteplan-pin-marker" style="left: ${spData.pinX}%; top: ${spData.pinY}%;">
-          <div class="pin-pulse"></div>
-          <div class="pin-badge">
-            <span class="pin-dot"></span>
-            <span>Kavling ${unit.id}</span>
+
+      <div class="ud-siteplan-card">
+        <div class="siteplan-frame">
+          <img src="${spData.img}" alt="Site Plan Klaster ${unit.cluster}" class="siteplan-img" />
+          <div class="ud-siteplan-topbar">
+            <span class="ud-siteplan-status ${statusClass}">${unit.status}</span>
+            <span class="ud-siteplan-lot">Kavling ${unit.id}</span>
+          </div>
+          <div class="siteplan-pin-marker" style="left: ${spData.pinX}%; top: ${spData.pinY}%;">
+            <div class="pin-pulse"></div>
+            <div class="pin-badge">
+              <span class="pin-dot"></span>
+              <span>Kavling ${unit.id}</span>
+            </div>
+          </div>
+          <div class="ud-siteplan-road"><span>${roadLabel}</span></div>
+        </div>
+
+        <div class="siteplan-meta-strip">
+          <div class="sp-meta-item">
+            <span class="ud-meta-icon is-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </span>
+            <div class="ud-meta-text">
+              <span class="sp-lbl">Orientasi</span>
+              <strong class="sp-val" title="${spData.facing}">${facingShort}</strong>
+            </div>
+          </div>
+          <div class="sp-meta-item">
+            <span class="ud-meta-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v3M20 16v3M3 13l1.6-4.6A2 2 0 0 1 6.5 7h11a2 2 0 0 1 1.9 1.4L21 13v4H3v-4z"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/></svg>
+            </span>
+            <div class="ud-meta-text">
+              <span class="sp-lbl">Lebar Jalan</span>
+              <strong class="sp-val" title="${spData.roadRow}">${roadShort}</strong>
+            </div>
+          </div>
+          <div class="sp-meta-item">
+            <span class="ud-meta-icon is-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>
+            </span>
+            <div class="ud-meta-text">
+              <span class="sp-lbl">Status</span>
+              <span class="ud-meta-status ${statusClass}">${unit.status}</span>
+            </div>
+          </div>
+          <div class="sp-meta-item">
+            <span class="ud-meta-icon is-gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div class="ud-meta-text">
+              <span class="sp-lbl">Legalitas</span>
+              <strong class="sp-val">SHM ${unit.lt} m²</strong>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="siteplan-meta-strip">
-        <div class="sp-meta-item">
-          <span class="sp-lbl">Orientasi Bangunan:</span>
-          <strong class="sp-val">${spData.facing}</strong>
-        </div>
-        <div class="sp-meta-item">
-          <span class="sp-lbl">Lebar Jalan Depan:</span>
-          <strong class="sp-val">${spData.roadRow}</strong>
-        </div>
-        <div class="sp-meta-item">
-          <span class="sp-lbl">Status Unit:</span>
-          <strong class="sp-val" style="color: ${unit.status === 'Tersedia' ? '#2d6a4f' : '#b91c1c'};">${unit.status}</strong>
+
+        <div class="siteplan-action-row">
+          <button type="button" class="btn-open-siteplan-tab" onclick="switchLandingTab('SitePlan'); closeUnitDetail();">
+            <span class="ud-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+            </span>
+            <span class="ud-btn-label">Buka Master Site Plan Interaktif Lengkap</span>
+            <svg class="ud-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </button>
         </div>
       </div>
-      <div class="siteplan-action-row">
-        <button type="button" class="btn-open-siteplan-tab" onclick="switchLandingTab('SitePlan'); closeUnitDetail();">
-          <span>Buka Master Site Plan Interaktif Lengkap</span>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-      
     `;
   }
 
@@ -18252,8 +18420,11 @@ function renderUnitDetailFloorplanGallery(lb, targetContainerId = 'detailFloorpl
   if (!floors) {
     container.hidden = false;
     container.innerHTML = `
-      <div class="detail-sec-head">
-        <h3 class="detail-sec-title">Denah Unit Tipe ${targetLb} m²</h3>
+      <div class="detail-sec-head ud-sec-head">
+        <div>
+          <span class="ud-kicker">TATA RUANG &amp; ARSITEKTUR</span>
+          <h3 class="detail-sec-title ud-section-title">Denah Unit Tipe ${targetLb} m²</h3>
+        </div>
       </div>
       <div class="ufg-unavailable" role="note">
         <strong>Denah gambar tidak tersedia.</strong>
@@ -18265,8 +18436,16 @@ function renderUnitDetailFloorplanGallery(lb, targetContainerId = 'detailFloorpl
 
   container.hidden = false;
   container.innerHTML = `
-    <div class="detail-sec-head">
-      <h3 class="detail-sec-title">Denah Unit Tipe ${targetLb} m²</h3>
+    <div class="detail-sec-head ud-sec-head">
+      <div>
+        <span class="ud-kicker">TATA RUANG &amp; ARSITEKTUR</span>
+        <h3 class="detail-sec-title ud-section-title">Denah Unit Tipe ${targetLb} m²</h3>
+      </div>
+      ${floors.length > 1 ? `
+        <span class="ud-swipe-hint" aria-hidden="true">
+          <span>Geser</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </span>` : ''}
     </div>
     <div class="ufg-grid">
       ${floors.map(item => `
@@ -18275,8 +18454,11 @@ function renderUnitDetailFloorplanGallery(lb, targetContainerId = 'detailFloorpl
             <img src="${item.src}" alt="${item.alt}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async" />
           </span>
           <span class="ufg-caption">
-            <span class="ufg-floor">${item.floor}</span>
-            <span class="ufg-hint">Perbesar gambar</span>
+            <span class="ufg-floor">${item.floor} <span class="ud-dot">•</span> ${item.floor === 'Lantai 1' ? 'Ruang Publik' : 'Ruang Privat'}</span>
+            <span class="ufg-hint">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
+              <span>Perbesar</span>
+            </span>
           </span>
         </button>
       `).join('')}
@@ -18293,7 +18475,7 @@ function renderUnitDetailFloorplanAndCustomizer(unit) {
   renderUnitDetailFloorplanGallery(targetLb);
 
   if (!detailCustomDenahExpanded) {
-    container.innerHTML = buildCustomizerLauncherMarkup('toggleDetailCustomDenah(true)');
+    container.innerHTML = buildCustomizerLauncherMarkup('toggleDetailCustomDenah(true)', true);
     return;
   }
 
@@ -18315,7 +18497,25 @@ function toggleDetailCustomDenah(expand) {
 
 let room4CustomDenahExpanded = false;
 
-function buildCustomizerLauncherMarkup(expandCall) {
+function buildCustomizerLauncherMarkup(expandCall, editorial = false) {
+  if (editorial) {
+    return `
+      <div class="detail-customizer-launcher ud-customizer">
+        <div class="dcl-copy ud-customizer-copy">
+          <span class="ud-kicker">KUSTOMISASI RUANG</span>
+          <h3 class="detail-sec-title ud-customizer-title">Kustomisasi Tata Ruang</h3>
+        </div>
+        <button type="button" class="btn-primary-forest detail-customizer-launcher-btn ud-customizer-btn" onclick="${expandCall}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Buka Kustomisasi Ruangan</span>
+        </button>
+        <p class="ud-customizer-hint">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.4L19 9l-5.1 1.6L12 16l-1.9-5.4L5 9l5.1-1.6L12 2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>
+          <span>Ubah tata letak sesuai kebutuhan Anda</span>
+        </p>
+      </div>
+    `;
+  }
   return `
     <div class="detail-customizer-launcher">
       <div class="dcl-copy">

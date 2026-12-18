@@ -19,10 +19,10 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css" />
-  <link rel="stylesheet" href="styles.css?v=20261218_surat_cta" />
-  <link rel="stylesheet" href="styles.css?v=20261218_surat_cta" />
-  <link rel="stylesheet" href="styles.css?v=20261218_surat_cta" />
-  <link rel="stylesheet" href="styles.css?v=20261218_surat_cta" />
+  <link rel="stylesheet" href="styles.css?v=20261218_unit_detail_editorial" />
+  <link rel="stylesheet" href="styles.css?v=20261218_unit_detail_editorial" />
+  <link rel="stylesheet" href="styles.css?v=20261218_unit_detail_editorial" />
+  <link rel="stylesheet" href="styles.css?v=20261218_unit_detail_editorial" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -2625,84 +2625,168 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
               <!-- Top Hero Stage -->
               <div class="unit-detail-hero-stage">
-                <!-- Main Hero Media -->
                 <div class="unit-detail-media-wrap" id="detailHeroMediaWrap" onclick="openUnitPhotoLightbox()"
                   title="Klik untuk lihat foto ukuran penuh">
                   <img src="assets/drive/house.jpeg?v=20261203_official_renders" alt="Detail Unit"
                     class="unit-detail-hero-img" id="detailHeroImg">
                   <div class="unit-detail-hero-scrim"></div>
-                  <span class="unit-detail-status-pill status-avail" id="detailHeroStatus">Tersedia</span>
                 </div>
 
-                <!-- Floating Vertical Thumbnails on Left (Matching Reference Image) -->
-                <div class="unit-detail-gallery-strip horizontal-strip" id="detailGalleryThumbStrip">
-                  <!-- Dynamically populated thumbnails -->
+                <div class="ud-hero-overlay">
+                  <div class="ud-hero-top">
+                    <div class="ud-hero-top-left">
+                      <button type="button" class="ud-hero-circle-btn" id="detailSaveUnitBtn"
+                        onclick="toggleCurrentDetailUnitSaved()" aria-pressed="false" aria-label="Simpan Unit Ini">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                          stroke-width="2" aria-hidden="true">
+                          <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+                        </svg>
+                        <span id="detailSaveUnitBtnLabel" class="ud-sr-only">Simpan Unit Ini</span>
+                      </button>
+                      <button type="button" class="ud-hero-circle-btn" onclick="shareUnitViaNative()"
+                        aria-label="Bagikan unit" title="Bagikan unit">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="18" cy="5" r="3" />
+                          <circle cx="6" cy="12" r="3" />
+                          <circle cx="18" cy="19" r="3" />
+                          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="ud-hero-top-right">
+                      <span class="ud-hero-type-pill" id="detailHeroTypePill">Tipe 110/99</span>
+                      <span class="unit-detail-status-pill status-avail" id="detailHeroStatus">Tersedia</span>
+                    </div>
+                  </div>
+
+                  <div class="ud-hero-panel">
+                    <div class="ud-hero-eyebrow-row">
+                      <span class="ud-hero-eyebrow">THE PARK TOWNHOUSE <span class="ud-bullet">•</span>
+                        <span id="detailHeroClusterLabel">KLASTER NAGOYA</span></span>
+                      <span class="ud-hero-counter" aria-hidden="true">
+                        <i class="ud-counter-dash"></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <span id="detailGalleryCounter">1 / 5</span>
+                      </span>
+                    </div>
+                    <h1 class="ud-hero-title" id="detailHeroTitle">Nagoya B.06</h1>
+                    <div class="ud-hero-divider"></div>
+                    <div class="ud-hero-price-row">
+                      <div class="ud-hero-price-block">
+                        <span class="ud-hero-price-label">HARGA CASH KERAS</span>
+                        <strong class="ud-hero-price" id="detailHeroPrice">Rp 672.000.000</strong>
+                      </div>
+                      <div class="ud-hero-type-meta" id="detailHeroType">T80 · 2 Lantai · Japandi Modern</div>
+                    </div>
+                    <div class="unit-detail-gallery-strip horizontal-strip" id="detailGalleryThumbStrip">
+                      <!-- Dynamically populated thumbnails -->
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <!-- Signature Arch Dome White Bottom Sheet -->
-              <div class="unit-detail-dome-sheet">
-                <!-- Dome Header: Centered Title & Location in the Dome -->
-                <div class="detail-dome-header">
-                  <h1 class="detail-dome-title" id="detailHeroTitle">Nagoya B.02</h1>
-                  <div class="detail-dome-location">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                    <span id="detailNavCluster">Klaster Nagoya</span> · <strong id="detailNavId">Kavling B.02</strong> ·
-                    <span>Sukoharjo, Solo Baru</span>
+              <!-- Main Content Body -->
+              <div class="unit-detail-dome-sheet ud-body">
+                <!-- 2x2 Unit Specs Grid -->
+                <div class="ud-specs-grid">
+                  <div class="ud-spec-card">
+                    <div class="ud-spec-head">
+                      <span class="ud-spec-label">BANGUNAN</span>
+                      <span class="ud-spec-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M4 20h16M6 20V8l6-4 6 4v12M10 20v-5h4v5" />
+                        </svg>
+                      </span>
+                    </div>
+                    <strong class="ud-spec-value"><span id="detailLbVal">110</span><small>m²</small></strong>
                   </div>
-                  <span class="detail-type-pill" id="detailHeroType">Tipe T80 · 2 Lantai · Japandi Modern</span>
-                  <div class="detail-key-specs-tags">
-                    <span class="spec-tag-item"><strong id="detailLbVal">60</strong> m² LB</span>
-                    <span class="spec-tag-dot">•</span>
-                    <span class="spec-tag-item"><strong id="detailLtVal">63</strong> m² LT</span>
-                    <span class="spec-tag-dot">•</span>
-                    <span class="spec-tag-item" id="detailFloorsVal">2 Lantai</span>
-                    <span class="spec-tag-dot">•</span>
-                    <span class="spec-tag-item highlight-boulevard" id="detailAccessTag">Akses Boulevard Row 10m</span>
-                    <span class="spec-tag-dot">•</span>
-                    <span class="spec-tag-item">KM Basah & Kering</span>
-                    <span class="spec-tag-dot">•</span>
-                    <span class="spec-tag-item highlight-shm">SHM Siap Balik Nama</span>
+                  <div class="ud-spec-card">
+                    <div class="ud-spec-head">
+                      <span class="ud-spec-label">LUAS TANAH</span>
+                      <span class="ud-spec-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M4 4h6M4 4v6M20 20h-6M20 20v-6M4 4l7 7M20 20l-7-7" />
+                        </svg>
+                      </span>
+                    </div>
+                    <strong class="ud-spec-value"><span id="detailLtVal">99</span><small>m²</small></strong>
                   </div>
-                  <div class="detail-save-action-row">
-                    <button type="button" class="btn-detail-save-unit" id="detailSaveUnitBtn"
-                      onclick="toggleCurrentDetailUnitSaved()" aria-pressed="false">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-                        aria-hidden="true">
+                  <div class="ud-spec-card">
+                    <div class="ud-spec-head">
+                      <span class="ud-spec-label">STRUKTUR</span>
+                      <span class="ud-spec-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 3l8 4-8 4-8-4 8-4Z" />
+                          <path d="M4 12l8 4 8-4" />
+                          <path d="M4 17l8 4 8-4" />
+                        </svg>
+                      </span>
+                    </div>
+                    <strong class="ud-spec-value"><span id="detailFloorsVal">2</span><small>Lantai</small></strong>
+                  </div>
+                  <div class="ud-spec-card">
+                    <div class="ud-spec-head">
+                      <span class="ud-spec-label">STATUS UNIT</span>
+                      <span class="ud-spec-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="9" />
+                          <path d="m8.5 12 2.3 2.3 4.7-4.8" />
+                        </svg>
+                      </span>
+                    </div>
+                    <span class="ud-spec-status-pill" id="detailSpecStatusVal">Tersedia</span>
+                  </div>
+                </div>
+
+                <!-- Location Strip -->
+                <div class="ud-location-strip">
+                  <div class="ud-location-main">
+                    <span class="ud-location-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                    </span>
+                    <div class="ud-location-text">
+                      <strong><span id="detailNavCluster">Klaster Nagoya</span> <span class="ud-bullet">•</span>
+                        <span id="detailNavId">Kavling B.06</span></strong>
+                      <span class="ud-location-sub">Sukoharjo, Solo Baru <span class="ud-bullet">•</span> SHM Siap
+                        Balik Nama</span>
+                    </div>
+                    <button type="button" class="ud-loc-peta-btn"
+                      onclick="document.getElementById('detailSitePlanSec').scrollIntoView({ behavior: 'smooth', block: 'start' })">Peta</button>
+                    <button type="button" class="ud-loc-circle-btn" onclick="toggleCurrentDetailUnitSaved()"
+                      aria-label="Simpan unit" title="Simpan unit">
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
                         <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
                       </svg>
-                      <span id="detailSaveUnitBtnLabel">Simpan Unit Ini</span>
+                    </button>
+                    <button type="button" class="ud-loc-circle-btn" onclick="shareUnitViaWhatsApp()"
+                      aria-label="Bagikan unit ke WhatsApp" title="WhatsApp">
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3" />
+                        <circle cx="6" cy="12" r="3" />
+                        <circle cx="18" cy="19" r="3" />
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                      </svg>
                     </button>
                   </div>
                 </div>
 
-                <!-- Description Dropdown -->
-                <details class="detail-desc-block detail-desc-dropdown" id="detailDescDropdown">
-                  <summary class="detail-desc-summary">
-                    <span class="detail-block-title">Deskripsi &amp; Keunggulan Unit</span>
-                    <svg class="detail-desc-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                      stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                      aria-hidden="true">
-                      <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                  </summary>
-                  <div class="detail-desc-dropdown-body">
-                    <p class="detail-desc-paragraph" id="detailStoryDesc">
-                      Kavling B.02 di Klaster Nagoya menghadirkan hunian 2 lantai T80 (LT 63m² / LB 60m²) dengan
-                      sirkulasi udara alami dan pencahayaan matahari pagi berkonsep Japandi Modern.
-                    </p>
-                    <div class="unit-detail-section-card" id="detailClusterComparisonSec">
-                      <div class="unit-detail-section-item" id="detailClusterComparisonSec">
-                        <!-- Populated via renderUnitDetailFullExtensions() -->
-                      </div>
-                    </div>
-                </details>
-
-                <!-- Bagikan Unit & Kode Referal (Simbol) -->
-                <div class="unit-share-referral-card unit-share-referral-card--symbols" id="unitShareSection"
+                <!-- Bagikan Unit & Kode Referal -->
+                <div class="unit-share-referral-card unit-share-referral-card--symbols ud-share-row" id="unitShareSection"
                   aria-label="Bagikan Unit dan Kode Referal">
                   <button type="button" class="usr-icon-btn" onclick="copyUnitShareLink()"
                     aria-label="Salin tautan unit" title="Salin tautan">
@@ -2748,52 +2832,96 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                   </button>
                 </div>
 
-                <!-- 4 Circular Spec Badges (Bedrooms, Bathrooms, Living, Kitchen) -->
-                <div class="detail-specs-circle-row">
-                  <div class="spec-circle-col">
-                    <div class="spec-circle-icon">
-                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
-                        <path d="M2 9v11M22 9v11M2 14h20M4 14V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M6 8h4M14 8h4" />
-                      </svg>
-                      <span class="spec-badge-count" id="detailBedsVal">3</span>
+                <!-- Kurasi Ruang: Keunggulan Unit -->
+                <details class="ud-kurasi detail-desc-block detail-desc-dropdown" id="detailDescDropdown" open>
+                  <summary class="ud-kurasi-summary">
+                    <div class="ud-kurasi-head">
+                      <span class="ud-kicker">KURASI RUANG</span>
+                      <h2 class="ud-section-title">Keunggulan Unit</h2>
                     </div>
-                    <span class="spec-circle-label">Bedroom</span>
+                    <svg class="ud-kurasi-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                      stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </summary>
+                  <div class="ud-kurasi-body">
+                    <div class="ud-kurasi-copy">
+                      <p class="ud-kurasi-desc" id="detailStoryDesc">
+                        Kavling B.06 di Klaster Nagoya menghadirkan hunian 2 lantai T80 (LT 63m² / LB 60m²) dengan
+                        sirkulasi udara alami dan pencahayaan matahari pagi berkonsep Japandi Modern.
+                      </p>
+                    </div>
+                    <button type="button" class="ud-kurasi-media" id="detailInteriorPreviewBtn"
+                      aria-label="Lihat foto interior unit">
+                      <img src="assets/drive/int-dapur-1.jpg?v=20261214_cluster_match"
+                        alt="Interior unit The Park Townhouse" id="detailInteriorPreviewImg">
+                      <span class="ud-kurasi-play" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
+                      <span class="ud-kurasi-media-label">INTERIOR</span>
+                    </button>
                   </div>
+                  <div class="ud-kurasi-comp" id="detailClusterComparisonSec">
+                    <!-- Populated via renderUnitDetailFullExtensions() -->
+                  </div>
+                  <div class="detail-specs-circle-row ud-mini-specs">
+                    <div class="spec-circle-col">
+                      <div class="spec-circle-icon">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                          stroke-width="1.8">
+                          <path
+                            d="M2 9v11M22 9v11M2 14h20M4 14V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M6 8h4M14 8h4" />
+                        </svg>
+                        <span class="spec-badge-count" id="detailBedsVal">3</span>
+                      </div>
+                      <span class="spec-circle-label">Bedroom</span>
+                    </div>
+                    <div class="spec-circle-col">
+                      <div class="spec-circle-icon">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                          stroke-width="1.8">
+                          <path
+                            d="M9 6h6a3 3 0 0 1 3 3v2H6V9a3 3 0 0 1 3-3zM4 11h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM5 19v2M19 19v2" />
+                        </svg>
+                        <span class="spec-badge-count" id="detailBathsVal">2</span>
+                      </div>
+                      <span class="spec-circle-label">KM Basah &amp; Kering</span>
+                    </div>
+                    <div class="spec-circle-col">
+                      <div class="spec-circle-icon">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                          stroke-width="1.8">
+                          <path
+                            d="M4 18v3M20 18v3M2 11a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7H2v-7zM6 9V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" />
+                        </svg>
+                        <span class="spec-badge-count" id="detailLivingVal">1</span>
+                      </div>
+                      <span class="spec-circle-label">Sitting Area</span>
+                    </div>
+                    <div class="spec-circle-col">
+                      <div class="spec-circle-icon">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                          stroke-width="1.8">
+                          <rect x="5" y="2" width="14" height="20" rx="2" />
+                          <line x1="5" y1="10" x2="19" y2="10" />
+                          <line x1="9" y1="5" x2="9" y2="8" />
+                          <line x1="9" y1="13" x2="9" y2="16" />
+                        </svg>
+                        <span class="spec-badge-count" id="detailKitchenVal">1</span>
+                      </div>
+                      <span class="spec-circle-label">Kitchen</span>
+                    </div>
+                  </div>
+                </details>
 
-                  <div class="spec-circle-col">
-                    <div class="spec-circle-icon">
-                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
-                        <path
-                          d="M9 6h6a3 3 0 0 1 3 3v2H6V9a3 3 0 0 1 3-3zM4 11h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM5 19v2M19 19v2" />
-                      </svg>
-                      <span class="spec-badge-count" id="detailBathsVal">2</span>
-                    </div>
-                    <span class="spec-circle-label">KM Basah & Kering</span>
-                  </div>
-
-                  <div class="spec-circle-col">
-                    <div class="spec-circle-icon">
-                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
-                        <path
-                          d="M4 18v3M20 18v3M2 11a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7H2v-7zM6 9V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" />
-                      </svg>
-                      <span class="spec-badge-count" id="detailLivingVal">1</span>
-                    </div>
-                    <span class="spec-circle-label">Sitting Area</span>
-                  </div>
-
-                  <div class="spec-circle-col">
-                    <div class="spec-circle-icon">
-                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f2937" stroke-width="1.8">
-                        <rect x="5" y="2" width="14" height="20" rx="2" />
-                        <line x1="5" y1="10" x2="19" y2="10" />
-                        <line x1="9" y1="5" x2="9" y2="8" />
-                        <line x1="9" y1="13" x2="9" y2="16" />
-                      </svg>
-                      <span class="spec-badge-count" id="detailKitchenVal">1</span>
-                    </div>
-                    <span class="spec-circle-label">Kitchen</span>
-                  </div>
+                <!-- Hidden fallback for legacy price & code bindings -->
+                <div style="display: none;">
+                  <span id="detailHeroCicilan"></span>
+                  <span id="detailStickyCode"></span>
+                  <span id="detailAccessTag"></span>
                 </div>
 
                 <div class="unit-detail-section-card unit-detail-unified-card" id="unitDetailUnifiedCard">
@@ -2816,135 +2944,129 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <!-- Populated via renderUnitDetailFullExtensions() -->
                   </div>
 
-                  <!-- Hidden fallback for legacy price & code bindings -->
-                  <div style="display: none;">
-                    <span id="detailHeroPrice"></span>
-                    <span id="detailHeroCicilan"></span>
-                    <span id="detailStickyCode"></span>
-                  </div>
-
-                  <!-- Ruang Hidup & Keunggulan Kavling Ini -->
-                  <div class="unit-detail-section-item">
-                    <div class="detail-sec-head">
-                      <h3 class="detail-sec-title">Kenyamanan Hidup &amp; Spesifikasi</h3>
+                  <!-- Spesifikasi Unggulan -->
+                  <div class="unit-detail-section-item ud-section ud-features-section">
+                    <div class="ud-section-head">
+                      <div>
+                        <span class="ud-kicker">SPESIFIKASI UNGGULAN</span>
+                        <h3 class="ud-section-title">Kenyamanan Hidup &amp; Kualitas</h3>
+                      </div>
                     </div>
 
-                    <div class="detail-features-list">
-                      <div class="detail-feature-row">
-                        <span class="df-icon">
-                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                              d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-                          </svg>
-                        </span>
-                        <div class="df-text">
-                          <strong>Cross Ventilation &amp; Pencahayaan Alami</strong>
-                          <p>Sirkulasi udara silang dan cahaya alami sepanjang hari.</p>
+                    <div class="ud-features-grid">
+                      <div class="ud-feature-card">
+                        <div class="ud-feature-top">
+                          <span class="ud-feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                              <path
+                                d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                            </svg>
+                          </span>
+                          <span class="ud-feature-badge">NYAMAN</span>
                         </div>
+                        <strong class="ud-feature-title">Cross Ventilation &amp; Pencahayaan Alami</strong>
+                        <p class="ud-feature-desc">Sirkulasi udara silang dan cahaya alami sepanjang hari.</p>
                       </div>
-                      <div class="detail-feature-row">
-                        <span class="df-icon">
-                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="11" width="18" height="9" rx="2" />
-                            <path d="m5 11 2-5h10l2 5" />
-                            <circle cx="7.5" cy="15.5" r="1.5" />
-                            <circle cx="16.5" cy="15.5" r="1.5" />
-                          </svg>
-                        </span>
-                        <div class="df-text">
-                          <strong>Carport Teduh &amp; Row Jalan Lebar</strong>
-                          <p>Jalan klaster 7-8 meter untuk dua kendaraan.</p>
+                      <div class="ud-feature-card">
+                        <div class="ud-feature-top">
+                          <span class="ud-feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                              <rect x="3" y="11" width="18" height="9" rx="2" />
+                              <path d="m5 11 2-5h10l2 5" />
+                              <circle cx="7.5" cy="15.5" r="1.5" />
+                              <circle cx="16.5" cy="15.5" r="1.5" />
+                            </svg>
+                          </span>
+                          <span class="ud-feature-badge is-gold">LEGA</span>
                         </div>
+                        <strong class="ud-feature-title">Carport Teduh &amp; Row Jalan Lebar</strong>
+                        <p class="ud-feature-desc">Jalan klaster 7-8 meter untuk dua kendaraan.</p>
                       </div>
-                      <div class="detail-feature-row">
-                        <span class="df-icon">
-                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                            <path d="m9 12 2 2 4-4" />
-                          </svg>
-                        </span>
-                        <div class="df-text">
-                          <strong>One-Gate System &amp; Keamanan 24 Jam</strong>
-                          <p>Pos sekuriti 24 jam dan akses gerbang terpadu.</p>
+                      <div class="ud-feature-card">
+                        <div class="ud-feature-top">
+                          <span class="ud-feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                              <path d="m9 12 2 2 4-4" />
+                            </svg>
+                          </span>
+                          <span class="ud-feature-badge">24 JAM</span>
                         </div>
+                        <strong class="ud-feature-title">One-Gate System &amp; Keamanan 24 Jam</strong>
+                        <p class="ud-feature-desc">Pos sekuriti 24 jam dan akses gerbang terpadu.</p>
                       </div>
-                      <div class="detail-feature-row">
-                        <span class="df-icon">
-                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d6a4f" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                            <polyline points="14 2 14 8 20 8" />
-                            <line x1="16" y1="13" x2="8" y2="13" />
-                            <line x1="16" y1="17" x2="8" y2="17" />
-                            <polyline points="10 9 9 9 8 9" />
-                          </svg>
-                        </span>
-                        <div class="df-text">
-                          <strong>Legalitas SHM &amp; PBG Terbit</strong>
-                          <p>Sertifikat per kavling siap balik nama.</p>
+                      <div class="ud-feature-card">
+                        <div class="ud-feature-top">
+                          <span class="ud-feature-icon is-gold" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                              <polyline points="14 2 14 8 20 8" />
+                              <line x1="16" y1="13" x2="8" y2="13" />
+                              <line x1="16" y1="17" x2="8" y2="17" />
+                            </svg>
+                          </span>
+                          <span class="ud-feature-badge is-gold">SHM</span>
                         </div>
+                        <strong class="ud-feature-title">Legalitas SHM &amp; PBG Terbit</strong>
+                        <p class="ud-feature-desc">Sertifikat per kavling siap balik nama.</p>
                       </div>
                     </div>
                   </div>
 
                   <!-- 2. Kalkulator Hitung Investasi & Skema Pembayaran -->
-                  <div class="unit-detail-section-item unit-detail-calc-wrapper" id="secDetailCalculator">
-                    <div class="detail-sec-head">
-                      <h3 class="detail-sec-title">Kalkulator Cash Keras &amp; Pay Later</h3>
+                  <div class="unit-detail-section-item ud-section ud-calc-section unit-detail-calc-wrapper" id="secDetailCalculator">
+                    <div class="ud-section-head">
+                      <div>
+                        <span class="ud-kicker">SIMULASI PEMBAYARAN</span>
+                        <h3 class="ud-section-title">Kalkulator Cash Keras &amp; Pay Later</h3>
+                      </div>
                     </div>
 
-                    <div class="calc">
-                      <div class="calc__inputs">
-                        <h3 class="calc__inputs-title">Parameter</h3>
-                        <div class="field">
-                          <span id="detailCalcSchemeLabel">Skema Pembayaran</span>
-                          <div class="calc-scheme-tabs" id="detailCalcSchemeSelect" role="radiogroup"
-                            aria-labelledby="detailCalcSchemeLabel">
-                            <label class="calc-scheme-pill">
-                              <input type="radio" name="detailCalcScheme" value="cash-keras" checked
-                                onchange="recalculateDetailCalc()" />
-                              <span>Cash Keras</span>
-                            </label>
-                            <label class="calc-scheme-pill">
-                              <input type="radio" name="detailCalcScheme" value="cash-12"
-                                onchange="recalculateDetailCalc()" />
-                              <span>Pay Later 12 Bln</span>
-                            </label>
-                            <label class="calc-scheme-pill">
-                              <input type="radio" name="detailCalcScheme" value="cash-24"
-                                onchange="recalculateDetailCalc()" />
-                              <span>Pay Later 24 Bln</span>
-                            </label>
-                            <label class="calc-scheme-pill">
-                              <input type="radio" name="detailCalcScheme" value="kpr"
-                                onchange="recalculateDetailCalc()" />
-                              <span>KPR Bank</span>
-                            </label>
-                          </div>
+                    <div class="ud-calc-card calc">
+                      <div class="calc__inputs ud-calc-inputs">
+                        <div class="calc-scheme-tabs" id="detailCalcSchemeSelect" role="radiogroup"
+                          aria-label="Skema Pembayaran">
+                          <label class="calc-scheme-pill">
+                            <input type="radio" name="detailCalcScheme" value="cash-keras" checked
+                              onchange="recalculateDetailCalc()" />
+                            <span>Cash Keras</span>
+                          </label>
+                          <label class="calc-scheme-pill">
+                            <input type="radio" name="detailCalcScheme" value="cash-12"
+                              onchange="recalculateDetailCalc()" />
+                            <span>12 Bln</span>
+                          </label>
+                          <label class="calc-scheme-pill">
+                            <input type="radio" name="detailCalcScheme" value="cash-24"
+                              onchange="recalculateDetailCalc()" />
+                            <span>24 Bln</span>
+                          </label>
+                          <label class="calc-scheme-pill">
+                            <input type="radio" name="detailCalcScheme" value="kpr"
+                              onchange="recalculateDetailCalc()" />
+                            <span>KPR Bank</span>
+                          </label>
                         </div>
-
-                        <p class="calc__hint">Skema Pay Later in-house tanpa bunga (0% flat). Pilih opsi KPR
-                          Bank untuk
+                        <p class="calc__hint">Skema Pay Later in-house tanpa bunga (0% flat). Pilih opsi KPR Bank untuk
                           membuka simulasi KPR bank mitra.</p>
                       </div>
 
-                      <div class="calc__result">
+                      <div class="calc__result ud-calc-result">
                         <div class="calc__headline">
-                          <span class="calc__headline-label" id="detailHeadlineLabel">Pembayaran Tunai (maks 1
-                            bln)</span>
-                          <span class="calc__headline-value" id="detailHeadlineValue">Rp 298.967.252</span>
-                          <span class="calc__headline-sub" id="detailHeadlineSub">B.02 · Cash Keras ·
-                            Pra-Launch</span>
+                          <span class="calc__headline-label" id="detailHeadlineLabel">Harga Cash Keras</span>
+                          <span class="calc__headline-value" id="detailHeadlineValue">Rp 672.000.000</span>
+                          <span class="calc__headline-sub" id="detailHeadlineSub">B.06 · Cash Keras · Pra-Launch</span>
                         </div>
 
                         <dl class="calc__breakdown">
                           <div>
                             <dt>Harga Jual</dt>
-                            <dd id="detailBreakdownHarga">Rp 650.000.000</dd>
+                            <dd id="detailBreakdownHarga">Rp 1.120.000.000</dd>
                           </div>
                           <div>
                             <dt>Booking Fee (mengurangi DP)</dt>
@@ -2952,19 +3074,19 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                           </div>
                           <div>
                             <dt id="detailBreakdownDpLabel">DP 40% (H+7)</dt>
-                            <dd id="detailBreakdownDpAmount">Rp 260.000.000</dd>
+                            <dd id="detailBreakdownDpAmount">Rp 448.000.000</dd>
                           </div>
                           <div>
                             <dt>DP Netto Disetor</dt>
-                            <dd id="detailBreakdownDpNetto">Rp 255.000.000</dd>
+                            <dd id="detailBreakdownDpNetto">Rp 443.000.000</dd>
                           </div>
                           <div>
                             <dt id="detailBreakdownSisaLabel">Sisa Dibiayai</dt>
-                            <dd id="detailBreakdownSisaAmount">Rp 390.000.000</dd>
+                            <dd id="detailBreakdownSisaAmount">Rp 672.000.000</dd>
                           </div>
                           <div class="calc__total">
                             <dt>Total Pembayaran Unit</dt>
-                            <dd id="detailBreakdownTotal">Rp 650.000.000</dd>
+                            <dd id="detailBreakdownTotal">Rp 1.120.000.000</dd>
                           </div>
                         </dl>
 
@@ -2979,35 +3101,38 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                           </div>
                           <div>
                             <span>Serah Terima</span>
-                            <b>Setelah lunas &amp; bangunan selesai (BAST)</b>
+                            <b>Setelah BAST</b>
                           </div>
                         </div>
-
                       </div>
                     </div>
 
                     <!-- Extra Fees Block -->
-                    <div class="extra">
-                      <div class="section-head" style="margin-bottom: 1.2rem;">
-                        <p class="eyebrow">Di Luar Harga Jual</p>
-                        <h2>Estimasi Biaya Tambahan</h2>
-                      </div>
-                      <div class="extra__grid">
-                        <div class="extra__item">
-                          <span>BPHTB (5%)</span>
-                          <b id="detailExtraBphtb">Rp 21.913.938</b>
+                    <div class="ud-extra-card">
+                      <div class="ud-section-head ud-extra-head">
+                        <div>
+                          <span class="ud-kicker">DI LUAR HARGA JUAL</span>
+                          <h3 class="ud-section-title">Estimasi Biaya Tambahan</h3>
                         </div>
-                        <div class="extra__item">
+                      </div>
+                      <div class="ud-extra-rows">
+                        <div class="ud-extra-row">
+                          <span>BPHTB (5%)</span>
+                          <b id="detailExtraBphtb">Rp 53.000.000</b>
+                        </div>
+                        <div class="ud-extra-row">
                           <span>Notaris PPAT &amp; Balik Nama</span>
                           <b>Rp 15.000.000</b>
                         </div>
-                        <div class="extra__item extra__item--total">
-                          <span>Total Tambahan</span>
-                          <b id="detailExtraTotal">Rp 91.724.601</b>
+                        <div class="ud-extra-row ud-extra-total-row">
+                          <span>Total Biaya Tambahan</span>
+                          <b id="detailExtraTotal">Rp 68.000.000</b>
                         </div>
                       </div>
-                      <p class="extra__grand">Estimasi total (unit + biaya tambahan): <b id="detailExtraGrandTotal">Rp
-                          590.003.354</b></p>
+                      <div class="ud-extra-grand">
+                        <span>Estimasi Total All-In</span>
+                        <b id="detailExtraGrandTotal">Rp 1.188.000.000</b>
+                      </div>
                     </div>
                   </div>
 
@@ -3190,26 +3315,98 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                         </div>
                       </div>
                     </section>
-                  </div><!-- /unitDetailUnifiedCard -->
+                  </div>
+                </div><!-- /unitDetailUnifiedCard -->
+
+                <!-- Gambaran Klaster & Data Kawasan -->
+                <div class="unit-detail-section-item ud-section ud-cluster-section" id="detailClusterOverviewSec">
+                    <div class="ud-section-head">
+                      <div>
+                        <span class="ud-kicker">GAMBARAN KLASTER</span>
+                        <h3 class="ud-section-title" id="detailClusterSectionTitle">Cluster Nagoya &amp; Data Kawasan</h3>
+                      </div>
+                    </div>
+
+                    <div class="ud-cluster-photo-card">
+                      <img src="assets/drive/nagoya-facade.jpg?v=20261214_cluster_match"
+                        alt="Fasad Klaster Nagoya" id="detailClusterPhotoImg">
+                      <span class="ud-cluster-counter" id="detailClusterPhotoCounter">1/4</span>
+                      <div class="ud-cluster-photo-overlay">
+                        <span class="ud-cluster-badge">GAMBARAN KLASTER <span class="ud-bullet">•</span> KETUK
+                          PANAH</span>
+                        <strong class="ud-cluster-photo-title" id="detailClusterPhotoTitle">Cluster Nagoya</strong>
+                        <span class="ud-cluster-photo-sub" id="detailClusterPhotoSub">Fasad Klaster Nagoya</span>
+                      </div>
+                      <button type="button" class="ud-cluster-next" onclick="stepUnitClusterPhoto()"
+                        aria-label="Foto klaster berikutnya" title="Foto berikutnya">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="9 6 15 12 9 18" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="ud-cluster-summary-card">
+                      <div class="ud-cluster-summary-head">
+                        <strong>Ringkasan Masterplan Klaster</strong>
+                        <span>Eksklusif &amp; Privat</span>
+                      </div>
+                      <div class="ud-cluster-stats-grid">
+                        <div class="ud-cluster-stat"><span>KAVLING</span><strong id="detailClusterKavling">15 unit</strong></div>
+                        <div class="ud-cluster-stat"><span>PRASARANA</span><strong id="detailClusterPrasarana">832,30 m²</strong></div>
+                        <div class="ud-cluster-stat"><span>FASILITAS</span><strong id="detailClusterFasilitas">254,25 m²</strong></div>
+                        <div class="ud-cluster-stat"><span>RTH</span><strong id="detailClusterRth">119,60 m²</strong></div>
+                      </div>
+                    </div>
+
+                    <div class="ud-payment-scheme-card">
+                      <span class="ud-payment-scheme-title">SKEMA PEMBAYARAN RESMI</span>
+                      <div class="ud-scheme-grid">
+                        <div class="ud-scheme-item">
+                          <span>Cash Keras (1 Bln)</span>
+                          <strong id="detailSchemeCk">Rp 1,12 Milyar</strong>
+                        </div>
+                        <div class="ud-scheme-item">
+                          <span>Pay Later 12 Bln</span>
+                          <strong id="detailSchemeCt12">Rp 1,176 Milyar</strong>
+                        </div>
+                        <div class="ud-scheme-item">
+                          <span>Pay Later 24 Bln</span>
+                          <strong id="detailSchemeCt24">Rp 1,288 Milyar</strong>
+                        </div>
+                        <div class="ud-scheme-item">
+                          <span>Simulasi KPR Bank</span>
+                          <strong id="detailSchemeKpr">Rp 1,176 Milyar</strong>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
                   <!-- Sticky Floating Action Bar for Unit Detail (Matching Reference Image) -->
                   <div class="unit-detail-sticky-bar">
                     <div class="detail-sticky-price-group">
-                      <span class="sticky-price-amount" id="detailStickyPrice">Rp 650 Juta</span>
-                      <span class="sticky-price-sub" id="detailStickyCicilan">Cicilan Rp 4,9 Jt/bln</span>
+                      <span class="sticky-price-amount" id="detailStickyPrice">Rp 672 Jt</span>
+                      <span class="sticky-price-sub" id="detailStickyCicilan">Cicilan Rp 8,5 Jt/bln</span>
                     </div>
                     <div class="detail-sticky-actions">
                       <button type="button" class="btn-detail-wa-square"
                         onclick="window.open('https://wa.me/628174983251?text=Halo%20saya%20tertarik%20dengan%20unit%20The%20Park%20Townhouse%20kavling%20' + encodeURIComponent(document.getElementById('detailNavId')?.textContent || ''), '_blank')"
                         aria-label="Tanya WhatsApp">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                          <path
-                            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.68 7.5 8.46 7.74C8.24 7.97 7.62 8.56 7.62 9.75C7.62 10.94 8.49 12.08 8.61 12.24C8.73 12.41 10.3 14.83 12.72 15.87C13.3 16.12 13.75 16.27 14.1 16.38C14.68 16.57 15.22 16.54 15.64 16.48C16.11 16.41 17.07 15.89 17.27 15.33C17.47 14.77 17.47 14.29 17.41 14.19C17.35 14.09 17.19 14.03 16.94 13.91C16.69 13.79 15.48 13.19 15.25 13.11C15.02 13.03 14.86 12.99 14.7 13.23C14.54 13.47 14.08 14.01 13.94 14.17C13.8 14.33 13.66 14.35 13.41 14.23C13.16 14.11 12.36 13.85 11.41 13C10.67 12.34 10.17 11.53 10.02 11.29C9.88 11.04 10 10.91 10.13 10.78C10.24 10.67 10.38 10.49 10.5 10.35C10.62 10.21 10.66 10.11 10.74 9.95C10.82 9.79 10.78 9.65 10.72 9.53C10.66 9.41 10.2 8.27 10.01 7.81C9.82 7.36 9.63 7.42 9.49 7.41C9.36 7.41 9.24 7.44 9.11 7.44Z" />
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                          stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                         </svg>
                       </button>
                       <button type="button" class="btn-book-now" id="detailStickyOrderBtn"
                         onclick="orderCurrentDetailUnit()">
-                        Book Now
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="3" y="4" width="18" height="18" rx="2" />
+                          <line x1="16" y1="2" x2="16" y2="6" />
+                          <line x1="8" y1="2" x2="8" y2="6" />
+                          <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        <span>Book Now</span>
                       </button>
                     </div>
                   </div>
@@ -5431,7 +5628,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
   <script src="assets/leaflet/leaflet.js"></script>
   <script src="assets/leaflet/leaflet.markercluster.js"></script>
-  <script src="app.js?v=20261218_surat_cta"></script>
+  <script src="app.js?v=20261218_unit_detail_editorial"></script>
 </body>
 
 </html>
