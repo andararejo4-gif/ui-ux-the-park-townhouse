@@ -6194,3 +6194,10 @@ ode css_check.js (depth: 0, bad: []) lulus; Playwright di 360/375/390/414/768/12
 - Changes: `index.html` menyusun ulang `#secNilaiLebihInvestasi` menjadi header kiri dengan eyebrow emas dan meta kanan bergaris, kartu Skala Tenang berbadge Limited dan proof avatar, Clubhouse bergambar atas, Booking Fee hijau gelap dengan harga `Rp 5 Jt`, status kavling, watermark dan tombol Amankan, Sukoharjo split kiri-gambar, serta kartu Interior bergambar penuh dengan rotasi scene video; CTA utama tetap full-width. `styles.css` menambahkan layout bento 12 kolom di >=1024 px, grid 2 kolom di 768-1023 px, tumpukan satu kolom di <768 px, plus gaya kartu, gradien, watermark, pill, dan CTA hijau-emas. `app.js` mengatur scene awal video ke Interior, mengisi `#pillarKavlingAvail` dari total unit tersedia `SITEPLAN_DATA`, dan merapikan spasi judul dialog.
 - Verification: `node --check app.js` dan `node css_check.js` (`depth: 0, bad: [], bytes: 942844`) lulus; Playwright (Chrome headless) di 360/375/390/414/768/900/1024/1280/1440 px mengonfirmasi komposisi bento, tanpa overlap/overflow horizontal, 5 gambar termuat, target sentuh >=44 px, dialog keempat pilar dan keyboard Enter, klik kartu video ke tab Unit, CTA ke tab Unit, rotasi scene video, nol console error; screenshot 390/768/1024/1440 px direview.
 - Status: done
+
+### [2026-12-18] Progress #398: Strip kunjungan Beranda dipindah ke atas semua frame
+
+- Context: Pengguna meminta seluruh frame `.landing-section-card` dan `.hero-cta-action` di Beranda berada di bawah `.beranda-visit-strip`.
+- Changes: `index.html` memindahkan blok `#berandaVisitStrip` dari antara KPR dan Nilai Lebih Investasi ke tepat setelah `.beranda-top-hero-unit`, sebelum `#secLokasiRadius`. Tidak ada perubahan CSS atau JS sehingga query aset tetap.
+- Verification: `node css_check.js` (`depth: 0, bad: [], bytes: 942844`) lulus; Playwright di 360, 375, 390, 414, 768, 1024, 1280, 1440 px memastikan 7 frame (6 `.landing-section-card` dan 1 `.hero-cta-action`) berada di bawah strip dalam urutan DOM, nol overflow horizontal, nol console error; screenshot 390 dan 1280 px direview.
+- Status: done
