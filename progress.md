@@ -6180,3 +6180,10 @@ ode css_check.js (depth: 0, bad: []) lulus; Playwright di 360/375/390/414/768/12
 - Changes: `styles.css` menata ulang `.cluster-photo-card` menjadi rasio 16:10 (tinggi maksimal 400 px di desktop), caption gradien penuh dengan eyebrow kapsul emas, judul 22-26 px, subjudul terang, counter kapsul kanan atas, tombol next 44 px bulat hijau berbingkai emas di kanan bawah, dan menyembunyikan tombol prev. `app.js` mengubah format counter menjadi `1/4`. `index.html` memakai pemisah `•` pada eyebrow dan memperbarui query aset ke `v=20261218_beranda_pillars_cluster_photo`.
 - Verification: `node --check app.js` dan `node css_check.js` (`depth: 0, bad: [], bytes: 912635`) lulus; Playwright (Chrome headless) di 360/375/390/414/768/1024/1280/1440 px mengonfirmasi rasio, badge, counter, tombol 44 px, tanpa overlap/overflow, next mengubah slide, lightbox buka/tutup, dan screenshot 390 px serta 1280 px direview.
 - Status: done
+
+### [2026-12-18] Progress #396: Latar panel Beranda aktif menjadi #ffffff
+
+- Context: Pengguna meminta frame `.landing-tab-panel.is-active` di Beranda memakai warna `#ffffff`, bukan krem `#faf9f7`.
+- Changes: `styles.css` mengubah `#panelBeranda` menjadi `background: #ffffff !important` sehingga aturan ID tidak lagi menimpa latar putih `.landing-tab-panel.is-active`. `index.html` memperbarui empat query `styles.css` ke `v=20261218_beranda_panel_white`. Section dalam Beranda tetap transparan sesuai `DESIGN.md`.
+- Verification: `node css_check.js` (`depth: 0, bad: [], bytes: 912635`) lulus; Playwright (Chrome headless) di 360/375/390/414/768/1024/1280/1440 px mengonfirmasi `#panelBeranda` aktif dengan `backgroundColor: rgb(255, 255, 255)`, `backgroundImage: none`, nol overflow horizontal, nol console error; screenshot 390 px dan 1280 px direview.
+- Status: done
