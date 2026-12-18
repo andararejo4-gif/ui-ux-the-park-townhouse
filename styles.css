@@ -43354,7 +43354,7 @@ body {
    ========================================================================== */
 #unitDetailView,
 #unitDetailView.unit-detail-page-container {
-  background: #f3f0e8 !important;
+  background: #ffffff !important;
   padding: 61px 0 calc(112px + env(safe-area-inset-bottom, 24px)) 0 !important;
   overflow-x: hidden;
   scroll-padding-top: 74px;

@@ -6229,3 +6229,10 @@ ode css_check.js (depth: 0, bad: []) lulus; Playwright di 360/375/390/414/768/12
 - Changes: `index.html` menyusun ulang `#unitDetailView` menjadi hero dengan overlay tombol, pill tipe dan status, panel hijau gelap berisi judul, harga cash keras, dan thumbnail; grid 2x2 spesifikasi; strip lokasi; kartu Kurasi Ruang dengan preview interior; section denah, kustomisasi, site plan 4 meta, 4 kartu spesifikasi unggulan, kalkulator skema pembayaran dan biaya tambahan, serta gambaran klaster dengan ringkasan masterplan dan skema pembayaran resmi; sticky bar mengambang hijau gelap dengan tombol WA dan Book Now; query aset ke `v=20261218_unit_detail_editorial`. `app.js` memperbarui thumbnail galeri, foto klaster, binding data tiap section, label kalkulator dan KPR, sticky bar, serta template denah, kustomisasi, keunggulan, dan site plan. `styles.css` menambah blok `.ud-*` responsif.
 - Verification: `node --check app.js` lulus; `node css_check.js` (`depth: 0, bad: [], bytes: 1018295`) lulus; Playwright di 360, 375, 390, 414, 768, 1024, 1280, 1440 px untuk Nagoya B.06 serta Tokyo B.07 dan Osaka A.8 memastikan data terisi, gambar termuat, skema pembayaran dan KPR berfungsi, lightbox dan tombol Peta bekerja, target sentuh minimal 44 px, tanpa overflow horizontal, nol console error; screenshot 360, 390, dan 1280 px direview.
 - Status: done
+
+### [2026-12-18] Progress #403: Latar halaman detail unit menjadi putih
+
+- Context: Pengguna meminta latar layar scroll halaman detail unit `.unit-detail-page-container` berwarna `#ffffff`.
+- Changes: `styles.css` mengubah latar `#unitDetailView` dan `#unitDetailView.unit-detail-page-container` dari `#f3f0e8` menjadi `#ffffff`. `index.html` memperbarui query aset ke `v=20261218_unit_detail_white_bg`.
+- Verification: `node --check app.js` lulus; `node css_check.js` (`depth: 0, bad: [], bytes: 1018295`) lulus; Playwright di 390 dan 1280 px memastikan latar `#unitDetailView`, `#panelUnit`, dan kontainer scroll bernilai `rgb(255, 255, 255)`, tanpa overflow horizontal, nol console error.
+- Status: done
