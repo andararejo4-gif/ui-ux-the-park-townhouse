@@ -6201,3 +6201,10 @@ ode css_check.js (depth: 0, bad: []) lulus; Playwright di 360/375/390/414/768/12
 - Changes: `index.html` memindahkan blok `#berandaVisitStrip` dari antara KPR dan Nilai Lebih Investasi ke tepat setelah `.beranda-top-hero-unit`, sebelum `#secLokasiRadius`. Tidak ada perubahan CSS atau JS sehingga query aset tetap.
 - Verification: `node css_check.js` (`depth: 0, bad: [], bytes: 942844`) lulus; Playwright di 360, 375, 390, 414, 768, 1024, 1280, 1440 px memastikan 7 frame (6 `.landing-section-card` dan 1 `.hero-cta-action`) berada di bawah strip dalam urutan DOM, nol overflow horizontal, nol console error; screenshot 390 dan 1280 px direview.
 - Status: done
+
+### [2026-12-18] Progress #399: Layout editorial Surat Cinta mengikuti referensi
+
+- Context: Pengguna meminta layout dan style Surat Cinta mengikuti screenshot mobile dan desktop, dengan konten, palet, dan font tetap.
+- Changes: `app.js` menulis ulang `renderSuratTheme` menjadi hero gelap dengan panel judul, kontrol tema, progress bar, kartu kutipan, dan grid 9 kartu bertingkat (featured, teks, foto, lebar, mini) dengan ikon dan label per poin; data 99 poin tidak diubah. `styles.css` menambah layout editorial responsif dan menyembunyikan header Surat Cinta. `index.html` memperbarui query `styles.css` dan `app.js` ke `v=20261218_surat_editorial`.
+- Verification: `node --check app.js` lulus; `node css_check.js` (`depth: 0, bad: [], bytes: 962254`) lulus; Playwright di 360, 375, 390, 414, 768, 1024, 1280, 1440 px untuk 11 tema memastikan 9 kartu, konten sama, gambar termuat, tanpa overlap atau overflow horizontal, kontrol 44 px, filter berfungsi, nol console error, dan jarak bottom bar 113 px; screenshot 390 dan 1280 px direview.
+- Status: done

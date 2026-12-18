@@ -11399,6 +11399,77 @@ const PRICE_CATALOG = {
   ]
 };
 
+const SURAT_POINT_ICONS = {
+  pin: '<path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z"/><circle cx="12" cy="11" r="2.2"/>',
+  route: '<circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18h4.1a3.5 3.5 0 0 0 0-7H10a3.5 3.5 0 0 1 0-7h5.6"/>',
+  activity: '<circle cx="14.5" cy="5" r="1.8"/><path d="M12 9.5l-2.8 2.2 1.6 3.3-2.6 4.5"/><path d="M12 9.5l3.2 1.8 2.3-1.1"/><path d="M11.6 12l3.1 1.4.8 4.6"/>',
+  ball: '<circle cx="12" cy="12" r="8.5"/><path d="M5.2 7.2c3.4 2 5.6 5.2 6.4 9.8"/><path d="M18.8 16.8c-3.4-2-5.6-5.2-6.4-9.8"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.2"/><path d="M15.5 14.2A4.5 4.5 0 0 1 20.5 19"/>',
+  school: '<path d="M3 9l9-4 9 4-9 4-9-4Z"/><path d="M7 11.2V16c1.4 1.2 3.1 1.8 5 1.8s3.6-.6 5-1.8v-4.8"/><path d="M21 9v5"/>',
+  cart: '<circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M3 4h2.2l2.2 10.2h10.4L20 7H6"/>',
+  building: '<path d="M4 20h16"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/><path d="M9.5 11h5"/>',
+  food: '<path d="M7 3v8a2 2 0 0 0 4 0V3"/><path d="M9 3v18"/><path d="M16 3c-1.4 1.8-2 3.8-2 6 0 1.6.7 2.8 2 3v9"/>',
+  home: '<path d="M4 11l8-6 8 6"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
+  tree: '<path d="M12 21v-6"/><path d="M8 15a4 4 0 0 1-1-7.9A5 5 0 0 1 17 6a4 4 0 0 1-1 9H8Z"/>',
+  ruler: '<path d="M4 16.5L16.5 4 20 7.5 7.5 20 4 16.5Z"/><path d="M8 12.5l1.8 1.8M11 9.5l1.8 1.8M14 6.5l1.8 1.8"/>',
+  bed: '<path d="M3 18v-7h18v7"/><path d="M3 14h18"/><path d="M6 11V7h12v4"/><path d="M6 18v2M18 18v2"/>',
+  bath: '<path d="M4 12h16"/><path d="M6 12v4a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-4"/><path d="M7 12V6.5A2.5 2.5 0 0 1 12 6"/><path d="M8 21l-.5 1M16 21l.5 1"/>',
+  sofa: '<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v5H3v-5Z"/><path d="M6 17v2M18 17v2"/>',
+  car: '<path d="M5 16h14l-1.4-4.5A2 2 0 0 0 15.7 10H8.3a2 2 0 0 0-1.9 1.5L5 16Z"/><path d="M4 16v3h3v-3M17 16v3h3v-3"/><path d="M7.5 13h9"/>',
+  water: '<path d="M12 3s5.5 6.2 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 9.2 12 3 12 3Z"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 7l2 2M14 9l2 2"/>',
+  game: '<rect x="3" y="7" width="18" height="10" rx="4"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".8"/><circle cx="18" cy="13" r=".8"/>',
+  light: '<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.7h5.6c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3Z"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.4-2.8 8.2-7 10-4.2-1.8-7-5.6-7-10V6l7-3Z"/><path d="M9.2 12.2l2 2 3.8-4"/>',
+  camera: '<rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 10l6-3v10l-6-3"/>',
+  smart: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10 6h4"/><path d="M11 18h2"/>',
+  bolt: '<path d="M13 2L5 13h6l-1 9 8-11h-6l1-9Z"/>',
+  structure: '<path d="M12 3l8 4-8 4-8-4 8-4Z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/>',
+  pay: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h4"/>',
+  legal: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/>',
+  warranty: '<circle cx="12" cy="10" r="5"/><path d="M9 14.5L8 21l4-2 4 2-1-6.5"/><path d="M10 10l1.5 1.5L14 9"/>'
+};
+
+function suratPointIcon(name) {
+  const paths = SURAT_POINT_ICONS[name] || SURAT_POINT_ICONS.home;
+  return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+}
+
+const SURAT_POINT_VISUALS = [
+  [['PUSAT AKTIVITAS', 'pin'], ['AKSESIBILITAS', 'route'], ['LIFESTYLE', 'activity'], ['OLAHRAGA', 'ball'], ['KOMUNITAS', 'users'], ['PENDIDIKAN', 'school'], ['PERBELANJAAN', 'cart'], ['LAYANAN PUBLIK', 'building'], ['KULINER', 'food']],
+  [['HUNIAN', 'home'], ['KLASTER', 'pin'], ['KLASTER', 'route'], ['KLASTER', 'tree'], ['TIPE UNIT', 'ruler'], ['TIPE UNIT', 'ruler'], ['TIPE UNIT', 'ruler'], ['TIPE UNIT', 'ruler'], ['TIPE UNIT', 'ruler']],
+  [['LUAS BANGUNAN', 'ruler'], ['TATA RUANG', 'home'], ['KAMAR TIDUR', 'bed'], ['KAMAR MANDI', 'bath'], ['KAMAR TIDUR', 'bed'], ['KAMAR MANDI', 'bath'], ['RUANG TAMU', 'sofa'], ['DAPUR', 'food'], ['DENAH', 'ruler']],
+  [['PARKIR', 'car'], ['PARKIR', 'car'], ['PARKIR', 'car'], ['SIRKULASI', 'route'], ['SIRKULASI', 'route'], ['SIRKULASI', 'route'], ['FASAD', 'home'], ['ATAP', 'home'], ['LINGKUNGAN', 'tree']],
+  [['CLUBHOUSE', 'building'], ['KOLAM RENANG', 'water'], ['GYM', 'activity'], ['CAFE & RESTO', 'food'], ['RUANG MEETING', 'building'], ['LOUNGE', 'sofa'], ['WORKSPACE', 'home'], ['KOMUNITAS', 'users'], ['AKSES', 'key']],
+  [['MINI GOLF', 'ball'], ['AREA BERMAIN', 'tree'], ['AREA DUDUK', 'sofa'], ['GAME STATION', 'game'], ['GAME STATION', 'game'], ['HIBURAN', 'game'], ['AUDIO VISUAL', 'game'], ['SUASANA', 'light'], ['LOUNGE', 'sofa']],
+  [['AKSES', 'key'], ['AKSES', 'key'], ['KEAMANAN', 'shield'], ['PEMANTAUAN', 'camera'], ['PEMANTAUAN', 'camera'], ['PEMANTAUAN', 'camera'], ['PENERANGAN', 'light'], ['KESELAMATAN', 'shield'], ['DRAINASE', 'water']],
+  [['SMART LOCK', 'key'], ['APLIKASI', 'smart'], ['ADMINISTRASI', 'smart'], ['TAMU', 'users'], ['DARURAT', 'shield'], ['SMART HOME', 'smart'], ['LAYANAN', 'users'], ['LAYANAN TEKNIS', 'shield'], ['KENDARAAN LISTRIK', 'bolt']],
+  [['STRUKTUR', 'structure'], ['STRUKTUR', 'structure'], ['STRUKTUR', 'structure'], ['STRUKTUR', 'structure'], ['MATERIAL', 'structure'], ['MATERIAL', 'structure'], ['MATERIAL', 'structure'], ['KUSEN & PINTU', 'home'], ['PINTU & KAYU', 'home']],
+  [['PENCAHAYAAN', 'light'], ['SIRKULASI UDARA', 'light'], ['AIR BERSIH', 'water'], ['AIR BERSIH', 'water'], ['SANITASI', 'bath'], ['SANITASI', 'bath'], ['LISTRIK', 'bolt'], ['LISTRIK', 'bolt'], ['DRAINASE', 'water']],
+  [['HARGA', 'pay'], ['PEMBAYARAN', 'pay'], ['BOOKING FEE', 'pay'], ['RINCIAN BIAYA', 'pay'], ['LEGALITAS', 'legal'], ['REKENING RESMI', 'building'], ['GARANSI', 'warranty'], ['HARGA PERIODE', 'pay'], ['KUNJUNGAN', 'pin']]
+];
+
+const SURAT_THEME_PHOTOS = [
+  ['assets/drive/kawasan-aerial.jpg?v=20261218_surat_editorial', 'assets/drive/kawasan-boulevard.jpg?v=20261218_surat_editorial'],
+  ['assets/drive/cluster-nagoya.jpg?v=20261218_surat_editorial', 'assets/drive/kawasan-memanjang.jpg?v=20261218_surat_editorial'],
+  ['assets/drive/dalam-12.png?v=20261218_surat_editorial', 'assets/drive/interior-living.jpg?v=20261218_surat_editorial'],
+  ['assets/drive/nagoya-facade.jpg?v=20261218_surat_editorial', 'assets/drive/tokyo-facade.jpg?v=20261218_surat_editorial'],
+  ['assets/drive/clubhouse-official.jpg?v=20261218_surat_editorial', 'assets/drive/clubhouse-pool-minigolf.jpg?v=20261218_surat_editorial'],
+  ['assets/drive/mini-golf.jpg?v=20261218_surat_editorial', 'assets/drive/clubhouse-sunset.jpg?v=20261218_surat_editorial'],
+  ['assets/drive/gate-senja.jpg?v=20261218_surat_editorial', 'assets/drive/gate-official.jpg?v=20261218_surat_editorial'],
+  ['assets/drive/superapp-smart-home.jpeg?v=20261218_surat_editorial', 'assets/drive/dalam-9.png?v=20261218_surat_editorial'],
+  ['assets/drive/housee.jpeg?v=20261218_surat_editorial', 'assets/drive/house.jpeg?v=20261218_surat_editorial'],
+  ['assets/drive/interior-kitchen.jpg?v=20261218_surat_editorial', 'assets/drive/interior-bathroom.jpg?v=20261218_surat_editorial'],
+  ['assets/drive/gate-official.jpg?v=20261218_surat_editorial', 'assets/drive/house.jpeg?v=20261218_surat_editorial']
+];
+
+function getSuratPointVisual(themeIdx, pointIdx, theme) {
+  const list = SURAT_POINT_VISUALS[themeIdx] || [];
+  const entry = list[pointIdx];
+  if (entry) return { label: entry[0], icon: entry[1] };
+  return { label: (theme.categoryLabel || 'Keunggulan').toUpperCase(), icon: 'home' };
+}
+
 function renderSuratTheme(idx) {
   if (idx < 0) idx = 0;
   if (idx >= SURAT_THEMES.length) idx = SURAT_THEMES.length - 1;
@@ -11408,47 +11479,81 @@ function renderSuratTheme(idx) {
   const box = document.getElementById('themeShowcaseBox');
   if (!box) return;
 
-  const pointsHtml = data.points.map(p => {
+  const photos = SURAT_THEME_PHOTOS[idx] || [data.img, data.img];
+  const pointsHtml = data.points.map((p, pIdx) => {
     const isPersonaRec = window.currentPersonaInitialCards &&
       window.currentPersonaInitialCards.includes(p.num.padStart(2, '0'));
+    const visual = getSuratPointVisual(idx, pIdx, data);
+    const variant = pIdx === 0 ? 'is-featured'
+      : pIdx === 1 ? 'is-text is-cream'
+        : pIdx === 2 ? 'is-text is-white'
+          : pIdx === 3 ? 'is-photo is-photo-a'
+            : pIdx === 4 ? 'is-photo is-photo-b'
+              : pIdx === 5 ? 'is-wide is-cream'
+                : pIdx === 6 ? 'is-mini is-white'
+                  : pIdx === 7 ? 'is-mini is-cream'
+                    : pIdx === 8 ? 'is-mini is-white'
+                      : 'is-text is-white';
+    const isPhoto = pIdx === 3 || pIdx === 4;
+    const photoSrc = pIdx === 3 ? photos[0] : photos[1];
     return `
-      <div class="theme-point-card ${isPersonaRec ? 'is-persona-highlighted' : ''}">
-        <span class="point-num">${p.num}</span>
-        <div class="point-content">
-          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-            <strong class="point-head">${p.head}</strong>
-            ${isPersonaRec ? '<span class="persona-point-badge">Rekomendasi Persona</span>' : ''}
+      <article class="theme-point-card ${variant} ${isPersonaRec ? 'is-persona-highlighted' : ''}">
+        ${isPhoto ? `<img class="point-bg-img" src="${photoSrc}" alt="" loading="lazy" />` : ''}
+        <div class="point-inner">
+          <span class="point-icon" aria-hidden="true">${suratPointIcon(visual.icon)}</span>
+          <div class="point-meta">
+            <span class="point-eyebrow">${visual.label}</span>
+            <span class="point-num" aria-hidden="true">${p.num}</span>
           </div>
-          <p class="point-text">${p.desc}</p>
+          <div class="point-body">
+            <div class="point-head-row">
+              <strong class="point-head">${p.head}</strong>
+              ${isPersonaRec ? '<span class="persona-point-badge">Rekomendasi Persona</span>' : ''}
+            </div>
+            <p class="point-text">${p.desc}</p>
+          </div>
         </div>
-      </div>
+        ${pIdx === 0 ? `<div class="point-media" aria-hidden="true"><img src="${data.img}" alt="" loading="lazy" /></div>` : ''}
+      </article>
     `;
   }).join('');
 
+  const dotsHtml = SURAT_THEMES.map((t, i) =>
+    `<span class="theme-hero-dot${i === idx ? ' is-active' : ''}"></span>`
+  ).join('');
+  const progressPct = (((idx + 1) / SURAT_THEMES.length) * 100).toFixed(2);
+
   box.innerHTML = `
     <div class="theme-banner-wrap">
-      <img src="${data.img}" alt="${data.title}" class="theme-banner-img" />
+      <img src="${data.img}" alt="${data.title}" class="theme-banner-img" fetchpriority="high" />
       <div class="theme-banner-overlay">
-        <span class="theme-banner-badge">TEMA ${idx + 1} / 11 · KEUNGGULAN ${data.range}</span>
-        <h4 class="theme-banner-title">${data.title}</h4>
+        <div class="theme-banner-panel">
+          <span class="theme-banner-badge"><span>TEMA ${idx + 1} / ${SURAT_THEMES.length} ·</span><span>KEUNGGULAN ${data.range}</span></span>
+          <h4 class="theme-banner-title">${data.title}</h4>
+        </div>
+        <div class="theme-hero-controls">
+          <div class="theme-hero-dots" aria-hidden="true">${dotsHtml}</div>
+          <button type="button" class="theme-hero-next" onclick="nextSuratTheme()" ${idx === SURAT_THEMES.length - 1 ? 'disabled' : ''} aria-label="Tema Berikutnya">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="M13 6l6 6-6 6"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
-    <div class="theme-content-wrap">
-      <blockquote class="theme-quote-badge">"${data.quote}"</blockquote>
-      <div class="theme-points-grid">
-        ${pointsHtml}
-      </div>
-      <div class="theme-nav-actions">
-        <button type="button" class="btn-theme-page btn-theme-prev" onclick="prevSuratTheme()" ${idx === 0 ? 'disabled' : ''} aria-label="Tema Sebelumnya">
-          <span><span class="nav-btn-lbl">Tema </span>Sebelumnya</span>
-        </button>
-        <div class="theme-page-indicator">
-          <strong>${idx + 1}</strong> <span class="indicator-sub">dari 11 Tema</span>
-        </div>
-        <button type="button" class="btn-theme-page btn-theme-next" onclick="nextSuratTheme()" ${idx === SURAT_THEMES.length - 1 ? 'disabled' : ''} aria-label="Tema Berikutnya">
-          <span><span class="nav-btn-lbl">Tema </span>Berikutnya</span>
-        </button>
-      </div>
+    <div class="theme-progress-row">
+      <span class="theme-progress-track" aria-hidden="true"><span class="theme-progress-fill" style="width:${progressPct}%"></span></span>
+      <span class="theme-progress-label"><strong>${idx + 1}</strong> / ${SURAT_THEMES.length} Tema</span>
+    </div>
+    <blockquote class="theme-quote-badge">
+      <svg class="theme-quote-mark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+        <path d="M9.6 5.2C6.4 6.7 4.6 9.3 4.6 12.6c0 3.1 1.8 5.2 4.4 5.2 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8.1-1.1.2.4-1.6 1.7-3 3.5-3.9l-2.3-1.7Zm9.3 0c-3.2 1.5-5 4.1-5 7.4 0 3.1 1.8 5.2 4.4 5.2 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8.1-1.1.2.4-1.6 1.7-3 3.5-3.9l-2.3-1.7Z"></path>
+      </svg>
+      <span class="theme-quote-text">${data.quote}</span>
+    </blockquote>
+    <div class="theme-points-grid">
+      ${pointsHtml}
     </div>
   `;
 
