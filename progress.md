@@ -6166,3 +6166,17 @@ ode css_check.js (depth: 0, bad: []) lulus; Playwright di 360/375/390/414/768/12
 - Changes: `styles.css` menambahkan `@media (min-width: 960px)` pada `#secNilaiLebihInvestasi .invest-pillars-grid` menjadi grid 3 kolom padat (`units` 2 kolom + `whatsapp` 1 kolom di baris 1; `surat`, `map`, dan `#landingVideoCard` 3 kolom sejajar di baris 2), serta `@media (min-width: 768px)` pada `#panelBeranda .testimonial-cards-grid` / `.is-carousel-track` memakai `display: grid` `repeat(auto-fit, minmax(260px, 1fr))` tanpa kontrol carousel. `index.html` memperbarui query `styles.css?v=20261217_beranda_desktop_pillars_testimonials`.
 - Verification: `node css_check.js` (`depth: 0, bad: []`, bytes 909701) lulus; Playwright (Chrome headless) di 360/390/1280 px mengonfirmasi 2 kolom di mobile, 3 kolom di desktop (`1280` px) untuk `invest-pillars-grid`, 3 kolom sejajar (`388` px per kartu) untuk `testimonial-cards-grid`, nol overflow horizontal, nol console error; screenshot `desktop-pillars-1280.png` dan `desktop-testimonials-1280.png` direview.
 - Status: done
+
+### [2026-12-18] Progress #394: Baris sejajar 5 pilar Beranda di desktop dan pemulihan landing video card
+
+- Context: Pengguna meminta frame `.invest-pillar-item` di Beranda diletakkan bersebelahan untuk mode desktop dengan dua layout tetap (mobile dan desktop) yang lebih rapi, serta kartu video Fasad Japandi tidak boleh hilang.
+- Changes: `index.html` memulihkan `#landingVideoCard` di dalam `.invest-pillars-grid` dan memperbarui query `styles.css` / `app.js` ke `v=20261218_beranda_pillars_cluster_photo`. `styles.css` mengganti aturan 768/960 px dengan satu blok `@media (min-width: 768px)` berisi `grid-auto-flow: column` + `grid-auto-columns: minmax(0, 1fr)` untuk 5 kartu sejajar, gambar mengisi sisa tinggi kartu tanpa ruang kosong, dan penyesuaian padding/font pada 768-1023 px. `app.js` tidak diubah untuk pilar.
+- Verification: `node --check app.js` dan `node css_check.js` (`depth: 0, bad: [], bytes: 912635`) lulus; Playwright (Chrome headless) di 360/375/390/414/768/900/1024/1280/1440 px mengonfirmasi mobile 2 kolom, desktop >=768 px 5 kartu satu baris tanpa overflow, gambar termuat, dialog pilar dan rotasi scene video bekerja; screenshot 390, 768, 1440 px direview.
+- Status: done
+
+### [2026-12-18] Progress #395: Frame cluster-photo-card mengikuti desain foto referensi
+
+- Context: Pengguna meminta frame `.cluster-photo-card` diubah seperti foto referensi `Screenshot 2026-12-18 084051.png` (foto penuh, badge kapsul emas, judul besar, counter kanan atas, tombol panah bulat kanan bawah).
+- Changes: `styles.css` menata ulang `.cluster-photo-card` menjadi rasio 16:10 (tinggi maksimal 400 px di desktop), caption gradien penuh dengan eyebrow kapsul emas, judul 22-26 px, subjudul terang, counter kapsul kanan atas, tombol next 44 px bulat hijau berbingkai emas di kanan bawah, dan menyembunyikan tombol prev. `app.js` mengubah format counter menjadi `1/4`. `index.html` memakai pemisah `•` pada eyebrow dan memperbarui query aset ke `v=20261218_beranda_pillars_cluster_photo`.
+- Verification: `node --check app.js` dan `node css_check.js` (`depth: 0, bad: [], bytes: 912635`) lulus; Playwright (Chrome headless) di 360/375/390/414/768/1024/1280/1440 px mengonfirmasi rasio, badge, counter, tombol 44 px, tanpa overlap/overflow, next mengubah slide, lightbox buka/tutup, dan screenshot 390 px serta 1280 px direview.
+- Status: done

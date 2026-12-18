@@ -7699,7 +7699,7 @@ function syncClusterPhotoUI(index) {
 
   if (titleEl) titleEl.textContent = entry.title;
   if (labelEl && activeItem) labelEl.textContent = activeItem.label || entry.title;
-  if (counterEl) counterEl.textContent = `${safeIdx + 1} / ${items.length}`;
+  if (counterEl) counterEl.textContent = `${safeIdx + 1}/${items.length}`;
   if (dotsEl) {
     dotsEl.querySelectorAll('.cluster-photo-dot').forEach((dot, i) => {
       const isActive = i === safeIdx;
