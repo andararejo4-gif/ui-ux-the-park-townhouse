@@ -15935,6 +15935,8 @@ ROOM_PROPERTY_CATALOG.tabebuya = ROOM_PROPERTY_CATALOG.tree_tabebuya;
 ROOM_PROPERTY_CATALOG.desk = ROOM_PROPERTY_CATALOG.desk_wfh;
 
 let currentPropertyCategory = 'all';
+let studioRoomPickerOpen = true;
+const denahZoomState = {};
 const studioDrawerState = { open: false, tab: 'furnitur', containerId: null, trigger: null };
 
 function escapeStudioHtml(value) {
@@ -16282,13 +16284,14 @@ function renderPlacedPropertiesHtml() {
     const isCompact = propW < 74 || propH < 58;
     const shapeKey = getPropertyShapeKey(prop);
     return `
-      <div class="canvas-property-item ${isSelected ? 'is-selected' : ''} ${isCompact ? 'is-compact' : ''}"
+      <div class="canvas-property-item ${isSelected ? 'is-selected' : ''} ${isCompact ? 'is-compact' : ''} ${prop.locked ? 'is-locked' : ''}"
            data-prop-id="${prop.id}"
            onclick="selectCanvasProperty('${prop.id}', event)"
            style="left: ${prop.x}px; top: ${prop.y}px; width: ${propW}px; height: ${propH}px; transform: rotate(${rot}deg); transform-origin: center center;"
            title="${escapeStudioHtml(prop.name)} (${prop.widthMm} × ${prop.depthMm} mm · ${rot}°)">
         <svg class="cpi-shape" data-shape="${shapeKey}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">${PROPERTY_SHAPES[shapeKey]}</svg>
         <span class="cpi-name-tag">${escapeStudioHtml(prop.name.split(' (')[0].split(' - ')[0])}</span>
+        ${prop.locked ? '<span class="cpi-lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>' : ''}
         <button type="button" class="cpi-del-btn" onclick="deleteCanvasProperty('${prop.id}', event)" title="Hapus properti">×</button>
       </div>
     `;
@@ -16304,64 +16307,241 @@ function selectCanvasProperty(propId, event) {
   updateFurniturePropertyPanel();
 }
 
-function renderFurniturePropertyPanelHtml() {
+function getSelectedStudioProp() {
+  const props = customPropertiesByFloor[currentCustomizerFloor] || [];
+  return props.find(p => p.id === selectedCustomPropertyId) || null;
+}
+
+function getStudioSelectionChipHtml() {
+  const prop = getSelectedStudioProp();
+  if (prop) {
+    const room = (activeCustomRoomsList || []).find(r => r.id === prop.roomId);
+    const widthMm = prop.widthMm || Math.round((prop.w || 38) * PX_TO_MM);
+    const depthMm = prop.depthMm || Math.round((prop.h || 38) * PX_TO_MM);
+    return `${room ? room.name : 'Kanvas'} · ${prop.name.split(' (')[0]} (${widthMm} × ${depthMm} mm)`;
+  }
+  const room = (activeCustomRoomsList || []).find(r => r.id === selectedCustomRoomId) || (activeCustomRoomsList || [])[0];
+  if (!room) return 'Belum ada ruangan terpilih';
+  return `${room.name} · ${room.w.toFixed(1)} × ${room.l.toFixed(1)} m · ${(room.w * room.l).toFixed(1)} m²`;
+}
+
+function refreshStudioSelectionChips() {
+  const text = getStudioSelectionChipHtml();
+  document.querySelectorAll('.dcx-selected-chip-text').forEach((el) => {
+    el.textContent = text;
+  });
+}
+
+function resolveRoomDisplayType(room) {
+  let roomType = room.type || 'living';
+  const n = (room.name || '').toLowerCase();
+  if (n.includes('toilet') || n.includes('mandi') || n.includes('wc')) roomType = 'bathroom';
+  else if (n.includes('tidur') || n.includes('kamar')) roomType = 'master_bed';
+  else if (n.includes('tamu') || n.includes('keluarga')) roomType = 'living';
+  else if (n.includes('dapur') || n.includes('makan') || n.includes('dining')) roomType = 'kitchen';
+  else if (n.includes('carport') || n.includes('garasi')) roomType = 'carport';
+  else if (n.includes('taman') || n.includes('halaman') || n.includes('belakang')) roomType = 'garden';
+  else if (n.includes('teras') || n.includes('balkon')) roomType = 'terrace';
+  return roomType;
+}
+
+function renderStudioMinimapRoomsHtml() {
+  const bounds = canvasPxByFloor[currentCustomizerFloor] || { w: 300, h: 525 };
+  const rooms = activeCustomRoomsList || [];
+  const colorMap = {
+    living: '#f3ecdd',
+    master_bed: '#f3e2cb',
+    kid_bed: '#f3e2cb',
+    kitchen: '#f1e6d2',
+    bathroom: '#cfe5ee',
+    carport: '#ddd6a8',
+    garden: '#b7d3ae',
+    terrace: '#cfe3cd'
+  };
+  return rooms.map((room) => {
+    const roomType = resolveRoomDisplayType(room);
+    const left = Math.max(0, Math.min(100, (room.x / bounds.w) * 100));
+    const top = Math.max(0, Math.min(100, (room.y / bounds.h) * 100));
+    const width = Math.max(4, Math.min(100 - left, ((room.w * 50) / bounds.w) * 100));
+    const height = Math.max(4, Math.min(100 - top, ((room.l * 50) / bounds.h) * 100));
+    const bg = colorMap[roomType] || '#ece8de';
+    return `<span class="dcx-minimap-room" style="left:${left.toFixed(1)}%;top:${top.toFixed(1)}%;width:${width.toFixed(1)}%;height:${height.toFixed(1)}%;background:${bg};"></span>`;
+  }).join('');
+}
+
+function refreshStudioMinimaps() {
+  const html = renderStudioMinimapRoomsHtml();
+  document.querySelectorAll('.dcx-minimap-inner').forEach((el) => {
+    el.innerHTML = html;
+  });
+}
+
+function renderFurniturePropertyPanelHtml(containerId = '') {
+  const cid = containerId || resolveStudioContainerId();
   const props = customPropertiesByFloor[currentCustomizerFloor] || [];
   const prop = props.find(p => p.id === selectedCustomPropertyId);
+  const saveIcon = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>';
   if (!prop) {
     return `
+      <div class="spp-handle" aria-hidden="true"></div>
       <div class="spp-empty">
         <span class="spp-eyebrow">PANEL PROPERTI FURNITUR</span>
-        <p class="spp-empty-text">Klik furnitur di kanvas untuk memutar orientasi (0–360°), atau seret furnitur dari Menu ke kanvas. Ukuran furnitur mengikuti standar dan tidak dapat diubah.</p>
+        <p class="spp-empty-text">Klik furnitur di kanvas untuk memutar orientasi (0-360°), atau seret furnitur dari Menu ke kanvas. Ukuran furnitur mengikuti standar dan tidak dapat diubah.</p>
       </div>
+      <button type="button" class="spp-save-btn" onclick="saveCustomRoomLayout('${cid}')">
+        ${saveIcon}
+        <span>Simpan Desain Ruangan Ini</span>
+      </button>
     `;
   }
   const widthMm = prop.widthMm || Math.round((prop.w || 38) * PX_TO_MM);
   const depthMm = prop.depthMm || Math.round((prop.h || 38) * PX_TO_MM);
   const rotation = typeof prop.rotation === 'number' ? prop.rotation : 0;
   const room = (activeCustomRoomsList || []).find(r => r.id === prop.roomId);
+  const locked = Boolean(prop.locked);
+  const clearanceM = room
+    ? Math.max(0, Math.min(room.w * 1000 - widthMm, room.l * 1000 - depthMm)) / 1000
+    : 0;
   return `
+    <div class="spp-handle" aria-hidden="true"></div>
     <div class="spp-head">
-      <div>
+      <div class="spp-head-copy">
         <span class="spp-eyebrow">PROPERTI FURNITUR</span>
         <strong class="spp-title">${escapeStudioHtml(prop.name.split(' (')[0])}</strong>
-        <span class="spp-room-sub">${room ? escapeStudioHtml(room.name) : 'Kanvas'}</span>
+        <span class="spp-room-sub">${room ? escapeStudioHtml(room.name) : 'Kanvas'} · Aktif di Kanvas</span>
       </div>
-      <button type="button" class="spp-del-btn" onclick="deleteCanvasProperty('${prop.id}', event)" title="Hapus furnitur">Hapus</button>
+      <button type="button" class="spp-del-btn" onclick="deleteCanvasProperty('${prop.id}', event)" title="Hapus furnitur" aria-label="Hapus furnitur">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+      </button>
     </div>
-    <div class="spp-fields">
-      <div class="spp-field spp-field-locked">
-        <span>Ukuran furnitur</span>
-        <strong class="spp-locked-value">${widthMm} × ${depthMm} mm</strong>
-        <small class="spp-locked-note">Ukuran mengikuti standar, tidak dapat diubah.</small>
-      </div>
-      <div class="spp-field spp-field-rot">
-        <div class="spp-rot-head">
-          <span>Rotasi (derajat)</span>
-          <input type="number" id="propInputRotationDeg" min="0" max="360" step="1" value="${rotation}"
+    <div class="spp-dim-box">
+      <span class="spp-dim-label">DIMENSI OBJEK</span>
+      <strong class="spp-locked-value">${widthMm} × ${depthMm} <small>mm</small></strong>
+      <small class="spp-locked-note">Proporsi standar arsitektur · Tersedia ruang manuver ${clearanceM.toFixed(1)} m · Ukuran mengikuti standar, tidak dapat diubah.</small>
+    </div>
+    <div class="spp-rot-block">
+      <div class="spp-rot-head">
+        <span class="spp-rot-label">ROTASI ORIENTASI</span>
+        <span class="spp-rot-value-wrap">
+          <input type="number" id="propInputRotationDeg" class="spp-rot-value" min="0" max="360" step="1" value="${rotation}"
+            aria-label="Rotasi furnitur dalam derajat" ${locked ? 'disabled' : ''}
             onfocus="window.__propPanelEditSnap = captureFurnitureSnapshot()"
             oninput="updateSelectedPropRotation(this.value)"
             onchange="commitSelectedPropHistory()" />
-        </div>
-        <input type="range" id="propRangeRotationDeg" min="0" max="360" step="1" value="${rotation}"
-          aria-label="Rotasi furnitur dalam derajat"
-          onpointerdown="window.__propPanelEditSnap = captureFurnitureSnapshot()"
-          oninput="updateSelectedPropRotation(this.value)"
-          onchange="commitSelectedPropHistory()" />
+          <span class="spp-rot-deg" aria-hidden="true">°</span>
+        </span>
+      </div>
+      <input type="range" id="propRangeRotationDeg" class="spp-rot-range" min="0" max="360" step="1" value="${rotation}"
+        aria-label="Rotasi furnitur dalam derajat" ${locked ? 'disabled' : ''}
+        onpointerdown="window.__propPanelEditSnap = captureFurnitureSnapshot()"
+        oninput="updateSelectedPropRotation(this.value)"
+        onchange="commitSelectedPropHistory()" />
+      <div class="spp-rot-scale" aria-hidden="true">
+        <span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span>
       </div>
     </div>
+    <div class="spp-actions">
+      <button type="button" class="spp-act-btn spp-rotate-btn" onclick="rotateSelectedPropertyBy(90)" ${locked ? 'disabled' : ''}>Putar +90°</button>
+      <button type="button" class="spp-act-btn spp-lock-btn ${locked ? 'is-locked' : ''}" onclick="toggleSelectedPropertyLock()" aria-pressed="${locked}">${locked ? 'Buka Kunci' : 'Kunci Posisi'}</button>
+    </div>
+    <button type="button" class="spp-save-btn" onclick="saveCustomRoomLayout('${cid}')">
+      ${saveIcon}
+      <span>Simpan Desain Ruangan Ini</span>
+    </button>
   `;
 }
 
 function updateFurniturePropertyPanel() {
   document.querySelectorAll('.studio-prop-panel').forEach((panel) => {
-    panel.innerHTML = renderFurniturePropertyPanelHtml();
+    const wrapper = panel.closest('.denahku-studio-wrapper');
+    const cid = (wrapper && wrapper.getAttribute('data-container-id')) || resolveStudioContainerId();
+    panel.innerHTML = renderFurniturePropertyPanelHtml(cid);
   });
+  refreshStudioSelectionChips();
+}
+
+function findRotatedPlacementInRoom(prop, deg) {
+  const w = prop.w || 38;
+  const h = prop.h || 38;
+  const aabb = getRotatedPropAABB(prop.x, prop.y, w, h, deg);
+  const room = (activeCustomRoomsList || []).find(r => r.id === prop.roomId)
+    || findRoomFullyContainingRect(prop.x, prop.y, w, h, prop.rotation || 0);
+  if (!room) return null;
+  const dim = getRoomPixelDimensions(room);
+  const inset = Math.min(PROPERTY_WALL_INSET_PX, Math.floor(Math.min(dim.w, dim.h) * 0.12));
+  const minX = room.x + inset;
+  const minY = room.y + inset;
+  const maxX = room.x + dim.w - inset - aabb.w;
+  const maxY = room.y + dim.h - inset - aabb.h;
+  if (maxX < minX || maxY < minY) return null;
+  const cx = Math.max(minX + aabb.w / 2, Math.min(maxX + aabb.w / 2, prop.x + w / 2));
+  const cy = Math.max(minY + aabb.h / 2, Math.min(maxY + aabb.h / 2, prop.y + h / 2));
+  const nextX = Math.round(cx - w / 2);
+  const nextY = Math.round(cy - h / 2);
+  if (checkPropertiesCollision(prop.id, nextX, nextY, w, h, deg)) return null;
+  return { x: nextX, y: nextY, room };
+}
+
+function rotateSelectedPropertyBy(delta) {
+  const prop = getSelectedStudioProp();
+  if (!prop) return;
+  if (prop.locked) {
+    showAppToast('Posisi furnitur terkunci. Buka kunci untuk memutar orientasi.', 1800);
+    return;
+  }
+  const before = captureFurnitureSnapshot();
+  const current = typeof prop.rotation === 'number' ? prop.rotation : 0;
+  const deg = ((current + delta) % 360 + 360) % 360;
+  const w = prop.w || 38;
+  const h = prop.h || 38;
+  const collides = checkPropertiesCollision(prop.id, prop.x, prop.y, w, h, deg);
+  const inRoom = findRoomFullyContainingRect(prop.x, prop.y, w, h, deg);
+  const el = document.querySelector(`.canvas-property-item[data-prop-id="${prop.id}"]`);
+  let nextX = prop.x;
+  let nextY = prop.y;
+  if (collides || !inRoom) {
+    const placement = findRotatedPlacementInRoom(prop, deg);
+    if (!placement) {
+      if (el) {
+        el.classList.add('is-collision');
+        setTimeout(() => el.classList.remove('is-collision'), 900);
+      }
+      showAppToast('Rotasi tidak dapat diterapkan: furnitur akan menabrak sekat atau furnitur lain.', 2200);
+      return;
+    }
+    nextX = placement.x;
+    nextY = placement.y;
+  }
+  prop.rotation = deg;
+  prop.x = nextX;
+  prop.y = nextY;
+  syncPropertyDomGeometry(prop);
+  recordFurnitureHistory(before);
+  updateFurniturePropertyPanel();
+  showAppToast(`Orientasi ${prop.name.split(' (')[0]} diputar ke ${deg}°.`, 1600);
+}
+
+function toggleSelectedPropertyLock() {
+  const prop = getSelectedStudioProp();
+  if (!prop) return;
+  const before = captureFurnitureSnapshot();
+  prop.locked = !prop.locked;
+  recordFurnitureHistory(before);
+  updatePlacedPropertiesDOM();
+  updateFurniturePropertyPanel();
+  showAppToast(prop.locked
+    ? `Posisi ${prop.name.split(' (')[0]} dikunci.`
+    : `Kunci posisi ${prop.name.split(' (')[0]} dibuka.`, 1600);
 }
 
 function updateSelectedPropRotation(rawDeg) {
   const props = customPropertiesByFloor[currentCustomizerFloor] || [];
   const prop = props.find(p => p.id === selectedCustomPropertyId);
   if (!prop) return;
+  if (prop.locked) {
+    showAppToast('Posisi furnitur terkunci. Buka kunci untuk memutar orientasi.', 1800);
+    return;
+  }
   const parsed = parseFloat(rawDeg);
   if (!Number.isFinite(parsed)) return;
   const deg = Math.max(0, Math.min(360, Math.round(parsed)));
@@ -17019,9 +17199,25 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
   const lotLengthM = Math.max(buildingLenM + 3.0, calculatedLotLen);
   const rearSetbackM = 1.0;
   const frontSetbackM = Math.max(2.0, parseFloat((lotLengthM - buildingLenM).toFixed(1)));
-  const lotFrameW = canvasW + 48;
+  const availableM = Math.max(0, parseFloat((lotLengthM - rearSetbackM - buildingLenM).toFixed(1)));
+  const lotFrameW = canvasW + 88;
   const rearMarginPx = 36;
   const frontMarginPx = Math.max(68, Math.round(frontSetbackM * 18));
+  const unitCode = options.unit?.id || currentDetailUnitObj?.id || 'Pilihan';
+  const quickRoomTypes = ['office', 'laundry', 'foyer', 'balcony'];
+  const quickRooms = quickRoomTypes
+    .map(t => ROOM_CATALOG_PALETTE.find(item => item.type === t))
+    .filter(Boolean);
+  const topRulerTicks = [0, 0.25, 0.5, 0.75, 1].map(p => `${(lotWidthM * p).toFixed(1)}m`);
+  const leftRulerTicks = [0, 0.25, 0.5, 0.75, 1].map(p => `${(designedLenM * p).toFixed(1)}m`);
+  const rulerTopHtml = topRulerTicks.map((label, i) => {
+    const style = i === 0 ? 'left:0' : (i === topRulerTicks.length - 1 ? 'right:0' : `left:${i * 25}%;transform:translateX(-50%)`);
+    return `<span style="${style}">${label}</span>`;
+  }).join('');
+  const rulerLeftHtml = leftRulerTicks.map((label, i) => {
+    const style = i === 0 ? 'top:0;transform:translate(-50%,0)' : (i === leftRulerTicks.length - 1 ? 'top:100%;transform:translate(-50%,-100%)' : `top:${i * 25}%;transform:translate(-50%,-50%)`);
+    return `<span style="${style}">${label}</span>`;
+  }).join('');
 
   studioLbLock[targetContainerId] = pkgMeta ? { lockedLb: pkgMeta.lockedLb, ecoLb: pkgMeta.ecoLb, tier: pkgMeta.tier } : null;
 
@@ -17045,38 +17241,104 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
       `;
 
   container.innerHTML = `
-    <div class="denahku-studio-wrapper" data-container-id="${targetContainerId}">
-      ${options.showClose ? `<div class="detail-customizer-close-row"><button type="button" class="detail-customizer-close-btn" onclick="${options.closeFn || 'toggleDetailCustomDenah(false)'}">Tutup Kustomisasi</button></div>` : ''}
-      <!-- Denahku Brand Header -->
-      <div class="detail-sec-head">
-        <h3 class="detail-sec-title">Kustomisasi Tata Ruang Denah Rumah</h3>
+    <div class="denahku-studio-wrapper dcx-studio" data-container-id="${targetContainerId}">
+      ${options.showClose ? `<div class="detail-customizer-close-row dcx-close-row"><button type="button" class="detail-customizer-close-btn" onclick="${options.closeFn || 'toggleDetailCustomDenah(false)'}">Tutup Kustomisasi</button></div>` : ''}
+
+      <div class="dcx-head">
+        <div class="dcx-head-top">
+          <span class="dcx-eyebrow">STUDIO ARSITEKTUR</span>
+          <span class="dcx-tier-badge">LB ${cfg.lb} m² · ${pkgLabel || 'Paket Kavling'}</span>
+        </div>
+        <h3 class="detail-sec-title dcx-title">Kustomisasi Tata Ruang Denah Rumah</h3>
+        <p class="dcx-sub">Kavling ${escapeStudioHtml(unitCode)} · LT ${lotLt} m² (${lotWidthM.toFixed(1)} × ${lotLengthM.toFixed(1)} m)</p>
       </div>
 
-      <!-- 1. Pilihan Ukuran Bangunan (LB) Selector Sesuai Paket -->
-      <div class="denah-lb-section">
-        <div class="denah-lb-header">
-          <span class="denah-lb-eyebrow">${pkgMeta ? (pkgMeta.isEkonomis ? 'PILIH LB · EKONOMIS' : `LB · ${pkgLabel.toUpperCase()}`) : 'PILIH UKURAN LB'}</span>
-          <span class="denah-lb-fit-hint">Kavling ${options.unit?.id || currentDetailUnitObj?.id || 'Pilihan'} · LT ${lotLt} m²</span>
+      <section class="dcx-card dcx-control-card">
+        <div class="dcx-card-head">
+          <span class="dcx-card-eyebrow">TIPE &amp; LANTAI DENAH</span>
+          <span class="dcx-ratio"><strong data-area-total>${totalArea.toFixed(1)}</strong> / ${cfg.lb} m²</span>
         </div>
-        <div class="denah-lb-body ${pkgMeta ? 'has-note' : ''}">
-          ${lbSectionMarkup}
-        </div>
-      </div>
 
-      <!-- 2. Mode Tabs: Default vs Studio Customizer -->
-      <div class="denah-mode-tabs">
-        <button type="button" class="denah-mode-btn ${!isCustomDenahStudioActive ? 'is-active' : ''}"
-          onclick="toggleDenahStudioMode(false, '${targetContainerId}')">
-          <span>Denah Arsitek Standar</span>
-        </button>
-        <button type="button" class="denah-mode-btn ${isCustomDenahStudioActive ? 'is-active' : ''}"
-          onclick="toggleDenahStudioMode(true, '${targetContainerId}')">
-          <span>Studio Kustomisasi (Drag &amp; Drop)</span>
-        </button>
-      </div>
+        <div class="dcx-seg" role="tablist" aria-label="Pilih lantai atau denah standar">
+          <button type="button" role="tab" aria-selected="${isCustomDenahStudioActive && currentCustomizerFloor === 1}" class="dcx-seg-btn ${isCustomDenahStudioActive && currentCustomizerFloor === 1 ? 'is-active' : ''}" data-mode-tab="floor1" onclick="selectDenahFloorTab(1, '${targetContainerId}')">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18v2M21 18v2"/><path d="M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/></svg>
+            <span>Lantai 1</span>
+          </button>
+          <button type="button" role="tab" aria-selected="${isCustomDenahStudioActive && currentCustomizerFloor === 2}" class="dcx-seg-btn ${isCustomDenahStudioActive && currentCustomizerFloor === 2 ? 'is-active' : ''}" data-mode-tab="floor2" onclick="selectDenahFloorTab(2, '${targetContainerId}')">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+            <span>Lantai 2</span>
+          </button>
+          <button type="button" role="tab" aria-selected="${!isCustomDenahStudioActive}" class="dcx-seg-btn ${!isCustomDenahStudioActive ? 'is-active' : ''}" data-mode-tab="standar" onclick="toggleDenahStudioMode(false, '${targetContainerId}')">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Standar</span>
+          </button>
+        </div>
+
+        <div class="dcx-chip-row">
+          <span class="dcx-chip is-gold">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+            ${availableM.toFixed(1)} m tersedia
+          </span>
+          <span class="dcx-chip">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M4 20V4"/><path d="M8 8h8M8 12h5"/></svg>
+            Kanvas ${lotWidthM.toFixed(1)} × ${designedLenM.toFixed(1)} m
+          </span>
+          <span class="dcx-chip is-green">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/></svg>
+            Fasad Tetap
+          </span>
+          <span class="dcx-chip">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            Ukuran furnitur standar
+          </span>
+        </div>
+
+        <div class="dcx-action-row">
+          <button type="button" class="dcx-action-btn is-green" onclick="openStudioDrawer('${targetContainerId}', 'ruangan', this)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Tambah Ruangan</span>
+          </button>
+          <button type="button" class="dcx-action-btn is-gold" onclick="openStudioDrawer('${targetContainerId}', 'furnitur', this)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Tambah Furnitur</span>
+          </button>
+        </div>
+
+        <div class="dcx-picker ${studioRoomPickerOpen ? '' : 'is-collapsed'}" id="${targetContainerId}_roomPicker">
+          <div class="dcx-picker-head">
+            <span>PILIH / SERET RUANGAN KE DENAH</span>
+            <button type="button" class="dcx-picker-toggle" onclick="toggleStudioRoomPicker('${targetContainerId}', this)" aria-expanded="${studioRoomPickerOpen}">${studioRoomPickerOpen ? 'Tutup' : 'Buka'}</button>
+          </div>
+          <div class="dcx-picker-grid">
+            ${quickRooms.map(item => `
+              <button type="button" class="dcx-picker-btn"
+                data-room-palette-type="${item.type}"
+                data-palette-container="${targetContainerId}"
+                draggable="true"
+                ondragstart="onRoomPaletteDragStart(event, '${item.type}', '${targetContainerId}')"
+                ondragend="onRoomPaletteDragEnd(event)"
+                onclick="addRoomFromPalette('${item.type}', '${targetContainerId}')"
+                title="Tarik ke denah atau klik untuk memasang ${escapeStudioHtml(item.name)}">+ ${escapeStudioHtml(item.name)} (${(item.w * item.l).toFixed(1)} m²)</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <details class="dcx-lb-details">
+          <summary>UKURAN LB &amp; PAKET KAVLING</summary>
+          <div class="denah-lb-section">
+            <div class="denah-lb-header">
+              <span class="denah-lb-eyebrow">${pkgMeta ? (pkgMeta.isEkonomis ? 'PILIH LB · EKONOMIS' : `LB · ${pkgLabel.toUpperCase()}`) : 'PILIH UKURAN LB'}</span>
+              <span class="denah-lb-fit-hint">Kavling ${escapeStudioHtml(unitCode)} · LT ${lotLt} m²</span>
+            </div>
+            <div class="denah-lb-body ${pkgMeta ? 'has-note' : ''}">
+              ${lbSectionMarkup}
+            </div>
+          </div>
+        </details>
+      </section>
 
       <!-- View 1: Standard Blueprint Render -->
-      <div id="${targetContainerId}_denahStandardView" style="display: ${!isCustomDenahStudioActive ? 'block' : 'none'};">
+      <div id="${targetContainerId}_denahStandardView" class="dcx-card dcx-standard-card" style="display: ${!isCustomDenahStudioActive ? 'flex' : 'none'};">
         <div class="standard-denah-img-wrap" style="position:relative; border-radius:10px; overflow:hidden; border:1px solid rgba(17,51,42,0.15); background:#15221b; text-align:center;">
           <img src="${cfg.blueprintImg}" alt="Denah Arsitek ${cfg.title}" style="width:100%; max-height:420px; object-fit:contain; display:block; margin:0 auto;" />
           <div style="position:absolute; bottom:10px; right:12px; background:rgba(17,51,42,0.85); color:#dfb96d; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:700;">
@@ -17103,130 +17365,129 @@ function renderDenahkuStudio(targetContainerId, options = {}) {
       </div>
 
       <!-- View 2: Drag & Drop Interactive Canvas (Denahku Style) -->
-      <div id="${targetContainerId}_denahStudioView" style="display: ${isCustomDenahStudioActive ? 'block' : 'none'};">
-        <!-- Floor Tabs (Lantai 1 vs Lantai 2) -->
-        <div class="denah-floor-tabs-bar">
-          <span class="dft-label">PILIH TINGKAT LANTAI:</span>
-          <div class="dft-btn-group">
-            <button type="button" class="denah-floor-btn ${currentCustomizerFloor === 1 ? 'is-active' : ''}"
-              data-floor="1" onclick="switchDenahkuFloor(1, '${targetContainerId}')">
-              <span>Lantai 1 (Dasar)</span>
-              <span class="dfb-badge">${(customRoomsByFloor[1] || []).length} Ruang</span>
-            </button>
-            <button type="button" class="denah-floor-btn ${currentCustomizerFloor === 2 ? 'is-active' : ''}"
-              data-floor="2" onclick="switchDenahkuFloor(2, '${targetContainerId}')">
-              <span>Lantai 2 (Atas)</span>
-              <span class="dfb-badge">${(customRoomsByFloor[2] || []).length} Ruang</span>
+      <div id="${targetContainerId}_denahStudioView" class="dcx-studio-view" style="display: ${isCustomDenahStudioActive ? 'flex' : 'none'};">
+        <section class="dcx-card dcx-blueprint-card">
+          <div class="dcx-bp-head">
+            <div class="dcx-bp-title-wrap">
+              <span class="dcx-card-eyebrow">BLUEPRINT SKALA 1:20</span>
+              <div class="dcx-bp-area"><strong><span data-area-total>${totalArea.toFixed(1)}</span> m²</strong><span>/ LB ${cfg.lb} m² maksimal</span></div>
+            </div>
+            <div class="dcx-zoom-ctrl" role="group" aria-label="Kontrol zoom denah">
+              <button type="button" class="dcx-zoom-btn" onclick="adjustDenahZoom(-0.1, '${targetContainerId}')" aria-label="Perkecil denah">−</button>
+              <span class="dcx-zoom-val" id="${targetContainerId}_zoomReadout">100%</span>
+              <button type="button" class="dcx-zoom-btn" onclick="adjustDenahZoom(0.1, '${targetContainerId}')" aria-label="Perbesar denah">+</button>
+            </div>
+            <button type="button" class="dcx-reset-btn" onclick="resetDenahZoom('${targetContainerId}')" title="Sesuaikan skala ke layar" aria-label="Reset zoom denah">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
             </button>
           </div>
-        </div>
 
-        <div class="studio-lock-notes" role="note">
-          <span class="studio-lock-chip">Kanvas ${(canvasW / SCALE).toFixed(1)} × ${designedLenM.toFixed(1)} m terkunci</span>
-          <span class="studio-lock-chip">Fasad eksterior tetap</span>
-          <span class="studio-lock-chip">Ukuran furnitur standar</span>
-        </div>
+          <div class="dcx-selected-chip"><span class="dcx-selected-chip-text">${escapeStudioHtml(getStudioSelectionChipHtml())}</span></div>
 
-        <div class="studio-canvas-workspace">
-          <div class="custom-land-canvas-container">
-            <!-- Responsive Viewport Wrapper with Metric Architecture Scaling & Lot Margin -->
-            <div class="canvas-scroll-viewport" style="width: 100%; overflow-x: auto; padding: 4px 0 14px; display: flex; justify-content: center; -webkit-overflow-scrolling: touch;">
-              
-              <!-- Scaled Lot Land Perimeter Frame (Batas Kavling & Sempadan Lahan) -->
-              <div class="lot-perimeter-frame" style="width: ${lotFrameW}px; min-width: ${lotFrameW}px; margin: 0 auto;">
-                <!-- Header Bar: Lot Area & Architectural Scale -->
-                <div class="lot-scale-header-bar">
-                  <div class="lsh-left">
-                    <span class="lsh-badge">KAVLING ${options.unit?.id || currentDetailUnitObj?.id || 'PILIHAN'}</span>
-                    <span class="lsh-dim">LT ${lotLt} m² · Bangunan ${lotWidthM.toFixed(1)}m × ${designedLenM.toFixed(1)}m</span>
-                  </div>
-                  <div class="lsh-right">
-                    <span class="lsh-scale-tag">SKALA 1:20 (50px = 1.0 M)</span>
-                    <div class="studio-toolbar">
-                      <button type="button" class="studio-hist-btn studio-undo-btn" onclick="undoFurnitureAction()" title="Batalkan (Ctrl+Z)" aria-label="Batalkan perubahan furnitur" ${getFloorFurnitureHistory().undo.length === 0 ? 'disabled' : ''}>↶</button>
-                      <button type="button" class="studio-hist-btn studio-redo-btn" onclick="redoFurnitureAction()" title="Ulangi (Ctrl+Y)" aria-label="Ulangi perubahan furnitur" ${getFloorFurnitureHistory().redo.length === 0 ? 'disabled' : ''}>↷</button>
-                      <button type="button" class="studio-menu-btn" onclick="openStudioDrawer('${targetContainerId}', 'furnitur', this)"
-                        aria-label="Buka menu furnitur dan ruangan"
-                        aria-haspopup="dialog" aria-controls="${targetContainerId}_studioDrawer">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-                        <span>Menu</span>
-                      </button>
-                    </div>
+          <div class="canvas-scroll-viewport" style="width: 100%; overflow-x: auto; padding: 4px 0 14px; display: flex; justify-content: center; -webkit-overflow-scrolling: touch;">
+            <!-- Scaled Lot Land Perimeter Frame (Batas Kavling & Sempadan Lahan) -->
+            <div class="lot-perimeter-frame" style="width: ${lotFrameW}px; min-width: ${lotFrameW}px; margin: 0 auto;">
+              <!-- Header Bar: Lot Area & Architectural Scale -->
+              <div class="lot-scale-header-bar">
+                <div class="lsh-left">
+                  <span class="lsh-badge">KAVLING ${escapeStudioHtml(unitCode)}</span>
+                  <span class="lsh-dim">LT ${lotLt} m² · Bangunan ${lotWidthM.toFixed(1)}m × ${designedLenM.toFixed(1)}m</span>
+                </div>
+                <div class="lsh-right">
+                  <span class="lsh-scale-tag">SKALA 1:20 (50px = 1.0 M)</span>
+                  <div class="studio-toolbar">
+                    <button type="button" class="studio-hist-btn studio-undo-btn" onclick="undoFurnitureAction()" title="Batalkan (Ctrl+Z)" aria-label="Batalkan perubahan furnitur" ${getFloorFurnitureHistory().undo.length === 0 ? 'disabled' : ''}>↶</button>
+                    <button type="button" class="studio-hist-btn studio-redo-btn" onclick="redoFurnitureAction()" title="Ulangi (Ctrl+Y)" aria-label="Ulangi perubahan furnitur" ${getFloorFurnitureHistory().redo.length === 0 ? 'disabled' : ''}>↷</button>
+                    <button type="button" class="studio-menu-btn" onclick="openStudioDrawer('${targetContainerId}', 'furnitur', this)"
+                      aria-label="Buka menu furnitur dan ruangan"
+                      aria-haspopup="dialog" aria-controls="${targetContainerId}_studioDrawer">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                      <span>Menu</span>
+                    </button>
                   </div>
                 </div>
+              </div>
 
-                <div class="studio-telemetry-bar" id="${targetContainerId}_telemetryBar">
-                  <span class="stb-coords" id="${targetContainerId}_mouseCoords">Mouse: 0 mm, 0 mm</span>
-                  <span class="stb-zoom" id="${targetContainerId}_zoomReadout">Zoom: 100%</span>
+              <div class="studio-telemetry-bar" id="${targetContainerId}_telemetryBar">
+                <span class="stb-coords" id="${targetContainerId}_mouseCoords">Mouse: 0 mm, 0 mm</span>
+                <span class="stb-zoom" id="${targetContainerId}_zoomReadoutLegacy">Zoom: 100%</span>
+              </div>
+
+              <div class="dcx-ruler-top" aria-hidden="true">${rulerTopHtml}</div>
+
+              <!-- Rear Setback Zone (Sisa Lahan Belakang / Taman Resapan Air) -->
+              <div class="lot-setback-strip rear" style="height: ${rearMarginPx}px;">
+                <span class="lss-marker">SISA LAHAN BELAKANG / RESAPAN HIJAU (${rearSetbackM.toFixed(1)}m)</span>
+              </div>
+
+              <!-- Building Footprint Canvas with Left & Right Boundary Walls -->
+              <div class="lot-canvas-middle-row" style="display: flex; align-items: stretch; justify-content: center;">
+                <div class="lot-boundary-wall left" title="Batas Kavling Sisi Kiri">
+                  <div class="dcx-ruler-left" aria-hidden="true">${rulerLeftHtml}</div>
+                  <span class="lbw-label">BATAS KAVLING</span>
                 </div>
 
-                <!-- Rear Setback Zone (Sisa Lahan Belakang / Taman Resapan Air) -->
-                <div class="lot-setback-strip rear" style="height: ${rearMarginPx}px;">
-                  <span class="lss-marker">SISA LAHAN BELAKANG / RESAPAN HIJAU (${rearSetbackM.toFixed(1)}m)</span>
-                </div>
+                <!-- The Interactive Customizer Canvas -->
+                <div class="custom-land-canvas" id="${targetContainerId}_customLandCanvas"
+                     onmousemove="updateStudioMouseCoords(event, '${targetContainerId}')"
+                     ondragover="onCanvasPropertyDragOver(event, '${targetContainerId}')"
+                     ondragleave="onCanvasPropertyDragLeave(event)"
+                     ondrop="onCanvasPropertyDrop(event, '${targetContainerId}')"
+                     style="width: ${canvasW}px; min-width: ${canvasW}px; height: ${canvasH}px; min-height: ${canvasH}px; position: relative;">
+                  <svg class="canvas-house-bg" viewBox="0 0 ${canvasW} ${canvasH}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <rect class="chb-wall" x="4" y="4" width="${canvasW - 8}" height="${canvasH - 8}" rx="2" />
+                    <polygon class="chb-roof" points="4,${(canvasH * 0.16).toFixed(1)} ${(canvasW / 2).toFixed(1)},2 ${(canvasW - 4).toFixed(1)},${(canvasH * 0.16).toFixed(1)}" />
+                    <rect class="chb-window" x="${(canvasW * 0.25 - 30).toFixed(1)}" y="${canvasH - 81}" width="60" height="75" rx="2" />
+                    <rect class="chb-window" x="${(canvasW * 0.75 - 30).toFixed(1)}" y="${canvasH - 81}" width="60" height="75" rx="2" />
+                    <rect class="chb-door" x="${(canvasW / 2 - 25).toFixed(1)}" y="${canvasH - 111}" width="50" height="105" rx="3" />
+                  </svg>
+                  <span class="canvas-dimension-tag top">LEBAR BANGUNAN: ${cfg.lebar.toFixed(1)} METER</span>
+                  <span class="canvas-dimension-tag left">PANJANG: ${designedLenM.toFixed(1)} METER</span>
 
-                <!-- Building Footprint Canvas with Left & Right Boundary Walls -->
-                <div class="lot-canvas-middle-row" style="display: flex; align-items: stretch; justify-content: center;">
-                  <div class="lot-boundary-wall left" title="Batas Kavling Sisi Kiri">
-                    <span class="lbw-label">BATAS KAVLING</span>
+                  <!-- Placed Room Items Rendered Dynamically -->
+                  <div id="${targetContainerId}_placedRoomsWrapper" class="placed-rooms-wrapper">
+                    ${renderPlacedRoomsHtml()}
                   </div>
 
-                  <!-- The Interactive Customizer Canvas -->
-                  <div class="custom-land-canvas" id="${targetContainerId}_customLandCanvas"
-                       onmousemove="updateStudioMouseCoords(event, '${targetContainerId}')"
-                       ondragover="onCanvasPropertyDragOver(event, '${targetContainerId}')"
-                       ondragleave="onCanvasPropertyDragLeave(event)"
-                       ondrop="onCanvasPropertyDrop(event, '${targetContainerId}')"
-                       style="width: ${canvasW}px; min-width: ${canvasW}px; height: ${canvasH}px; min-height: ${canvasH}px; position: relative;">
-                    <svg class="canvas-house-bg" viewBox="0 0 ${canvasW} ${canvasH}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                      <rect class="chb-wall" x="4" y="4" width="${canvasW - 8}" height="${canvasH - 8}" rx="2" />
-                      <polygon class="chb-roof" points="4,${(canvasH * 0.16).toFixed(1)} ${(canvasW / 2).toFixed(1)},2 ${(canvasW - 4).toFixed(1)},${(canvasH * 0.16).toFixed(1)}" />
-                      <rect class="chb-window" x="${(canvasW * 0.25 - 30).toFixed(1)}" y="${canvasH - 81}" width="60" height="75" rx="2" />
-                      <rect class="chb-window" x="${(canvasW * 0.75 - 30).toFixed(1)}" y="${canvasH - 81}" width="60" height="75" rx="2" />
-                      <rect class="chb-door" x="${(canvasW / 2 - 25).toFixed(1)}" y="${canvasH - 111}" width="50" height="105" rx="3" />
-                    </svg>
-                    <span class="canvas-dimension-tag top">LEBAR BANGUNAN: ${cfg.lebar.toFixed(1)} METER</span>
-                    <span class="canvas-dimension-tag left">PANJANG: ${designedLenM.toFixed(1)} METER</span>
-
-                    <!-- Placed Room Items Rendered Dynamically -->
-                    <div id="${targetContainerId}_placedRoomsWrapper" class="placed-rooms-wrapper">
-                      ${renderPlacedRoomsHtml()}
-                    </div>
-
-                    <!-- Placed Property / Furniture Items (Independent Draggable & Droppable) -->
-                    <div id="${targetContainerId}_placedPropertiesWrapper" class="placed-properties-wrapper">
-                      ${renderPlacedPropertiesHtml()}
-                    </div>
-
-                    <div class="canvas-road-indicator">
-                      <span>${currentCustomizerFloor === 1 ? 'ROW JALAN KAWASAN KLASTER' : 'TAMPAK FASAD DEPAN LANTAI 2'}</span>
-                    </div>
+                  <!-- Placed Property / Furniture Items (Independent Draggable & Droppable) -->
+                  <div id="${targetContainerId}_placedPropertiesWrapper" class="placed-properties-wrapper">
+                    ${renderPlacedPropertiesHtml()}
                   </div>
 
-                  <div class="lot-boundary-wall right" title="Batas Kavling Sisi Kanan">
-                    <span class="lbw-label">BATAS KAVLING</span>
+                  <div class="canvas-road-indicator">
+                    <span>${currentCustomizerFloor === 1 ? 'ROW JALAN KAWASAN KLASTER' : 'TAMPAK FASAD DEPAN LANTAI 2'}</span>
                   </div>
                 </div>
 
-                <!-- Front Setback Zone (GSB, Carport & Halaman Depan) -->
-                <div class="lot-setback-strip front" style="height: ${frontMarginPx}px;">
-                  <span class="lss-marker">GARIS SEMPADAN BANGUNAN (GSB) &amp; HALAMAN DEPAN (${frontSetbackM.toFixed(1)}m)</span>
-                  <span class="lss-sub">Area Carport &amp; Taman Terbuka Hijau</span>
+                <div class="lot-boundary-wall right" title="Batas Kavling Sisi Kanan">
+                  <span class="lbw-label">BATAS KAVLING</span>
                 </div>
+              </div>
 
-                <!-- Cluster Road Indicator Curb -->
-                <div class="lot-road-curb">
-                  <div class="lrc-curb-strip"></div>
-                  <span class="lrc-label"> ROW JALAN KAWASAN KLASTER NAGOYA / TOKYO (LEBAR 7.0 - 10.0 METER)</span>
-                </div>
+              <!-- Front Setback Zone (GSB, Carport & Halaman Depan) -->
+              <div class="lot-setback-strip front" style="height: ${frontMarginPx}px;">
+                <span class="lss-marker">GARIS SEMPADAN BANGUNAN (GSB) &amp; HALAMAN DEPAN (${frontSetbackM.toFixed(1)}m)</span>
+                <span class="lss-sub">Area Carport &amp; Taman Terbuka Hijau</span>
+              </div>
+
+              <!-- Cluster Road Indicator Curb -->
+              <div class="lot-road-curb">
+                <div class="lrc-curb-strip"></div>
+                <span class="lrc-label"> ROW JALAN KAWASAN KLASTER NAGOYA / TOKYO (LEBAR 7.0 - 10.0 METER)</span>
+              </div>
+
+              <div class="dcx-minimap" aria-hidden="true">
+                <div class="dcx-minimap-inner">${renderStudioMinimapRoomsHtml()}</div>
               </div>
             </div>
           </div>
 
-          <aside class="studio-prop-panel" id="${targetContainerId}_propInspectorPanel" aria-label="Panel Properti Furnitur">
-            ${renderFurniturePropertyPanelHtml()}
-          </aside>
-        </div>
+          <p class="dcx-bp-caption">Seret &amp; lepas ruangan atau furnitur untuk atur posisi · Skala 1:20 (1 grid = 1.0 m)</p>
+        </section>
+
+        <aside class="studio-prop-panel" id="${targetContainerId}_propInspectorPanel" aria-label="Panel Properti Furnitur">
+          ${renderFurniturePropertyPanelHtml(targetContainerId)}
+        </aside>
 
         <div class="denah-architect-nb">NB: DENAH BISA DI KUSTOMISASI SESUAI PERMINTAAN KONSUMEN · SKALA 1:20 (1 GRID = 1.0 METER)</div>
 
@@ -17299,18 +17560,59 @@ function switchDenahkuFloor(floorNum, containerId = 'detailCustomDenahSec') {
   renderDenahkuStudio(containerId, { lb: currentCustomizerLb });
 }
 
+function selectDenahFloorTab(floorNum, containerId) {
+  if (!isCustomDenahStudioActive) isCustomDenahStudioActive = true;
+  switchDenahkuFloor(floorNum, containerId);
+}
+
+function toggleStudioRoomPicker(containerId, btn) {
+  const picker = document.getElementById(`${containerId}_roomPicker`);
+  if (!picker) return;
+  studioRoomPickerOpen = !studioRoomPickerOpen;
+  picker.classList.toggle('is-collapsed', !studioRoomPickerOpen);
+  if (btn) {
+    btn.textContent = studioRoomPickerOpen ? 'Tutup' : 'Buka';
+    btn.setAttribute('aria-expanded', String(studioRoomPickerOpen));
+  }
+}
+
 function toggleDenahStudioMode(enableStudio, containerId) {
   isCustomDenahStudioActive = enableStudio;
   if (!enableStudio && studioDrawerState.open) closeStudioDrawer();
   const stdView = document.getElementById(`${containerId}_denahStandardView`);
   const stdStudio = document.getElementById(`${containerId}_denahStudioView`);
-  if (stdView) stdView.style.display = enableStudio ? 'none' : 'block';
-  if (stdStudio) stdStudio.style.display = enableStudio ? 'block' : 'none';
+  if (stdView) stdView.style.display = enableStudio ? 'none' : 'flex';
+  if (stdStudio) stdStudio.style.display = enableStudio ? 'flex' : 'none';
   if (enableStudio) requestAnimationFrame(() => fitDenahCanvasToViewport(containerId));
 
+  document.querySelectorAll(`#${containerId} [data-mode-tab]`).forEach((btn) => {
+    const key = btn.getAttribute('data-mode-tab');
+    const active = enableStudio ? key === `floor${currentCustomizerFloor}` : key === 'standar';
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
   document.querySelectorAll(`#${containerId} .denah-mode-btn`).forEach((btn, idx) => {
     btn.classList.toggle('is-active', (idx === 1 && enableStudio) || (idx === 0 && !enableStudio));
   });
+}
+
+const ROOM_TYPE_ICONS = {
+  master_bed: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18v2M21 18v2"/><path d="M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M7 10V8h4v2"/>',
+  living: '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M3 11a2 2 0 0 1 2 2v3h14v-3a2 2 0 0 1 4 0v5H3v-5a2 2 0 0 1 0-2z"/><path d="M6 16v2M18 16v2"/>',
+  kitchen: '<path d="M5 3v7a3 3 0 0 0 6 0V3M8 3v18"/><path d="M17 3c-1.8 1.6-2.5 4-2.5 6.5 0 1.6.9 2.5 2.5 2.5s2.5-.9 2.5-2.5C19.5 7 18.8 4.6 17 3z"/><path d="M17 12v9"/>',
+  bathroom: '<path d="M5 12h14v3a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-3z"/><path d="M7 12V6a2 2 0 0 1 4 0v1"/><path d="M5 20l-1 2M19 20l1 2"/><path d="M9 4h1"/>',
+  carport: '<path d="M4 16l1.6-5.2A2 2 0 0 1 7.5 9.5h9a2 2 0 0 1 1.9 1.3L20 16"/><path d="M3 16h18v4H3z"/><circle cx="7" cy="18" r="1"/><circle cx="17" cy="18" r="1"/>',
+  garden: '<path d="M12 21v-8"/><path d="M12 13c0-4 2.5-7 7-8 0 4.5-2.5 7.5-7 8z"/><path d="M12 15c0-3.5-2-6-6-7 0 3.8 2 6.5 6 7z"/>',
+  terrace: '<circle cx="12" cy="8" r="3"/><path d="M12 2v2M12 12v2M4 8h2M18 8h2M6.3 2.3l1.4 1.4M16.3 4.4l1.4-1.4"/><path d="M4 18h16M6 18v3M18 18v3M8 14h8"/>',
+  office: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  stairs: '<path d="M4 20h4v-4h4v-4h4V8h4V4"/>',
+  laundry: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 7h.01M11 7h.01"/>',
+  default: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'
+};
+
+function getRoomTypeIconSvg(roomType) {
+  const icon = ROOM_TYPE_ICONS[roomType] || ROOM_TYPE_ICONS.default;
+  return `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icon}</svg>`;
 }
 
 function renderPlacedRoomsHtml() {
@@ -17322,20 +17624,11 @@ function renderPlacedRoomsHtml() {
     const pixelH = Math.max(1, Math.round(room.l * SCALE));
     const area = (room.w * room.l).toFixed(1);
     const props = room.properties || [];
-
-    // Map room name or type to Denahku styling type
-    let roomType = room.type || 'living';
-    const n = (room.name || '').toLowerCase();
-    if (n.includes('tidur') || n.includes('kamar')) roomType = 'master_bed';
-    else if (n.includes('tamu') || n.includes('keluarga')) roomType = 'living';
-    else if (n.includes('dapur') || n.includes('makan') || n.includes('dining')) roomType = 'kitchen';
-    else if (n.includes('toilet') || n.includes('mandi') || n.includes('wc')) roomType = 'bathroom';
-    else if (n.includes('carport') || n.includes('garasi')) roomType = 'carport';
-    else if (n.includes('taman') || n.includes('halaman') || n.includes('belakang')) roomType = 'garden';
-    else if (n.includes('teras') || n.includes('balkon')) roomType = 'terrace';
+    const roomType = resolveRoomDisplayType(room);
+    const isTiny = pixelW < 86 || pixelH < 78;
 
     return `
-      <div class="canvas-room-item ${isSelected ? 'is-selected' : ''}" 
+      <div class="canvas-room-item ${isSelected ? 'is-selected' : ''} ${isTiny ? 'is-tiny' : ''}"
            data-room-id="${room.id}"
            data-room-type="${roomType}"
            style="left: ${room.x}px; top: ${room.y}px; width: ${pixelW}px; height: ${pixelH}px;"
@@ -17347,9 +17640,10 @@ function renderPlacedRoomsHtml() {
         <span class="cri-edge-dim dim-right">${room.l.toFixed(1)}</span>
 
         <div class="cri-header">
+          <span class="cri-icon" aria-hidden="true">${getRoomTypeIconSvg(roomType)}</span>
           <span class="cri-title" title="${escapeStudioHtml(room.name)}">${escapeStudioHtml(room.name)}</span>
         </div>
-        
+
         <!-- Placed Room Furniture / Properties Row -->
         ${props.some(p => p.icon) ? `
         <div class="cri-properties-row">
@@ -17358,7 +17652,7 @@ function renderPlacedRoomsHtml() {
 
         <div class="cri-footer">
           <span class="cri-area-tag">${area} m²</span>
-          <button type="button" class="cri-del-btn" onclick="deleteCustomRoom('${room.id}', event)" title="Hapus Ruangan">
+          <button type="button" class="cri-del-btn" onclick="deleteCustomRoom('${room.id}', event)" title="Hapus Ruangan" aria-label="Hapus ruangan ${escapeStudioHtml(room.name)}">
             <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
@@ -17546,6 +17840,7 @@ function selectCustomRoom(roomId, event) {
   document.querySelectorAll('.room-inspector-box').forEach(insp => {
     insp.innerHTML = renderRoomInspectorHtml(resolveStudioContainerId(insp));
   });
+  refreshStudioSelectionChips();
   refreshOpenStudioDrawer();
 }
 
@@ -17588,6 +17883,7 @@ function rerenderRoomsAndInspector(containerId) {
   document.querySelectorAll('.room-inspector-box').forEach(el => {
     el.innerHTML = renderRoomInspectorHtml(containerId);
   });
+  refreshStudioMinimaps();
   refreshOpenStudioDrawer();
 }
 
@@ -18024,6 +18320,11 @@ function updateCustomTotalAreaUI() {
     el.className = `cdsb-status-badge ${isOver ? 'status-over' : 'status-ok'}`;
     el.textContent = isOver ? 'Melebihi Batas LB' : 'Dalam Batas LB';
   });
+  document.querySelectorAll('[data-area-total]').forEach(el => {
+    el.textContent = total.toFixed(1);
+  });
+  refreshStudioSelectionChips();
+  refreshStudioMinimaps();
 }
 
 function stepInputNumber(inputId, delta, min, max) {
@@ -18605,7 +18906,38 @@ function getDenahFrameZoom(canvasEl) {
   return z > 0 ? z : 1;
 }
 
-function fitDenahCanvasToViewport(containerId) {
+function updateStudioZoomReadouts(containerId, zoom) {
+  const text = `${Math.round(zoom * 100)}%`;
+  const main = document.getElementById(`${containerId}_zoomReadout`);
+  if (main) main.textContent = text;
+  const legacy = document.getElementById(`${containerId}_zoomReadoutLegacy`);
+  if (legacy) legacy.textContent = `Zoom: ${text}`;
+}
+
+function applyDenahFrameZoom(containerId, frame, zoom) {
+  const clamped = Math.max(0.5, Math.min(2, Math.round(zoom * 100) / 100));
+  frame.style.zoom = clamped === 1 ? '' : String(clamped);
+  const scaledTouch = clamped < 1 ? `${Math.ceil(44 / clamped)}px` : '';
+  const menuBtn = frame.querySelector('.studio-menu-btn');
+  if (menuBtn) {
+    menuBtn.style.setProperty('width', scaledTouch, 'important');
+    menuBtn.style.setProperty('min-width', scaledTouch, 'important');
+    menuBtn.style.setProperty('height', scaledTouch, 'important');
+    menuBtn.style.setProperty('min-height', scaledTouch, 'important');
+    const label = menuBtn.querySelector('span');
+    if (label) label.style.display = clamped < 1 ? 'none' : '';
+  }
+  frame.querySelectorAll('.studio-hist-btn').forEach((btn) => {
+    btn.style.width = scaledTouch;
+    btn.style.minWidth = scaledTouch;
+    btn.style.height = scaledTouch;
+    btn.style.minHeight = scaledTouch;
+  });
+  updateStudioZoomReadouts(containerId, clamped);
+  return clamped;
+}
+
+function fitDenahCanvasToViewport(containerId, forceFit = false) {
   const root = document.getElementById(containerId);
   if (!root) return;
   const frame = root.querySelector('.lot-perimeter-frame');
@@ -18616,17 +18948,34 @@ function fitDenahCanvasToViewport(containerId) {
   const intrinsic = parseFloat(frame.style.width) || frame.offsetWidth;
   const avail = viewport.clientWidth;
   if (!intrinsic || !avail) return;
-  const zoom = avail >= intrinsic ? 1 : Math.max(0.5, Math.floor((avail / intrinsic) * 100) / 100);
-  frame.style.zoom = zoom === 1 ? '' : String(zoom);
-  const menuBtn = frame.querySelector('.studio-menu-btn');
-  if (menuBtn) {
-    const touchSize = zoom < 1 ? `${Math.ceil(44 / zoom)}px` : '';
-    menuBtn.style.width = touchSize;
-    menuBtn.style.minWidth = touchSize;
-    menuBtn.style.height = touchSize;
-    const label = menuBtn.querySelector('span');
-    if (label) label.style.display = zoom < 1 ? 'none' : '';
+  const fitZoom = avail >= intrinsic
+    ? Math.min(1.25, Math.floor((avail / intrinsic) * 100) / 100)
+    : Math.max(0.5, Math.floor((avail / intrinsic) * 100) / 100);
+  const state = denahZoomState[containerId];
+  if (forceFit || !state || state.mode !== 'manual') {
+    denahZoomState[containerId] = { mode: 'fit', zoom: fitZoom };
+    applyDenahFrameZoom(containerId, frame, fitZoom);
+    return;
   }
+  applyDenahFrameZoom(containerId, frame, state.zoom);
+}
+
+function adjustDenahZoom(delta, containerId) {
+  const root = document.getElementById(containerId);
+  if (!root) return;
+  const frame = root.querySelector('.lot-perimeter-frame');
+  const canvas = document.getElementById(`${containerId}_customLandCanvas`);
+  if (!frame) return;
+  const state = denahZoomState[containerId];
+  const current = getDenahFrameZoom(canvas) || (state && state.zoom) || 1;
+  const next = Math.max(0.5, Math.min(2, Math.round((current + delta) * 100) / 100));
+  denahZoomState[containerId] = { mode: 'manual', zoom: next };
+  applyDenahFrameZoom(containerId, frame, next);
+}
+
+function resetDenahZoom(containerId) {
+  delete denahZoomState[containerId];
+  fitDenahCanvasToViewport(containerId, true);
 }
 
 function snapRoomDragPosition(room, x, y, w, h, canvasW, canvasH, threshold = 14) {
@@ -18908,6 +19257,17 @@ function initCanvasDragHandlers(targetContainerId) {
           el.classList.toggle('is-selected', el.getAttribute('data-prop-id') === activePropId);
         });
         updateFurniturePropertyPanel();
+
+        const lockedProp = (customPropertiesByFloor[currentCustomizerFloor] || []).find(item => item.id === activePropId);
+        if (lockedProp && lockedProp.locked) {
+          showAppToast('Posisi furnitur terkunci. Buka kunci untuk memindahkan.', 1800);
+          activeMode = null;
+          activePropEl = null;
+          activePropId = null;
+          e.stopPropagation();
+          e.preventDefault();
+          return;
+        }
 
         startPropLeft = parseInt(propEl.style.left, 10) || propEl.offsetLeft || 0;
         startPropTop = parseInt(propEl.style.top, 10) || propEl.offsetTop || 0;
@@ -19209,6 +19569,8 @@ function initCanvasDragHandlers(targetContainerId) {
           }
         }
         clearWallAlignmentGuides(canvas);
+        refreshStudioMinimaps();
+        refreshStudioSelectionChips();
         activeMode = null;
         activeRoomEl = null;
         activeRoomId = null;
@@ -19225,6 +19587,7 @@ let paletteDrag = null;
 let paletteDragSuppressClickUntil = 0;
 
 let html5DraggedProp = null;
+let html5DraggedRoom = null;
 
 function onPropertyPaletteDragStart(event, propKey, containerId) {
   html5DraggedProp = { propKey, containerId };
@@ -19240,6 +19603,20 @@ function onPropertyPaletteDragEnd() {
   document.querySelectorAll('.custom-land-canvas.is-drop-target').forEach((el) => el.classList.remove('is-drop-target'));
 }
 
+function onRoomPaletteDragStart(event, roomType, containerId) {
+  html5DraggedRoom = { roomType, containerId };
+  if (event.dataTransfer) {
+    event.dataTransfer.setData('text/plain', `room:${roomType}`);
+    event.dataTransfer.effectAllowed = 'copy';
+  }
+}
+
+function onRoomPaletteDragEnd() {
+  html5DraggedRoom = null;
+  document.querySelectorAll('.canvas-drop-preview').forEach((el) => el.remove());
+  document.querySelectorAll('.custom-land-canvas.is-drop-target').forEach((el) => el.classList.remove('is-drop-target'));
+}
+
 function updateStudioMouseCoords(event, containerId) {
   const canvas = document.getElementById(`${containerId}_customLandCanvas`) || event.currentTarget;
   if (!canvas) return;
@@ -19251,8 +19628,7 @@ function updateStudioMouseCoords(event, containerId) {
   const yMm = Math.round(yPx * PX_TO_MM);
   const coordsEl = document.getElementById(`${containerId}_mouseCoords`);
   if (coordsEl) coordsEl.textContent = `Mouse: ${xMm} mm, ${yMm} mm`;
-  const zoomEl = document.getElementById(`${containerId}_zoomReadout`);
-  if (zoomEl) zoomEl.textContent = `Zoom: ${Math.round(zoom * 100)}%`;
+  updateStudioZoomReadouts(containerId, zoom);
 }
 
 function onCanvasPropertyDragOver(event, containerId) {
@@ -19261,6 +19637,35 @@ function onCanvasPropertyDragOver(event, containerId) {
   if (!canvas) return;
   canvas.classList.add('is-drop-target');
   updateStudioMouseCoords(event, containerId);
+
+  if (html5DraggedRoom) {
+    const sample = ROOM_CATALOG_PALETTE.find(p => p.type === html5DraggedRoom.roomType);
+    if (!sample) return;
+    const zoom = getDenahFrameZoom(canvas) || 1;
+    const rect = canvas.getBoundingClientRect();
+    const dropX = (event.clientX - rect.left) / zoom;
+    const dropY = (event.clientY - rect.top) / zoom;
+    const pW = Math.round(sample.w * 50);
+    const pH = Math.round(sample.l * 50);
+    const bounds = canvasPxByFloor[currentCustomizerFloor] || { w: 300, h: 525 };
+    const px = Math.max(0, Math.min(bounds.w - pW, Math.round(dropX - pW / 2)));
+    const py = Math.max(0, Math.min(bounds.h - pH, Math.round(dropY - pH / 2)));
+    const collides = px + pW > bounds.w + 1 || py + pH > bounds.h + 1
+      || Boolean(checkRoomsCollision('__preview__', px, py, pW, pH));
+    if (event.dataTransfer) event.dataTransfer.dropEffect = collides ? 'none' : 'copy';
+    let roomPreview = canvas.querySelector('.canvas-drop-preview');
+    if (!roomPreview) {
+      roomPreview = document.createElement('div');
+      roomPreview.className = 'canvas-drop-preview';
+      canvas.appendChild(roomPreview);
+    }
+    roomPreview.style.left = `${px}px`;
+    roomPreview.style.top = `${py}px`;
+    roomPreview.style.width = `${pW}px`;
+    roomPreview.style.height = `${pH}px`;
+    roomPreview.classList.toggle('is-collision', collides);
+    return;
+  }
 
   const propKey = (html5DraggedProp && html5DraggedProp.propKey) || (event.dataTransfer && event.dataTransfer.getData('text/plain'));
   const propDef = propKey ? ROOM_PROPERTY_CATALOG[propKey] : null;
@@ -19308,6 +19713,17 @@ function onCanvasPropertyDrop(event, containerId) {
   if (!canvas) return;
   canvas.classList.remove('is-drop-target');
   canvas.querySelectorAll('.canvas-drop-preview').forEach((el) => el.remove());
+
+  if (html5DraggedRoom) {
+    const roomDrag = html5DraggedRoom;
+    html5DraggedRoom = null;
+    const zoom = getDenahFrameZoom(canvas) || 1;
+    const rect = canvas.getBoundingClientRect();
+    const dropX = (event.clientX - rect.left) / zoom;
+    const dropY = (event.clientY - rect.top) / zoom;
+    addRoomFromPalette(roomDrag.roomType, roomDrag.containerId || containerId, { x: dropX, y: dropY });
+    return;
+  }
 
   const propKey = (html5DraggedProp && html5DraggedProp.propKey) || (event.dataTransfer && event.dataTransfer.getData('text/plain'));
   html5DraggedProp = null;
@@ -19362,7 +19778,7 @@ function bindPaletteDragHandlers() {
       roomType: card.getAttribute('data-room-palette-type'),
       containerId: drawer
         ? drawer.getAttribute('data-drawer-container')
-        : (document.querySelector('.denahku-studio-wrapper')?.dataset.containerId || '')
+        : (card.getAttribute('data-palette-container') || document.querySelector('.denahku-studio-wrapper')?.dataset.containerId || '')
     };
     window.addEventListener('pointermove', onPaletteDragMove, { passive: false });
     window.addEventListener('pointerup', onPaletteDragEnd);

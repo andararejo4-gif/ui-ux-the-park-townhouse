@@ -6236,3 +6236,10 @@ ode css_check.js (depth: 0, bad: []) lulus; Playwright di 360/375/390/414/768/12
 - Changes: `styles.css` mengubah latar `#unitDetailView` dan `#unitDetailView.unit-detail-page-container` dari `#f3f0e8` menjadi `#ffffff`. `index.html` memperbarui query aset ke `v=20261218_unit_detail_white_bg`.
 - Verification: `node --check app.js` lulus; `node css_check.js` (`depth: 0, bad: [], bytes: 1018295`) lulus; Playwright di 390 dan 1280 px memastikan latar `#unitDetailView`, `#panelUnit`, dan kontainer scroll bernilai `rgb(255, 255, 255)`, tanpa overflow horizontal, nol console error.
 - Status: done
+
+### [2026-12-18] Progress #404: Studio kustomisasi ruang bergaya editorial
+
+- Context: Pengguna meminta fitur kustomisasi ruangan mengikuti referensi `customisasi denah.png` dengan konten, palet, fitur, dan font tetap.
+- Changes: `app.js` menata ulang `renderDenahkuStudio` menjadi tiga kartu (kontrol tipe dan lantai dengan tab Lantai 1, Lantai 2, Standar, chip status, tombol Tambah Ruangan dan Tambah Furnitur, picker ruangan lipat yang bisa diklik dan diseret; blueprint dengan luas emas, zoom minus plus reset, chip item terpilih, ruler, strip hatch, ikon ruangan, mini-map, dan caption; panel properti furnitur dengan dimensi objek, slider rotasi 0-360, tombol Putar +90, Kunci Posisi, dan Simpan Desain Ruangan Ini). Menambah zoom manual, rotasi +90 dengan penyesuaian posisi, kunci posisi furnitur, drag ruangan dari picker, serta minimap dan chip dinamis. `styles.css` menambah blok `.dcx-*` responsif dengan palet hijau gelap, emas, krem, dan putih. `index.html` memperbarui query aset ke `v=20261218_unit_customizer_editorial`.
+- Verification: `node --check app.js` lulus; `node css_check.js` (`depth: 0, bad: [], bytes: 1051668`) lulus; Playwright di 360, 375, 390, 414, 768, 1024, 1280, 1440 px memastikan nol overflow, nol console error, target sentuh minimal 44 px, tambah ruangan, tambah furnitur, rotasi 0 ke 90, kunci dan buka kunci, zoom dan reset, ganti lantai, mode standar, serta simpan layout berfungsi; cek regresi halaman detail unit tetap lulus; screenshot 390 dan 1280 px direview.
+- Status: done
