@@ -4434,7 +4434,7 @@ function initPillarDialog() {
 
     imgEl.src = img ? (img.currentSrc || img.src) : '';
     imgEl.alt = img ? img.alt : '';
-    titleEl.textContent = title ? title.textContent.trim() : '';
+    titleEl.textContent = title ? title.textContent.replace(/\s+/g, ' ').trim() : '';
     descEl.textContent = desc ? desc.textContent.trim() : '';
     badgeEl.textContent = badge ? badge.textContent.trim() : '';
     badgeEl.hidden = !badge;
@@ -7856,6 +7856,15 @@ function renderBerandaHomeSiteplan(clusterKey) {
       ? data.lots.filter((lot) => !isLotLockedStatus(lot.status)).length
       : 0;
     barAvailEl.textContent = `${availCount} Tersedia`;
+  }
+
+  const pillarAvailEl = document.getElementById('pillarKavlingAvail');
+  if (pillarAvailEl) {
+    const totalAvail = Object.values(SITEPLAN_DATA).reduce((sum, clusterData) => {
+      const lots = Array.isArray(clusterData.lots) ? clusterData.lots : [];
+      return sum + lots.filter((lot) => !isLotLockedStatus(lot.status)).length;
+    }, 0);
+    pillarAvailEl.textContent = `Tersedia ${totalAvail} Unit`;
   }
 
   const dims = BERANDA_HOME_SITEPLAN_DIMS[cluster];
@@ -11883,7 +11892,7 @@ const LANDING_VIDEO_SCENES = [
   }
 ];
 
-let currentLandingVideoIdx = 0;
+let currentLandingVideoIdx = 1;
 let landingVideoAutoInterval = null;
 let landingVideoAutoStopped = false;
 
