@@ -8360,6 +8360,70 @@ function updateDetailBookmarkBtnUI() {
 
 document.addEventListener('DOMContentLoaded', () => hydrateSavedUnitsFromServer());
 
+function getSavedUnitRecord(unitId) {
+  return (typeof CATALOG_INVENTORY !== 'undefined' ? CATALOG_INVENTORY.find(u => u.id === unitId) : null) || {
+    id: unitId,
+    cluster: 'nagoya',
+    type: 'T60',
+    beds: 3,
+    baths: 2,
+    lt: 60,
+    lb: 60,
+    priceMillion: 699,
+    status: 'Tersedia'
+  };
+}
+
+function formatSavedPriceShort(million) {
+  const v = Number(million) || 0;
+  if (v <= 0) return 'Terjual';
+  if (v >= 1000) {
+    const m = (v / 1000).toFixed(2).replace('.', ',').replace(/,?0+$/, '');
+    return `Rp ${m} M`;
+  }
+  return `Rp ${v} Jt`;
+}
+
+function formatSavedInstallment(million) {
+  const v = Number(million) || 0;
+  if (v <= 0) return '-';
+  return `± Rp ${(v * 0.006).toFixed(1).replace('.', ',')} jt/bln`;
+}
+
+function buildSavedUnitsInquiryText(units, refCode) {
+  const names = { nagoya: 'Nagoya', tokyo: 'Tokyo', osaka: 'Osaka' };
+  const lines = units.map((u, i) => {
+    const cName = names[u.cluster] || 'Nagoya';
+    return `${i + 1}. Klaster ${cName} Kavling ${u.id} (Tipe ${u.type}, ${u.beds} KT, ${u.baths} KM, LT ${u.lt} m²) - ${formatSavedPriceShort(u.priceMillion)}`;
+  });
+  return encodeURIComponent(`Halo Tim The Park Townhouse, saya tertarik dengan unit yang saya simpan:\n${lines.join('\n')}\nRef: ${refCode}. Mohon info ketersediaan & jadwal survei.`);
+}
+
+function getSavedUnitsSummary() {
+  const names = { nagoya: 'Nagoya', tokyo: 'Tokyo', osaka: 'Osaka' };
+  const units = getSavedUnits().map(getSavedUnitRecord);
+  const clusters = [...new Set(units.map(u => u.cluster))];
+  const kurasi = units.length === 0
+    ? ''
+    : clusters.length === 1
+      ? `Kurasi Klaster ${names[clusters[0]] || 'Nagoya'}`
+      : `Kurasi ${clusters.length} Klaster`;
+  const prices = units.map(u => Number(u.priceMillion) || 0).filter(p => p > 0);
+  let range = '-';
+  if (prices.length) {
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+    range = min === max ? formatSavedPriceShort(min) : `${formatSavedPriceShort(min)} - ${formatSavedPriceShort(max)}`;
+  }
+  return {
+    units,
+    kurasi,
+    range,
+    count: units.length,
+    waText: buildSavedUnitsInquiryText(units, getUserReferralCode())
+  };
+}
+
 function updateSavedUnitsBadge() {
   const list = getSavedUnits();
   ['savedUnitsCountBadge', 'detailSavedUnitsCountBadge'].forEach((id) => {
@@ -8377,6 +8441,27 @@ function updateSavedUnitsBadge() {
   if (headerCount) {
     headerCount.textContent = list.length;
   }
+  const summary = getSavedUnitsSummary();
+  const compareCount = document.getElementById('savedUnitsCompareCount');
+  if (compareCount) compareCount.textContent = list.length;
+  const compareBtn = document.getElementById('savedCompareBtn');
+  if (compareBtn) compareBtn.disabled = list.length === 0;
+  const kurasiEl = document.getElementById('savedPageKurasi');
+  if (kurasiEl) kurasiEl.textContent = summary.kurasi;
+  const bottomCount = document.getElementById('savedUnitsBottomCount');
+  if (bottomCount) bottomCount.textContent = `${list.length} Unit Dipilih`;
+  const bottomRange = document.getElementById('savedUnitsBottomRange');
+  if (bottomRange) bottomRange.textContent = summary.range;
+  const bottomBar = document.getElementById('savedUnitsBottomBar');
+  if (bottomBar) bottomBar.style.display = list.length > 0 ? 'flex' : 'none';
+  const bottomWa = document.getElementById('savedUnitsBottomWa');
+  if (bottomWa) bottomWa.href = `https://wa.me/6281234567890?text=${summary.waText}`;
+}
+
+function compareSavedUnits() {
+  const summary = getSavedUnitsSummary();
+  if (!summary.units.length) return;
+  window.open(`https://wa.me/6281234567890?text=${summary.waText}`, '_blank', 'noopener');
 }
 
 function openUnitDetailFromSaved(clusterKey, unitId) {
@@ -8428,7 +8513,7 @@ function renderSavedUnitsDrawer() {
         </div>
         <h4 class="saved-empty-title">Belum Ada Unit Tersimpan</h4>
         <p class="saved-empty-desc">Tekan ikon bookmark pada unit mana pun di katalog untuk membandingkan spesifikasi dan harga kavling yang Anda pertimbangkan.</p>
-        <button class="btn-suc-detail" type="button" onclick="closeSavedUnitsModal(); switchLandingTab('Beranda');" style="margin-top:8px; padding: 10px 18px; font-size: 13px;">
+        <button class="saved-empty-cta" type="button" onclick="closeSavedUnitsModal(); switchLandingTab('Beranda');">
           Jelajahi Katalog Unit
         </button>
       </div>
@@ -8451,58 +8536,102 @@ function renderSavedUnitsDrawer() {
   const refCode = getUserReferralCode();
 
   container.innerHTML = savedIds.map(unitId => {
-    const unit = (typeof CATALOG_INVENTORY !== 'undefined' ? CATALOG_INVENTORY.find(u => u.id === unitId) : null) || {
-      id: unitId,
-      cluster: 'nagoya',
-      type: 'T60',
-      beds: 3,
-      baths: 2,
-      lt: 60,
-      lb: 60,
-      priceMillion: 699,
-      status: 'Tersedia'
-    };
-
+    const unit = getSavedUnitRecord(unitId);
     const thumb = clusterThumbs[unit.cluster] || clusterThumbs.nagoya;
     const cName = clusterNames[unit.cluster] || 'Nagoya';
     const waText = encodeURIComponent(`Halo Tim The Park Townhouse, saya tertarik dengan unit yang saya simpan: Klaster ${cName} Kavling ${unit.id} (Tipe ${unit.type}, Rp ${unit.priceMillion} Juta). Ref: ${refCode}. Mohon info ketersediaan & jadwal survei.`);
+    const accessLabel = unit.cluster === 'nagoya' ? 'Akses Clubhouse' : 'Akses Boulevard';
+    const priceShort = formatSavedPriceShort(unit.priceMillion);
+    const cicilanText = formatSavedInstallment(unit.priceMillion);
 
     return `
       <div class="saved-unit-card" onclick="openUnitDetailFromSaved('${unit.cluster}', '${unit.id}')" style="cursor: pointer;" title="Klik untuk melihat detail Kavling ${unit.id}">
-        <div class="suc-thumb-wrap">
-          <img src="${thumb}" alt="Kavling ${unit.id}" />
-        </div>
-        <div class="suc-info">
-          <div class="suc-head">
-            <span class="suc-title">Klaster ${cName} · ${unit.id}</span>
-            <span class="suc-cluster-pill">${unit.type}</span>
+        <div class="suc-main">
+          <div class="suc-thumb-wrap">
+            <img src="${thumb}" alt="Kavling ${unit.id}" />
+            <span class="suc-thumb-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+              </svg>
+            </span>
+            <span class="suc-thumb-type">Tipe ${unit.type}</span>
           </div>
-          <div class="suc-specs">
-            <span class="suc-spec-tag">${unit.beds} KT</span>
-            <span class="suc-spec-tag">${unit.baths} KM (Basah/Kering)</span>
-            <span class="suc-spec-tag boulevard">${unit.cluster === 'nagoya' ? 'Clubhouse' : 'Boulevard'}</span>
-            <span class="suc-spec-tag">${unit.lt} m² LT</span>
-          </div>
-          <div class="suc-bottom">
-            <span class="suc-price">Rp ${unit.priceMillion} Jt</span>
-            <div class="suc-actions" onclick="event.stopPropagation()">
-              <button class="btn-suc-detail" type="button" onclick="openUnitDetailFromSaved('${unit.cluster}', '${unit.id}')">
-                Detail
-              </button>
-              <a href="https://api.whatsapp.com/send?phone=6281234567890&text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-suc-detail" style="background:#25D366; color:#07120e; text-decoration:none;">
-                WhatsApp
-              </a>
-              <button class="btn-suc-remove" type="button" onclick="removeSavedUnit('${unit.id}', '${unit.cluster}')" title="Hapus Kavling ${unit.id} dari simpan" aria-label="Hapus Kavling ${unit.id} dari unit tersimpan">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 6h18" />
-                  <path d="M8 6V4h8v2" />
-                  <path d="M19 6l-1 14H6L5 6" />
-                  <path d="M10 11v5M14 11v5" />
+          <div class="suc-info">
+            <div class="suc-head">
+              <div class="suc-head-text">
+                <span class="suc-eyebrow">KLASTER ${cName.toUpperCase()}</span>
+                <strong class="suc-title">Kavling ${unit.id}</strong>
+              </div>
+              <div class="suc-head-actions" onclick="event.stopPropagation()">
+                <span class="suc-saved-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                </span>
+                <button class="btn-suc-remove" type="button" onclick="removeSavedUnit('${unit.id}', '${unit.cluster}')" title="Hapus Kavling ${unit.id} dari simpan" aria-label="Hapus Kavling ${unit.id} dari unit tersimpan">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4h8v2" />
+                    <path d="M19 6l-1 14H6L5 6" />
+                    <path d="M10 11v5M14 11v5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="suc-specs">
+              <span class="suc-spec">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 18v-7" />
+                  <path d="M3 14h18v4" />
+                  <path d="M21 18v-4a3 3 0 0 0-3-3H9v3" />
+                  <circle cx="6.5" cy="11.5" r="1.5" />
                 </svg>
-                <span>Hapus</span>
-              </button>
+                ${unit.beds} KT
+              </span>
+              <span class="suc-dot" aria-hidden="true"></span>
+              <span class="suc-spec">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 20 20 4" />
+                  <path d="M7 17l2-2" />
+                  <path d="M10 14l2-2" />
+                  <path d="M13 11l2-2" />
+                  <path d="M16 8l2-2" />
+                </svg>
+                ${unit.baths} KM
+              </span>
+              <span class="suc-dot" aria-hidden="true"></span>
+              <span class="suc-spec">${unit.lt} m²</span>
+            </div>
+            <span class="suc-access-pill">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" />
+              </svg>
+              ${accessLabel}
+            </span>
+            <div class="suc-divider"></div>
+            <div class="suc-price-row">
+              <div class="suc-price-block">
+                <span class="suc-price-label">HARGA CASH</span>
+                <span class="suc-price">${priceShort}</span>
+              </div>
+              <div class="suc-cicilan">
+                <span>${cicilanText}</span>
+                <span class="suc-legal">SHM</span>
+              </div>
             </div>
           </div>
+        </div>
+        <div class="suc-divider suc-divider-full"></div>
+        <div class="suc-actions" onclick="event.stopPropagation()">
+          <a href="https://api.whatsapp.com/send?phone=6281234567890&text=${waText}" target="_blank" rel="noopener noreferrer" class="suc-btn suc-btn-wa">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 20l1.1-4.7A8.4 8.4 0 1 1 21 11.5z" />
+            </svg>
+            WhatsApp
+          </a>
+          <button class="suc-btn suc-btn-detail" type="button" onclick="openUnitDetailFromSaved('${unit.cluster}', '${unit.id}')">
+            Detail
+          </button>
         </div>
       </div>
     `;
