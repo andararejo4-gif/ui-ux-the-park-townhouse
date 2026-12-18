@@ -43515,7 +43515,7 @@ body {
   color: #16352b !important;
   font-family: var(--font-sans);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   white-space: nowrap;
   border: none !important;
@@ -43603,7 +43603,7 @@ body {
   margin: 7px 0 10px;
   font-family: var(--font-sans);
   font-size: 26px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.015em;
   color: #ffffff;
@@ -43641,7 +43641,7 @@ body {
 #unitDetailView .ud-hero-price {
   font-family: var(--font-sans);
   font-size: clamp(23px, 7vw, 29px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
   color: #f0d48a;
@@ -43810,7 +43810,7 @@ body {
   gap: 5px;
   font-family: var(--font-sans);
   font-size: 27px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
   color: #16241c;
@@ -44191,7 +44191,7 @@ body {
 #unitDetailView .ud-comp-metric strong {
   font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   color: #16241c;
 }
 
@@ -44312,7 +44312,7 @@ body {
   margin: 3px 0 0;
   font-family: var(--font-sans);
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.015em;
   color: #16241c;
@@ -44511,7 +44511,7 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   color: #16241c;
 }
 
@@ -44606,7 +44606,7 @@ body {
   color: #17603c;
   font-family: var(--font-sans);
   font-size: 8.5px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.2;
@@ -44631,7 +44631,7 @@ body {
   color: #16352b;
   font-family: var(--font-sans);
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
@@ -44657,7 +44657,7 @@ body {
   color: #f0d48a;
   font-family: var(--font-sans);
   font-size: 8px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1.2;
 }
@@ -44672,7 +44672,7 @@ body {
   color: #16352b;
   font-family: var(--font-sans);
   font-size: 9.5px;
-  font-weight: 800;
+  font-weight: 700;
   padding: 4px 8px;
   border-radius: 999px;
   margin-top: 4px;
@@ -44863,7 +44863,7 @@ body {
   color: #1f7a4d;
   font-family: var(--font-sans);
   font-size: 8px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.2;
   white-space: nowrap;
@@ -45029,7 +45029,7 @@ body {
 #unitDetailView .ud-calc-card .calc__headline-value {
   font-family: var(--font-sans);
   font-size: clamp(24px, 7vw, 30px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: #f0d48a;
@@ -45093,7 +45093,7 @@ body {
 
 #unitDetailView .ud-calc-card .calc__breakdown .calc__total dd {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   color: #16241c;
 }
 
@@ -45120,7 +45120,7 @@ body {
 #unitDetailView .ud-calc-card .milestones span {
   font-family: var(--font-sans);
   font-size: 8px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #9d7837;
@@ -45204,7 +45204,7 @@ body {
 #unitDetailView .ud-extra-grand b {
   font-family: var(--font-sans);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   color: #16241c;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -45285,7 +45285,7 @@ body {
   color: #f0d48a;
   font-family: var(--font-sans);
   font-size: 8px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.3;
 }
@@ -45293,7 +45293,7 @@ body {
 #unitDetailView .ud-cluster-photo-title {
   font-family: var(--font-sans);
   font-size: 21px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: #ffffff;
@@ -45348,7 +45348,7 @@ body {
 #unitDetailView .ud-cluster-summary-head strong {
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   color: #16241c;
 }
 
@@ -45388,7 +45388,7 @@ body {
 #unitDetailView .ud-cluster-stat strong {
   font-family: var(--font-sans);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   color: #16241c;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -45460,7 +45460,7 @@ body {
 #unitDetailView .ud-scheme-item strong {
   font-family: var(--font-sans);
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: #ffffff;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -45506,7 +45506,7 @@ body {
 #unitDetailView .sticky-price-amount {
   font-family: var(--font-sans);
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.01em;
   color: #f0d48a;
@@ -45568,7 +45568,7 @@ body {
   gap: 6px;
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   white-space: nowrap;
   box-shadow: none !important;
   cursor: pointer;
@@ -45775,7 +45775,7 @@ body {
 
 .dcx-studio .dcx-eyebrow {
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.14em;
   color: #5c6860;
   text-transform: uppercase;
@@ -45798,7 +45798,7 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: clamp(20px, 5.6vw, 26px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.02em;
   color: #16241c;
@@ -45836,7 +45836,7 @@ body {
 
 .dcx-studio .dcx-card-eyebrow {
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.1em;
   color: #4a5a50;
   text-transform: uppercase;
@@ -45852,7 +45852,7 @@ body {
 
 .dcx-studio .dcx-ratio strong {
   color: #9d7837;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .dcx-studio .dcx-seg {
@@ -45945,7 +45945,7 @@ body {
   border-radius: 14px;
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -45973,7 +45973,7 @@ body {
   justify-content: space-between;
   gap: 8px;
   font-size: 9.5px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
   color: #3f4a44;
 }
@@ -45987,7 +45987,7 @@ body {
   color: #1b4538;
   font-family: var(--font-sans);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -46030,7 +46030,7 @@ body {
   cursor: pointer;
   list-style: none;
   font-size: 9.5px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   color: #5c6860;
 }
@@ -46122,7 +46122,7 @@ body {
 
 .dcx-studio .dcx-bp-area strong {
   font-size: 25px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: #9d7837;
   line-height: 1.1;
@@ -46168,7 +46168,7 @@ body {
   min-width: 42px;
   text-align: center;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   color: #16241c;
   font-variant-numeric: tabular-nums;
 }
@@ -46271,7 +46271,7 @@ body {
   background: #11332a !important;
   color: #e7c66d !important;
   font-size: 9px !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   letter-spacing: 0.06em !important;
   padding: 4px 9px !important;
   border-radius: 999px !important;
@@ -46394,7 +46394,7 @@ body {
 
 .dcx-studio .lot-setback-strip .lss-marker {
   font-size: 8px !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   letter-spacing: 0.07em !important;
   color: #4a5a4f !important;
   line-height: 1.3;
@@ -46756,7 +46756,7 @@ body {
 
 .dcx-studio .lot-road-curb .lrc-label {
   font-size: 8px !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   letter-spacing: 0.05em !important;
   color: #6b5a3a !important;
   line-height: 1.3;
@@ -46831,7 +46831,7 @@ body {
 .dcx-studio .spp-eyebrow {
   display: block;
   font-size: 9.5px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.1em;
   color: #5c6860;
   margin-bottom: 4px;
@@ -46863,7 +46863,7 @@ body {
   display: block;
   font-family: var(--font-sans);
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.15;
   color: #16241c;
@@ -46906,7 +46906,7 @@ body {
 
 .dcx-studio .spp-dim-label {
   font-size: 9.5px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.1em;
   color: #6b6455;
   text-transform: uppercase;
@@ -46914,7 +46914,7 @@ body {
 
 .dcx-studio .spp-locked-value {
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: #16241c;
   line-height: 1.2;
@@ -46947,7 +46947,7 @@ body {
 
 .dcx-studio .spp-rot-label {
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   color: #3f4a44;
   text-transform: uppercase;
@@ -46971,7 +46971,7 @@ body {
   color: #9d7837;
   font-family: var(--font-sans);
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
   text-align: right;
   font-variant-numeric: tabular-nums;
   box-shadow: none;
@@ -46987,7 +46987,7 @@ body {
 
 .dcx-studio .spp-rot-deg {
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   color: #9d7837;
 }
 
@@ -47067,7 +47067,7 @@ body {
   border-radius: 14px;
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -47106,7 +47106,7 @@ body {
   color: #ffffff;
   font-family: var(--font-sans);
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -47142,7 +47142,7 @@ body {
   display: block;
   margin-top: 2px;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   color: #11332a;
   font-variant-numeric: tabular-nums;
 }
@@ -47154,7 +47154,7 @@ body {
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
 }
 
@@ -47305,4 +47305,256 @@ body {
 
 .dcx-studio .canvas-room-item .cri-properties-row {
   display: none !important;
+}
+
+/* ==========================================================================
+   UNIT DETAIL PARITY FIXES
+   Navbar selaras Site Plan, ketebalan font setara Beranda, bottom bar
+   seukuran Site Plan, margin desktop sama dengan Site Plan, dan hero panel
+   memakai auto layout penuh sampai margin kiri-kanan.
+   ========================================================================== */
+
+/* 1. Navbar detail unit: full-bleed, ikon di gutter konten, judul di tengah */
+#unitDetailView .unit-detail-floating-header,
+.unit-detail-page-container .unit-detail-floating-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 61px !important;
+  min-height: 61px !important;
+  max-height: 61px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 99999 !important;
+}
+
+#unitDetailView .unit-detail-floating-header .btn-detail-nav-back,
+.unit-detail-page-container .unit-detail-floating-header .btn-detail-nav-back {
+  position: absolute !important;
+  left: 8px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+}
+
+#unitDetailView .unit-detail-floating-header .btn-detail-nav-back:hover,
+.unit-detail-page-container .unit-detail-floating-header .btn-detail-nav-back:hover {
+  transform: translateY(-50%) scale(1.06) !important;
+}
+
+#unitDetailView .unit-detail-floating-header .btn-detail-nav-back:active,
+.unit-detail-page-container .unit-detail-floating-header .btn-detail-nav-back:active {
+  transform: translateY(-50%) scale(0.94) !important;
+}
+
+#unitDetailView .unit-detail-floating-header .landing-bookmark-btn,
+.unit-detail-page-container .unit-detail-floating-header .landing-bookmark-btn {
+  position: absolute !important;
+  right: 8px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+#unitDetailView .unit-detail-floating-header .unit-detail-header-title,
+.unit-detail-page-container .unit-detail-floating-header .unit-detail-header-title {
+  max-width: calc(100% - 112px) !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+
+@media (min-width: 768px) {
+  #unitDetailView .unit-detail-floating-header,
+  .unit-detail-page-container .unit-detail-floating-header {
+    padding: 0 24px !important;
+  }
+
+  #unitDetailView .unit-detail-floating-header .btn-detail-nav-back,
+  .unit-detail-page-container .unit-detail-floating-header .btn-detail-nav-back {
+    left: 24px !important;
+  }
+
+  #unitDetailView .unit-detail-floating-header .landing-bookmark-btn,
+  .unit-detail-page-container .unit-detail-floating-header .landing-bookmark-btn {
+    right: 24px !important;
+  }
+}
+
+@media (min-width: 900px) {
+  #unitDetailView .unit-detail-floating-header .btn-detail-nav-back,
+  .unit-detail-page-container .unit-detail-floating-header .btn-detail-nav-back {
+    left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+  }
+
+  #unitDetailView .unit-detail-floating-header .landing-bookmark-btn,
+  .unit-detail-page-container .unit-detail-floating-header .landing-bookmark-btn {
+    right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+  }
+}
+
+/* 2. Margin kiri-kanan desktop detail unit sama dengan Site Plan */
+@media (min-width: 768px) {
+  #unitDetailView,
+  #unitDetailView.unit-detail-page-container {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  #unitDetailView .unit-detail-hero-stage {
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  #unitDetailView .unit-detail-dome-sheet.ud-body {
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+}
+
+@media (min-width: 900px) {
+  #unitDetailView,
+  #unitDetailView.unit-detail-page-container {
+    max-width: 1240px !important;
+  }
+}
+
+/* 3. Hero panel memakai auto layout dan penuh sampai margin kiri-kanan */
+#unitDetailView .ud-hero-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  width: calc(100% - 2 * clamp(14px, 3.8vw, 18px)) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 15px 14px 13px !important;
+  border-radius: 22px 22px 0 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 600px) {
+  #unitDetailView .ud-hero-panel {
+    padding: 17px 18px 15px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  #unitDetailView .ud-hero-panel {
+    width: 100% !important;
+    padding: 18px 24px 16px !important;
+  }
+
+  #unitDetailView .ud-hero-top {
+    padding: 18px 24px 0 !important;
+  }
+
+  #unitDetailView #detailGalleryThumbStrip .gallery-thumb-item {
+    flex: 0 0 128px !important;
+    max-width: 128px !important;
+  }
+}
+
+@media (max-width: 374px) {
+  #unitDetailView .ud-hero-panel {
+    padding: 13px 12px 12px !important;
+  }
+}
+
+/* 4. Bottom bar detail unit seukuran bottom bar Site Plan */
+#unitDetailView .unit-detail-sticky-bar {
+  position: fixed !important;
+  left: 16px !important;
+  right: 16px !important;
+  bottom: calc(clamp(14px, 2.5dvh, 22px) + 6px) !important;
+  width: auto !important;
+  max-width: none !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  margin: 0 !important;
+  padding: 0 4px 0 6px !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  background: linear-gradient(135deg, #1e4639 0%, #143329 100%) !important;
+  border: 1px solid rgba(229, 211, 175, 0.18) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+  z-index: 1000 !important;
+  box-sizing: border-box !important;
+}
+
+#unitDetailView .detail-sticky-price-group {
+  padding: 4px 10px !important;
+  border-radius: 9999px !important;
+  min-width: 0 !important;
+}
+
+#unitDetailView .sticky-price-amount {
+  font-size: 17px !important;
+  line-height: 1.05 !important;
+}
+
+#unitDetailView .sticky-price-sub {
+  line-height: 1.15 !important;
+}
+
+@media (min-width: 768px) {
+  #unitDetailView .unit-detail-sticky-bar {
+    left: 16px !important;
+    right: 16px !important;
+    bottom: 30px !important;
+  }
+}
+
+@media (min-width: 900px) {
+  #unitDetailView .unit-detail-sticky-bar {
+    left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+  }
+}
+
+@media (min-width: 768px) {
+  #unitDetailView #detailGalleryThumbStrip .gallery-thumb-more {
+    flex: 0 0 96px !important;
+    max-width: 96px !important;
+  }
 }
