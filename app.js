@@ -13444,6 +13444,7 @@ function setAuthMode(mode) {
   const isRegister = resolved === 'register';
   const isReset = resolved === 'reset';
   const isAccount = resolved === 'account';
+  view.classList.toggle('is-account-mode', isAccount);
 
   const loginForm = document.getElementById('authLoginForm');
   const registerForm = document.getElementById('authRegisterForm');

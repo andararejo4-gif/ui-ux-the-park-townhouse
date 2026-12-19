@@ -50200,3 +50200,381 @@ body {
     color: #556b60 !important;
   }
 }
+
+/* ==========================================================================
+   PROFILE / AKUN ANDA (Account mode of buyer auth view)
+   ========================================================================== */
+#authView.is-account-mode {
+  background: #ffffff;
+}
+#authView.is-account-mode #authAccountPanel {
+  display: contents !important;
+}
+#authView.is-account-mode .auth-account .auth-secondary-btn {
+  display: none !important;
+}
+#authView.is-account-mode .auth-account-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  background: #faf7f0;
+  border: 1px solid #ebe4d7;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: none;
+}
+#authView.is-account-mode .auth-account-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+}
+#authView.is-account-mode .auth-account-row + .auth-account-row {
+  border-top: 1px solid #efeae0;
+}
+#authView.is-account-mode .auth-account-label {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: #7a5c24;
+}
+#authView.is-account-mode .auth-account-card strong {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #16241c;
+  overflow-wrap: anywhere;
+}
+#authView.is-account-mode .auth-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #881337;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  box-shadow: none;
+  transition: opacity 0.16s ease;
+}
+#authView.is-account-mode .auth-logout-btn:hover {
+  background: transparent;
+  opacity: 0.78;
+}
+#authView.is-account-mode .auth-logout-btn svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 899.98px) {
+  #authView.is-account-mode {
+    overflow-y: auto;
+    background: #ffffff;
+  }
+  #authView.is-account-mode .auth-shell {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    height: auto;
+    min-height: 100%;
+    background: #ffffff;
+  }
+  #authView.is-account-mode .auth-visual {
+    grid-row: 1;
+    height: 224px;
+    min-height: 224px;
+    overflow: hidden;
+  }
+  #authView.is-account-mode .auth-visual::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 48px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff 92%);
+    pointer-events: none;
+  }
+  #authView.is-account-mode .auth-visual-overlay {
+    display: none;
+  }
+  #authView.is-account-mode .auth-panel {
+    grid-row: 2;
+    background: #ffffff;
+  }
+  #authView.is-account-mode .auth-panel-top {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 3;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+  }
+  #authView.is-account-mode .auth-brand {
+    display: none;
+  }
+  #authView.is-account-mode .auth-back-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(17, 51, 42, 0.12);
+    color: #ffffff;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+  #authView.is-account-mode .auth-back-btn:hover {
+    background: rgba(17, 51, 42, 0.3);
+  }
+  #authView.is-account-mode .auth-panel .auth-scroll {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "hero"
+      "pending"
+      "card"
+      "pendingbtn"
+      "note"
+      "logout";
+    align-content: start;
+    justify-content: stretch;
+    flex: 0 0 auto;
+    max-width: none;
+    padding: 22px 22px 0;
+    overflow: visible;
+  }
+  #authView.is-account-mode .auth-hero {
+    grid-area: hero;
+    margin: 0 0 22px;
+  }
+  #authView.is-account-mode .auth-eyebrow {
+    margin-bottom: 6px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #7a5c24;
+  }
+  #authView.is-account-mode .auth-heading {
+    margin: 0 0 8px;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+    color: #11332a;
+  }
+  #authView.is-account-mode .auth-sub {
+    margin: 0;
+    max-width: none;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #55645c;
+  }
+  #authView.is-account-mode .auth-pending {
+    grid-area: pending;
+    margin: 0 0 16px;
+  }
+  #authView.is-account-mode .auth-account-card {
+    grid-area: card;
+  }
+  #authView.is-account-mode #authContinuePendingBtn {
+    grid-area: pendingbtn;
+    margin: 14px 0 0;
+  }
+  #authView.is-account-mode .auth-note {
+    grid-area: note;
+    margin: 22px 0 0;
+    max-width: none;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #55645c;
+  }
+  #authView.is-account-mode .auth-logout-btn {
+    grid-area: logout;
+    justify-self: center;
+    margin: 16px 0 26px;
+  }
+  #authView.is-account-mode .auth-copyright {
+    max-width: none;
+    margin: 0;
+    padding: 18px 22px calc(22px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid #f1eee7;
+    background: #ffffff;
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #4e5854;
+    text-align: center;
+  }
+}
+
+@media (min-width: 900px) {
+  #authView.is-account-mode {
+    background: #ffffff;
+  }
+  #authView.is-account-mode .auth-shell {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: #ffffff;
+  }
+  #authView.is-account-mode .auth-panel {
+    background: #ffffff;
+  }
+  #authView.is-account-mode .auth-panel-top {
+    gap: 14px;
+    max-width: 640px;
+    padding: 44px clamp(32px, 4vw, 52px) 0;
+  }
+  #authView.is-account-mode .auth-back-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #e8e2d5;
+    background: #ffffff;
+    color: #11332a;
+  }
+  #authView.is-account-mode .auth-back-btn:hover {
+    background: #faf7f0;
+  }
+  #authView.is-account-mode .auth-brand {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #7a5c24;
+  }
+  #authView.is-account-mode .auth-panel .auth-scroll {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "hero logout"
+      "pending pending"
+      "card card"
+      "pendingbtn pendingbtn"
+      "note note";
+    align-content: start;
+    justify-content: stretch;
+    align-items: start;
+    column-gap: 16px;
+    max-width: 640px;
+    padding: 26px clamp(32px, 4vw, 52px) 0;
+  }
+  #authView.is-account-mode .auth-hero {
+    grid-area: hero;
+    margin: 0 0 24px;
+  }
+  #authView.is-account-mode .auth-eyebrow {
+    margin-bottom: 6px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #7a5c24;
+  }
+  #authView.is-account-mode .auth-heading {
+    margin: 0 0 6px;
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: #11332a;
+  }
+  #authView.is-account-mode .auth-sub {
+    margin: 0;
+    max-width: none;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #55645c;
+  }
+  #authView.is-account-mode .auth-logout-btn {
+    grid-area: logout;
+    align-self: start;
+    justify-self: end;
+    margin: 13px 0 0;
+    min-height: 36px;
+    padding: 0 14px;
+    gap: 6px;
+    border: 1px solid rgba(136, 19, 55, 0.22);
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 11.5px;
+  }
+  #authView.is-account-mode .auth-logout-btn:hover {
+    background: #fdf6f7;
+    opacity: 1;
+  }
+  #authView.is-account-mode .auth-logout-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+  #authView.is-account-mode .auth-pending {
+    grid-area: pending;
+    margin: 0 0 16px;
+  }
+  #authView.is-account-mode .auth-account-card {
+    grid-area: card;
+  }
+  #authView.is-account-mode #authContinuePendingBtn {
+    grid-area: pendingbtn;
+    margin: 14px 0 0;
+  }
+  #authView.is-account-mode .auth-account-row {
+    padding: 13px 18px;
+    gap: 4px;
+  }
+  #authView.is-account-mode .auth-account-row + .auth-account-row {
+    border-top: none;
+  }
+  #authView.is-account-mode .auth-note {
+    grid-area: note;
+    margin: 22px 0 0;
+    max-width: none;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #55645c;
+  }
+  #authView.is-account-mode .auth-copyright {
+    position: relative;
+    max-width: 640px;
+    margin: 0;
+    padding: 18px clamp(32px, 4vw, 52px) clamp(72px, 15vh, 160px);
+    border-top: none;
+    background: #ffffff;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #4e5854;
+    text-align: left;
+  }
+  #authView.is-account-mode .auth-copyright::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: clamp(32px, 4vw, 52px);
+    right: clamp(32px, 4vw, 52px);
+    height: 1px;
+    background: #f1eee7;
+  }
+}
