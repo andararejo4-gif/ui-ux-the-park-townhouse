@@ -48309,3 +48309,103 @@ body {
     padding-right: calc((100% - 640px) / 2 + 24px);
   }
 }
+
+/* BERANDA VISIT STRIP STATIC EDITORIAL */
+.beranda-visit-strip,
+#panelBeranda > .beranda-visit-strip {
+  position: static !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label primary"
+    "secondary primary";
+  align-items: start;
+  justify-content: stretch;
+  column-gap: 12px;
+  row-gap: 4px;
+  flex-wrap: nowrap;
+  width: 100%;
+  margin: 0 !important;
+  padding: 14px 16px;
+  background: #fbf9f4;
+  border: 1px solid rgba(157, 120, 55, 0.22);
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.4;
+  color: #5c6860;
+  text-align: left;
+  box-sizing: border-box;
+  animation: none !important;
+  transition: none !important;
+}
+
+.beranda-visit-strip .bvs-label {
+  grid-area: label;
+  align-self: start;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #7a5c24;
+}
+
+.beranda-visit-strip .bvs-sep {
+  display: none;
+}
+
+.beranda-visit-strip .bvs-item {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: none !important;
+  transition: none !important;
+}
+
+.beranda-visit-strip .bvs-item:nth-of-type(4) {
+  grid-area: secondary;
+  align-self: end;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 11px;
+  color: #5c6860;
+}
+
+.beranda-visit-strip .bvs-item:nth-of-type(4) {
+  grid-area: primary;
+  align-self: stretch;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  text-align: right;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #5c6860;
+}
+
+.beranda-visit-strip .bvs-item:nth-of-type(4) strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #11332a;
+  font-variant-numeric: tabular-nums;
+}
+
+.beranda-visit-strip .bvs-item:nth-of-type(4) strong {
+  font-size: clamp(32px, 9.5vw, 44px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #11332a;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .beranda-visit-strip,
+  #panelBeranda > .beranda-visit-strip {
+    padding: 16px 20px;
+  }
+
+  .beranda-visit-strip .bvs-item:nth-of-type(4) strong {
+    font-size: 46px;
+  }
+}
