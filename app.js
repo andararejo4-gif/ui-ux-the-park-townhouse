@@ -6025,6 +6025,9 @@ function openMitraRegisterSubpage(roleKey) {
 
   setupMitraRegisterView(roleKey);
 
+  const panelMitra = document.getElementById('panelMitra');
+  if (panelMitra) panelMitra.scrollTop = 0;
+
   const scrollContainer = document.getElementById('landingScrollContent') || window;
   if (typeof scrollContainer.scrollTo === 'function') {
     scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
@@ -6038,6 +6041,9 @@ function backToMitraHub() {
   const reg = document.getElementById('mitraRegisterView');
   if (reg) reg.style.display = 'none';
   if (hub) hub.style.display = 'block';
+
+  const panelMitra = document.getElementById('panelMitra');
+  if (panelMitra) panelMitra.scrollTop = 0;
 
   const scrollContainer = document.getElementById('landingScrollContent') || window;
   if (typeof scrollContainer.scrollTo === 'function') {

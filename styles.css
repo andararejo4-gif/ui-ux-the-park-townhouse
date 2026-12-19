@@ -49993,3 +49993,210 @@ body {
     letter-spacing: 0.06em !important;
   }
 }
+
+/* HALAMAN PENDAFTARAN MITRA (Referral, Sales, Clipper) */
+@media (max-width: 767.98px) {
+  #panelMitra .mitra-register-view {
+    padding-top: 77px !important;
+  }
+
+  #panelMitra .mitra-register-view > .landing-section-card {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #panelMitra .mitra-register-view .reg-role-badge-header {
+    display: none !important;
+  }
+
+  #panelMitra .mitra-register-view .reg-guidance-card {
+    background: #faf8f3 !important;
+    border: 1px solid #e8e2d5 !important;
+    border-radius: 16px !important;
+    padding: 20px 18px !important;
+    margin: 0 0 24px !important;
+    box-shadow: none !important;
+  }
+
+  #panelMitra .mitra-register-view .rgc-role-title {
+    font-family: var(--font-sans) !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.02em !important;
+    color: #16241c !important;
+    margin: 0 0 10px !important;
+  }
+
+  #panelMitra .mitra-register-view .rgc-role-desc {
+    font-family: var(--font-sans) !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    color: #3d4d45 !important;
+    margin: 0 0 14px !important;
+  }
+
+  #panelMitra .mitra-register-view .rgc-benefits-list {
+    gap: 10px !important;
+  }
+
+  #panelMitra .mitra-register-view .rgc-benefits-list li {
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    color: #16241c !important;
+    gap: 8px !important;
+  }
+
+  #panelMitra .mitra-register-view .rgc-benefits-list li svg {
+    color: #11332a !important;
+    stroke: #11332a !important;
+    width: 15px !important;
+    height: 15px !important;
+    margin-top: 3px !important;
+  }
+
+  #panelMitra .mitra-register-view .mitra-form-box {
+    background: #ffffff !important;
+    border: 1px solid #e8e2d5 !important;
+    border-radius: 16px !important;
+    padding: 20px 18px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #panelMitra .mitra-register-view .mitra-form-box > label.mitra-form-label,
+  #panelMitra .mitra-register-view .mitra-form-role-pills {
+    display: none !important;
+  }
+
+  #panelMitra .mitra-register-view #formPendaftaranMitra {
+    margin-top: 0 !important;
+  }
+
+  #panelMitra .mitra-register-view .mitra-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  #panelMitra .mitra-register-view .mitra-form-group {
+    gap: 6px !important;
+  }
+
+  #panelMitra .mitra-register-view #formPendaftaranMitra > .mitra-form-group {
+    margin-top: 14px !important;
+  }
+
+  #panelMitra .mitra-register-view .mitra-form-label {
+    font-family: var(--font-sans) !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: #16241c !important;
+  }
+
+  #panelMitra .mitra-register-view .mitra-input {
+    min-height: 44px !important;
+    border-radius: 10px !important;
+    border: 1px solid #ddd6c8 !important;
+    background: #ffffff !important;
+    padding: 10px 14px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 13px !important;
+    color: #16241c !important;
+  }
+
+  #panelMitra .mitra-register-view .mitra-input::placeholder {
+    color: #8a8f8b !important;
+    opacity: 1 !important;
+  }
+
+  #panelMitra .mitra-register-view .mitra-textarea {
+    min-height: 84px !important;
+    line-height: 1.5 !important;
+  }
+
+  #panelMitra .mitra-register-view .mitra-consent-label {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    color: #556b60 !important;
+    cursor: pointer !important;
+  }
+
+  #panelMitra .mitra-register-view #mitraConsent {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    border-radius: 50% !important;
+    border: 1.5px solid #b9b3a6 !important;
+    background-color: #ffffff !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    margin: 1px 0 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    cursor: pointer !important;
+  }
+
+  #panelMitra .mitra-register-view #mitraConsent:checked {
+    background-color: #11332a !important;
+    border-color: #11332a !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f7ecd6' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") !important;
+    background-size: 11px 11px !important;
+  }
+
+  #panelMitra .mitra-register-view #formPendaftaranMitra > div:last-child {
+    margin-top: 16px !important;
+  }
+
+  #panelMitra .mitra-register-view #btnSubmitMitra {
+    min-height: 48px !important;
+    height: 48px !important;
+    border-radius: 10px !important;
+    border: 1px solid #11332a !important;
+    background: #11332a !important;
+    color: #f7ecd6 !important;
+    font-family: var(--font-sans) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+  }
+
+  #panelMitra .mitra-register-view .landing-bottom-brand-stamp {
+    padding: 28px 0 16px !important;
+  }
+
+  #panelMitra .mitra-register-view .landing-bottom-brand-stamp p {
+    font-family: var(--font-sans) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    color: #11332a !important;
+    margin: 0 0 4px !important;
+  }
+
+  #panelMitra .mitra-register-view .landing-bottom-brand-stamp span {
+    display: inline-block !important;
+    max-width: 250px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.06em !important;
+    line-height: 1.55 !important;
+    text-transform: uppercase !important;
+    color: #556b60 !important;
+  }
+}
