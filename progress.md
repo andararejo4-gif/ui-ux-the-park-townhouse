@@ -6322,3 +6322,10 @@ ode css_check.js (depth: 0, bad: []) lulus; Playwright di 360/375/390/414/768/12
 - Changes: styles.css menambah blok HALAMAN PENDAFTARAN MITRA untuk mobile: konten mulai 77 px dari atas, kartu panduan krem #faf8f3 berbingkai tipis radius 16 dengan judul 22 px dan daftar manfaat 12.5 px, kartu formulir putih radius 16 tanpa pil pemilih peran dan tanpa badge header, label 12.5 px 600, input 44 px radius 10, textarea 84 px, checkbox persetujuan bulat dengan tanda centang krem, tombol kirim hijau 48 px, dan brand stamp uppercase. app.js mengatur ulang scrollTop panelMitra ke 0 saat membuka subhalaman pendaftaran dan kembali ke hub. index.html memperbarui query styles.css dan app.js ke v=20261219_mitra_register.
 - Verification: node --check app.js lulus; node css_check.js (depth: 0, bad: [], bytes: 1076860) lulus; Playwright di 360, 375, 390, 414, 768, 1024, 1280, 1440 px untuk ketiga peran memastikan judul navbar tengah, badge dan pil peran tersembunyi di mobile, kartu panduan dan formulir tampil sesuai referensi, tombol 48 px, checkbox bulat, scroll kembali ke atas saat membuka subhalaman, nol overflow horizontal, nol error aplikasi; tampilan desktop 768 px ke atas tetap; screenshot 360, 390, dan 1280 px direview.
 - Status: done
+
+### [2026-12-19] Progress #416: Pindahkan beranda-visit-strip ke bawah kpr-sim-income
+
+- Context: Pengguna meminta frame beranda-visit-strip di halaman Beranda berada di bawah frame kpr-sim-income.
+- Changes: index.html memindahkan blok div beranda-visit-strip (id berandaVisitStrip) dari sebelum secLokasiRadius ke setelah penutup secKalkulatorKpr, tepat di bawah section kpr-sim-income (id kprIncomePanel) dan sebelum secNilaiLebihInvestasi. Markup, ID, dan gaya tetap; styles.css dan app.js tidak berubah.
+- Verification: Playwright di 360, 375, 390, 414, 768, 1024, 1280, 1440 px memastikan visit strip berada setelah kprIncomePanel dalam DOM dan di bawahnya secara vertikal, jarak 12 px ke kartu KPR dan 12 px ke kartu berikutnya, satu item dengan angka pengunjung unik terisi dan ukuran 17 px, nol overflow horizontal, nol error aplikasi; screenshot 390 dan 1280 px direview.
+- Status: done
