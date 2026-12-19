@@ -50578,3 +50578,65 @@ body {
     background: #f1eee7;
   }
 }
+
+/* ==========================================================================
+   DESKTOP SCROLL END & SURAT CINTA PHOTO CARD MOBILE
+   ========================================================================== */
+@media (min-width: 768px) {
+  .landing-content-scroll,
+  .landing-page-view.has-saved-config .landing-content-scroll {
+    padding-bottom: 0 !important;
+  }
+
+  #panelBeranda,
+  .surat-magazine-container,
+  #panelSuratCinta .surat-magazine-container,
+  .fasilitas-main-hub,
+  .fasilitas-subpage,
+  #panelFasilitas .fasilitas-subpage,
+  .unit-catalog-page-container,
+  .unit-detail-body {
+    padding-bottom: 24px !important;
+  }
+
+  #panelBeranda .estate-footer-card {
+    margin-bottom: 0 !important;
+  }
+
+  #panelMitra {
+    padding-bottom: 24px !important;
+  }
+
+  #panelMitra .mitra-page-container {
+    padding-bottom: 0 !important;
+  }
+
+  #panelSitePlan {
+    padding-bottom: 76px !important;
+  }
+
+  #panelSitePlan .siteplan-page-container {
+    padding-bottom: 0 !important;
+  }
+
+  #unitDetailView,
+  #unitDetailView.unit-detail-page-container {
+    padding-bottom: 76px !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #panelSuratCinta .theme-point-card.is-photo.is-photo-a .point-bg-img,
+  #panelSuratCinta .theme-point-card.is-photo.is-photo-b .point-bg-img {
+    filter: brightness(0.5) saturate(0.82) blur(6px) !important;
+    transform: scale(1.14);
+    transform-origin: center;
+  }
+
+  #panelSuratCinta .theme-point-card.is-photo.is-photo-a::after,
+  #panelSuratCinta .theme-point-card.is-photo.is-photo-b::after {
+    background:
+      linear-gradient(180deg, rgba(6, 20, 15, 0.46) 0%, rgba(6, 20, 15, 0.68) 45%, rgba(6, 20, 15, 0.96) 100%),
+      linear-gradient(90deg, rgba(6, 20, 15, 0.58) 0%, rgba(6, 20, 15, 0.2) 72%);
+  }
+}
