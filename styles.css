@@ -48409,3 +48409,218 @@ body {
     font-size: 46px;
   }
 }
+
+/* BOOKING WIZARD 4 LANGKAH */
+.booking-wizard-view {
+  position: absolute;
+  inset: 0;
+  z-index: 97;
+  display: flex;
+  flex-direction: column;
+  background: #fbf9f4;
+  color: #1c2820;
+  overflow: hidden;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.booking-wizard-view[style*="display: none"] {
+  display: none !important;
+}
+
+.bw-scroll {
+  padding-top: 16px;
+}
+
+.bw-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.bw-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-height: 56px;
+  padding: 6px 2px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  font-family: var(--font-sans);
+  color: #5c6860;
+  cursor: pointer;
+}
+
+.bw-step-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 51, 42, 0.22);
+  background: #ffffff;
+  color: #11332a;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bw-step-label {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.bw-step.is-active {
+  background: #f4ecdc;
+  border-color: rgba(157, 120, 55, 0.32);
+  color: #11332a;
+}
+
+.bw-step.is-active .bw-step-dot {
+  background: #11332a;
+  border-color: #11332a;
+  color: #f6e3b0;
+}
+
+.bw-step.is-done {
+  color: #7a5c24;
+}
+
+.bw-step.is-done .bw-step-dot {
+  background: #e5d3af;
+  border-color: rgba(157, 120, 55, 0.5);
+  color: #11332a;
+}
+
+.bw-card .auth-input:last-child {
+  margin-bottom: 0;
+}
+
+.bw-textarea {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.bw-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.bw-option {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 52px;
+  padding: 11px 12px;
+  border: 1px solid rgba(17, 51, 42, 0.16);
+  border-radius: 12px;
+  background: #fdfcf9;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.bw-option input[type="radio"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: #11332a;
+}
+
+.bw-option:has(input:checked) {
+  border-color: #9d7837;
+  background: #fbf7ec;
+  box-shadow: 0 0 0 1px rgba(157, 120, 55, 0.28);
+}
+
+.bw-option-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.bw-option-body strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #11332a;
+}
+
+.bw-option-body small {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #5c6860;
+}
+
+.bw-option-price {
+  margin-top: 3px;
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #8a6a2f;
+  font-variant-numeric: tabular-nums;
+}
+
+.bw-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #5c6860;
+}
+
+.bw-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(157, 120, 55, 0.28);
+  border-radius: 12px;
+  background: #fbf7ec;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #2e3d36;
+  cursor: pointer;
+}
+
+.bw-consent input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: #11332a;
+}
+
+.bw-nav {
+  display: flex;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+
+.bw-nav .auth-secondary-btn,
+.bw-nav .auth-submit {
+  flex: 1;
+  margin: 0;
+}
+
+.bw-card .saved-item-row strong {
+  text-align: right;
+  word-break: break-word;
+}
+
+@media (min-width: 768px) {
+  .bw-step-label {
+    font-size: 11px;
+  }
+}

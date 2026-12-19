@@ -13011,32 +13011,13 @@ function startUnitBooking(unit, overridePriceText) {
     return;
   }
   const order = buildBookingOrder(unit, overridePriceText);
-  const backdrop = document.getElementById('modalBackdrop');
-  const title = document.getElementById('modalTitle');
-  const body = document.getElementById('modalBody');
   if (!order) {
     showAppToast('Data unit belum tersedia untuk booking.', 2600);
     return;
   }
-  if (!backdrop || !title || !body) return;
-  title.textContent = 'Detail Booking Unit';
-  body.innerHTML = `
-    <div class="booking-summary-card">
-      <p class="booking-unit-name">${escapeBookingText(order.clusterLabel)} &middot; Kavling ${escapeBookingText(order.unitId)}</p>
-      <div class="saved-item-row"><span>Paket</span><strong>${escapeBookingText(order.tierLabel)}</strong></div>
-      <div class="saved-item-row"><span>Luas Tanah</span><strong>${order.lt ? order.lt + ' m&sup2;' : '-'}</strong></div>
-      <div class="saved-item-row"><span>Luas Bangunan</span><strong>${order.lb ? order.lb + ' m&sup2;' : '-'}</strong></div>
-      <div class="saved-item-row"><span>Harga Pricelist</span><strong>${escapeBookingText(order.priceText)}</strong></div>
-      <div class="saved-item-row"><span>Booking Fee</span><strong>${formatRupiahCur(order.bookingFee)}</strong></div>
-    </div>
-    <p class="booking-note">Booking fee dicatat untuk konfirmasi ke PT Andara Rejo Makmur. Tim marketing akan memverifikasi ketersediaan unit sebelum pembayaran.</p>
-    <div class="booking-actions">
-      <button type="button" class="bk-btn bk-btn--primary" onclick="proceedBooking()">Lanjutkan Booking</button>
-      <button type="button" class="bk-btn bk-btn--ghost" onclick="closeQuickModal()">Batal</button>
-    </div>
-  `;
   window.__pendingBookingOrder = order;
-  backdrop.classList.add('is-open');
+  savePendingOrder(order);
+  openBookingWizard(order);
 }
 
 function proceedBooking() {
@@ -13048,11 +13029,317 @@ function proceedBooking() {
   }
   savePendingOrder(order);
   closeQuickModal();
-  if (getAuthSession()) {
-    showPaymentPage();
-  } else {
-    openAuthPage('login', { afterLogin: 'payment' });
+  openBookingWizard(order);
+}
+
+const BOOKING_WIZARD_TOTAL_STEPS = 4;
+const BOOKING_SCHEME_LABELS = {
+  'cash-keras': 'Cash Keras',
+  'cash-12': 'Cash Tempo 12 Bulan',
+  'cash-24': 'Cash Tempo 24 Bulan',
+  'kpr': 'KPR'
+};
+let bookingWizardState = { open: false, step: 1, maxStep: 1, order: null };
+
+function getBookingSchemePriceMap(order) {
+  const pricing = order && typeof getUnitActivePricing === 'function'
+    ? getUnitActivePricing(order.cluster, order.unitId)
+    : null;
+  const base = (order && order.price) || 0;
+  return {
+    'cash-keras': (pricing && pricing.ck) || base,
+    'cash-12': (pricing && pricing.ct12) || base,
+    'cash-24': (pricing && pricing.ct24) || base,
+    'kpr': (pricing && pricing.kpr) || base
+  };
+}
+
+function formatBookingDateId(value) {
+  if (!value) return '';
+  const parsed = new Date(value + 'T00:00:00');
+  if (Number.isNaN(parsed.getTime())) return String(value);
+  return parsed.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function setBookingWizardError(message) {
+  const el = document.getElementById('bookingWizardError');
+  if (!el) return;
+  el.textContent = message || '';
+  el.style.display = message ? 'block' : 'none';
+}
+
+function setBookingWizardStatus(message) {
+  const el = document.getElementById('bwStatusLine');
+  if (el) el.textContent = message || '';
+}
+
+function setBookingWizardText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value == null || value === '' ? '-' : String(value);
+}
+
+function getBookingWizardBuyer() {
+  return {
+    name: String(document.getElementById('bwName')?.value || '').trim(),
+    phone: normalizePhone(document.getElementById('bwPhone')?.value || ''),
+    email: normalizeEmail(document.getElementById('bwEmail')?.value || ''),
+    city: String(document.getElementById('bwCity')?.value || '').trim()
+  };
+}
+
+function validateBookingWizardStep(step) {
+  if (step === 1) {
+    const buyer = getBookingWizardBuyer();
+    if (buyer.name.length < 2) return 'Nama lengkap minimal 2 karakter.';
+    const digits = buyer.phone.replace(/\D/g, '');
+    if (digits.length < 9 || digits.length > 15) return 'Nomor WhatsApp harus 9 sampai 15 digit angka.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyer.email)) return 'Format email belum benar.';
+    return '';
   }
+  if (step === 3) {
+    if (!document.querySelector('input[name="bwScheme"]:checked')) return 'Pilih salah satu skema pembayaran.';
+  }
+  return '';
+}
+
+function getBookingWizardDraft() {
+  const baseOrder = bookingWizardState.order || getPendingOrder() || window.__pendingBookingOrder;
+  if (!baseOrder) return null;
+  const buyer = getBookingWizardBuyer();
+  const planEl = document.querySelector('input[name="bwVisitPlan"]:checked');
+  const visitPlan = planEl ? planEl.value : 'Survei Lokasi';
+  const visitDate = String(document.getElementById('bwVisitDate')?.value || '');
+  const notes = String(document.getElementById('bwNotes')?.value || '').trim();
+  const schemeEl = document.querySelector('input[name="bwScheme"]:checked');
+  const schemeKey = schemeEl ? schemeEl.value : 'cash-keras';
+  const prices = getBookingSchemePriceMap(baseOrder);
+  const schemePrice = prices[schemeKey] || baseOrder.price || 0;
+  const schemeLabel = BOOKING_SCHEME_LABELS[schemeKey] || 'Cash Keras';
+  return Object.assign({}, baseOrder, {
+    buyer: buyer,
+    visitPlan: visitPlan,
+    visitDate: visitDate,
+    notes: notes,
+    scheme: { key: schemeKey, label: schemeLabel, price: schemePrice, priceText: formatRupiahCur(schemePrice) },
+    schemeKey: schemeKey,
+    schemeLabel: schemeLabel,
+    schemePrice: schemePrice
+  });
+}
+
+function renderBookingWizardSummary() {
+  const draft = getBookingWizardDraft();
+  if (!draft) return;
+  const buyer = draft.buyer || {};
+  setBookingWizardText('bwSummaryUnit', `${draft.clusterLabel} - Kavling ${draft.unitId}`);
+  setBookingWizardText('bwSummaryName', buyer.name);
+  setBookingWizardText('bwSummaryPhone', buyer.phone);
+  setBookingWizardText('bwSummaryEmail', buyer.email);
+  setBookingWizardText('bwSummaryCity', buyer.city);
+  setBookingWizardText('bwSummaryTier', draft.tierLabel);
+  setBookingWizardText('bwSummaryLt', draft.lt ? draft.lt + ' m²' : '-');
+  setBookingWizardText('bwSummaryLb', draft.lb ? draft.lb + ' m²' : '-');
+  const visitText = draft.visitPlan
+    ? `${draft.visitPlan}${draft.visitDate ? ', ' + formatBookingDateId(draft.visitDate) : ''}`
+    : '-';
+  setBookingWizardText('bwSummaryVisit', visitText);
+  setBookingWizardText('bwSummaryScheme', draft.schemeLabel);
+  setBookingWizardText('bwSummarySchemePrice', formatRupiahCur(draft.schemePrice || draft.price || 0));
+  setBookingWizardText('bwSummaryFee', formatRupiahCur(draft.bookingFee || BOOKING_FEE_VALUE));
+  const notesRow = document.getElementById('bwSummaryNotesRow');
+  if (notesRow) {
+    notesRow.style.display = draft.notes ? '' : 'none';
+    setBookingWizardText('bwSummaryNotes', draft.notes);
+  }
+}
+
+function setBookingWizardStep(step) {
+  const target = Math.min(Math.max(Number(step) || 1, 1), BOOKING_WIZARD_TOTAL_STEPS);
+  bookingWizardState.step = target;
+  bookingWizardState.maxStep = Math.max(bookingWizardState.maxStep || 1, target);
+  for (let s = 1; s <= BOOKING_WIZARD_TOTAL_STEPS; s++) {
+    const panel = document.getElementById('bookingWizardStep' + s);
+    if (panel) panel.style.display = s === target ? 'block' : 'none';
+  }
+  document.querySelectorAll('#bookingWizardStepper .bw-step').forEach((btn) => {
+    const stepNum = Number(btn.getAttribute('data-bw-step'));
+    btn.classList.toggle('is-active', stepNum === target);
+    btn.classList.toggle('is-done', stepNum < target);
+    btn.setAttribute('aria-selected', stepNum === target ? 'true' : 'false');
+  });
+  if (target === 4) renderBookingWizardSummary();
+  const prevBtn = document.getElementById('bwPrevBtn');
+  const nextBtn = document.getElementById('bwNextBtn');
+  if (prevBtn) prevBtn.style.display = target > 1 ? '' : 'none';
+  if (nextBtn) nextBtn.style.display = target < BOOKING_WIZARD_TOTAL_STEPS ? '' : 'none';
+  const scroll = document.querySelector('#bookingWizardView .auth-scroll');
+  if (scroll) scroll.scrollTop = 0;
+}
+
+function goToBookingWizardStep(step) {
+  if (!bookingWizardState.open) return;
+  const target = Math.min(Math.max(Number(step) || 1, 1), BOOKING_WIZARD_TOTAL_STEPS);
+  const current = bookingWizardState.step;
+  if (target === current) return;
+  if (target > current) {
+    for (let s = current; s < target; s++) {
+      const error = validateBookingWizardStep(s);
+      if (error) {
+        setBookingWizardError(error);
+        return;
+      }
+    }
+  }
+  setBookingWizardError('');
+  setBookingWizardStep(target);
+}
+
+function handleBookingWizardBack() {
+  if (!bookingWizardState.open) return;
+  if (bookingWizardState.step > 1) {
+    setBookingWizardError('');
+    setBookingWizardStep(bookingWizardState.step - 1);
+    return;
+  }
+  closeBookingWizard();
+}
+
+function nextBookingWizardStep() {
+  if (!bookingWizardState.open) return;
+  const step = bookingWizardState.step;
+  const error = validateBookingWizardStep(step);
+  if (error) {
+    setBookingWizardError(error);
+    return;
+  }
+  setBookingWizardError('');
+  if (step >= BOOKING_WIZARD_TOTAL_STEPS) return;
+  setBookingWizardStep(step + 1);
+}
+
+function openBookingWizard(order) {
+  const view = document.getElementById('bookingWizardView');
+  if (!view || !order) return;
+  bookingWizardState = { open: true, step: 1, maxStep: 1, order: order };
+  const session = getAuthSession() || {};
+  const pendingBuyer = order.buyer || {};
+  const setValue = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.value = value || '';
+  };
+  setValue('bwName', pendingBuyer.name || session.name || '');
+  setValue('bwPhone', pendingBuyer.phone || session.phone || '');
+  setValue('bwEmail', pendingBuyer.email || session.email || '');
+  setValue('bwCity', pendingBuyer.city || '');
+  const plan = order.visitPlan || 'Survei Lokasi';
+  document.querySelectorAll('input[name="bwVisitPlan"]').forEach((radio) => {
+    radio.checked = radio.value === plan;
+  });
+  setValue('bwVisitDate', order.visitDate || '');
+  setValue('bwNotes', order.notes || '');
+  const schemeKey = (order.scheme && order.scheme.key) || order.schemeKey || 'cash-keras';
+  document.querySelectorAll('input[name="bwScheme"]').forEach((radio) => {
+    radio.checked = radio.value === schemeKey;
+  });
+  const consent = document.getElementById('bwConsent');
+  if (consent) consent.checked = false;
+  setBookingWizardError('');
+  setBookingWizardStatus('');
+
+  setBookingWizardText('bwUnitName', `${order.clusterLabel} - Kavling ${order.unitId}`);
+  setBookingWizardText('bwTier', order.tierLabel);
+  setBookingWizardText('bwLt', order.lt ? order.lt + ' m²' : '-');
+  setBookingWizardText('bwLb', order.lb ? order.lb + ' m²' : '-');
+  setBookingWizardText('bwPrice', order.price ? formatRupiahCur(order.price) : order.priceText);
+  setBookingWizardText('bwFee', formatRupiahCur(order.bookingFee || BOOKING_FEE_VALUE));
+
+  const prices = getBookingSchemePriceMap(order);
+  setBookingWizardText('bwSchemePriceCash', formatRupiahCur(prices['cash-keras']));
+  setBookingWizardText('bwSchemePriceTempo12', formatRupiahCur(prices['cash-12']));
+  setBookingWizardText('bwSchemePriceTempo24', formatRupiahCur(prices['cash-24']));
+  setBookingWizardText('bwSchemePriceKpr', formatRupiahCur(prices.kpr));
+
+  const dateInput = document.getElementById('bwVisitDate');
+  if (dateInput) {
+    const now = new Date();
+    const minDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    dateInput.setAttribute('min', minDate);
+  }
+
+  view.style.display = 'flex';
+  view.setAttribute('aria-hidden', 'false');
+  setBookingWizardStep(1);
+  setTimeout(() => {
+    const target = document.getElementById('bwName');
+    if (target && !target.value) target.focus({ preventScroll: true });
+  }, 220);
+}
+
+function closeBookingWizard() {
+  const view = document.getElementById('bookingWizardView');
+  if (!view) return;
+  const active = document.activeElement;
+  if (active && view.contains(active)) active.blur();
+  view.style.display = 'none';
+  view.setAttribute('aria-hidden', 'true');
+  bookingWizardState = { open: false, step: 1, maxStep: 1, order: null };
+}
+
+function confirmBookingWizard() {
+  if (!bookingWizardState.open) return;
+  for (let s = 1; s < BOOKING_WIZARD_TOTAL_STEPS; s++) {
+    const error = validateBookingWizardStep(s);
+    if (error) {
+      setBookingWizardError(error);
+      setBookingWizardStep(s);
+      return;
+    }
+  }
+  const consent = document.getElementById('bwConsent');
+  if (!consent || !consent.checked) {
+    setBookingWizardError('Centang pernyataan persetujuan sebelum mengonfirmasi booking.');
+    return;
+  }
+  const draft = getBookingWizardDraft();
+  if (!draft) {
+    setBookingWizardError('Detail booking tidak ditemukan. Silakan pilih unit kembali.');
+    return;
+  }
+  setBookingWizardError('');
+  bookingWizardState.order = draft;
+  window.__pendingBookingOrder = draft;
+  savePendingOrder(draft);
+  const text = `Halo Marketing The Park Townhouse, saya ingin konfirmasi booking.\n\n${buildBookingSummaryText(draft, null)}\n\nMohon info langkah pembayaran booking fee.`;
+  window.open(`https://wa.me/628174983251?text=${encodeURIComponent(text)}`, '_blank');
+  setBookingWizardStatus('WhatsApp Marketing dibuka. Pembayaran belum diproses sampai tim marketing mengonfirmasi.');
+  showAppToast('Ringkasan booking siap dikirim via WhatsApp.', 2600);
+}
+
+function copyBookingWizardSummary() {
+  if (!bookingWizardState.open) return;
+  const draft = getBookingWizardDraft();
+  if (!draft) {
+    setBookingWizardError('Detail booking tidak ditemukan.');
+    return;
+  }
+  const text = buildBookingSummaryText(draft, null);
+  const done = () => setBookingWizardStatus('Ringkasan booking disalin.');
+  const fail = () => setBookingWizardStatus('Gagal menyalin otomatis. Silakan salin manual dari halaman ini.');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(fail);
+    return;
+  }
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.select();
+  let copied = false;
+  try { copied = document.execCommand('copy'); } catch (_) { }
+  document.body.removeChild(area);
+  if (copied) done(); else fail();
 }
 
 function refreshAccountButton() {
@@ -13487,19 +13774,35 @@ function renderPaymentVisuals(order) {
 }
 
 function buildBookingSummaryText(order, session) {
+  const buyer = (order && order.buyer) || {};
+  const name = buyer.name || (session && session.name) || '-';
+  const email = buyer.email || (session && session.email) || '-';
+  const phone = buyer.phone || (session && session.phone) || '-';
   const lines = [
     'Ringkasan Booking The Park Townhouse',
-    `Nama: ${session ? session.name : '-'}`,
-    `Email: ${session ? session.email : '-'}`,
-    `WhatsApp: ${session ? session.phone : '-'}`,
+    `Nama: ${name}`,
+    `Email: ${email}`,
+    `WhatsApp: ${phone}`
+  ];
+  if (buyer.city) lines.push(`Domisili: ${buyer.city}`);
+  lines.push(
     `Unit: ${order.clusterLabel} Kavling ${order.unitId}`,
     `Paket: ${order.tierLabel}`,
     `Luas Tanah: ${order.lt || '-'} m²`,
     `Luas Bangunan: ${order.lb || '-'} m²`,
-    `Harga Pricelist: ${order.price ? formatRupiahCur(order.price) : order.priceText}`,
+    `Harga Pricelist: ${order.price ? formatRupiahCur(order.price) : order.priceText}`
+  );
+  if (order.schemeLabel) lines.push(`Skema Pembayaran: ${order.schemeLabel}`);
+  if (order.schemePrice) lines.push(`Harga Skema: ${formatRupiahCur(order.schemePrice)}`);
+  if (order.visitPlan) {
+    const visitDate = order.visitDate ? ` (${formatBookingDateId(order.visitDate)})` : '';
+    lines.push(`Rencana Kunjungan: ${order.visitPlan}${visitDate}`);
+  }
+  if (order.notes) lines.push(`Catatan: ${order.notes}`);
+  lines.push(
     `Booking Fee: ${formatRupiahCur(order.bookingFee || BOOKING_FEE_VALUE)}`,
-    `Developer: PT Andara Rejo Makmur`
-  ];
+    'Developer: PT Andara Rejo Makmur'
+  );
   return lines.join('\n');
 }
 
