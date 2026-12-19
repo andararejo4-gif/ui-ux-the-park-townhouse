@@ -49198,3 +49198,553 @@ body {
     color: #556b60 !important;
   }
 }
+
+/* MITRA HUB: STRUKTUR BARU (referensi mitra baru.png) */
+.mitra-section-sub {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #556b60;
+  margin: 6px 0 0;
+}
+
+.mrc-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mrc-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #e7f5ee;
+  color: #11332a;
+}
+
+.card-sales .mrc-icon {
+  background: #11332a;
+  color: #f7ecd6;
+}
+
+.card-creator .mrc-icon {
+  background: #f7efdd;
+  color: #7a5c24;
+}
+
+.mrc-top .mrc-badge-row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mrc-subline {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #16241c;
+  margin: 2px 0 0;
+}
+
+.mrc-target strong {
+  font-weight: 700;
+  color: #16241c;
+}
+
+.mrc-highlight {
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid #e8e2d5;
+  background: #ffffff;
+  margin: 12px 0;
+}
+
+.mrc-highlight-mint {
+  background: #e7f5ee;
+  border-color: #cfe5d8;
+}
+
+.mrc-highlight-white {
+  background: #ffffff;
+  border-color: #e8e2d5;
+}
+
+.mrc-highlight-gold {
+  background: #fbf3e2;
+  border-color: #e9d5a8;
+}
+
+.mrc-highlight-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 8px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(17, 51, 42, 0.1);
+}
+
+.mrc-highlight-value {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #11332a;
+}
+
+.mrc-highlight-unit {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #556b60;
+}
+
+.mrc-highlight-pill {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #11332a;
+  color: #f7ecd6;
+}
+
+.mrc-highlight-pill-gold {
+  background: #e8cf96;
+  color: #4a3a15;
+}
+
+.mrc-highlight-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mrc-highlight-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #16241c;
+}
+
+.mrc-highlight-row svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  stroke: #11332a;
+}
+
+.mrc-highlight-row strong {
+  font-weight: 700;
+  color: #16241c;
+}
+
+.mrc-caption {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #556b60;
+  text-align: center;
+  margin: 8px 0 0;
+}
+
+/* Tabel ringkas model dua kantong */
+.mitra-reward-table {
+  border: 1px solid #e8e2d5;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #faf8f3;
+  margin: 0 0 14px;
+}
+
+.mrt-row {
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr 0.9fr;
+  gap: 10px;
+  align-items: start;
+  padding: 12px 14px;
+  font-family: var(--font-sans);
+}
+
+.mrt-head {
+  background: #11332a;
+  color: #f7ecd6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+}
+
+.mrt-row + .mrt-row {
+  border-top: 1px solid #e8e2d5;
+}
+
+.mrt-pocket strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #11332a;
+  line-height: 1.3;
+}
+
+.mrt-pocket span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #556b60;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.mrt-desc {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #16241c;
+}
+
+.mrt-role {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mrt-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 6px 10px;
+  border-radius: 999px;
+  text-align: center;
+}
+
+.mrt-pill-gold {
+  background: #f7efdd;
+  color: #7a5c24;
+}
+
+.mrt-pill-mint {
+  background: #e7f5ee;
+  color: #11332a;
+}
+
+@media (max-width: 767.98px) {
+  #panelMitra .mitra-hub-view {
+    padding-top: 77px !important;
+  }
+
+  #panelMitra .mitra-hub-view > .landing-section-card + .landing-section-card {
+    margin-top: 28px !important;
+  }
+
+  #panelMitra .mitra-hub-view .section-card-head {
+    margin: 0 0 14px !important;
+  }
+
+  /* Tipografi Commissioner dengan ketebalan yang konsisten */
+  #panelMitra .mitra-hub-view .section-card-head .section-card-title {
+    font-family: var(--font-sans) !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.015em !important;
+    color: #16241c !important;
+  }
+
+  #panelMitra .mitra-hub-view .mitra-section-sub {
+    font-family: var(--font-sans) !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    color: #556b60 !important;
+    margin: 4px 0 0 !important;
+  }
+
+  #panelMitra .mitra-hub-view .f-detail-hero-wrap {
+    height: 176px !important;
+  }
+
+  #panelMitra .mitra-hub-view .f-detail-hero-overlay .section-card-title {
+    font-family: var(--font-sans) !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  #panelMitra .mitra-hub-view .b-metric-cell .count-up-stat {
+    font-family: var(--font-sans) !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  #panelMitra .mitra-hub-view .b-metric-cell {
+    padding: 13px 10px !important;
+    gap: 3px !important;
+  }
+
+  #panelMitra .mitra-hub-view .b-metric-cell span {
+    font-size: 11.5px !important;
+  }
+
+  /* Kartu jalur kemitraan */
+  #panelMitra .mitra-hub-view .mitra-role-action-cards-grid {
+    gap: 16px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mitra-role-action-card {
+    padding: 16px !important;
+    gap: 0 !important;
+    border-radius: 14px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mitra-role-action-card.card-creator {
+    border-color: #e6d4ae !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-top {
+    margin-bottom: 12px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-icon {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-badge-row {
+    margin-bottom: 0 !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-role-tag,
+  #panelMitra .mitra-hub-view .mrc-role-tag.tag-ref,
+  #panelMitra .mitra-hub-view .mrc-role-tag.tag-sales {
+    background: #e7f5ee !important;
+    color: #11332a !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    padding: 4px 9px !important;
+    border-radius: 6px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-role-tag.tag-creator {
+    background: #f7efdd !important;
+    color: #7a5c24 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    padding: 4px 9px !important;
+    border-radius: 6px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-code-pill {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    color: #556b60 !important;
+    background: transparent !important;
+    border: 1px solid #ddd6c8 !important;
+    border-radius: 999px !important;
+    padding: 4px 10px !important;
+    letter-spacing: 0.03em !important;
+    white-space: nowrap !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-title {
+    font-family: var(--font-sans) !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.01em !important;
+    color: #16241c !important;
+    margin: 0 0 3px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-subline {
+    font-family: var(--font-sans) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    color: #16241c !important;
+    margin: 0 0 3px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-target {
+    font-family: var(--font-sans) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    line-height: 1.5 !important;
+    color: #556b60 !important;
+    margin: 0 0 14px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-highlight {
+    margin: 0 0 14px !important;
+    padding: 14px !important;
+    border-radius: 12px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-highlight-mint {
+    background: #e7f5ee !important;
+    border-color: #cfe5d8 !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-highlight-white {
+    background: #ffffff !important;
+    border-color: #e8e2d5 !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-highlight-gold {
+    background: #fbf3e2 !important;
+    border-color: #e9d5a8 !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-highlight-value {
+    font-family: var(--font-sans) !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-highlight-row {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-action-btn-group {
+    margin-top: 0 !important;
+  }
+
+  #panelMitra .mitra-hub-view .btn-mrc-register {
+    background: #11332a !important;
+    border: 1px solid #11332a !important;
+    border-radius: 10px !important;
+    color: #f7ecd6 !important;
+    font-family: var(--font-sans) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    min-height: 46px !important;
+  }
+
+  #panelMitra .mitra-hub-view .card-referral .btn-mrc-register {
+    background: #dcece3 !important;
+    border-color: #cfe3d8 !important;
+    color: #11332a !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrc-caption {
+    margin-top: 8px !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Tabel model dua kantong */
+  #panelMitra .mitra-hub-view .mitra-reward-table {
+    margin: 0 0 14px !important;
+    border-radius: 14px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrt-row {
+    grid-template-columns: 0.82fr 1.32fr 0.9fr !important;
+    gap: 8px !important;
+    padding: 12px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrt-head {
+    padding: 10px 12px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrt-pocket strong {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrt-pocket span {
+    font-size: 10.5px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrt-desc {
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
+  }
+
+  #panelMitra .mitra-hub-view .mrt-pill {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    padding: 5px 8px !important;
+  }
+
+  /* Kartu kantong dan aturan disesuaikan tipografinya */
+  #panelMitra .mitra-hub-view .mitra-two-pocket-grid {
+    margin-top: 0 !important;
+  }
+
+  #panelMitra .mitra-hub-view .pocket-title {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+  }
+
+  #panelMitra .mitra-hub-view .pocket-desc {
+    font-size: 12.5px !important;
+  }
+
+  #panelMitra .mitra-hub-view .pocket-feature-list li {
+    font-size: 12.5px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mitra-rule-content strong {
+    font-size: 14.5px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mitra-rule-content p {
+    font-size: 12px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mitra-step-card h4 {
+    font-size: 14.5px !important;
+  }
+
+  #panelMitra .mitra-hub-view .mitra-step-card p {
+    font-size: 12px !important;
+  }
+
+  #panelMitra .mitra-hub-view .landing-bottom-brand-stamp p {
+    font-size: 12px !important;
+  }
+
+  #panelMitra .mitra-hub-view .landing-bottom-brand-stamp span {
+    font-size: 10.5px !important;
+  }
+}
