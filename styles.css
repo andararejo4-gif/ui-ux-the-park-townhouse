@@ -48624,3 +48624,154 @@ body {
     font-size: 11px;
   }
 }
+
+/* ==========================================================================
+   SPACING PARITY: SCROLL AREA & BOTTOM BARS
+   Jarak bar dan area scroll disamakan dengan referensi: gutter samping 8 px,
+   jarak bawah bar 8 px, dan konten terakhir berhenti sekitar 30 px di atas bar.
+   ========================================================================== */
+.landing-page-view,
+.landing-content-scroll,
+.landing-tab-panel,
+#panelBeranda,
+#panelUnit,
+#panelFasilitas,
+#panelSuratCinta,
+#panelSitePlan,
+#unitDetailView,
+#unitDetailView.unit-detail-page-container {
+  background-color: #ffffff !important;
+}
+
+@media (max-width: 767.98px) {
+
+  /* Ruang bawah area scroll: 88 px = 52 sampai 66 px tinggi bar + 8 px bawah + jarak konten */
+  .landing-content-scroll,
+  .landing-page-view.has-saved-config .landing-content-scroll {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Bottom bar tab utama: gutter 8 px, jarak bawah 8 px, tinggi tetap 66 px */
+  #phoneShell .landing-bottom-bar,
+  #phoneShell .landing-bottom-bar.is-visible {
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    width: calc(100% - 16px) !important;
+    max-width: 440px !important;
+    min-height: 66px !important;
+  }
+
+  /* CTA Site Plan di dalam bar transparan: gutter 8 px, tinggi 52 px */
+  #phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar,
+  #phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar.is-visible {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    height: 52px !important;
+    padding: 0 !important;
+  }
+
+  #phoneShell:has(#panelSitePlan.is-active) .bottom-bar-siteplan-action {
+    padding: 0 8px !important;
+  }
+
+  /* Bottom bar detail unit: gutter 8 px, jarak bawah 8 px */
+  #unitDetailView .unit-detail-sticky-bar {
+    left: 8px !important;
+    right: 8px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Hilangkan padding bawah ganda pada kontainer halaman */
+  .unit-catalog-page-container,
+  .fasilitas-main-hub,
+  .fasilitas-subpage,
+  #panelFasilitas .fasilitas-subpage,
+  .surat-magazine-container,
+  #panelSuratCinta .surat-magazine-container,
+  .siteplan-page-container,
+  #panelSitePlan .siteplan-page-container {
+    padding-bottom: 0 !important;
+  }
+
+  #panelBeranda {
+    padding-bottom: 0 !important;
+  }
+
+  #panelBeranda .estate-footer-card {
+    margin-bottom: 0 !important;
+  }
+
+  #panelSitePlan {
+    padding-bottom: 0 !important;
+  }
+
+  #unitDetailView,
+  #unitDetailView.unit-detail-page-container {
+    padding-bottom: 0 !important;
+  }
+
+  #unitDetailView .unit-detail-dome-sheet.ud-body {
+    padding-bottom: 0 !important;
+  }
+}
+
+@media (min-width: 768px) {
+
+  /* Desktop: bar duduk 24 px dari bawah dan konten berhenti 28 px di atas bar */
+  #unitDetailView .unit-detail-sticky-bar {
+    left: 24px !important;
+    right: 24px !important;
+    bottom: 24px !important;
+  }
+
+  #unitDetailView,
+  #unitDetailView.unit-detail-page-container {
+    padding-bottom: 76px !important;
+  }
+
+  #unitDetailView .unit-detail-dome-sheet.ud-body {
+    padding-bottom: 0 !important;
+  }
+
+  #panelSitePlan {
+    padding-bottom: 76px !important;
+  }
+
+  #phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar,
+  #phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar.is-visible {
+    bottom: 24px !important;
+    min-height: 0 !important;
+    height: 52px !important;
+  }
+
+  #phoneShell:has(#panelSitePlan.is-active) .bottom-bar-siteplan-action {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+@media (min-width: 900px) {
+  #unitDetailView .unit-detail-sticky-bar {
+    left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+  }
+
+  #phoneShell:has(#panelSitePlan.is-active) .bottom-bar-siteplan-action {
+    padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .siteplan-page-container,
+  #panelSitePlan .siteplan-page-container {
+    padding-bottom: 0 !important;
+  }
+}
