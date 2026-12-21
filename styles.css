@@ -48385,7 +48385,7 @@ body {
   }
 }
 
-/* BOOKING WIZARD 4 LANGKAH */
+/* BOOKING UNIT */
 .booking-wizard-view {
   position: absolute;
   inset: 0;
@@ -48404,72 +48404,6 @@ body {
 
 .bw-scroll {
   padding-top: 16px;
-}
-
-.bw-stepper {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  margin-bottom: 16px;
-}
-
-.bw-step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  min-height: 56px;
-  padding: 6px 2px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: transparent;
-  font-family: var(--font-sans);
-  color: #5c6860;
-  cursor: pointer;
-}
-
-.bw-step-dot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  border: 1px solid rgba(17, 51, 42, 0.22);
-  background: #ffffff;
-  color: #11332a;
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.bw-step-label {
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1.25;
-  text-align: center;
-}
-
-.bw-step.is-active {
-  background: #f4ecdc;
-  border-color: rgba(157, 120, 55, 0.32);
-  color: #11332a;
-}
-
-.bw-step.is-active .bw-step-dot {
-  background: #11332a;
-  border-color: #11332a;
-  color: #f6e3b0;
-}
-
-.bw-step.is-done {
-  color: #7a5c24;
-}
-
-.bw-step.is-done .bw-step-dot {
-  background: #e5d3af;
-  border-color: rgba(157, 120, 55, 0.5);
-  color: #11332a;
 }
 
 .bw-card .auth-input:last-child {
@@ -48577,27 +48511,9 @@ body {
   accent-color: #11332a;
 }
 
-.bw-nav {
-  display: flex;
-  gap: 10px;
-  margin: 4px 0 12px;
-}
-
-.bw-nav .auth-secondary-btn,
-.bw-nav .auth-submit {
-  flex: 1;
-  margin: 0;
-}
-
 .bw-card .saved-item-row strong {
   text-align: right;
   word-break: break-word;
-}
-
-@media (min-width: 768px) {
-  .bw-step-label {
-    font-size: 11px;
-  }
 }
 
 /* ==========================================================================
@@ -50352,7 +50268,6 @@ body {
       "hero"
       "pending"
       "card"
-      "pendingbtn"
       "note"
       "logout";
     align-content: start;
@@ -50396,10 +50311,6 @@ body {
   }
   #authView.is-account-mode .auth-account-card {
     grid-area: card;
-  }
-  #authView.is-account-mode #authContinuePendingBtn {
-    grid-area: pendingbtn;
-    margin: 14px 0 0;
   }
   #authView.is-account-mode .auth-note {
     grid-area: note;
@@ -50470,7 +50381,6 @@ body {
       "hero logout"
       "pending pending"
       "card card"
-      "pendingbtn pendingbtn"
       "note note";
     align-content: start;
     justify-content: stretch;
@@ -50534,10 +50444,6 @@ body {
   }
   #authView.is-account-mode .auth-account-card {
     grid-area: card;
-  }
-  #authView.is-account-mode #authContinuePendingBtn {
-    grid-area: pendingbtn;
-    margin: 14px 0 0;
   }
   #authView.is-account-mode .auth-account-row {
     padding: 13px 18px;

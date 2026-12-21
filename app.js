@@ -13405,14 +13405,13 @@ function proceedBooking() {
   openBookingWizard(order);
 }
 
-const BOOKING_WIZARD_TOTAL_STEPS = 4;
 const BOOKING_SCHEME_LABELS = {
   'cash-keras': 'Cash Keras',
   'cash-12': 'Cash Tempo 12 Bulan',
   'cash-24': 'Cash Tempo 24 Bulan',
   'kpr': 'KPR'
 };
-let bookingWizardState = { open: false, step: 1, maxStep: 1, order: null };
+let bookingWizardState = { open: false, order: null };
 
 function getBookingSchemePriceMap(order) {
   const pricing = order && typeof getUnitActivePricing === 'function'
@@ -13460,18 +13459,13 @@ function getBookingWizardBuyer() {
   };
 }
 
-function validateBookingWizardStep(step) {
-  if (step === 1) {
-    const buyer = getBookingWizardBuyer();
-    if (buyer.name.length < 2) return 'Nama lengkap minimal 2 karakter.';
-    const digits = buyer.phone.replace(/\D/g, '');
-    if (digits.length < 9 || digits.length > 15) return 'Nomor WhatsApp harus 9 sampai 15 digit angka.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyer.email)) return 'Format email belum benar.';
-    return '';
-  }
-  if (step === 3) {
-    if (!document.querySelector('input[name="bwScheme"]:checked')) return 'Pilih salah satu skema pembayaran.';
-  }
+function validateBookingWizardForm() {
+  const buyer = getBookingWizardBuyer();
+  if (buyer.name.length < 2) return 'Nama lengkap minimal 2 karakter.';
+  const digits = buyer.phone.replace(/\D/g, '');
+  if (digits.length < 9 || digits.length > 15) return 'Nomor WhatsApp harus 9 sampai 15 digit angka.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyer.email)) return 'Format email belum benar.';
+  if (!document.querySelector('input[name="bwScheme"]:checked')) return 'Pilih salah satu skema pembayaran.';
   return '';
 }
 
@@ -13500,100 +13494,15 @@ function getBookingWizardDraft() {
   });
 }
 
-function renderBookingWizardSummary() {
-  const draft = getBookingWizardDraft();
-  if (!draft) return;
-  const buyer = draft.buyer || {};
-  setBookingWizardText('bwSummaryUnit', `${draft.clusterLabel} - Kavling ${draft.unitId}`);
-  setBookingWizardText('bwSummaryName', buyer.name);
-  setBookingWizardText('bwSummaryPhone', buyer.phone);
-  setBookingWizardText('bwSummaryEmail', buyer.email);
-  setBookingWizardText('bwSummaryCity', buyer.city);
-  setBookingWizardText('bwSummaryTier', draft.tierLabel);
-  setBookingWizardText('bwSummaryLt', draft.lt ? draft.lt + ' m²' : '-');
-  setBookingWizardText('bwSummaryLb', draft.lb ? draft.lb + ' m²' : '-');
-  const visitText = draft.visitPlan
-    ? `${draft.visitPlan}${draft.visitDate ? ', ' + formatBookingDateId(draft.visitDate) : ''}`
-    : '-';
-  setBookingWizardText('bwSummaryVisit', visitText);
-  setBookingWizardText('bwSummaryScheme', draft.schemeLabel);
-  setBookingWizardText('bwSummarySchemePrice', formatRupiahCur(draft.schemePrice || draft.price || 0));
-  setBookingWizardText('bwSummaryFee', formatRupiahCur(draft.bookingFee || BOOKING_FEE_VALUE));
-  const notesRow = document.getElementById('bwSummaryNotesRow');
-  if (notesRow) {
-    notesRow.style.display = draft.notes ? '' : 'none';
-    setBookingWizardText('bwSummaryNotes', draft.notes);
-  }
-}
-
-function setBookingWizardStep(step) {
-  const target = Math.min(Math.max(Number(step) || 1, 1), BOOKING_WIZARD_TOTAL_STEPS);
-  bookingWizardState.step = target;
-  bookingWizardState.maxStep = Math.max(bookingWizardState.maxStep || 1, target);
-  for (let s = 1; s <= BOOKING_WIZARD_TOTAL_STEPS; s++) {
-    const panel = document.getElementById('bookingWizardStep' + s);
-    if (panel) panel.style.display = s === target ? 'block' : 'none';
-  }
-  document.querySelectorAll('#bookingWizardStepper .bw-step').forEach((btn) => {
-    const stepNum = Number(btn.getAttribute('data-bw-step'));
-    btn.classList.toggle('is-active', stepNum === target);
-    btn.classList.toggle('is-done', stepNum < target);
-    btn.setAttribute('aria-selected', stepNum === target ? 'true' : 'false');
-  });
-  if (target === 4) renderBookingWizardSummary();
-  const prevBtn = document.getElementById('bwPrevBtn');
-  const nextBtn = document.getElementById('bwNextBtn');
-  if (prevBtn) prevBtn.style.display = target > 1 ? '' : 'none';
-  if (nextBtn) nextBtn.style.display = target < BOOKING_WIZARD_TOTAL_STEPS ? '' : 'none';
-  const scroll = document.querySelector('#bookingWizardView .auth-scroll');
-  if (scroll) scroll.scrollTop = 0;
-}
-
-function goToBookingWizardStep(step) {
-  if (!bookingWizardState.open) return;
-  const target = Math.min(Math.max(Number(step) || 1, 1), BOOKING_WIZARD_TOTAL_STEPS);
-  const current = bookingWizardState.step;
-  if (target === current) return;
-  if (target > current) {
-    for (let s = current; s < target; s++) {
-      const error = validateBookingWizardStep(s);
-      if (error) {
-        setBookingWizardError(error);
-        return;
-      }
-    }
-  }
-  setBookingWizardError('');
-  setBookingWizardStep(target);
-}
-
 function handleBookingWizardBack() {
   if (!bookingWizardState.open) return;
-  if (bookingWizardState.step > 1) {
-    setBookingWizardError('');
-    setBookingWizardStep(bookingWizardState.step - 1);
-    return;
-  }
   closeBookingWizard();
-}
-
-function nextBookingWizardStep() {
-  if (!bookingWizardState.open) return;
-  const step = bookingWizardState.step;
-  const error = validateBookingWizardStep(step);
-  if (error) {
-    setBookingWizardError(error);
-    return;
-  }
-  setBookingWizardError('');
-  if (step >= BOOKING_WIZARD_TOTAL_STEPS) return;
-  setBookingWizardStep(step + 1);
 }
 
 function openBookingWizard(order) {
   const view = document.getElementById('bookingWizardView');
   if (!view || !order) return;
-  bookingWizardState = { open: true, step: 1, maxStep: 1, order: order };
+  bookingWizardState = { open: true, order: order };
   const session = getAuthSession() || {};
   const pendingBuyer = order.buyer || {};
   const setValue = (id, value) => {
@@ -13641,7 +13550,8 @@ function openBookingWizard(order) {
 
   view.style.display = 'flex';
   view.setAttribute('aria-hidden', 'false');
-  setBookingWizardStep(1);
+  const scroll = view.querySelector('.auth-scroll');
+  if (scroll) scroll.scrollTop = 0;
   setTimeout(() => {
     const target = document.getElementById('bwName');
     if (target && !target.value) target.focus({ preventScroll: true });
@@ -13655,18 +13565,15 @@ function closeBookingWizard() {
   if (active && view.contains(active)) active.blur();
   view.style.display = 'none';
   view.setAttribute('aria-hidden', 'true');
-  bookingWizardState = { open: false, step: 1, maxStep: 1, order: null };
+  bookingWizardState = { open: false, order: null };
 }
 
 function confirmBookingWizard() {
   if (!bookingWizardState.open) return;
-  for (let s = 1; s < BOOKING_WIZARD_TOTAL_STEPS; s++) {
-    const error = validateBookingWizardStep(s);
-    if (error) {
-      setBookingWizardError(error);
-      setBookingWizardStep(s);
-      return;
-    }
+  const error = validateBookingWizardForm();
+  if (error) {
+    setBookingWizardError(error);
+    return;
   }
   const consent = document.getElementById('bwConsent');
   if (!consent || !consent.checked) {
@@ -13728,7 +13635,6 @@ function refreshAuthPendingUI() {
   const order = getPendingOrder();
   const chip = document.getElementById('authPendingChip');
   const text = document.getElementById('authPendingText');
-  const continueBtn = document.getElementById('authContinuePendingBtn');
   if (chip && text) {
     if (order) {
       text.textContent = `${order.clusterLabel} - Kavling ${order.unitId} - ${order.priceText}`;
@@ -13737,7 +13643,6 @@ function refreshAuthPendingUI() {
       chip.style.display = 'none';
     }
   }
-  if (continueBtn) continueBtn.style.display = order ? 'block' : 'none';
 }
 
 function setAuthError(elementId, message) {
@@ -14222,14 +14127,6 @@ function copyBookingSummary() {
   try { copied = document.execCommand('copy'); } catch (_) { }
   document.body.removeChild(area);
   setPayStatus(copied ? 'Ringkasan booking disalin.' : 'Gagal menyalin otomatis. Silakan salin manual dari halaman ini.');
-}
-
-function continuePendingOrder() {
-  if (!getAuthSession()) {
-    openAuthPage('login', { afterLogin: 'payment' });
-    return;
-  }
-  showPaymentPage();
 }
 
 function logoutUser() {

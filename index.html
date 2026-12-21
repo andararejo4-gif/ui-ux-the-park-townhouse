@@ -19,10 +19,10 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css" />
-  <link rel="stylesheet" href="styles.css?v=20261221_leaf_diagonal" />
-  <link rel="stylesheet" href="styles.css?v=20261221_leaf_diagonal" />
-  <link rel="stylesheet" href="styles.css?v=20261221_leaf_diagonal" />
-  <link rel="stylesheet" href="styles.css?v=20261221_leaf_diagonal" />
+  <link rel="stylesheet" href="styles.css?v=20261221_booking_single" />
+  <link rel="stylesheet" href="styles.css?v=20261221_booking_single" />
+  <link rel="stylesheet" href="styles.css?v=20261221_booking_single" />
+  <link rel="stylesheet" href="styles.css?v=20261221_booking_single" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -5596,8 +5596,6 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                     <strong id="authAccountPhone">-</strong>
                   </div>
                 </div>
-                <button type="button" class="auth-submit" id="authContinuePendingBtn" onclick="continuePendingOrder()"
-                  style="display: none;">Lanjutkan ke Pembayaran</button>
                 <button type="button" class="auth-secondary-btn" onclick="startNewBookingFromAccount()">Lihat Katalog
                   Unit</button>
                 <button type="button" class="auth-logout-btn" onclick="logoutUser()">
@@ -5720,7 +5718,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
       </div>
 
       <!-- ================================================================
-           BOOKING WIZARD (4 Langkah Penginputan Data Booking)
+           BOOKING UNIT (Form Pemesanan Satu Langkah)
            ================================================================ -->
       <div class="booking-wizard-view" id="bookingWizardView" style="display: none;" aria-hidden="true"
         role="dialog" aria-modal="true" aria-labelledby="bookingWizardTitle">
@@ -5737,195 +5735,124 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
         </div>
 
         <div class="auth-scroll bw-scroll">
-          <div class="bw-stepper" id="bookingWizardStepper" role="tablist" aria-label="Langkah booking">
-            <button type="button" class="bw-step is-active" data-bw-step="1" role="tab"
-              onclick="goToBookingWizardStep(1)">
-              <span class="bw-step-dot">1</span>
-              <span class="bw-step-label">Data Pemesan</span>
-            </button>
-            <button type="button" class="bw-step" data-bw-step="2" role="tab"
-              onclick="goToBookingWizardStep(2)">
-              <span class="bw-step-dot">2</span>
-              <span class="bw-step-label">Unit &amp; Kunjungan</span>
-            </button>
-            <button type="button" class="bw-step" data-bw-step="3" role="tab"
-              onclick="goToBookingWizardStep(3)">
-              <span class="bw-step-dot">3</span>
-              <span class="bw-step-label">Pembayaran</span>
-            </button>
-            <button type="button" class="bw-step" data-bw-step="4" role="tab"
-              onclick="goToBookingWizardStep(4)">
-              <span class="bw-step-dot">4</span>
-              <span class="bw-step-label">Konfirmasi</span>
-            </button>
+          <div class="auth-hero">
+            <span class="auth-eyebrow">FORM BOOKING</span>
+            <h3 class="auth-heading">Data Booking Unit</h3>
+            <p class="auth-sub">Lengkapi data pemesan, rencana kunjungan, dan skema pembayaran sekaligus, lalu
+              kirim ringkasan ke tim marketing The Park Townhouse.</p>
           </div>
 
           <div class="auth-error" id="bookingWizardError" role="alert" style="display: none;"></div>
 
-          <section class="bw-panel" id="bookingWizardStep1" data-bw-panel="1">
-            <div class="auth-hero">
-              <span class="auth-eyebrow">LANGKAH 1 DARI 4</span>
-              <h3 class="auth-heading">Data Pemesan</h3>
-              <p class="auth-sub">Lengkapi data calon pembeli agar tim marketing dapat menghubungi dan menyiapkan
-                dokumen booking unit pilihan Anda.</p>
-            </div>
-            <div class="pay-card bw-card">
-              <span class="pay-card-eyebrow">IDENTITAS PEMESAN</span>
-              <label class="auth-label" for="bwName">Nama Lengkap</label>
-              <input class="auth-input" type="text" id="bwName" autocomplete="name" placeholder="Nama sesuai KTP" />
-              <label class="auth-label" for="bwPhone">Nomor WhatsApp</label>
-              <input class="auth-input" type="tel" id="bwPhone" inputmode="tel" autocomplete="tel"
-                placeholder="08xxxxxxxxxx" />
-              <label class="auth-label" for="bwEmail">Email</label>
-              <input class="auth-input" type="email" id="bwEmail" inputmode="email" autocomplete="email"
-                placeholder="nama@email.com" />
-              <label class="auth-label" for="bwCity">Domisili</label>
-              <input class="auth-input" type="text" id="bwCity" autocomplete="address-level2"
-                placeholder="Kota atau kabupaten domisili" />
-            </div>
-          </section>
+          <div class="pay-card bw-card">
+            <span class="pay-card-eyebrow">DETAIL UNIT</span>
+            <p class="booking-unit-name" id="bwUnitName">-</p>
+            <div class="saved-item-row"><span>Paket</span><strong id="bwTier">-</strong></div>
+            <div class="saved-item-row"><span>Luas Tanah</span><strong id="bwLt">-</strong></div>
+            <div class="saved-item-row"><span>Luas Bangunan</span><strong id="bwLb">-</strong></div>
+            <div class="saved-item-row"><span>Harga Pricelist</span><strong id="bwPrice">-</strong></div>
+            <div class="saved-item-row"><span>Booking Fee</span><strong id="bwFee">-</strong></div>
+          </div>
 
-          <section class="bw-panel" id="bookingWizardStep2" data-bw-panel="2" style="display: none;">
-            <div class="auth-hero">
-              <span class="auth-eyebrow">LANGKAH 2 DARI 4</span>
-              <h3 class="auth-heading">Unit &amp; Kunjungan</h3>
-              <p class="auth-sub">Periksa unit yang Anda pilih, lalu tentukan rencana kunjungan ke Marketing Gallery
-                Sukoharjo.</p>
-            </div>
-            <div class="pay-card bw-card">
-              <span class="pay-card-eyebrow">DETAIL UNIT</span>
-              <p class="booking-unit-name" id="bwUnitName">-</p>
-              <div class="saved-item-row"><span>Paket</span><strong id="bwTier">-</strong></div>
-              <div class="saved-item-row"><span>Luas Tanah</span><strong id="bwLt">-</strong></div>
-              <div class="saved-item-row"><span>Luas Bangunan</span><strong id="bwLb">-</strong></div>
-              <div class="saved-item-row"><span>Harga Pricelist</span><strong id="bwPrice">-</strong></div>
-              <div class="saved-item-row"><span>Booking Fee</span><strong id="bwFee">-</strong></div>
-            </div>
-            <div class="pay-card bw-card">
-              <span class="pay-card-eyebrow">RENCANA KUNJUNGAN</span>
-              <div class="bw-options" role="radiogroup" aria-label="Rencana kunjungan">
-                <label class="bw-option">
-                  <input type="radio" name="bwVisitPlan" value="Survei Lokasi" checked />
-                  <span class="bw-option-body">
-                    <strong>Survei Lokasi</strong>
-                    <small>Datang langsung ke Marketing Gallery Sukoharjo.</small>
-                  </span>
-                </label>
-                <label class="bw-option">
-                  <input type="radio" name="bwVisitPlan" value="Video Call" />
-                  <span class="bw-option-body">
-                    <strong>Video Call Tur</strong>
-                    <small>Lihat rumah contoh dan kawasan secara langsung dari rumah.</small>
-                  </span>
-                </label>
-                <label class="bw-option">
-                  <input type="radio" name="bwVisitPlan" value="Konsultasi WhatsApp" />
-                  <span class="bw-option-body">
-                    <strong>Konsultasi WhatsApp</strong>
-                    <small>Tanya detail unit dan skema pembayaran lebih dahulu.</small>
-                  </span>
-                </label>
-              </div>
-              <label class="auth-label" for="bwVisitDate">Rencana Tanggal Kunjungan (opsional)</label>
-              <input class="auth-input" type="date" id="bwVisitDate" />
-              <label class="auth-label" for="bwNotes">Catatan Tambahan (opsional)</label>
-              <textarea class="auth-input bw-textarea" id="bwNotes" rows="3"
-                placeholder="Kebutuhan khusus atau pertanyaan untuk tim marketing"></textarea>
-            </div>
-          </section>
+          <div class="pay-card bw-card">
+            <span class="pay-card-eyebrow">DATA PEMESAN</span>
+            <label class="auth-label" for="bwName">Nama Lengkap</label>
+            <input class="auth-input" type="text" id="bwName" autocomplete="name" placeholder="Nama sesuai KTP" />
+            <label class="auth-label" for="bwPhone">Nomor WhatsApp</label>
+            <input class="auth-input" type="tel" id="bwPhone" inputmode="tel" autocomplete="tel"
+              placeholder="08xxxxxxxxxx" />
+            <label class="auth-label" for="bwEmail">Email</label>
+            <input class="auth-input" type="email" id="bwEmail" inputmode="email" autocomplete="email"
+              placeholder="nama@email.com" />
+            <label class="auth-label" for="bwCity">Domisili</label>
+            <input class="auth-input" type="text" id="bwCity" autocomplete="address-level2"
+              placeholder="Kota atau kabupaten domisili" />
+          </div>
 
-          <section class="bw-panel" id="bookingWizardStep3" data-bw-panel="3" style="display: none;">
-            <div class="auth-hero">
-              <span class="auth-eyebrow">LANGKAH 3 DARI 4</span>
-              <h3 class="auth-heading">Skema Pembayaran</h3>
-              <p class="auth-sub">Pilih skema pembayaran yang paling sesuai. Harga mengikuti pricelist aktif unit
-                pilihan Anda.</p>
-            </div>
-            <div class="pay-card bw-card">
-              <span class="pay-card-eyebrow">PILIH SKEMA</span>
-              <div class="bw-options" role="radiogroup" aria-label="Skema pembayaran">
-                <label class="bw-option">
-                  <input type="radio" name="bwScheme" value="cash-keras" checked />
-                  <span class="bw-option-body">
-                    <strong>Cash Keras</strong>
-                    <small>Pelunasan penuh dalam tempo 30 hari kalender.</small>
-                    <em class="bw-option-price" id="bwSchemePriceCash">-</em>
-                  </span>
-                </label>
-                <label class="bw-option">
-                  <input type="radio" name="bwScheme" value="cash-12" />
-                  <span class="bw-option-body">
-                    <strong>Cash Tempo 12 Bulan</strong>
-                    <small>Cicilan bertahap selama 12 bulan tanpa bank.</small>
-                    <em class="bw-option-price" id="bwSchemePriceTempo12">-</em>
-                  </span>
-                </label>
-                <label class="bw-option">
-                  <input type="radio" name="bwScheme" value="cash-24" />
-                  <span class="bw-option-body">
-                    <strong>Cash Tempo 24 Bulan</strong>
-                    <small>Cicilan bertahap selama 24 bulan tanpa bank.</small>
-                    <em class="bw-option-price" id="bwSchemePriceTempo24">-</em>
-                  </span>
-                </label>
-                <label class="bw-option">
-                  <input type="radio" name="bwScheme" value="kpr" />
-                  <span class="bw-option-body">
-                    <strong>KPR</strong>
-                    <small>Pembiayaan bank rekanan dengan uang muka dan tenor pilihan.</small>
-                    <em class="bw-option-price" id="bwSchemePriceKpr">-</em>
-                  </span>
-                </label>
-              </div>
-              <p class="bw-hint">Booking fee Rp 5.000.000 diperhitungkan sebagai pengurang uang muka apabila transaksi
-                berlanjut. Nominal akhir dikonfirmasi oleh tim marketing.</p>
-            </div>
-          </section>
-
-          <section class="bw-panel" id="bookingWizardStep4" data-bw-panel="4" style="display: none;">
-            <div class="auth-hero">
-              <span class="auth-eyebrow">LANGKAH 4 DARI 4</span>
-              <h3 class="auth-heading">Ringkasan &amp; Konfirmasi</h3>
-              <p class="auth-sub">Periksa kembali seluruh data booking sebelum dikirim ke tim marketing The Park
-                Townhouse.</p>
-            </div>
-            <div class="pay-card bw-card">
-              <span class="pay-card-eyebrow">RINGKASAN BOOKING</span>
-              <p class="booking-unit-name" id="bwSummaryUnit">-</p>
-              <div class="saved-item-row"><span>Nama Pemesan</span><strong id="bwSummaryName">-</strong></div>
-              <div class="saved-item-row"><span>WhatsApp</span><strong id="bwSummaryPhone">-</strong></div>
-              <div class="saved-item-row"><span>Email</span><strong id="bwSummaryEmail">-</strong></div>
-              <div class="saved-item-row"><span>Domisili</span><strong id="bwSummaryCity">-</strong></div>
-              <div class="saved-item-row"><span>Paket</span><strong id="bwSummaryTier">-</strong></div>
-              <div class="saved-item-row"><span>Luas Tanah</span><strong id="bwSummaryLt">-</strong></div>
-              <div class="saved-item-row"><span>Luas Bangunan</span><strong id="bwSummaryLb">-</strong></div>
-              <div class="saved-item-row"><span>Rencana Kunjungan</span><strong id="bwSummaryVisit">-</strong></div>
-              <div class="saved-item-row"><span>Skema Pembayaran</span><strong id="bwSummaryScheme">-</strong></div>
-              <div class="saved-item-row"><span>Harga Skema</span><strong id="bwSummarySchemePrice">-</strong></div>
-              <div class="saved-item-row"><span>Booking Fee</span><strong id="bwSummaryFee">-</strong></div>
-              <div class="saved-item-row" id="bwSummaryNotesRow" style="display: none;"><span>Catatan</span><strong
-                  id="bwSummaryNotes">-</strong></div>
-            </div>
-            <div class="pay-card bw-card">
-              <span class="pay-card-eyebrow">KONFIRMASI</span>
-              <label class="bw-consent" for="bwConsent">
-                <input type="checkbox" id="bwConsent" />
-                <span>Saya setuju dihubungi tim marketing PT Andara Rejo Makmur dan memahami bahwa booking fee
-                  dikonfirmasi setelah ketersediaan unit diverifikasi.</span>
+          <div class="pay-card bw-card">
+            <span class="pay-card-eyebrow">RENCANA KUNJUNGAN</span>
+            <div class="bw-options" role="radiogroup" aria-label="Rencana kunjungan">
+              <label class="bw-option">
+                <input type="radio" name="bwVisitPlan" value="Survei Lokasi" checked />
+                <span class="bw-option-body">
+                  <strong>Survei Lokasi</strong>
+                  <small>Datang langsung ke Marketing Gallery Sukoharjo.</small>
+                </span>
               </label>
-              <button type="button" class="auth-submit" onclick="confirmBookingWizard()">Konfirmasi Booking via
-                WhatsApp</button>
-              <button type="button" class="auth-secondary-btn" onclick="copyBookingWizardSummary()">Salin Ringkasan
-                Booking</button>
-              <p class="pay-status-line" id="bwStatusLine" role="status" aria-live="polite"></p>
+              <label class="bw-option">
+                <input type="radio" name="bwVisitPlan" value="Video Call" />
+                <span class="bw-option-body">
+                  <strong>Video Call Tur</strong>
+                  <small>Lihat rumah contoh dan kawasan secara langsung dari rumah.</small>
+                </span>
+              </label>
+              <label class="bw-option">
+                <input type="radio" name="bwVisitPlan" value="Konsultasi WhatsApp" />
+                <span class="bw-option-body">
+                  <strong>Konsultasi WhatsApp</strong>
+                  <small>Tanya detail unit dan skema pembayaran lebih dahulu.</small>
+                </span>
+              </label>
             </div>
-          </section>
+            <label class="auth-label" for="bwVisitDate">Rencana Tanggal Kunjungan (opsional)</label>
+            <input class="auth-input" type="date" id="bwVisitDate" />
+            <label class="auth-label" for="bwNotes">Catatan Tambahan (opsional)</label>
+            <textarea class="auth-input bw-textarea" id="bwNotes" rows="3"
+              placeholder="Kebutuhan khusus atau pertanyaan untuk tim marketing"></textarea>
+          </div>
 
-          <div class="bw-nav" id="bookingWizardNav">
-            <button type="button" class="auth-secondary-btn bw-nav-back" id="bwPrevBtn"
-              onclick="handleBookingWizardBack()">Kembali</button>
-            <button type="button" class="auth-submit bw-nav-next" id="bwNextBtn"
-              onclick="nextBookingWizardStep()">Lanjutkan</button>
+          <div class="pay-card bw-card">
+            <span class="pay-card-eyebrow">SKEMA PEMBAYARAN</span>
+            <div class="bw-options" role="radiogroup" aria-label="Skema pembayaran">
+              <label class="bw-option">
+                <input type="radio" name="bwScheme" value="cash-keras" checked />
+                <span class="bw-option-body">
+                  <strong>Cash Keras</strong>
+                  <small>Pelunasan penuh dalam tempo 30 hari kalender.</small>
+                  <em class="bw-option-price" id="bwSchemePriceCash">-</em>
+                </span>
+              </label>
+              <label class="bw-option">
+                <input type="radio" name="bwScheme" value="cash-12" />
+                <span class="bw-option-body">
+                  <strong>Cash Tempo 12 Bulan</strong>
+                  <small>Cicilan bertahap selama 12 bulan tanpa bank.</small>
+                  <em class="bw-option-price" id="bwSchemePriceTempo12">-</em>
+                </span>
+              </label>
+              <label class="bw-option">
+                <input type="radio" name="bwScheme" value="cash-24" />
+                <span class="bw-option-body">
+                  <strong>Cash Tempo 24 Bulan</strong>
+                  <small>Cicilan bertahap selama 24 bulan tanpa bank.</small>
+                  <em class="bw-option-price" id="bwSchemePriceTempo24">-</em>
+                </span>
+              </label>
+              <label class="bw-option">
+                <input type="radio" name="bwScheme" value="kpr" />
+                <span class="bw-option-body">
+                  <strong>KPR</strong>
+                  <small>Pembiayaan bank rekanan dengan uang muka dan tenor pilihan.</small>
+                  <em class="bw-option-price" id="bwSchemePriceKpr">-</em>
+                </span>
+              </label>
+            </div>
+            <p class="bw-hint">Booking fee Rp 5.000.000 diperhitungkan sebagai pengurang uang muka apabila transaksi
+              berlanjut. Nominal akhir dikonfirmasi oleh tim marketing.</p>
+          </div>
+
+          <div class="pay-card bw-card">
+            <span class="pay-card-eyebrow">KONFIRMASI</span>
+            <label class="bw-consent" for="bwConsent">
+              <input type="checkbox" id="bwConsent" />
+              <span>Saya setuju dihubungi tim marketing PT Andara Rejo Makmur dan memahami bahwa booking fee
+                dikonfirmasi setelah ketersediaan unit diverifikasi.</span>
+            </label>
+            <button type="button" class="auth-submit" onclick="confirmBookingWizard()">Konfirmasi Booking via
+              WhatsApp</button>
+            <button type="button" class="auth-secondary-btn" onclick="copyBookingWizardSummary()">Salin Ringkasan
+              Booking</button>
+            <p class="pay-status-line" id="bwStatusLine" role="status" aria-live="polite"></p>
           </div>
 
           <p class="auth-note">Data pemesan hanya digunakan tim marketing PT Andara Rejo Makmur untuk menindaklanjuti
@@ -6008,7 +5935,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
   <script src="assets/leaflet/leaflet.js"></script>
   <script src="assets/leaflet/leaflet.markercluster.js"></script>
-  <script src="app.js?v=20261221_leaf_diagonal"></script>
+  <script src="app.js?v=20261221_booking_single"></script>
 </body>
 
 </html>
