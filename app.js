@@ -4471,6 +4471,7 @@ function initPillarDialog() {
 
 function initLandingPage() {
   updateBottomBarVisibility();
+  scheduleLeafPrime();
   setTimeout(initBerandaLeafletMap, 300);
   buildClusterCarousel();
   switchBerandaShowcaseCluster('nagoya');
@@ -5388,8 +5389,10 @@ function resolveCatalogUnit(clusterKey, unitId) {
 }
 
 let unitDetailReturnTab = null;
+let unitDetailOpenedFromSaved = false;
+let unitDetailSavedOriginTab = null;
 
-function openUnitDetail(clusterKey, unitId) {
+function openUnitDetail(clusterKey, unitId, options) {
   playPageLoader();
   selectedLotId = unitId;
   selectedLotCluster = clusterKey || 'nagoya';
@@ -5404,6 +5407,9 @@ function openUnitDetail(clusterKey, unitId) {
   } else {
     unitDetailReturnTab = 'Unit';
   }
+  const fromSaved = !!(options && options.fromSaved);
+  unitDetailOpenedFromSaved = fromSaved;
+  unitDetailSavedOriginTab = fromSaved ? unitDetailReturnTab : null;
   const th = document.querySelector('.top-header'); if (th) th.style.display = 'none';
   const bgParallax = document.getElementById('parallaxBgStage'); if (bgParallax) bgParallax.style.display = 'none';
   const bgShutter = document.getElementById('transitionShutter'); if (bgShutter) bgShutter.style.display = 'none';
@@ -5865,13 +5871,31 @@ function closeUnitDetail() {
   const bottomBar = document.getElementById('landingBottomBar');
   const returnWidget = document.getElementById('floatingReturnWidget');
   const returnTab = unitDetailReturnTab;
+  const fromSaved = unitDetailOpenedFromSaved;
+  const savedOriginTab = unitDetailSavedOriginTab;
   unitDetailReturnTab = null;
+  unitDetailOpenedFromSaved = false;
+  unitDetailSavedOriginTab = null;
 
   if (detail) detail.style.setProperty('display', 'none', 'important');
   if (hub) hub.style.setProperty('display', 'flex', 'important');
   if (unitNavHeader) unitNavHeader.style.removeProperty('display');
   if (bottomBar) bottomBar.style.removeProperty('display');
   if (returnWidget) returnWidget.style.removeProperty('display');
+
+  if (fromSaved) {
+    const originTab = savedOriginTab || 'Beranda';
+    if (typeof applyLandingTabSwitch === 'function') {
+      applyLandingTabSwitch(originTab);
+    } else {
+      syncLandingNavbarVisibility();
+    }
+    if (typeof updateBottomBarVisibility === 'function') updateBottomBarVisibility();
+    const savedScroll = document.getElementById('landingScrollContent');
+    if (savedScroll) savedScroll.scrollTo({ top: 0, behavior: 'smooth' });
+    openSavedUnitsModal();
+    return;
+  }
 
   if (returnTab && returnTab !== 'Unit' && typeof switchLandingTab === 'function') {
     switchLandingTab(returnTab);
@@ -6773,11 +6797,12 @@ function syncLandingDesktopNavState(norm) {
 // Kept under the original storage key so returning visitors are not shown
 // the first-visit splash again after this transition redesign.
 const LEAF_SPLASH_STORAGE_KEY = 'theParkPetalSplashSeen_v1';
-const LEAF_NAV_TOTAL_MS = 1350;
-const LEAF_NAV_MAX_DELAY_MS = 560;
+const LEAF_NAV_LEAF_MS = 1020;
+const LEAF_NAV_STAGGER_MS = 420;
+const LEAF_NAV_TOTAL_MS = LEAF_NAV_LEAF_MS + LEAF_NAV_STAGGER_MS;
 const LEAF_SPLASH_TOTAL_MS = 2300;
-const LEAF_PAGE_SWAP_MS = 560;
-const LEAF_PAGE_ENTER_MS = 950;
+const LEAF_PAGE_SWAP_MS = 350;
+const LEAF_PAGE_ENTER_MS = 750;
 
 const LEAF_BODY_PATH = 'M50 9 C63 23 79 41 83 63 C87 85 77 107 61 119 C56 123 52 125 50 129 C48 125 44 123 39 119 C23 107 13 85 17 63 C21 41 37 23 50 9 Z';
 const LEAF_MIDRIB_PATH = 'M50 15 C50 45 50 88 50 126';
@@ -6808,15 +6833,21 @@ const LEAF_DEPTH_TIERS = [
   { cls: 'is-mid', min: 30, max: 44, share: 0.42 },
   { cls: 'is-far', min: 20, max: 30, share: 0.28 }
 ];
+// Japandi color palette: deep green #293831, natural #465447, olive highlight #747762
+const LEAF_COLOR_DEEP = '#293831';
+const LEAF_COLOR_NATURAL = '#465447';
+const LEAF_COLOR_HIGHLIGHT = '#747762';
 
 let leafLayerClearTimer = null;
-let leafFlightEndAt = 0;
 let leafFlightMode = null;
 let leafSwapTimer = null;
 let leafEnterTimer = null;
 let leafSplashHoldTimer = null;
 let leafSplashLeaveTimer = null;
 let leafSplashWelcomeTimer = null;
+let leafPrimed = false;
+let leafPrimeQueued = false;
+const leafMarkupCache = {};
 
 function leafPrefersReducedMotion() {
   return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -6831,19 +6862,54 @@ function leafSeedRandom(seed) {
 }
 
 function leafSvgMarkup(variant) {
-  const gradId = variant === 'b' ? 'lfLeafGradB' : variant === 'c' ? 'lfLeafGradC' : 'lfLeafGradA';
-  const veins = LEAF_VEIN_PATHS.map((d) => `<path d="${d}" />`).join('');
-  return `<svg viewBox="0 0 100 140" aria-hidden="true" focusable="false">`
+  const key = variant === 'b' ? 'b' : variant === 'c' ? 'c' : 'a';
+  if (leafMarkupCache[key]) return leafMarkupCache[key];
+  const gradName = variant === 'b' ? 'GradB' : variant === 'c' ? 'GradC' : 'GradA';
+  const markup = `<svg viewBox="0 0 100 140" aria-hidden="true" focusable="false">`
     + `<path d="${LEAF_BODY_PATH}" fill="#11332a" opacity="0.1" transform="translate(3 5)" />`
-    + `<path d="${LEAF_BODY_PATH}" fill="url(#${gradId})" />`
+    + `<path d="${LEAF_BODY_PATH}" fill="url(#${gradName})" />`
     + `<path d="${LEAF_BODY_PATH}" fill="url(#lfLeafShadeGrad)" />`
     + `<ellipse cx="40" cy="42" rx="7" ry="15" transform="rotate(-22 40 42)" fill="#ffffff" opacity="0.15" />`
     + `<path d="${LEAF_LIGHT_PATH}" fill="#ffffff" opacity="0.14" />`
-    + `<g fill="none" stroke="#33512f" stroke-opacity="0.3" stroke-width="1.1" stroke-linecap="round">${veins}</g>`
+    + `<g fill="none" stroke="#33512f" stroke-opacity="0.3" stroke-width="1.1" stroke-linecap="round">${LEAF_VEIN_PATHS.map((d) => `<path d="${d}" />`).join('')}</g>`
     + `<path d="${LEAF_MIDRIB_PATH}" fill="none" stroke="#33512f" stroke-opacity="0.36" stroke-width="1.5" stroke-linecap="round" />`
-    + `<path d="${LEAF_STEM_PATH}" fill="none" stroke="#6f7f4e" stroke-width="2.4" stroke-linecap="round" />`
-    + `<path d="${LEAF_BODY_PATH}" fill="none" stroke="#9d7837" stroke-opacity="0.26" stroke-width="1" />`
+    + `<path d="${LEAF_STEM_PATH}" fill="none" stroke="#747762" stroke-width="2.4" stroke-linecap="round" />`
+    + `<path d="${LEAF_BODY_PATH}" fill="none" stroke="#747762" stroke-opacity="0.26" stroke-width="1" />`
     + '</svg>';
+  leafMarkupCache[key] = markup;
+  return markup;
+}
+
+function primeLeafNav() {
+  if (leafPrimed) return;
+  leafPrimed = true;
+  ['a', 'b', 'c'].forEach((v) => leafSvgMarkup(v));
+  const layer = document.getElementById('leafNavLayer');
+  const field = document.getElementById('leafNavField');
+  if (!layer || !field || leafPrefersReducedMotion()) return;
+  // Paint one leaf of each gradient behind an almost transparent layer so
+  // gradients and blur filters are rasterized before the first navigation tap.
+  field.innerHTML = ['a', 'b', 'c'].map((v) => (
+    `<span class="leaf-nav-leaf is-mid" style="--leaf-size:28px;left:0;top:0">${leafSvgMarkup(v)}</span>`
+  )).join('');
+  layer.classList.add('is-priming');
+  void layer.offsetWidth;
+  requestAnimationFrame(() => {
+    layer.classList.remove('is-priming');
+    if (!layer.classList.contains('is-running')) {
+      cancelLeafField(field);
+      field.textContent = '';
+    }
+  });
+}
+
+function scheduleLeafPrime() {
+  if (leafPrimed || leafPrimeQueued) return;
+  leafPrimeQueued = true;
+  setTimeout(() => {
+    leafPrimeQueued = false;
+    primeLeafNav();
+  }, 140);
 }
 
 function cancelLeafField(container) {
@@ -6857,13 +6923,13 @@ function buildLeafField(container, options) {
   if (!container) return 0;
   const opts = options || {};
   const mode = opts.mode === 'drift' ? 'drift' : opts.mode === 'splash' ? 'splash' : 'sweep';
-  const totalMs = opts.totalMs || LEAF_NAV_TOTAL_MS;
+  const totalMs = opts.totalMs || LEAF_NAV_LEAF_MS;
   const vw = window.innerWidth || document.documentElement.clientWidth || 390;
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
   const rand = leafSeedRandom(mode === 'drift' ? 20261237 : mode === 'splash' ? 20261231 : 20261221);
   const sizeScale = Math.min(1.55, Math.max(0.82, vw / 900 + 0.52));
   const count = mode === 'drift' ? 7 : mode === 'splash' ? 12 : (vw < 600 ? 28 : 36);
-  const maxDelay = mode === 'drift' ? 80 : mode === 'splash' ? 420 : LEAF_NAV_MAX_DELAY_MS;
+  const staggerMs = mode === 'drift' ? 70 : mode === 'splash' ? 420 : LEAF_NAV_STAGGER_MS;
   const frag = document.createDocumentFragment();
   const anims = [];
   let maxEnd = 0;
@@ -6894,83 +6960,50 @@ function buildLeafField(container, options) {
 
     // Start beyond the right edge, spread across the full height with a bit
     // of overshoot, and exit past the top-left corner.
-    const startX = vw + size * 0.9 + rand() * vw * 0.12;
-    const startY = vh * (-0.18 + rand() * 1.24);
-    const endX = -(size * 1.4 + rand() * vw * 0.18);
-    const endY = -(size * 1.4 + rand() * vh * 0.2);
+    const startX = vw + size * 0.9 + rand() * vw * 0.1;
+    const startY = vh * (-0.16 + rand() * 1.32);
+    const endX = -(size * 1.4 + rand() * vw * 0.16);
+    const endY = -(size * 1.4 + rand() * vh * 0.18);
     const dx = endX - startX;
     const dy = endY - startY;
-    const len = Math.hypot(dx, dy) || 1;
-    const normalX = -dy / len;
-    const normalY = dx / len;
-    // Slow drift rotation: the leaf turns gently across the whole flight.
-    const r0 = -46 + rand() * 74;
-    const r1 = r0 + (rand() - 0.5) * 92;
-    const rMid = (r0 + r1) / 2 + (rand() - 0.5) * 16;
-    const rDwell = r0 + (r1 - r0) * 0.12;
-    const rNearExit = r0 + (r1 - r0) * 0.86;
-    const s0 = 0.9 + rand() * 0.1;
-    const sMid = 1.02 + rand() * 0.04;
-    const s1 = 0.96 + rand() * 0.08;
+    const r0 = -42 + rand() * 68;
+    const r1 = r0 + (rand() - 0.5) * 60;
+    const s0 = 0.92 + rand() * 0.08;
+    const s1 = s0 + (rand() - 0.5) * 0.08;
     const opBase = depth.cls === 'is-far' ? 0.74 : depth.cls === 'is-near' ? 0.96 : 0.9;
     const op = opBase * (0.92 + rand() * 0.08);
-    const duration = mode === 'drift' ? 720 + Math.round(rand() * 120)
-      : totalMs + Math.round((rand() - 0.5) * (mode === 'splash' ? 420 : 260));
-    const delay = Math.round(((i + rand() * 0.8) / count) * maxDelay);
+    const jitter = mode === 'splash' ? 300 : mode === 'drift' ? 120 : 24;
+    const duration = Math.round((mode === 'drift' ? 760 : totalMs) + (rand() - 0.5) * jitter);
+    // Even stagger keeps the stream steady: the first leaf starts at once and
+    // every following leaf enters after the same short interval.
+    // First leaf has 0 delay, subsequent leaves have staggered delays.
+    const delay = Math.round((i / Math.max(1, count - 1)) * staggerMs);
 
-    const arc = (rand() - 0.5) * Math.min(vw, vh) * (mode === 'drift' ? 0.09 : 0.14);
-    const rel = (t) => {
-      const bend = Math.sin(Math.PI * t) * arc;
-      const px = dx * t + normalX * bend;
-      const py = dy * t + normalY * bend;
-      return `${px.toFixed(1)}px, ${py.toFixed(1)}px, 0`;
-    };
-    // Position the element at its start point so layout stays at 0,0.
-    el.style.left = `${startX.toFixed(1)}px`;
-    el.style.top = `${startY.toFixed(1)}px`;
+    // Move animation: travel from right edge to top-left exit with rotation and scale
+    const move = el.animate([
+      { transform: `translate3d(0px, 0px, 0) rotate(${r0.toFixed(1)}deg) scale(${s0.toFixed(2)})` },
+      { transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) rotate(${r1.toFixed(1)}deg) scale(${s1.toFixed(2)})` }
+    ], {
+      duration,
+      delay,
+      easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+      fill: 'both'
+    });
 
-    const keyframes = [
-      {
-        offset: 0,
-        transform: `translate3d(0px, 0px, 0) rotate(${r0.toFixed(1)}deg) scale(${s0.toFixed(2)})`,
-        opacity: 0,
-        easing: 'cubic-bezier(0.24, 0.5, 0.34, 1)'
-      },
-      {
-        offset: 0.08,
-        transform: `translate3d(${rel(0.1)}) rotate(${rDwell.toFixed(1)}deg) scale(${s0.toFixed(2)})`,
-        opacity: op.toFixed(2),
-        easing: 'cubic-bezier(0.28, 0.34, 0.38, 0.9)'
-      },
-      {
-        offset: 0.46,
-        transform: `translate3d(${rel(0.46)}) rotate(${rMid.toFixed(1)}deg) scale(${sMid.toFixed(2)})`,
-        opacity: op.toFixed(2),
-        easing: 'cubic-bezier(0.32, 0.42, 0.36, 1)'
-      },
-      {
-        offset: 0.84,
-        transform: `translate3d(${rel(0.84)}) rotate(${rNearExit.toFixed(1)}deg) scale(${s1.toFixed(2)})`,
-        opacity: op.toFixed(2),
-        easing: 'cubic-bezier(0.4, 0.1, 0.5, 0.95)'
-      },
-      {
-        offset: 1,
-        transform: `translate3d(${rel(1)}) rotate(${r1.toFixed(1)}deg) scale(${s1.toFixed(2)})`,
-        opacity: 0
-      }
-    ];
-
-    frag.appendChild(el);
-    try {
-      const anim = el.animate(keyframes, {
-        duration,
-        delay,
-        easing: 'linear',
-        fill: 'both'
-      });
-      anims.push(anim);
-    } catch (_) { }
+    // Fade in quickly: start opaque, fade out near the end, so leaves are
+    // clearly visible during most of the flight.
+    const fade = el.animate([
+      { offset: 0, opacity: 1 },
+      { offset: 0.22, opacity: 1 },
+      { offset: 0.78, opacity: 0.15 },
+      { offset: 1, opacity: 0 }
+    ], {
+      duration,
+      delay,
+      easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+      fill: 'both'
+    });
+    anims.push(move, fade);
     maxEnd = Math.max(maxEnd, duration + delay);
   }
 
@@ -6983,11 +7016,9 @@ function startLeafFlight(mode, totalMs) {
   const layer = document.getElementById('leafNavLayer');
   const field = document.getElementById('leafNavField');
   if (!layer || !field || leafPrefersReducedMotion()) return 0;
-  const now = (window.performance && performance.now) ? performance.now() : Date.now();
-  if (leafLayerClearTimer && now < leafFlightEndAt - 420) return 0;
   if (leafLayerClearTimer) { clearTimeout(leafLayerClearTimer); leafLayerClearTimer = null; }
   cancelLeafField(field);
-  layer.classList.remove('is-running');
+  layer.classList.remove('is-running', 'is-priming');
   void layer.offsetWidth;
   layer.classList.add('is-running');
   const maxEnd = buildLeafField(field, { mode, totalMs });
@@ -6996,19 +7027,18 @@ function startLeafFlight(mode, totalMs) {
     return 0;
   }
   leafFlightMode = mode;
-  leafFlightEndAt = now + maxEnd;
   leafLayerClearTimer = setTimeout(() => {
     layer.classList.remove('is-running');
     cancelLeafField(field);
     field.textContent = '';
     leafLayerClearTimer = null;
     leafFlightMode = null;
-  }, maxEnd + 80);
+  }, maxEnd + 90);
   return maxEnd;
 }
 
 function playLeafSweep() {
-  return startLeafFlight('sweep', LEAF_NAV_TOTAL_MS);
+  return startLeafFlight('sweep', LEAF_NAV_LEAF_MS);
 }
 
 function playLeafDrift() {
@@ -7203,16 +7233,17 @@ function switchLandingTab(tabName, btnEl) {
   clearLeafPanelClasses();
 
   // A tap during a running transition resolves at once, so fast taps land on
-  // the last choice without stacking a second leaf flight.
+  // the last choice, then restart the leaf sweep from the newest tap.
   if (busy) {
     applyLandingTabSwitch(tabName, btnEl);
+    if (!reduced) playLeafSweep();
     const next = document.querySelector('.landing-tab-panel.is-active');
     if (next) {
       next.classList.add('is-leaf-in');
       leafEnterTimer = setTimeout(() => {
         next.classList.remove('is-leaf-in');
         leafEnterTimer = null;
-      }, reduced ? 260 : LEAF_PAGE_ENTER_MS + 40);
+      }, reduced ? 260 : LEAF_PAGE_ENTER_MS + 60);
     }
     return;
   }
@@ -7229,7 +7260,7 @@ function switchLandingTab(tabName, btnEl) {
     leafEnterTimer = setTimeout(() => {
       document.querySelectorAll('.landing-tab-panel.is-leaf-in').forEach((p) => p.classList.remove('is-leaf-in'));
       leafEnterTimer = null;
-    }, reduced ? 260 : LEAF_PAGE_ENTER_MS + 40);
+    }, reduced ? 260 : LEAF_PAGE_ENTER_MS + 60);
   }, reduced ? 140 : LEAF_PAGE_SWAP_MS);
 }
 
@@ -8836,7 +8867,7 @@ function compareSavedUnits() {
 
 function openUnitDetailFromSaved(clusterKey, unitId) {
   closeSavedUnitsModal();
-  openUnitDetail(clusterKey, unitId);
+  openUnitDetail(clusterKey, unitId, { fromSaved: true });
 }
 
 function openSavedUnitsModal() {
@@ -8864,6 +8895,7 @@ function closeSavedUnitsModal(e) {
   if (active && modal.contains(active)) active.blur();
   modal.style.display = 'none';
   modal.setAttribute('aria-hidden', 'true');
+  if (typeof updateBottomBarVisibility === 'function') updateBottomBarVisibility();
 }
 
 function renderSavedUnitsDrawer() {

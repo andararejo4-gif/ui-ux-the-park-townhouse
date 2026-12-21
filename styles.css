@@ -10515,7 +10515,11 @@ textarea,
 }
 
 .bottom-nav-tab:hover {
-  background: rgba(223, 185, 109, 0.08);
+  color: #dfb96d;
+}
+
+.bottom-nav-tab.is-active {
+  background: radial-gradient(ellipse 78% 92% at 50% 38%, rgba(223, 185, 109, 0.16) 0%, rgba(223, 185, 109, 0.06) 48%, rgba(223, 185, 109, 0) 74%);
 }
 
 .bottom-nav-tab:active {
@@ -10557,7 +10561,7 @@ textarea,
 /* Active Tab: Brand Gold Circle Highlight matching Japandi Palette */
 .bottom-nav-tab.is-active .b-icon {
   background: linear-gradient(135deg, #dfb96d 0%, #c59b48 100%) !important;
-  box-shadow: 0 0 12px rgba(223, 185, 109, 0.32), 0 3px 10px rgba(223, 185, 109, 0.22) !important;
+  box-shadow: 0 2px 5px rgba(9, 24, 19, 0.22), 0 0 8px rgba(223, 185, 109, 0.16) !important;
   transform: translateY(-1px);
 }
 
@@ -18111,7 +18115,11 @@ textarea,
   }
 
   .landing-bottom-bar .bottom-nav-tab:hover {
-    background: rgba(223, 185, 109, 0.08);
+    color: #dfb96d;
+  }
+
+  .landing-bottom-bar .bottom-nav-tab.is-active {
+    background: radial-gradient(ellipse 78% 92% at 50% 38%, rgba(223, 185, 109, 0.16) 0%, rgba(223, 185, 109, 0.06) 48%, rgba(223, 185, 109, 0) 74%);
   }
 
   .landing-bottom-bar .bottom-nav-tab:hover .b-icon svg {
@@ -18124,7 +18132,7 @@ textarea,
 
   .landing-bottom-bar .bottom-nav-tab.is-active .b-icon {
     background: linear-gradient(135deg, #dfb96d 0%, #c59b48 100%) !important;
-    box-shadow: 0 0 12px rgba(223, 185, 109, 0.32), 0 3px 10px rgba(223, 185, 109, 0.22) !important;
+    box-shadow: 0 2px 5px rgba(9, 24, 19, 0.22), 0 0 8px rgba(223, 185, 109, 0.16) !important;
     transform: translateY(-1px);
   }
 
@@ -47844,11 +47852,11 @@ body {
 }
 
 .saved-units-page .suc-title {
-  font-family: var(--font-brand);
-  font-size: 22px;
+  font-family: var(--font-sans);
+  font-size: 16px;
   font-weight: 700;
   color: #11332a;
-  line-height: 1.08;
+  line-height: 1.3;
   letter-spacing: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -47988,7 +47996,7 @@ body {
 
 .saved-units-page .suc-price-label {
   font-family: var(--font-sans);
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -47998,11 +48006,11 @@ body {
 
 .saved-units-page .suc-price {
   font-family: var(--font-sans);
-  font-size: 25px;
+  font-size: 18px;
   font-weight: 700;
   color: #11332a;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -48041,7 +48049,7 @@ body {
   min-height: 44px;
   border-radius: 12px;
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.01em;
   display: inline-flex;
@@ -48110,7 +48118,7 @@ body {
 
 .saved-units-page .spb-count {
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #f7ecd6;
   line-height: 1.3;
@@ -48139,7 +48147,7 @@ body {
   background: linear-gradient(135deg, #e9c878 0%, #d9ac4e 100%);
   color: #143329;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.01em;
   text-decoration: none;
@@ -48181,8 +48189,8 @@ body {
 }
 
 .saved-units-page .saved-empty-title {
-  font-family: var(--font-brand);
-  font-size: 24px;
+  font-family: var(--font-sans);
+  font-size: 17px;
   font-weight: 700;
   color: #11332a;
   margin: 0;
@@ -48261,11 +48269,11 @@ body {
   }
 
   .saved-units-page .suc-title {
-    font-size: 20px;
+    font-size: 15px;
   }
 
   .saved-units-page .suc-price {
-    font-size: 22px;
+    font-size: 16px;
   }
 
   .saved-units-page .suc-cicilan {
@@ -48273,7 +48281,7 @@ body {
   }
 
   .saved-units-page .suc-btn {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .saved-units-page .saved-page-bottombar {
@@ -50740,6 +50748,15 @@ body {
   visibility: visible;
 }
 
+.leaf-nav-layer.is-priming {
+  visibility: visible;
+  opacity: 0.001;
+}
+
+.leaf-nav-layer.is-priming .leaf-nav-leaf {
+  opacity: 1;
+}
+
 /* Diagonal white veil moving with the wind, right edge to top-left corner. */
 .leaf-nav-layer::before {
   content: "";
@@ -50762,7 +50779,7 @@ body {
 }
 
 .leaf-nav-layer.is-running::before {
-  animation: leafVeilSweep 1.95s cubic-bezier(0.32, 0.06, 0.3, 1) both;
+  animation: leafVeilSweep 1.52s cubic-bezier(0.32, 0.06, 0.3, 1) both;
 }
 
 @keyframes leafVeilSweep {
@@ -50823,12 +50840,12 @@ body {
 .landing-tab-panel.is-leaf-out {
   animation: none !important;
   opacity: 0 !important;
-  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.22, 1) !important;
+  transition: opacity 0.38s cubic-bezier(0.37, 0, 0.63, 1) !important;
   pointer-events: none !important;
 }
 
 .landing-tab-panel.is-leaf-in {
-  animation: leafPanelIn 0.95s cubic-bezier(0.22, 0.62, 0.25, 1) both !important;
+  animation: leafPanelIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
 }
 
 @keyframes leafPanelIn {
