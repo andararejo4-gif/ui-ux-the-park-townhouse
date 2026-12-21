@@ -6804,6 +6804,11 @@ const LEAF_SPLASH_TOTAL_MS = 2300;
 const LEAF_PAGE_SWAP_MS = 350;
 const LEAF_PAGE_ENTER_MS = 750;
 
+// Japandi color palette leaves
+const LEAF_COLOR_DEEP = '#293831';
+const LEAF_COLOR_NATURAL = '#465447';
+const LEAF_COLOR_HIGHLIGHT = '#747762';
+
 const LEAF_BODY_PATH = 'M50 9 C63 23 79 41 83 63 C87 85 77 107 61 119 C56 123 52 125 50 129 C48 125 44 123 39 119 C23 107 13 85 17 63 C21 41 37 23 50 9 Z';
 const LEAF_MIDRIB_PATH = 'M50 15 C50 45 50 88 50 126';
 const LEAF_STEM_PATH = 'M50 128 C50 132 49.5 135 49 138';
@@ -6833,13 +6838,8 @@ const LEAF_DEPTH_TIERS = [
   { cls: 'is-mid', min: 30, max: 44, share: 0.42 },
   { cls: 'is-far', min: 20, max: 30, share: 0.28 }
 ];
-// Japandi color palette: deep green #293831, natural #465447, olive highlight #747762
-const LEAF_COLOR_DEEP = '#293831';
-const LEAF_COLOR_NATURAL = '#465447';
-const LEAF_COLOR_HIGHLIGHT = '#747762';
-
-let leafLayerClearTimer = null;
 let leafFlightMode = null;
+let leafLayerClearTimer = null;
 let leafSwapTimer = null;
 let leafEnterTimer = null;
 let leafSplashHoldTimer = null;
@@ -6864,18 +6864,14 @@ function leafSeedRandom(seed) {
 function leafSvgMarkup(variant) {
   const key = variant === 'b' ? 'b' : variant === 'c' ? 'c' : 'a';
   if (leafMarkupCache[key]) return leafMarkupCache[key];
-  const gradName = variant === 'b' ? 'GradB' : variant === 'c' ? 'GradC' : 'GradA';
-  const markup = `<svg viewBox="0 0 100 140" aria-hidden="true" focusable="false">`
-    + `<path d="${LEAF_BODY_PATH}" fill="#11332a" opacity="0.1" transform="translate(3 5)" />`
-    + `<path d="${LEAF_BODY_PATH}" fill="url(#${gradName})" />`
-    + `<path d="${LEAF_BODY_PATH}" fill="url(#lfLeafShadeGrad)" />`
-    + `<ellipse cx="40" cy="42" rx="7" ry="15" transform="rotate(-22 40 42)" fill="#ffffff" opacity="0.15" />`
-    + `<path d="${LEAF_LIGHT_PATH}" fill="#ffffff" opacity="0.14" />`
-    + `<g fill="none" stroke="#33512f" stroke-opacity="0.3" stroke-width="1.1" stroke-linecap="round">${LEAF_VEIN_PATHS.map((d) => `<path d="${d}" />`).join('')}</g>`
-    + `<path d="${LEAF_MIDRIB_PATH}" fill="none" stroke="#33512f" stroke-opacity="0.36" stroke-width="1.5" stroke-linecap="round" />`
-    + `<path d="${LEAF_STEM_PATH}" fill="none" stroke="#747762" stroke-width="2.4" stroke-linecap="round" />`
-    + `<path d="${LEAF_BODY_PATH}" fill="none" stroke="#747762" stroke-opacity="0.26" stroke-width="1" />`
-    + '</svg>';
+  // Use solid Japandi colors: deep green #293831, natural #465447, olive #747762
+  const fillColor = key === 'b' ? LEAF_COLOR_NATURAL : key === 'c' ? LEAF_COLOR_HIGHLIGHT : LEAF_COLOR_DEEP;
+  const markup = `<svg viewBox="0 0 100 140" aria-hidden="true" focusable="false" style="color: ${fillColor}">
+    <path d="${LEAF_BODY_PATH}" />
+    <path d="${LEAF_MIDRIB_PATH}" style="stroke: #33512f; stroke-width: 1.5; stroke-linecap: round" />
+    <path d="${LEAF_STEM_PATH}" style="stroke: ${LEAF_COLOR_HIGHLIGHT}; stroke-width: 2.4; stroke-linecap: round" />
+    <path d="${LEAF_LIGHT_PATH}" style="opacity: 0.14" />
+  </svg>`;
   leafMarkupCache[key] = markup;
   return markup;
 }

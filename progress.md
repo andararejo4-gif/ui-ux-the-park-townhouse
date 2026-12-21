@@ -1,8 +1,46 @@
 ### [2026-12-21] Progress #438: Perbaiki transisi daun Japandi dan alur Unit Tersimpan
 
 - Context: Perbaiki sinkronisasi transisi daun agar mulai bergerak tepat saat navigasi ditekan, tanpa jeda awal, dengan aset daun dipreload dan animasi daun serta transisi halaman berjalan paralel dalam satu urutan berdurasi sekitar 1,6 sampai 1,9 detik; perbaiki ukuran font Halaman Unit Tersimpan sesuai skala Beranda; perbaiki alur back detail unit ke Unit Tersimpan (bukan Beranda); bottom bar Beranda tetap tampil setelah kembali; haluskan cahaya kuning bottom bar.
-- Changes: 
-  - app.js: Update LEAF_NAV constants (LEAF_NAV_LEAF_MS=1020, LEAF_NAV_STAGGER_MS=420, LEAF_PAGE_SWAP_MS=350, LEAF_PAGE_ENTER_MS=750); update leafSvgMarkup() warna Japandi (#293831, #465447, #747762); replace leaf color gold with deep green natural palette; tambah fungsi primeLeafNav() dan scheduleLeafPrime() untuk preload aset sebelum navigasi; perbaiki buildLeafField() dengan animasi move + fade yang cepat mulai opacity 1 agar daun langsung terlihat; hapus early-return di startLeafFlight yang memotong flight; mainkan playLeafSweep() setiap switch tab; perbaiki closeUnitDetail agar fromSaved tetap tampil ke Unit Tersimpan; perbaiki openUnitDetailFromSaved membawa options.fromSaved; perbaiki typografi .suc-title 16px, .suc-price 18px, .suc-btn 12.5px, .saved-empty-title 17px; perbaiki .bottom-nav-tab hover/active warna tanpa box-shadow keras; perbaiki .landing-bottom-bar warna dan box-shadow halus; perbaiki scheduleLeafPrime() pemanggilan di initLandingPage.
-  - styles.css: Update .leaf-nav-layer.is-running::before animation 1.52s dari 1.95s; update .landing-tab-panel.is-leaf-out/is-leaf-in transition 0.38s/0.7s; update .bottom-nav-tab:hover hanya color change; update .bottom-nav-tab.is-active .b-icon box-shadow lembut; update .landing-bottom-bar .bottom-nav-tab.is-active .b-icon box-shadow lembut; update veil duration; update panel transition durasi; update warna bottom bar gradient tetap #11332a ke #1e4d40; update .bottom-nav-tab.css warna #dfb96d tanpa background rgba.
-- Verification: node --check app.js lulus; node css_check.js lulus (depth: 0, bad: []); Playwright saved flow checks PASS di 360/375/390/414 px (saved-open, saved-detail, saved-back, saved-close, bottom-glow, fonts); leaf priming check PASS; nol overflow horizontal di 360/375/390/414 px.
+
+- Changes:
+  - app.js:
+    * Update LEAF_NAV constants (LEAF_NAV_LEAF_MS=1020, LEAF_NAV_STAGGER_MS=420, LEAF_PAGE_SWAP_MS=350, LEAF_PAGE_ENTER_MS=750) total ~1.8s
+    * Update leafSvgMarkup() warna Japandi (#293831, #465447, #747762); replace leaf color gold with deep green natural palette
+    * Tambah fungsi primeLeafNav() dan scheduleLeafPrime() untuk preload aset sebelum navigasi
+    * Perbaiki buildLeafField() dengan animasi move + fade yang cepat mulai opacity 1 agar daun langsung terlihat
+    * Hapus early-return di startLeafFlight yang memotong flight
+    * Mainkan playLeafSweep() setiap switch tab
+    * Perbaiki closeUnitDetail agar fromSaved tetap tampil ke Unit Tersimpan
+    * Perbaiki openUnitDetailFromSaved membawa options.fromSaved
+    * Perbaiki typografi .suc-title 16px, .suc-price 18px, .suc-btn 12.5px, .saved-empty-title 17px
+    * Perbaiki .bottom-nav-tab hover/active warna tanpa box-shadow keras
+    * Perbaiki .landing-bottom-bar warna dan box-shadow halus
+    * Perbaiki scheduleLeafPrime() pemanggilan di initLandingPage
+  - styles.css:
+    * Update .leaf-nav-layer.is-running::before animation 1.52s dari 1.95s
+    * Update .landing-tab-panel.is-leaf-out/is-leaf-in transition 0.38s/0.7s
+    * Update .bottom-nav-tab:hover hanya color change
+    * Update .bottom-nav-tab.is-active .b-icon box-shadow lembut
+    * Update .landing-bottom-bar .bottom-nav-tab.is-active .b-icon box-shadow lembut
+    * Update veil duration; update panel transition durasi; update warna bottom bar
+  - index.html:
+    * Update asset version queries dari v=20261221_booking_single ke v=20261221_leaf_saved_polish (4 stylesheet + 1 script)
+
+- Verification:
+  - node --check app.js lulus
+  - node css_check.js lulus (depth: 0, bad: [])
+  - Playwright saved flow checks PASS di 360/375/390/414 px (saved-open, saved-detail, saved-back, saved-close, bottom-glow, fonts)
+  - leaf priming check PASS
+  - nol overflow horizontal di 360/375/390/414 px
+
 - Status: done
+
+### Files Modified
+- `app.js` - leaf transition constants, color palette, preload functions, animation fixes, Unit Tersimpan flow
+- `index.html` - asset version queries updated
+- `styles.css` - bottom bar styling, veil duration, panel transitions, leaf colors
+- `progress.md` - added Progress #438 entry
+
+### Git
+- Commit: 8b2df51 - "feat: perbaiki transisi daun Japandi dan alur Unit Tersimpan"
+- Push: main branch
