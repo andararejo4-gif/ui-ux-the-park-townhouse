@@ -6769,14 +6769,15 @@ function syncLandingDesktopNavState(norm) {
   });
 }
 
-/* LEAF CURTAIN NAVIGATION TRANSITION + FIRST-VISIT SPLASH */
+/* LEAF WIND NAVIGATION TRANSITION + FIRST-VISIT SPLASH */
 // Kept under the original storage key so returning visitors are not shown
 // the first-visit splash again after this transition redesign.
 const LEAF_SPLASH_STORAGE_KEY = 'theParkPetalSplashSeen_v1';
-const LEAF_NAV_TOTAL_MS = 2100;
-const LEAF_SPLASH_TOTAL_MS = 2500;
-const LEAF_PAGE_SWAP_MS = 800;
-const LEAF_PAGE_ENTER_MS = 1000;
+const LEAF_NAV_TOTAL_MS = 1350;
+const LEAF_NAV_MAX_DELAY_MS = 560;
+const LEAF_SPLASH_TOTAL_MS = 2300;
+const LEAF_PAGE_SWAP_MS = 560;
+const LEAF_PAGE_ENTER_MS = 950;
 
 const LEAF_BODY_PATH = 'M50 9 C63 23 79 41 83 63 C87 85 77 107 61 119 C56 123 52 125 50 129 C48 125 44 123 39 119 C23 107 13 85 17 63 C21 41 37 23 50 9 Z';
 const LEAF_MIDRIB_PATH = 'M50 15 C50 45 50 88 50 126';
@@ -6800,12 +6801,12 @@ const LEAF_VEIN_PATHS = [
   'M50 99 C54 101 60 108 64 117',
   'M50 111 C53 113 57 118 59 123'
 ];
-// band is the distance from the edge as a fraction of the viewport, so the
-// frame keeps the same thickness across phone and desktop widths.
-const LEAF_EDGE_DEPTH = [
-  { cls: 'is-near', band: 0.03, min: 46, max: 62 },
-  { cls: 'is-mid', band: 0.08, min: 33, max: 45 },
-  { cls: 'is-far', band: 0.13, min: 22, max: 32 }
+// Depth tiers: near leaves are larger with a light motion blur, mid leaves
+// stay crisp, far leaves are smaller and soften into the background.
+const LEAF_DEPTH_TIERS = [
+  { cls: 'is-near', min: 46, max: 62, share: 0.3 },
+  { cls: 'is-mid', min: 30, max: 44, share: 0.42 },
+  { cls: 'is-far', min: 20, max: 30, share: 0.28 }
 ];
 
 let leafLayerClearTimer = null;
@@ -6855,40 +6856,19 @@ function cancelLeafField(container) {
 function buildLeafField(container, options) {
   if (!container) return 0;
   const opts = options || {};
-  const mode = opts.mode === 'drift' ? 'drift' : 'curtain';
+  const mode = opts.mode === 'drift' ? 'drift' : opts.mode === 'splash' ? 'splash' : 'sweep';
   const totalMs = opts.totalMs || LEAF_NAV_TOTAL_MS;
   const vw = window.innerWidth || document.documentElement.clientWidth || 390;
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-  const rand = leafSeedRandom(mode === 'drift' ? 20261227 : 20261221);
-  const spacing = 40 + vw * 0.008;
-  const sizeScale = Math.min(1.8, Math.max(1, vw / 700 + 0.44));
-  const perH = Math.min(26, Math.max(7, Math.round(vw / spacing)));
-  const perV = Math.min(26, Math.max(9, Math.round(vh / spacing)));
-  const edges = ['top', 'right', 'bottom', 'left'];
+  const rand = leafSeedRandom(mode === 'drift' ? 20261237 : mode === 'splash' ? 20261231 : 20261221);
+  const sizeScale = Math.min(1.55, Math.max(0.82, vw / 900 + 0.52));
+  const count = mode === 'drift' ? 7 : mode === 'splash' ? 12 : (vw < 600 ? 28 : 36);
+  const maxDelay = mode === 'drift' ? 80 : mode === 'splash' ? 420 : LEAF_NAV_MAX_DELAY_MS;
   const frag = document.createDocumentFragment();
   const anims = [];
   let maxEnd = 0;
 
   container.textContent = '';
-
-  const makeLeaf = (left, top, size, depth, variant) => {
-    const el = document.createElement('span');
-    el.className = `leaf-nav-leaf ${depth.cls}`;
-    el.style.left = `${left.toFixed(1)}px`;
-    el.style.top = `${top.toFixed(1)}px`;
-    el.style.setProperty('--leaf-size', `${size.toFixed(1)}px`);
-    el.innerHTML = leafSvgMarkup(variant);
-    frag.appendChild(el);
-    return el;
-  };
-
-  const launch = (el, frames, delay) => {
-    try {
-      const anim = el.animate(frames, { duration: totalMs, delay, easing: 'linear', fill: 'both' });
-      anims.push(anim);
-    } catch (_) { }
-    maxEnd = Math.max(maxEnd, totalMs + delay);
-  };
 
   const pickVariant = () => {
     const r = rand();
@@ -6897,99 +6877,101 @@ function buildLeafField(container, options) {
     return 'a';
   };
 
-  if (mode === 'drift') {
-    // Light breeze for subpage swaps: a few leaves cross the screen and fade,
-    // never gathering into a frame, so detail views open quickly.
-    edges.forEach((edge) => {
-      const vertical = edge === 'top' || edge === 'bottom';
-      for (let i = 0; i < 3; i += 1) {
-        const depth = LEAF_EDGE_DEPTH[(i + 1) % 3];
-        const size = (depth.min * 0.78 + rand() * (depth.max - depth.min) * 0.7) * sizeScale;
-        const bx = vw * (0.12 + rand() * 0.76);
-        const by = vh * (0.1 + rand() * 0.8);
-        const spanX = vw * 0.5 + size * 2 + 80;
-        const spanY = vh * 0.5 + size * 2 + 80;
-        const outX = edge === 'left' ? -1 : edge === 'right' ? 1 : 0;
-        const outY = edge === 'top' ? -1 : edge === 'bottom' ? 1 : 0;
-        const sx = (vertical ? (rand() - 0.5) * 0.6 * vw : outX * -spanX) - bx;
-        const sy = (vertical ? outY * -spanY : (rand() - 0.5) * 0.3 * vh) - by;
-        const ex = (vertical ? (rand() - 0.5) * 0.6 * vw : outX * spanX) - bx;
-        const ey = (vertical ? outY * spanY : (rand() - 0.5) * 0.3 * vh) - by;
-        const arc = (rand() - 0.5) * 70;
-        const mx = sx * 0.5 + (vertical ? arc : 0);
-        const my = sy * 0.5 + (vertical ? 0 : arc);
-        const r0 = (rand() - 0.5) * 44;
-        const r1 = r0 + (rand() - 0.5) * 34;
-        const op = 0.62 + rand() * 0.3;
-        const el = makeLeaf(bx, by, size, depth, pickVariant());
-        launch(el, [
-          { offset: 0, transform: `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) rotate(${r0.toFixed(1)}deg) scale(0.94)`, opacity: 0, easing: 'cubic-bezier(0.2, 0.55, 0.3, 1)' },
-          { offset: 0.2, opacity: op.toFixed(2), easing: 'linear' },
-          { offset: 0.52, transform: `translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0) rotate(${((r0 + r1) / 2).toFixed(1)}deg) scale(1)`, opacity: op.toFixed(2), easing: 'linear' },
-          { offset: 0.82, opacity: (op * 0.55).toFixed(2), easing: 'linear' },
-          { offset: 1, transform: `translate3d(${ex.toFixed(1)}px, ${ey.toFixed(1)}px, 0) rotate(${r1.toFixed(1)}deg) scale(1.02)`, opacity: 0 }
-        ], Math.round(rand() * 110));
+  const pickDepth = () => {
+    const r = rand();
+    if (r < LEAF_DEPTH_TIERS[0].share) return LEAF_DEPTH_TIERS[0];
+    if (r < LEAF_DEPTH_TIERS[0].share + LEAF_DEPTH_TIERS[1].share) return LEAF_DEPTH_TIERS[1];
+    return LEAF_DEPTH_TIERS[2];
+  };
+
+  for (let i = 0; i < count; i += 1) {
+    const depth = pickDepth();
+    const size = (depth.min + rand() * (depth.max - depth.min)) * sizeScale;
+    const el = document.createElement('span');
+    el.className = `leaf-nav-leaf ${depth.cls}`;
+    el.style.setProperty('--leaf-size', `${size.toFixed(1)}px`);
+    el.innerHTML = leafSvgMarkup(pickVariant());
+
+    // Start beyond the right edge, spread across the full height with a bit
+    // of overshoot, and exit past the top-left corner.
+    const startX = vw + size * 0.9 + rand() * vw * 0.12;
+    const startY = vh * (-0.18 + rand() * 1.24);
+    const endX = -(size * 1.4 + rand() * vw * 0.18);
+    const endY = -(size * 1.4 + rand() * vh * 0.2);
+    const dx = endX - startX;
+    const dy = endY - startY;
+    const len = Math.hypot(dx, dy) || 1;
+    const normalX = -dy / len;
+    const normalY = dx / len;
+    // Slow drift rotation: the leaf turns gently across the whole flight.
+    const r0 = -46 + rand() * 74;
+    const r1 = r0 + (rand() - 0.5) * 92;
+    const rMid = (r0 + r1) / 2 + (rand() - 0.5) * 16;
+    const rDwell = r0 + (r1 - r0) * 0.12;
+    const rNearExit = r0 + (r1 - r0) * 0.86;
+    const s0 = 0.9 + rand() * 0.1;
+    const sMid = 1.02 + rand() * 0.04;
+    const s1 = 0.96 + rand() * 0.08;
+    const opBase = depth.cls === 'is-far' ? 0.74 : depth.cls === 'is-near' ? 0.96 : 0.9;
+    const op = opBase * (0.92 + rand() * 0.08);
+    const duration = mode === 'drift' ? 720 + Math.round(rand() * 120)
+      : totalMs + Math.round((rand() - 0.5) * (mode === 'splash' ? 420 : 260));
+    const delay = Math.round(((i + rand() * 0.8) / count) * maxDelay);
+
+    const arc = (rand() - 0.5) * Math.min(vw, vh) * (mode === 'drift' ? 0.09 : 0.14);
+    const rel = (t) => {
+      const bend = Math.sin(Math.PI * t) * arc;
+      const px = dx * t + normalX * bend;
+      const py = dy * t + normalY * bend;
+      return `${px.toFixed(1)}px, ${py.toFixed(1)}px, 0`;
+    };
+    // Position the element at its start point so layout stays at 0,0.
+    el.style.left = `${startX.toFixed(1)}px`;
+    el.style.top = `${startY.toFixed(1)}px`;
+
+    const keyframes = [
+      {
+        offset: 0,
+        transform: `translate3d(0px, 0px, 0) rotate(${r0.toFixed(1)}deg) scale(${s0.toFixed(2)})`,
+        opacity: 0,
+        easing: 'cubic-bezier(0.24, 0.5, 0.34, 1)'
+      },
+      {
+        offset: 0.08,
+        transform: `translate3d(${rel(0.1)}) rotate(${rDwell.toFixed(1)}deg) scale(${s0.toFixed(2)})`,
+        opacity: op.toFixed(2),
+        easing: 'cubic-bezier(0.28, 0.34, 0.38, 0.9)'
+      },
+      {
+        offset: 0.46,
+        transform: `translate3d(${rel(0.46)}) rotate(${rMid.toFixed(1)}deg) scale(${sMid.toFixed(2)})`,
+        opacity: op.toFixed(2),
+        easing: 'cubic-bezier(0.32, 0.42, 0.36, 1)'
+      },
+      {
+        offset: 0.84,
+        transform: `translate3d(${rel(0.84)}) rotate(${rNearExit.toFixed(1)}deg) scale(${s1.toFixed(2)})`,
+        opacity: op.toFixed(2),
+        easing: 'cubic-bezier(0.4, 0.1, 0.5, 0.95)'
+      },
+      {
+        offset: 1,
+        transform: `translate3d(${rel(1)}) rotate(${r1.toFixed(1)}deg) scale(${s1.toFixed(2)})`,
+        opacity: 0
       }
-    });
-  } else {
-    // Curtain: leaves enter from their own edge, drift inward on a wind arc,
-    // settle into the border frame, rest briefly, then pull outward and fade.
-    edges.forEach((edge) => {
-      const vertical = edge === 'top' || edge === 'bottom';
-      const perEdge = vertical ? perV : perH;
-      for (let i = 0; i < perEdge; i += 1) {
-        const depth = LEAF_EDGE_DEPTH[i % 3];
-        const size = (depth.min + rand() * (depth.max - depth.min)) * sizeScale;
-        const along = Math.min(0.985, Math.max(0.015, (i + 0.5) / perEdge + (rand() - 0.5) * (0.55 / perEdge)));
-        let left;
-        let top;
-        let rFrame;
-        let startX;
-        let startY;
-        let exitX;
-        let exitY;
-        if (vertical) {
-          left = along * vw;
-          top = (edge === 'top' ? depth.band : 1 - depth.band) * vh;
-          rFrame = (edge === 'top' ? 168 : 12) + (rand() - 0.5) * 54;
-          startX = (rand() - 0.5) * 0.32 * vw;
-          startY = (edge === 'top' ? -(0.4 * vh + 160) : vh + 0.4 * vh + 160) - top;
-          exitX = (rand() - 0.5) * 0.22 * vw;
-          exitY = (edge === 'top' ? -(0.16 * vh + size * 1.4) : vh + 0.16 * vh + size * 1.4) - top;
-        } else {
-          top = along * vh;
-          left = (edge === 'left' ? depth.band : 1 - depth.band) * vw;
-          rFrame = (edge === 'left' ? 84 : -84) + (rand() - 0.5) * 52;
-          startX = (edge === 'left' ? -(0.4 * vw + 160) : vw + 0.4 * vw + 160) - left;
-          startY = (rand() - 0.5) * 0.28 * vh;
-          exitX = (edge === 'left' ? -(0.15 * vw + size) : vw + 0.15 * vw + size) - left;
-          exitY = (rand() - 0.5) * 0.2 * vh;
-        }
-        const rStart = rFrame + (rand() - 0.5) * 62;
-        const rMid = (rStart + rFrame) / 2;
-        const rExit = rFrame + (rand() - 0.5) * 34;
-        const s0 = 0.9 + rand() * 0.12;
-        const sx = 0.98 + rand() * 0.06;
-        const arc = (rand() - 0.5) * (vertical ? 88 : 70);
-        const arc2 = (rand() - 0.5) * (vertical ? 34 : 28);
-        const midX = startX * 0.46 + (vertical ? arc : arc2);
-        const midY = startY * 0.46 + (vertical ? arc2 : arc);
-        const swayX = vertical ? (rand() - 0.5) * 5 : (rand() - 0.5) * 2;
-        const swayY = vertical ? (rand() - 0.5) * 2 : (rand() - 0.5) * 5;
-        const rSway = rFrame + (rand() - 0.5) * 3;
-        const op = (0.86 + rand() * 0.14) * (i % 3 === 2 ? 0.9 : 0.98);
-        const el = makeLeaf(left, top, size, depth, pickVariant());
-        launch(el, [
-          { offset: 0, transform: `translate3d(${startX.toFixed(1)}px, ${startY.toFixed(1)}px, 0) rotate(${rStart.toFixed(1)}deg) scale(${s0.toFixed(2)})`, opacity: 0, easing: 'cubic-bezier(0.14, 0.64, 0.2, 1)' },
-          { offset: 0.12, opacity: op.toFixed(2), easing: 'cubic-bezier(0.3, 0.3, 0.6, 0.9)' },
-          { offset: 0.27, transform: `translate3d(${midX.toFixed(1)}px, ${midY.toFixed(1)}px, 0) rotate(${rMid.toFixed(1)}deg) scale(${(s0 + 0.06).toFixed(2)})`, opacity: op.toFixed(2), easing: 'cubic-bezier(0.28, 0.4, 0.36, 1)' },
-          { offset: 0.47, transform: 'translate3d(0px, 0px, 0) rotate(' + rFrame.toFixed(1) + 'deg) scale(1)', opacity: op.toFixed(2), easing: 'cubic-bezier(0.32, 0.3, 0.3, 1)' },
-          { offset: 0.6, transform: `translate3d(${swayX.toFixed(1)}px, ${swayY.toFixed(1)}px, 0) rotate(${rSway.toFixed(1)}deg) scale(1)`, opacity: op.toFixed(2), easing: 'cubic-bezier(0.36, 0.1, 0.34, 1)' },
-          { offset: 0.64, transform: `translate3d(${(swayX * 1.2).toFixed(1)}px, ${(swayY * 1.2).toFixed(1)}px, 0) rotate(${rSway.toFixed(1)}deg) scale(1)`, opacity: op.toFixed(2), easing: 'cubic-bezier(0.4, 0.02, 0.36, 1)' },
-          { offset: 1, transform: `translate3d(${exitX.toFixed(1)}px, ${exitY.toFixed(1)}px, 0) rotate(${rExit.toFixed(1)}deg) scale(${sx.toFixed(2)})`, opacity: 0 }
-        ], Math.round(rand() * 150));
-      }
-    });
+    ];
+
+    frag.appendChild(el);
+    try {
+      const anim = el.animate(keyframes, {
+        duration,
+        delay,
+        easing: 'linear',
+        fill: 'both'
+      });
+      anims.push(anim);
+    } catch (_) { }
+    maxEnd = Math.max(maxEnd, duration + delay);
   }
 
   container.appendChild(frag);
@@ -6997,21 +6979,23 @@ function buildLeafField(container, options) {
   return maxEnd;
 }
 
-function playLeafCurtain() {
+function startLeafFlight(mode, totalMs) {
   const layer = document.getElementById('leafNavLayer');
   const field = document.getElementById('leafNavField');
   if (!layer || !field || leafPrefersReducedMotion()) return 0;
   const now = (window.performance && performance.now) ? performance.now() : Date.now();
-  if (leafLayerClearTimer && leafFlightMode === 'curtain' && now < leafFlightEndAt - 500) return 0;
+  if (leafLayerClearTimer && now < leafFlightEndAt - 420) return 0;
   if (leafLayerClearTimer) { clearTimeout(leafLayerClearTimer); leafLayerClearTimer = null; }
   cancelLeafField(field);
+  layer.classList.remove('is-running');
+  void layer.offsetWidth;
   layer.classList.add('is-running');
-  const maxEnd = buildLeafField(field, { totalMs: LEAF_NAV_TOTAL_MS });
+  const maxEnd = buildLeafField(field, { mode, totalMs });
   if (!maxEnd) {
     layer.classList.remove('is-running');
     return 0;
   }
-  leafFlightMode = 'curtain';
+  leafFlightMode = mode;
   leafFlightEndAt = now + maxEnd;
   leafLayerClearTimer = setTimeout(() => {
     layer.classList.remove('is-running');
@@ -7023,30 +7007,12 @@ function playLeafCurtain() {
   return maxEnd;
 }
 
+function playLeafSweep() {
+  return startLeafFlight('sweep', LEAF_NAV_TOTAL_MS);
+}
+
 function playLeafDrift() {
-  const layer = document.getElementById('leafNavLayer');
-  const field = document.getElementById('leafNavField');
-  if (!layer || !field || leafPrefersReducedMotion()) return 0;
-  const now = (window.performance && performance.now) ? performance.now() : Date.now();
-  if (leafLayerClearTimer && now < leafFlightEndAt - 400) return 0;
-  if (leafLayerClearTimer) { clearTimeout(leafLayerClearTimer); leafLayerClearTimer = null; }
-  cancelLeafField(field);
-  layer.classList.add('is-running');
-  const maxEnd = buildLeafField(field, { mode: 'drift', totalMs: 1100 });
-  if (!maxEnd) {
-    layer.classList.remove('is-running');
-    return 0;
-  }
-  leafFlightMode = 'drift';
-  leafFlightEndAt = now + maxEnd;
-  leafLayerClearTimer = setTimeout(() => {
-    layer.classList.remove('is-running');
-    cancelLeafField(field);
-    field.textContent = '';
-    leafLayerClearTimer = null;
-    leafFlightMode = null;
-  }, maxEnd + 60);
-  return maxEnd;
+  return startLeafFlight('drift', 760);
 }
 
 function playPageLoader() {
@@ -7076,7 +7042,7 @@ function maybeShowLeafSplash() {
   // so the flight stays smooth on mobile.
   requestAnimationFrame(() => {
     setTimeout(() => {
-      if (!reduced) buildLeafField(splashField, { totalMs: LEAF_SPLASH_TOTAL_MS });
+      if (!reduced) buildLeafField(splashField, { mode: 'splash', totalMs: LEAF_SPLASH_TOTAL_MS });
       leafSplashHoldTimer = setTimeout(() => {
         leafSplashHoldTimer = null;
         splash.classList.add('is-leaving');
@@ -7246,12 +7212,12 @@ function switchLandingTab(tabName, btnEl) {
       leafEnterTimer = setTimeout(() => {
         next.classList.remove('is-leaf-in');
         leafEnterTimer = null;
-      }, reduced ? 320 : LEAF_PAGE_ENTER_MS + 40);
+      }, reduced ? 260 : LEAF_PAGE_ENTER_MS + 40);
     }
     return;
   }
 
-  if (!reduced) playLeafCurtain();
+  if (!reduced) playLeafSweep();
   if (activePanel) activePanel.classList.add('is-leaf-out');
   leafSwapTimer = setTimeout(() => {
     leafSwapTimer = null;
@@ -7263,8 +7229,8 @@ function switchLandingTab(tabName, btnEl) {
     leafEnterTimer = setTimeout(() => {
       document.querySelectorAll('.landing-tab-panel.is-leaf-in').forEach((p) => p.classList.remove('is-leaf-in'));
       leafEnterTimer = null;
-    }, reduced ? 320 : LEAF_PAGE_ENTER_MS + 40);
-  }, reduced ? 160 : LEAF_PAGE_SWAP_MS);
+    }, reduced ? 260 : LEAF_PAGE_ENTER_MS + 40);
+  }, reduced ? 140 : LEAF_PAGE_SWAP_MS);
 }
 
 const PAGE_GUIDE_STORAGE_PREFIX = 'theParkPageGuideSeen_v2_';

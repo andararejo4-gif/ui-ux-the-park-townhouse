@@ -50807,13 +50807,14 @@ body {
 }
 
 /* ==========================================================================
-   LEAF CURTAIN NAVIGATION TRANSITION + FIRST-VISIT SPLASH
-   Japandi motion: the active page fades out slowly while tabebuya leaves
-   drift in from all four edges on a light breeze and gather into a soft
-   frame along the screen border. The destination page develops behind the
-   open center, then the frame drifts outward and fades like a natural
-   curtain. The center is never covered, and the first-visit splash is the
-   only full white screen.
+   LEAF WIND NAVIGATION TRANSITION + FIRST-VISIT SPLASH
+   Japandi motion: tabebuya leaves enter gradually from the right edge and
+   glide diagonally toward the top-left corner as if carried by a light wind.
+   The old page fades softly while the destination page develops behind the
+   diagonal sweep. Leaves vary in size, spacing, rotation, and speed, with
+   layered depth blur. A soft white veil travels with them so the new page
+   unfolds along the same diagonal. Nothing spins fast and nothing blocks
+   taps. The first-visit splash is the only full white screen.
    ========================================================================== */
 
 /* ---------- Foreground leaf layer (navigation) ---------- */
@@ -50831,6 +50832,38 @@ body {
 
 .leaf-nav-layer.is-running {
   visibility: visible;
+}
+
+/* Diagonal white veil moving with the wind, right edge to top-left corner. */
+.leaf-nav-layer::before {
+  content: "";
+  position: absolute;
+  left: -20%;
+  top: -20%;
+  width: 140%;
+  height: 140%;
+  pointer-events: none;
+  background: linear-gradient(
+    315deg,
+    rgba(255, 255, 255, 0) 32%,
+    rgba(255, 255, 255, 0.46) 45%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0.46) 55%,
+    rgba(255, 255, 255, 0) 68%
+  );
+  opacity: 0;
+  transform: translate3d(64%, 64%, 0);
+}
+
+.leaf-nav-layer.is-running::before {
+  animation: leafVeilSweep 1.95s cubic-bezier(0.32, 0.06, 0.3, 1) both;
+}
+
+@keyframes leafVeilSweep {
+  0% { transform: translate3d(64%, 64%, 0); opacity: 0; }
+  12% { opacity: 0.85; }
+  70% { opacity: 0.85; }
+  100% { transform: translate3d(-64%, -64%, 0); opacity: 0; }
 }
 
 .leaf-nav-defs {
@@ -50858,7 +50891,7 @@ body {
   margin-top: calc(var(--leaf-size, 40px) * -0.7);
   opacity: 0;
   pointer-events: none;
-  transform-origin: 50% 50%;
+  transform-origin: 50% 58%;
   backface-visibility: hidden;
 }
 
@@ -50874,22 +50907,22 @@ body {
   overflow: visible;
 }
 
-/* Depth of field: near leaves stay crisp, far leaves soften. The small blur
-   also reads as thin motion blur while the field travels. */
-.leaf-nav-leaf.is-near svg { filter: blur(0.25px); }
-.leaf-nav-leaf.is-mid svg { filter: blur(0.6px); }
-.leaf-nav-leaf.is-far svg { filter: blur(1.2px); }
+/* Depth of field: leaves close to the camera soften with a light motion blur,
+   the mid layer stays crisp, and the far layer recedes with soft haze. */
+.leaf-nav-leaf.is-near svg { filter: blur(0.85px); }
+.leaf-nav-leaf.is-mid svg { filter: blur(0.18px); }
+.leaf-nav-leaf.is-far svg { filter: blur(0.55px); }
 
 /* ---------- Page fade during navigation ---------- */
 .landing-tab-panel.is-leaf-out {
   animation: none !important;
   opacity: 0 !important;
-  transition: opacity 0.76s cubic-bezier(0.42, 0, 0.3, 1) !important;
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.22, 1) !important;
   pointer-events: none !important;
 }
 
 .landing-tab-panel.is-leaf-in {
-  animation: leafPanelIn 1s cubic-bezier(0.24, 0.56, 0.24, 1) both !important;
+  animation: leafPanelIn 0.95s cubic-bezier(0.22, 0.62, 0.25, 1) both !important;
 }
 
 @keyframes leafPanelIn {
@@ -51028,11 +51061,14 @@ body {
   .leaf-nav-leaf {
     display: none !important;
   }
+  .leaf-nav-layer::before {
+    display: none !important;
+  }
   .landing-tab-panel.is-leaf-out {
-    transition: opacity 0.2s ease-out !important;
+    transition: opacity 0.18s ease-out !important;
   }
   .landing-tab-panel.is-leaf-in {
-    animation: leafPanelFade 0.32s ease-out both !important;
+    animation: leafPanelFade 0.26s ease-out both !important;
   }
   .landing-page-view.is-leaf-welcome .landing-navbar,
   .landing-page-view.is-leaf-welcome .landing-content-scroll {
