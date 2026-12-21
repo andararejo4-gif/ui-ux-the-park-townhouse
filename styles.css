@@ -50805,3 +50805,252 @@ body {
     color: #ffffff !important;
   }
 }
+
+/* ==========================================================================
+   LEAF CURTAIN NAVIGATION TRANSITION + FIRST-VISIT SPLASH
+   Japandi motion: the active page fades out slowly while tabebuya leaves
+   drift in from all four edges on a light breeze and gather into a soft
+   frame along the screen border. The destination page develops behind the
+   open center, then the frame drifts outward and fades like a natural
+   curtain. The center is never covered, and the first-visit splash is the
+   only full white screen.
+   ========================================================================== */
+
+/* ---------- Foreground leaf layer (navigation) ---------- */
+.leaf-nav-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 999990;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  contain: layout paint style;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.leaf-nav-layer.is-running {
+  visibility: visible;
+}
+
+.leaf-nav-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.leaf-nav-field,
+.leaf-splash-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.leaf-nav-leaf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--leaf-size, 40px);
+  height: calc(var(--leaf-size, 40px) * 1.4);
+  margin-left: calc(var(--leaf-size, 40px) * -0.5);
+  margin-top: calc(var(--leaf-size, 40px) * -0.7);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+
+.leaf-nav-layer.is-running .leaf-nav-leaf,
+.leaf-splash.is-active .leaf-nav-leaf {
+  will-change: transform, opacity;
+}
+
+.leaf-nav-leaf svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Depth of field: near leaves stay crisp, far leaves soften. The small blur
+   also reads as thin motion blur while the field travels. */
+.leaf-nav-leaf.is-near svg { filter: blur(0.25px); }
+.leaf-nav-leaf.is-mid svg { filter: blur(0.6px); }
+.leaf-nav-leaf.is-far svg { filter: blur(1.2px); }
+
+/* ---------- Page fade during navigation ---------- */
+.landing-tab-panel.is-leaf-out {
+  animation: none !important;
+  opacity: 0 !important;
+  transition: opacity 0.76s cubic-bezier(0.42, 0, 0.3, 1) !important;
+  pointer-events: none !important;
+}
+
+.landing-tab-panel.is-leaf-in {
+  animation: leafPanelIn 1s cubic-bezier(0.24, 0.56, 0.24, 1) both !important;
+}
+
+@keyframes leafPanelIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Main page eases in behind the fading first-visit splash */
+.landing-page-view.is-leaf-welcome .landing-navbar {
+  animation: leafPanelIn 1s cubic-bezier(0.22, 0.72, 0.2, 1) both;
+}
+
+.landing-page-view.is-leaf-welcome .landing-content-scroll {
+  animation: leafPanelIn 1.15s cubic-bezier(0.22, 0.72, 0.2, 1) 0.08s both;
+}
+
+/* ---------- First-visit full splash ---------- */
+.leaf-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #11332a;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout paint style;
+  transition: opacity 0.32s ease-out, visibility 0s linear 0s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.leaf-splash.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.4s ease-out, visibility 0s linear 0s;
+}
+
+.leaf-splash.is-leaving {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  transition: opacity 0.95s cubic-bezier(0.4, 0, 0.25, 1), visibility 0s linear 0.95s;
+}
+
+.leaf-splash-brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+}
+
+.leaf-splash.is-active .leaf-splash-brand {
+  animation: leafSplashBrand 0.9s cubic-bezier(0.22, 0.8, 0.25, 1) 0.1s both;
+}
+
+.leaf-splash.is-leaving .leaf-splash-brand {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes leafSplashBrand {
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.leaf-splash-logo {
+  display: block;
+  width: 76px;
+  height: auto;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 8px 18px rgba(157, 120, 55, 0.18));
+}
+
+.leaf-splash-title {
+  font-family: var(--font-brand);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  color: #11332a;
+}
+
+.leaf-splash-sub {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.44em;
+  padding-left: 0.44em;
+  color: #9d7837;
+}
+
+.leaf-splash-rule {
+  display: block;
+  width: 46px;
+  height: 1px;
+  margin-top: 8px;
+  background: linear-gradient(90deg, rgba(157, 120, 55, 0), #9d7837 50%, rgba(157, 120, 55, 0));
+}
+
+.leaf-splash-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-height: 460px) {
+  .leaf-splash-logo {
+    width: 56px;
+  }
+  .leaf-splash-title {
+    font-size: 22px;
+  }
+}
+
+/* ---------- Reduced motion: simple fade, no leaves ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .leaf-nav-leaf {
+    display: none !important;
+  }
+  .landing-tab-panel.is-leaf-out {
+    transition: opacity 0.2s ease-out !important;
+  }
+  .landing-tab-panel.is-leaf-in {
+    animation: leafPanelFade 0.32s ease-out both !important;
+  }
+  .landing-page-view.is-leaf-welcome .landing-navbar,
+  .landing-page-view.is-leaf-welcome .landing-content-scroll {
+    animation: leafPanelFade 0.36s ease-out both !important;
+  }
+  .leaf-splash,
+  .leaf-splash.is-active,
+  .leaf-splash.is-leaving {
+    transition-duration: 0.3s !important;
+  }
+  .leaf-splash.is-active .leaf-splash-brand {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@keyframes leafPanelFade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}

@@ -19,10 +19,10 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css" />
-  <link rel="stylesheet" href="styles.css?v=20261219_siteplan_filter" />
-  <link rel="stylesheet" href="styles.css?v=20261219_siteplan_filter" />
-  <link rel="stylesheet" href="styles.css?v=20261219_siteplan_filter" />
-  <link rel="stylesheet" href="styles.css?v=20261219_siteplan_filter" />
+  <link rel="stylesheet" href="styles.css?v=20261221_leaf_curtain" />
+  <link rel="stylesheet" href="styles.css?v=20261221_leaf_curtain" />
+  <link rel="stylesheet" href="styles.css?v=20261221_leaf_curtain" />
+  <link rel="stylesheet" href="styles.css?v=20261221_leaf_curtain" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -42,6 +42,49 @@
 </head>
 
 <body>
+  <!-- ================================================================
+LEAF CURTAIN NAVIGATION TRANSITION + FIRST-VISIT SPLASH
+================================================================ -->
+  <div class="leaf-nav-layer" id="leafNavLayer" aria-hidden="true">
+    <svg class="leaf-nav-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="lfLeafGradA" x1="0.16" y1="0.04" x2="0.84" y2="0.98">
+          <stop offset="0" stop-color="#eef2d6" />
+          <stop offset="0.26" stop-color="#c8d9a0" />
+          <stop offset="0.62" stop-color="#8aa663" />
+          <stop offset="1" stop-color="#4a6a3d" />
+        </linearGradient>
+        <linearGradient id="lfLeafGradB" x1="0.82" y1="0.02" x2="0.18" y2="0.98">
+          <stop offset="0" stop-color="#dfe9bd" />
+          <stop offset="0.28" stop-color="#a9c07e" />
+          <stop offset="0.66" stop-color="#6b8a4d" />
+          <stop offset="1" stop-color="#2c4a31" />
+        </linearGradient>
+        <linearGradient id="lfLeafGradC" x1="0.2" y1="0.05" x2="0.8" y2="0.95">
+          <stop offset="0" stop-color="#f6edcb" />
+          <stop offset="0.3" stop-color="#ddc78d" />
+          <stop offset="0.68" stop-color="#a98f4f" />
+          <stop offset="1" stop-color="#66703e" />
+        </linearGradient>
+        <linearGradient id="lfLeafShadeGrad" x1="0.78" y1="0.1" x2="0.12" y2="1">
+          <stop offset="0" stop-color="#0f2a1e" stop-opacity="0" />
+          <stop offset="0.6" stop-color="#0f2a1e" stop-opacity="0.07" />
+          <stop offset="1" stop-color="#0f2a1e" stop-opacity="0.3" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="leaf-nav-field" id="leafNavField"></div>
+  </div>
+  <div class="leaf-splash" id="leafSplash" aria-hidden="true" role="status" aria-live="polite">
+    <div class="leaf-splash-field" id="leafSplashField"></div>
+    <div class="leaf-splash-brand">
+      <img src="assets/drive/logo-tpt.png" alt="" class="leaf-splash-logo" width="76" height="76" />
+      <span class="leaf-splash-title">THE PARK</span>
+      <span class="leaf-splash-sub">TOWNHOUSE</span>
+      <span class="leaf-splash-rule" aria-hidden="true"></span>
+    </div>
+    <span class="leaf-splash-sr">Memuat halaman</span>
+  </div>
   <div class="app-viewport">
     <div class="phone-shell" id="phoneShell" data-active-room="1">
 
@@ -1411,22 +1454,19 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
             <div class="beranda-top-hero-unit">
               <div class="beranda-top-video-banner" id="berandaTopVideoBanner">
                 <div class="top-video-viewport top-photo-viewport">
-                  <img src="assets/drive/house.jpeg?v=20261203_official_renders" alt="The Park Townhouse"
-                    class="top-photo-img" />
-                  <div class="top-photo-overlay-green"></div>
-                  <div class="top-photo-glow-radial"></div>
-                  <div class="top-photo-cloud-mist" aria-hidden="true"></div>
-                  <div class="top-photo-content">
-                    <span class="top-photo-eyebrow">THE PARK TOWNHOUSE</span>
-                    <h2 class="top-photo-title">
+                  <div class="top-hero-copy">
+                    <span class="top-photo-eyebrow" id="topPhotoEyebrow">THE PARK TOWNHOUSE</span>
+                    <h2 class="top-photo-title" id="topPhotoTitle">
                       <span class="title-line-1">Ada Rumah,</span>
                       <span class="title-line-2">Ada Rasa Pulang</span>
                     </h2>
-                    <p class="top-photo-sub">Ruang teduh untuk melepaskan lelah &amp; merayakan tawa keluarga di koridor Sukoharjo.</p>
+                    <p class="top-photo-sub" id="topPhotoSub">Ruang teduh untuk melepaskan lelah &amp; merayakan tawa keluarga di koridor Sukoharjo.</p>
                   </div>
-                  <div class="top-video-info-bar">
-                    <p class="top-video-caption" id="topVideoCaption">Kawasan hunian dua lantai yang tenang, diapit
-                      keteduhan alam dan kemudahan koridor Sukoharjo.</p>
+                  <div class="top-hero-visual">
+                    <div class="top-hero-shadow" aria-hidden="true"></div>
+                    <img src="assets/beranda-hero-rumah.png?v=20261221_hero_asli"
+                      alt="Rumah dua lantai The Park Townhouse dengan taman depan" class="top-hero-house" width="864"
+                      height="1152" />
                   </div>
                 </div>
               </div>
@@ -5965,7 +6005,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
   <script src="assets/leaflet/leaflet.js"></script>
   <script src="assets/leaflet/leaflet.markercluster.js"></script>
-  <script src="app.js?v=20261219_siteplan_filter"></script>
+  <script src="app.js?v=20261221_leaf_curtain"></script>
 </body>
 
 </html>

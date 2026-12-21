@@ -179,6 +179,7 @@ function directToBerandaOnLoad() {
   initLandingPage();
   resetToDefaultBeranda();
   restoreLandingViewOnLoad();
+  maybeShowLeafSplash();
 }
 
 function saveCurrentConfigToStorage() {
@@ -3889,6 +3890,7 @@ function finishTourAndExit() {
       returnWidget.style.display = 'block';
       returnWidget.classList.add('has-bottom-bar');
     }
+    maybeShowLeafSplash();
     return;
   }
 
@@ -3910,6 +3912,7 @@ function finishTourAndExit() {
       landingPage.style.display = 'flex';
       initLandingPage();
       switchLandingTab('Beranda');
+      maybeShowLeafSplash();
     }
     const returnWidget = document.getElementById('floatingReturnWidget');
     if (returnWidget) {
@@ -3926,6 +3929,7 @@ function finishTourAndExit() {
 }
 
 function reopenStoryTour() {
+  playPageLoader();
   const landingPage = document.getElementById('landingPageView');
   const mainTour = document.getElementById('appMain');
   const tourHeader = document.querySelector('.top-header');
@@ -5386,6 +5390,7 @@ function resolveCatalogUnit(clusterKey, unitId) {
 let unitDetailReturnTab = null;
 
 function openUnitDetail(clusterKey, unitId) {
+  playPageLoader();
   selectedLotId = unitId;
   selectedLotCluster = clusterKey || 'nagoya';
   const embeddedSiteplan = document.getElementById('panelSitePlan');
@@ -5851,6 +5856,7 @@ function orderDetailCalculatedUnit() {
 }
 
 function closeUnitDetail() {
+  playPageLoader();
   closeUnitPhotoLightbox();
   clearUnitDetailSnapshot();
   const hub = document.getElementById('unitCatalogHub');
@@ -6018,6 +6024,7 @@ function switchMitraTrack(track) {
 }
 
 function openMitraRegisterSubpage(roleKey) {
+  playPageLoader();
   const hub = document.getElementById('mitraHubView');
   const reg = document.getElementById('mitraRegisterView');
   if (hub) hub.style.display = 'none';
@@ -6037,6 +6044,7 @@ function openMitraRegisterSubpage(roleKey) {
 }
 
 function backToMitraHub() {
+  playPageLoader();
   const hub = document.getElementById('mitraHubView');
   const reg = document.getElementById('mitraRegisterView');
   if (reg) reg.style.display = 'none';
@@ -6761,7 +6769,338 @@ function syncLandingDesktopNavState(norm) {
   });
 }
 
-function switchLandingTab(tabName, btnEl) {
+/* LEAF CURTAIN NAVIGATION TRANSITION + FIRST-VISIT SPLASH */
+// Kept under the original storage key so returning visitors are not shown
+// the first-visit splash again after this transition redesign.
+const LEAF_SPLASH_STORAGE_KEY = 'theParkPetalSplashSeen_v1';
+const LEAF_NAV_TOTAL_MS = 2100;
+const LEAF_SPLASH_TOTAL_MS = 2500;
+const LEAF_PAGE_SWAP_MS = 800;
+const LEAF_PAGE_ENTER_MS = 1000;
+
+const LEAF_BODY_PATH = 'M50 9 C63 23 79 41 83 63 C87 85 77 107 61 119 C56 123 52 125 50 129 C48 125 44 123 39 119 C23 107 13 85 17 63 C21 41 37 23 50 9 Z';
+const LEAF_MIDRIB_PATH = 'M50 15 C50 45 50 88 50 126';
+const LEAF_STEM_PATH = 'M50 128 C50 132 49.5 135 49 138';
+const LEAF_LIGHT_PATH = 'M50 13 C37 27 24 45 21 65 C18 85 28 104 44 118 C33 103 26 84 29 65 C32 46 40 29 50 13 Z';
+const LEAF_VEIN_PATHS = [
+  'M50 27 C43 25 35 29 29 36',
+  'M50 39 C41 37 31 42 24 51',
+  'M50 51 C41 50 30 56 22 67',
+  'M50 63 C42 63 31 70 24 82',
+  'M50 75 C43 76 33 84 27 96',
+  'M50 87 C44 89 36 97 31 108',
+  'M50 99 C46 101 40 108 36 117',
+  'M50 111 C47 113 43 118 41 123',
+  'M50 27 C57 25 65 29 71 36',
+  'M50 39 C59 37 69 42 76 51',
+  'M50 51 C59 50 70 56 78 67',
+  'M50 63 C58 63 69 70 76 82',
+  'M50 75 C57 76 67 84 73 96',
+  'M50 87 C56 89 64 97 69 108',
+  'M50 99 C54 101 60 108 64 117',
+  'M50 111 C53 113 57 118 59 123'
+];
+// band is the distance from the edge as a fraction of the viewport, so the
+// frame keeps the same thickness across phone and desktop widths.
+const LEAF_EDGE_DEPTH = [
+  { cls: 'is-near', band: 0.03, min: 46, max: 62 },
+  { cls: 'is-mid', band: 0.08, min: 33, max: 45 },
+  { cls: 'is-far', band: 0.13, min: 22, max: 32 }
+];
+
+let leafLayerClearTimer = null;
+let leafFlightEndAt = 0;
+let leafFlightMode = null;
+let leafSwapTimer = null;
+let leafEnterTimer = null;
+let leafSplashHoldTimer = null;
+let leafSplashLeaveTimer = null;
+let leafSplashWelcomeTimer = null;
+
+function leafPrefersReducedMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function leafSeedRandom(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+function leafSvgMarkup(variant) {
+  const gradId = variant === 'b' ? 'lfLeafGradB' : variant === 'c' ? 'lfLeafGradC' : 'lfLeafGradA';
+  const veins = LEAF_VEIN_PATHS.map((d) => `<path d="${d}" />`).join('');
+  return `<svg viewBox="0 0 100 140" aria-hidden="true" focusable="false">`
+    + `<path d="${LEAF_BODY_PATH}" fill="#11332a" opacity="0.1" transform="translate(3 5)" />`
+    + `<path d="${LEAF_BODY_PATH}" fill="url(#${gradId})" />`
+    + `<path d="${LEAF_BODY_PATH}" fill="url(#lfLeafShadeGrad)" />`
+    + `<ellipse cx="40" cy="42" rx="7" ry="15" transform="rotate(-22 40 42)" fill="#ffffff" opacity="0.15" />`
+    + `<path d="${LEAF_LIGHT_PATH}" fill="#ffffff" opacity="0.14" />`
+    + `<g fill="none" stroke="#33512f" stroke-opacity="0.3" stroke-width="1.1" stroke-linecap="round">${veins}</g>`
+    + `<path d="${LEAF_MIDRIB_PATH}" fill="none" stroke="#33512f" stroke-opacity="0.36" stroke-width="1.5" stroke-linecap="round" />`
+    + `<path d="${LEAF_STEM_PATH}" fill="none" stroke="#6f7f4e" stroke-width="2.4" stroke-linecap="round" />`
+    + `<path d="${LEAF_BODY_PATH}" fill="none" stroke="#9d7837" stroke-opacity="0.26" stroke-width="1" />`
+    + '</svg>';
+}
+
+function cancelLeafField(container) {
+  if (!container) return;
+  const anims = container._leafAnims || [];
+  anims.forEach((anim) => { try { anim.cancel(); } catch (_) { } });
+  container._leafAnims = null;
+}
+
+function buildLeafField(container, options) {
+  if (!container) return 0;
+  const opts = options || {};
+  const mode = opts.mode === 'drift' ? 'drift' : 'curtain';
+  const totalMs = opts.totalMs || LEAF_NAV_TOTAL_MS;
+  const vw = window.innerWidth || document.documentElement.clientWidth || 390;
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  const rand = leafSeedRandom(mode === 'drift' ? 20261227 : 20261221);
+  const spacing = 40 + vw * 0.008;
+  const sizeScale = Math.min(1.8, Math.max(1, vw / 700 + 0.44));
+  const perH = Math.min(26, Math.max(7, Math.round(vw / spacing)));
+  const perV = Math.min(26, Math.max(9, Math.round(vh / spacing)));
+  const edges = ['top', 'right', 'bottom', 'left'];
+  const frag = document.createDocumentFragment();
+  const anims = [];
+  let maxEnd = 0;
+
+  container.textContent = '';
+
+  const makeLeaf = (left, top, size, depth, variant) => {
+    const el = document.createElement('span');
+    el.className = `leaf-nav-leaf ${depth.cls}`;
+    el.style.left = `${left.toFixed(1)}px`;
+    el.style.top = `${top.toFixed(1)}px`;
+    el.style.setProperty('--leaf-size', `${size.toFixed(1)}px`);
+    el.innerHTML = leafSvgMarkup(variant);
+    frag.appendChild(el);
+    return el;
+  };
+
+  const launch = (el, frames, delay) => {
+    try {
+      const anim = el.animate(frames, { duration: totalMs, delay, easing: 'linear', fill: 'both' });
+      anims.push(anim);
+    } catch (_) { }
+    maxEnd = Math.max(maxEnd, totalMs + delay);
+  };
+
+  const pickVariant = () => {
+    const r = rand();
+    if (r > 0.86) return 'c';
+    if (r > 0.55) return 'b';
+    return 'a';
+  };
+
+  if (mode === 'drift') {
+    // Light breeze for subpage swaps: a few leaves cross the screen and fade,
+    // never gathering into a frame, so detail views open quickly.
+    edges.forEach((edge) => {
+      const vertical = edge === 'top' || edge === 'bottom';
+      for (let i = 0; i < 3; i += 1) {
+        const depth = LEAF_EDGE_DEPTH[(i + 1) % 3];
+        const size = (depth.min * 0.78 + rand() * (depth.max - depth.min) * 0.7) * sizeScale;
+        const bx = vw * (0.12 + rand() * 0.76);
+        const by = vh * (0.1 + rand() * 0.8);
+        const spanX = vw * 0.5 + size * 2 + 80;
+        const spanY = vh * 0.5 + size * 2 + 80;
+        const outX = edge === 'left' ? -1 : edge === 'right' ? 1 : 0;
+        const outY = edge === 'top' ? -1 : edge === 'bottom' ? 1 : 0;
+        const sx = (vertical ? (rand() - 0.5) * 0.6 * vw : outX * -spanX) - bx;
+        const sy = (vertical ? outY * -spanY : (rand() - 0.5) * 0.3 * vh) - by;
+        const ex = (vertical ? (rand() - 0.5) * 0.6 * vw : outX * spanX) - bx;
+        const ey = (vertical ? outY * spanY : (rand() - 0.5) * 0.3 * vh) - by;
+        const arc = (rand() - 0.5) * 70;
+        const mx = sx * 0.5 + (vertical ? arc : 0);
+        const my = sy * 0.5 + (vertical ? 0 : arc);
+        const r0 = (rand() - 0.5) * 44;
+        const r1 = r0 + (rand() - 0.5) * 34;
+        const op = 0.62 + rand() * 0.3;
+        const el = makeLeaf(bx, by, size, depth, pickVariant());
+        launch(el, [
+          { offset: 0, transform: `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) rotate(${r0.toFixed(1)}deg) scale(0.94)`, opacity: 0, easing: 'cubic-bezier(0.2, 0.55, 0.3, 1)' },
+          { offset: 0.2, opacity: op.toFixed(2), easing: 'linear' },
+          { offset: 0.52, transform: `translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0) rotate(${((r0 + r1) / 2).toFixed(1)}deg) scale(1)`, opacity: op.toFixed(2), easing: 'linear' },
+          { offset: 0.82, opacity: (op * 0.55).toFixed(2), easing: 'linear' },
+          { offset: 1, transform: `translate3d(${ex.toFixed(1)}px, ${ey.toFixed(1)}px, 0) rotate(${r1.toFixed(1)}deg) scale(1.02)`, opacity: 0 }
+        ], Math.round(rand() * 110));
+      }
+    });
+  } else {
+    // Curtain: leaves enter from their own edge, drift inward on a wind arc,
+    // settle into the border frame, rest briefly, then pull outward and fade.
+    edges.forEach((edge) => {
+      const vertical = edge === 'top' || edge === 'bottom';
+      const perEdge = vertical ? perV : perH;
+      for (let i = 0; i < perEdge; i += 1) {
+        const depth = LEAF_EDGE_DEPTH[i % 3];
+        const size = (depth.min + rand() * (depth.max - depth.min)) * sizeScale;
+        const along = Math.min(0.985, Math.max(0.015, (i + 0.5) / perEdge + (rand() - 0.5) * (0.55 / perEdge)));
+        let left;
+        let top;
+        let rFrame;
+        let startX;
+        let startY;
+        let exitX;
+        let exitY;
+        if (vertical) {
+          left = along * vw;
+          top = (edge === 'top' ? depth.band : 1 - depth.band) * vh;
+          rFrame = (edge === 'top' ? 168 : 12) + (rand() - 0.5) * 54;
+          startX = (rand() - 0.5) * 0.32 * vw;
+          startY = (edge === 'top' ? -(0.4 * vh + 160) : vh + 0.4 * vh + 160) - top;
+          exitX = (rand() - 0.5) * 0.22 * vw;
+          exitY = (edge === 'top' ? -(0.16 * vh + size * 1.4) : vh + 0.16 * vh + size * 1.4) - top;
+        } else {
+          top = along * vh;
+          left = (edge === 'left' ? depth.band : 1 - depth.band) * vw;
+          rFrame = (edge === 'left' ? 84 : -84) + (rand() - 0.5) * 52;
+          startX = (edge === 'left' ? -(0.4 * vw + 160) : vw + 0.4 * vw + 160) - left;
+          startY = (rand() - 0.5) * 0.28 * vh;
+          exitX = (edge === 'left' ? -(0.15 * vw + size) : vw + 0.15 * vw + size) - left;
+          exitY = (rand() - 0.5) * 0.2 * vh;
+        }
+        const rStart = rFrame + (rand() - 0.5) * 62;
+        const rMid = (rStart + rFrame) / 2;
+        const rExit = rFrame + (rand() - 0.5) * 34;
+        const s0 = 0.9 + rand() * 0.12;
+        const sx = 0.98 + rand() * 0.06;
+        const arc = (rand() - 0.5) * (vertical ? 88 : 70);
+        const arc2 = (rand() - 0.5) * (vertical ? 34 : 28);
+        const midX = startX * 0.46 + (vertical ? arc : arc2);
+        const midY = startY * 0.46 + (vertical ? arc2 : arc);
+        const swayX = vertical ? (rand() - 0.5) * 5 : (rand() - 0.5) * 2;
+        const swayY = vertical ? (rand() - 0.5) * 2 : (rand() - 0.5) * 5;
+        const rSway = rFrame + (rand() - 0.5) * 3;
+        const op = (0.86 + rand() * 0.14) * (i % 3 === 2 ? 0.9 : 0.98);
+        const el = makeLeaf(left, top, size, depth, pickVariant());
+        launch(el, [
+          { offset: 0, transform: `translate3d(${startX.toFixed(1)}px, ${startY.toFixed(1)}px, 0) rotate(${rStart.toFixed(1)}deg) scale(${s0.toFixed(2)})`, opacity: 0, easing: 'cubic-bezier(0.14, 0.64, 0.2, 1)' },
+          { offset: 0.12, opacity: op.toFixed(2), easing: 'cubic-bezier(0.3, 0.3, 0.6, 0.9)' },
+          { offset: 0.27, transform: `translate3d(${midX.toFixed(1)}px, ${midY.toFixed(1)}px, 0) rotate(${rMid.toFixed(1)}deg) scale(${(s0 + 0.06).toFixed(2)})`, opacity: op.toFixed(2), easing: 'cubic-bezier(0.28, 0.4, 0.36, 1)' },
+          { offset: 0.47, transform: 'translate3d(0px, 0px, 0) rotate(' + rFrame.toFixed(1) + 'deg) scale(1)', opacity: op.toFixed(2), easing: 'cubic-bezier(0.32, 0.3, 0.3, 1)' },
+          { offset: 0.6, transform: `translate3d(${swayX.toFixed(1)}px, ${swayY.toFixed(1)}px, 0) rotate(${rSway.toFixed(1)}deg) scale(1)`, opacity: op.toFixed(2), easing: 'cubic-bezier(0.36, 0.1, 0.34, 1)' },
+          { offset: 0.64, transform: `translate3d(${(swayX * 1.2).toFixed(1)}px, ${(swayY * 1.2).toFixed(1)}px, 0) rotate(${rSway.toFixed(1)}deg) scale(1)`, opacity: op.toFixed(2), easing: 'cubic-bezier(0.4, 0.02, 0.36, 1)' },
+          { offset: 1, transform: `translate3d(${exitX.toFixed(1)}px, ${exitY.toFixed(1)}px, 0) rotate(${rExit.toFixed(1)}deg) scale(${sx.toFixed(2)})`, opacity: 0 }
+        ], Math.round(rand() * 150));
+      }
+    });
+  }
+
+  container.appendChild(frag);
+  container._leafAnims = anims;
+  return maxEnd;
+}
+
+function playLeafCurtain() {
+  const layer = document.getElementById('leafNavLayer');
+  const field = document.getElementById('leafNavField');
+  if (!layer || !field || leafPrefersReducedMotion()) return 0;
+  const now = (window.performance && performance.now) ? performance.now() : Date.now();
+  if (leafLayerClearTimer && leafFlightMode === 'curtain' && now < leafFlightEndAt - 500) return 0;
+  if (leafLayerClearTimer) { clearTimeout(leafLayerClearTimer); leafLayerClearTimer = null; }
+  cancelLeafField(field);
+  layer.classList.add('is-running');
+  const maxEnd = buildLeafField(field, { totalMs: LEAF_NAV_TOTAL_MS });
+  if (!maxEnd) {
+    layer.classList.remove('is-running');
+    return 0;
+  }
+  leafFlightMode = 'curtain';
+  leafFlightEndAt = now + maxEnd;
+  leafLayerClearTimer = setTimeout(() => {
+    layer.classList.remove('is-running');
+    cancelLeafField(field);
+    field.textContent = '';
+    leafLayerClearTimer = null;
+    leafFlightMode = null;
+  }, maxEnd + 80);
+  return maxEnd;
+}
+
+function playLeafDrift() {
+  const layer = document.getElementById('leafNavLayer');
+  const field = document.getElementById('leafNavField');
+  if (!layer || !field || leafPrefersReducedMotion()) return 0;
+  const now = (window.performance && performance.now) ? performance.now() : Date.now();
+  if (leafLayerClearTimer && now < leafFlightEndAt - 400) return 0;
+  if (leafLayerClearTimer) { clearTimeout(leafLayerClearTimer); leafLayerClearTimer = null; }
+  cancelLeafField(field);
+  layer.classList.add('is-running');
+  const maxEnd = buildLeafField(field, { mode: 'drift', totalMs: 1100 });
+  if (!maxEnd) {
+    layer.classList.remove('is-running');
+    return 0;
+  }
+  leafFlightMode = 'drift';
+  leafFlightEndAt = now + maxEnd;
+  leafLayerClearTimer = setTimeout(() => {
+    layer.classList.remove('is-running');
+    cancelLeafField(field);
+    field.textContent = '';
+    leafLayerClearTimer = null;
+    leafFlightMode = null;
+  }, maxEnd + 60);
+  return maxEnd;
+}
+
+function playPageLoader() {
+  playLeafDrift();
+}
+
+function maybeShowLeafSplash() {
+  const splash = document.getElementById('leafSplash');
+  if (!splash) return;
+  let seen = false;
+  try { seen = localStorage.getItem(LEAF_SPLASH_STORAGE_KEY) === 'true'; } catch (_) { seen = !!window.__leafSplashShown; }
+  if (seen) return;
+  try { localStorage.setItem(LEAF_SPLASH_STORAGE_KEY, 'true'); } catch (_) { }
+  window.__leafSplashShown = true;
+  if (leafSplashHoldTimer) clearTimeout(leafSplashHoldTimer);
+  if (leafSplashLeaveTimer) clearTimeout(leafSplashLeaveTimer);
+  if (leafSplashWelcomeTimer) clearTimeout(leafSplashWelcomeTimer);
+  const reduced = leafPrefersReducedMotion();
+  const holdMs = reduced ? 760 : 1560;
+  const leaveMs = reduced ? 300 : 950;
+  const splashField = document.getElementById('leafSplashField');
+  splash.classList.remove('is-leaving');
+  void splash.offsetWidth;
+  splash.classList.add('is-active');
+  splash.setAttribute('aria-hidden', 'false');
+  // Let the first paint and landing setup settle before the leaves start,
+  // so the flight stays smooth on mobile.
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      if (!reduced) buildLeafField(splashField, { totalMs: LEAF_SPLASH_TOTAL_MS });
+      leafSplashHoldTimer = setTimeout(() => {
+        leafSplashHoldTimer = null;
+        splash.classList.add('is-leaving');
+        const landing = document.getElementById('landingPageView');
+        if (landing) {
+          landing.classList.add('is-leaf-welcome');
+          leafSplashWelcomeTimer = setTimeout(() => {
+            landing.classList.remove('is-leaf-welcome');
+            leafSplashWelcomeTimer = null;
+          }, leaveMs + 200);
+        }
+        leafSplashLeaveTimer = setTimeout(() => {
+          splash.classList.remove('is-active', 'is-leaving');
+          splash.setAttribute('aria-hidden', 'true');
+          cancelLeafField(splashField);
+          splashField.textContent = '';
+          leafSplashLeaveTimer = null;
+        }, leaveMs);
+      }, holdMs);
+    }, reduced ? 0 : 160);
+  });
+}
+
+function applyLandingTabSwitch(tabName, btnEl) {
   const th = document.querySelector('.top-header');
   if (th) th.style.display = 'none';
   const norm = normalizeLandingTab(tabName);
@@ -6777,7 +7116,7 @@ function switchLandingTab(tabName, btnEl) {
   }
   document.querySelectorAll('.landing-tab-panel').forEach(p => {
     p.style.setProperty('display', 'none', 'important');
-    p.classList.remove('is-active');
+    p.classList.remove('is-active', 'is-leaf-out', 'is-leaf-in');
   });
   document.querySelectorAll('.bottom-nav-tab').forEach(b => {
     b.classList.remove('is-active', 'tab-pop');
@@ -6867,6 +7206,65 @@ function switchLandingTab(tabName, btnEl) {
   }
 
   if (!landingRestoringView) maybeShowPageGuide(norm);
+}
+
+function clearLeafNavTimers() {
+  if (leafSwapTimer) { clearTimeout(leafSwapTimer); leafSwapTimer = null; }
+  if (leafEnterTimer) { clearTimeout(leafEnterTimer); leafEnterTimer = null; }
+}
+
+function clearLeafPanelClasses() {
+  document.querySelectorAll('.landing-tab-panel.is-leaf-out, .landing-tab-panel.is-leaf-in').forEach((p) => {
+    p.classList.remove('is-leaf-out', 'is-leaf-in');
+  });
+}
+
+function switchLandingTab(tabName, btnEl) {
+  if (landingRestoringView) {
+    applyLandingTabSwitch(tabName, btnEl);
+    return;
+  }
+  const norm = normalizeLandingTab(tabName);
+  const activePanel = document.querySelector('.landing-tab-panel.is-active');
+  const targetPanel = document.getElementById(`panel${norm}`);
+  const busy = !!(leafSwapTimer || leafEnterTimer);
+  if (!busy && activePanel && targetPanel && activePanel === targetPanel) {
+    applyLandingTabSwitch(tabName, btnEl);
+    return;
+  }
+  const reduced = leafPrefersReducedMotion();
+  clearLeafNavTimers();
+  clearLeafPanelClasses();
+
+  // A tap during a running transition resolves at once, so fast taps land on
+  // the last choice without stacking a second leaf flight.
+  if (busy) {
+    applyLandingTabSwitch(tabName, btnEl);
+    const next = document.querySelector('.landing-tab-panel.is-active');
+    if (next) {
+      next.classList.add('is-leaf-in');
+      leafEnterTimer = setTimeout(() => {
+        next.classList.remove('is-leaf-in');
+        leafEnterTimer = null;
+      }, reduced ? 320 : LEAF_PAGE_ENTER_MS + 40);
+    }
+    return;
+  }
+
+  if (!reduced) playLeafCurtain();
+  if (activePanel) activePanel.classList.add('is-leaf-out');
+  leafSwapTimer = setTimeout(() => {
+    leafSwapTimer = null;
+    applyLandingTabSwitch(tabName, btnEl);
+    document.querySelectorAll('.landing-tab-panel.is-leaf-out').forEach((p) => p.classList.remove('is-leaf-out'));
+    const next = document.querySelector('.landing-tab-panel.is-active');
+    if (!next) return;
+    next.classList.add('is-leaf-in');
+    leafEnterTimer = setTimeout(() => {
+      document.querySelectorAll('.landing-tab-panel.is-leaf-in').forEach((p) => p.classList.remove('is-leaf-in'));
+      leafEnterTimer = null;
+    }, reduced ? 320 : LEAF_PAGE_ENTER_MS + 40);
+  }, reduced ? 160 : LEAF_PAGE_SWAP_MS);
 }
 
 const PAGE_GUIDE_STORAGE_PREFIX = 'theParkPageGuideSeen_v2_';
@@ -9006,6 +9404,8 @@ function openFasilitasDetail(slug) {
   const panelFasilitas = document.getElementById('panelFasilitas');
   if (!panelFasilitas || panelFasilitas.style.display === 'none') {
     switchLandingTab('Fasilitas');
+  } else {
+    playPageLoader();
   }
 
   const mainHub = document.getElementById('fasilitasMainHub');
@@ -9029,6 +9429,7 @@ function openFasilitasDetail(slug) {
 }
 
 function closeFasilitasDetail() {
+  playPageLoader();
   const mainHub = document.getElementById('fasilitasMainHub');
   const allSubpages = document.querySelectorAll('.fasilitas-subpage');
 
