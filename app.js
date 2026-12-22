@@ -6798,7 +6798,7 @@ function syncLandingDesktopNavState(norm) {
 // the first-visit splash again after this transition redesign.
 const LEAF_SPLASH_STORAGE_KEY = 'theParkPetalSplashSeen_v1';
 const LEAF_NAV_LEAF_MS = 3800;
-const LEAF_NAV_STAGGER_MS = 980;
+const LEAF_NAV_STAGGER_MS = 1150;
 const LEAF_NAV_COVER_MS = 2150;
 const LEAF_SPLASH_TOTAL_MS = 2300;
 const LEAF_PAGE_CLEANUP_MS = 4250;
@@ -6979,16 +6979,36 @@ function buildLeafField(container, options) {
       const spin = (rand() < 0.5 ? -1 : 1) * (95 + rand() * 215);
       const peak = depth.cls === 'is-near' ? 0.82 : depth.cls === 'is-far' ? 0.58 : 0.72;
       const delay = Math.round((i / Math.max(1, count - 1)) * staggerMs + rand() * 190);
-      const duration = Math.round(LEAF_NAV_LEAF_MS + (rand() - 0.5) * 1050);
+      const duration = Math.round(LEAF_NAV_LEAF_MS + (rand() - 0.5) * 1100);
       const scale0 = 0.72 + rand() * 0.24;
       const scaleMid = scale0 + 0.1 + rand() * 0.12;
-      const move = el.animate([
-        { offset: 0, transform: `translate3d(0, 0, 0) rotate(${r0.toFixed(1)}deg) scale(${scale0.toFixed(2)})`, opacity: 0, easing: 'cubic-bezier(0.2, 0.65, 0.25, 1)' },
-        { offset: 0.13, transform: `translate3d(${(dx * 0.12).toFixed(1)}px, ${(windBow * 0.28).toFixed(1)}px, 0) rotate(${(r0 + spin * 0.12).toFixed(1)}deg) scale(${(scale0 + 0.06).toFixed(2)})`, opacity: peak * 0.76, easing: 'cubic-bezier(0.2, 0.65, 0.25, 1)' },
-        { offset: 0.42, transform: `translate3d(${(dx * 0.46).toFixed(1)}px, ${midY.toFixed(1)}px, 0) rotate(${(r0 + spin * 0.48).toFixed(1)}deg) scale(${scaleMid.toFixed(2)})`, opacity: peak, easing: 'cubic-bezier(0.3, 0.05, 0.55, 0.96)' },
-        { offset: 0.72, transform: `translate3d(${(dx * 0.8).toFixed(1)}px, ${(verticalDrift + windBow * 0.25).toFixed(1)}px, 0) rotate(${(r0 + spin * 0.82).toFixed(1)}deg) scale(${(scale0 + 0.02).toFixed(2)})`, opacity: peak * 0.86, easing: 'cubic-bezier(0.2, 0.65, 0.25, 1)' },
-        { offset: 1, transform: `translate3d(${dx.toFixed(1)}px, ${verticalDrift.toFixed(1)}px, 0) rotate(${(r0 + spin).toFixed(1)}deg) scale(${(scale0 * 0.92).toFixed(2)})`, opacity: 0 }
-      ], { duration, delay, easing: 'linear', fill: 'both' });
+      const c1x = startX + dx * 0.32;
+      const c1y = startY + windBow;
+      const c2x = startX + dx * 0.7;
+      const c2y = startY + verticalDrift - windBow * 0.65;
+      const flutter = (rand() - 0.5) * 18;
+      const frames = [];
+      const samples = 8;
+      for (let step = 0; step <= samples; step += 1) {
+        const t = step / samples;
+        const u = 1 - t;
+        const x = u * u * u * startX + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * endX;
+        const y = u * u * u * startY + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * (startY + verticalDrift);
+        const turn = r0 + spin * t + Math.sin(t * Math.PI) * flutter;
+        const scale = scale0 + Math.sin(t * Math.PI) * (scaleMid - scale0) - t * 0.08;
+        const opacity = Math.min(peak, peak * Math.min(1, t / 0.14, (1 - t) / 0.18));
+        frames.push({
+          offset: t,
+          transform: `translate3d(${(x - startX).toFixed(1)}px, ${(y - startY).toFixed(1)}px, 0) rotate(${turn.toFixed(1)}deg) scale(${scale.toFixed(2)})`,
+          opacity
+        });
+      }
+      const move = el.animate(frames, {
+        duration,
+        delay,
+        easing: 'linear',
+        fill: 'both'
+      });
       anims.push(move);
       maxEnd = Math.max(maxEnd, duration + delay);
       continue;
