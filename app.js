@@ -6797,8 +6797,8 @@ function syncLandingDesktopNavState(norm) {
 // Kept under the original storage key so returning visitors are not shown
 // the first-visit splash again after this transition redesign.
 const LEAF_SPLASH_STORAGE_KEY = 'theParkPetalSplashSeen_v1';
-const LEAF_NAV_LEAF_MS = 1020;
-const LEAF_NAV_STAGGER_MS = 420;
+const LEAF_NAV_LEAF_MS = 1240;
+const LEAF_NAV_STAGGER_MS = 520;
 const LEAF_NAV_TOTAL_MS = LEAF_NAV_LEAF_MS + LEAF_NAV_STAGGER_MS;
 const LEAF_SPLASH_TOTAL_MS = 2300;
 const LEAF_PAGE_SWAP_MS = 350;
@@ -6923,9 +6923,11 @@ function buildLeafField(container, options) {
   const totalMs = opts.totalMs || LEAF_NAV_LEAF_MS;
   const vw = window.innerWidth || document.documentElement.clientWidth || 390;
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  const isSweep = mode === 'sweep';
   const rand = leafSeedRandom(mode === 'drift' ? 20261237 : mode === 'splash' ? 20261231 : 20261221);
+  const frameRand = leafSeedRandom(20261222);
   const sizeScale = Math.min(1.55, Math.max(0.82, vw / 900 + 0.52));
-  const count = mode === 'drift' ? 7 : mode === 'splash' ? 12 : (vw < 600 ? 20 : 36);
+  const count = mode === 'drift' ? 7 : mode === 'splash' ? 14 : (vw < 600 ? 32 : 48);
   const staggerMs = mode === 'drift' ? 70 : mode === 'splash' ? 420 : LEAF_NAV_STAGGER_MS;
   const frag = document.createDocumentFragment();
   const anims = [];
@@ -6933,8 +6935,7 @@ function buildLeafField(container, options) {
 
   container.textContent = '';
 
-  const pickVariant = () => {
-    const r = rand();
+  const pickVariant = (r) => {
     if (r > 0.86) return 'c';
     if (r > 0.55) return 'b';
     return 'a';
@@ -6947,69 +6948,124 @@ function buildLeafField(container, options) {
     return LEAF_DEPTH_TIERS[2];
   };
 
+  const createLeaf = (depthCls, variant, size, x, y, extraClass) => {
+    const el = document.createElement('span');
+    el.className = `leaf-nav-leaf ${depthCls}${extraClass ? ` ${extraClass}` : ''}`;
+    el.style.setProperty('--leaf-size', `${size.toFixed(1)}px`);
+    el.innerHTML = leafSvgMarkup(variant);
+    el.style.color = variant === 'c' ? LEAF_COLOR_HIGHLIGHT : variant === 'b' ? LEAF_COLOR_NATURAL : LEAF_COLOR_DEEP;
+    el.style.left = `${x.toFixed(1)}px`;
+    el.style.top = `${y.toFixed(1)}px`;
+    frag.appendChild(el);
+    return el;
+  };
+
   for (let i = 0; i < count; i += 1) {
     const depth = pickDepth();
     const size = (depth.min + rand() * (depth.max - depth.min)) * sizeScale;
-    const el = document.createElement('span');
-    el.className = `leaf-nav-leaf ${depth.cls}`;
-    el.style.setProperty('--leaf-size', `${size.toFixed(1)}px`);
-    const variant = pickVariant();
-    el.innerHTML = leafSvgMarkup(variant);
-    // currentColor pada bentuk daun mengambil warna dari properti color ini,
-    // jadi tetapkan hijau Japandi sesuai varian agar daun benar-benar hijau.
-    el.style.color = variant === 'c' ? LEAF_COLOR_HIGHLIGHT : variant === 'b' ? LEAF_COLOR_NATURAL : LEAF_COLOR_DEEP;
+    const variant = pickVariant(rand());
+    const startX = vw + size * 0.85 + rand() * vw * 0.2;
+    const lane = (i + rand() * 0.8) / count;
+    const startY = vh * (-0.14 + lane * 1.28) + (rand() - 0.5) * vh * 0.08;
+    const el = createLeaf(depth.cls, variant, size, startX, startY);
 
-    // Start beyond the right edge, spread across the full height with a bit
-    // of overshoot, and exit past the top-left corner.
-    const startX = vw + size * 0.9 + rand() * vw * 0.1;
-    const startY = vh * (-0.16 + rand() * 1.32);
-    el.style.left = `${startX.toFixed(1)}px`;
-    el.style.top = `${startY.toFixed(1)}px`;
-    frag.appendChild(el);
-
-    const endX = -(size * 1.4 + rand() * vw * 0.16);
-    const endY = -(size * 1.4 + rand() * vh * 0.18);
+    const endX = -(size * 1.6 + rand() * vw * 0.18);
+    const endY = -(size * 1.5 + rand() * vh * 0.2);
     const dx = endX - startX;
     const dy = endY - startY;
-    const r0 = -42 + rand() * 68;
-    const r1 = r0 + (rand() - 0.5) * 60;
-    const s0 = 0.92 + rand() * 0.08;
-    const s1 = s0 + (rand() - 0.5) * 0.08;
-    const opBase = depth.cls === 'is-far' ? 0.74 : depth.cls === 'is-near' ? 0.96 : 0.9;
-    const op = opBase * (0.92 + rand() * 0.08);
+    const r0 = -38 + rand() * 56;
+    const r1 = r0 + (rand() - 0.5) * 66;
+    const s0 = 0.9 + rand() * 0.1;
+    const s1 = s0 + (rand() - 0.5) * 0.12;
+    const peak = depth.cls === 'is-far' ? 0.82 : depth.cls === 'is-near' ? 0.97 : 0.93;
     const jitter = mode === 'splash' ? 300 : mode === 'drift' ? 120 : 24;
     const duration = Math.round((mode === 'drift' ? 760 : totalMs) + (rand() - 0.5) * jitter);
-    // Even stagger keeps the stream steady: the first leaf starts at once and
-    // every following leaf enters after the same short interval.
-    // First leaf has 0 delay, subsequent leaves have staggered delays.
     const delay = Math.round((i / Math.max(1, count - 1)) * staggerMs);
 
-    // Move animation: travel from right edge to top-left exit with rotation and scale
     const move = el.animate([
       { transform: `translate3d(0px, 0px, 0) rotate(${r0.toFixed(1)}deg) scale(${s0.toFixed(2)})` },
       { transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) rotate(${r1.toFixed(1)}deg) scale(${s1.toFixed(2)})` }
     ], {
       duration,
       delay,
-      easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+      easing: 'cubic-bezier(0.19, 0.62, 0.27, 1)',
       fill: 'both'
     });
 
-    // Fade in quickly: start opaque, fade out near the end, so leaves are
-    // clearly visible during most of the flight.
     const fade = el.animate([
-      { offset: 0, opacity: 1 },
-      { offset: 0.22, opacity: 1 },
-      { offset: 0.78, opacity: 0.15 },
+      { offset: 0, opacity: peak },
+      { offset: 0.68, opacity: peak },
+      { offset: 0.88, opacity: peak * 0.28 },
       { offset: 1, opacity: 0 }
     ], {
       duration,
       delay,
-      easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+      easing: 'linear',
       fill: 'both'
     });
     anims.push(move, fade);
     maxEnd = Math.max(maxEnd, duration + delay);
+  }
+
+  if (isSweep) {
+    const frameMs = totalMs + staggerMs;
+    const frameGap = Math.max(52, Math.min(78, 56 * sizeScale));
+
+    const addFrameLeaf = (edge, along, rotation) => {
+      const size = (46 + frameRand() * 26) * Math.min(sizeScale, 1.35);
+      const depthCls = frameRand() < 0.55 ? 'is-near' : 'is-mid';
+      const variant = pickVariant(frameRand());
+      const inset = size * (0.12 + frameRand() * 0.18);
+      let x = along;
+      let y = along;
+      if (edge === 'top') y = inset;
+      else if (edge === 'bottom') y = vh - inset;
+      else if (edge === 'left') x = inset;
+      else x = vw - inset;
+
+      const el = createLeaf(depthCls, variant, size, x, y, 'is-frame');
+      const peak = depthCls === 'is-near' ? 0.98 : 0.94;
+      const driftX = -(8 + frameRand() * 18);
+      const driftY = -(6 + frameRand() * 16);
+      const driftRot = (frameRand() - 0.5) * 16;
+      const drift = el.animate([
+        { transform: `translate3d(0px, 0px, 0) rotate(${rotation.toFixed(1)}deg) scale(1)` },
+        { offset: 0.55, transform: `translate3d(${(driftX * 0.55).toFixed(1)}px, ${(driftY * 0.55).toFixed(1)}px, 0) rotate(${(rotation + driftRot * 0.6).toFixed(1)}deg) scale(1.03)` },
+        { transform: `translate3d(${driftX.toFixed(1)}px, ${driftY.toFixed(1)}px, 0) rotate(${(rotation + driftRot).toFixed(1)}deg) scale(1.05)` }
+      ], {
+        duration: frameMs,
+        easing: 'cubic-bezier(0.32, 0.08, 0.42, 1)',
+        fill: 'both'
+      });
+      const fade = el.animate([
+        { offset: 0, opacity: peak * 0.86 },
+        { offset: 0.06, opacity: peak },
+        { offset: 0.82, opacity: peak },
+        { offset: 1, opacity: 0 }
+      ], {
+        duration: frameMs,
+        easing: 'linear',
+        fill: 'both'
+      });
+      anims.push(drift, fade);
+      maxEnd = Math.max(maxEnd, frameMs);
+    };
+
+    const cols = Math.max(5, Math.round((vw + frameGap * 1.4) / frameGap));
+    const stepX = (vw + frameGap * 1.4) / cols;
+    for (let i = 0; i < cols; i += 1) {
+      const x = -frameGap * 0.7 + (i + 0.5) * stepX + (frameRand() - 0.5) * frameGap * 0.28;
+      addFrameLeaf('top', x, (frameRand() < 0.5 ? -1 : 1) * (70 + frameRand() * 38));
+      addFrameLeaf('bottom', x, (frameRand() < 0.5 ? -1 : 1) * (70 + frameRand() * 38));
+    }
+
+    const rows = Math.max(8, Math.round((vh + frameGap * 1.4) / frameGap));
+    const stepY = (vh + frameGap * 1.4) / rows;
+    for (let i = 0; i < rows; i += 1) {
+      const y = -frameGap * 0.7 + (i + 0.5) * stepY + (frameRand() - 0.5) * frameGap * 0.24;
+      addFrameLeaf('left', y, (frameRand() - 0.5) * 56);
+      addFrameLeaf('right', y, (frameRand() - 0.5) * 56);
+    }
   }
 
   container.appendChild(frag);
@@ -7203,7 +7259,7 @@ function applyLandingTabSwitch(tabName, btnEl) {
   } else if (norm === 'Unit') {
     renderLandingUnits();
   } else if (norm === 'Fasilitas') {
-    openFasilitasDetail('clubhouse');
+    openFasilitasDetail('clubhouse', { skipLoader: true });
   }
 
   if (!landingRestoringView) maybeShowPageGuide(norm);
@@ -9403,11 +9459,12 @@ function setLightingMood(mood, btnEl) {
   if (btnEl) btnEl.classList.add('is-active');
 }
 
-function openFasilitasDetail(slug) {
+function openFasilitasDetail(slug, options) {
+  const opts = options || {};
   const panelFasilitas = document.getElementById('panelFasilitas');
   if (!panelFasilitas || panelFasilitas.style.display === 'none') {
     switchLandingTab('Fasilitas');
-  } else {
+  } else if (!opts.skipLoader) {
     playPageLoader();
   }
 

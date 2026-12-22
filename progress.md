@@ -51,3 +51,10 @@
 - Changes: app.js menambahkan frag.appendChild(el), fill="currentColor" pada path daun, el.style.color hijau Japandi per varian, serta el.style.left/top dari startX/startY; jumlah daun mobile menjadi 20. styles.css menghapus veil putih dan opacity 0 statis. index.html menambah defer pada app.js dan memperbarui query versi aset ke v=20261222_leaf_flight_fix.
 - Verification: node --check app.js lulus; node css_check.js lulus (depth 0, bad []); Playwright mobile 390px: 20 daun hijau, semua mulai di kanan dan bergerak ke kiri atas, layer hidden dan panel normal setelahnya, bodyOpacity 1, overflow 0, nol error aplikasi; reduced-motion tanpa daun; desktop 1280px 36 daun.
 - Status: done
+
+### [2026-12-22] Progress #440: Transisi daun sinematik dengan bingkai tepi layar
+
+- Context: Transisi navigasi perlu lebih halus, lebih banyak daun diagonal dari kanan ke kiri atas, dan bingkai daun rapat di empat tepi agar latar putih tidak menyela saat panel berganti.
+- Changes: app.js menaikkan durasi daun menjadi 1240ms dan stagger 520ms, menambah daun terbang menjadi 32 mobile dan 48 desktop, serta membuat 50 sampai 62 daun bingkai SVG di tepi atas, bawah, kiri, dan kanan dengan drift diagonal. openFasilitasDetail menerima opsi skipLoader agar transisi sweep tidak tertimpa drift 7 daun saat pindah ke tab Fasilitas. styles.css mempertahankan panel tetap terbaca (opacity minimal 0.93) dan menghapus fade kosong, sedangkan index.html memperbarui query versi aset ke v=20261222_leaf_cinematic_frame.
+- Verification: node --check app.js lulus; node css_check.js lulus (depth 0, bad []); Playwright 390px: 82 daun (50 bingkai, 32 terbang) berwarna hijau #293831, #465447, #747762, cakupan tepi 100 persen di awal, tengah, akhir, koordinat mulai di kanan dan bergerak ke kiri atas, klik tetap tembus saat transisi, semua 4 tab mobile berfungsi, overflow 0; reduced-motion tanpa daun; desktop 1280px 110 daun; Console bersih tanpa error aplikasi atau request gagal.
+- Status: done

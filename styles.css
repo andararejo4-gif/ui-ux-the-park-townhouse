@@ -50724,10 +50724,9 @@ body {
    LEAF WIND NAVIGATION TRANSITION + FIRST-VISIT SPLASH
    Japandi motion: tabebuya leaves enter gradually from the right edge and
    glide diagonally toward the top-left corner as if carried by a light wind.
-   The old page fades softly while the destination page develops behind the
-   diagonal sweep. Leaves vary in size, spacing, rotation, and speed, with
-   layered depth blur. A soft white veil travels with them so the new page
-   unfolds along the same diagonal. Nothing spins fast and nothing blocks
+   A dense leaf garland frames all four screen edges so the page swap never
+   exposes bare white at the borders. Leaves vary in size, spacing, rotation,
+   and speed, with layered depth blur. Nothing spins fast and nothing blocks
    taps. The first-visit splash is the only full white screen.
    ========================================================================== */
 
@@ -50803,20 +50802,20 @@ body {
 .leaf-nav-leaf.is-mid svg { filter: blur(0.18px); }
 .leaf-nav-leaf.is-far svg { filter: blur(0.55px); }
 
-/* ---------- Page fade during navigation ---------- */
+/* Page swap stays readable; the leaf garland covers the edges instead of
+   fading the panel toward an empty white screen. */
 .landing-tab-panel.is-leaf-out {
   animation: none !important;
-  opacity: 0 !important;
-  transition: opacity 0.38s cubic-bezier(0.37, 0, 0.63, 1) !important;
+  opacity: 1 !important;
   pointer-events: none !important;
 }
 
 .landing-tab-panel.is-leaf-in {
-  animation: leafPanelIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
+  animation: leafPanelSettle 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
 }
 
-@keyframes leafPanelIn {
-  0% { opacity: 0; }
+@keyframes leafPanelSettle {
+  0% { opacity: 0.93; }
   100% { opacity: 1; }
 }
 
@@ -50951,14 +50950,11 @@ body {
   .leaf-nav-leaf {
     display: none !important;
   }
-  .leaf-nav-layer::before {
-    display: none !important;
-  }
   .landing-tab-panel.is-leaf-out {
-    transition: opacity 0.18s ease-out !important;
+    opacity: 1 !important;
   }
   .landing-tab-panel.is-leaf-in {
-    animation: leafPanelFade 0.26s ease-out both !important;
+    animation: leafPanelSettle 0.22s ease-out both !important;
   }
   .landing-page-view.is-leaf-welcome .landing-navbar,
   .landing-page-view.is-leaf-welcome .landing-content-scroll {
