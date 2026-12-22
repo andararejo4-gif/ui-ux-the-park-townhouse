@@ -6797,11 +6797,11 @@ function syncLandingDesktopNavState(norm) {
 // Kept under the original storage key so returning visitors are not shown
 // the first-visit splash again after this transition redesign.
 const LEAF_SPLASH_STORAGE_KEY = 'theParkPetalSplashSeen_v1';
-const LEAF_NAV_LEAF_MS = 3500;
-const LEAF_NAV_STAGGER_MS = 620;
-const LEAF_NAV_COVER_MS = 2550;
+const LEAF_NAV_LEAF_MS = 3800;
+const LEAF_NAV_STAGGER_MS = 980;
+const LEAF_NAV_COVER_MS = 2150;
 const LEAF_SPLASH_TOTAL_MS = 2300;
-const LEAF_PAGE_CLEANUP_MS = 4400;
+const LEAF_PAGE_CLEANUP_MS = 4250;
 
 // Japandi color palette leaves
 const LEAF_COLOR_DEEP = '#293831';
@@ -6926,9 +6926,8 @@ function buildLeafField(container, options) {
   const isSweep = mode === 'sweep';
   const rand = leafSeedRandom(mode === 'drift' ? 20261237 : mode === 'splash' ? 20261231 : 20261221);
   const sizeScale = Math.min(1.55, Math.max(0.82, vw / 900 + 0.52));
-  const sweepCols = Math.min(16, Math.max(4, Math.ceil(vw / 82)));
-  const sweepRows = Math.min(16, Math.max(7, Math.ceil(vh / 108)));
-  const count = isSweep ? sweepCols * sweepRows : mode === 'drift' ? 7 : 14;
+  const sweepCount = Math.min(72, Math.max(42, Math.ceil(vw / 50) * Math.ceil(vh / 230)));
+  const count = isSweep ? sweepCount : mode === 'drift' ? 7 : 14;
   const staggerMs = isSweep ? LEAF_NAV_STAGGER_MS : mode === 'drift' ? 70 : 420;
   const frag = document.createDocumentFragment();
   const anims = [];
@@ -6963,31 +6962,32 @@ function buildLeafField(container, options) {
 
   for (let i = 0; i < count; i += 1) {
     if (isSweep) {
-      const row = Math.floor(i / sweepCols);
-      const col = i % sweepCols;
-      const cellW = vw / sweepCols;
-      const cellH = vh / sweepRows;
-      const size = Math.max(56, Math.min(96, cellW * (0.78 + rand() * 0.12)));
-      const depth = size > 105 ? LEAF_DEPTH_TIERS[0] : size > 84 ? LEAF_DEPTH_TIERS[1] : LEAF_DEPTH_TIERS[2];
+      // A wind gust, not a fixed grid: leaves enter from the edge on different
+      // lanes and follow gently bowed, varied paths across the viewport.
+      const depth = pickDepth();
+      const size = 30 + rand() * 38;
       const variant = pickVariant(rand());
-      const x = cellW * (col + 0.5) + (rand() - 0.5) * cellW * 0.28;
-      const y = cellH * (row + 0.5) + (rand() - 0.5) * cellH * 0.28;
-      const el = createLeaf(depth.cls, variant, size, x, y);
-      const r0 = -28 + rand() * 56;
-      const r1 = r0 + (-24 + rand() * 48);
-      const swayX = -24 + rand() * 48;
-      const swayY = -34 + rand() * 68;
-      const peak = depth.cls === 'is-near' ? 0.9 : depth.cls === 'is-far' ? 0.72 : 0.82;
-      const sweepProgress = (col + row * 0.12) / Math.max(1, (sweepCols - 1) + (sweepRows - 1) * 0.12);
-      const delay = Math.round(sweepProgress * staggerMs + rand() * 120);
-      const duration = Math.round(LEAF_NAV_LEAF_MS + (rand() - 0.5) * 240);
+      const startX = vw + size * 0.65 + rand() * vw * 0.16;
+      const startY = vh * (0.015 + rand() * 0.97);
+      const el = createLeaf(depth.cls, variant, size, startX, startY);
+      const endX = -(size * 1.4 + rand() * vw * 0.1);
+      const dx = endX - startX;
+      const verticalDrift = (rand() - 0.5) * vh * 0.3;
+      const windBow = (rand() - 0.5) * vh * 0.24;
+      const midY = windBow + verticalDrift * 0.48;
+      const r0 = -42 + rand() * 84;
+      const spin = (rand() < 0.5 ? -1 : 1) * (95 + rand() * 215);
+      const peak = depth.cls === 'is-near' ? 0.82 : depth.cls === 'is-far' ? 0.58 : 0.72;
+      const delay = Math.round((i / Math.max(1, count - 1)) * staggerMs + rand() * 190);
+      const duration = Math.round(LEAF_NAV_LEAF_MS + (rand() - 0.5) * 1050);
+      const scale0 = 0.72 + rand() * 0.24;
+      const scaleMid = scale0 + 0.1 + rand() * 0.12;
       const move = el.animate([
-        { offset: 0, transform: `translate3d(0, 0, 0) rotate(${r0.toFixed(1)}deg) scale(0.06)`, opacity: 0.02, easing: 'cubic-bezier(0.2, 0.65, 0.25, 1)' },
-        { offset: 0.2, transform: `translate3d(${(swayX * 0.18).toFixed(1)}px, ${(swayY * 0.18).toFixed(1)}px, 0) rotate(${(r0 + (r1 - r0) * 0.18).toFixed(1)}deg) scale(0.38)`, opacity: peak * 0.5, easing: 'cubic-bezier(0.2, 0.72, 0.25, 1)' },
-        { offset: 0.54, transform: `translate3d(${(swayX * 0.55).toFixed(1)}px, ${(swayY * 0.55).toFixed(1)}px, 0) rotate(${(r0 + (r1 - r0) * 0.55).toFixed(1)}deg) scale(0.88)`, opacity: peak * 0.92, easing: 'cubic-bezier(0.2, 0.72, 0.25, 1)' },
-        { offset: 0.78, transform: `translate3d(${swayX.toFixed(1)}px, ${swayY.toFixed(1)}px, 0) rotate(${r1.toFixed(1)}deg) scale(1.18)`, opacity: peak, easing: 'cubic-bezier(0.2, 0.72, 0.25, 1)' },
-        { offset: 0.88, transform: `translate3d(${(swayX * 1.15).toFixed(1)}px, ${(swayY * 1.15).toFixed(1)}px, 0) rotate(${(r1 + 8).toFixed(1)}deg) scale(1.3)`, opacity: peak * 0.96, easing: 'ease-in' },
-        { offset: 1, transform: `translate3d(${(swayX * 1.5).toFixed(1)}px, ${(swayY * 1.5).toFixed(1)}px, 0) rotate(${(r1 + 16).toFixed(1)}deg) scale(1.42)`, opacity: 0 }
+        { offset: 0, transform: `translate3d(0, 0, 0) rotate(${r0.toFixed(1)}deg) scale(${scale0.toFixed(2)})`, opacity: 0, easing: 'cubic-bezier(0.2, 0.65, 0.25, 1)' },
+        { offset: 0.13, transform: `translate3d(${(dx * 0.12).toFixed(1)}px, ${(windBow * 0.28).toFixed(1)}px, 0) rotate(${(r0 + spin * 0.12).toFixed(1)}deg) scale(${(scale0 + 0.06).toFixed(2)})`, opacity: peak * 0.76, easing: 'cubic-bezier(0.2, 0.65, 0.25, 1)' },
+        { offset: 0.42, transform: `translate3d(${(dx * 0.46).toFixed(1)}px, ${midY.toFixed(1)}px, 0) rotate(${(r0 + spin * 0.48).toFixed(1)}deg) scale(${scaleMid.toFixed(2)})`, opacity: peak, easing: 'cubic-bezier(0.3, 0.05, 0.55, 0.96)' },
+        { offset: 0.72, transform: `translate3d(${(dx * 0.8).toFixed(1)}px, ${(verticalDrift + windBow * 0.25).toFixed(1)}px, 0) rotate(${(r0 + spin * 0.82).toFixed(1)}deg) scale(${(scale0 + 0.02).toFixed(2)})`, opacity: peak * 0.86, easing: 'cubic-bezier(0.2, 0.65, 0.25, 1)' },
+        { offset: 1, transform: `translate3d(${dx.toFixed(1)}px, ${verticalDrift.toFixed(1)}px, 0) rotate(${(r0 + spin).toFixed(1)}deg) scale(${(scale0 * 0.92).toFixed(2)})`, opacity: 0 }
       ], { duration, delay, easing: 'linear', fill: 'both' });
       anims.push(move);
       maxEnd = Math.max(maxEnd, duration + delay);

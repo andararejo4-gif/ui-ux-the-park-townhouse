@@ -50751,13 +50751,13 @@ body {
 .leaf-nav-layer.is-running::before {
   content: "";
   position: absolute;
-  inset: -2%;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(135deg, #293831 0%, #465447 52%, #747762 100%);
+  /* Match the passing-leaf wash to the requested deep green. */
+  background: #1e4d40;
   opacity: 0;
-  clip-path: ellipse(0% 150% at -5% 50%);
-  animation: leafCanopySweep 4.35s cubic-bezier(0.22, 0.68, 0.18, 1) both;
+  animation: leafWindTint 5.3s cubic-bezier(0.22, 0.68, 0.18, 1) both;
 }
 
 .leaf-nav-layer.is-priming {
@@ -50864,12 +50864,13 @@ body {
   100% { transform: translateX(0); opacity: 1; }
 }
 
-@keyframes leafCanopySweep {
-  0% { clip-path: ellipse(0% 150% at -5% 50%); opacity: 0; }
-  12% { clip-path: ellipse(18% 150% at -5% 50%); opacity: 0.32; }
-  56% { clip-path: ellipse(118% 150% at -5% 50%); opacity: 0.48; }
-  68% { clip-path: ellipse(118% 150% at -5% 50%); opacity: 0.48; }
-  100% { clip-path: ellipse(118% 150% at -5% 50%); opacity: 0; }
+@keyframes leafWindTint {
+  0% { opacity: 0; }
+  18% { opacity: 0.05; }
+  42% { opacity: 0.22; }
+  60% { opacity: 0.2; }
+  78% { opacity: 0.1; }
+  100% { opacity: 0; }
 }
 
 /* Main page eases in behind the fading first-visit splash */
@@ -51000,7 +51001,7 @@ body {
 
 /* ---------- Reduced motion: simple fade, no leaves ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .leaf-nav-layer.is-running::before { animation: none !important; }
+  .leaf-nav-layer.is-running::before { animation: none !important; opacity: 0 !important; }
   .leaf-nav-leaf {
     display: none !important;
   }
