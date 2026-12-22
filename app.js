@@ -6978,10 +6978,8 @@ function buildLeafField(container, options) {
       const swayX = -24 + rand() * 48;
       const swayY = -34 + rand() * 68;
       const peak = depth.cls === 'is-near' ? 0.9 : depth.cls === 'is-far' ? 0.72 : 0.82;
-      const edgeDepth = Math.min(row, sweepRows - 1 - row, col, sweepCols - 1 - col);
-      const maxEdgeDepth = Math.max(1, Math.floor(Math.min(sweepRows, sweepCols) / 2));
-      const inwardProgress = Math.min(1, edgeDepth / maxEdgeDepth);
-      const delay = Math.round(inwardProgress * staggerMs + rand() * 120);
+      const sweepProgress = (col + row * 0.12) / Math.max(1, (sweepCols - 1) + (sweepRows - 1) * 0.12);
+      const delay = Math.round(sweepProgress * staggerMs + rand() * 120);
       const duration = Math.round(LEAF_NAV_LEAF_MS + (rand() - 0.5) * 240);
       const move = el.animate([
         { offset: 0, transform: `translate3d(0, 0, 0) rotate(${r0.toFixed(1)}deg) scale(0.06)`, opacity: 0.02, easing: 'cubic-bezier(0.2, 0.65, 0.25, 1)' },

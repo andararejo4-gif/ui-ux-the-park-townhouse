@@ -50748,25 +50748,16 @@ body {
   visibility: visible;
 }
 
-.leaf-nav-layer.is-running::before,
-.leaf-nav-layer.is-running::after {
+.leaf-nav-layer.is-running::before {
   content: "";
   position: absolute;
   inset: -2%;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(135deg, #293831 0%, #465447 48%, #747762 100%);
+  background: linear-gradient(135deg, #293831 0%, #465447 52%, #747762 100%);
   opacity: 0;
-}
-
-.leaf-nav-layer.is-running::before {
-  clip-path: ellipse(0% 150% at 0% 50%);
-  animation: leafCanopyFillFromLeft 4.35s cubic-bezier(0.22, 0.68, 0.18, 1) both;
-}
-
-.leaf-nav-layer.is-running::after {
-  clip-path: ellipse(0% 150% at 100% 50%);
-  animation: leafCanopyFillFromRight 4.35s cubic-bezier(0.22, 0.68, 0.18, 1) both;
+  clip-path: ellipse(0% 150% at -5% 50%);
+  animation: leafCanopySweep 4.35s cubic-bezier(0.22, 0.68, 0.18, 1) both;
 }
 
 .leaf-nav-layer.is-priming {
@@ -50873,20 +50864,12 @@ body {
   100% { transform: translateX(0); opacity: 1; }
 }
 
-@keyframes leafCanopyFillFromLeft {
-  0% { clip-path: ellipse(0% 150% at 0% 50%); opacity: 0; }
-  12% { clip-path: ellipse(16% 150% at 0% 50%); opacity: 0.58; }
-  56% { clip-path: ellipse(110% 150% at 0% 50%); opacity: 0.68; }
-  68% { clip-path: ellipse(110% 150% at 0% 50%); opacity: 0.68; }
-  100% { clip-path: ellipse(110% 150% at 0% 50%); opacity: 0; }
-}
-
-@keyframes leafCanopyFillFromRight {
-  0% { clip-path: ellipse(0% 150% at 100% 50%); opacity: 0; }
-  12% { clip-path: ellipse(16% 150% at 100% 50%); opacity: 0.58; }
-  56% { clip-path: ellipse(110% 150% at 100% 50%); opacity: 0.68; }
-  68% { clip-path: ellipse(110% 150% at 100% 50%); opacity: 0.68; }
-  100% { clip-path: ellipse(110% 150% at 100% 50%); opacity: 0; }
+@keyframes leafCanopySweep {
+  0% { clip-path: ellipse(0% 150% at -5% 50%); opacity: 0; }
+  12% { clip-path: ellipse(18% 150% at -5% 50%); opacity: 0.32; }
+  56% { clip-path: ellipse(118% 150% at -5% 50%); opacity: 0.48; }
+  68% { clip-path: ellipse(118% 150% at -5% 50%); opacity: 0.48; }
+  100% { clip-path: ellipse(118% 150% at -5% 50%); opacity: 0; }
 }
 
 /* Main page eases in behind the fading first-visit splash */
@@ -51017,8 +51000,7 @@ body {
 
 /* ---------- Reduced motion: simple fade, no leaves ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .leaf-nav-layer.is-running::before,
-  .leaf-nav-layer.is-running::after { animation: none !important; }
+  .leaf-nav-layer.is-running::before { animation: none !important; }
   .leaf-nav-leaf {
     display: none !important;
   }
