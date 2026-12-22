@@ -6797,10 +6797,10 @@ function syncLandingDesktopNavState(norm) {
 // Kept under the original storage key so returning visitors are not shown
 // the first-visit splash again after this transition redesign.
 const LEAF_SPLASH_STORAGE_KEY = 'theParkPetalSplashSeen_v1';
-const LEAF_NAV_LEAF_MS = 1280;
-const LEAF_NAV_STAGGER_MS = 220;
+const LEAF_NAV_LEAF_MS = 1580;
+const LEAF_NAV_STAGGER_MS = 200;
 const LEAF_SPLASH_TOTAL_MS = 2300;
-const LEAF_PAGE_CLEANUP_MS = 1600;
+const LEAF_PAGE_CLEANUP_MS = 1880;
 
 // Japandi color palette leaves
 const LEAF_COLOR_DEEP = '#293831';
@@ -6866,9 +6866,10 @@ function leafSvgMarkup(variant) {
   // pada elemen daun di buildLeafField(). Urat dan tangkai tetap berupa garis.
   const markup = `<svg viewBox="0 0 100 140" aria-hidden="true" focusable="false">
     <path d="${LEAF_BODY_PATH}" fill="currentColor" />
-    <path d="${LEAF_MIDRIB_PATH}" style="stroke: #33512f; stroke-width: 1.5; stroke-linecap: round" />
-    <path d="${LEAF_STEM_PATH}" style="stroke: ${LEAF_COLOR_HIGHLIGHT}; stroke-width: 2.4; stroke-linecap: round" />
-    <path d="${LEAF_LIGHT_PATH}" style="opacity: 0.14" />
+    <path d="${LEAF_LIGHT_PATH}" fill="#ffffff" opacity="0.12" />
+    <path d="${LEAF_MIDRIB_PATH}" fill="none" style="stroke: ${LEAF_COLOR_HIGHLIGHT}; stroke-width: 1.5; stroke-linecap: round" />
+    <path d="${LEAF_STEM_PATH}" fill="none" style="stroke: ${LEAF_COLOR_HIGHLIGHT}; stroke-width: 2.4; stroke-linecap: round" />
+    ${LEAF_VEIN_PATHS.map((path) => `<path d="${path}" fill="none" style="stroke: ${LEAF_COLOR_HIGHLIGHT}; stroke-width: 0.8; stroke-linecap: round; opacity: 0.62" />`).join('')}
   </svg>`;
   leafMarkupCache[key] = markup;
   return markup;
@@ -6923,7 +6924,7 @@ function buildLeafField(container, options) {
   const isSweep = mode === 'sweep';
   const rand = leafSeedRandom(mode === 'drift' ? 20261237 : mode === 'splash' ? 20261231 : 20261221);
   const sizeScale = Math.min(1.55, Math.max(0.82, vw / 900 + 0.52));
-  const count = mode === 'drift' ? 7 : mode === 'splash' ? 14 : (vw < 600 ? 16 : 18);
+  const count = mode === 'drift' ? 7 : mode === 'splash' ? 14 : (vw < 600 ? 18 : 22);
   const staggerMs = mode === 'drift' ? 70 : mode === 'splash' ? 420 : LEAF_NAV_STAGGER_MS;
   const frag = document.createDocumentFragment();
   const anims = [];
@@ -6970,21 +6971,21 @@ function buildLeafField(container, options) {
     const lane = isSweep ? (count > 1 ? i / (count - 1) : 0.5) : (i + 0.5 + (rand() - 0.5) * 0.7) / count;
     const startX = isSweep
       ? vw + size * 1.05 + rand() * vw * 0.06
-      : vw + size * 0.75 + rand() * vw * 0.18;
+      : vw + size * 0.6 + rand() * vw * 0.18;
     const startY = isSweep
-      ? vh * (0.32 + lane * 0.36) + (rand() - 0.5) * vh * 0.07
+      ? vh * (0.24 + lane * 0.52) + (rand() - 0.5) * vh * 0.05
       : vh * (-0.08 + lane * 1.16) + (rand() - 0.5) * vh * 0.06;
     const el = createLeaf(depth.cls, variant, size, startX, startY);
 
-    const endX = isSweep ? -(size * 1.3 + rand() * vw * 0.1) : -(size * 1.4 + rand() * vw * 0.14);
-    const endY = isSweep ? -(size * 1.3 + 36 + rand() * vh * 0.06) : -(size * 1.4 + rand() * vh * 0.12);
+    const endX = isSweep ? -(size * 0.45 + rand() * vw * 0.025) : -(size * 1.4 + rand() * vw * 0.14);
+    const endY = isSweep ? vh * (0.06 + rand() * 0.15) : -(size * 1.4 + rand() * vh * 0.12);
     const dx = endX - startX;
     const dy = endY - startY;
     const r0 = isSweep ? -24 + rand() * 38 : -34 + rand() * 52;
     const r1 = r0 + (rand() - 0.5) * (isSweep ? 44 : 54);
     const s0 = isSweep ? 0.94 + rand() * 0.1 : 0.92 + rand() * 0.08;
     const s1 = s0 + (rand() - 0.5) * (isSweep ? 0.08 : 0.1);
-    const peak = depth.cls === 'is-far' ? 0.84 : depth.cls === 'is-near' ? 0.97 : 0.94;
+    const peak = isSweep ? (depth.cls === 'is-far' ? 0.48 : depth.cls === 'is-near' ? 0.62 : 0.56) : (depth.cls === 'is-far' ? 0.84 : depth.cls === 'is-near' ? 0.97 : 0.94);
     const jitter = mode === 'splash' ? 300 : mode === 'drift' ? 120 : 60;
     const duration = Math.round((mode === 'drift' ? 760 : totalMs) + (rand() - 0.5) * jitter);
     const delayJitter = isSweep ? (rand() - 0.5) * 40 : 0;
@@ -6992,13 +6993,17 @@ function buildLeafField(container, options) {
       ? (i === 0 ? 0 : Math.max(0, Math.round((i / Math.max(1, count - 1)) * staggerMs + delayJitter)))
       : Math.round((i / Math.max(1, count - 1)) * staggerMs);
 
+    const gustX = dx * 0.52;
+    const gustY = dy * 0.5 + (rand() - 0.5) * vh * (isSweep ? 0.045 : 0.02);
+    const gustRotation = r0 + (r1 - r0) * 0.55 + (rand() - 0.5) * 12;
     const move = el.animate([
-      { transform: `translate3d(0px, 0px, 0) rotate(${r0.toFixed(1)}deg) scale(${s0.toFixed(2)})` },
-      { transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) rotate(${r1.toFixed(1)}deg) scale(${s1.toFixed(2)})` }
+      { offset: 0, transform: `translate3d(0px, 0px, 0) rotate(${r0.toFixed(1)}deg) scale(${s0.toFixed(2)})`, easing: 'cubic-bezier(0.22, 0.7, 0.25, 1)' },
+      { offset: 0.52, transform: `translate3d(${gustX.toFixed(1)}px, ${gustY.toFixed(1)}px, 0) rotate(${gustRotation.toFixed(1)}deg) scale(${((s0 + s1) / 2).toFixed(2)})`, easing: 'cubic-bezier(0.22, 0.72, 0.24, 1)' },
+      { offset: 1, transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) rotate(${r1.toFixed(1)}deg) scale(${s1.toFixed(2)})` }
     ], {
       duration,
       delay,
-      easing: isSweep ? 'cubic-bezier(0.4, 0.05, 0.55, 1)' : 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      easing: 'linear',
       fill: 'both'
     });
 
