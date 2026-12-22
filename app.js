@@ -6967,7 +6967,7 @@ function buildLeafField(container, options) {
       const col = i % sweepCols;
       const cellW = vw / sweepCols;
       const cellH = vh / sweepRows;
-      const size = Math.max(72, Math.min(132, cellW * (1.08 + rand() * 0.2)));
+      const size = Math.max(56, Math.min(96, cellW * (0.78 + rand() * 0.12)));
       const depth = size > 105 ? LEAF_DEPTH_TIERS[0] : size > 84 ? LEAF_DEPTH_TIERS[1] : LEAF_DEPTH_TIERS[2];
       const variant = pickVariant(rand());
       const x = cellW * (col + 0.5) + (rand() - 0.5) * cellW * 0.28;
@@ -6978,16 +6978,18 @@ function buildLeafField(container, options) {
       const swayX = -24 + rand() * 48;
       const swayY = -34 + rand() * 68;
       const peak = depth.cls === 'is-near' ? 0.9 : depth.cls === 'is-far' ? 0.72 : 0.82;
-      const diagonal = (row / Math.max(1, sweepRows - 1)) * 0.58 + (col / Math.max(1, sweepCols - 1)) * 0.42;
-      const delay = Math.round(diagonal * staggerMs + rand() * 140);
+      const edgeDepth = Math.min(row, sweepRows - 1 - row, col, sweepCols - 1 - col);
+      const maxEdgeDepth = Math.max(1, Math.floor(Math.min(sweepRows, sweepCols) / 2));
+      const inwardProgress = Math.min(1, edgeDepth / maxEdgeDepth);
+      const delay = Math.round(inwardProgress * staggerMs + rand() * 120);
       const duration = Math.round(LEAF_NAV_LEAF_MS + (rand() - 0.5) * 240);
       const move = el.animate([
         { offset: 0, transform: `translate3d(0, 0, 0) rotate(${r0.toFixed(1)}deg) scale(0.06)`, opacity: 0.02, easing: 'cubic-bezier(0.2, 0.65, 0.25, 1)' },
-        { offset: 0.2, transform: `translate3d(${(swayX * 0.18).toFixed(1)}px, ${(swayY * 0.18).toFixed(1)}px, 0) rotate(${(r0 + (r1 - r0) * 0.18).toFixed(1)}deg) scale(0.46)`, opacity: peak * 0.5, easing: 'cubic-bezier(0.2, 0.72, 0.25, 1)' },
-        { offset: 0.54, transform: `translate3d(${(swayX * 0.55).toFixed(1)}px, ${(swayY * 0.55).toFixed(1)}px, 0) rotate(${(r0 + (r1 - r0) * 0.55).toFixed(1)}deg) scale(1.12)`, opacity: peak * 0.92, easing: 'cubic-bezier(0.2, 0.72, 0.25, 1)' },
-        { offset: 0.78, transform: `translate3d(${swayX.toFixed(1)}px, ${swayY.toFixed(1)}px, 0) rotate(${r1.toFixed(1)}deg) scale(1.55)`, opacity: peak, easing: 'cubic-bezier(0.2, 0.72, 0.25, 1)' },
-        { offset: 0.88, transform: `translate3d(${(swayX * 1.15).toFixed(1)}px, ${(swayY * 1.15).toFixed(1)}px, 0) rotate(${(r1 + 8).toFixed(1)}deg) scale(1.72)`, opacity: peak * 0.96, easing: 'ease-in' },
-        { offset: 1, transform: `translate3d(${(swayX * 1.5).toFixed(1)}px, ${(swayY * 1.5).toFixed(1)}px, 0) rotate(${(r1 + 16).toFixed(1)}deg) scale(1.95)`, opacity: 0 }
+        { offset: 0.2, transform: `translate3d(${(swayX * 0.18).toFixed(1)}px, ${(swayY * 0.18).toFixed(1)}px, 0) rotate(${(r0 + (r1 - r0) * 0.18).toFixed(1)}deg) scale(0.38)`, opacity: peak * 0.5, easing: 'cubic-bezier(0.2, 0.72, 0.25, 1)' },
+        { offset: 0.54, transform: `translate3d(${(swayX * 0.55).toFixed(1)}px, ${(swayY * 0.55).toFixed(1)}px, 0) rotate(${(r0 + (r1 - r0) * 0.55).toFixed(1)}deg) scale(0.88)`, opacity: peak * 0.92, easing: 'cubic-bezier(0.2, 0.72, 0.25, 1)' },
+        { offset: 0.78, transform: `translate3d(${swayX.toFixed(1)}px, ${swayY.toFixed(1)}px, 0) rotate(${r1.toFixed(1)}deg) scale(1.18)`, opacity: peak, easing: 'cubic-bezier(0.2, 0.72, 0.25, 1)' },
+        { offset: 0.88, transform: `translate3d(${(swayX * 1.15).toFixed(1)}px, ${(swayY * 1.15).toFixed(1)}px, 0) rotate(${(r1 + 8).toFixed(1)}deg) scale(1.3)`, opacity: peak * 0.96, easing: 'ease-in' },
+        { offset: 1, transform: `translate3d(${(swayX * 1.5).toFixed(1)}px, ${(swayY * 1.5).toFixed(1)}px, 0) rotate(${(r1 + 16).toFixed(1)}deg) scale(1.42)`, opacity: 0 }
       ], { duration, delay, easing: 'linear', fill: 'both' });
       anims.push(move);
       maxEnd = Math.max(maxEnd, duration + delay);
