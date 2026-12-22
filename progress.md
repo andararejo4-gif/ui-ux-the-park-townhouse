@@ -44,3 +44,10 @@
 ### Git
 - Commit: 8b2df51 - "feat: perbaiki transisi daun Japandi dan alur Unit Tersimpan"
 - Push: main branch
+
+### [2026-12-22] Progress #439: Perbaiki daun transisi navigasi agar terlihat terbang
+
+- Context: Daun tidak pernah tampil karena buildLeafField() tidak memasukkan elemen ke DocumentFragment, warna currentColor tidak di-set, dan posisi awal left/top tidak diterapkan sehingga daun bergerak di luar layar; overlay veil putih juga dihapus.
+- Changes: app.js menambahkan frag.appendChild(el), fill="currentColor" pada path daun, el.style.color hijau Japandi per varian, serta el.style.left/top dari startX/startY; jumlah daun mobile menjadi 20. styles.css menghapus veil putih dan opacity 0 statis. index.html menambah defer pada app.js dan memperbarui query versi aset ke v=20261222_leaf_flight_fix.
+- Verification: node --check app.js lulus; node css_check.js lulus (depth 0, bad []); Playwright mobile 390px: 20 daun hijau, semua mulai di kanan dan bergerak ke kiri atas, layer hidden dan panel normal setelahnya, bodyOpacity 1, overflow 0, nol error aplikasi; reduced-motion tanpa daun; desktop 1280px 36 daun.
+- Status: done

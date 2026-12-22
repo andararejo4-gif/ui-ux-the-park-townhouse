@@ -6864,10 +6864,11 @@ function leafSeedRandom(seed) {
 function leafSvgMarkup(variant) {
   const key = variant === 'b' ? 'b' : variant === 'c' ? 'c' : 'a';
   if (leafMarkupCache[key]) return leafMarkupCache[key];
-  // Use solid Japandi colors: deep green #293831, natural #465447, olive #747762
-  const fillColor = key === 'b' ? LEAF_COLOR_NATURAL : key === 'c' ? LEAF_COLOR_HIGHLIGHT : LEAF_COLOR_DEEP;
-  const markup = `<svg viewBox="0 0 100 140" aria-hidden="true" focusable="false" style="color: ${fillColor}">
-    <path d="${LEAF_BODY_PATH}" />
+  // Bentuk daun memakai fill="currentColor"; warna hijau Japandi
+  // (deep #293831, natural #465447, olive #747762) di-set lewat style.color
+  // pada elemen daun di buildLeafField(). Urat dan tangkai tetap berupa garis.
+  const markup = `<svg viewBox="0 0 100 140" aria-hidden="true" focusable="false">
+    <path d="${LEAF_BODY_PATH}" fill="currentColor" />
     <path d="${LEAF_MIDRIB_PATH}" style="stroke: #33512f; stroke-width: 1.5; stroke-linecap: round" />
     <path d="${LEAF_STEM_PATH}" style="stroke: ${LEAF_COLOR_HIGHLIGHT}; stroke-width: 2.4; stroke-linecap: round" />
     <path d="${LEAF_LIGHT_PATH}" style="opacity: 0.14" />
@@ -6924,7 +6925,7 @@ function buildLeafField(container, options) {
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
   const rand = leafSeedRandom(mode === 'drift' ? 20261237 : mode === 'splash' ? 20261231 : 20261221);
   const sizeScale = Math.min(1.55, Math.max(0.82, vw / 900 + 0.52));
-  const count = mode === 'drift' ? 7 : mode === 'splash' ? 12 : (vw < 600 ? 28 : 36);
+  const count = mode === 'drift' ? 7 : mode === 'splash' ? 12 : (vw < 600 ? 20 : 36);
   const staggerMs = mode === 'drift' ? 70 : mode === 'splash' ? 420 : LEAF_NAV_STAGGER_MS;
   const frag = document.createDocumentFragment();
   const anims = [];
@@ -6952,12 +6953,20 @@ function buildLeafField(container, options) {
     const el = document.createElement('span');
     el.className = `leaf-nav-leaf ${depth.cls}`;
     el.style.setProperty('--leaf-size', `${size.toFixed(1)}px`);
-    el.innerHTML = leafSvgMarkup(pickVariant());
+    const variant = pickVariant();
+    el.innerHTML = leafSvgMarkup(variant);
+    // currentColor pada bentuk daun mengambil warna dari properti color ini,
+    // jadi tetapkan hijau Japandi sesuai varian agar daun benar-benar hijau.
+    el.style.color = variant === 'c' ? LEAF_COLOR_HIGHLIGHT : variant === 'b' ? LEAF_COLOR_NATURAL : LEAF_COLOR_DEEP;
 
     // Start beyond the right edge, spread across the full height with a bit
     // of overshoot, and exit past the top-left corner.
     const startX = vw + size * 0.9 + rand() * vw * 0.1;
     const startY = vh * (-0.16 + rand() * 1.32);
+    el.style.left = `${startX.toFixed(1)}px`;
+    el.style.top = `${startY.toFixed(1)}px`;
+    frag.appendChild(el);
+
     const endX = -(size * 1.4 + rand() * vw * 0.16);
     const endY = -(size * 1.4 + rand() * vh * 0.18);
     const dx = endX - startX;
