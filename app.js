@@ -6797,12 +6797,12 @@ function syncLandingDesktopNavState(norm) {
 // Kept under the original storage key so returning visitors are not shown
 // the first-visit splash again after this transition redesign.
 const LEAF_SPLASH_STORAGE_KEY = 'theParkPetalSplashSeen_v1';
-const LEAF_NAV_LEAF_MS = 1240;
-const LEAF_NAV_STAGGER_MS = 520;
+const LEAF_NAV_LEAF_MS = 1420;
+const LEAF_NAV_STAGGER_MS = 400;
 const LEAF_NAV_TOTAL_MS = LEAF_NAV_LEAF_MS + LEAF_NAV_STAGGER_MS;
 const LEAF_SPLASH_TOTAL_MS = 2300;
-const LEAF_PAGE_SWAP_MS = 350;
-const LEAF_PAGE_ENTER_MS = 750;
+const LEAF_PAGE_SWAP_MS = 400;
+const LEAF_PAGE_ENTER_MS = 820;
 
 // Japandi color palette leaves
 const LEAF_COLOR_DEEP = '#293831';
@@ -6925,9 +6925,8 @@ function buildLeafField(container, options) {
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
   const isSweep = mode === 'sweep';
   const rand = leafSeedRandom(mode === 'drift' ? 20261237 : mode === 'splash' ? 20261231 : 20261221);
-  const frameRand = leafSeedRandom(20261222);
   const sizeScale = Math.min(1.55, Math.max(0.82, vw / 900 + 0.52));
-  const count = mode === 'drift' ? 7 : mode === 'splash' ? 14 : (vw < 600 ? 32 : 48);
+  const count = mode === 'drift' ? 7 : mode === 'splash' ? 14 : (vw < 600 ? 18 : 30);
   const staggerMs = mode === 'drift' ? 70 : mode === 'splash' ? 420 : LEAF_NAV_STAGGER_MS;
   const frag = document.createDocumentFragment();
   const anims = [];
@@ -6948,9 +6947,9 @@ function buildLeafField(container, options) {
     return LEAF_DEPTH_TIERS[2];
   };
 
-  const createLeaf = (depthCls, variant, size, x, y, extraClass) => {
+  const createLeaf = (depthCls, variant, size, x, y) => {
     const el = document.createElement('span');
-    el.className = `leaf-nav-leaf ${depthCls}${extraClass ? ` ${extraClass}` : ''}`;
+    el.className = `leaf-nav-leaf ${depthCls}`;
     el.style.setProperty('--leaf-size', `${size.toFixed(1)}px`);
     el.innerHTML = leafSvgMarkup(variant);
     el.style.color = variant === 'c' ? LEAF_COLOR_HIGHLIGHT : variant === 'b' ? LEAF_COLOR_NATURAL : LEAF_COLOR_DEEP;
@@ -6964,23 +6963,24 @@ function buildLeafField(container, options) {
     const depth = pickDepth();
     const size = (depth.min + rand() * (depth.max - depth.min)) * sizeScale;
     const variant = pickVariant(rand());
-    const startX = vw + size * 0.85 + rand() * vw * 0.2;
-    const lane = (i + rand() * 0.8) / count;
-    const startY = vh * (-0.14 + lane * 1.28) + (rand() - 0.5) * vh * 0.08;
+    const startX = vw + size * 0.75 + rand() * vw * 0.18;
+    const lane = (i + 0.5 + (rand() - 0.5) * 0.7) / count;
+    const startY = vh * (-0.08 + lane * 1.16) + (rand() - 0.5) * vh * 0.06;
     const el = createLeaf(depth.cls, variant, size, startX, startY);
 
-    const endX = -(size * 1.6 + rand() * vw * 0.18);
-    const endY = -(size * 1.5 + rand() * vh * 0.2);
+    const endX = -(size * 1.4 + rand() * vw * 0.14);
+    const endY = -(size * 1.4 + rand() * vh * 0.12);
     const dx = endX - startX;
     const dy = endY - startY;
-    const r0 = -38 + rand() * 56;
-    const r1 = r0 + (rand() - 0.5) * 66;
-    const s0 = 0.9 + rand() * 0.1;
-    const s1 = s0 + (rand() - 0.5) * 0.12;
-    const peak = depth.cls === 'is-far' ? 0.82 : depth.cls === 'is-near' ? 0.97 : 0.93;
-    const jitter = mode === 'splash' ? 300 : mode === 'drift' ? 120 : 24;
+    const r0 = -34 + rand() * 52;
+    const r1 = r0 + (rand() - 0.5) * 54;
+    const s0 = 0.92 + rand() * 0.08;
+    const s1 = s0 + (rand() - 0.5) * 0.1;
+    const peak = depth.cls === 'is-far' ? 0.84 : depth.cls === 'is-near' ? 0.97 : 0.94;
+    const jitter = mode === 'splash' ? 300 : mode === 'drift' ? 120 : 90;
     const duration = Math.round((mode === 'drift' ? 760 : totalMs) + (rand() - 0.5) * jitter);
-    const delay = Math.round((i / Math.max(1, count - 1)) * staggerMs);
+    const delayJitter = isSweep ? (rand() - 0.5) * 70 : 0;
+    const delay = i === 0 ? 0 : Math.max(0, Math.round((i / Math.max(1, count - 1)) * staggerMs + delayJitter));
 
     const move = el.animate([
       { transform: `translate3d(0px, 0px, 0) rotate(${r0.toFixed(1)}deg) scale(${s0.toFixed(2)})` },
@@ -6988,14 +6988,14 @@ function buildLeafField(container, options) {
     ], {
       duration,
       delay,
-      easing: 'cubic-bezier(0.19, 0.62, 0.27, 1)',
+      easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
       fill: 'both'
     });
 
     const fade = el.animate([
       { offset: 0, opacity: peak },
-      { offset: 0.68, opacity: peak },
-      { offset: 0.88, opacity: peak * 0.28 },
+      { offset: 0.72, opacity: peak },
+      { offset: 0.9, opacity: peak * 0.45 },
       { offset: 1, opacity: 0 }
     ], {
       duration,
@@ -7005,67 +7005,6 @@ function buildLeafField(container, options) {
     });
     anims.push(move, fade);
     maxEnd = Math.max(maxEnd, duration + delay);
-  }
-
-  if (isSweep) {
-    const frameMs = totalMs + staggerMs;
-    const frameGap = Math.max(52, Math.min(78, 56 * sizeScale));
-
-    const addFrameLeaf = (edge, along, rotation) => {
-      const size = (46 + frameRand() * 26) * Math.min(sizeScale, 1.35);
-      const depthCls = frameRand() < 0.55 ? 'is-near' : 'is-mid';
-      const variant = pickVariant(frameRand());
-      const inset = size * (0.12 + frameRand() * 0.18);
-      let x = along;
-      let y = along;
-      if (edge === 'top') y = inset;
-      else if (edge === 'bottom') y = vh - inset;
-      else if (edge === 'left') x = inset;
-      else x = vw - inset;
-
-      const el = createLeaf(depthCls, variant, size, x, y, 'is-frame');
-      const peak = depthCls === 'is-near' ? 0.98 : 0.94;
-      const driftX = -(8 + frameRand() * 18);
-      const driftY = -(6 + frameRand() * 16);
-      const driftRot = (frameRand() - 0.5) * 16;
-      const drift = el.animate([
-        { transform: `translate3d(0px, 0px, 0) rotate(${rotation.toFixed(1)}deg) scale(1)` },
-        { offset: 0.55, transform: `translate3d(${(driftX * 0.55).toFixed(1)}px, ${(driftY * 0.55).toFixed(1)}px, 0) rotate(${(rotation + driftRot * 0.6).toFixed(1)}deg) scale(1.03)` },
-        { transform: `translate3d(${driftX.toFixed(1)}px, ${driftY.toFixed(1)}px, 0) rotate(${(rotation + driftRot).toFixed(1)}deg) scale(1.05)` }
-      ], {
-        duration: frameMs,
-        easing: 'cubic-bezier(0.32, 0.08, 0.42, 1)',
-        fill: 'both'
-      });
-      const fade = el.animate([
-        { offset: 0, opacity: peak * 0.86 },
-        { offset: 0.06, opacity: peak },
-        { offset: 0.82, opacity: peak },
-        { offset: 1, opacity: 0 }
-      ], {
-        duration: frameMs,
-        easing: 'linear',
-        fill: 'both'
-      });
-      anims.push(drift, fade);
-      maxEnd = Math.max(maxEnd, frameMs);
-    };
-
-    const cols = Math.max(5, Math.round((vw + frameGap * 1.4) / frameGap));
-    const stepX = (vw + frameGap * 1.4) / cols;
-    for (let i = 0; i < cols; i += 1) {
-      const x = -frameGap * 0.7 + (i + 0.5) * stepX + (frameRand() - 0.5) * frameGap * 0.28;
-      addFrameLeaf('top', x, (frameRand() < 0.5 ? -1 : 1) * (70 + frameRand() * 38));
-      addFrameLeaf('bottom', x, (frameRand() < 0.5 ? -1 : 1) * (70 + frameRand() * 38));
-    }
-
-    const rows = Math.max(8, Math.round((vh + frameGap * 1.4) / frameGap));
-    const stepY = (vh + frameGap * 1.4) / rows;
-    for (let i = 0; i < rows; i += 1) {
-      const y = -frameGap * 0.7 + (i + 0.5) * stepY + (frameRand() - 0.5) * frameGap * 0.24;
-      addFrameLeaf('left', y, (frameRand() - 0.5) * 56);
-      addFrameLeaf('right', y, (frameRand() - 0.5) * 56);
-    }
   }
 
   container.appendChild(frag);

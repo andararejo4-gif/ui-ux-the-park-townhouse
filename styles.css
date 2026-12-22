@@ -50722,12 +50722,12 @@ body {
 
 /* ==========================================================================
    LEAF WIND NAVIGATION TRANSITION + FIRST-VISIT SPLASH
-   Japandi motion: tabebuya leaves enter gradually from the right edge and
-   glide diagonally toward the top-left corner as if carried by a light wind.
-   A dense leaf garland frames all four screen edges so the page swap never
-   exposes bare white at the borders. Leaves vary in size, spacing, rotation,
-   and speed, with layered depth blur. Nothing spins fast and nothing blocks
-   taps. The first-visit splash is the only full white screen.
+   Japandi motion: tabebuya leaves enter in one coherent gust from the right
+   edge and glide diagonally toward the top-left corner as if carried by a
+   light wind. Leaves vary in size, spacing, rotation, and speed, with layered
+   depth blur. No leaves park at the screen borders, and the overlay clears
+   once the gust finishes. Nothing spins fast and nothing blocks taps. The
+   first-visit splash is the only full white screen.
    ========================================================================== */
 
 /* ---------- Foreground leaf layer (navigation) ---------- */
@@ -50802,8 +50802,8 @@ body {
 .leaf-nav-leaf.is-mid svg { filter: blur(0.18px); }
 .leaf-nav-leaf.is-far svg { filter: blur(0.55px); }
 
-/* Page swap stays readable; the leaf garland covers the edges instead of
-   fading the panel toward an empty white screen. */
+/* Page swap stays readable; the sweeping leaves carry the eye across instead
+   of fading the panel toward an empty white screen. */
 .landing-tab-panel.is-leaf-out {
   animation: none !important;
   opacity: 1 !important;
