@@ -123,3 +123,11 @@
 - Changes: app.js memperpanjang LEAF_NAV_STAGGER_MS ke 1150ms dan memakai kurva cubic Bezier 9-sampel dengan flutter sinus dan fade-in/fade-out lembut; styles.css mengubah .leaf-nav-layer.is-running::before menjadi radial-gradient rgba(30, 77, 64, ...) berukuran 160vw x 130vh yang ikut bergeser lewat leafWindTint dari 115vw ke -115vw dalam 5.3s; index.html diperbarui ke v=20261222_leaf_wind_wake.
 - Verification: node --check app.js lulus; node css_check.js lulus (depth 0, bad []); Playwright scratch/leaf-wind-gust-check.js pada 360/375/390/414 px dan desktop 1280px lulus tanpa error (42 daun mobile, 72 desktop, tintOpacity puncak 0.88 di 2503ms, overflow 0, reduced-motion 0 daun).
 - Status: done
+
+
+### [2026-12-22] Progress #450: Tint penuh #1e4d40 hingga opacity 0.76 saat badai daun melintas
+
+- Context: Pengguna meminta penerapan styles-2-fixed (7).css dan latest-upload-fix (8).patch agar layar penuh berubah warna ke #1e4d40 saat dilewati daun.
+- Changes: .leaf-nav-layer.is-running::before di styles.css diubah ke inset 0 dengan background #1e4d40, will-change opacity, dan @keyframes leafWindTint (puncak opacity 0.76 di 48%, 0.72 di 63%, 0.3 di 80% dalam 5.3s); index.html diperbarui ke v=20261222_leaf_wind_tint_full.
+- Verification: node --check app.js lulus; node css_check.js lulus (depth 0, bad []); Playwright scratch/leaf-wind-gust-check.js pada 360/375/390/414 px dan desktop 1280px lulus tanpa error (42 daun mobile, 72 desktop, tintOpacity puncak 0.76 di 2524ms, overflow 0, reduced-motion 0 daun).
+- Status: done

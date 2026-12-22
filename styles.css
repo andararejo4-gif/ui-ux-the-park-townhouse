@@ -50751,20 +50751,13 @@ body {
 .leaf-nav-layer.is-running::before {
   content: "";
   position: absolute;
-  top: -15vh;
-  left: -30vw;
-  width: 160vw;
-  height: 130vh;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
-  /* A feathered color wake, moving with the leaf gust rather than a flat wash. */
-  background: radial-gradient(ellipse at center,
-    rgba(30, 77, 64, 0.38) 0%,
-    rgba(30, 77, 64, 0.24) 40%,
-    rgba(30, 77, 64, 0.08) 63%,
-    rgba(30, 77, 64, 0) 76%);
+  /* Tint the whole viewport in the same deep green as the passing leaves. */
+  background: #1e4d40;
   opacity: 0;
-  will-change: transform, opacity;
+  will-change: opacity;
   animation: leafWindTint 5.3s cubic-bezier(0.38, 0.04, 0.24, 1) both;
 }
 
@@ -50873,11 +50866,13 @@ body {
 }
 
 @keyframes leafWindTint {
-  0% { transform: translate3d(115vw, 0, 0) scale(0.88); opacity: 0; }
-  14% { transform: translate3d(72vw, 0, 0) scale(0.96); opacity: 0.72; }
-  48% { transform: translate3d(0, 0, 0) scale(1.08); opacity: 0.88; }
-  72% { transform: translate3d(-58vw, 0, 0) scale(1.02); opacity: 0.72; }
-  100% { transform: translate3d(-115vw, 0, 0) scale(0.92); opacity: 0; }
+  0% { opacity: 0; }
+  12% { opacity: 0.12; }
+  30% { opacity: 0.42; }
+  48% { opacity: 0.76; }
+  63% { opacity: 0.72; }
+  80% { opacity: 0.3; }
+  100% { opacity: 0; }
 }
 
 /* Main page eases in behind the fading first-visit splash */
@@ -51008,7 +51003,7 @@ body {
 
 /* ---------- Reduced motion: simple fade, no leaves ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .leaf-nav-layer.is-running::before { animation: none !important; opacity: 0 !important; transform: none !important; }
+  .leaf-nav-layer.is-running::before { animation: none !important; opacity: 0 !important; }
   .leaf-nav-leaf {
     display: none !important;
   }
