@@ -50722,8 +50722,9 @@ body {
 
 /* ==========================================================================
    LEAF WIND NAVIGATION TRANSITION + FIRST-VISIT SPLASH
-   Japandi motion: a sparse, soft tabebuya gust crosses the page while the
-   outgoing sheet eases aside and the new page settles in. Leaves vary
+   Japandi motion: a slow canopy of tabebuya leaves blooms over the page,
+   briefly covers it in the leaf palette, then drifts away to reveal the tab.
+   Leaves vary
    in size, spacing, rotation, and delay with soft depth blur. No leaf frame
    or parked edge leaves exist, and the overlay clears once the gust finishes.
    Nothing spins fast and nothing blocks taps. The first-visit splash is the
@@ -50745,6 +50746,18 @@ body {
 
 .leaf-nav-layer.is-running {
   visibility: visible;
+}
+
+.leaf-nav-layer.is-running::before {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, #293831 0%, #465447 48%, #747762 100%);
+  opacity: 0;
+  clip-path: ellipse(0% 0% at 50% 50%);
+  animation: leafCanopyFill 4.35s cubic-bezier(0.22, 0.68, 0.18, 1) both;
 }
 
 .leaf-nav-layer.is-priming {
@@ -50770,6 +50783,8 @@ body {
   inset: 0;
   pointer-events: none;
 }
+
+.leaf-nav-field { z-index: 1; }
 
 .leaf-nav-leaf {
   position: absolute;
@@ -50840,17 +50855,21 @@ body {
 }
 
 @keyframes leafPageTurnOut {
-  0% { transform: translateX(0) scaleX(1); opacity: 1; }
-  40% { transform: translateX(-2px) scaleX(0.998); opacity: 1; }
-  78% { transform: translateX(-5px) scaleX(0.996); opacity: 0.92; }
-  100% { transform: translateX(-9px) scaleX(0.994); opacity: 0; }
+  0% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(-5px); opacity: 0; }
 }
 
 @keyframes leafPageOpenIn {
-  0% { transform: translateX(12px) scaleX(0.994); opacity: 0.96; }
-  40% { transform: translateX(7px) scaleX(0.997); opacity: 0.98; }
-  78% { transform: translateX(2px) scaleX(0.999); opacity: 1; }
-  100% { transform: translateX(0) scaleX(1); opacity: 1; }
+  0% { transform: translateX(5px); opacity: 0.98; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes leafCanopyFill {
+  0% { clip-path: ellipse(0% 0% at 50% 50%); opacity: 0; }
+  12% { clip-path: ellipse(18% 20% at 50% 50%); opacity: 0.78; }
+  56% { clip-path: ellipse(150% 150% at 50% 50%); opacity: 0.96; }
+  68% { clip-path: ellipse(150% 150% at 50% 50%); opacity: 0.96; }
+  100% { clip-path: ellipse(150% 150% at 50% 50%); opacity: 0; }
 }
 
 /* Main page eases in behind the fading first-visit splash */
@@ -50981,6 +51000,7 @@ body {
 
 /* ---------- Reduced motion: simple fade, no leaves ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .leaf-nav-layer.is-running::before { animation: none !important; }
   .leaf-nav-leaf {
     display: none !important;
   }
