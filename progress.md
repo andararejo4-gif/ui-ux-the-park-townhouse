@@ -131,3 +131,11 @@
 - Changes: .leaf-nav-layer.is-running::before di styles.css diubah ke inset 0 dengan background #1e4d40, will-change opacity, dan @keyframes leafWindTint (puncak opacity 0.76 di 48%, 0.72 di 63%, 0.3 di 80% dalam 5.3s); index.html diperbarui ke v=20261222_leaf_wind_tint_full.
 - Verification: node --check app.js lulus; node css_check.js lulus (depth 0, bad []); Playwright scratch/leaf-wind-gust-check.js pada 360/375/390/414 px dan desktop 1280px lulus tanpa error (42 daun mobile, 72 desktop, tintOpacity puncak 0.76 di 2524ms, overflow 0, reduced-motion 0 daun).
 - Status: done
+
+
+### [2026-12-23] Progress #451: Transisi daun v3 frontier wave dan banner hero full-bleed desktop
+
+- Context: Pengguna meminta backup state sebelumnya lalu menerapkan prompt-lengkap.md (transisi daun v3 frontier wave, banner hero full-bleed + mask sinkron desktop, hapus kartu metrik Beranda desktop, layout 1024/1440px).
+- Changes: Backup dibuat di branch backup-20261223-pre-v3 dan scratch/backup-20261223/. index.html menambah canvas #leafNavPaint dan memperbarui query aset ke v=20261223_leaf_mask_sync. app.js mengimplementasikan v3 (15 daun, sizeScale max 1.45, LEAF_COVER_MS 700, LEAF_REVEAL_MS 850, cubic-bezier(0.65, 0, 0.35, 1), frontier gelombang #1e4d40/#293831/#465447 via drawLeafWash, tukar panel setelah full cover, reveal terbalik, antre tap cepat leafPendingTab). styles.css menghapus tint/book-turn lama, menambah .leaf-nav-paint, banner full-bleed + mask sinkron + sembunyi #berandaMetricsGrid (>=768px), scrollbar emas + judul 58px + grid 4 kolom (>=1024px), dan max-width 1320px (>=1440px).
+- Verification: node --check app.js dan node css_check.js ({ depth: 0, bad: [] }) lulus; Playwright scratch/leaf-v3-hero-check.js pada 1440px, 900px, dan mobile 360/375/390/414px lulus tanpa error (errors: [], heroX 0, titleSize 58px, metricsDisplay none, 15 daun cover, vis hidden pasca-transisi, rapid tap ke Fasilitas, reduced-motion 0 daun, overflow 0).
+- Status: done

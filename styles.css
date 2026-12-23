@@ -50748,17 +50748,13 @@ body {
   visibility: visible;
 }
 
-.leaf-nav-layer.is-running::before {
-  content: "";
+.leaf-nav-paint {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
   pointer-events: none;
-  /* Tint the whole viewport in the same deep green as the passing leaves. */
-  background: #1e4d40;
-  opacity: 0;
-  will-change: opacity;
-  animation: leafWindTint 5.3s cubic-bezier(0.38, 0.04, 0.24, 1) both;
 }
 
 .leaf-nav-layer.is-priming {
@@ -50818,61 +50814,8 @@ body {
 .leaf-nav-leaf.is-mid svg { filter: blur(0.18px); }
 .leaf-nav-leaf.is-far svg { filter: blur(0.55px); }
 
-/* Book-like transition without a perspective tilt: the outgoing sheet eases
-   aside and the incoming page settles in, preserving the header and scroll
-   geometry on narrow screens. */
 .landing-content-scroll.is-page-turning {
   position: relative;
-  /* Keep the normal scroll geometry intact during the transition. */
-}
-
-/* Only the outgoing sheet is layered over the incoming content. Keep its
-   overflow visible so long pages are never cropped during navigation. */
-.landing-tab-panel.is-page-turn-old {
-  position: absolute !important;
-  inset: 0;
-  width: 100%;
-  height: auto;
-  overflow: visible !important;
-  transform-origin: left center;
-  will-change: transform, opacity;
-}
-
-.landing-tab-panel.is-page-turn-new {
-  transform-origin: left center;
-  will-change: transform, opacity;
-}
-
-.landing-tab-panel.is-page-turn-old {
-  display: flex !important;
-  z-index: 3;
-  pointer-events: none !important;
-  animation: leafPageTurnOut 1.72s cubic-bezier(0.22, 0.72, 0.24, 1) both !important;
-}
-
-.landing-tab-panel.is-page-turn-new {
-  z-index: 1;
-  animation: leafPageOpenIn 1.72s cubic-bezier(0.22, 0.72, 0.24, 1) both !important;
-}
-
-@keyframes leafPageTurnOut {
-  0% { transform: translateX(0); opacity: 1; }
-  100% { transform: translateX(-5px); opacity: 0; }
-}
-
-@keyframes leafPageOpenIn {
-  0% { transform: translateX(5px); opacity: 0.98; }
-  100% { transform: translateX(0); opacity: 1; }
-}
-
-@keyframes leafWindTint {
-  0% { opacity: 0; }
-  12% { opacity: 0.12; }
-  30% { opacity: 0.42; }
-  48% { opacity: 0.76; }
-  63% { opacity: 0.72; }
-  80% { opacity: 0.3; }
-  100% { opacity: 0; }
 }
 
 /* Main page eases in behind the fading first-visit splash */
@@ -51003,16 +50946,9 @@ body {
 
 /* ---------- Reduced motion: simple fade, no leaves ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .leaf-nav-layer.is-running::before { animation: none !important; opacity: 0 !important; }
+  .leaf-nav-paint,
   .leaf-nav-leaf {
     display: none !important;
-  }
-  .landing-tab-panel.is-page-turn-old {
-    display: none !important;
-    animation: none !important;
-  }
-  .landing-tab-panel.is-page-turn-new {
-    animation: none !important;
   }
   .landing-page-view.is-leaf-welcome .landing-navbar,
   .landing-page-view.is-leaf-welcome .landing-content-scroll {
@@ -51033,4 +50969,132 @@ body {
 @keyframes leafPanelFade {
   0% { opacity: 0; }
   100% { opacity: 1; }
+}
+
+
+/* ==========================================================================
+   DESKTOP FULL-BLEED HERO, MASK SYNC & LAYOUT (prompt-lengkap.md)
+   ========================================================================== */
+@media (min-width: 768px) {
+  #panelBeranda,
+  #panelBeranda .beranda-hero-box,
+  #panelBeranda .beranda-home-siteplan,
+  #panelBeranda .bhs-head {
+    background: #ffffff !important;
+  }
+
+  #panelBeranda {
+    padding-top: 0 !important;
+  }
+
+  #panelBeranda .beranda-top-hero-unit {
+    width: auto !important;
+    max-width: none !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    margin-top: 0 !important;
+    margin-bottom: 28px !important;
+    padding: 32px 40px 110px !important;
+    border-radius: 0 !important;
+    background: linear-gradient(180deg,
+      #11332a 0%, #1e4d40 55%, rgba(30, 77, 64, 0.45) 78%, #ffffff 100%) !important;
+  }
+
+  #panelBeranda .beranda-top-video-banner {
+    border-radius: 0 !important;
+  }
+
+  #panelBeranda .top-photo-viewport {
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  #panelBeranda .top-photo-img,
+  #panelBeranda .top-photo-overlay-green,
+  #panelBeranda .top-photo-glow-radial,
+  #panelBeranda .top-photo-cloud-mist {
+    -webkit-mask-image: linear-gradient(180deg,
+      #000 0%, #000 55%, rgba(0, 0, 0, 0.45) 78%, transparent 100%) !important;
+    mask-image: linear-gradient(180deg,
+      #000 0%, #000 55%, rgba(0, 0, 0, 0.45) 78%, transparent 100%) !important;
+  }
+
+  #panelBeranda #berandaMetricsGrid {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing-navbar {
+    min-height: 76px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .landing-content-scroll,
+  .landing-page-view.has-saved-config .landing-content-scroll {
+    padding-bottom: 0 !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: #9d7837 #f3efe6 !important;
+    -ms-overflow-style: auto !important;
+  }
+
+  .landing-content-scroll::-webkit-scrollbar {
+    display: block !important;
+    width: 8px !important;
+    height: 8px !important;
+  }
+
+  .landing-content-scroll::-webkit-scrollbar-track {
+    background: #f3efe6 !important;
+  }
+
+  .landing-content-scroll::-webkit-scrollbar-thumb {
+    background: #9d7837 !important;
+    border-radius: 4px !important;
+  }
+
+  #panelBeranda,
+  #panelUnit .unit-catalog-page-container,
+  #panelFasilitas .fasilitas-main-hub,
+  #panelFasilitas .fasilitas-subpage,
+  #panelSuratCinta .surat-magazine-container {
+    max-width: 1240px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #panelBeranda .top-photo-viewport {
+    min-height: clamp(420px, 38vw, 560px) !important;
+  }
+
+  #panelBeranda .beranda-top-video-banner .top-photo-title {
+    font-size: 58px !important;
+    line-height: 1.04 !important;
+  }
+
+  .landing-section-card {
+    padding: 28px 32px !important;
+  }
+
+  .invest-pillars-grid,
+  .unit-inventory-grid,
+  .facility-spaces-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .estate-footer-card {
+    padding: 36px 40px !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  #panelBeranda,
+  #panelUnit .unit-catalog-page-container,
+  #panelFasilitas .fasilitas-main-hub,
+  #panelFasilitas .fasilitas-subpage,
+  #panelSuratCinta .surat-magazine-container {
+    max-width: 1320px !important;
+  }
 }
