@@ -167,3 +167,10 @@
 - Changes: Pada branch feat/the-park-integration di scratch/dsos-repo ditambah migrasi 0070 (customer_otp_codes, website_visits, customer_saved_units) dan 0071 (seed non-destruktif 31 unit The Park termasuk Nagoya A.01 sold), endpoint OTP login & ganti nomor HP (OTP ke nomor lama) di customer-portal.ts & index.ts, resolve custom_domain + includeSold di /api/public/site, serta preview iframe & label giivepro.com di ProjectWebsitePreview.tsx. Pada website The Park: server.js mengalihkan /admin ke login DSOS dan mem-proxy /api/customer/* serta /api/public/* ke DSOS_API_URL; index.html dan app.js mengganti login email/password menjadi nomor HP + OTP WhatsApp, menambah ganti nomor HP (OTP ke nomor lama), dan mengarahkan form mitra ke https://developerproperti.giivepro.com/login?tab=mitra.
 - Verification: node --check server.js dan node --check app.js lulus; scratch/verify-dsos-integration.js memastikan /admin mengembalikan 302 ke DSOS, form HP + OTP + ganti nomor aktif, dan form email/password lama terhapus.
 - Status: done
+
+### [2026-12-23] Progress #456: Hapus duplikasi tombol simpan dan bagikan di ud-location-strip
+
+- Context: Halaman detail unit memiliki duplikasi tombol simpan dan bagikan di `.ud-location-strip` padahal sudah ada di bagian atas hero dan `.ud-share-row`.
+- Changes: Menghapus dua tombol `.ud-loc-circle-btn` dari `.ud-location-strip` di `index.html`, menyesuaikan padding dan min-height `.ud-location-strip`/`.ud-location-main` serta menghapus aturan CSS `.ud-loc-circle-btn` di `styles.css`, dan memperbarui query aset ke `v=20261223_ud_loc_dedup`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [] }`), `node --check app.js`, dan Playwright pada 360/375/390/414 px lulus (`circleBtns: 0`, `stripHeight: 64`, `petaH: 44`, `overflow: false`, `errors: []`).
+- Status: done

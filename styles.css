@@ -43862,7 +43862,7 @@ body {
   background: #ffffff;
   border: 1px solid #ebe6dc;
   border-radius: 16px;
-  padding: 9px 68px 9px 11px;
+  padding: 9px 11px;
   box-shadow: 0 1px 2px rgba(17, 51, 42, 0.03);
 }
 
@@ -43870,7 +43870,7 @@ body {
   display: flex;
   align-items: center;
   gap: 9px;
-  min-height: 84px;
+  min-height: 44px;
 }
 
 #unitDetailView .ud-location-icon {
@@ -43925,32 +43925,6 @@ body {
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
-}
-
-#unitDetailView .ud-location-strip .ud-loc-circle-btn {
-  position: absolute;
-  right: 10px;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 50%;
-  background: #f7f5ef;
-  border: 1px solid #e6dfd2;
-  color: #1b4538;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  cursor: pointer;
-}
-
-#unitDetailView .ud-location-strip .ud-loc-circle-btn:nth-last-child(2) {
-  top: 8px;
-}
-
-#unitDetailView .ud-location-strip .ud-loc-circle-btn:last-child {
-  bottom: 8px;
 }
 
 /* Share row */
@@ -45691,10 +45665,6 @@ body {
   #unitDetailView .ud-hero-type-meta {
     max-width: 78px;
     font-size: 9px;
-  }
-
-  #unitDetailView .ud-location-strip {
-    padding-right: 62px;
   }
 
   #unitDetailView .ud-cluster-stat {
