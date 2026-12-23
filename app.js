@@ -22191,3 +22191,139 @@ const unitShowcaseRelocator = (() => {
 
   return { place };
 })();
+
+const mobileScrollReveal = (() => {
+  const TARGET_SELECTOR = [
+    '.beranda-home-siteplan',
+    '.beranda-paket-unit',
+    '.landing-section-card',
+    '.estate-footer-card',
+    '.beranda-visit-strip',
+    '.unit-inventory-card',
+    '.facility-space-card',
+    '.surat-article-card',
+    '.kpr-panel-card',
+    '.mitra-pillar-card'
+  ].join(', ');
+
+  let observer = null;
+  let scrollFallbackBound = false;
+
+  const isMobileViewport = () => window.innerWidth < 768;
+
+  const prefersReduced = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const getViewportBottom = () => {
+    const root = document.getElementById('landingScrollContent');
+    if (root && root.scrollHeight > root.clientHeight + 2) {
+      return Math.min(root.getBoundingClientRect().bottom, window.innerHeight);
+    }
+    return window.innerHeight;
+  };
+
+  const revealElement = (el, delayMs = 0) => {
+    if (!el || el.classList.contains('is-revealed')) return;
+    if (delayMs > 0) {
+      el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+    }
+    requestAnimationFrame(() => {
+      el.classList.add('is-revealed');
+    });
+    if (observer) observer.unobserve(el);
+  };
+
+  const revealVisibleElements = () => {
+    if (!isMobileViewport()) return;
+    const viewportBottom = getViewportBottom();
+    let staggerIndex = 0;
+
+    document.querySelectorAll('.landing-tab-panel.is-active .mobile-scroll-reveal:not(.is-revealed)').forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.height === 0 && rect.width === 0) return;
+      if (rect.top <= viewportBottom - 24) {
+        const delay = Math.min(staggerIndex * 65, 195);
+        staggerIndex += 1;
+        revealElement(el, delay);
+      }
+    });
+  };
+
+  const setup = () => {
+    const allTargets = document.querySelectorAll(TARGET_SELECTOR);
+
+    if (!isMobileViewport() || prefersReduced()) {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      allTargets.forEach((el) => {
+        el.classList.remove('mobile-scroll-reveal', 'is-revealed');
+        el.style.removeProperty('--reveal-delay');
+      });
+      return;
+    }
+
+    if (observer) observer.disconnect();
+
+    observer = new IntersectionObserver(
+      (entries) => {
+        let batchIndex = 0;
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const delay = Math.min(batchIndex * 65, 195);
+          batchIndex += 1;
+          revealElement(entry.target, delay);
+        });
+      },
+      {
+        root: null,
+        threshold: 0.08,
+        rootMargin: '0px 0px -36px 0px'
+      }
+    );
+
+    const viewportBottom = getViewportBottom();
+
+    document.querySelectorAll('.landing-tab-panel.is-active').forEach((panel) => {
+      panel.querySelectorAll(TARGET_SELECTOR).forEach((el) => {
+        el.classList.add('mobile-scroll-reveal');
+        const rect = el.getBoundingClientRect();
+        const isInitiallyVisible = rect.top < viewportBottom - 16 && rect.height > 0;
+        if (isInitiallyVisible) {
+          el.classList.add('is-revealed');
+        } else if (!el.classList.contains('is-revealed')) {
+          observer.observe(el);
+        }
+      });
+    });
+
+    if (!scrollFallbackBound) {
+      scrollFallbackBound = true;
+      document.addEventListener('scroll', revealVisibleElements, { passive: true, capture: true });
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setup();
+    setTimeout(revealVisibleElements, 120);
+  });
+
+  window.addEventListener('resize', () => {
+    setup();
+  }, { passive: true });
+
+  const origApply = window.applyLandingTabSwitch;
+  if (typeof origApply === 'function') {
+    window.applyLandingTabSwitch = function (...args) {
+      const res = origApply.apply(this, args);
+      requestAnimationFrame(() => {
+        setup();
+        setTimeout(revealVisibleElements, 80);
+      });
+      return res;
+    };
+  }
+
+  return { setup, revealVisibleElements };
+})();

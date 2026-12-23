@@ -153,3 +153,10 @@
 - Changes: styles.css pada @media (min-width: 1241px) membuat #panelBeranda dan .beranda-top-hero-unit overflow visible, .beranda-top-video-banner selebar 100vw dengan margin calc(50% - 50vw), dan .top-photo-content terpusat max-width 1192px (1272px pada >= 1440px). index.html memperbarui query aset ke v=20261223_hero_fullbleed.
 - Verification: node css_check.js lulus ({ depth: 0, bad: [] }); node --check app.js dan server.js lulus; Playwright 1800/1440/1280/1024/940/768/414/390/375/360px menunjukkan banner x=0 dan selebar viewport pada 1800/1440/1280, judul tx=292 pada 1800px (offset 28px dari kolom siteplan x=264) dan x=112 pada 1440px (siteplan x=84), overflow horizontal 0, scroll landing tetap jalan (scrollTop 600), error halaman 0 (hanya tile peta eksternal yang gagal); lebar 1024px ke bawah tidak berubah.
 - Status: done
+
+### [2026-12-23] Progress #454: Perbaikan tampilan mobile dan scroll fade-in
+
+- Context: Pengguna meminta tampilan mobile lebih proporsional (mengacu ukuran/tata letak OpenRouter tanpa mengubah tema brand) serta efek fade-in saat scroll pada elemen di bawah layar dengan durasi yang nyaman.
+- Changes: styles.css menambah blok @media (max-width: 767.98px) untuk memisahkan foto hero dari teks (mask fade lembut ke putih, judul 28-34px bersih tanpa shadow, metrik horizontal tanpa kotak melayang, jarak antar bagian lebih lega) serta kelas .mobile-scroll-reveal (680ms cubic-bezier(0.22, 1, 0.36, 1), translateY 16px, nonaktif pada prefers-reduced-motion). app.js menambah modul mobileScrollReveal berbasis IntersectionObserver + fallback scroll. index.html memperbarui query aset ke v=20261223_mobile_openrouter_fade.
+- Verification: node css_check.js ({ depth: 0, bad: [] }) dan node --check app.js lulus; Playwright pada 360/375/390/414px serta desktop 1440px dan reduced-motion lulus (overflow 0, errors [], elemen bawah terungkap ke opacity 1 saat scroll, desktop tetap utuh).
+- Status: done
