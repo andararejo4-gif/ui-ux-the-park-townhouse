@@ -50976,6 +50976,11 @@ body {
    DESKTOP FULL-BLEED HERO, MASK SYNC & LAYOUT (prompt-lengkap.md)
    ========================================================================== */
 @media (min-width: 768px) {
+  body,
+  .app-viewport,
+  .phone-shell,
+  .landing-page-view,
+  .landing-content-scroll,
   #panelBeranda,
   #panelBeranda .beranda-hero-box,
   #panelBeranda .beranda-home-siteplan,
@@ -50993,15 +50998,34 @@ body {
     margin-left: calc(50% - 50vw) !important;
     margin-right: calc(50% - 50vw) !important;
     margin-top: 0 !important;
-    margin-bottom: 28px !important;
-    padding: 32px 40px 110px !important;
+    margin-bottom: 16px !important;
+    padding: 24px 40px 88px !important;
     border-radius: 0 !important;
-    background: linear-gradient(180deg,
-      #11332a 0%, #1e4d40 55%, rgba(30, 77, 64, 0.45) 78%, #ffffff 100%) !important;
+    background: #ffffff !important;
   }
 
   #panelBeranda .beranda-top-video-banner {
     border-radius: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+
+  #panelBeranda .beranda-top-video-banner::before {
+    content: "";
+    position: absolute;
+    top: -24px;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg,
+      #11332a 0%, #1e4d40 38%, rgba(30, 77, 64, 0.55) 72%, #ffffff 100%);
+  }
+
+  #panelBeranda .beranda-top-video-banner > .top-video-viewport {
+    position: relative;
+    z-index: 1;
   }
 
   #panelBeranda .top-photo-viewport {
@@ -51022,6 +51046,16 @@ body {
 
   #panelBeranda #berandaMetricsGrid {
     display: none !important;
+  }
+}
+
+@media (min-width: 1241px) {
+  #panelBeranda .beranda-top-hero-unit {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 24px 0 88px !important;
   }
 }
 
