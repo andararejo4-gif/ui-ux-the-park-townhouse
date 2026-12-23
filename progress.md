@@ -174,3 +174,10 @@
 - Changes: Menghapus dua tombol `.ud-loc-circle-btn` dari `.ud-location-strip` di `index.html`, menyesuaikan padding dan min-height `.ud-location-strip`/`.ud-location-main` serta menghapus aturan CSS `.ud-loc-circle-btn` di `styles.css`, dan memperbarui query aset ke `v=20261223_ud_loc_dedup`.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [] }`), `node --check app.js`, dan Playwright pada 360/375/390/414 px lulus (`circleBtns: 0`, `stripHeight: 64`, `petaH: 44`, `overflow: false`, `errors: []`).
 - Status: done
+
+### [2026-12-23] Progress #457: Sejajarkan ud-share-row dengan margin kiri-kanan detail unit
+
+- Context: Baris tombol bagikan `.ud-share-row` sebelumnya rata kiri dengan lebar 44px per tombol sehingga menyisakan ruang kosong di kanan dan tidak sejajar dengan `.ud-location-strip`.
+- Changes: Mengubah `.unit-share-referral-card.ud-share-row` di `styles.css` menjadi `width: 100%`, `flex-wrap: nowrap`, `justify-content: space-between` dengan `.usr-icon-btn` `flex: 1 1 0` dan `min-width: 44px; min-height: 44px`, serta memperbarui query aset di `index.html` ke `v=20261223_ud_share_align`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [] }`), `node --check app.js`, dan Playwright pada 360/375/390/414 px lulus (`stripL/stripR` identik dengan `shareL/shareR`: 16-344, 16-359, 16-374, 16-398; `minBtnW >= 59`, `minBtnH: 44`, `overflow: false`, `errors: []`).
+- Status: done
