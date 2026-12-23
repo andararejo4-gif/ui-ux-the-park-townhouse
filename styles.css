@@ -51050,12 +51050,32 @@ body {
 }
 
 @media (min-width: 1241px) {
+  #panelBeranda.landing-tab-panel {
+    overflow: visible !important;
+  }
+
   #panelBeranda .beranda-top-hero-unit {
     width: 100% !important;
     max-width: 100% !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
     padding: 24px 0 88px !important;
+    overflow: visible !important;
+  }
+
+  #panelBeranda .beranda-top-video-banner {
+    width: 100vw !important;
+    max-width: none !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+  }
+
+  #panelBeranda .beranda-top-video-banner .top-photo-content {
+    width: 100% !important;
+    max-width: 1192px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
   }
 }
 
@@ -51130,5 +51150,9 @@ body {
   #panelFasilitas .fasilitas-subpage,
   #panelSuratCinta .surat-magazine-container {
     max-width: 1320px !important;
+  }
+
+  #panelBeranda .beranda-top-video-banner .top-photo-content {
+    max-width: 1272px !important;
   }
 }

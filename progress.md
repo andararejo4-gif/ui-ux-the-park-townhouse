@@ -146,3 +146,10 @@
 - Changes: styles.css memindahkan gradien hijau ke #panelBeranda .beranda-top-video-banner::before (penuh dari -24px sampai -8px, berakhir tepat di atas .beranda-home-siteplan) dengan stop #11332a, #1e4d40, rgba(30, 77, 64, 0.55), dan #ffffff, serta latar hero-unit menjadi #ffffff. Pada lebar 1241px ke atas, .beranda-top-hero-unit dibatasi ke kolom panel terpusat (tanpa margin negatif) agar sejajar dengan siteplan, tab klaster, dan peta; tampilan full-bleed tetap untuk lebar lebih kecil. index.html memperbarui query aset ke v=20261223_hero_fade_align.
 - Verification: node css_check.js lulus ({ depth: 0, bad: [] }); node --check app.js lulus; Playwright 1800/1440/1280/1024/940/768/390px overflow 0 tanpa error halaman; pada 1800px hero, banner, siteplan, tag, tab, dan header peta sejajar x=264; pada 1440px x=84; pada 1024px dan 940px hero full-bleed x=0; pemeriksaan piksel fixed-1800.png dan fixed-1440.png menunjukkan latar rgb(255,255,255) di garis KETERSEDIAAN KAVLING dan seluruh area bawahnya.
 - Status: done
+
+### [2026-12-23] Progress #453: Banner hero Beranda full-bleed di desktop lebar
+
+- Context: Pengguna meminta foto hero Beranda penuh dari kiri ke kanan seperti acuan openrouter pada desktop, tanpa mengubah tampilan mobile.
+- Changes: styles.css pada @media (min-width: 1241px) membuat #panelBeranda dan .beranda-top-hero-unit overflow visible, .beranda-top-video-banner selebar 100vw dengan margin calc(50% - 50vw), dan .top-photo-content terpusat max-width 1192px (1272px pada >= 1440px). index.html memperbarui query aset ke v=20261223_hero_fullbleed.
+- Verification: node css_check.js lulus ({ depth: 0, bad: [] }); node --check app.js dan server.js lulus; Playwright 1800/1440/1280/1024/940/768/414/390/375/360px menunjukkan banner x=0 dan selebar viewport pada 1800/1440/1280, judul tx=292 pada 1800px (offset 28px dari kolom siteplan x=264) dan x=112 pada 1440px (siteplan x=84), overflow horizontal 0, scroll landing tetap jalan (scrollTop 600), error halaman 0 (hanya tile peta eksternal yang gagal); lebar 1024px ke bawah tidak berubah.
+- Status: done
