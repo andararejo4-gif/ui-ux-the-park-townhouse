@@ -7,6 +7,9 @@ const db = require('./db');
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
+const DSOS_APP_URL = (process.env.DSOS_APP_URL || 'https://developerproperti.giivepro.com').replace(/\/+$/, '');
+const DSOS_API_URL = (process.env.DSOS_API_URL || '').replace(/\/+$/, '');
+const PROJECT_SLUG = (process.env.PROJECT_SLUG || 'the-park-sukoharjo').trim().toLowerCase();
 const COOKIE_NAME = 'tpt_admin';
 const VISITOR_COOKIE_NAME = 'tpt_visitor';
 const SESSION_HOURS = 12;
@@ -267,7 +270,37 @@ function validatePrices(body) {
   return fields;
 }
 
+async function proxyToDsos(req, res, targetPath) {
+  if (!DSOS_API_URL) {
+    sendError(res, 503, 'dsos_unconfigured', 'DSOS_API_URL belum dikonfigurasi pada server ini.');
+    return;
+  }
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  const body = Buffer.concat(chunks);
+  const headers = {
+    'Content-Type': req.headers['content-type'] || 'application/json',
+    ...(req.headers.authorization ? { Authorization: req.headers.authorization } : {}),
+    ...(req.headers['x-forwarded-for'] ? { 'X-Forwarded-For': req.headers['x-forwarded-for'] } : {}),
+  };
+  const upstream = await fetch(`${DSOS_API_URL}${targetPath}`, {
+    method: req.method,
+    headers,
+    body: req.method === 'GET' || req.method === 'HEAD' ? undefined : body,
+  });
+  const text = await upstream.text();
+  res.writeHead(upstream.status, {
+    'Content-Type': upstream.headers.get('content-type') || 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+  });
+  res.end(text);
+}
+
 async function handleApi(req, res, pathname) {
+  if (pathname.startsWith('/api/customer/') || pathname.startsWith('/api/public/')) {
+    await proxyToDsos(req, res, req.url);
+    return true;
+  }
   if (pathname === '/api/health' && req.method === 'GET') {
     sendJson(res, 200, { ok: true });
     return true;
@@ -600,7 +633,12 @@ function serveStatic(req, res, pathname) {
     return;
   }
   if (decoded === '/' || decoded === '') decoded = '/index.html';
-  if (decoded === '/admin' || decoded === '/admin/') decoded = '/admin.html';
+  if (decoded === '/admin' || decoded === '/admin/' || decoded === '/admin.html') {
+    const target = `${DSOS_APP_URL}/login?next=${encodeURIComponent('/website-proyek')}&project=${encodeURIComponent(PROJECT_SLUG)}`;
+    res.writeHead(302, { Location: target, 'Cache-Control': 'no-store' });
+    res.end();
+    return;
+  }
   const lower = decoded.toLowerCase();
   if (DENIED_PREFIXES.some((prefix) => lower === prefix || lower.startsWith(prefix + '/')) || DENIED_FILES.has(lower)) {
     sendError(res, 404, 'not_found', 'File tidak ditemukan.');
