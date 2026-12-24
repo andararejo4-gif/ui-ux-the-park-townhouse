@@ -181,3 +181,10 @@
 - Changes: Mengubah `.unit-share-referral-card.ud-share-row` di `styles.css` menjadi `width: 100%`, `flex-wrap: nowrap`, `justify-content: space-between` dengan `.usr-icon-btn` `flex: 1 1 0` dan `min-width: 44px; min-height: 44px`, serta memperbarui query aset di `index.html` ke `v=20261223_ud_share_align`.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [] }`), `node --check app.js`, dan Playwright pada 360/375/390/414 px lulus (`stripL/stripR` identik dengan `shareL/shareR`: 16-344, 16-359, 16-374, 16-398; `minBtnW >= 59`, `minBtnH: 44`, `overflow: false`, `errors: []`).
 - Status: done
+
+### [2026-12-24] Progress #458: Warna putih dan sembunyikan badge bookmark saat unit tersimpan kosong
+
+- Context: Pengguna meminta tombol bookmark di navbar berwarna putih dan tanpa angka badge ketika belum ada unit tersimpan.
+- Changes: `styles.css` menambahkan aturan `.landing-navbar .landing-bookmark-btn:not(.has-saved)` dan `.unit-detail-floating-header .landing-bookmark-btn:not(.has-saved)` berwarna `#ffffff`, serta menyembunyikan `.bookmark-badge` saat tidak `.has-saved` atau `[hidden]`. `app.js` memperbarui `updateSavedUnitsBadge()` untuk mengatur `hidden`, `textContent`, `display`, dan kelas `has-saved` pada `landingBookmarkBtn` dan `detailSavedUnitsBtn`. `index.html` menghapus `has-saved` bawaan di `#detailSavedUnitsBtn` dan memperbarui query aset ke `v=20261224_bookmark_empty_white`.
+- Verification: `node --check app.js` dan `node css_check.js` (`{ depth: 0, bad: [], bytes: 1108222 }`) lulus; verifikasi Playwright lokal dilewati karena modul `playwright` tidak terpasang di proyek.
+- Status: done

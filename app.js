@@ -9017,17 +9017,21 @@ function getSavedUnitsSummary() {
 
 function updateSavedUnitsBadge() {
   const list = getSavedUnits();
+  const hasSaved = list.length > 0;
   ['savedUnitsCountBadge', 'detailSavedUnitsCountBadge'].forEach((id) => {
     const badge = document.getElementById(id);
     if (badge) {
-      badge.textContent = list.length;
-      badge.style.display = list.length > 0 ? 'flex' : 'none';
+      badge.textContent = hasSaved ? String(list.length) : '';
+      badge.hidden = !hasSaved;
+      badge.style.display = hasSaved ? 'flex' : 'none';
     }
   });
-  const btn = document.getElementById('landingBookmarkBtn');
-  if (btn) {
-    btn.classList.toggle('has-saved', list.length > 0);
-  }
+  ['landingBookmarkBtn', 'detailSavedUnitsBtn'].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.classList.toggle('has-saved', hasSaved);
+    }
+  });
   const headerCount = document.getElementById('savedUnitsHeaderCount');
   if (headerCount) {
     headerCount.textContent = list.length;

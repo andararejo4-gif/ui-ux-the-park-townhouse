@@ -31618,6 +31618,17 @@ body,
   display: block !important;
 }
 
+.landing-navbar .landing-bookmark-btn:not(.has-saved),
+.unit-detail-floating-header .landing-bookmark-btn:not(.has-saved) {
+  color: #ffffff !important;
+}
+
+.landing-navbar .landing-bookmark-btn:not(.has-saved) .bookmark-badge,
+.unit-detail-floating-header .landing-bookmark-btn:not(.has-saved) .bookmark-badge,
+.bookmark-badge[hidden] {
+  display: none !important;
+}
+
 .landing-navbar .landing-bookmark-btn.has-saved,
 .unit-detail-floating-header .landing-bookmark-btn.has-saved {
   color: #f7ecd6 !important;
