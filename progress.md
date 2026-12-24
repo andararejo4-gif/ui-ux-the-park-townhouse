@@ -265,3 +265,10 @@
 - Changes: `index.html` menghapus duplikasi link `styles.css`, menambah `.shoji-blade-edge.is-right`, dan memperbarui query aset ke `v=20261224_shoji_3d_depth`. `styles.css` menambah `perspective: 1400px`, `preserve-3d`, bayangan bilah ganda, dan `.landing-tab-panel.is-gsap-transitioning`. `app.js` menambah `LEAF_TAB_ORDER`, `getLeafTabDirection`, `getPanelStaggerTargets`, flutter daun 3D, serta `runShojiGsapTransition` berarah dengan pushback/arrival 3D dan stagger konten atas.
 - Verification: `node --check app.js`, `node --check server.js`, `node css_check.js` (`{ depth: 0, bad: [], bytes: 1117378 }`), dan verifikasi hook DOM/CSS/JS lulus.
 - Status: done
+
+### [2026-12-24] Progress #470: Tunda kemunculan card crest menu hingga tirai Shoji menutup penuh
+
+- Context: `#leafNavCrest` sebelumnya di-set `opacity: 1` pada `t = 0`, sehingga kotak gelap bingkai menu muncul duluan sebelum bilah tirai Shoji menutup layar.
+- Changes: `app.js` menyetel `#leafNavCrest` ke `opacity: 0` saat inisialisasi `runShojiGsapTransition`, lalu baru memunculkannya pada `t = 0.76s` setelah tirai menutup penuh (`coverEnd = 0.76`), menahan sejenak sebelum membuka di `1.24s`. `index.html` memperbarui query aset ke `v=20261224_shoji_3d_crest_timing`.
+- Verification: `node --check app.js` dan `node css_check.js` (`{ depth: 0, bad: [], bytes: 1117378 }`) lulus.
+- Status: done

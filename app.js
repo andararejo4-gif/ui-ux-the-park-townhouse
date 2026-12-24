@@ -7748,7 +7748,7 @@ function runShojiGsapTransition(tabName, btnEl) {
     force3D: true
   });
   if (orderedSheens.length) gsap.set(orderedSheens, { xPercent: dir * -45 });
-  if (crest) gsap.set(crest, { opacity: 1, z: 36, scale: 0.94, transformPerspective: 1000, force3D: true });
+  if (crest) gsap.set(crest, { opacity: 0, z: 28, scale: 0.94, transformPerspective: 1000, force3D: true });
   if (crestLogo) gsap.set(crestLogo, { opacity: 0, y: 10, scale: 0.9 });
   if (crestBrand) gsap.set(crestBrand, { opacity: 0, y: 8 });
   if (crestRule) gsap.set(crestRule, { scaleX: 0 });
@@ -7776,7 +7776,7 @@ function runShojiGsapTransition(tabName, btnEl) {
       }
     });
     activeShojiTl = tl;
-    startShojiDustLoop(1.85, sparkles, dir);
+    startShojiDustLoop(2.15, sparkles, dir);
 
     if (oldPanel) {
       oldPanel.classList.add('is-gsap-transitioning');
@@ -7842,7 +7842,7 @@ function runShojiGsapTransition(tabName, btnEl) {
     animateLeaves(backItems);
     animateLeaves(frontItems);
 
-    const coverEnd = 0.70;
+    const coverEnd = 0.76;
     tl.add(() => {
       if (oldPanel) {
         oldPanel.classList.remove('is-gsap-transitioning');
@@ -7870,19 +7870,19 @@ function runShojiGsapTransition(tabName, btnEl) {
       layer.classList.add('is-revealing');
     }, coverEnd);
 
-    if (crest) tl.to(crest, { z: 0, scale: 1, duration: 0.56, ease: 'power2.out' }, 0.42);
-    if (rectOuter) tl.to(rectOuter, { strokeDashoffset: 0, duration: 0.48, ease: 'power2.out' }, 0.42);
-    if (rectInner) tl.to(rectInner, { strokeDashoffset: 0, duration: 0.48, ease: 'power2.out' }, 0.48);
-    if (crestLogo) tl.to(crestLogo, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: 'power2.out' }, 0.48);
-    if (crestBrand) tl.to(crestBrand, { opacity: 1, y: 0, duration: 0.34, ease: 'power2.out' }, 0.52);
-    if (crestRule) tl.to(crestRule, { scaleX: 1, duration: 0.4, ease: 'power2.out' }, 0.56);
-    if (crestDest) tl.to(crestDest, { yPercent: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0.58);
-    if (crestSub) tl.to(crestSub, { yPercent: 0, opacity: 1, duration: 0.36, ease: 'power3.out' }, 0.64);
+    if (crest) tl.to(crest, { opacity: 1, z: 0, scale: 1, duration: 0.28, ease: 'power2.out' }, 0.76);
+    if (rectOuter) tl.to(rectOuter, { strokeDashoffset: 0, duration: 0.42, ease: 'power2.out' }, 0.78);
+    if (rectInner) tl.to(rectInner, { strokeDashoffset: 0, duration: 0.42, ease: 'power2.out' }, 0.82);
+    if (crestLogo) tl.to(crestLogo, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'power2.out' }, 0.84);
+    if (crestBrand) tl.to(crestBrand, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' }, 0.88);
+    if (crestRule) tl.to(crestRule, { scaleX: 1, duration: 0.32, ease: 'power2.out' }, 0.9);
+    if (crestDest) tl.to(crestDest, { yPercent: 0, opacity: 1, duration: 0.34, ease: 'power3.out' }, 0.92);
+    if (crestSub) tl.to(crestSub, { yPercent: 0, opacity: 1, duration: 0.32, ease: 'power3.out' }, 0.96);
 
-    const revealStart = 0.98;
-    if (crestDest) tl.to(crestDest, { yPercent: -105, opacity: 0, duration: 0.28, ease: 'power2.in' }, revealStart);
-    if (crestSub) tl.to(crestSub, { yPercent: -105, opacity: 0, duration: 0.26, ease: 'power2.in' }, revealStart);
-    if (crest) tl.to(crest, { opacity: 0, z: -24, scale: 0.97, duration: 0.32, ease: 'power2.in' }, revealStart + 0.04);
+    const revealStart = 1.24;
+    if (crestDest) tl.to(crestDest, { yPercent: -105, opacity: 0, duration: 0.24, ease: 'power2.in' }, revealStart);
+    if (crestSub) tl.to(crestSub, { yPercent: -105, opacity: 0, duration: 0.22, ease: 'power2.in' }, revealStart);
+    if (crest) tl.to(crest, { opacity: 0, z: -24, scale: 0.97, duration: 0.28, ease: 'power2.in' }, revealStart + 0.04);
 
     tl.to(orderedBlades, {
       x: dir * -(vw + 72),
@@ -7892,7 +7892,7 @@ function runShojiGsapTransition(tabName, btnEl) {
       stagger: 0.07,
       ease: 'power3.inOut',
       force3D: true
-    }, revealStart + 0.05);
+    }, revealStart + 0.06);
 
     tl.add(() => {
       const newPanel = document.getElementById(`panel${norm}`);
@@ -7919,7 +7919,7 @@ function runShojiGsapTransition(tabName, btnEl) {
           force3D: true
         });
       }
-    }, revealStart + 0.12);
+    }, revealStart + 0.14);
   });
 }
 
