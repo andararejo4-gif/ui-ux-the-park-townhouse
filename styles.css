@@ -200,14 +200,6 @@ textarea,
   transition: opacity 1s var(--ease-luxury), transform 1s var(--ease-luxury);
 }
 
-.opening-logo-emblem {
-  width: 44px;
-  height: auto;
-  display: block;
-  margin: 0 auto 8px;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
-}
-
 .opening-overlay[data-stage='idle'] .opening-brand,
 .opening-overlay[data-stage='waiting'] .opening-brand,
 .opening-overlay[data-stage='intro'] .opening-brand,

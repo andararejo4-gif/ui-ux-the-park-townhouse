@@ -188,3 +188,10 @@
 - Changes: `styles.css` menambahkan aturan `.landing-navbar .landing-bookmark-btn:not(.has-saved)` dan `.unit-detail-floating-header .landing-bookmark-btn:not(.has-saved)` berwarna `#ffffff`, serta menyembunyikan `.bookmark-badge` saat tidak `.has-saved` atau `[hidden]`. `app.js` memperbarui `updateSavedUnitsBadge()` untuk mengatur `hidden`, `textContent`, `display`, dan kelas `has-saved` pada `landingBookmarkBtn` dan `detailSavedUnitsBtn`. `index.html` menghapus `has-saved` bawaan di `#detailSavedUnitsBtn` dan memperbarui query aset ke `v=20261224_bookmark_empty_white`.
 - Verification: `node --check app.js` dan `node css_check.js` (`{ depth: 0, bad: [], bytes: 1108222 }`) lulus; verifikasi Playwright lokal dilewati karena modul `playwright` tidak terpasang di proyek.
 - Status: done
+
+### [2026-12-24] Progress #459: Hapus opening-logo-emblem pada opening-brand
+
+- Context: Pengguna meminta menghapus elemen `class="opening-logo-emblem"` di dalam frame `class="opening-brand"` pada tampilan opening.
+- Changes: Menghapus `<img ... class="opening-logo-emblem" />` di `index.html`, menghapus aturan `.opening-logo-emblem` di `styles.css`, dan memperbarui query `styles.css` ke `v=20261224_remove_opening_emblem`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1108088 }`) lulus.
+- Status: done
