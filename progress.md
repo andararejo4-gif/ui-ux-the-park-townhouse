@@ -314,3 +314,10 @@
 - Changes: `styles.css` mengembalikan `#panelBeranda { padding-top: 75px !important; }` pada `@media (max-width: 767.98px)` (seragam dengan tab Unit, Fasilitas, Surat Cinta, Site Plan) dan `padding-top: 16px !important;` pada `@media (min-width: 768px)` dengan `margin-top: 0` pada `.beranda-top-hero-unit`. `index.html` memperbarui query aset ke `v=20261224_beranda_navbar_clearance`.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119806 }`) lulus.
 - Status: done
+
+### [2026-12-24] Progress #477: Nolkan jarak antara navbar dan top video Beranda tanpa memotong gambar
+
+- Context: `padding-top: 75px` di mobile menyisakan celah ~16 px di bawah `.landing-navbar` (tinggi ~59 px), serta `border-radius: 18px` membuat sudut atas foto melengkung.
+- Changes: `styles.css` menyetel `#panelBeranda { padding-top: 59px !important; }` di `@media (max-width: 767.98px)` (tepat setinggi `.landing-navbar`), `padding-top: 0 !important;` di `@media (min-width: 768px)`, serta `border-radius: 0 !important;` pada `.beranda-top-hero-unit` dan `.top-photo-viewport` agar menempel rapat tanpa celah atau terpotong. `index.html` memperbarui query aset ke `v=20261224_beranda_zero_nav_gap`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119918 }`) lulus.
+- Status: done

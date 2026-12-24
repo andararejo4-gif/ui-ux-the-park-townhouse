@@ -51787,11 +51787,12 @@ body {
 /* Locked full-image ratio (2000/1106) edge-to-edge for top-photo-media-frame; restore navbar clearance & keep beranda-hero-box side margins */
 @media (max-width: 767.98px) {
   #panelBeranda {
-    padding-top: 75px !important;
+    padding-top: 59px !important;
   }
 
   #panelBeranda .beranda-top-hero-unit {
     margin-top: 0 !important;
+    border-radius: 0 !important;
   }
 }
 
@@ -51806,6 +51807,7 @@ body {
 
 #panelBeranda .beranda-top-video-banner .top-photo-viewport {
   padding: 0 !important;
+  border-radius: 0 !important;
   overflow: hidden !important;
   width: 100% !important;
 }
@@ -51832,11 +51834,12 @@ body {
 
 @media (min-width: 768px) {
   #panelBeranda {
-    padding-top: 16px !important;
+    padding-top: 0 !important;
   }
 
   #panelBeranda .beranda-top-hero-unit {
     margin-top: 0 !important;
+    border-radius: 0 !important;
   }
 
   #panelBeranda .beranda-top-video-banner {
