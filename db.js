@@ -132,11 +132,28 @@ function openDatabase() {
       referrer TEXT NOT NULL DEFAULT '',
       device_type TEXT NOT NULL DEFAULT 'unknown'
     );
+    CREATE TABLE IF NOT EXISTS customers (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT UNIQUE NOT NULL,
+      pass_hash TEXT NOT NULL,
+      salt TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      address TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS customer_sessions (
+      token_hash TEXT PRIMARY KEY,
+      customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
+      created_at TEXT NOT NULL,
+      expires_at TEXT NOT NULL
+    );
     CREATE INDEX IF NOT EXISTS idx_lots_cluster ON lots(cluster);
     CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
     CREATE INDEX IF NOT EXISTS idx_visitor_saved_session ON visitor_saved_units(session_id);
     CREATE INDEX IF NOT EXISTS idx_site_visits_visited ON site_visits(visited_at);
     CREATE INDEX IF NOT EXISTS idx_site_visits_session ON site_visits(session_id);
+    CREATE INDEX IF NOT EXISTS idx_customer_sessions_expiry ON customer_sessions(expires_at);
   `);
   ensureLotColumns();
   seedLots();
@@ -451,6 +468,41 @@ function listVisitorCache(limit = 100) {
   `).all(safeLimit);
 }
 
+function getCustomerByEmail(email) {
+  return db.prepare('SELECT * FROM customers WHERE email = ?').get(String(email || '').trim().toLowerCase()) || null;
+}
+
+function createCustomer({ email, password, phone, address }) {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const salt = makeSalt();
+  const passHash = hashPassword(password, salt);
+  const stamp = nowIso();
+  const info = db.prepare(`
+    INSERT INTO customers (email, pass_hash, salt, phone, address, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+  `).run(cleanEmail, passHash, salt, String(phone || '').trim(), String(address || '').trim(), stamp, stamp);
+  return db.prepare('SELECT id, email, phone, address, created_at, updated_at FROM customers WHERE id = ?').get(info.lastInsertRowid) || null;
+}
+
+function createCustomerSession(tokenHash, customerId, expiresAt) {
+  db.prepare('DELETE FROM customer_sessions WHERE expires_at <= ?').run(nowIso());
+  db.prepare('INSERT INTO customer_sessions (token_hash, customer_id, created_at, expires_at) VALUES (?, ?, ?, ?)')
+    .run(tokenHash, customerId, nowIso(), expiresAt);
+}
+
+function getSessionCustomer(tokenHash) {
+  const row = db.prepare(`
+    SELECT c.id, c.email, c.phone, c.address, c.created_at, s.expires_at
+    FROM customer_sessions s JOIN customers c ON c.id = s.customer_id
+    WHERE s.token_hash = ? AND s.expires_at > ?
+  `).get(tokenHash, nowIso());
+  return row || null;
+}
+
+function deleteCustomerSession(tokenHash) {
+  db.prepare('DELETE FROM customer_sessions WHERE token_hash = ?').run(tokenHash);
+}
+
 function closeDatabase() {
   if (db) {
     db.close();
@@ -482,5 +534,10 @@ module.exports = {
   getVisitStats,
   recordSiteVisit,
   listSiteVisits,
-  listVisitorCache
+  listVisitorCache,
+  getCustomerByEmail,
+  createCustomer,
+  createCustomerSession,
+  getSessionCustomer,
+  deleteCustomerSession
 };

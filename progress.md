@@ -202,3 +202,17 @@
 - Changes: `styles.css` menambahkan `--page-pad-x` dan `--page-max` di `:root` pada `<768px`, `>=768px`, `>=900px`, dan `>=1440px`, menyatukan kontainer halaman termasuk `.saved-units-page .saved-page-scroll` dan `#panelBeranda` (dengan `.beranda-top-video-banner` full-bleed), menambahkan penanda `/* EXCEPTION: house.jpeg frame — jangan disamakan */`, serta mengunci `.room-visual-frame` dan `#unitPhotoLightboxModal .photo-lightbox-stage` dengan `aspect-ratio: 16 / 10`, `overflow: hidden`, dan `transform-origin: center center`. `app.js` memastikan `transformOrigin = 'center center'` di `setupRoomImagePanZoom()`. `index.html` memperbarui query aset ke `v=20261224_margin_zoom_lock`.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: ... }`) dan `node --check app.js` lulus.
 - Status: done
+
+### [2026-12-24] Progress #461: Halaman login email-password dan daftar dropdown alamat dengan gradasi hijau-putih
+
+- Context: Pengguna meminta halaman auth default ke Login (email + password) dengan tombol Daftar di bawahnya (email, password, nomor HP, dropdown alamat) dan tampilan gradasi hijau-putih yang halus, setelah backup ke `backups/auth-redesign-20261224/`.
+- Changes: `db.js` dan `server.js` menambah tabel `customers` dan `customer_sessions` serta endpoint `/api/auth/register`, `/api/auth/login`, `/api/auth/me`, `/api/auth/logout`. `index.html` dan `app.js` memperbarui form Login (email + password), form Daftar (email, password, nomor HP, dropdown alamat), panel akun, serta toggle visibilitas password. `styles.css` menerapkan gradasi halus forest green (`#11332a`/`#1b4538`) ke putih (`#ffffff`) dan target sentuh >= 44px; query aset diperbarui ke `v=20261224_auth_email_password`.
+- Verification: `node --check app.js`, `node --check server.js`, `node --check db.js`, `node css_check.js` (`{ depth: 0, bad: [], bytes: 1113347 }`), dan uji API lokal (`reg: 201`, `dup: 409`, `bad: 401`, `login: 200`, `me: 200`, `out: 200`, `meAfter: 401`) lulus.
+- Status: done
+
+### [2026-12-24] Progress #462: Hapus foto di sisi atas halaman login dan register
+
+- Context: Pengguna meminta menghilangkan foto gerbang di sisi atas halaman login dan register.
+- Changes: Menghapus `<aside class="auth-visual">` di `index.html`, mengubah `.auth-shell` dan `.auth-panel` di `styles.css` menjadi layout satu kolom penuh tanpa slot foto atas, serta memperbarui query aset ke `v=20261224_auth_no_photo`.
+- Verification: `node --check app.js`, `node --check server.js`, `node --check db.js`, dan `node css_check.js` lulus.
+- Status: done

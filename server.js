@@ -297,6 +297,122 @@ async function proxyToDsos(req, res, targetPath) {
 }
 
 async function handleApi(req, res, pathname) {
+  if (pathname === '/api/auth/register' && req.method === 'POST') {
+    if (!originAllowed(req)) {
+      sendError(res, 403, 'origin_forbidden', 'Origin request tidak diizinkan.');
+      return true;
+    }
+    if (!requireJsonContentType(req, res)) return true;
+    const body = await readJsonBody(req, res);
+    if (!body) return true;
+    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+    const password = typeof body.password === 'string' ? body.password : '';
+    const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
+    const address = typeof body.address === 'string' ? body.address.trim() : '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160) {
+      sendError(res, 400, 'invalid_email', 'Format email belum benar.');
+      return true;
+    }
+    if (password.length < 6 || password.length > 128) {
+      sendError(res, 400, 'invalid_password', 'Password minimal 6 karakter.');
+      return true;
+    }
+    const digits = phone.replace(/[^\d]/g, '');
+    if (digits.length < 9 || digits.length > 15) {
+      sendError(res, 400, 'invalid_phone', 'Nomor handphone belum valid.');
+      return true;
+    }
+    if (!address || address.length > 120) {
+      sendError(res, 400, 'invalid_address', 'Pilih alamat terlebih dahulu.');
+      return true;
+    }
+    if (db.getCustomerByEmail(email)) {
+      sendError(res, 409, 'email_exists', 'Email sudah terdaftar. Silakan masuk.');
+      return true;
+    }
+    const customer = db.createCustomer({ email, password, phone, address });
+    const token = crypto.randomBytes(32).toString('hex');
+    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+    db.createCustomerSession(hashToken(token), customer.id, expiresAt);
+    sendJson(res, 201, {
+      ok: true,
+      token,
+      customer: {
+        id: customer.id,
+        email: customer.email,
+        phone: customer.phone,
+        address: customer.address
+      }
+    });
+    return true;
+  }
+
+  if (pathname === '/api/auth/login' && req.method === 'POST') {
+    if (!originAllowed(req)) {
+      sendError(res, 403, 'origin_forbidden', 'Origin request tidak diizinkan.');
+      return true;
+    }
+    if (!requireJsonContentType(req, res)) return true;
+    const body = await readJsonBody(req, res);
+    if (!body) return true;
+    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+    const password = typeof body.password === 'string' ? body.password : '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password) {
+      sendError(res, 400, 'invalid_credentials', 'Isi email dan password dengan benar.');
+      return true;
+    }
+    const customer = db.getCustomerByEmail(email);
+    const valid = customer
+      ? safeEqualHex(db.hashPassword(password, customer.salt), customer.pass_hash)
+      : false;
+    if (!valid) {
+      sendError(res, 401, 'invalid_credentials', 'Email atau password salah.');
+      return true;
+    }
+    const token = crypto.randomBytes(32).toString('hex');
+    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+    db.createCustomerSession(hashToken(token), customer.id, expiresAt);
+    sendJson(res, 200, {
+      ok: true,
+      token,
+      customer: {
+        id: customer.id,
+        email: customer.email,
+        phone: customer.phone,
+        address: customer.address
+      }
+    });
+    return true;
+  }
+
+  if (pathname === '/api/auth/me' && req.method === 'GET') {
+    const authHeader = String(req.headers.authorization || '');
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    const customer = token ? db.getSessionCustomer(hashToken(token)) : null;
+    if (!customer) {
+      sendError(res, 401, 'unauthorized', 'Sesi login tidak valid.');
+      return true;
+    }
+    sendJson(res, 200, {
+      ok: true,
+      customer: {
+        id: customer.id,
+        email: customer.email,
+        phone: customer.phone,
+        address: customer.address
+      }
+    });
+    return true;
+  }
+
+  if (pathname === '/api/auth/logout' && req.method === 'POST') {
+    const authHeader = String(req.headers.authorization || '');
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    if (token) db.deleteCustomerSession(hashToken(token));
+    sendJson(res, 200, { ok: true });
+    return true;
+  }
+
   if (pathname.startsWith('/api/customer/') || pathname.startsWith('/api/public/')) {
     await proxyToDsos(req, res, req.url);
     return true;

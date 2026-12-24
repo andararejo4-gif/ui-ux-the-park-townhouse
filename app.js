@@ -13934,6 +13934,17 @@ async function submitPasswordReset(event) {
   showAppToast('Kata sandi berhasil diperbarui. Silakan masuk dengan kata sandi baru.', 3400);
 }
 
+function toggleAuthPasswordVisibility(inputId, btn) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const isHidden = input.type === 'password';
+  input.type = isHidden ? 'text' : 'password';
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(isHidden));
+    btn.setAttribute('aria-label', isHidden ? 'Sembunyikan password' : 'Tampilkan password');
+  }
+}
+
 function setAuthMode(mode) {
   const view = document.getElementById('authView');
   if (!view) return;
@@ -13942,53 +13953,45 @@ function setAuthMode(mode) {
   const resolved = mode === 'account' && !session ? 'login' : (mode || 'login');
   const isLogin = resolved === 'login';
   const isRegister = resolved === 'register';
-  const isReset = resolved === 'reset';
   const isAccount = resolved === 'account';
   view.classList.toggle('is-account-mode', isAccount);
 
   const loginForm = document.getElementById('authLoginForm');
   const registerForm = document.getElementById('authRegisterForm');
-  const resetForm = document.getElementById('authResetForm');
   const accountPanel = document.getElementById('authAccountPanel');
   const note = document.getElementById('authNote');
   const heading = document.getElementById('authHeading');
   const sub = document.getElementById('authSubheading');
   const eyebrow = document.getElementById('authEyebrow');
   if (eyebrow) {
-    eyebrow.textContent = isAccount ? 'AKUN ANDA' : isRegister ? 'DAFTAR PEMBELI' : isReset ? 'ATUR ULANG KATA SANDI' : 'AKUN PEMBELI';
+    eyebrow.textContent = isAccount ? 'AKUN ANDA' : isRegister ? 'DAFTAR PEMBELI' : 'AKUN PEMBELI';
   }
 
   if (loginForm) loginForm.style.display = isLogin ? 'flex' : 'none';
   if (registerForm) registerForm.style.display = isRegister ? 'flex' : 'none';
-  if (resetForm) resetForm.style.display = isReset ? 'flex' : 'none';
   if (accountPanel) accountPanel.style.display = isAccount ? 'block' : 'none';
-  if (note) note.style.display = isLogin ? 'none' : 'block';
-  const tabLogin = document.getElementById('authTabLogin');
-  const tabRegister = document.getElementById('authTabRegister');
-  if (tabLogin) {
-    tabLogin.classList.toggle('is-active', isLogin);
-    tabLogin.setAttribute('aria-pressed', String(isLogin));
-  }
-  if (tabRegister) {
-    tabRegister.classList.toggle('is-active', isRegister);
-    tabRegister.setAttribute('aria-pressed', String(isRegister));
-  }
-  if (isLogin) fillRememberedLoginCredentials();
+  if (note) note.style.display = isAccount ? 'none' : 'block';
 
   if (isAccount && session) {
-    if (heading) heading.textContent = `Halo, ${(session.name || session.displayName || 'Pembeli').split(' ')[0]}`;
+    const label = session.email || session.name || 'Pembeli';
+    if (heading) heading.textContent = `Halo, ${label.split('@')[0]}`;
     if (sub) sub.textContent = 'Kelola akun dan lanjutkan booking yang tertunda.';
-    const nameEl = document.getElementById('authAccountName');
+    const emailEl = document.getElementById('authAccountEmail');
     const phoneEl = document.getElementById('authAccountPhone');
-    if (nameEl) nameEl.textContent = session.name || session.displayName || '-';
+    const addressEl = document.getElementById('authAccountAddress');
+    if (emailEl) emailEl.textContent = session.email || '-';
     if (phoneEl) phoneEl.textContent = session.phone || session.phoneE164 || '-';
+    if (addressEl) addressEl.textContent = session.address || '-';
+  } else if (isRegister) {
+    if (heading) heading.textContent = 'Buat Akun Baru';
+    if (sub) sub.textContent = 'Isi email, password, nomor handphone, dan pilih alamat Anda.';
   } else {
-    if (heading) heading.textContent = 'Masuk dengan Nomor HP';
-    if (sub) sub.textContent = 'Masuk atau daftar satu alur menggunakan OTP WhatsApp.';
+    if (heading) heading.textContent = 'Masuk ke Akun Anda';
+    if (sub) sub.textContent = 'Masuk dengan email dan password untuk melanjutkan booking unit.';
   }
 
   setAuthError('authLoginError', '');
-  setAuthError('authChangePhoneError', '');
+  setAuthError('authRegisterError', '');
   refreshAuthPendingUI();
 }
 
@@ -14002,12 +14005,15 @@ function openAuthPage(mode, options = {}) {
   if (paymentView) paymentView.style.display = 'none';
   view.style.display = 'flex';
   view.setAttribute('aria-hidden', 'false');
-  setAuthMode(mode || (getAuthSession() ? 'account' : 'login'));
+  const resolvedMode = mode || (getAuthSession() ? 'account' : 'login');
+  setAuthMode(resolvedMode);
   view.scrollTop = 0;
   const scroll = view.querySelector('.auth-scroll');
   if (scroll) scroll.scrollTop = 0;
   setTimeout(() => {
-    const target = !getAuthSession() ? document.getElementById('authLoginPhone') : null;
+    if (getAuthSession()) return;
+    const targetId = resolvedMode === 'register' ? 'authRegEmail' : 'authLoginEmail';
+    const target = document.getElementById(targetId);
     if (target) target.focus({ preventScroll: true });
   }, 220);
 }
@@ -14042,155 +14048,109 @@ function startNewBookingFromAccount() {
   switchLandingTab('Unit');
 }
 
-async function requestLoginOtp() {
-  const phone = String(document.getElementById('authLoginPhone')?.value || '').trim();
-  const btn = document.getElementById('btnRequestLoginOtp');
+async function submitLogin(event) {
+  event.preventDefault();
+  const email = String(document.getElementById('authLoginEmail')?.value || '').trim().toLowerCase();
+  const password = String(document.getElementById('authLoginPassword')?.value || '');
+  const btn = document.getElementById('btnAuthLoginSubmit');
   setAuthError('authLoginError', '');
-  if (!phone) {
-    setAuthError('authLoginError', 'Masukkan nomor WhatsApp terlebih dahulu.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setAuthError('authLoginError', 'Format email belum benar.');
+    return;
+  }
+  if (!password) {
+    setAuthError('authLoginError', 'Masukkan password Anda.');
     return;
   }
   if (btn) btn.disabled = true;
   try {
-    const res = await fetch('/api/customer/otp/request', {
+    const res = await fetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ phone, slug: 'the-park-sukoharjo' }),
+      body: JSON.stringify({ email, password }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
-      setAuthError('authLoginError', data.error || 'Gagal mengirim kode OTP.');
-      return;
-    }
-    const otpStep = document.getElementById('authOtpStep');
-    const nameGroup = document.getElementById('authNewNameGroup');
-    if (otpStep) otpStep.style.display = 'flex';
-    if (nameGroup) nameGroup.style.display = data.requiresName ? 'flex' : 'none';
-    showAppToast('Kode OTP dikirim ke WhatsApp Anda.', 2600);
-    document.getElementById('authOtpCode')?.focus({ preventScroll: true });
-  } catch (_) {
-    setAuthError('authLoginError', 'Layanan OTP belum terhubung ke server.');
-  } finally {
-    if (btn) btn.disabled = false;
-  }
-}
-
-async function submitLogin(event) {
-  event.preventDefault();
-  const phone = String(document.getElementById('authLoginPhone')?.value || '').trim();
-  const code = String(document.getElementById('authOtpCode')?.value || '').trim();
-  const displayName = String(document.getElementById('authRegName')?.value || '').trim();
-  setAuthError('authLoginError', '');
-  if (!phone || !code) {
-    setAuthError('authLoginError', 'Isi nomor HP dan kode OTP 6 digit.');
-    return;
-  }
-  try {
-    const res = await fetch('/api/customer/otp/verify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ phone, code, displayName }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) {
-      if (data.requiresName) {
-        const nameGroup = document.getElementById('authNewNameGroup');
-        if (nameGroup) nameGroup.style.display = 'flex';
-      }
-      setAuthError('authLoginError', data.error || 'Verifikasi OTP gagal.');
+      setAuthError('authLoginError', data.error || 'Email atau password salah.');
       return;
     }
     const session = {
       id: data.customer.id,
-      name: data.customer.displayName || 'Pembeli',
-      phone: data.customer.phoneE164,
+      email: data.customer.email,
+      name: data.customer.email.split('@')[0],
+      phone: data.customer.phone,
+      address: data.customer.address,
       token: data.token,
       loginAt: new Date().toISOString(),
     };
     writeSessionJsonStorage(AUTH_SESSION_KEY, session);
     document.getElementById('authLoginForm')?.reset();
-    const otpStep = document.getElementById('authOtpStep');
-    if (otpStep) otpStep.style.display = 'none';
     refreshAccountButton();
-    showAppToast(`Selamat datang, ${session.name}`, 2400);
+    showAppToast(`Selamat datang, ${session.email}`, 2400);
     finishAuthSuccess();
   } catch (_) {
-    setAuthError('authLoginError', 'Gagal memverifikasi OTP ke server.');
-  }
-}
-
-async function requestChangePhoneOtpClient() {
-  const session = getAuthSession();
-  setAuthError('authChangePhoneError', '');
-  if (!session || !session.token) {
-    setAuthError('authChangePhoneError', 'Sesi login tidak ditemukan.');
-    return;
-  }
-  const btn = document.getElementById('btnRequestChangePhoneOtp');
-  if (btn) btn.disabled = true;
-  try {
-    const res = await fetch('/api/customer/phone/request-otp', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${session.token}`,
-      },
-      body: JSON.stringify({ slug: 'the-park-sukoharjo' }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) {
-      setAuthError('authChangePhoneError', data.error || 'Gagal mengirim OTP ke nomor lama.');
-      return;
-    }
-    showAppToast('OTP dikirim ke nomor HP lama Anda.', 2600);
-  } catch (_) {
-    setAuthError('authChangePhoneError', 'Layanan OTP belum terhubung ke server.');
+    setAuthError('authLoginError', 'Gagal terhubung ke server.');
   } finally {
     if (btn) btn.disabled = false;
   }
 }
 
-async function submitChangePhoneOtp() {
-  const session = getAuthSession();
-  const newPhone = String(document.getElementById('authChangeNewPhone')?.value || '').trim();
-  const code = String(document.getElementById('authChangeOtpCode')?.value || '').trim();
-  setAuthError('authChangePhoneError', '');
-  if (!session || !session.token) {
-    setAuthError('authChangePhoneError', 'Sesi login tidak ditemukan.');
+async function submitRegister(event) {
+  event.preventDefault();
+  const email = String(document.getElementById('authRegEmail')?.value || '').trim().toLowerCase();
+  const password = String(document.getElementById('authRegPassword')?.value || '');
+  const phone = String(document.getElementById('authRegPhone')?.value || '').trim();
+  const address = String(document.getElementById('authRegAddress')?.value || '').trim();
+  const btn = document.getElementById('btnAuthRegisterSubmit');
+  setAuthError('authRegisterError', '');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setAuthError('authRegisterError', 'Format email belum benar.');
     return;
   }
-  if (!newPhone || !code) {
-    setAuthError('authChangePhoneError', 'Isi nomor HP baru dan kode OTP dari nomor lama.');
+  if (password.length < 6) {
+    setAuthError('authRegisterError', 'Password minimal 6 karakter.');
     return;
   }
+  const phoneDigits = phone.replace(/[^\d]/g, '');
+  if (phoneDigits.length < 9 || phoneDigits.length > 15) {
+    setAuthError('authRegisterError', 'Nomor handphone belum valid.');
+    return;
+  }
+  if (!address) {
+    setAuthError('authRegisterError', 'Pilih alamat domisili terlebih dahulu.');
+    return;
+  }
+  if (btn) btn.disabled = true;
   try {
-    const res = await fetch('/api/customer/phone/verify-change', {
+    const res = await fetch('/api/auth/register', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${session.token}`,
-      },
-      body: JSON.stringify({ newPhone, code }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password, phone, address }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
-      setAuthError('authChangePhoneError', data.error || 'Gagal mengganti nomor HP.');
+      setAuthError('authRegisterError', data.error || 'Pendaftaran gagal.');
       return;
     }
-    const updated = { ...session, phone: data.customer.phoneE164, name: data.customer.displayName || session.name };
-    writeSessionJsonStorage(AUTH_SESSION_KEY, updated);
-    const phoneEl = document.getElementById('authAccountPhone');
-    if (phoneEl) phoneEl.textContent = updated.phone;
-    document.getElementById('authChangeNewPhone').value = '';
-    document.getElementById('authChangeOtpCode').value = '';
-    showAppToast('Nomor HP berhasil diperbarui.', 2400);
+    const session = {
+      id: data.customer.id,
+      email: data.customer.email,
+      name: data.customer.email.split('@')[0],
+      phone: data.customer.phone,
+      address: data.customer.address,
+      token: data.token,
+      loginAt: new Date().toISOString(),
+    };
+    writeSessionJsonStorage(AUTH_SESSION_KEY, session);
+    document.getElementById('authRegisterForm')?.reset();
+    refreshAccountButton();
+    showAppToast('Akun berhasil dibuat. Selamat datang!', 2600);
+    finishAuthSuccess();
   } catch (_) {
-    setAuthError('authChangePhoneError', 'Gagal terhubung ke server.');
+    setAuthError('authRegisterError', 'Gagal terhubung ke server.');
+  } finally {
+    if (btn) btn.disabled = false;
   }
-}
-
-async function submitRegister(event) {
-  return submitLogin(event);
 }
 
 function showPaymentPage() {
@@ -14413,7 +14373,7 @@ function copyBookingSummary() {
 function logoutUser() {
   const session = getAuthSession();
   if (session && session.token) {
-    fetch('/api/customer/logout', {
+    fetch('/api/auth/logout', {
       method: 'POST',
       headers: { Authorization: `Bearer ${session.token}` },
     }).catch(() => {});
