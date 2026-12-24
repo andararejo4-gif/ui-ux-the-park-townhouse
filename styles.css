@@ -51784,9 +51784,15 @@ body {
 }
 
 
-/* Locked full-image ratio (2000/1106) edge-to-edge for top-photo-media-frame; restore top margin & keep beranda-hero-box side margins */
-#panelBeranda .beranda-top-hero-unit {
-  margin-top: 14px !important;
+/* Locked full-image ratio (2000/1106) edge-to-edge for top-photo-media-frame; restore navbar clearance & keep beranda-hero-box side margins */
+@media (max-width: 767.98px) {
+  #panelBeranda {
+    padding-top: 75px !important;
+  }
+
+  #panelBeranda .beranda-top-hero-unit {
+    margin-top: 0 !important;
+  }
 }
 
 #panelBeranda .beranda-top-video-banner {
@@ -51825,8 +51831,12 @@ body {
 }
 
 @media (min-width: 768px) {
+  #panelBeranda {
+    padding-top: 16px !important;
+  }
+
   #panelBeranda .beranda-top-hero-unit {
-    margin-top: 16px !important;
+    margin-top: 0 !important;
   }
 
   #panelBeranda .beranda-top-video-banner {

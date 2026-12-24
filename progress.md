@@ -307,3 +307,10 @@
 - Changes: `styles.css` menyetel `padding: 0 !important` pada `#panelBeranda .beranda-top-video-banner .top-photo-viewport`, membuat `#panelBeranda .beranda-top-video-banner` full-bleed `calc(100% + 2 * var(--page-pad-x, 16px))` di mobile (dan `100vw` di desktop), serta mengembalikan `margin-top: 14px` (mobile) / `16px` (desktop) pada `#panelBeranda .beranda-top-hero-unit`. `index.html` memperbarui query aset ke `v=20261224_hero_top_pad_fix`.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119697 }`) lulus.
 - Status: done
+
+### [2026-12-24] Progress #476: Kembalikan padding-top Beranda di bawah navbar agar foto hero tidak terpotong
+
+- Context: Foto `.top-photo-media-frame` di Beranda terpotong di bagian atas karena `#panelBeranda` memiliki `padding-top: 0 !important` di bawah `.landing-navbar` yang fixed pada mobile.
+- Changes: `styles.css` mengembalikan `#panelBeranda { padding-top: 75px !important; }` pada `@media (max-width: 767.98px)` (seragam dengan tab Unit, Fasilitas, Surat Cinta, Site Plan) dan `padding-top: 16px !important;` pada `@media (min-width: 768px)` dengan `margin-top: 0` pada `.beranda-top-hero-unit`. `index.html` memperbarui query aset ke `v=20261224_beranda_navbar_clearance`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119806 }`) lulus.
+- Status: done
