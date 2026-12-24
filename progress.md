@@ -272,3 +272,10 @@
 - Changes: `app.js` menyetel `#leafNavCrest` ke `opacity: 0` saat inisialisasi `runShojiGsapTransition`, lalu baru memunculkannya pada `t = 0.76s` setelah tirai menutup penuh (`coverEnd = 0.76`), menahan sejenak sebelum membuka di `1.24s`. `index.html` memperbarui query aset ke `v=20261224_shoji_3d_crest_timing`.
 - Verification: `node --check app.js` dan `node css_check.js` (`{ depth: 0, bad: [], bytes: 1117378 }`) lulus.
 - Status: done
+
+### [2026-12-24] Progress #471: Hapus margin frame Beranda & Fasilitas serta hilangkan wrapper card Site Plan
+
+- Context: Pengguna meminta menghapus margin pada `.landing-section-card` (termasuk `.kpr-sim-section`) di Beranda, `.clubhouse-areas-grid` di Fasilitas, serta menghapus tampilan card `.sync-masterplan-card` di Site Plan tanpa mengubah frame atau tampilan lainnya.
+- Changes: `styles.css` menambah override terfokus untuk `#panelBeranda .landing-section-card` (`margin: 0; padding: 0`), `.clubhouse-areas-grid` (`margin: 0; padding: 0`), dan `#panelSitePlan #pageMasterPlan.landing-section-card.sync-masterplan-card` (`background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0`). `index.html` memperbarui query aset ke `v=20261224_zero_frame_margin`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1117915 }`) lulus.
+- Status: done

@@ -51759,3 +51759,26 @@ body {
   display: block;
   transform-origin: center center;
 }
+
+
+/* Scoped zero-margin / cardless overrides for Beranda sections, Fasilitas grid, and Site Plan wrapper */
+#panelBeranda .landing-section-card,
+#panelBeranda .landing-section-card.kpr-sim-section {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#panelFasilitas .clubhouse-areas-grid,
+.clubhouse-areas-grid {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#panelSitePlan #pageMasterPlan.landing-section-card.sync-masterplan-card {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
