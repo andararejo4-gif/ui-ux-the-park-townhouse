@@ -11791,7 +11791,25 @@ function switchSuratConceptCategory(catKey) {
   // Jump to first matching theme
   const firstMatchIdx = SURAT_THEMES.findIndex(t => catKey === 'all' || t.category === catKey);
   if (firstMatchIdx !== -1) {
-    renderSuratTheme(firstMatchIdx);
+    renderSuratTheme(firstMatchIdx, { preserveAllFilter: catKey === 'all' });
+  }
+}
+
+function syncSuratConceptFilterBar(catKey) {
+  const bar = document.getElementById('suratConceptFilterBar');
+  if (!bar || !catKey) return;
+  currentSuratConceptFilter = catKey;
+  let activePill = null;
+  bar.querySelectorAll('.concept-filter-pill').forEach((p) => {
+    const match = p.getAttribute('data-cat') === catKey;
+    p.classList.toggle('is-active', match);
+    if (match) activePill = p;
+  });
+  if (activePill && bar.scrollWidth > bar.clientWidth) {
+    bar.scrollTo({
+      left: Math.max(0, activePill.offsetLeft - bar.clientWidth / 2 + activePill.clientWidth / 2),
+      behavior: 'smooth'
+    });
   }
 }
 
@@ -12936,12 +12954,16 @@ function getSuratPointVisual(themeIdx, pointIdx, theme) {
   return { label: (theme.categoryLabel || 'Keunggulan').toUpperCase(), icon: 'home' };
 }
 
-function renderSuratTheme(idx) {
+function renderSuratTheme(idx, options) {
   if (idx < 0) idx = 0;
   if (idx >= SURAT_THEMES.length) idx = SURAT_THEMES.length - 1;
   currentSuratThemeIdx = idx;
 
   const data = SURAT_THEMES[idx];
+  const opts = options || {};
+  if (!opts.preserveAllFilter && data && data.category) {
+    syncSuratConceptFilterBar(data.category);
+  }
   const box = document.getElementById('themeShowcaseBox');
   if (!box) return;
 

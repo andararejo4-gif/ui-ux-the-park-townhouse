@@ -279,3 +279,10 @@
 - Changes: `styles.css` menambah override terfokus untuk `#panelBeranda .landing-section-card` (`margin: 0; padding: 0`), `.clubhouse-areas-grid` (`margin: 0; padding: 0`), dan `#panelSitePlan #pageMasterPlan.landing-section-card.sync-masterplan-card` (`background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0`). `index.html` memperbarui query aset ke `v=20261224_zero_frame_margin`.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1117915 }`) lulus.
 - Status: done
+
+### [2026-12-24] Progress #472: Urutkan tema filter Surat Cinta dan sinkronkan bar saat tema berganti
+
+- Context: Urutan tombol kategori pada `.surat-concept-filter-bar` sebelumnya tidak urut terhadap `SURAT_THEMES` (1-11), dan berpindah tema tidak memperbarui pill aktif pada `.surat-concept-filter-bar`.
+- Changes: `index.html` mengurutkan pill `.surat-concept-filter-bar` menjadi `all -> lokasi -> arsitektur -> fasilitas -> keamanan -> struktur -> utilitas -> legalitas` dan memperbarui query aset ke `v=20261224_surat_theme_sync`. `app.js` menambah `syncSuratConceptFilterBar(catKey)` dan memanggilnya dari `renderSuratTheme(idx, options)` agar pill aktif serta scroll bar ikut berubah mengikuti tema aktif.
+- Verification: `node --check app.js`, `node css_check.js` (`{ depth: 0, bad: [], bytes: 1117994 }`), dan cek urutan `data-cat` lulus.
+- Status: done
