@@ -216,3 +216,10 @@
 - Changes: Menghapus `<aside class="auth-visual">` di `index.html`, mengubah `.auth-shell` dan `.auth-panel` di `styles.css` menjadi layout satu kolom penuh tanpa slot foto atas, serta memperbarui query aset ke `v=20261224_auth_no_photo`.
 - Verification: `node --check app.js`, `node --check server.js`, `node --check db.js`, dan `node css_check.js` lulus.
 - Status: done
+
+### [2026-12-24] Progress #463: Perbaiki parsing pesan error auth agar tidak tampil [object Object]
+
+- Context: Saat endpoint mengembalikan error JSON `{ ok: false, error: { code, message } }`, UI menampilkan `[object Object]` di kotak error register/login.
+- Changes: Menambahkan `extractAuthErrorMessage(data, fallback)` di `app.js` untuk membaca `data.error.message` (atau string `data.error`) pada `submitLogin()` dan `submitRegister()`, serta memperbarui query aset di `index.html` ke `v=20261224_auth_err_fix`.
+- Verification: `node --check app.js` dan `node css_check.js` lulus.
+- Status: done

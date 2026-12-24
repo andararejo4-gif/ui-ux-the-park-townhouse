@@ -14048,6 +14048,13 @@ function startNewBookingFromAccount() {
   switchLandingTab('Unit');
 }
 
+function extractAuthErrorMessage(data, fallback) {
+  if (!data || !data.error) return fallback;
+  if (typeof data.error === 'string') return data.error;
+  if (typeof data.error.message === 'string' && data.error.message) return data.error.message;
+  return fallback;
+}
+
 async function submitLogin(event) {
   event.preventDefault();
   const email = String(document.getElementById('authLoginEmail')?.value || '').trim().toLowerCase();
@@ -14071,7 +14078,7 @@ async function submitLogin(event) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
-      setAuthError('authLoginError', data.error || 'Email atau password salah.');
+      setAuthError('authLoginError', extractAuthErrorMessage(data, 'Email atau password salah.'));
       return;
     }
     const session = {
@@ -14129,7 +14136,7 @@ async function submitRegister(event) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
-      setAuthError('authRegisterError', data.error || 'Pendaftaran gagal.');
+      setAuthError('authRegisterError', extractAuthErrorMessage(data, 'Pendaftaran gagal.'));
       return;
     }
     const session = {
