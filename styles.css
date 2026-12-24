@@ -50904,7 +50904,64 @@ body {
   pointer-events: none;
 }
 
-.leaf-nav-field { z-index: 1; }
+.leaf-nav-field { z-index: 2; }
+
+.leaf-nav-crest {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.985);
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.leaf-nav-layer.is-crest-visible .leaf-nav-crest {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.leaf-nav-crest-brand {
+  font-family: var(--font-brand);
+  font-size: clamp(11px, 1.4vw, 13px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  color: #e5d3af;
+  text-transform: uppercase;
+}
+
+.leaf-nav-crest-rule {
+  display: block;
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(229, 211, 175, 0), #e5d3af 50%, rgba(229, 211, 175, 0));
+  transform: scaleX(0.35);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.leaf-nav-layer.is-crest-visible .leaf-nav-crest-rule {
+  transform: scaleX(1);
+}
+
+.leaf-nav-crest-dest {
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 3.2vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  color: #fbf9f4;
+  text-transform: uppercase;
+}
 
 .leaf-nav-leaf {
   position: absolute;
@@ -50933,12 +50990,38 @@ body {
 
 /* Depth of field: leaves close to the camera soften with a light motion blur,
    the mid layer stays crisp, and the far layer recedes with soft haze. */
-.leaf-nav-leaf.is-near svg { filter: blur(0.85px); }
-.leaf-nav-leaf.is-mid svg { filter: blur(0.18px); }
+.leaf-nav-leaf.is-near svg {
+  filter: blur(0.85px) drop-shadow(0 8px 14px rgba(10, 26, 20, 0.3));
+}
+.leaf-nav-leaf.is-mid svg {
+  filter: blur(0.18px) drop-shadow(0 4px 8px rgba(10, 26, 20, 0.2));
+}
 .leaf-nav-leaf.is-far svg { filter: blur(0.55px); }
 
 .landing-content-scroll.is-page-turning {
   position: relative;
+}
+
+.landing-content-scroll.is-curtain-leaving .landing-tab-panel.is-active {
+  transform: translate3d(-12px, 0, 0) scale(0.986);
+  opacity: 0.72;
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+  transform-origin: center center;
+}
+
+.landing-tab-panel.is-curtain-entering {
+  animation: leafPanelEnter 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes leafPanelEnter {
+  0% {
+    opacity: 0.25;
+    transform: translate3d(16px, 0, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 /* Main page eases in behind the fading first-visit splash */
@@ -51070,8 +51153,16 @@ body {
 /* ---------- Reduced motion: simple fade, no leaves ---------- */
 @media (prefers-reduced-motion: reduce) {
   .leaf-nav-paint,
+  .leaf-nav-crest,
   .leaf-nav-leaf {
     display: none !important;
+  }
+  .landing-content-scroll.is-curtain-leaving .landing-tab-panel.is-active,
+  .landing-tab-panel.is-curtain-entering {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
   .landing-page-view.is-leaf-welcome .landing-navbar,
   .landing-page-view.is-leaf-welcome .landing-content-scroll {

@@ -223,3 +223,10 @@
 - Changes: Menambahkan `extractAuthErrorMessage(data, fallback)` di `app.js` untuk membaca `data.error.message` (atau string `data.error`) pada `submitLogin()` dan `submitRegister()`, serta memperbarui query aset di `index.html` ke `v=20261224_auth_err_fix`.
 - Verification: `node --check app.js` dan `node css_check.js` lulus.
 - Status: done
+
+### [2026-12-24] Progress #464: Tingkatkan animasi transisi menu hijau menjadi lebih kaya dan mewah
+
+- Context: Pengguna meminta animasi transisi hijau saat berpindah menu dibuat lebih mewah, berlapis, dan tidak flat.
+- Changes: `index.html` menambah `.leaf-nav-crest` (wordmark dan label tujuan) serta memperbarui query aset ke `v=20261224_luxury_nav_transition`. `styles.css` menata `.leaf-nav-crest`, drop-shadow daun per kedalaman, serta gerak keluar/masuk panel (`is-curtain-leaving`, `is-curtain-entering`). `app.js` menambah tirai berlapis (sheer veil, forest green curtain, kilau diagonal, garis tepi gold), 18 partikel debu emas, 20 daun dengan flutter 3D, dan koreografi crest tujuan.
+- Verification: `node --check app.js` dan `node css_check.js` (`{ depth: 0, bad: [], bytes: 1115472 }`) lulus; verifikasi visual localhost menunggu pengguna menjalankan server.
+- Status: done

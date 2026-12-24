@@ -6804,16 +6804,30 @@ function syncLandingDesktopNavState(norm) {
 // Kept under the original storage key so returning visitors are not shown
 // the first-visit splash again after this transition redesign.
 const LEAF_SPLASH_STORAGE_KEY = 'theParkPetalSplashSeen_v1';
-const LEAF_COVER_MS = 700;
-const LEAF_REVEAL_MS = 850;
-const LEAF_NAV_COUNT = 15;
+const LEAF_COVER_MS = 580;
+const LEAF_REVEAL_MS = 720;
+const LEAF_PEAK_HOLD_MS = 90;
+const LEAF_NAV_COUNT = 20;
 const LEAF_SPLASH_TOTAL_MS = 2300;
-const LEAF_COVER_COLOR = '#1e4d40';
+const LEAF_COVER_COLOR = '#1b4538';
 
 // Japandi color palette leaves
-const LEAF_COLOR_DEEP = '#293831';
-const LEAF_COLOR_NATURAL = '#465447';
-const LEAF_COLOR_HIGHLIGHT = '#747762';
+const LEAF_COLOR_DEEP = '#11332a';
+const LEAF_COLOR_NATURAL = '#285243';
+const LEAF_COLOR_HIGHLIGHT = '#8aa07a';
+const LEAF_GOLD_SOFT = '#e5d3af';
+
+const LEAF_TAB_LABELS = {
+  Beranda: 'Beranda',
+  Unit: 'Katalog Unit',
+  SitePlan: 'Site Plan',
+  Fasilitas: 'Fasilitas',
+  SuratCinta: 'Surat Cinta',
+  Mitra: 'Kemitraan',
+  Persona: 'Jalur Persona',
+  Pintu: 'Gerbang Utama',
+  SalesOS: 'Sales OS'
+};
 
 const LEAF_BODY_PATH = 'M50 9 C63 23 79 41 83 63 C87 85 77 107 61 119 C56 123 52 125 50 129 C48 125 44 123 39 119 C23 107 13 85 17 63 C21 41 37 23 50 9 Z';
 const LEAF_MIDRIB_PATH = 'M50 15 C50 45 50 88 50 126';
@@ -6947,9 +6961,11 @@ function leafBezierEase(t) {
   return sampleY(u);
 }
 
-function leafFrontierX(dir, e, yNorm, vw, vh) {
-  const amp = Math.min(vw, vh) * 0.09 * Math.sin(Math.PI * e);
-  const wave = Math.sin(yNorm * Math.PI * 2.4 + e * 2.2) * 0.65 + Math.cos(yNorm * Math.PI * 4.1 - e * 1.4) * 0.35;
+function leafFrontierX(dir, e, yNorm, vw, vh, phaseShift) {
+  const shift = phaseShift || 0;
+  const amp = Math.min(vw, vh) * 0.085 * Math.sin(Math.PI * e);
+  const wave = Math.sin(yNorm * Math.PI * 2.2 + e * 2.1 + shift) * 0.65
+    + Math.cos(yNorm * Math.PI * 3.9 - e * 1.5 + shift) * 0.35;
   const baseX = dir === 1 ? vw * (1 - e) : vw * e;
   return baseX + amp * wave;
 }
@@ -6968,7 +6984,7 @@ function clearLeafPaint() {
   if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
 }
 
-function drawLeafWash(canvas, dir, e) {
+function drawLeafWash(canvas, dir, e, sparkles, rawT) {
   if (!canvas) return;
   const vw = window.innerWidth || document.documentElement.clientWidth || 390;
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
@@ -6986,23 +7002,88 @@ function drawLeafWash(canvas, dir, e) {
   if (dir === 1 && e <= 0) return;
   if (dir === -1 && e >= 1) return;
 
+  const steps = 36;
+  const veilE = dir === 1
+    ? Math.min(1, e * 1.13)
+    : Math.max(0, (e - 0.08) / 0.92);
+
+  if ((dir === 1 && veilE > 0) || (dir === -1 && veilE < 1)) {
+    ctx.beginPath();
+    ctx.moveTo(vw + 4, 0);
+    for (let i = 0; i <= steps; i += 1) {
+      const yNorm = i / steps;
+      const x = leafFrontierX(dir, veilE, yNorm, vw, vh, 0.85);
+      ctx.lineTo(x, yNorm * vh);
+    }
+    ctx.lineTo(vw + 4, vh);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(17, 51, 42, 0.42)';
+    ctx.fill();
+  }
+
   const grad = ctx.createLinearGradient(0, 0, vw, vh);
-  grad.addColorStop(0, LEAF_COLOR_DEEP);
-  grad.addColorStop(0.5, LEAF_COVER_COLOR);
-  grad.addColorStop(1, LEAF_COLOR_NATURAL);
+  grad.addColorStop(0, '#0d2820');
+  grad.addColorStop(0.46, LEAF_COLOR_DEEP);
+  grad.addColorStop(1, LEAF_COVER_COLOR);
 
   ctx.beginPath();
-  ctx.moveTo(vw + 2, 0);
-  const steps = 32;
+  ctx.moveTo(vw + 4, 0);
+  const frontierPts = [];
   for (let i = 0; i <= steps; i += 1) {
     const yNorm = i / steps;
-    const x = leafFrontierX(dir, e, yNorm, vw, vh);
+    const x = leafFrontierX(dir, e, yNorm, vw, vh, 0);
+    frontierPts.push({ x, y: yNorm * vh });
     ctx.lineTo(x, yNorm * vh);
   }
-  ctx.lineTo(vw + 2, vh);
+  ctx.lineTo(vw + 4, vh);
   ctx.closePath();
   ctx.fillStyle = grad;
   ctx.fill();
+
+  ctx.save();
+  ctx.clip();
+  const sheen = ctx.createLinearGradient(vw * (0.2 + e * 0.25), 0, vw * (0.85 + e * 0.2), vh);
+  sheen.addColorStop(0, 'rgba(229, 211, 175, 0)');
+  sheen.addColorStop(0.48, 'rgba(229, 211, 175, 0.065)');
+  sheen.addColorStop(0.54, 'rgba(229, 211, 175, 0.09)');
+  sheen.addColorStop(0.62, 'rgba(229, 211, 175, 0)');
+  ctx.fillStyle = sheen;
+  ctx.fillRect(0, 0, vw, vh);
+  ctx.restore();
+
+  if (e > 0.01 && e < 0.99 && frontierPts.length > 1) {
+    const edgeGrad = ctx.createLinearGradient(0, 0, 0, vh);
+    edgeGrad.addColorStop(0, 'rgba(229, 211, 175, 0.08)');
+    edgeGrad.addColorStop(0.5, 'rgba(229, 211, 175, 0.72)');
+    edgeGrad.addColorStop(1, 'rgba(229, 211, 175, 0.08)');
+
+    ctx.beginPath();
+    ctx.moveTo(frontierPts[0].x, frontierPts[0].y);
+    for (let i = 1; i < frontierPts.length; i += 1) {
+      ctx.lineTo(frontierPts[i].x, frontierPts[i].y);
+    }
+    ctx.strokeStyle = edgeGrad;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }
+
+  if (sparkles && sparkles.length) {
+    const tNorm = typeof rawT === 'number' ? rawT : e;
+    const dustFade = Math.sin(Math.PI * Math.min(1, Math.max(0, tNorm)));
+    for (let i = 0; i < sparkles.length; i += 1) {
+      const sp = sparkles[i];
+      const yNorm = Math.min(0.97, Math.max(0.03, sp.yFrac + sp.yDrift * e));
+      const fx = leafFrontierX(dir, e, yNorm, vw, vh, 0);
+      const sx = fx + (dir === 1 ? -sp.leadPx : sp.leadPx) + Math.sin(e * Math.PI * 2 + sp.phase) * 8;
+      const sy = yNorm * vh;
+      const alpha = sp.alpha * dustFade;
+      if (alpha <= 0.01) continue;
+      ctx.beginPath();
+      ctx.arc(sx, sy, sp.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(229, 211, 175, ${alpha.toFixed(3)})`;
+      ctx.fill();
+    }
+  }
 }
 
 function runLeafWash(dir, durationMs) {
@@ -7010,6 +7091,7 @@ function runLeafWash(dir, durationMs) {
   const canvas = document.getElementById('leafNavPaint');
   const field = document.getElementById('leafNavField');
   const items = (field && field._leafV3Items) || [];
+  const sparkles = (field && field._leafSparkles) || [];
   const vw = window.innerWidth || document.documentElement.clientWidth || 390;
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
   return new Promise((resolve) => {
@@ -7017,17 +7099,19 @@ function runLeafWash(dir, durationMs) {
     const tick = (now) => {
       const t = Math.min(1, (now - start) / durationMs);
       const e = leafBezierEase(t);
-      drawLeafWash(canvas, dir, e);
+      drawLeafWash(canvas, dir, e, sparkles, t);
       const fade = Math.min(1, t / 0.14, (1 - t) / 0.16);
       for (let i = 0; i < items.length; i += 1) {
         const it = items[i];
         const yNorm = Math.min(0.98, Math.max(0.02, it.yFrac + it.yDrift * e));
-        const fx = leafFrontierX(dir, e, yNorm, vw, vh);
-        const x = fx + (dir === 1 ? -it.leadPx : it.leadPx);
+        const fx = leafFrontierX(dir, e, yNorm, vw, vh, 0);
+        const swayX = Math.sin(e * Math.PI * 2.2 + it.phase) * it.swayAmp;
+        const x = fx + (dir === 1 ? -it.leadPx : it.leadPx) + swayX;
         const y = yNorm * vh;
         const rot = it.r0 + it.spin * e;
-        const scale = 0.92 + Math.sin(e * Math.PI) * 0.16;
-        it.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(2)})`;
+        const scale = 0.9 + Math.sin(e * Math.PI) * 0.18;
+        const flutterX = 0.78 + 0.22 * Math.cos(e * Math.PI * it.flutterFreq + it.phase);
+        it.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${(scale * flutterX).toFixed(3)}, ${scale.toFixed(3)})`;
         it.el.style.opacity = (it.peak * Math.max(0, fade)).toFixed(3);
       }
       if (t < 1) {
@@ -7096,12 +7180,15 @@ function buildLeafField(container, options) {
       const el = createLeaf(depth.cls, variant, size, 0, 0);
       const yFrac = (i + 0.35 + rand() * 0.45) / count;
       const yDrift = mode === 'sweep' ? -(0.06 + rand() * 0.1) : (0.06 + rand() * 0.1);
-      const leadPx = (8 + rand() * 26) * sizeScale;
+      const leadPx = (6 + rand() * 32) * sizeScale;
       const r0 = -45 + rand() * 90;
       const spin = (rand() < 0.5 ? -1 : 1) * (85 + rand() * 140);
+      const swayAmp = (6 + rand() * 12) * sizeScale;
+      const flutterFreq = 1.6 + rand() * 1.8;
+      const phase = rand() * Math.PI * 2;
       const peak = depth.cls === 'is-near' ? 0.96 : depth.cls === 'is-far' ? 0.78 : 0.9;
       el.style.opacity = '0';
-      v3Items.push({ el, yFrac, yDrift, leadPx, r0, spin, peak });
+      v3Items.push({ el, yFrac, yDrift, leadPx, r0, spin, swayAmp, flutterFreq, phase, peak });
       continue;
     }
 
@@ -7141,6 +7228,22 @@ function buildLeafField(container, options) {
   container.appendChild(frag);
   container._leafAnims = anims;
   container._leafV3Items = v3Items;
+  if (isV3) {
+    const sparkles = [];
+    for (let j = 0; j < 18; j += 1) {
+      sparkles.push({
+        yFrac: 0.05 + rand() * 0.9,
+        yDrift: (rand() - 0.5) * 0.14,
+        leadPx: (-14 + rand() * 44) * sizeScale,
+        radius: 1.0 + rand() * 1.5,
+        alpha: 0.35 + rand() * 0.45,
+        phase: rand() * Math.PI * 2
+      });
+    }
+    container._leafSparkles = sparkles;
+  } else {
+    container._leafSparkles = null;
+  }
   return maxEnd;
 }
 
@@ -7401,19 +7504,52 @@ function clearLeafPageTurn() {
 async function runLeafTabTransition(tabName, btnEl) {
   const layer = document.getElementById('leafNavLayer');
   const field = document.getElementById('leafNavField');
+  const crestDest = document.getElementById('leafNavCrestDest');
+  const scrollStage = document.getElementById('landingScrollContent');
+  const norm = normalizeLandingTab(tabName);
+  if (crestDest) crestDest.textContent = LEAF_TAB_LABELS[norm] || norm;
+
   leafTransitionRunning = true;
+  let crestHideTimer = null;
+  let enterClearTimer = null;
   try {
+    if (scrollStage) scrollStage.classList.add('is-curtain-leaving');
     await playLeafCover();
+    if (layer) layer.classList.add('is-crest-visible');
+    if (scrollStage) scrollStage.classList.remove('is-curtain-leaving');
+
     applyLandingTabSwitch(tabName, btnEl);
+
+    const enteringPanel = document.getElementById(`panel${norm}`);
+    if (enteringPanel) {
+      enteringPanel.classList.remove('is-curtain-entering');
+      void enteringPanel.offsetWidth;
+      enteringPanel.classList.add('is-curtain-entering');
+    }
+
+    await new Promise((r) => setTimeout(r, LEAF_PEAK_HOLD_MS));
+    crestHideTimer = setTimeout(() => {
+      if (layer) layer.classList.remove('is-crest-visible');
+    }, 140);
+
     await playLeafReveal();
+
+    if (enteringPanel) {
+      enterClearTimer = setTimeout(() => {
+        enteringPanel.classList.remove('is-curtain-entering');
+      }, 120);
+    }
   } catch (_) {
     stopLeafNavFlight();
   } finally {
+    if (crestHideTimer) clearTimeout(crestHideTimer);
+    if (enterClearTimer) clearTimeout(enterClearTimer);
     leafTransitionRunning = false;
     stopLeafPaintLoop();
     clearLeafPaint();
-    if (layer) layer.classList.remove('is-running', 'is-covering', 'is-revealing');
-    if (field) { cancelLeafField(field); field.textContent = ''; }
+    if (scrollStage) scrollStage.classList.remove('is-curtain-leaving');
+    if (layer) layer.classList.remove('is-running', 'is-covering', 'is-revealing', 'is-crest-visible');
+    if (field) { cancelLeafField(field); field.textContent = ''; field._leafSparkles = null; }
     leafFlightMode = null;
     if (leafPendingTab) {
       const next = leafPendingTab;
