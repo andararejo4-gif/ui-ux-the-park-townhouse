@@ -195,3 +195,10 @@
 - Changes: Menghapus `<img ... class="opening-logo-emblem" />` di `index.html`, menghapus aturan `.opening-logo-emblem` di `styles.css`, dan memperbarui query `styles.css` ke `v=20261224_remove_opening_emblem`.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1108088 }`) lulus.
 - Status: done
+
+### [2026-12-24] Progress #460: Samakan margin halaman via :root dan kunci ukuran frame saat zoom
+
+- Context: Menyamakan margin kanan-kiri semua halaman dengan Katalog Unit (#panelUnit / .unit-catalog-page-container), mengecualikan frame house.jpeg, serta mengunci ukuran frame saat zoom/pan/hover/Ken Burns.
+- Changes: `styles.css` menambahkan `--page-pad-x` dan `--page-max` di `:root` pada `<768px`, `>=768px`, `>=900px`, dan `>=1440px`, menyatukan kontainer halaman termasuk `.saved-units-page .saved-page-scroll` dan `#panelBeranda` (dengan `.beranda-top-video-banner` full-bleed), menambahkan penanda `/* EXCEPTION: house.jpeg frame — jangan disamakan */`, serta mengunci `.room-visual-frame` dan `#unitPhotoLightboxModal .photo-lightbox-stage` dengan `aspect-ratio: 16 / 10`, `overflow: hidden`, dan `transform-origin: center center`. `app.js` memastikan `transformOrigin = 'center center'` di `setupRoomImagePanZoom()`. `index.html` memperbarui query aset ke `v=20261224_margin_zoom_lock`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: ... }`) dan `node --check app.js` lulus.
+- Status: done

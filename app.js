@@ -3415,6 +3415,7 @@ function setupRoomImagePanZoom() {
     frame.dataset.panZoomReady = 'true';
     frame.classList.add('is-pan-zoom');
     img.draggable = false;
+    img.style.transformOrigin = 'center center';
 
     let scale = 1;
     let tx = 0;
