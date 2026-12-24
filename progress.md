@@ -300,3 +300,10 @@
 - Changes: `styles.css` menghapus override `.beranda-top-hero-unit` sehingga `.beranda-hero-box` kembali memiliki margin kiri/kanan standar `#panelBeranda`, dan mengembalikan `.beranda-top-video-banner` ke `width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); overflow: hidden` agar `.top-photo-media-frame` menempel penuh ke tepi kiri/kanan. `index.html` memperbarui query aset ke `v=20261224_hero_box_margin`.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119194 }`) lulus.
 - Status: done
+
+### [2026-12-24] Progress #475: Hilangkan padding samping .top-photo-viewport dan kembalikan margin atas Beranda
+
+- Context: Foto `.top-photo-media-frame` masih memiliki celah putih kiri/kanan karena `.top-photo-viewport` mewarisi `padding: 18px clamp(16px, 4vw, 28px) 0` serta `.beranda-top-hero-unit` kehilangan `margin-top`.
+- Changes: `styles.css` menyetel `padding: 0 !important` pada `#panelBeranda .beranda-top-video-banner .top-photo-viewport`, membuat `#panelBeranda .beranda-top-video-banner` full-bleed `calc(100% + 2 * var(--page-pad-x, 16px))` di mobile (dan `100vw` di desktop), serta mengembalikan `margin-top: 14px` (mobile) / `16px` (desktop) pada `#panelBeranda .beranda-top-hero-unit`. `index.html` memperbarui query aset ke `v=20261224_hero_top_pad_fix`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119697 }`) lulus.
+- Status: done
