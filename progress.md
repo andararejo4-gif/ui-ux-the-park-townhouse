@@ -293,3 +293,10 @@
 - Changes: `index.html` membungkus `<img class="top-photo-img">` di dalam `.top-photo-media-frame` dan memperbarui query aset ke `v=20261224_hero_photo_ratio`. `styles.css` mengunci `.top-photo-media-frame` dengan `aspect-ratio: 2000 / 1106` (rasio asli penuh `house.jpeg`) serta `overflow: hidden` dan menghapus padding samping `.beranda-top-hero-unit` agar foto selalu full-bleed tanpa garis putih saat zoom in/out.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119402 }`) lulus.
 - Status: done
+
+### [2026-12-24] Progress #474: Buat top-photo-media-frame full-bleed tanpa margin dan kembalikan margin beranda-hero-box
+
+- Context: Override sebelumnya pada `.beranda-top-hero-unit` ikut menghilangkan margin kiri/kanan `.beranda-hero-box`, sementara `.beranda-top-video-banner` perlu tetap full-bleed ke tepi viewport.
+- Changes: `styles.css` menghapus override `.beranda-top-hero-unit` sehingga `.beranda-hero-box` kembali memiliki margin kiri/kanan standar `#panelBeranda`, dan mengembalikan `.beranda-top-video-banner` ke `width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); overflow: hidden` agar `.top-photo-media-frame` menempel penuh ke tepi kiri/kanan. `index.html` memperbarui query aset ke `v=20261224_hero_box_margin`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119194 }`) lulus.
+- Status: done
