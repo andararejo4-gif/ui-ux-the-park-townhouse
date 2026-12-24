@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Laporan Harian Divisi TI 24-12-2026 Format L.4</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.3pt;
+    line-height: 1.36;
+    color: #1c2b26;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1 {
+    font-size: 19pt;
+    line-height: 1.12;
+    color: #0d5c4a;
+    margin: 2mm 0 4mm;
+    letter-spacing: 0.2pt;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  td, th {
+    border: 1px solid #c9d2cd;
+    padding: 3px 5px;
+    vertical-align: top;
+  }
+  .meta td { font-size: 8pt; }
+  .meta .lbl { background: #f1f5f2; font-weight: 700; width: 17%; }
+  .meta .val { width: 33%; }
+  .meta .w4 { width: 12%; }
+  .meta .v4 { width: 38%; }
+  .sect {
+    background: #0e513f;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 9pt;
+    padding: 3px 6px;
+    border: 1px solid #0e513f;
+    margin-top: 9px;
+    break-after: avoid;
+  }
+  .sect + table { margin-top: 0; }
+  .ringkas { font-size: 8.3pt; text-align: justify; margin: 0 0 5px; }
+  thead th {
+    background: #e4efe9;
+    color: #123f33;
+    font-weight: 700;
+    font-size: 7.7pt;
+    text-align: left;
+  }
+  tbody td { font-size: 7.7pt; }
+  tr { break-inside: avoid; }
+  td.kode { font-weight: 700; white-space: nowrap; }
+  .badge {
+    display: inline-block;
+    padding: 0 5px;
+    border-radius: 2px;
+    font-weight: 700;
+    font-size: 7.4pt;
+    white-space: nowrap;
+  }
+  .h { background: #e2f2e8; color: #17603f; }
+  .k { background: #fdf0d5; color: #a06800; }
+  .m { background: #fbe3e0; color: #9d2c1e; }
+  .note { font-size: 7.2pt; color: #4b5a54; margin-top: 3px; }
+  .sig { text-align: center; }
+  .sig .role { font-weight: 700; font-size: 7.8pt; background: #e4efe9; }
+  .sig .name { height: 14mm; vertical-align: bottom; padding-bottom: 2mm; font-size: 8pt; }
+</style>
+</head>
+<body>
+
+<h1>LAPORAN DIVISI TEKNOLOGI INFORMASI &amp; PRODUK DIGITAL (IT)</h1>
+
+<table class="meta">
+  <tr>
+    <td class="lbl">Jenis Siklus</td>
+    <td class="val">[v] Harian&nbsp;&nbsp;&nbsp;[ ] Mingguan&nbsp;&nbsp;&nbsp;[ ] Bulanan</td>
+    <td class="lbl w4">Kode &amp; PJ</td>
+    <td class="v4">IT &#8226; CTO (Wahyu Aji)</td>
+  </tr>
+  <tr>
+    <td class="lbl">Periode Data</td>
+    <td class="val"><strong>24-12-2026 (Kamis)</strong> / Progress #458 sampai #477 (The Park)</td>
+    <td class="lbl w4">Cut-off Data</td>
+    <td class="v4">15.30 WIB &#8226; Status: <strong>KUNING</strong></td>
+  </tr>
+  <tr>
+    <td class="lbl">Tautan Target</td>
+    <td colspan="3">T-PT-1 (Sales OS &amp; Pipeline), T-PT-2 (Dasbor Progres &amp; Geotag)</td>
+  </tr>
+</table>
+
+<div class="sect">1. Ringkasan Eksekutif, Dampak Laba Rugi (OPEX TI) &amp; Kinerja Booster</div>
+<p class="ringkas">
+  <strong>Ringkasan periode:</strong> satu hari kerja pengembangan dan penyempurnaan situs The Park Townhouse dengan 20 paket progress (#458 sampai #477, 16 commit <code>1b347cb</code> sampai <code>4e409df</code>).
+  Cakupan utama: tombol bookmark navbar berwarna putih dengan badge tersembunyi saat unit tersimpan kosong, penghapusan emblem pada pintu pembuka, penyeragaman margin halaman dan penguncian rasio frame saat zoom, halaman login dan daftar berbasis email-password dengan dropdown alamat serta gradasi hijau-putih, perbaikan parsing pesan error autentikasi, transisi menu hijau dan Shoji 3D berarah dengan GSAP beserta penundaan kemunculan kartu crest, kalibrasi koordinat dan rotasi kavling Site Plan Nagoya/Osaka/Tokyo, penyeragaman kartu paket Platinum/Diamond/Gold, penghapusan margin frame Beranda dan Fasilitas serta wrapper kartu Site Plan, sinkronisasi filter Surat Cinta, dan perbaikan foto hero Beranda agar full-bleed tanpa celah atau terpotong.
+  Verifikasi <code>node --check</code> untuk <code>app.js</code>, <code>server.js</code>, dan <code>db.js</code> lulus, <code>node css_check.js</code> lulus (<code>depth: 0</code>, <code>bad: []</code>), dan uji API autentikasi lokal lulus (register 201, duplikat 409, kredensial salah 401, login 200, me 200, logout 200, me setelah logout 401).
+  Verifikasi visual Playwright penuh belum dijalankan pada sesi ini karena modul <code>playwright</code> proyek tidak terpasang dan pengujian visual lokal menunggu server dijalankan. Status periode tetap <strong>KUNING</strong> sampai verifikasi visual, UAT bertanda tangan, dan deploy produksi selesai.
+</p>
+<table>
+  <thead>
+    <tr><th style="width:24%">Indikator Sistem &amp; Biaya</th><th style="width:54%">Realisasi Periode Berjalan</th><th style="width:22%">Acuan Tata Kelola TI (ITGC)</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="kode">[OPEX] Biaya Cloud &amp; Token AI</td>
+      <td>Pengembangan dan pengujian berjalan di lingkungan lokal. Tidak ada penambahan layanan cloud berbayar, database eksternal baru, atau API berbayar. Data pelanggan dan sesi disimpan di SQLite lokal (<code>customers</code>, <code>customer_sessions</code>).</td>
+      <td>Rp 0 per bulan tambahan.</td>
+    </tr>
+    <tr>
+      <td class="kode">[BOOSTER] Uptime &amp; Cache Aset</td>
+      <td>Query versi aset <code>styles.css</code> dan <code>app.js</code> di <code>index.html</code> diperbarui ke <code>v=20261224_*</code> pada setiap perubahan agar browser memuat aset terbaru tanpa tertahan cache lama.</td>
+      <td>Target uptime &gt;= 99,5%, RTO &lt; 15 menit.</td>
+    </tr>
+    <tr>
+      <td class="kode">Otomasi Pelaporan</td>
+      <td>Laporan harian disusun terstruktur dari catatan <code>progress.md</code> (#458 sampai #477) dan riwayat commit Git branch <code>main</code>.</td>
+      <td>Target otomasi &lt;= 5 menit per laporan.</td>
+    </tr>
+    <tr>
+      <td class="kode">Proyek The Park Townhouse</td>
+      <td><strong>TERIMPLEMENTASI LOKAL &amp; TER-COMMIT, MENUNGGU VERIFIKASI VISUAL DAN UAT.</strong> 20 paket (#458-#477) ter-commit hingga <code>4e409df</code> dengan syntax check, CSS check, dan uji API auth lulus. Verifikasi visual lintas viewport, UAT bertanda tangan, dan deploy produksi belum dilakukan. Status KUNING.</td>
+      <td>T-PT-1 dan T-PT-2.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="sect">2. Matriks Target vs Realisasi Divisi Teknologi (KPI-IT-01 s.d. 06)</div>
+<table>
+  <thead>
+    <tr><th style="width:8%">Kode KPI</th><th style="width:26%">Indikator Kinerja Teknologi &amp; Produk</th><th style="width:14%">Target</th><th style="width:44%">Realisasi</th><th style="width:8%">Status</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="kode">KPI-IT-01</td>
+      <td>Ketersediaan platform (uptime)</td>
+      <td>&gt;= 99,5%</td>
+      <td>Syntax check <code>app.js</code>, <code>server.js</code>, <code>db.js</code> dan <code>css_check.js</code> lulus. Regresi visual Playwright penuh dan monitoring uptime produksi menunggu deploy.</td>
+      <td><span class="badge k">[K]</span></td>
+    </tr>
+    <tr>
+      <td class="kode">KPI-IT-02</td>
+      <td>UAT bertanda tangan &amp; ketepatan rilis</td>
+      <td>100% UAT</td>
+      <td>20 paket selesai diimplementasikan dan ter-commit. Verifikasi visual lintas viewport 360-1440 px serta UAT bertanda tangan bersama pemilik produk belum dilaksanakan.</td>
+      <td><span class="badge k">[K]</span></td>
+    </tr>
+    <tr>
+      <td class="kode">KPI-IT-03</td>
+      <td>Waktu generasi &amp; konfirmasi laporan harian</td>
+      <td>&lt;= 5 menit</td>
+      <td>Laporan Format L.4 disusun dari <code>progress.md</code> dan log Git hari berjalan.</td>
+      <td><span class="badge k">[K]</span></td>
+    </tr>
+    <tr>
+      <td class="kode">KPI-IT-04</td>
+      <td>Insiden keamanan kritis &amp; kebocoran data</td>
+      <td>0 insiden</td>
+      <td>0 insiden. Tidak ada secret baru di kode. Endpoint autentikasi pelanggan baru memakai hash password dan pesan error terstruktur.</td>
+      <td><span class="badge h">[H]</span></td>
+    </tr>
+    <tr>
+      <td class="kode">KPI-IT-05</td>
+      <td>Penyelesaian tiket sesuai SLA</td>
+      <td>&gt;= 95%</td>
+      <td>20 paket (#458-#477) selesai diimplementasikan serta lulus syntax check dan uji API auth lokal, menunggu verifikasi visual dan rilis produksi.</td>
+      <td><span class="badge k">[K]</span></td>
+    </tr>
+    <tr>
+      <td class="kode">KPI-IT-06</td>
+      <td>Pipeline aktif &amp; pelacakan rilis</td>
+      <td>Aktif</td>
+      <td>Seluruh perubahan tercatat di <code>progress.md</code> dan ter-commit rapi per paket di branch <code>main</code> hingga <code>4e409df</code>.</td>
+      <td><span class="badge h">[H]</span></td>
+    </tr>
+  </tbody>
+</table>
+<p class="note">[H] HIJAU: terpenuhi pada lingkup periode dan bukan klaim fitur tuntas. [K] KUNING: sebagian atau menunggu tindak lanjut. Seluruh fitur berstatus KUNING sampai verifikasi visual dan UAT bertanda tangan selesai.</p>
+
+<div class="sect">3. Rincian Realisasi Pekerjaan Harian (#458 s.d. #477)</div>
+<table>
+  <thead>
+    <tr><th style="width:18%">Area &amp; Referensi</th><th style="width:82%">Realisasi Perubahan dan Hasil Verifikasi</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="kode">Navbar &amp; Bookmark<br/>(#458)</td>
+      <td>Menambahkan aturan <code>.landing-navbar .landing-bookmark-btn:not(.has-saved)</code> dan <code>.unit-detail-floating-header .landing-bookmark-btn:not(.has-saved)</code> berwarna <code>#ffffff</code>. Badge bookmark disembunyikan saat tidak <code>.has-saved</code> atau <code>[hidden]</code>. <code>updateSavedUnitsBadge()</code> di <code>app.js</code> kini mengatur <code>hidden</code>, <code>textContent</code>, <code>display</code>, dan kelas <code>has-saved</code> pada kedua tombol. Atribut <code>has-saved</code> bawaan di <code>#detailSavedUnitsBtn</code> dihapus dan query aset diperbarui ke <code>v=20261224_bookmark_empty_white</code>.</td>
+    </tr>
+    <tr>
+      <td class="kode">Pintu Pembuka / Opening<br/>(#459)</td>
+      <td>Menghapus elemen <code>&lt;img class="opening-logo-emblem" /&gt;</code> dari <code>.opening-brand</code> di <code>index.html</code> dan menghapus aturan <code>.opening-logo-emblem</code> di <code>styles.css</code>. Query aset diperbarui ke <code>v=20261224_remove_opening_emblem</code>.</td>
+    </tr>
+    <tr>
+      <td class="kode">Tata Letak Halaman &amp; Kunci Zoom<br/>(#460)</td>
+      <td>Menambahkan variabel <code>--page-pad-x</code> dan <code>--page-max</code> pada <code>:root</code> untuk breakpoint <code>&lt;768px</code>, <code>&gt;=768px</code>, <code>&gt;=900px</code>, dan <code>&gt;=1440px</code>, lalu menyatukan kontainer halaman termasuk <code>.saved-units-page .saved-page-scroll</code> dan <code>#panelBeranda</code> dengan margin Katalog Unit. Frame <code>house.jpeg</code> dikecualikan. <code>.room-visual-frame</code> dan <code>#unitPhotoLightboxModal .photo-lightbox-stage</code> dikunci dengan <code>aspect-ratio: 16 / 10</code>, <code>overflow: hidden</code>, dan <code>transform-origin: center center</code>. <code>setupRoomImagePanZoom()</code> memastikan <code>transformOrigin</code> tetap <code>center center</code>. Query aset menjadi <code>v=20261224_margin_zoom_lock</code>.</td>
+    </tr>
+    <tr>
+      <td class="kode">Autentikasi Pelanggan &amp; API<br/>(#461, #462, #463)</td>
+      <td><code>db.js</code> dan <code>server.js</code> menambah tabel <code>customers</code> dan <code>customer_sessions</code> serta endpoint <code>/api/auth/register</code>, <code>/api/auth/login</code>, <code>/api/auth/me</code>, dan <code>/api/auth/logout</code>. Form Login memakai email dan password, form Daftar memakai email, password, nomor HP, dan dropdown alamat, dilengkapi toggle visibilitas password. Panel akun dan <code>styles.css</code> memakai gradasi forest green (<code>#11332a</code>/<code>#1b4538</code>) ke putih dengan target sentuh minimal 44 px. Foto gerbang <code>.auth-visual</code> dihapus dan layout menjadi satu kolom penuh. <code>extractAuthErrorMessage()</code> ditambahkan agar pesan error bersarang <code>{ ok: false, error: { code, message } }</code> terbaca benar dan tidak tampil sebagai <code>[object Object]</code>. Query aset menjadi <code>v=20261224_auth_email_password</code>, <code>v=20261224_auth_no_photo</code>, dan <code>v=20261224_auth_err_fix</code>.</td>
+    </tr>
+    <tr>
+      <td class="kode">Transisi Menu Hijau &amp; Shoji 3D<br/>(#464, #465, #466, #469, #470)</td>
+      <td>Transisi hijau diperkaya dengan tirai berlapis (sheer veil, forest green curtain, kilau diagonal, garis tepi gold), partikel debu emas, daun ber-flutter 3D, dan kartu <code>.leaf-nav-crest</code> berisi wordmark serta label tujuan. Tempo diperlambat menjadi cover 820 ms, hold 220 ms, dan reveal 980 ms dengan easing quartic. Jumlah daun menjadi 28 (mobile) / 38 (desktop), gradient kanvas di-cache, kurva <code>quadraticCurveTo</code> 24 langkah, dan DPR dibatasi 1.5. Bug poligon tirai segitiga diperbaiki lewat parameter <code>connectFromCurrent</code> pada <code>traceSmoothFrontier</code> (<code>lineTo</code> untuk poligon tirai, <code>moveTo</code> untuk stroke emas). Transisi antar-menu dirombak menjadi Shoji 3D berarah dengan GSAP: <code>LEAF_TAB_ORDER</code>, <code>getLeafTabDirection</code>, <code>getPanelStaggerTargets</code>, <code>runShojiGsapTransition</code>, <code>perspective: 1400px</code>, <code>preserve-3d</code>, bayangan bilah ganda, serta stagger konten. Kartu crest ditahan pada <code>opacity: 0</code> lalu muncul pada <code>t = 0.76s</code> setelah tirai menutup penuh. Duplikasi link <code>styles.css</code> dihapus. Query aset menjadi <code>v=20261224_shoji_3d_depth</code> dan <code>v=20261224_shoji_3d_crest_timing</code>.</td>
+    </tr>
+    <tr>
+      <td class="kode">Site Plan Nagoya, Osaka, Tokyo<br/>(#467)</td>
+      <td>Mengkalibrasi <code>SITEPLAN_DATA</code>: Tokyo memakai <code>rot: 5.8</code> dan poligon trapesium untuk kavling B.3/B.7, Osaka memakai <code>rot: 4.3</code> pada A.1-A.9, dan Nagoya diselaraskan pada A.01-B.07. Menambahkan helper terpusat <code>getSiteplanLotRenderMeta(lot)</code> untuk keempat renderer site plan. <code>styles.css</code> mempertahankan <code>--lot-rot</code> saat hover/active serta menata <code>.is-poly-lot</code> dan <code>.lot-poly-outline</code>. Query aset menjadi <code>v=20261224_siteplan_align</code>.</td>
+    </tr>
+    <tr>
+      <td class="kode">Kartu Paket Katalog Unit<br/>(#468)</td>
+      <td>Tanda <code>*</code> pada <code>.kavling-pill-btn</code> dihapus. Marker site plan <code>.is-pkg-match</code> dan <code>.is-pkg-dimmed</code> tetap memakai <code>rotate(var(--lot-rot, 0deg))</code> serta ukuran alami tanpa <code>scale(0.94)</code> dan tanpa animasi <code>pulsePkgMatch</code>. Pill kavling <code>.kavling-pill-btn.is-pkg-match</code> diseragamkan dengan target sentuh minimal 44 px. Permukaan <code>.katalog-pkg-card</code> disatukan menjadi <code>#ffffff</code> dengan border <code>#e6dfd2</code>. Query aset menjadi <code>v=20261224_pkg_card_uniform</code>.</td>
+    </tr>
+    <tr>
+      <td class="kode">Frame Beranda, Fasilitas &amp; Site Plan<br/>(#471)</td>
+      <td>Menambahkan override terfokus untuk <code>#panelBeranda .landing-section-card</code> termasuk <code>.kpr-sim-section</code> (<code>margin: 0; padding: 0</code>), <code>.clubhouse-areas-grid</code> di Fasilitas (<code>margin: 0; padding: 0</code>), dan <code>#panelSitePlan #pageMasterPlan.landing-section-card.sync-masterplan-card</code> (latar transparan, tanpa border, radius, bayangan, padding, atau margin). Query aset menjadi <code>v=20261224_zero_frame_margin</code>.</td>
+    </tr>
+    <tr>
+      <td class="kode">Filter Surat Cinta<br/>(#472)</td>
+      <td>Urutan pill <code>.surat-concept-filter-bar</code> di <code>index.html</code> diselaraskan menjadi all, lokasi, arsitektur, fasilitas, keamanan, struktur, utilitas, legalitas. <code>syncSuratConceptFilterBar(catKey)</code> ditambahkan di <code>app.js</code> dan dipanggil dari <code>renderSuratTheme(idx, options)</code> agar pill aktif dan posisi scroll bar mengikuti tema terpilih. Query aset menjadi <code>v=20261224_surat_theme_sync</code>.</td>
+    </tr>
+    <tr>
+      <td class="kode">Hero Beranda &amp; Responsif Mobile<br/>(#473, #474, #475, #476, #477)</td>
+      <td>Foto <code>house.jpeg</code> di <code>.beranda-top-video-banner</code> dibungkus <code>.top-photo-media-frame</code> dengan <code>aspect-ratio: 2000 / 1106</code> dan <code>overflow: hidden</code> agar rasio asli terkunci saat zoom in/out. Banner dibuat full-bleed: <code>100vw</code> di desktop dan <code>calc(100% + 2 * var(--page-pad-x, 16px))</code> di mobile, dengan <code>padding: 0 !important</code> pada <code>.top-photo-viewport</code>. Margin kiri/kanan <code>.beranda-hero-box</code> dikembalikan ke standar. Pada mobile, <code>#panelBeranda</code> memakai <code>padding-top: 59px !important</code> setinggi <code>.landing-navbar</code>, sedangkan desktop memakai <code>padding-top: 0 !important</code>. Sudut <code>.beranda-top-hero-unit</code> dan <code>.top-photo-viewport</code> dibuat <code>border-radius: 0 !important</code> sehingga foto menempel rapat tanpa celah dan tidak terpotong. Query aset menjadi <code>v=20261224_hero_photo_ratio</code>, <code>v=20261224_hero_box_margin</code>, <code>v=20261224_hero_top_pad_fix</code>, <code>v=20261224_beranda_navbar_clearance</code>, dan <code>v=20261224_beranda_zero_nav_gap</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="sect">4. Analisis Akar Masalah (RCA) &amp; Tindak Lanjut</div>
+<table>
+  <thead>
+    <tr><th style="width:18%">Kode &amp; Topik</th><th style="width:82%">Akar Masalah dan Solusi Diterapkan</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="kode">RCA-1: Pesan Error Auth <code>[object Object]</code></td>
+      <td>Endpoint mengembalikan JSON bersarang <code>{ ok: false, error: { code, message } }</code>, sementara UI menampilkan objek <code>error</code> langsung. Solusi: helper <code>extractAuthErrorMessage(data, fallback)</code> membaca <code>data.error.message</code> atau string <code>data.error</code> pada <code>submitLogin()</code> dan <code>submitRegister()</code>.</td>
+    </tr>
+    <tr>
+      <td class="kode">RCA-2: Tirai Transisi Berbentuk Segitiga Diagonal</td>
+      <td><code>traceSmoothFrontier</code> memanggil <code>ctx.moveTo</code> setelah <code>ctx.moveTo(vw + 4, 0)</code> sehingga subpath poligon terputus. Solusi: parameter <code>connectFromCurrent</code> agar poligon tirai memakai <code>ctx.lineTo</code>, sedangkan stroke garis tepi emas tetap memakai subpath terpisah.</td>
+    </tr>
+    <tr>
+      <td class="kode">RCA-3: Celah Putih, Zoom Keluar Batas, dan Foto Hero Terpotong</td>
+      <td>Foto hero mewarisi <code>overflow: visible</code>, padding samping <code>.top-photo-viewport</code>, dan radius sudut, lalu <code>padding-top: 75px</code> di mobile menyisakan celah sekitar 16 px di bawah navbar setinggi 59 px. Solusi bertahap (#473-#477): bungkus foto dalam frame berasio tetap dengan <code>overflow: hidden</code>, buat banner full-bleed ke tepi viewport, nolkan padding viewport, setel <code>padding-top: 59px</code> di mobile dan 0 di desktop, serta nolkan radius sudut.</td>
+    </tr>
+    <tr>
+      <td class="kode">RCA-4: Marker Kavling Site Plan Meleset</td>
+      <td>Kotak kavling sebelumnya tegak lurus 0 derajat sehingga bergeser dari garis batas klaster miring Osaka/Tokyo dan sudut trapesium Tokyo B.3/B.7. Solusi: kalibrasi rotasi dan poligon per kavling, helper render terpusat <code>getSiteplanLotRenderMeta(lot)</code>, dan retensi <code>--lot-rot</code> saat state hover/active/paket.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="sect">5. Rencana Aksi Periode Berikutnya</div>
+<table>
+  <thead>
+    <tr><th style="width:16%">Target Waktu</th><th style="width:54%">Rencana Aksi</th><th style="width:15%">PIC</th><th style="width:15%">Gerbang</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="kode">24-25 Des 2026</td>
+      <td>1) Jalankan server lokal dan verifikasi visual hero Beranda, transisi Shoji 3D, halaman auth, Site Plan, katalog paket, dan filter Surat Cinta pada viewport 360, 375, 390, 414 px serta desktop 1440 px tanpa overflow horizontal atau error konsol. 2) Uji end-to-end alur register, login, sesi, dan logout pelanggan. 3) Deploy commit terbaru (<code>4e409df</code>) ke VPS produksi, smoke test domain produksi, lalu pelaksanaan UAT bertanda tangan.</td>
+      <td>Divisi IT / CTO</td>
+      <td>UAT sign-off</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="sect">6. Lembar Pengesahan</div>
+<table>
+  <thead>
+    <tr><th style="width:33.3%">Disusun Oleh,</th><th style="width:33.4%">Diperiksa Oleh,</th><th style="width:33.3%">Disetujui Oleh,</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="sig role">Staf / Wakil Divisi TI</td>
+      <td class="sig role">Kepala Divisi TI</td>
+      <td class="sig role">Kepala Departemen</td>
+    </tr>
+    <tr>
+      <td class="sig name">Divisi TI</td>
+      <td class="sig name">[Kepala Divisi TI]</td>
+      <td class="sig name">Wahyu Aji</td>
+    </tr>
+  </tbody>
+</table>
+<p class="note">Sumber data: progress.md #458 sampai #477 (24-12-2026) dan log Git branch main hingga commit 4e409df.</p>
+
+</body>
+</html>

@@ -321,3 +321,10 @@
 - Changes: `styles.css` menyetel `#panelBeranda { padding-top: 59px !important; }` di `@media (max-width: 767.98px)` (tepat setinggi `.landing-navbar`), `padding-top: 0 !important;` di `@media (min-width: 768px)`, serta `border-radius: 0 !important;` pada `.beranda-top-hero-unit` dan `.top-photo-viewport` agar menempel rapat tanpa celah atau terpotong. `index.html` memperbarui query aset ke `v=20261224_beranda_zero_nav_gap`.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119918 }`) lulus.
 - Status: done
+
+### [2026-12-24] Progress #478: Susun laporan harian Divisi IT 24 Desember 2026 (Format L.4)
+
+- Context: Pengguna meminta laporan harian terkait pekerjaan hari ini.
+- Changes: Menyusun `reports/laporan-2026-12-24/laporan.html` dan `Laporan_IT_24-12-2026.pdf` berisi 6 bagian Format L.4 yang merangkum progress #458 sampai #477 dan 16 commit `1b347cb` sampai `4e409df`, termasuk KPI, rincian pekerjaan, RCA, rencana aksi, dan lembar pengesahan.
+- Verification: `node --check app.js`, `node --check server.js`, `node --check db.js`, `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119942 }`), PDF terbentuk 3 halaman (118.904 byte), seluruh referensi #458-#477 ada, tanpa em dash.
+- Status: done
