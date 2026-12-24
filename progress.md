@@ -328,3 +328,10 @@
 - Changes: Menyusun `reports/laporan-2026-12-24/laporan.html` dan `Laporan_IT_24-12-2026.pdf` berisi 6 bagian Format L.4 yang merangkum progress #458 sampai #477 dan 16 commit `1b347cb` sampai `4e409df`, termasuk KPI, rincian pekerjaan, RCA, rencana aksi, dan lembar pengesahan.
 - Verification: `node --check app.js`, `node --check server.js`, `node --check db.js`, `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119942 }`), PDF terbentuk 3 halaman (118.904 byte), seluruh referensi #458-#477 ada, tanpa em dash.
 - Status: done
+
+### [2026-12-24] Progress #479: Hilangkan celah antara navbar dan foto hero Beranda
+
+- Context: Pada desktop/tablet `.beranda-top-hero-unit` masih memiliki `padding-top: 24px`, sedangkan pada mobile `#panelBeranda` memakai `padding-top: 59px` sementara tinggi navbar aktual 61px.
+- Changes: `styles.css` mengubah padding atas `.beranda-top-hero-unit` menjadi 0 pada breakpoint `>=768px` dan `>=1241px`, serta menaikkan `#panelBeranda` padding-top mobile menjadi 61px agar sama dengan tinggi `.landing-navbar`. `index.html` memperbarui query aset ke `v=20261224_beranda_nav_flush_video`.
+- Verification: Playwright Chrome mengukur `gapFrameToNavbar: 0` dan `overflowX: 0` tanpa error konsol pada 360, 375, 390, 414, 768, 1024, 1280, dan 1440 px; `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119936 }`), `node --check app.js`, `node --check server.js` lulus.
+- Status: done
