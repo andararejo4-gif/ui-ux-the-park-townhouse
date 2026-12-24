@@ -51782,3 +51782,68 @@ body {
   padding: 0 !important;
   margin: 0 !important;
 }
+
+
+/* Locked full-image ratio (2000/1106) and overflow containment for Beranda top hero photo */
+#panelBeranda .beranda-top-hero-unit {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+#panelBeranda .beranda-top-video-banner {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  overflow: hidden !important;
+}
+
+#panelBeranda .beranda-top-video-banner .top-photo-viewport {
+  overflow: hidden !important;
+  width: 100% !important;
+}
+
+#panelBeranda .beranda-top-video-banner .top-photo-media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2000 / 1106;
+  overflow: hidden;
+  display: block;
+  flex-shrink: 0;
+}
+
+#panelBeranda .beranda-top-video-banner .top-photo-media-frame > .top-photo-img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+  transform-origin: center center !important;
+}
+
+@media (max-width: 767.98px) {
+  #panelBeranda .beranda-top-hero-unit {
+    width: calc(100% + 2 * var(--page-pad-x, 16px)) !important;
+    max-width: none !important;
+    margin-left: calc(-1 * var(--page-pad-x, 16px)) !important;
+    margin-right: calc(-1 * var(--page-pad-x, 16px)) !important;
+  }
+}
+
+@media (min-width: 768px) {
+  #panelBeranda .beranda-top-hero-unit {
+    padding-top: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  #panelBeranda .beranda-top-video-banner .top-photo-media-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}

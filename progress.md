@@ -286,3 +286,10 @@
 - Changes: `index.html` mengurutkan pill `.surat-concept-filter-bar` menjadi `all -> lokasi -> arsitektur -> fasilitas -> keamanan -> struktur -> utilitas -> legalitas` dan memperbarui query aset ke `v=20261224_surat_theme_sync`. `app.js` menambah `syncSuratConceptFilterBar(catKey)` dan memanggilnya dari `renderSuratTheme(idx, options)` agar pill aktif serta scroll bar ikut berubah mengikuti tema aktif.
 - Verification: `node --check app.js`, `node css_check.js` (`{ depth: 0, bad: [], bytes: 1117994 }`), dan cek urutan `data-cat` lulus.
 - Status: done
+
+### [2026-12-24] Progress #473: Kunci rasio penuh dan overflow frame foto hero Beranda (house.jpeg)
+
+- Context: Foto `house.jpeg` pada `.beranda-top-video-banner` di Beranda menampilkan celah/garis putih di sisi dan membesar keluar batas saat animasi zoom in/out karena `overflow: visible` dan padding samping pada `.beranda-top-hero-unit`.
+- Changes: `index.html` membungkus `<img class="top-photo-img">` di dalam `.top-photo-media-frame` dan memperbarui query aset ke `v=20261224_hero_photo_ratio`. `styles.css` mengunci `.top-photo-media-frame` dengan `aspect-ratio: 2000 / 1106` (rasio asli penuh `house.jpeg`) serta `overflow: hidden` dan menghapus padding samping `.beranda-top-hero-unit` agar foto selalu full-bleed tanpa garis putih saat zoom in/out.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119402 }`) lulus.
+- Status: done
