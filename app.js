@@ -2146,13 +2146,13 @@ const SITEPLAN_DATA = {
       rth: '60 m²'
     },
     lots: [
-      { id: 'B.1', name: 'Tokyo B.1', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Hook Gate', x: 36.44, y: 23.14, w: 19.83, h: 13.50, isPink: true },
-      { id: 'B.2', name: 'Tokyo B.2', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 940 Juta', status: 'Tersedia', x: 34.26, y: 36.91, w: 19.83, h: 12.11 },
-      { id: 'B.3', name: 'Tokyo B.3', type: 'Tokyo Gold (LB 60/75)', area: '93 m²', price: 'Rp 775 Juta', status: 'Tersedia · Hook 93 m²', x: 34.18, y: 52.83, w: 17.50, h: 17.60 },
-      { id: 'B.4', name: 'Tokyo B.4', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Depan Pos', x: 67.06, y: 34.81, w: 16.33, h: 13.38 },
-      { id: 'B.5', name: 'Tokyo B.5', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 940 Juta', status: 'Tersedia', x: 64.50, y: 48.73, w: 16.03, h: 12.89 },
-      { id: 'B.6', name: 'Tokyo B.6', type: 'Tokyo Platinum (LB 70/95)', area: '90 m²', price: 'Rp 850 Juta', status: 'Tersedia · Favorit', x: 61.59, y: 62.21, w: 16.03, h: 12.50 },
-      { id: 'B.7', name: 'Tokyo B.7', type: 'Tokyo Diamond (LB 95/110)', area: '125 m²', price: 'Rp 1,09 Milyar', status: 'Tersedia · Terbesar 125 m²', x: 61.22, y: 76.17, w: 16.03, h: 13.87 }
+      { id: 'B.1', name: 'Tokyo B.1', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Hook Gate', x: 36.8, y: 23.0, w: 21.0, h: 13.5, rot: 5.8, isPink: true },
+      { id: 'B.2', name: 'Tokyo B.2', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 940 Juta', status: 'Tersedia', x: 34.4, y: 36.6, w: 21.0, h: 13.0, rot: 5.8 },
+      { id: 'B.3', name: 'Tokyo B.3', type: 'Tokyo Gold (LB 60/75)', area: '93 m²', price: 'Rp 775 Juta', status: 'Tersedia · Hook 93 m²', x: 33.0, y: 53.5, w: 20.6, h: 23.2, poly: [[22.6, 42.5], [43.2, 43.7], [39.5, 65.5], [22.3, 47.0]] },
+      { id: 'B.4', name: 'Tokyo B.4', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Depan Pos', x: 66.8, y: 34.6, w: 18.0, h: 13.5, rot: 5.8 },
+      { id: 'B.5', name: 'Tokyo B.5', type: 'Tokyo Platinum (LB 95)', area: '90 m²', price: 'Rp 940 Juta', status: 'Tersedia', x: 64.3, y: 48.6, w: 18.0, h: 13.5, rot: 5.8 },
+      { id: 'B.6', name: 'Tokyo B.6', type: 'Tokyo Platinum (LB 70/95)', area: '90 m²', price: 'Rp 850 Juta', status: 'Tersedia · Favorit', x: 61.6, y: 62.3, w: 18.0, h: 13.3, rot: 5.8 },
+      { id: 'B.7', name: 'Tokyo B.7', type: 'Tokyo Diamond (LB 95/110)', area: '125 m²', price: 'Rp 1,09 Milyar', status: 'Tersedia · Terbesar 125 m²', x: 59.0, y: 79.0, w: 20.2, h: 21.7, poly: [[51.6, 68.3], [69.0, 70.0], [63.8, 90.0], [48.8, 81.8]] }
     ]
   },
   nagoya: {
@@ -2168,21 +2168,21 @@ const SITEPLAN_DATA = {
       rth: '119,60 m²'
     },
     lots: [
-      { compact: true, id: 'A.01', markerLabel: 'A.01', name: 'Nagoya A.01', type: 'Nagoya Gold (LB 60)', area: '88 m²', price: 'Rp 650 Juta', status: 'Tersedia · Hook Gate', x: 9.63, y: 28.87, w: 5.19, h: 27.5 },
-      { compact: true, id: 'A.02', markerLabel: 'A.02', name: 'Nagoya A.02', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 925 Juta', status: 'Tersedia', x: 14.97, y: 28.87, w: 4.75, h: 27.5 },
-      { compact: true, id: 'A.03', markerLabel: 'A.03', name: 'Nagoya A.03', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 910 Juta', status: 'Tersedia', x: 20.02, y: 28.87, w: 4.59, h: 27.5 },
-      { compact: true, id: 'A.04', markerLabel: 'A.04', name: 'Nagoya A.04', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 24.97, y: 28.87, w: 4.56, h: 27.5 },
-      { compact: true, id: 'A.05', markerLabel: 'A.05', name: 'Nagoya A.05', type: 'Nagoya Gold (LB 70/95)', area: '88 m²', price: 'Rp 800 Juta', status: 'Tersedia', x: 29.89, y: 28.87, w: 4.53, h: 27.5 },
-      { compact: true, id: 'A.06', markerLabel: 'A.06', name: 'Nagoya A.06', type: 'Nagoya Gold (LB 70/95)', area: '88 m²', price: 'Rp 800 Juta', status: 'Tersedia', x: 34.81, y: 28.87, w: 4.56, h: 27.5 },
-      { compact: true, id: 'A.07', markerLabel: 'A.07', name: 'Nagoya A.07', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 39.78, y: 28.87, w: 4.63, h: 27.5 },
-      { compact: true, id: 'A.08', markerLabel: 'A.08', name: 'Nagoya A.08', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 920 Juta', status: 'Tersedia', x: 44.77, y: 28.87, w: 4.59, h: 27.5 },
-      { compact: true, id: 'A.09', markerLabel: 'A.09', name: 'Nagoya A.09', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 935 Juta', status: 'Tersedia · Hook Kolam', x: 49.84, y: 28.87, w: 4.81, h: 27.5 },
-      { compact: true, id: 'B.02', markerLabel: 'B.02', name: 'Nagoya B.02', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Dekat Kolam', x: 69.30, y: 28.87, w: 4.72, h: 27.5 },
-      { compact: true, id: 'B.03', markerLabel: 'B.03', name: 'Nagoya B.03', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia', x: 74.25, y: 28.87, w: 4.44, h: 27.5 },
-      { compact: true, id: 'B.04', markerLabel: 'B.04', name: 'Nagoya B.04', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Entry', x: 79.08, y: 28.87, w: 4.47, h: 27.5 },
-      { compact: true, id: 'B.05', markerLabel: 'B.05', name: 'Nagoya B.05', type: 'Nagoya Diamond (LB 80/110)', area: '99 m²', price: 'Rp 925 Juta', status: 'Tersedia · Hook 99 m²', x: 84.08, y: 28.87, w: 4.78, h: 27.5 },
-      { compact: true, id: 'B.06', markerLabel: 'B.06', name: 'Nagoya B.06', type: 'Nagoya Diamond (LB 110)', area: '99 m²', price: 'Rp 1,045 Milyar', status: 'Tersedia · 99 m²', x: 89.59, y: 28.87, w: 5.50, h: 27.5 },
-      { compact: true, id: 'B.07', markerLabel: 'B.07', name: 'Nagoya B.07', type: 'Nagoya Diamond (LB 110)', area: '99 m²', price: 'Rp 1,095 Milyar', status: 'Tersedia · Hook 99 m²', x: 95.38, y: 28.87, w: 5.31, h: 27.5 }
+      { compact: true, id: 'A.01', markerLabel: 'A.01', name: 'Nagoya A.01', type: 'Nagoya Gold (LB 60)', area: '88 m²', price: 'Rp 650 Juta', status: 'Tersedia · Hook Gate', x: 9.96, y: 32.6, w: 4.85, h: 36.5 },
+      { compact: true, id: 'A.02', markerLabel: 'A.02', name: 'Nagoya A.02', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 925 Juta', status: 'Tersedia', x: 14.98, y: 32.6, w: 5.05, h: 36.5 },
+      { compact: true, id: 'A.03', markerLabel: 'A.03', name: 'Nagoya A.03', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 910 Juta', status: 'Tersedia', x: 20.01, y: 32.6, w: 4.85, h: 36.5 },
+      { compact: true, id: 'A.04', markerLabel: 'A.04', name: 'Nagoya A.04', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 24.95, y: 32.6, w: 4.90, h: 36.5 },
+      { compact: true, id: 'A.05', markerLabel: 'A.05', name: 'Nagoya A.05', type: 'Nagoya Gold (LB 70/95)', area: '88 m²', price: 'Rp 800 Juta', status: 'Tersedia', x: 29.91, y: 32.6, w: 4.88, h: 36.5 },
+      { compact: true, id: 'A.06', markerLabel: 'A.06', name: 'Nagoya A.06', type: 'Nagoya Gold (LB 70/95)', area: '88 m²', price: 'Rp 800 Juta', status: 'Tersedia', x: 34.84, y: 32.6, w: 4.88, h: 36.5 },
+      { compact: true, id: 'A.07', markerLabel: 'A.07', name: 'Nagoya A.07', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 890 Juta', status: 'Tersedia', x: 39.79, y: 32.6, w: 4.90, h: 36.5 },
+      { compact: true, id: 'A.08', markerLabel: 'A.08', name: 'Nagoya A.08', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 920 Juta', status: 'Tersedia', x: 44.78, y: 32.6, w: 4.94, h: 36.5 },
+      { compact: true, id: 'A.09', markerLabel: 'A.09', name: 'Nagoya A.09', type: 'Nagoya Platinum (LB 95)', area: '88 m²', price: 'Rp 935 Juta', status: 'Tersedia · Hook Kolam', x: 49.88, y: 32.6, w: 5.10, h: 36.5 },
+      { compact: true, id: 'B.02', markerLabel: 'B.02', name: 'Nagoya B.02', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Dekat Kolam', x: 69.28, y: 32.6, w: 5.05, h: 36.5 },
+      { compact: true, id: 'B.03', markerLabel: 'B.03', name: 'Nagoya B.03', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia', x: 74.25, y: 32.6, w: 4.78, h: 36.5 },
+      { compact: true, id: 'B.04', markerLabel: 'B.04', name: 'Nagoya B.04', type: 'Nagoya Gold (LB 75)', area: '63 m²', price: 'Rp 650 Juta', status: 'Tersedia · Entry', x: 79.08, y: 32.6, w: 4.80, h: 36.5 },
+      { compact: true, id: 'B.05', markerLabel: 'B.05', name: 'Nagoya B.05', type: 'Nagoya Diamond (LB 80/110)', area: '99 m²', price: 'Rp 925 Juta', status: 'Tersedia · Hook 99 m²', x: 84.22, y: 32.6, w: 5.38, h: 36.5 },
+      { compact: true, id: 'B.06', markerLabel: 'B.06', name: 'Nagoya B.06', type: 'Nagoya Diamond (LB 110)', area: '99 m²', price: 'Rp 1,045 Milyar', status: 'Tersedia · 99 m²', x: 89.76, y: 32.6, w: 5.55, h: 36.5 },
+      { compact: true, id: 'B.07', markerLabel: 'B.07', name: 'Nagoya B.07', type: 'Nagoya Diamond (LB 110)', area: '99 m²', price: 'Rp 1,095 Milyar', status: 'Tersedia · Hook 99 m²', x: 95.28, y: 32.6, w: 5.35, h: 36.5 }
     ]
   },
   osaka: {
@@ -2198,15 +2198,15 @@ const SITEPLAN_DATA = {
       rth: '75 m²'
     },
     lots: [
-      { id: 'A.1', name: 'Osaka A.1', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Hook Gate', x: 27.62, y: 69.92, w: 17.93, h: 13.87, isPink: true },
-      { id: 'A.2', name: 'Osaka A.2', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 930 Juta', status: 'Tersedia', x: 29.74, y: 55.71, w: 17.49, h: 12.99, isPink: true },
-      { id: 'A.3', name: 'Osaka A.3', type: 'Osaka Platinum (LB 70/95)', area: '90 m²', price: 'Rp 840 Juta', status: 'Tersedia', x: 31.34, y: 42.09, w: 17.20, h: 12.70, isPink: true },
-      { id: 'A.4', name: 'Osaka A.4', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 930 Juta', status: 'Tersedia', x: 32.94, y: 28.42, w: 17.20, h: 13.09, isPink: true },
-      { id: 'A.5', name: 'Osaka A.5', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Ujung Cul-de-sac', x: 34.69, y: 15.33, w: 16.91, h: 11.52, isPink: true },
-      { id: 'A.6', name: 'Osaka A.6', type: 'Osaka Platinum (LB 95)', area: '100 m²', price: 'Rp 1,025 Milyar', status: 'Tersedia · Ujung Timur', x: 65.60, y: 15.92, w: 17.78, h: 12.30 },
-      { id: 'A.7', name: 'Osaka A.7', type: 'Osaka Platinum (LB 70/95)', area: '100 m²', price: 'Rp 905 Juta', status: 'Tersedia', x: 64.72, y: 29.59, w: 19.24, h: 13.67 },
-      { id: 'A.8', name: 'Osaka A.8', type: 'Osaka Diamond (LB 80/110)', area: '110 m²', price: 'Rp 1,005 Milyar', status: 'Tersedia · Hook', x: 62.24, y: 45.02, w: 18.08, h: 15.43 },
-      { id: 'A.9', name: 'Osaka A.9', type: 'Osaka Diamond (LB 110)', area: '110 m²', price: 'Rp 1,15 Milyar', status: 'Tersedia · Hook Gate', x: 60.50, y: 61.62, w: 16.80, h: 16.02 }
+      { id: 'A.1', name: 'Osaka A.1', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Hook Gate', x: 28.35, y: 69.5, w: 18.2, h: 13.8, rot: 4.3, isPink: true },
+      { id: 'A.2', name: 'Osaka A.2', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 930 Juta', status: 'Tersedia', x: 30.05, y: 55.7, w: 18.2, h: 13.5, rot: 4.3, isPink: true },
+      { id: 'A.3', name: 'Osaka A.3', type: 'Osaka Platinum (LB 70/95)', area: '90 m²', price: 'Rp 840 Juta', status: 'Tersedia', x: 31.75, y: 42.0, w: 18.2, h: 13.5, rot: 4.3, isPink: true },
+      { id: 'A.4', name: 'Osaka A.4', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 930 Juta', status: 'Tersedia', x: 33.45, y: 28.2, w: 18.2, h: 13.5, rot: 4.3, isPink: true },
+      { id: 'A.5', name: 'Osaka A.5', type: 'Osaka Platinum (LB 95)', area: '90 m²', price: 'Rp 960 Juta', status: 'Tersedia · Ujung Cul-de-sac', x: 35.05, y: 14.9, w: 18.2, h: 12.6, rot: 4.3, isPink: true },
+      { id: 'A.6', name: 'Osaka A.6', type: 'Osaka Platinum (LB 95)', area: '100 m²', price: 'Rp 1,025 Milyar', status: 'Tersedia · Ujung Timur', x: 66.4, y: 15.4, w: 19.6, h: 13.3, rot: 4.3 },
+      { id: 'A.7', name: 'Osaka A.7', type: 'Osaka Platinum (LB 70/95)', area: '100 m²', price: 'Rp 905 Juta', status: 'Tersedia', x: 64.7, y: 29.5, w: 19.6, h: 14.3, rot: 4.3 },
+      { id: 'A.8', name: 'Osaka A.8', type: 'Osaka Diamond (LB 80/110)', area: '110 m²', price: 'Rp 1,005 Milyar', status: 'Tersedia · Hook', x: 62.8, y: 45.0, w: 19.6, h: 16.0, rot: 4.3 },
+      { id: 'A.9', name: 'Osaka A.9', type: 'Osaka Diamond (LB 110)', area: '110 m²', price: 'Rp 1,15 Milyar', status: 'Tersedia · Hook Gate', x: 60.7, y: 61.8, w: 19.6, h: 16.8, rot: 4.3 }
     ]
   }
 };
@@ -2379,6 +2379,37 @@ function getSiteplanLot(clusterKey, lotId) {
   return data.lots.find((l) => l.id === lotId) || null;
 }
 
+function getSiteplanLotRenderMeta(lot) {
+  if (Array.isArray(lot.poly) && lot.poly.length >= 3) {
+    let minX = 100, maxX = 0, minY = 100, maxY = 0;
+    for (let i = 0; i < lot.poly.length; i += 1) {
+      const [px, py] = lot.poly[i];
+      if (px < minX) minX = px;
+      if (px > maxX) maxX = px;
+      if (py < minY) minY = py;
+      if (py > maxY) maxY = py;
+    }
+    const bw = Math.max(1, maxX - minX);
+    const bh = Math.max(1, maxY - minY);
+    const cx = minX + bw / 2;
+    const cy = minY + bh / 2;
+    const clipPts = lot.poly.map(([px, py]) => `${((px - minX) / bw * 100).toFixed(2)}% ${((py - minY) / bh * 100).toFixed(2)}%`).join(', ');
+    const svgPts = lot.poly.map(([px, py]) => `${((px - minX) / bw * 100).toFixed(2)},${((py - minY) / bh * 100).toFixed(2)}`).join(' ');
+    return {
+      extraClass: 'is-poly-lot',
+      style: `left: ${cx.toFixed(2)}%; top: ${cy.toFixed(2)}%; width: ${bw.toFixed(2)}%; height: ${bh.toFixed(2)}%; --lot-rot: 0deg; clip-path: polygon(${clipPts}); -webkit-clip-path: polygon(${clipPts});`,
+      outlineHtml: `<svg class="lot-poly-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="${svgPts}" /></svg>`
+    };
+  }
+  const sizeStyle = (lot.w && lot.h) ? `width: ${lot.w}%; height: ${lot.h}%;` : '';
+  const rot = Number(lot.rot) || 0;
+  return {
+    extraClass: '',
+    style: `left: ${lot.x}%; top: ${lot.y}%; ${sizeStyle} --lot-rot: ${rot}deg;`,
+    outlineHtml: ''
+  };
+}
+
 function showAppToast(message, duration = 2600) {
   const toast = document.getElementById('appToast');
   if (!toast) return;
@@ -2497,12 +2528,13 @@ function renderSitePlan(clusterKey) {
       const isLocked = isLotLockedStatus(lot.status);
       const statusClass = siteplanStatusClass(lot.status);
       const matchClass = hasPkgFilter ? (isMatch ? 'is-pkg-match' : 'is-pkg-dimmed') : '';
-      const sizeStyle = (lot.w && lot.h) ? `width: ${lot.w}%; height: ${lot.h}%;` : '';
+      const meta = getSiteplanLotRenderMeta(lot);
       const lotTitle = isDimmed
         ? `Kavling ${lot.id} di luar paket aktif`
         : (isLocked ? `Kavling ${lot.name} sedang ${lot.status}` : `Pilih Kavling ${lot.name} (${lot.status})`);
       return `
-        <button class="siteplan-lot-marker ${isPink ? 'is-pink-lot' : ''} ${lot.compact ? 'is-compact-lot' : ''} ${statusClass} ${isLocked ? 'is-status-locked' : ''} ${matchClass}" style="left: ${lot.x}%; top: ${lot.y}%; ${sizeStyle}" onclick="selectKavlingLot('${lot.id}')" type="button" ${isDimmed ? 'disabled aria-disabled="true"' : ''} data-lot-id="${lot.id}" title="${lotTitle}">
+        <button class="siteplan-lot-marker ${isPink ? 'is-pink-lot' : ''} ${lot.compact ? 'is-compact-lot' : ''} ${meta.extraClass} ${statusClass} ${isLocked ? 'is-status-locked' : ''} ${matchClass}" style="${meta.style}" onclick="selectKavlingLot('${lot.id}')" type="button" ${isDimmed ? 'disabled aria-disabled="true"' : ''} data-lot-id="${lot.id}" title="${lotTitle}">
+          ${meta.outlineHtml}
           <span class="marker-id">${lot.markerLabel || lot.id}</span>
           ${lot.area && !lot.compact ? `<span class="marker-sub">${lot.area}</span>` : ''}
         </button>
@@ -6804,10 +6836,11 @@ function syncLandingDesktopNavState(norm) {
 // Kept under the original storage key so returning visitors are not shown
 // the first-visit splash again after this transition redesign.
 const LEAF_SPLASH_STORAGE_KEY = 'theParkPetalSplashSeen_v1';
-const LEAF_COVER_MS = 580;
-const LEAF_REVEAL_MS = 720;
-const LEAF_PEAK_HOLD_MS = 90;
-const LEAF_NAV_COUNT = 20;
+const LEAF_COVER_MS = 820;
+const LEAF_REVEAL_MS = 980;
+const LEAF_PEAK_HOLD_MS = 220;
+const LEAF_NAV_COUNT_MOBILE = 28;
+const LEAF_NAV_COUNT_DESKTOP = 38;
 const LEAF_SPLASH_TOTAL_MS = 2300;
 const LEAF_COVER_COLOR = '#1b4538';
 
@@ -6828,6 +6861,29 @@ const LEAF_TAB_LABELS = {
   Pintu: 'Gerbang Utama',
   SalesOS: 'Sales OS'
 };
+
+const LEAF_TAB_META = {
+  Beranda: { title: 'Beranda', sub: 'Hunian Japandi Sukoharjo' },
+  Unit: { title: 'Katalog Unit', sub: 'Pilihan Tipe & Harga' },
+  SitePlan: { title: 'Site Plan', sub: 'Peta Klaster Interaktif' },
+  Fasilitas: { title: 'Fasilitas', sub: 'Clubhouse & Ruang Hijau' },
+  SuratCinta: { title: 'Surat Cinta', sub: 'Cerita & Filosofi Ruang' },
+  Mitra: { title: 'Kemitraan', sub: 'Program Partner Resmi' },
+  Persona: { title: 'Jalur Persona', sub: 'Rekomendasi Personal' },
+  Pintu: { title: 'Gerbang Utama', sub: 'The Park Townhouse' },
+  SalesOS: { title: 'Sales OS', sub: 'Portal Penjualan' }
+};
+
+const LEAF_TAB_ORDER = ['Beranda', 'Unit', 'SitePlan', 'Fasilitas', 'SuratCinta', 'Mitra', 'Persona', 'Pintu', 'SalesOS'];
+
+function getLeafTabDirection(fromTab, toTab) {
+  const fromIdx = LEAF_TAB_ORDER.indexOf(normalizeLandingTab(fromTab));
+  const toIdx = LEAF_TAB_ORDER.indexOf(normalizeLandingTab(toTab));
+  if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return 1;
+  return toIdx > fromIdx ? 1 : -1;
+}
+
+let activeShojiTl = null;
 
 const LEAF_BODY_PATH = 'M50 9 C63 23 79 41 83 63 C87 85 77 107 61 119 C56 123 52 125 50 129 C48 125 44 123 39 119 C23 107 13 85 17 63 C21 41 37 23 50 9 Z';
 const LEAF_MIDRIB_PATH = 'M50 15 C50 45 50 88 50 126';
@@ -6868,6 +6924,7 @@ let leafSplashLeaveTimer = null;
 let leafSplashWelcomeTimer = null;
 let leafPrimed = false;
 let leafPrimeQueued = false;
+let leafGradCache = null;
 const leafMarkupCache = {};
 
 function leafPrefersReducedMotion() {
@@ -6942,32 +6999,58 @@ function cancelLeafField(container) {
 function leafBezierEase(t) {
   if (t <= 0) return 0;
   if (t >= 1) return 1;
-  const p1x = 0.65, p1y = 0, p2x = 0.35, p2y = 1;
-  const sampleX = (u) => {
-    const v = 1 - u;
-    return 3 * v * v * u * p1x + 3 * v * u * u * p2x + u * u * u;
-  };
-  const sampleY = (u) => {
-    const v = 1 - u;
-    return 3 * v * v * u * p1y + 3 * v * u * u * p2y + u * u * u;
-  };
-  let lo = 0, hi = 1, u = t;
-  for (let i = 0; i < 14; i += 1) {
-    u = (lo + hi) * 0.5;
-    const x = sampleX(u);
-    if (x < t) lo = u;
-    else hi = u;
-  }
-  return sampleY(u);
+  return t < 0.5
+    ? 8 * t * t * t * t
+    : 1 - Math.pow(-2 * t + 2, 4) / 2;
 }
 
 function leafFrontierX(dir, e, yNorm, vw, vh, phaseShift) {
   const shift = phaseShift || 0;
   const amp = Math.min(vw, vh) * 0.085 * Math.sin(Math.PI * e);
-  const wave = Math.sin(yNorm * Math.PI * 2.2 + e * 2.1 + shift) * 0.65
-    + Math.cos(yNorm * Math.PI * 3.9 - e * 1.5 + shift) * 0.35;
+  const wave = Math.sin(yNorm * Math.PI * 2.1 + e * 2.0 + shift) * 0.65
+    + Math.cos(yNorm * Math.PI * 3.7 - e * 1.4 + shift) * 0.35;
   const baseX = dir === 1 ? vw * (1 - e) : vw * e;
   return baseX + amp * wave;
+}
+
+function getLeafCanvasGradients(ctx, vw, vh, dpr) {
+  if (leafGradCache && leafGradCache.vw === vw && leafGradCache.vh === vh && leafGradCache.dpr === dpr) {
+    return leafGradCache;
+  }
+  const curtainGrad = ctx.createLinearGradient(0, 0, vw, vh);
+  curtainGrad.addColorStop(0, '#0d2820');
+  curtainGrad.addColorStop(0.46, LEAF_COLOR_DEEP);
+  curtainGrad.addColorStop(1, LEAF_COVER_COLOR);
+
+  const edgeGrad = ctx.createLinearGradient(0, 0, 0, vh);
+  edgeGrad.addColorStop(0, 'rgba(229, 211, 175, 0.08)');
+  edgeGrad.addColorStop(0.5, 'rgba(229, 211, 175, 0.72)');
+  edgeGrad.addColorStop(1, 'rgba(229, 211, 175, 0.08)');
+
+  const sheenGrad = ctx.createLinearGradient(vw * 0.25, 0, vw * 0.9, vh);
+  sheenGrad.addColorStop(0, 'rgba(229, 211, 175, 0)');
+  sheenGrad.addColorStop(0.48, 'rgba(229, 211, 175, 0.06)');
+  sheenGrad.addColorStop(0.54, 'rgba(229, 211, 175, 0.085)');
+  sheenGrad.addColorStop(0.62, 'rgba(229, 211, 175, 0)');
+
+  leafGradCache = { vw, vh, dpr, curtainGrad, edgeGrad, sheenGrad };
+  return leafGradCache;
+}
+
+function traceSmoothFrontier(ctx, pts, connectFromCurrent) {
+  if (!pts.length) return;
+  if (connectFromCurrent) {
+    ctx.lineTo(pts[0].x, pts[0].y);
+  } else {
+    ctx.moveTo(pts[0].x, pts[0].y);
+  }
+  for (let i = 1; i < pts.length - 1; i += 1) {
+    const midX = (pts[i].x + pts[i + 1].x) * 0.5;
+    const midY = (pts[i].y + pts[i + 1].y) * 0.5;
+    ctx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
+  }
+  const last = pts[pts.length - 1];
+  ctx.lineTo(last.x, last.y);
 }
 
 function stopLeafPaintLoop() {
@@ -6988,7 +7071,7 @@ function drawLeafWash(canvas, dir, e, sparkles, rawT) {
   if (!canvas) return;
   const vw = window.innerWidth || document.documentElement.clientWidth || 390;
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   const targetW = Math.round(vw * dpr);
   const targetH = Math.round(vh * dpr);
   if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -7002,67 +7085,51 @@ function drawLeafWash(canvas, dir, e, sparkles, rawT) {
   if (dir === 1 && e <= 0) return;
   if (dir === -1 && e >= 1) return;
 
-  const steps = 36;
+  const grads = getLeafCanvasGradients(ctx, vw, vh, dpr);
+  const steps = 24;
   const veilE = dir === 1
-    ? Math.min(1, e * 1.13)
+    ? Math.min(1, e * 1.14)
     : Math.max(0, (e - 0.08) / 0.92);
 
   if ((dir === 1 && veilE > 0) || (dir === -1 && veilE < 1)) {
-    ctx.beginPath();
-    ctx.moveTo(vw + 4, 0);
+    const veilPts = [];
     for (let i = 0; i <= steps; i += 1) {
       const yNorm = i / steps;
-      const x = leafFrontierX(dir, veilE, yNorm, vw, vh, 0.85);
-      ctx.lineTo(x, yNorm * vh);
+      veilPts.push({ x: leafFrontierX(dir, veilE, yNorm, vw, vh, 0.85), y: yNorm * vh });
     }
+    ctx.beginPath();
+    ctx.moveTo(vw + 4, 0);
+    traceSmoothFrontier(ctx, veilPts, true);
     ctx.lineTo(vw + 4, vh);
     ctx.closePath();
     ctx.fillStyle = 'rgba(17, 51, 42, 0.42)';
     ctx.fill();
   }
 
-  const grad = ctx.createLinearGradient(0, 0, vw, vh);
-  grad.addColorStop(0, '#0d2820');
-  grad.addColorStop(0.46, LEAF_COLOR_DEEP);
-  grad.addColorStop(1, LEAF_COVER_COLOR);
-
-  ctx.beginPath();
-  ctx.moveTo(vw + 4, 0);
   const frontierPts = [];
   for (let i = 0; i <= steps; i += 1) {
     const yNorm = i / steps;
-    const x = leafFrontierX(dir, e, yNorm, vw, vh, 0);
-    frontierPts.push({ x, y: yNorm * vh });
-    ctx.lineTo(x, yNorm * vh);
+    frontierPts.push({ x: leafFrontierX(dir, e, yNorm, vw, vh, 0), y: yNorm * vh });
   }
+
+  ctx.beginPath();
+  ctx.moveTo(vw + 4, 0);
+  traceSmoothFrontier(ctx, frontierPts, true);
   ctx.lineTo(vw + 4, vh);
   ctx.closePath();
-  ctx.fillStyle = grad;
+  ctx.fillStyle = grads.curtainGrad;
   ctx.fill();
 
   ctx.save();
   ctx.clip();
-  const sheen = ctx.createLinearGradient(vw * (0.2 + e * 0.25), 0, vw * (0.85 + e * 0.2), vh);
-  sheen.addColorStop(0, 'rgba(229, 211, 175, 0)');
-  sheen.addColorStop(0.48, 'rgba(229, 211, 175, 0.065)');
-  sheen.addColorStop(0.54, 'rgba(229, 211, 175, 0.09)');
-  sheen.addColorStop(0.62, 'rgba(229, 211, 175, 0)');
-  ctx.fillStyle = sheen;
+  ctx.fillStyle = grads.sheenGrad;
   ctx.fillRect(0, 0, vw, vh);
   ctx.restore();
 
   if (e > 0.01 && e < 0.99 && frontierPts.length > 1) {
-    const edgeGrad = ctx.createLinearGradient(0, 0, 0, vh);
-    edgeGrad.addColorStop(0, 'rgba(229, 211, 175, 0.08)');
-    edgeGrad.addColorStop(0.5, 'rgba(229, 211, 175, 0.72)');
-    edgeGrad.addColorStop(1, 'rgba(229, 211, 175, 0.08)');
-
     ctx.beginPath();
-    ctx.moveTo(frontierPts[0].x, frontierPts[0].y);
-    for (let i = 1; i < frontierPts.length; i += 1) {
-      ctx.lineTo(frontierPts[i].x, frontierPts[i].y);
-    }
-    ctx.strokeStyle = edgeGrad;
+    traceSmoothFrontier(ctx, frontierPts, false);
+    ctx.strokeStyle = grads.edgeGrad;
     ctx.lineWidth = 1.6;
     ctx.stroke();
   }
@@ -7100,7 +7167,7 @@ function runLeafWash(dir, durationMs) {
       const t = Math.min(1, (now - start) / durationMs);
       const e = leafBezierEase(t);
       drawLeafWash(canvas, dir, e, sparkles, t);
-      const fade = Math.min(1, t / 0.14, (1 - t) / 0.16);
+      const fade = Math.min(1, t / 0.18, (1 - t) / 0.22);
       for (let i = 0; i < items.length; i += 1) {
         const it = items[i];
         const yNorm = Math.min(0.98, Math.max(0.02, it.yFrac + it.yDrift * e));
@@ -7109,8 +7176,8 @@ function runLeafWash(dir, durationMs) {
         const x = fx + (dir === 1 ? -it.leadPx : it.leadPx) + swayX;
         const y = yNorm * vh;
         const rot = it.r0 + it.spin * e;
-        const scale = 0.9 + Math.sin(e * Math.PI) * 0.18;
-        const flutterX = 0.78 + 0.22 * Math.cos(e * Math.PI * it.flutterFreq + it.phase);
+        const scale = 0.88 + Math.sin(e * Math.PI) * 0.2;
+        const flutterX = 0.76 + 0.24 * Math.cos(e * Math.PI * it.flutterFreq + it.phase);
         it.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${(scale * flutterX).toFixed(3)}, ${scale.toFixed(3)})`;
         it.el.style.opacity = (it.peak * Math.max(0, fade)).toFixed(3);
       }
@@ -7138,7 +7205,8 @@ function buildLeafField(container, options) {
   const isV3 = mode === 'sweep' || mode === 'reveal';
   const rand = leafSeedRandom(mode === 'drift' ? 20261237 : mode === 'splash' ? 20261231 : mode === 'reveal' ? 20261243 : 20261221);
   const sizeScale = isV3 ? Math.min(1.45, Math.max(1, vw / 1000)) : Math.min(1.55, Math.max(0.82, vw / 900 + 0.52));
-  const count = isV3 ? LEAF_NAV_COUNT : mode === 'drift' ? 7 : 14;
+  const navLeafCount = vw < 768 ? LEAF_NAV_COUNT_MOBILE : LEAF_NAV_COUNT_DESKTOP;
+  const count = isV3 ? navLeafCount : mode === 'drift' ? 7 : 14;
   const staggerMs = mode === 'drift' ? 70 : 420;
   const frag = document.createDocumentFragment();
   const anims = [];
@@ -7175,18 +7243,18 @@ function buildLeafField(container, options) {
   for (let i = 0; i < count; i += 1) {
     if (isV3) {
       const depth = pickDepth();
-      const size = (22 + rand() * 18) * sizeScale;
+      const size = (26 + rand() * 24) * sizeScale;
       const variant = pickVariant(rand());
       const el = createLeaf(depth.cls, variant, size, 0, 0);
       const yFrac = (i + 0.35 + rand() * 0.45) / count;
       const yDrift = mode === 'sweep' ? -(0.06 + rand() * 0.1) : (0.06 + rand() * 0.1);
-      const leadPx = (6 + rand() * 32) * sizeScale;
+      const leadPx = (-22 + rand() * 88) * sizeScale;
       const r0 = -45 + rand() * 90;
-      const spin = (rand() < 0.5 ? -1 : 1) * (85 + rand() * 140);
-      const swayAmp = (6 + rand() * 12) * sizeScale;
-      const flutterFreq = 1.6 + rand() * 1.8;
+      const spin = (rand() < 0.5 ? -1 : 1) * (75 + rand() * 130);
+      const swayAmp = (6 + rand() * 14) * sizeScale;
+      const flutterFreq = 1.4 + rand() * 1.6;
       const phase = rand() * Math.PI * 2;
-      const peak = depth.cls === 'is-near' ? 0.96 : depth.cls === 'is-far' ? 0.78 : 0.9;
+      const peak = depth.cls === 'is-near' ? 0.94 : depth.cls === 'is-far' ? 0.62 : 0.84;
       el.style.opacity = '0';
       v3Items.push({ el, yFrac, yDrift, leadPx, r0, spin, swayAmp, flutterFreq, phase, peak });
       continue;
@@ -7482,12 +7550,33 @@ function clearLeafNavTimers() {
 function stopLeafNavFlight() {
   const layer = document.getElementById('leafNavLayer');
   const field = document.getElementById('leafNavField');
+  const backField = document.getElementById('leafNavFieldBack');
+  if (activeShojiTl) {
+    try { activeShojiTl.kill(); } catch (_) { }
+    activeShojiTl = null;
+  }
   if (leafLayerClearTimer) { clearTimeout(leafLayerClearTimer); leafLayerClearTimer = null; }
   stopLeafPaintLoop();
   clearLeafPaint();
-  if (layer) layer.classList.remove('is-running', 'is-priming', 'is-covering', 'is-revealing');
-  if (field) { cancelLeafField(field); field.textContent = ''; }
+  if (layer) layer.classList.remove('is-running', 'is-priming', 'is-covering', 'is-revealing', 'is-crest-visible');
+  document.querySelectorAll('.landing-tab-panel.is-gsap-transitioning').forEach((p) => {
+    p.classList.remove('is-gsap-transitioning');
+    if (window.gsap) window.gsap.set(p, { clearProps: 'transform,opacity' });
+  });
+  if (field) { cancelLeafField(field); field.textContent = ''; field._leafSparkles = null; }
+  if (backField) { cancelLeafField(backField); backField.textContent = ''; }
   leafFlightMode = null;
+}
+
+function getPanelStaggerTargets(panel) {
+  if (!panel) return [];
+  const candidates = Array.from(panel.children).filter((el) => {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.id === 'kprResultCard' || el.classList.contains('kpr-result-card')) return false;
+    const style = window.getComputedStyle(el);
+    return style.display !== 'none' && style.visibility !== 'hidden';
+  });
+  return candidates.slice(0, 3);
 }
 
 function clearLeafPageTurn() {
@@ -7501,43 +7590,384 @@ function clearLeafPageTurn() {
   if (scrollStage) scrollStage.classList.remove('is-page-turning');
 }
 
+function populateShojiLeaves(container, count, isBackLayer, seedBase, dir) {
+  if (!container) return [];
+  const moveDir = dir === -1 ? -1 : 1;
+  const vw = window.innerWidth || document.documentElement.clientWidth || 390;
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  const rand = leafSeedRandom(seedBase);
+  const sizeScale = Math.min(1.45, Math.max(1, vw / 1000));
+  const frag = document.createDocumentFragment();
+  const items = [];
+  container.textContent = '';
+
+  for (let i = 0; i < count; i += 1) {
+    const r = rand();
+    const variant = r > 0.7 ? 'c' : r > 0.35 ? 'b' : 'a';
+    const baseSize = isBackLayer ? (18 + rand() * 14) : (26 + rand() * 24);
+    const size = baseSize * sizeScale;
+    const el = document.createElement('span');
+    el.className = `leaf-nav-leaf ${isBackLayer ? 'is-far' : (r > 0.6 ? 'is-near' : 'is-mid')}`;
+    el.style.setProperty('--leaf-size', `${size.toFixed(1)}px`);
+    el.innerHTML = leafSvgMarkup(variant);
+    el.style.color = variant === 'c' ? LEAF_COLOR_HIGHLIGHT : variant === 'b' ? LEAF_COLOR_NATURAL : LEAF_COLOR_DEEP;
+    el.style.opacity = '0';
+    frag.appendChild(el);
+
+    const startX = moveDir === 1
+      ? (vw + 40 + rand() * (vw * 0.42))
+      : -(60 + rand() * (vw * 0.35));
+    const endX = moveDir === 1
+      ? -(60 + rand() * (vw * 0.35))
+      : (vw + 40 + rand() * (vw * 0.42));
+    const startY = vh * (0.04 + ((i + rand() * 0.7) / count) * 0.92);
+    const driftY = (rand() - 0.5) * vh * 0.24;
+    const r0 = -55 + rand() * 110;
+    const spin = (rand() < 0.5 ? -1 : 1) * (110 + rand() * 160);
+    const rotX = isBackLayer ? 0 : (rand() - 0.5) * 34;
+    const rotY = isBackLayer ? 0 : (rand() - 0.5) * 42;
+    const peak = isBackLayer ? (0.42 + rand() * 0.16) : (0.78 + rand() * 0.18);
+    const flutterX = 0.65 + rand() * 0.35;
+    const delay = (i / count) * 0.56 + rand() * 0.16;
+    const dur = 1.0 + rand() * 0.52;
+    items.push({ el, startX, endX, startY, driftY, r0, spin, rotX, rotY, peak, flutterX, delay, dur });
+  }
+  container.appendChild(frag);
+  return items;
+}
+
+function startShojiDustLoop(durationSec, sparkles, dir) {
+  stopLeafPaintLoop();
+  const moveDir = dir === -1 ? -1 : 1;
+  const canvas = document.getElementById('leafNavPaint');
+  if (!canvas || !sparkles || !sparkles.length) return;
+  const vw = window.innerWidth || document.documentElement.clientWidth || 390;
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  canvas.width = Math.round(vw * dpr);
+  canvas.height = Math.round(vh * dpr);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const start = performance.now();
+  const totalMs = durationSec * 1000;
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / totalMs);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, vw, vh);
+    const fade = Math.sin(Math.PI * t);
+    for (let i = 0; i < sparkles.length; i += 1) {
+      const sp = sparkles[i];
+      const p = (t + sp.offset) % 1;
+      const sx = moveDir === 1 ? vw * (1.06 - p * 1.12) : vw * (-0.06 + p * 1.12);
+      const sy = vh * sp.yFrac + Math.sin(p * Math.PI * 2 + sp.phase) * 18;
+      const alpha = sp.alpha * fade;
+      if (alpha <= 0.01) continue;
+      ctx.beginPath();
+      ctx.arc(sx, sy, sp.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(229, 211, 175, ${alpha.toFixed(3)})`;
+      ctx.fill();
+    }
+    if (t < 1) {
+      leafPaintRaf = requestAnimationFrame(tick);
+    } else {
+      leafPaintRaf = null;
+      ctx.clearRect(0, 0, vw, vh);
+    }
+  };
+  leafPaintRaf = requestAnimationFrame(tick);
+}
+
+function runShojiGsapTransition(tabName, btnEl) {
+  const gsap = window.gsap;
+  const layer = document.getElementById('leafNavLayer');
+  const curtain = document.getElementById('shojiCurtain');
+  const blades = curtain ? curtain.querySelectorAll('.shoji-blade') : null;
+  const sheens = curtain ? curtain.querySelectorAll('.shoji-blade-sheen') : null;
+  const crest = document.getElementById('leafNavCrest');
+  const crestDest = document.getElementById('leafNavCrestDest');
+  const crestSub = document.getElementById('leafNavCrestSub');
+  const crestRule = crest ? crest.querySelector('.leaf-nav-crest-rule') : null;
+  const crestLogo = crest ? crest.querySelector('.leaf-nav-crest-logo') : null;
+  const crestBrand = crest ? crest.querySelector('.leaf-nav-crest-brand') : null;
+  const rectOuter = crest ? crest.querySelector('.crest-rect-outer') : null;
+  const rectInner = crest ? crest.querySelector('.crest-rect-inner') : null;
+  const backField = document.getElementById('leafNavFieldBack');
+  const frontField = document.getElementById('leafNavField');
+  const srStatus = document.getElementById('leafNavSr');
+
+  if (!gsap || !layer || !blades || !blades.length) {
+    return null;
+  }
+
+  const oldPanel = document.querySelector('.landing-tab-panel.is-active');
+  const oldTabName = oldPanel && oldPanel.id ? oldPanel.id.replace(/^panel/, '') : 'Beranda';
+  const norm = normalizeLandingTab(tabName);
+  const dir = getLeafTabDirection(oldTabName, norm);
+  const orderedBlades = dir === 1 ? Array.from(blades) : Array.from(blades).reverse();
+  const orderedSheens = sheens && sheens.length
+    ? (dir === 1 ? Array.from(sheens) : Array.from(sheens).reverse())
+    : [];
+
+  const meta = LEAF_TAB_META[norm] || { title: LEAF_TAB_LABELS[norm] || norm, sub: 'The Park Townhouse' };
+  if (crestDest) crestDest.textContent = meta.title;
+  if (crestSub) crestSub.textContent = meta.sub;
+  if (srStatus) srStatus.textContent = `Menampilkan ${meta.title}`;
+
+  const vw = window.innerWidth || document.documentElement.clientWidth || 390;
+  const isMobile = vw < 768;
+  const backItems = populateShojiLeaves(backField, isMobile ? 10 : 14, true, 20261251, dir);
+  const frontItems = populateShojiLeaves(frontField, isMobile ? 18 : 24, false, 20261257, dir);
+
+  const rand = leafSeedRandom(20261263);
+  const sparkles = [];
+  for (let i = 0; i < 22; i += 1) {
+    sparkles.push({
+      yFrac: 0.08 + rand() * 0.84,
+      offset: rand() * 0.35,
+      phase: rand() * Math.PI * 2,
+      radius: 1.0 + rand() * 1.6,
+      alpha: 0.32 + rand() * 0.45
+    });
+  }
+
+  layer.classList.add('is-running', 'is-covering');
+  layer.classList.remove('is-revealing');
+
+  [rectOuter, rectInner].forEach((r) => {
+    if (!r || typeof r.getTotalLength !== 'function') return;
+    const len = r.getTotalLength();
+    gsap.set(r, { strokeDasharray: len, strokeDashoffset: len });
+  });
+
+  gsap.set(orderedBlades, {
+    x: dir * (vw + 72),
+    z: -42,
+    rotateY: dir * 10,
+    transformPerspective: 1400,
+    force3D: true
+  });
+  if (orderedSheens.length) gsap.set(orderedSheens, { xPercent: dir * -45 });
+  if (crest) gsap.set(crest, { opacity: 1, z: 36, scale: 0.94, transformPerspective: 1000, force3D: true });
+  if (crestLogo) gsap.set(crestLogo, { opacity: 0, y: 10, scale: 0.9 });
+  if (crestBrand) gsap.set(crestBrand, { opacity: 0, y: 8 });
+  if (crestRule) gsap.set(crestRule, { scaleX: 0 });
+  if (crestDest) gsap.set(crestDest, { yPercent: 115, opacity: 0 });
+  if (crestSub) gsap.set(crestSub, { yPercent: 115, opacity: 0 });
+
+  return new Promise((resolve) => {
+    let staggerTargets = [];
+    const tl = gsap.timeline({
+      onComplete: () => {
+        activeShojiTl = null;
+        if (oldPanel) {
+          oldPanel.classList.remove('is-gsap-transitioning');
+          gsap.set(oldPanel, { clearProps: 'transform,opacity' });
+        }
+        const newPanel = document.getElementById(`panel${norm}`);
+        if (newPanel) {
+          newPanel.classList.remove('is-gsap-transitioning');
+          gsap.set(newPanel, { clearProps: 'transform,opacity' });
+        }
+        if (staggerTargets.length) {
+          gsap.set(staggerTargets, { clearProps: 'transform,opacity' });
+        }
+        resolve();
+      }
+    });
+    activeShojiTl = tl;
+    startShojiDustLoop(1.85, sparkles, dir);
+
+    if (oldPanel) {
+      oldPanel.classList.add('is-gsap-transitioning');
+      tl.to(oldPanel, {
+        transformPerspective: 1200,
+        z: -88,
+        scale: 0.94,
+        x: dir * -30,
+        rotateY: dir * 4.5,
+        opacity: 0.42,
+        duration: 0.58,
+        ease: 'power2.inOut',
+        force3D: true
+      }, 0);
+    }
+
+    tl.to(orderedBlades, {
+      x: 0,
+      z: 0,
+      rotateY: 0,
+      duration: 0.62,
+      stagger: 0.075,
+      ease: 'power3.inOut',
+      force3D: true
+    }, 0);
+
+    if (orderedSheens.length) {
+      tl.to(orderedSheens, { xPercent: dir * 45, duration: 1.35, ease: 'sine.inOut', stagger: 0.075 }, 0.14);
+    }
+
+    const animateLeaves = (items) => {
+      items.forEach((it) => {
+        tl.fromTo(it.el,
+          {
+            x: it.startX,
+            y: it.startY,
+            rotation: it.r0,
+            rotationX: -it.rotX,
+            rotationY: -it.rotY,
+            scaleX: it.flutterX,
+            scaleY: 0.92,
+            opacity: 0
+          },
+          {
+            x: it.endX,
+            y: it.startY + it.driftY,
+            rotation: it.r0 + it.spin,
+            rotationX: it.rotX,
+            rotationY: it.rotY,
+            scaleX: 1,
+            scaleY: 1,
+            keyframes: {
+              opacity: [0, it.peak, it.peak * 0.9, 0]
+            },
+            duration: it.dur,
+            ease: 'sine.inOut',
+            force3D: true
+          },
+          it.delay
+        );
+      });
+    };
+    animateLeaves(backItems);
+    animateLeaves(frontItems);
+
+    const coverEnd = 0.70;
+    tl.add(() => {
+      if (oldPanel) {
+        oldPanel.classList.remove('is-gsap-transitioning');
+        gsap.set(oldPanel, { clearProps: 'transform,opacity' });
+      }
+      applyLandingTabSwitch(tabName, btnEl);
+      const newPanel = document.getElementById(`panel${norm}`);
+      if (newPanel) {
+        newPanel.classList.add('is-gsap-transitioning');
+        gsap.set(newPanel, {
+          transformPerspective: 1200,
+          z: -54,
+          scale: 0.97,
+          x: dir * 28,
+          rotateY: dir * -3.5,
+          opacity: 0,
+          force3D: true
+        });
+        staggerTargets = getPanelStaggerTargets(newPanel);
+        if (staggerTargets.length) {
+          gsap.set(staggerTargets, { y: 16, opacity: 0.45, force3D: true });
+        }
+      }
+      layer.classList.remove('is-covering');
+      layer.classList.add('is-revealing');
+    }, coverEnd);
+
+    if (crest) tl.to(crest, { z: 0, scale: 1, duration: 0.56, ease: 'power2.out' }, 0.42);
+    if (rectOuter) tl.to(rectOuter, { strokeDashoffset: 0, duration: 0.48, ease: 'power2.out' }, 0.42);
+    if (rectInner) tl.to(rectInner, { strokeDashoffset: 0, duration: 0.48, ease: 'power2.out' }, 0.48);
+    if (crestLogo) tl.to(crestLogo, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: 'power2.out' }, 0.48);
+    if (crestBrand) tl.to(crestBrand, { opacity: 1, y: 0, duration: 0.34, ease: 'power2.out' }, 0.52);
+    if (crestRule) tl.to(crestRule, { scaleX: 1, duration: 0.4, ease: 'power2.out' }, 0.56);
+    if (crestDest) tl.to(crestDest, { yPercent: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0.58);
+    if (crestSub) tl.to(crestSub, { yPercent: 0, opacity: 1, duration: 0.36, ease: 'power3.out' }, 0.64);
+
+    const revealStart = 0.98;
+    if (crestDest) tl.to(crestDest, { yPercent: -105, opacity: 0, duration: 0.28, ease: 'power2.in' }, revealStart);
+    if (crestSub) tl.to(crestSub, { yPercent: -105, opacity: 0, duration: 0.26, ease: 'power2.in' }, revealStart);
+    if (crest) tl.to(crest, { opacity: 0, z: -24, scale: 0.97, duration: 0.32, ease: 'power2.in' }, revealStart + 0.04);
+
+    tl.to(orderedBlades, {
+      x: dir * -(vw + 72),
+      z: 32,
+      rotateY: dir * -9,
+      duration: 0.68,
+      stagger: 0.07,
+      ease: 'power3.inOut',
+      force3D: true
+    }, revealStart + 0.05);
+
+    tl.add(() => {
+      const newPanel = document.getElementById(`panel${norm}`);
+      if (newPanel) {
+        gsap.to(newPanel, {
+          z: 0,
+          scale: 1,
+          x: 0,
+          rotateY: 0,
+          opacity: 1,
+          duration: 0.66,
+          ease: 'power3.out',
+          force3D: true
+        });
+      }
+      if (staggerTargets.length) {
+        gsap.to(staggerTargets, {
+          y: 0,
+          opacity: 1,
+          duration: 0.46,
+          stagger: 0.065,
+          delay: 0.08,
+          ease: 'power2.out',
+          force3D: true
+        });
+      }
+    }, revealStart + 0.12);
+  });
+}
+
 async function runLeafTabTransition(tabName, btnEl) {
   const layer = document.getElementById('leafNavLayer');
   const field = document.getElementById('leafNavField');
+  const backField = document.getElementById('leafNavFieldBack');
   const crestDest = document.getElementById('leafNavCrestDest');
+  const srStatus = document.getElementById('leafNavSr');
   const scrollStage = document.getElementById('landingScrollContent');
   const norm = normalizeLandingTab(tabName);
-  if (crestDest) crestDest.textContent = LEAF_TAB_LABELS[norm] || norm;
+  const label = LEAF_TAB_LABELS[norm] || norm;
+  if (crestDest) crestDest.textContent = label;
+  if (srStatus) srStatus.textContent = `Menampilkan ${label}`;
 
   leafTransitionRunning = true;
   let crestHideTimer = null;
   let enterClearTimer = null;
   try {
-    if (scrollStage) scrollStage.classList.add('is-curtain-leaving');
-    await playLeafCover();
-    if (layer) layer.classList.add('is-crest-visible');
-    if (scrollStage) scrollStage.classList.remove('is-curtain-leaving');
+    if (typeof window.gsap !== 'undefined') {
+      await runShojiGsapTransition(tabName, btnEl);
+    } else {
+      if (scrollStage) scrollStage.classList.add('is-curtain-leaving');
+      await playLeafCover();
+      if (layer) layer.classList.add('is-crest-visible');
+      if (scrollStage) scrollStage.classList.remove('is-curtain-leaving');
 
-    applyLandingTabSwitch(tabName, btnEl);
+      applyLandingTabSwitch(tabName, btnEl);
 
-    const enteringPanel = document.getElementById(`panel${norm}`);
-    if (enteringPanel) {
-      enteringPanel.classList.remove('is-curtain-entering');
-      void enteringPanel.offsetWidth;
-      enteringPanel.classList.add('is-curtain-entering');
-    }
-
-    await new Promise((r) => setTimeout(r, LEAF_PEAK_HOLD_MS));
-    crestHideTimer = setTimeout(() => {
-      if (layer) layer.classList.remove('is-crest-visible');
-    }, 140);
-
-    await playLeafReveal();
-
-    if (enteringPanel) {
-      enterClearTimer = setTimeout(() => {
+      const enteringPanel = document.getElementById(`panel${norm}`);
+      if (enteringPanel) {
         enteringPanel.classList.remove('is-curtain-entering');
-      }, 120);
+        void enteringPanel.offsetWidth;
+        enteringPanel.classList.add('is-curtain-entering');
+      }
+
+      await new Promise((r) => setTimeout(r, LEAF_PEAK_HOLD_MS));
+      crestHideTimer = setTimeout(() => {
+        if (layer) layer.classList.remove('is-crest-visible');
+      }, 140);
+
+      await playLeafReveal();
+
+      if (enteringPanel) {
+        enterClearTimer = setTimeout(() => {
+          enteringPanel.classList.remove('is-curtain-entering');
+        }, 120);
+      }
     }
   } catch (_) {
     stopLeafNavFlight();
@@ -7550,6 +7980,7 @@ async function runLeafTabTransition(tabName, btnEl) {
     if (scrollStage) scrollStage.classList.remove('is-curtain-leaving');
     if (layer) layer.classList.remove('is-running', 'is-covering', 'is-revealing', 'is-crest-visible');
     if (field) { cancelLeafField(field); field.textContent = ''; field._leafSparkles = null; }
+    if (backField) { cancelLeafField(backField); backField.textContent = ''; }
     leafFlightMode = null;
     if (leafPendingTab) {
       const next = leafPendingTab;
@@ -8735,17 +9166,18 @@ function renderBerandaHomeSiteplan(clusterKey) {
   overlayEl.innerHTML = data.lots.map((lot) => {
     const isLocked = isLotLockedStatus(lot.status);
     const compact = !!lot.compact;
-    const sizeStyle = (lot.w && lot.h) ? `width: ${lot.w}%; height: ${lot.h}%;` : '';
+    const meta = getSiteplanLotRenderMeta(lot);
     const statusLabel = String(lot.status || '').split('·')[0].trim();
     const label = lot.markerLabel || lot.id;
     return `
       <button type="button"
-        class="siteplan-lot-marker ${compact ? 'is-compact-lot ' : ''}${lot.isPink ? 'is-pink-lot ' : ''}${siteplanStatusClass(lot.status)} ${isLocked ? 'is-status-locked' : ''}"
-        style="left: ${lot.x}%; top: ${lot.y}%; ${sizeStyle}"
+        class="siteplan-lot-marker ${compact ? 'is-compact-lot ' : ''}${meta.extraClass ? meta.extraClass + ' ' : ''}${lot.isPink ? 'is-pink-lot ' : ''}${siteplanStatusClass(lot.status)} ${isLocked ? 'is-status-locked' : ''}"
+        style="${meta.style}"
         onclick="openSiteplanPageForLot('${cluster}', '${lot.id}')"
         data-lot-id="${lot.id}"
         title="${lot.name} (${lot.status})"
         aria-label="Kavling ${lot.id}, ${statusLabel}. Buka site plan lengkap">
+        ${meta.outlineHtml}
         <span class="marker-id">${label}</span>
       </button>
     `;
@@ -15198,20 +15630,21 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
     const matchClass = hasPkgFilter ? (isMatch ? 'is-pkg-match' : 'is-pkg-dimmed') : '';
     const activeClass = lot.id === inspectedLotNumber ? 'is-active' : '';
     const clusterClass = (lot.isPink) ? 'is-pink-lot' : '';
-    const sizeStyle = (lot.w && lot.h) ? `width: ${lot.w}%; height: ${lot.h}%;` : '';
+    const meta = getSiteplanLotRenderMeta(lot);
     const label = lot.markerLabel || lot.id;
     const lotTitle = isDimmed
       ? `Kavling ${lot.id} di luar paket aktif`
       : `${lot.name} (${lot.status}) · ${lot.area}`;
 
     return `
-      <button class="siteplan-lot-marker ${clusterClass} ${compact ? 'is-compact-lot' : ''} ${statusClass} ${isLocked ? 'is-status-locked' : ''} ${activeClass} ${matchClass}"
-        style="left: ${lot.x}%; top: ${lot.y}%; ${sizeStyle}"
+      <button class="siteplan-lot-marker ${clusterClass} ${compact ? 'is-compact-lot' : ''} ${meta.extraClass} ${statusClass} ${isLocked ? 'is-status-locked' : ''} ${activeClass} ${matchClass}"
+        style="${meta.style}"
         onclick="handleSiteplanLotClick('${lot.id}', '${cluster}')"
         type="button"
         ${isDimmed ? 'disabled aria-disabled="true"' : ''}
         data-lot-id="${lot.id}"
         title="${lotTitle}">
+        ${meta.outlineHtml}
         <span class="marker-id">${label}</span>
         ${!compact && lot.area ? `<span class="marker-sub">${lot.area}</span>` : ''}
       </button>
@@ -15236,7 +15669,7 @@ function renderBerandaMasterplanSiteplan(clusterKey) {
         type="button"
         ${isDimmed ? 'disabled aria-disabled="true"' : ''}
         title="Kavling ${lot.id} · ${lot.status}">
-        ${lot.markerLabel || lot.id} · ${lot.area} ${hasPkgFilter && isMatch ? '*' : ''}
+        ${lot.markerLabel || lot.id} · ${lot.area}
       </button>
     `;
   }).join('');
@@ -21243,17 +21676,18 @@ function renderPkgSiteplanDropdownContent(tier, selectedCluster = null, selected
     const isMatch = isLotMatchingPackage(activeCluster, lot.id, tier);
     const isLocked = isLotLockedStatus(lot.status);
     const activeClass = activeLot && lot.id === activeLot.id ? 'is-active' : '';
-    const sizeStyle = (lot.w && lot.h) ? `width: ${lot.w}%; height: ${lot.h}%;` : '';
+    const meta = getSiteplanLotRenderMeta(lot);
     const lotTitle = isMatch
       ? `Kavling ${lot.name} (${lot.status})`
       : `Kavling ${lot.id} di luar paket aktif`;
     return `
-      <button type="button" class="siteplan-lot-marker psd-map-marker ${siteplanStatusClass(lot.status)} ${isLocked ? 'is-status-locked' : ''} ${activeClass} ${isMatch ? 'is-pkg-match' : 'is-pkg-dimmed'}"
-        style="left: ${lot.x}%; top: ${lot.y}%; ${sizeStyle}"
+      <button type="button" class="siteplan-lot-marker psd-map-marker ${meta.extraClass} ${siteplanStatusClass(lot.status)} ${isLocked ? 'is-status-locked' : ''} ${activeClass} ${isMatch ? 'is-pkg-match' : 'is-pkg-dimmed'}"
+        style="${meta.style}"
         onclick="selectPkgSiteplanLot('${tier}', '${activeCluster}', '${lot.id}', this)"
         ${isMatch ? '' : 'disabled aria-disabled="true"'}
         data-lot-id="${lot.id}"
         title="${lotTitle}">
+        ${meta.outlineHtml}
         <span class="marker-id">${lot.markerLabel || lot.id}</span>
       </button>
     `;

@@ -19,10 +19,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css" />
-  <link rel="stylesheet" href="styles.css?v=20261224_luxury_nav_transition" />
-  <link rel="stylesheet" href="styles.css?v=20261224_luxury_nav_transition" />
-  <link rel="stylesheet" href="styles.css?v=20261224_luxury_nav_transition" />
-  <link rel="stylesheet" href="styles.css?v=20261224_luxury_nav_transition" />
+  <link rel="stylesheet" href="styles.css?v=20261224_shoji_3d_depth" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -73,14 +70,27 @@ LEAF CURTAIN NAVIGATION TRANSITION + FIRST-VISIT SPLASH
         </linearGradient>
       </defs>
     </svg>
+    <div class="shoji-curtain" id="shojiCurtain" aria-hidden="true">
+      <div class="shoji-blade shoji-blade--1"><span class="shoji-blade-lattice"></span><span class="shoji-blade-sheen"></span><span class="shoji-blade-edge"></span><span class="shoji-blade-edge is-right"></span></div>
+      <div class="shoji-blade shoji-blade--2"><span class="shoji-blade-lattice"></span><span class="shoji-blade-sheen"></span><span class="shoji-blade-edge"></span><span class="shoji-blade-edge is-right"></span></div>
+      <div class="shoji-blade shoji-blade--3"><span class="shoji-blade-lattice"></span><span class="shoji-blade-sheen"></span><span class="shoji-blade-edge"></span><span class="shoji-blade-edge is-right"></span></div>
+    </div>
+    <div class="leaf-nav-field is-back" id="leafNavFieldBack"></div>
     <canvas class="leaf-nav-paint" id="leafNavPaint" aria-hidden="true"></canvas>
     <div class="leaf-nav-crest" id="leafNavCrest">
+      <svg class="leaf-nav-crest-svgframe" viewBox="0 0 320 184" aria-hidden="true" focusable="false">
+        <rect class="crest-rect-outer" x="2" y="2" width="316" height="180" rx="12" />
+        <rect class="crest-rect-inner" x="9" y="9" width="302" height="166" rx="8" />
+      </svg>
+      <img src="assets/drive/logo-tpt.png" alt="" class="leaf-nav-crest-logo" width="42" height="42" />
       <span class="leaf-nav-crest-brand">THE PARK TOWNHOUSE</span>
       <span class="leaf-nav-crest-rule" aria-hidden="true"></span>
-      <span class="leaf-nav-crest-dest" id="leafNavCrestDest">BERANDA</span>
+      <div class="leaf-nav-crest-mask"><span class="leaf-nav-crest-dest" id="leafNavCrestDest">BERANDA</span></div>
+      <div class="leaf-nav-crest-mask"><span class="leaf-nav-crest-sub" id="leafNavCrestSub">Hunian Japandi Sukoharjo</span></div>
     </div>
     <div class="leaf-nav-field" id="leafNavField"></div>
   </div>
+  <span class="leaf-splash-sr" id="leafNavSr" aria-live="polite"></span>
   <div class="leaf-splash" id="leafSplash" aria-hidden="true" role="status" aria-live="polite">
     <div class="leaf-splash-field" id="leafSplashField"></div>
     <div class="leaf-splash-brand">
@@ -5906,7 +5916,8 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
   <script src="assets/leaflet/leaflet.js"></script>
   <script src="assets/leaflet/leaflet.markercluster.js"></script>
-  <script src="app.js?v=20261224_luxury_nav_transition" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="app.js?v=20261224_shoji_3d_depth" defer></script>
 </body>
 
 </html>

@@ -230,3 +230,38 @@
 - Changes: `index.html` menambah `.leaf-nav-crest` (wordmark dan label tujuan) serta memperbarui query aset ke `v=20261224_luxury_nav_transition`. `styles.css` menata `.leaf-nav-crest`, drop-shadow daun per kedalaman, serta gerak keluar/masuk panel (`is-curtain-leaving`, `is-curtain-entering`). `app.js` menambah tirai berlapis (sheer veil, forest green curtain, kilau diagonal, garis tepi gold), 18 partikel debu emas, 20 daun dengan flutter 3D, dan koreografi crest tujuan.
 - Verification: `node --check app.js` dan `node css_check.js` (`{ depth: 0, bad: [], bytes: 1115472 }`) lulus; verifikasi visual localhost menunggu pengguna menjalankan server.
 - Status: done
+
+### [2026-12-24] Progress #465: Perlambat tempo transisi menu, perbanyak daun, dan optimalkan performa GPU
+
+- Context: Pengguna meminta animasi transisi lebih lambat, lebih megah, lebih banyak daun, serta lebih smooth dan ringan di akses.
+- Changes: `index.html` menambah `.leaf-nav-frame`, `#leafNavSr` (`aria-live="polite"`), dan update query aset ke `v=20261224_luxury_nav_v2`. `styles.css` menata `.leaf-nav-frame`, stagger `.leaf-nav-crest`, menghapus filter SVG mahal per-frame agar pure GPU, dan menyelaraskan durasi panel (`0.72s` / `0.86s`). `app.js` memperlambat tempo (`820ms` cover, `220ms` hold, `980ms` reveal) dengan easing quartic halus, cache gradient kanvas, kurva `quadraticCurveTo` (24 langkah, DPR max 1.5), serta memperbanyak daun menjadi 28 (mobile) / 38 (desktop) yang tersebar di dua lapis gelombang.
+- Verification: `node --check app.js` dan `node css_check.js` (`{ depth: 0, bad: [], bytes: 1116002 }`) lulus.
+- Status: done
+
+### [2026-12-24] Progress #466: Perbaiki subpath canvas traceSmoothFrontier agar tirai menutup layar penuh
+
+- Context: Screenshot uji lokal menunjukkan tirai hijau membentuk segitiga diagonal karena `traceSmoothFrontier` memanggil `ctx.moveTo` setelah `ctx.moveTo(vw + 4, 0)`, memutus subpath poligon.
+- Changes: `app.js` menambah parameter `connectFromCurrent` pada `traceSmoothFrontier` (`ctx.lineTo` untuk poligon tirai dan `ctx.moveTo` untuk stroke garis tepi emas) serta memperkaya variasi ukuran daun (`26px - 50px`).
+- Verification: `node --check app.js` dan `node css_check.js` siap dijalankan.
+- Status: done
+
+### [2026-12-24] Progress #467: Selaraskan koordinat, rotasi, dan poligon kavling Site Plan (Nagoya, Osaka, Tokyo)
+
+- Context: Kotak kavling pada Site Plan sebelumnya tegak lurus (0 deg) sehingga bergeser dari garis batas gambar pada klaster miring (Osaka, Tokyo) dan sudut trapesium (Tokyo B.3, B.7).
+- Changes: `app.js` mengkalibrasi koordinat `SITEPLAN_DATA` untuk Tokyo (`rot: 5.8` dan `poly` trapesium `B.3`/`B.7`), Osaka (`rot: 4.3` pada `A.1`-`A.9`), dan Nagoya (`A.01`-`B.07`), serta menambah helper terpusat `getSiteplanLotRenderMeta(lot)` untuk keempat renderer site plan. `styles.css` mempertahankan `--lot-rot` saat hover/active serta menata `.is-poly-lot` dan `.lot-poly-outline`. `index.html` memperbarui query aset ke `v=20261224_siteplan_align`.
+- Verification: `node --check app.js` dan `node css_check.js` (`{ depth: 0, bad: [], bytes: 1116863 }`) lulus.
+- Status: done
+
+### [2026-12-24] Progress #468: Seragamkan layout card unit pada tab Platinum, Diamond, dan Gold dengan tab Semua
+
+- Context: Saat memilih tab paket (Platinum, Diamond, Gold), marker site plan kehilangan rotasi (`--lot-rot`), pill kavling berubah warna/menambah tanda `*`, dan card paket memiliki warna gradasi berbeda.
+- Changes: `app.js` menghapus tanda `*` pada `.kavling-pill-btn`. `styles.css` mempertahankan `rotate(var(--lot-rot, 0deg))` dan ukuran alami tanpa `scale(0.94)` maupun animasi `pulsePkgMatch` pada `.siteplan-lot-marker.is-pkg-match` / `.is-pkg-dimmed`, menyeragamkan `.kavling-pill-btn.is-pkg-match` dengan target sentuh >= 44px, serta menyatukan permukaan `.katalog-pkg-card` (`#ffffff`, border `#e6dfd2`). `index.html` memperbarui query aset ke `v=20261224_pkg_card_uniform`.
+- Verification: `node --check app.js` dan `node css_check.js` (`{ depth: 0, bad: [], bytes: 1114933 }`) lulus.
+- Status: done
+
+### [2026-12-24] Progress #469: Perombakan transisi antar-menu Shoji 3D berarah dengan GSAP
+
+- Context: Transisi antar-menu sebelumnya terasa flat karena gerak 2D searah tanpa kedalaman 3D, orientasi arah tab, maupun koreografi masuk konten.
+- Changes: `index.html` menghapus duplikasi link `styles.css`, menambah `.shoji-blade-edge.is-right`, dan memperbarui query aset ke `v=20261224_shoji_3d_depth`. `styles.css` menambah `perspective: 1400px`, `preserve-3d`, bayangan bilah ganda, dan `.landing-tab-panel.is-gsap-transitioning`. `app.js` menambah `LEAF_TAB_ORDER`, `getLeafTabDirection`, `getPanelStaggerTargets`, flutter daun 3D, serta `runShojiGsapTransition` berarah dengan pushback/arrival 3D dan stagger konten atas.
+- Verification: `node --check app.js`, `node --check server.js`, `node css_check.js` (`{ depth: 0, bad: [], bytes: 1117378 }`), dan verifikasi hook DOM/CSS/JS lulus.
+- Status: done
