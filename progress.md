@@ -391,3 +391,10 @@
 - Changes: `app.js` mengizinkan `Mitra` pada navbar desktop. `styles.css` mengubah header subpage pendaftaran Mitra di desktop menjadi sticky di dalam area scroll tepat di bawah navbar, menghapus padding-top 77px khusus desktop agar tidak ada celah, dan mempertahankan header fixed mobile. `index.html` memperbarui query `styles.css` dan `app.js`.
 - Verification: `node --check app.js`, `node --check server.js` lulus; `node css_check.js` `{ depth: 0, bad: [], bytes: 1183799 }`. Playwright Chrome 768/900/1024/1280/1440px: navbar grid tampil di Hub dan pendaftaran, header sekunder mulai tepat di bawah navbar tanpa tumpang tindih, overflow 0, error 0. Mobile 390px: navbar tetap tersembunyi, header fixed dan padding 77px tidak berubah, overflow 0.
 - Status: done
+
+### [2026-12-29] Progress #488: Satukan navbar desktop halaman Mitra dan pendaftaran
+
+- Context: Header subpage pendaftaran Mitra tampil sebagai bar hijau kedua di bawah navbar desktop sehingga terlihat bertumpuk.
+- Changes: `index.html` menambah tombol kembali khusus desktop di dalam halaman pendaftaran Mitra dan memperbarui query `styles.css`. `styles.css` menyembunyikan header subpage pendaftaran pada desktop, menghapus padding-top 77px, dan menampilkan tombol pil Kembali ke Info Kemitraan di atas kartu. Mobile tetap memakai header subpage fixed dengan tombol kembali bawaan.
+- Verification: `node --check app.js`, `node --check server.js` lulus; `node css_check.js` `{ depth: 0, bad: [], bytes: 1184380 }`. Playwright Chrome 768/900/1024/1280/1440px: hanya satu header terlihat di Hub dan pendaftaran, tombol kembali desktop aktif dan mengembalikan ke Hub via transisi shoji, overflow 0, error 0. Mobile 360/390/414px: navbar tersembunyi, header subpage tetap tampil, tombol kembali desktop tersembunyi, overflow 0.
+- Status: done

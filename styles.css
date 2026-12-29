@@ -50246,6 +50246,10 @@ body {
     color: #556b60 !important;
   }
 
+#panelMitra .mitra-register-view .btn-register-back-desktop {
+  display: none;
+}
+
 /* Desktop keeps the mobile visual language in a fluid auto layout */
 @media (min-width: 768px) {
   #panelMitra .mitra-register-view {
@@ -50253,7 +50257,7 @@ body {
     max-width: none !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
-    padding-top: 0 !important;
+    padding-top: 20px !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
     box-sizing: border-box !important;
@@ -50264,18 +50268,36 @@ body {
   }
 
   #panelMitra .mitra-register-view .mitra-subpage-header {
-    position: sticky !important;
-    top: 0 !important;
-    display: flex !important;
-    left: auto !important;
-    right: auto !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 0 4px !important;
+    display: none !important;
   }
 
-  #panelMitra .mitra-register-view .mitra-subpage-header .fasilitas-nav-title {
-    font-size: 17px !important;
+  #panelMitra .mitra-register-view .btn-register-back-desktop {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px 0 10px;
+    margin: 0 0 14px;
+    border: 1px solid #d9d4c7;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #11332a;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  #panelMitra .mitra-register-view .btn-register-back-desktop:hover {
+    background: #f7f4ec;
+    border-color: #bfc7bf;
+  }
+
+  #panelMitra .mitra-register-view .btn-register-back-desktop:focus-visible {
+    outline: 2px solid #11332a;
+    outline-offset: 2px;
   }
 
   #panelMitra .mitra-register-view .reg-guidance-card,
