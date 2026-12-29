@@ -51857,3 +51857,355 @@ body {
     aspect-ratio: auto;
   }
 }
+
+/* ==========================================================================
+   TRANSPARENT NAVIGATION FRAMES WITH CREAM COMPONENTS ON EVERY PAGE
+   Frame surfaces stay transparent; every navigation label, icon, badge, and
+   control uses #f7ecd6 so all pages share one navbar treatment.
+   ========================================================================== */
+.landing-navbar,
+.landing-navbar.is-scrolled,
+.landing-bottom-bar,
+.landing-bottom-bar.is-visible,
+.fasilitas-subpage-header,
+.siteplan-navbar-header,
+.unit-navbar-header,
+.surat-navbar-header,
+.unit-detail-floating-header,
+.mitra-subpage-header,
+.salesos-subpage-header,
+.persona-subpage-header,
+.saved-page-topbar,
+.saved-units-page .saved-page-topbar,
+.auth-topbar,
+.bw-topbar,
+.top-header,
+.room-bottom-bar,
+#phoneShell .landing-navbar,
+#phoneShell .landing-navbar.is-scrolled,
+#phoneShell .landing-bottom-bar,
+#phoneShell .landing-bottom-bar.is-visible,
+#phoneShell .fasilitas-subpage-header,
+#panelSitePlan .siteplan-navbar-header,
+#phoneShell .siteplan-navbar-header,
+#phoneShell .unit-navbar-header,
+#phoneShell .surat-navbar-header,
+#phoneShell .unit-detail-floating-header,
+#phoneShell .mitra-subpage-header,
+#phoneShell .salesos-subpage-header,
+#phoneShell .persona-subpage-header,
+#phoneShell .saved-page-topbar,
+#phoneShell .auth-topbar,
+#phoneShell .top-header,
+#phoneShell .room-bottom-bar {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  border-top-color: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Landing navbar labels, links, and action glyphs */
+.landing-navbar .brand-name,
+.landing-navbar .brand-loc,
+.landing-navbar .landing-desktop-nav-link,
+.landing-navbar .landing-desktop-nav-link:hover,
+.landing-navbar .landing-desktop-nav-link.is-active,
+.landing-navbar .landing-desktop-nav-link:focus-visible,
+.landing-navbar .landing-bookmark-btn,
+.landing-navbar .landing-bookmark-btn:hover,
+.landing-navbar .landing-bookmark-btn:focus-visible,
+.landing-navbar .landing-bookmark-btn.is-active,
+.landing-navbar .landing-bookmark-btn.has-saved,
+.landing-navbar .landing-bookmark-btn:not(.has-saved),
+.landing-navbar .landing-guide-btn,
+.landing-navbar .global-share-btn,
+.landing-navbar .global-share-btn:hover,
+.landing-navbar .global-share-btn:focus-visible,
+.landing-navbar .landing-account-btn {
+  color: #f7ecd6 !important;
+}
+
+.landing-navbar .landing-desktop-nav-link:hover {
+  background: rgba(247, 236, 214, 0.12) !important;
+}
+
+.landing-navbar .landing-desktop-nav-link.is-active::after {
+  background: #f7ecd6 !important;
+}
+
+.landing-navbar .landing-bookmark-btn .bookmark-badge,
+.unit-detail-floating-header .landing-bookmark-btn .bookmark-badge {
+  background: #f7ecd6 !important;
+  color: #11332a !important;
+  border-color: #11332a !important;
+  box-shadow: none !important;
+}
+
+.landing-navbar .landing-account-btn.is-logged-in::after {
+  background: #f7ecd6 !important;
+}
+
+/* Subpage titles */
+.unit-navbar-header .unit-nav-title,
+.fasilitas-subpage-header .fasilitas-nav-title,
+.siteplan-navbar-header .siteplan-nav-title,
+.surat-navbar-header .surat-nav-title,
+.unit-detail-floating-header .unit-detail-header-title,
+.mitra-subpage-header .fasilitas-nav-title,
+.salesos-subpage-header .salesos-nav-title,
+.persona-subpage-header .persona-nav-title,
+.persona-subpage-header .fasilitas-nav-title,
+.saved-page-topbar .saved-page-title,
+.auth-topbar .auth-topbar-title {
+  color: #f7ecd6 !important;
+}
+
+/* Subpage back controls and icons */
+.siteplan-navbar-header .siteplan-back-btn,
+.fasilitas-subpage-header .f-back-nav-btn,
+.unit-detail-floating-header .btn-detail-nav-back,
+.unit-detail-floating-header .btn-salesos-nav-back,
+.unit-detail-floating-header .btn-nav-back-circle,
+.unit-detail-floating-header .landing-bookmark-btn,
+.mitra-subpage-header .btn-detail-nav-back,
+.mitra-subpage-header .btn-mitra-nav-back,
+.salesos-subpage-header .btn-salesos-nav-back,
+.persona-subpage-header .btn-persona-nav-back,
+.persona-subpage-header .btn-mitra-nav-back,
+.saved-page-topbar .btn-detail-nav-back,
+.auth-topbar .btn-detail-nav-back,
+.auth-topbar .btn-nav-back-circle {
+  color: #f7ecd6 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.siteplan-navbar-header .siteplan-back-btn svg,
+.siteplan-navbar-header .siteplan-back-btn svg path,
+.fasilitas-subpage-header .f-back-nav-btn svg,
+.fasilitas-subpage-header .f-back-nav-btn svg path,
+.unit-detail-floating-header .btn-detail-nav-back svg,
+.unit-detail-floating-header .btn-detail-nav-back svg path,
+.unit-detail-floating-header .btn-salesos-nav-back svg,
+.unit-detail-floating-header .btn-salesos-nav-back svg path,
+.unit-detail-floating-header .btn-nav-back-circle svg,
+.unit-detail-floating-header .btn-nav-back-circle svg path,
+.mitra-subpage-header .btn-detail-nav-back svg,
+.mitra-subpage-header .btn-detail-nav-back svg path,
+.salesos-subpage-header .btn-salesos-nav-back svg,
+.salesos-subpage-header .btn-salesos-nav-back svg path,
+.persona-subpage-header .btn-persona-nav-back svg,
+.persona-subpage-header .btn-persona-nav-back svg path,
+.persona-subpage-header .btn-mitra-nav-back svg,
+.persona-subpage-header .btn-mitra-nav-back svg path,
+.saved-page-topbar .btn-detail-nav-back svg,
+.saved-page-topbar .btn-detail-nav-back svg path,
+.auth-topbar .btn-detail-nav-back svg,
+.auth-topbar .btn-detail-nav-back svg path {
+  color: #f7ecd6 !important;
+  stroke: #f7ecd6 !important;
+}
+
+/* Partner, sales, and persona header controls */
+.mitra-subpage-header .btn-mitra-login,
+.salesos-subpage-header .btn-salesos-nav-back,
+.persona-subpage-header .btn-persona-nav-back,
+.persona-subpage-header .btn-mitra-nav-back {
+  color: #f7ecd6 !important;
+  background: transparent !important;
+  border-color: rgba(247, 236, 214, 0.55) !important;
+  box-shadow: none !important;
+}
+
+.mitra-subpage-header .btn-mitra-login:hover,
+.mitra-subpage-header .btn-mitra-login:focus-visible,
+.salesos-subpage-header .btn-salesos-nav-back:hover,
+.salesos-subpage-header .btn-salesos-nav-back:focus-visible,
+.persona-subpage-header .btn-persona-nav-back:hover,
+.persona-subpage-header .btn-persona-nav-back:focus-visible,
+.persona-subpage-header .btn-mitra-nav-back:hover,
+.persona-subpage-header .btn-mitra-nav-back:focus-visible {
+  color: #f7ecd6 !important;
+  background: rgba(247, 236, 214, 0.12) !important;
+  border-color: #f7ecd6 !important;
+}
+
+.reg-role-badge-header,
+.salesos-role-badge,
+.persona-subpage-header .persona-nav-badge,
+.persona-subpage-header .reg-role-badge-header,
+.mitra-subpage-header .reg-role-badge-header {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: rgba(247, 236, 214, 0.6) !important;
+  color: #f7ecd6 !important;
+  box-shadow: none !important;
+}
+
+/* Saved units page topbar */
+.saved-units-page .saved-page-topbar .saved-page-title {
+  color: #f7ecd6 !important;
+}
+
+.saved-units-page .saved-page-count-pill {
+  background: #f7ecd6 !important;
+  background-image: none !important;
+  color: #11332a !important;
+}
+
+.saved-units-page .saved-page-compare-btn {
+  color: #f7ecd6 !important;
+  background: transparent !important;
+  border-color: #f7ecd6 !important;
+}
+
+.saved-units-page .saved-page-compare-btn:hover,
+.saved-units-page .saved-page-compare-btn:focus-visible {
+  color: #f7ecd6 !important;
+  background: rgba(247, 236, 214, 0.12) !important;
+  border-color: #f7ecd6 !important;
+}
+
+.saved-units-page .saved-page-compare-btn:disabled {
+  color: rgba(247, 236, 214, 0.55) !important;
+  border-color: rgba(247, 236, 214, 0.35) !important;
+}
+
+.saved-units-page .saved-page-compare-btn:focus-visible {
+  outline-color: #f7ecd6 !important;
+}
+
+/* Landing bottom navigation */
+.landing-bottom-bar .bottom-nav-tab,
+.landing-bottom-bar .bottom-nav-tab:hover,
+.landing-bottom-bar .bottom-nav-tab.is-active,
+.landing-bottom-bar .bottom-nav-tab .b-text,
+.landing-bottom-bar .bottom-nav-tab:hover .b-text,
+.landing-bottom-bar .bottom-nav-tab.is-active .b-text,
+.landing-bottom-bar .bottom-nav-tab .b-icon {
+  color: #f7ecd6 !important;
+}
+
+.landing-bottom-bar .bottom-nav-tab .b-icon {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.landing-bottom-bar .bottom-nav-tab.is-active .b-icon {
+  background: rgba(247, 236, 214, 0.14) !important;
+  box-shadow: none !important;
+}
+
+.landing-bottom-bar .bottom-nav-tab .b-icon svg,
+.landing-bottom-bar .bottom-nav-tab:hover .b-icon svg,
+.landing-bottom-bar .bottom-nav-tab.is-active .b-icon svg {
+  color: #f7ecd6 !important;
+  stroke: #f7ecd6 !important;
+  filter: none !important;
+}
+
+#phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar .siteplan-bottom-cta,
+#phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar .siteplan-bottom-cta:hover {
+  background: #f7ecd6 !important;
+  background-image: none !important;
+  color: #11332a !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar .siteplan-bottom-cta span {
+  color: #11332a !important;
+}
+
+/* Tour room top header */
+.top-header .brand-title,
+.top-header .brand-subtitle,
+.top-header .replay-btn,
+.top-header .cards-pill {
+  color: #f7ecd6 !important;
+}
+
+.top-header .replay-btn,
+.top-header .cards-pill {
+  background: transparent !important;
+  border-color: rgba(247, 236, 214, 0.55) !important;
+  box-shadow: none !important;
+}
+
+.top-header .replay-btn:hover,
+.top-header .replay-btn:focus-visible,
+.top-header .cards-pill:hover,
+.top-header .cards-pill:focus-visible {
+  background: rgba(247, 236, 214, 0.12) !important;
+  border-color: #f7ecd6 !important;
+  color: #f7ecd6 !important;
+}
+
+.top-header .cards-pill .spark-dot {
+  background: #f7ecd6 !important;
+  box-shadow: none !important;
+}
+
+/* Tour room bottom navigation */
+.room-bottom-bar .room-bar-pane .btn-primary-forest,
+.room-bottom-bar .room-bar-pane .btn-primary-forest:hover,
+#roomBarPane4 .room-bottom-bar .btn-primary-forest,
+.room-bottom-bar #roomBarPane4 .btn-primary-forest {
+  background: #f7ecd6 !important;
+  background-image: none !important;
+  color: #11332a !important;
+  border-color: #f7ecd6 !important;
+  box-shadow: none !important;
+}
+
+.room-bottom-bar .room-bar-pane .btn-primary-forest span,
+.room-bottom-bar .room-bar-pane .btn-primary-forest:hover span {
+  color: #11332a !important;
+}
+
+.room-bottom-bar .btn-detail-nav-back.btn-back-icon-only,
+.room-bottom-bar .btn-detail-nav-back.btn-back-icon-only:hover {
+  color: #f7ecd6 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.room-bottom-bar .btn-detail-nav-back.btn-back-icon-only svg,
+.room-bottom-bar .btn-detail-nav-back.btn-back-icon-only svg path {
+  color: #f7ecd6 !important;
+  stroke: #f7ecd6 !important;
+}
+
+.room-bar-pane .btn-back-outline {
+  color: #f7ecd6 !important;
+  background: transparent !important;
+  border-color: rgba(247, 236, 214, 0.6) !important;
+  box-shadow: none !important;
+}
+
+#roomBarPane4 .nav-hint-locked,
+.room-bar-pane .nav-hint-locked {
+  color: #f7ecd6 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border-color: rgba(247, 236, 214, 0.6) !important;
+  box-shadow: none !important;
+}
+
+.fasilitas-subpage-header .f-back-nav-btn:hover,
+.fasilitas-subpage-header .f-back-nav-btn:focus-visible,
+.siteplan-navbar-header .siteplan-back-btn:hover,
+.siteplan-navbar-header .siteplan-back-btn:focus-visible,
+.unit-detail-floating-header .btn-detail-nav-back:hover,
+.unit-detail-floating-header .btn-detail-nav-back:focus-visible {
+  color: #f7ecd6 !important;
+  background: rgba(247, 236, 214, 0.12) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}

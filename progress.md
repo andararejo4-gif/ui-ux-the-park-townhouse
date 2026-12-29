@@ -335,3 +335,10 @@
 - Changes: `styles.css` mengubah padding atas `.beranda-top-hero-unit` menjadi 0 pada breakpoint `>=768px` dan `>=1241px`, serta menaikkan `#panelBeranda` padding-top mobile menjadi 61px agar sama dengan tinggi `.landing-navbar`. `index.html` memperbarui query aset ke `v=20261224_beranda_nav_flush_video`.
 - Verification: Playwright Chrome mengukur `gapFrameToNavbar: 0` dan `overflowX: 0` tanpa error konsol pada 360, 375, 390, 414, 768, 1024, 1280, dan 1440 px; `node css_check.js` (`{ depth: 0, bad: [], bytes: 1119936 }`), `node --check app.js`, `node --check server.js` lulus.
 - Status: done
+
+### [2026-12-29] Progress #480: Navbar transparan dengan komponen krem #f7ecd6 di semua halaman
+
+- Context: Pengguna meminta seluruh navbar memakai warna #f7ecd6 untuk komponen, sementara frame tetap transparan.
+- Changes: `index.html` mengubah inline guard navbar menjadi latar, border, shadow, dan backdrop transparan serta memperbarui query aset ke `v=20261229_navbar_transparent_cream`. `styles.css` menambahkan override final untuk semua header, topbar, bottom bar, link, judul, tombol kembali, badge, ikon SVG, tab bawah, CTA Site Plan, Room 1-7, dan halaman Unit Tersimpan agar komponen memakai #f7ecd6 dengan frame transparan.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1131834 }`), `node --check app.js`, `node --check server.js` lulus. Playwright Chrome di 1280 px dan 360/375/390/414 px pada tab Beranda, Unit, Fasilitas, SitePlan, Mitra, dan SuratCinta: frame transparan, warna komponen rgb(247, 236, 214), overflow 0, tanpa error konsol.
+- Status: done
