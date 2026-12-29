@@ -137,6 +137,7 @@ function openDatabase() {
       email TEXT UNIQUE NOT NULL,
       pass_hash TEXT NOT NULL,
       salt TEXT NOT NULL,
+      name TEXT NOT NULL DEFAULT '',
       phone TEXT NOT NULL,
       address TEXT NOT NULL,
       created_at TEXT NOT NULL,
@@ -156,6 +157,7 @@ function openDatabase() {
     CREATE INDEX IF NOT EXISTS idx_customer_sessions_expiry ON customer_sessions(expires_at);
   `);
   ensureLotColumns();
+  ensureCustomerColumns();
   seedLots();
   applyDecemberPricelist();
   seedAdmin();
@@ -168,6 +170,13 @@ function ensureLotColumns() {
     if (!columns.includes(name)) {
       db.exec(`ALTER TABLE lots ADD COLUMN ${name} INTEGER NOT NULL DEFAULT 0`);
     }
+  }
+}
+
+function ensureCustomerColumns() {
+  const columns = db.prepare('PRAGMA table_info(customers)').all().map((column) => column.name);
+  if (!columns.includes('name')) {
+    db.exec("ALTER TABLE customers ADD COLUMN name TEXT NOT NULL DEFAULT ''");
   }
 }
 
@@ -472,16 +481,16 @@ function getCustomerByEmail(email) {
   return db.prepare('SELECT * FROM customers WHERE email = ?').get(String(email || '').trim().toLowerCase()) || null;
 }
 
-function createCustomer({ email, password, phone, address }) {
+function createCustomer({ email, password, phone, address, name }) {
   const cleanEmail = String(email || '').trim().toLowerCase();
   const salt = makeSalt();
   const passHash = hashPassword(password, salt);
   const stamp = nowIso();
   const info = db.prepare(`
-    INSERT INTO customers (email, pass_hash, salt, phone, address, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
-  `).run(cleanEmail, passHash, salt, String(phone || '').trim(), String(address || '').trim(), stamp, stamp);
-  return db.prepare('SELECT id, email, phone, address, created_at, updated_at FROM customers WHERE id = ?').get(info.lastInsertRowid) || null;
+    INSERT INTO customers (email, pass_hash, salt, name, phone, address, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(cleanEmail, passHash, salt, String(name || '').trim(), String(phone || '').trim(), String(address || '').trim(), stamp, stamp);
+  return db.prepare('SELECT id, email, name, phone, address, created_at, updated_at FROM customers WHERE id = ?').get(info.lastInsertRowid) || null;
 }
 
 function createCustomerSession(tokenHash, customerId, expiresAt) {
@@ -492,7 +501,7 @@ function createCustomerSession(tokenHash, customerId, expiresAt) {
 
 function getSessionCustomer(tokenHash) {
   const row = db.prepare(`
-    SELECT c.id, c.email, c.phone, c.address, c.created_at, s.expires_at
+    SELECT c.id, c.email, c.name, c.phone, c.address, c.created_at, s.expires_at
     FROM customer_sessions s JOIN customers c ON c.id = s.customer_id
     WHERE s.token_hash = ? AND s.expires_at > ?
   `).get(tokenHash, nowIso());

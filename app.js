@@ -6875,7 +6875,7 @@ function getActiveLandingTabNorm() {
 function canShowLandingNavbar(norm) {
   if (norm === 'Beranda') return true;
   if (!isLandingDesktopViewport()) return false;
-  return norm === 'Unit' || norm === 'Fasilitas' || norm === 'SuratCinta' || norm === 'Mitra';
+  return norm === 'Unit' || norm === 'Fasilitas' || norm === 'SuratCinta';
 }
 
 function syncLandingNavbarVisibility() {
@@ -8065,7 +8065,7 @@ function runShojiGsapTransition(tabName, btnEl, options) {
     tl.add(() => {
       const newPanel = getNewPanel();
       if (newPanel) {
-        gsap.to(newPanel, {
+        tl.to(newPanel, {
           z: 0,
           scale: 1,
           x: 0,
@@ -8074,10 +8074,10 @@ function runShojiGsapTransition(tabName, btnEl, options) {
           duration: 0.66,
           ease: 'power3.out',
           force3D: true
-        });
+        }, revealStart + 0.14);
       }
       if (staggerTargets.length) {
-        gsap.to(staggerTargets, {
+        tl.to(staggerTargets, {
           y: 0,
           opacity: 1,
           duration: 0.46,
@@ -8085,7 +8085,7 @@ function runShojiGsapTransition(tabName, btnEl, options) {
           delay: 0.08,
           ease: 'power2.out',
           force3D: true
-        });
+        }, revealStart + 0.14);
       }
     }, revealStart + 0.14);
   });
@@ -14367,6 +14367,11 @@ function startUnitBooking(unit, overridePriceText) {
   }
   window.__pendingBookingOrder = order;
   savePendingOrder(order);
+  if (!getAuthSession()) {
+    openAuthPage('login', { afterLogin: 'booking' });
+    showAppToast('Masuk atau daftar akun dulu untuk melanjutkan booking.', 2800);
+    return;
+  }
   openBookingWizard(order);
 }
 
@@ -14379,6 +14384,11 @@ function proceedBooking() {
   }
   savePendingOrder(order);
   closeQuickModal();
+  if (!getAuthSession()) {
+    openAuthPage('login', { afterLogin: 'booking' });
+    showAppToast('Masuk atau daftar akun dulu untuk melanjutkan booking.', 2800);
+    return;
+  }
   openBookingWizard(order);
 }
 
@@ -14489,7 +14499,7 @@ function openBookingWizard(order) {
   setValue('bwName', pendingBuyer.name || session.name || '');
   setValue('bwPhone', pendingBuyer.phone || session.phone || '');
   setValue('bwEmail', pendingBuyer.email || session.email || '');
-  setValue('bwCity', pendingBuyer.city || '');
+  setValue('bwCity', pendingBuyer.city || session.address || '');
   const plan = order.visitPlan || 'Survei Lokasi';
   document.querySelectorAll('input[name="bwVisitPlan"]').forEach((radio) => {
     radio.checked = radio.value === plan;
@@ -14722,18 +14732,20 @@ function setAuthMode(mode) {
   if (note) note.style.display = isAccount ? 'none' : 'block';
 
   if (isAccount && session) {
-    const label = session.email || session.name || 'Pembeli';
-    if (heading) heading.textContent = `Halo, ${label.split('@')[0]}`;
+    const displayName = String(session.name || '').trim() || String(session.email || '').split('@')[0] || 'Pembeli';
+    if (heading) heading.textContent = `Halo, ${displayName}`;
     if (sub) sub.textContent = 'Kelola akun dan lanjutkan booking yang tertunda.';
+    const nameEl = document.getElementById('authAccountName');
     const emailEl = document.getElementById('authAccountEmail');
     const phoneEl = document.getElementById('authAccountPhone');
     const addressEl = document.getElementById('authAccountAddress');
+    if (nameEl) nameEl.textContent = session.name || '-';
     if (emailEl) emailEl.textContent = session.email || '-';
     if (phoneEl) phoneEl.textContent = session.phone || session.phoneE164 || '-';
     if (addressEl) addressEl.textContent = session.address || '-';
   } else if (isRegister) {
     if (heading) heading.textContent = 'Buat Akun Baru';
-    if (sub) sub.textContent = 'Isi email, password, nomor handphone, dan pilih alamat Anda.';
+    if (sub) sub.textContent = 'Isi nama lengkap, email, password, nomor handphone, dan pilih alamat Anda.';
   } else {
     if (heading) heading.textContent = 'Masuk ke Akun Anda';
     if (sub) sub.textContent = 'Masuk dengan email dan password untuk melanjutkan booking unit.';
@@ -14749,7 +14761,9 @@ let authAfterLoginDestination = 'previous';
 function openAuthPage(mode, options = {}) {
   const view = document.getElementById('authView');
   if (!view) return;
-  authAfterLoginDestination = options.afterLogin === 'payment' ? 'payment' : 'previous';
+  authAfterLoginDestination = options.afterLogin === 'payment'
+    ? 'payment'
+    : options.afterLogin === 'booking' ? 'booking' : 'previous';
   const paymentView = document.getElementById('paymentView');
   if (paymentView) paymentView.style.display = 'none';
   view.style.display = 'flex';
@@ -14761,7 +14775,7 @@ function openAuthPage(mode, options = {}) {
   if (scroll) scroll.scrollTop = 0;
   setTimeout(() => {
     if (getAuthSession()) return;
-    const targetId = resolvedMode === 'register' ? 'authRegEmail' : 'authLoginEmail';
+    const targetId = resolvedMode === 'register' ? 'authRegName' : 'authLoginEmail';
     const target = document.getElementById(targetId);
     if (target) target.focus({ preventScroll: true });
   }, 220);
@@ -14783,6 +14797,16 @@ function finishAuthSuccess() {
   hydrateSavedUnitsFromServer(applyPendingSavedUnit);
   if (destination === 'payment' && getPendingOrder()) {
     showPaymentPage();
+    return;
+  }
+  if (destination === 'booking') {
+    const order = window.__pendingBookingOrder || getPendingOrder();
+    closeAuthPage();
+    if (order) {
+      openBookingWizard(order);
+      return;
+    }
+    showAppToast('Detail unit tidak ditemukan. Silakan pilih unit kembali.', 2600);
     return;
   }
   closeAuthPage();
@@ -14833,7 +14857,7 @@ async function submitLogin(event) {
     const session = {
       id: data.customer.id,
       email: data.customer.email,
-      name: data.customer.email.split('@')[0],
+      name: String(data.customer.name || '').trim() || data.customer.email.split('@')[0],
       phone: data.customer.phone,
       address: data.customer.address,
       token: data.token,
@@ -14842,7 +14866,7 @@ async function submitLogin(event) {
     writeSessionJsonStorage(AUTH_SESSION_KEY, session);
     document.getElementById('authLoginForm')?.reset();
     refreshAccountButton();
-    showAppToast(`Selamat datang, ${session.email}`, 2400);
+    showAppToast(`Selamat datang, ${session.name}`, 2400);
     finishAuthSuccess();
   } catch (_) {
     setAuthError('authLoginError', 'Gagal terhubung ke server.');
@@ -14853,12 +14877,17 @@ async function submitLogin(event) {
 
 async function submitRegister(event) {
   event.preventDefault();
+  const name = String(document.getElementById('authRegName')?.value || '').trim();
   const email = String(document.getElementById('authRegEmail')?.value || '').trim().toLowerCase();
   const password = String(document.getElementById('authRegPassword')?.value || '');
   const phone = String(document.getElementById('authRegPhone')?.value || '').trim();
   const address = String(document.getElementById('authRegAddress')?.value || '').trim();
   const btn = document.getElementById('btnAuthRegisterSubmit');
   setAuthError('authRegisterError', '');
+  if (name.length < 2 || name.length > 80) {
+    setAuthError('authRegisterError', 'Nama lengkap minimal 2 karakter.');
+    return;
+  }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     setAuthError('authRegisterError', 'Format email belum benar.');
     return;
@@ -14881,7 +14910,7 @@ async function submitRegister(event) {
     const res = await fetch('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password, phone, address }),
+      body: JSON.stringify({ name, email, password, phone, address }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
@@ -14891,7 +14920,7 @@ async function submitRegister(event) {
     const session = {
       id: data.customer.id,
       email: data.customer.email,
-      name: data.customer.email.split('@')[0],
+      name: String(data.customer.name || '').trim() || name,
       phone: data.customer.phone,
       address: data.customer.address,
       token: data.token,

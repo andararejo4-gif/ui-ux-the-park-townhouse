@@ -305,10 +305,15 @@ async function handleApi(req, res, pathname) {
     if (!requireJsonContentType(req, res)) return true;
     const body = await readJsonBody(req, res);
     if (!body) return true;
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
     const password = typeof body.password === 'string' ? body.password : '';
     const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
     const address = typeof body.address === 'string' ? body.address.trim() : '';
+    if (name.length < 2 || name.length > 80) {
+      sendError(res, 400, 'invalid_name', 'Nama lengkap minimal 2 karakter.');
+      return true;
+    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160) {
       sendError(res, 400, 'invalid_email', 'Format email belum benar.');
       return true;
@@ -330,7 +335,7 @@ async function handleApi(req, res, pathname) {
       sendError(res, 409, 'email_exists', 'Email sudah terdaftar. Silakan masuk.');
       return true;
     }
-    const customer = db.createCustomer({ email, password, phone, address });
+    const customer = db.createCustomer({ name, email, password, phone, address });
     const token = crypto.randomBytes(32).toString('hex');
     const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
     db.createCustomerSession(hashToken(token), customer.id, expiresAt);
@@ -339,6 +344,7 @@ async function handleApi(req, res, pathname) {
       token,
       customer: {
         id: customer.id,
+        name: customer.name,
         email: customer.email,
         phone: customer.phone,
         address: customer.address
@@ -377,6 +383,7 @@ async function handleApi(req, res, pathname) {
       token,
       customer: {
         id: customer.id,
+        name: customer.name,
         email: customer.email,
         phone: customer.phone,
         address: customer.address
@@ -397,6 +404,7 @@ async function handleApi(req, res, pathname) {
       ok: true,
       customer: {
         id: customer.id,
+        name: customer.name,
         email: customer.email,
         phone: customer.phone,
         address: customer.address

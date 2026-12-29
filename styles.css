@@ -35829,10 +35829,10 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
   .unit-detail-page-container .unit-detail-floating-header {
     width: 100vw !important;
     max-width: none !important;
-    margin-left: calc(-1 * max(24px, (100vw - 1240px) / 2 + 24px)) !important;
+    margin-left: calc(-1 * max(24px, (100vw - var(--page-max)) / 2 + 24px)) !important;
     margin-right: 0 !important;
-    padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
-    padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    padding-left: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
   }
 
   .unit-detail-hero-stage {
@@ -36608,8 +36608,8 @@ html[data-persona-hook="p6"] #landingBottomBar .bottom-nav-tab .b-text {
 
   .landing-navbar,
   .landing-navbar.is-scrolled {
-    padding-left: max(24px, calc((100% - 1240px) / 2 + 24px)) !important;
-    padding-right: max(24px, calc((100% - 1240px) / 2 + 24px)) !important;
+    padding-left: max(24px, calc((100% - var(--page-max)) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100% - var(--page-max)) / 2 + 24px)) !important;
   }
 
   /* Surat Cinta uses the landing navbar on desktop; its in-page header is mobile only. */
@@ -36682,8 +36682,8 @@ html[data-persona-hook] .top-header {
     height: 61px !important;
     min-height: 61px !important;
     max-height: 61px !important;
-    padding-left: max(24px, calc((100% - 1240px) / 2 + 24px)) !important;
-    padding-right: max(24px, calc((100% - 1240px) / 2 + 24px)) !important;
+    padding-left: max(24px, calc((100% - var(--page-max)) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100% - var(--page-max)) / 2 + 24px)) !important;
   }
 
   .app-main {
@@ -37617,10 +37617,10 @@ html[data-persona-hook] .unit-detail-section-card.is-hidden {
   .unit-detail-page-container .unit-detail-floating-header {
     width: 100vw !important;
     max-width: none !important;
-    margin-left: calc(-1 * max(24px, (100vw - 1240px) / 2 + 24px)) !important;
+    margin-left: calc(-1 * max(24px, (100vw - var(--page-max)) / 2 + 24px)) !important;
     margin-right: 0 !important;
-    padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
-    padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    padding-left: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
   }
 }
 
@@ -37750,17 +37750,17 @@ html[data-persona-hook] .unit-detail-section-card.is-hidden {
     max-width: 100% !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
-    padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
-    padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    padding-left: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
   }
 
   #panelSitePlan .siteplan-back-btn {
-    left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    left: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
   }
 
   #phoneShell:has(#panelSitePlan.is-active) .bottom-bar-siteplan-action {
-    padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
-    padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    padding-left: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
   }
 
   .unit-detail-sticky-bar {
@@ -37769,8 +37769,8 @@ html[data-persona-hook] .unit-detail-section-card.is-hidden {
     width: 100% !important;
     max-width: 100% !important;
     transform: none !important;
-    padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
-    padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    padding-left: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
   }
 }
 
@@ -45516,80 +45516,6 @@ body {
   text-overflow: ellipsis;
 }
 
-#unitDetailView .ud-payment-scheme-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 15px 14px 14px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: linear-gradient(155deg, #1f4739 0%, #123128 100%);
-  box-shadow: 0 10px 24px rgba(17, 51, 42, 0.16);
-}
-
-#unitDetailView .ud-payment-scheme-card::after {
-  content: "";
-  position: absolute;
-  top: -50px;
-  right: -40px;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(231, 198, 109, 0.16) 0%, rgba(231, 198, 109, 0) 70%);
-  pointer-events: none;
-}
-
-#unitDetailView .ud-payment-scheme-title {
-  position: relative;
-  z-index: 1;
-  font-family: var(--font-sans);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #f0d48a;
-}
-
-#unitDetailView .ud-scheme-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-#unitDetailView .ud-scheme-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  padding: 10px 11px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-#unitDetailView .ud-scheme-item span {
-  font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.64);
-}
-
-#unitDetailView .ud-scheme-item strong {
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #ffffff;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-#unitDetailView .ud-scheme-item:first-child strong {
-  color: #f0d48a;
-}
-
 /* 10. Floating sticky bar */
 #unitDetailView .unit-detail-sticky-bar {
   position: fixed !important;
@@ -45812,14 +45738,6 @@ body {
 
   #unitDetailView .ud-cluster-stat strong {
     font-size: 10px;
-  }
-
-  #unitDetailView .ud-scheme-item {
-    padding: 9px 9px;
-  }
-
-  #unitDetailView .ud-scheme-item strong {
-    font-size: 11.5px;
   }
 }
 
@@ -47526,12 +47444,12 @@ body {
 @media (min-width: 900px) {
   #unitDetailView .unit-detail-floating-header .btn-detail-nav-back,
   .unit-detail-page-container .unit-detail-floating-header .btn-detail-nav-back {
-    left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    left: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
   }
 
   #unitDetailView .unit-detail-floating-header .landing-bookmark-btn,
   .unit-detail-page-container .unit-detail-floating-header .landing-bookmark-btn {
-    right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    right: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
   }
 }
 
@@ -47540,7 +47458,7 @@ body {
   #unitDetailView,
   #unitDetailView.unit-detail-page-container {
     width: 100% !important;
-    max-width: 1200px !important;
+    max-width: var(--page-max) !important;
     margin-left: auto !important;
     margin-right: auto !important;
     padding-left: 24px !important;
@@ -47566,7 +47484,7 @@ body {
 @media (min-width: 900px) {
   #unitDetailView,
   #unitDetailView.unit-detail-page-container {
-    max-width: 1240px !important;
+    max-width: var(--page-max) !important;
   }
 }
 
@@ -47655,16 +47573,16 @@ body {
 
 @media (min-width: 768px) {
   #unitDetailView .unit-detail-sticky-bar {
-    left: 16px !important;
-    right: 16px !important;
+    left: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
+    right: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
     bottom: 30px !important;
   }
 }
 
 @media (min-width: 900px) {
   #unitDetailView .unit-detail-sticky-bar {
-    left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
-    right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    left: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
+    right: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
   }
 }
 
@@ -48766,13 +48684,13 @@ body {
 
 @media (min-width: 900px) {
   #unitDetailView .unit-detail-sticky-bar {
-    left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
-    right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    left: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
+    right: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
   }
 
   #phoneShell:has(#panelSitePlan.is-active) .bottom-bar-siteplan-action {
-    padding-left: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
-    padding-right: max(24px, calc((100vw - 1240px) / 2 + 24px)) !important;
+    padding-left: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
+    padding-right: max(24px, calc((100vw - var(--page-max)) / 2 + 24px)) !important;
   }
 }
 
@@ -52222,5 +52140,116 @@ body {
 .top-header .cards-pill .spark-dot {
   background: #f7ecd6 !important;
   box-shadow: none !important;
+}
+
+/* Booking wizard fills the desktop frame with an auto layout grid */
+@media (min-width: 768px) {
+  .booking-wizard-view .bw-scroll {
+    max-width: 760px;
+  }
+}
+
+@media (min-width: 960px) {
+  .booking-wizard-view .bw-scroll {
+    display: grid;
+    max-width: var(--page-max);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-areas:
+      "hero hero"
+      "error error"
+      "unit buyer"
+      "visit buyer"
+      "scheme scheme"
+      "confirm confirm"
+      "note note";
+    gap: 16px 20px;
+    align-items: start;
+    padding: 24px clamp(24px, 3vw, 40px) 48px;
+  }
+
+  .booking-wizard-view .bw-scroll > .auth-hero {
+    grid-area: hero;
+    margin-bottom: 0;
+  }
+
+  .booking-wizard-view .bw-scroll > #bookingWizardError {
+    grid-area: error;
+    margin-bottom: 0;
+  }
+
+  .booking-wizard-view .bw-scroll > .bw-card-unit {
+    grid-area: unit;
+  }
+
+  .booking-wizard-view .bw-scroll > .bw-card-buyer {
+    grid-area: buyer;
+  }
+
+  .booking-wizard-view .bw-scroll > .bw-card-visit {
+    grid-area: visit;
+  }
+
+  .booking-wizard-view .bw-scroll > .bw-card-scheme {
+    grid-area: scheme;
+  }
+
+  .booking-wizard-view .bw-scroll > .bw-card-confirm {
+    grid-area: confirm;
+  }
+
+  .booking-wizard-view .bw-scroll > .auth-note {
+    grid-area: note;
+  }
+
+  .booking-wizard-view .bw-scroll > .pay-card {
+    margin-bottom: 0;
+  }
+
+  .booking-wizard-view .bw-card-scheme .bw-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .booking-wizard-view .bw-card-confirm .auth-submit,
+  .booking-wizard-view .bw-card-confirm .auth-secondary-btn {
+    max-width: 420px;
+  }
+}
+
+/* Mitra desktop uses the same mobile subpage header instead of the landing navbar */
+@media (min-width: 768px) {
+  #panelMitra .mitra-hub-view .mitra-subpage-header,
+  #panelMitra .mitra-register-view .mitra-subpage-header {
+    display: flex !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 61px !important;
+    min-height: 61px !important;
+    max-height: 61px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    background: #11332a !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(223, 185, 109, 0.28) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    z-index: 99999 !important;
+  }
+
+  #panelMitra .mitra-hub-view,
+  #panelMitra .mitra-register-view {
+    padding-top: 77px !important;
+  }
+
+  #panelMitra .mitra-register-view .btn-register-back-desktop {
+    display: none !important;
+  }
 }
 

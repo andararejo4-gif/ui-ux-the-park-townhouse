@@ -19,7 +19,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
   <link rel="stylesheet" href="assets/leaflet/MarkerCluster.css" />
-  <link rel="stylesheet" href="styles.css?v=20261229_mitra_single_desktop_navbar" />
+  <link rel="stylesheet" href="styles.css?v=20261229_booking_login_responsive" />
   <style id="navbar-consistency-guard">
     .landing-navbar,
     .landing-navbar.is-scrolled,
@@ -3399,28 +3399,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
                       </div>
                     </div>
 
-                    <div class="ud-payment-scheme-card">
-                      <span class="ud-payment-scheme-title">SKEMA PEMBAYARAN RESMI</span>
-                      <div class="ud-scheme-grid">
-                        <div class="ud-scheme-item">
-                          <span>Cash Keras (1 Bln)</span>
-                          <strong id="detailSchemeCk">Rp 1,12 Milyar</strong>
-                        </div>
-                        <div class="ud-scheme-item">
-                          <span>Pay Later 12 Bln</span>
-                          <strong id="detailSchemeCt12">Rp 1,176 Milyar</strong>
-                        </div>
-                        <div class="ud-scheme-item">
-                          <span>Pay Later 24 Bln</span>
-                          <strong id="detailSchemeCt24">Rp 1,288 Milyar</strong>
-                        </div>
-                        <div class="ud-scheme-item">
-                          <span>Simulasi KPR Bank</span>
-                          <strong id="detailSchemeKpr">Rp 1,176 Milyar</strong>
-                        </div>
-                      </div>
                     </div>
-                  </div>
 
                   <!-- Sticky Floating Action Bar for Unit Detail (Matching Reference Image) -->
                   <div class="unit-detail-sticky-bar">
@@ -5534,6 +5513,10 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
               <form class="auth-form" id="authRegisterForm" onsubmit="submitRegister(event)" novalidate
                 style="display: none;">
+                <label class="auth-label" for="authRegName">Nama Lengkap</label>
+                <input class="auth-input" type="text" id="authRegName" autocomplete="name"
+                  placeholder="Nama sesuai KTP" required />
+
                 <label class="auth-label" for="authRegEmail">Email</label>
                 <input class="auth-input" type="email" id="authRegEmail" autocomplete="email" inputmode="email"
                   placeholder="nama@email.com" required />
@@ -5583,6 +5566,10 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
               <div class="auth-account" id="authAccountPanel" style="display: none;">
                 <div class="auth-account-card">
+                  <div class="auth-account-row">
+                    <span class="auth-account-label">Nama Lengkap</span>
+                    <strong id="authAccountName">-</strong>
+                  </div>
                   <div class="auth-account-row">
                     <span class="auth-account-label">Email</span>
                     <strong id="authAccountEmail">-</strong>
@@ -5735,7 +5722,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
 
           <div class="auth-error" id="bookingWizardError" role="alert" style="display: none;"></div>
 
-          <div class="pay-card bw-card">
+          <div class="pay-card bw-card bw-card-unit">
             <span class="pay-card-eyebrow">DETAIL UNIT</span>
             <p class="booking-unit-name" id="bwUnitName">-</p>
             <div class="saved-item-row"><span>Paket</span><strong id="bwTier">-</strong></div>
@@ -5745,7 +5732,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
             <div class="saved-item-row"><span>Booking Fee</span><strong id="bwFee">-</strong></div>
           </div>
 
-          <div class="pay-card bw-card">
+          <div class="pay-card bw-card bw-card-buyer">
             <span class="pay-card-eyebrow">DATA PEMESAN</span>
             <label class="auth-label" for="bwName">Nama Lengkap</label>
             <input class="auth-input" type="text" id="bwName" autocomplete="name" placeholder="Nama sesuai KTP" />
@@ -5760,7 +5747,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               placeholder="Kota atau kabupaten domisili" />
           </div>
 
-          <div class="pay-card bw-card">
+          <div class="pay-card bw-card bw-card-visit">
             <span class="pay-card-eyebrow">RENCANA KUNJUNGAN</span>
             <div class="bw-options" role="radiogroup" aria-label="Rencana kunjungan">
               <label class="bw-option">
@@ -5792,7 +5779,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               placeholder="Kebutuhan khusus atau pertanyaan untuk tim marketing"></textarea>
           </div>
 
-          <div class="pay-card bw-card">
+          <div class="pay-card bw-card bw-card-scheme">
             <span class="pay-card-eyebrow">SKEMA PEMBAYARAN</span>
             <div class="bw-options" role="radiogroup" aria-label="Skema pembayaran">
               <label class="bw-option">
@@ -5832,7 +5819,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
               berlanjut. Nominal akhir dikonfirmasi oleh tim marketing.</p>
           </div>
 
-          <div class="pay-card bw-card">
+          <div class="pay-card bw-card bw-card-confirm">
             <span class="pay-card-eyebrow">KONFIRMASI</span>
             <label class="bw-consent" for="bwConsent">
               <input type="checkbox" id="bwConsent" />
@@ -5927,7 +5914,7 @@ OPENING SEQUENCE OVERLAY (Realistic Architectural Door + Subtle Champagne Dust)
   <script src="assets/leaflet/leaflet.js"></script>
   <script src="assets/leaflet/leaflet.markercluster.js"></script>
   <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="app.js?v=20261229_mitra_desktop_navbar" defer></script>
+  <script src="app.js?v=20261229_booking_login_responsive" defer></script>
 </body>
 
 </html>
