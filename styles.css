@@ -52253,3 +52253,77 @@ body {
   }
 }
 
+/* Persona readability: larger form type, labels, and touch targets for older buyers */
+.auth-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #243b31;
+}
+
+.bw-scroll .auth-input,
+.bw-scroll select.auth-input,
+.bw-scroll textarea.auth-input,
+.auth-panel .auth-input {
+  font-size: 16px;
+  min-height: 48px;
+}
+
+.bw-option {
+  min-height: 56px;
+  padding: 12px 14px;
+}
+
+.bw-option input[type="radio"] {
+  width: 20px;
+  height: 20px;
+}
+
+.bw-option-body strong {
+  font-size: 14px;
+}
+
+.bw-option-body small {
+  font-size: 12.5px;
+}
+
+.bw-option-price {
+  font-size: 13.5px;
+}
+
+.bw-hint {
+  font-size: 12px;
+}
+
+.bw-consent {
+  min-height: 48px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+}
+
+.bw-consent input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+
+#panelSitePlan .siteplan-package-chooser .spc-chip {
+  min-height: 48px !important;
+  height: 48px !important;
+  font-size: 13px !important;
+}
+
+#panelSitePlan .siteplan-package-chooser .spc-chip-count {
+  font-size: 11.5px !important;
+}
+
+.siteplan-navbar-header .siteplan-back-btn {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+}
+
+.fasilitas-subpage-pills .f-sub-pill,
+#siteplanClusterTabs .f-sub-pill {
+  min-height: 44px !important;
+}
+
