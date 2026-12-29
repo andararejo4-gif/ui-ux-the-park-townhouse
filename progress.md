@@ -426,3 +426,10 @@
 - Changes: `styles.css` menghapus batas max-width 420px dan mengubah `.bw-card-confirm` menjadi flex wrap. Eyebrow, consent, dan status memenuhi satu baris penuh, dua tombol memakai `flex: 1 1 300px` tanpa max-width sehingga mengisi lebar kartu secara merata dan bertumpuk penuh di mobile. `index.html` memperbarui query `styles.css`.
 - Verification: `node --check app.js`, `node --check server.js`, `node --check admin.js`, `node --check db.js` lulus; `node css_check.js` `{ depth: 0, bad: [], bytes: 1191899 }`. Playwright Chrome 360/375/390/414/768/1024/1440/1687px: tombol mengisi penuh kartu, 2 kolom sama lebar di 768px ke atas (1440px masing-masing 613px dari kartu 1272px), bertumpuk di 360-414px, overflow 0, error konsol 0.
 - Status: done
+
+### [2026-12-29] Progress #493: Sinkronisasi KPR ke Booking Wizard dan perbaikan iOS Safari
+
+- Context: Skema KPR dan hasil simulasi Detail Unit belum terbawa ke Booking Wizard, serta audit iOS Safari menemukan input mobile < 16px, hilangnya `viewport-fit=cover`, `100vh`, dan 35 `backdrop-filter` tanpa prefix `-webkit-`.
+- Changes: `app.js` menyinkronkan `detailCalcScheme` dan `kprSimulation` ke `buildBookingOrder()`, memperbarui `#bwPrice` dan `#bwKprSummaryRow` saat membuka atau mengganti skema di `openBookingWizard()`, dan menyertakan estimasi KPR di `buildBookingSummaryText()`. `index.html` menambah `viewport-fit=cover`, `#bwKprSummaryRow`, serta memperbarui query `styles.css` dan `app.js`. `styles.css` menaikkan `.map-filter-select`, `.kpr-sim-percent input`, dan `.kpr-sim-suffix input` ke `16px` (`44px` untuk select), menambah `100dvh` setelah `100vh`, dan menambah `-webkit-backdrop-filter` pada 35 aturan.
+- Verification: `node --check app.js`, `node --check server.js`, `node --check admin.js` lulus; `node css_check.js` `{ depth: 0, bad: [], bytes: 1193353 }`. Playwright Chromium 1024/1280/1440px: Booking Wizard otomatis memilih `kpr`, `#bwPrice` `Rp 733.000.000`, `#bwKprSummaryRow` tampil (`DP 30% · 15 thn · Rp 4.756.500/bln`), overflow 0. Mobile 360/390px: semua input teks/angka/select >= 16px, `viewport-fit=cover` aktif, overflow 0, error non-jaringan 0.
+- Status: done

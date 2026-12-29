@@ -107,6 +107,7 @@ textarea,
 @media (min-width: 768px) {
   .app-viewport {
     height: 100vh;
+    height: 100dvh;
     padding: 0;
     background: #ffffff;
   }
@@ -115,6 +116,7 @@ textarea,
     width: 100%;
     max-width: 100%;
     height: 100vh;
+    height: 100dvh;
     max-height: none;
     border-radius: 0;
     box-shadow: none;
@@ -828,6 +830,7 @@ textarea,
   background:
     radial-gradient(circle at 50% 35%, rgba(18, 30, 23, 0.34) 0%, rgba(10, 18, 13, 0.9) 100%),
     linear-gradient(180deg, rgba(14, 23, 18, 0.8) 0%, rgba(16, 26, 20, 0.42) 42%, rgba(10, 17, 13, 0.93) 100%);
+  -webkit-backdrop-filter: blur(1px);
   backdrop-filter: blur(1px);
   transition: background 1.2s var(--ease-luxury);
 }
@@ -1078,6 +1081,7 @@ textarea,
   top: 54px;
   right: 16px;
   background: rgba(18, 30, 22, 0.95);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border: 1px solid rgba(229, 211, 175, 0.35);
   color: #ffffff;
@@ -1468,6 +1472,7 @@ textarea,
   bottom: 14px;
   z-index: 4;
   background: rgba(18, 29, 22, 0.8);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(229, 211, 175, 0.25);
   color: #f3efe6;
@@ -1874,6 +1879,7 @@ textarea,
   top: 10px;
   z-index: 400;
   background: rgba(255, 255, 255, 0.90);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   padding: 3px 10px;
   border-radius: 999px;
@@ -2044,6 +2050,7 @@ textarea,
   flex-direction: column;
   gap: 12px;
   background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(222, 219, 210, 0.8);
   border-radius: 18px;
@@ -2347,6 +2354,7 @@ textarea,
   position: absolute;
   inset: 0;
   background: rgba(18, 30, 22, 0.65);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -2543,6 +2551,7 @@ textarea,
 /* Compact Frosted Dark-Luxury Room Cards (Rooms 02 - 07) */
 .room-card {
   background: rgba(18, 29, 22, 0.76);
+  -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   border: 1px solid rgba(229, 211, 175, 0.18);
   border-radius: 20px;
@@ -2751,6 +2760,7 @@ textarea,
   gap: 5px;
   padding: 4px;
   background: rgba(18, 29, 22, 0.75);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(229, 211, 175, 0.2);
   border-radius: 14px;
@@ -3219,6 +3229,7 @@ textarea,
   inset: 0;
   z-index: 90;
   background: rgba(22, 36, 28, 0.48);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   display: none;
   align-items: flex-end;
@@ -3375,6 +3386,7 @@ textarea,
   right: 12px;
   z-index: 5;
   background: linear-gradient(135deg, #11332a 0%, #1e4d40 100%) !important;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: rgba(255, 255, 255, 0.9);
   font-size: 9px;
@@ -3397,6 +3409,7 @@ textarea,
 
 .pano-angle-chip {
   background: rgba(22, 34, 27, 0.78);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(229, 211, 175, 0.25);
   color: rgba(243, 239, 230, 0.85);
@@ -3560,6 +3573,7 @@ textarea,
   bottom: 8px;
   right: 8px;
   background: rgba(24, 45, 34, 0.88);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(229, 211, 175, 0.3);
   color: #f3efe6;
@@ -3641,6 +3655,7 @@ textarea,
   font-weight: 500;
   cursor: pointer;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
@@ -6014,6 +6029,7 @@ textarea,
   top: 10px;
   right: 10px;
   background: rgba(22, 36, 28, 0.88);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(229, 211, 175, 0.35);
   color: #ffffff;
@@ -6207,6 +6223,7 @@ textarea,
   gap: 5px;
   z-index: 10;
   background: rgba(17, 51, 42, 0.45);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   padding: 4px 8px;
   border-radius: 999px;
@@ -6244,6 +6261,7 @@ textarea,
   bottom: 10px;
   left: 12px;
   background: rgba(22, 36, 28, 0.9);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: #e5d3af;
   font-size: 10.5px;
@@ -6483,6 +6501,7 @@ textarea,
   top: 6px;
   left: 6px;
   background: rgba(22, 36, 28, 0.85);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   color: #e5d3af;
   font-size: 8.5px;
@@ -7336,6 +7355,7 @@ textarea,
   top: 8px;
   left: 8px;
   background: rgba(22, 36, 28, 0.88);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   color: #dfb96d;
   font-size: 8.5px;
@@ -7351,6 +7371,7 @@ textarea,
   bottom: 8px;
   right: 8px;
   background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   color: #16241c;
   font-size: 9px;
@@ -7687,6 +7708,7 @@ textarea,
   border-radius: 6px;
   border: 1px solid rgba(229, 211, 175, 0.32);
   background: rgba(17, 51, 42, 0.72);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   font-size: 10.5px;
   font-weight: 600;
@@ -9811,6 +9833,7 @@ textarea,
   top: 6px;
   right: 6px;
   background: rgba(17, 51, 42, 0.85);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   color: #ffffff;
   font-size: 8.5px;
@@ -10231,6 +10254,7 @@ textarea,
   top: 6px;
   right: 6px;
   background: rgba(17, 51, 42, 0.85);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   color: #e5d3af;
   font-size: 8.5px;
@@ -10659,6 +10683,7 @@ textarea,
   inset: 0;
   z-index: 110;
   background: rgba(22, 36, 28, 0.65);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: flex-end;
@@ -11161,6 +11186,7 @@ textarea,
   top: 6px;
   right: 6px;
   background: rgba(17, 51, 42, 0.85);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   color: #e5d3af;
   font-family: var(--font-sans);
@@ -12179,6 +12205,7 @@ textarea,
   top: 8px;
   left: 8px;
   background: rgba(22, 36, 28, 0.85);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   color: #e5d3af;
   font-size: 8.5px;
@@ -12554,7 +12581,7 @@ textarea,
   background: transparent;
   color: #16241c;
   font-family: var(--font-sans) !important;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   -moz-appearance: textfield;
@@ -12671,7 +12698,7 @@ textarea,
   background: transparent;
   color: #16241c;
   font-family: var(--font-sans) !important;
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   -moz-appearance: textfield;
@@ -13484,6 +13511,7 @@ textarea,
   right: 10px;
   z-index: 5;
   background: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   border: 1px solid #dcd4c3;
   border-radius: 8px;
@@ -14331,6 +14359,7 @@ textarea,
   left: 10px;
   z-index: 400;
   background: rgba(255, 255, 255, 0.90);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(212, 205, 193, 0.85);
   border-radius: 999px;
@@ -16815,6 +16844,7 @@ textarea,
   font-weight: 500;
   padding: 1px 5px;
   border-radius: 3px;
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 
@@ -22680,6 +22710,7 @@ body,
   right: 12px;
   z-index: 1000;
   background: rgba(11, 29, 24, 0.9);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(223, 185, 109, 0.35);
   border-radius: 8px;
@@ -24333,6 +24364,7 @@ body,
   bottom: 8px;
   right: 10px;
   background: rgba(17, 51, 42, 0.88);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   color: #dfb96d;
   font-size: 10.5px;
@@ -24721,6 +24753,7 @@ body,
 #panelPersona {
   background: #f7f4ed !important;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .persona-page-container {
@@ -25135,6 +25168,7 @@ body,
   left: 10px;
   background: rgba(9, 23, 18, 0.92);
   border: 1px solid rgba(223, 185, 109, 0.45);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   color: #dfb96d;
   padding: 5px 12px;
@@ -25807,14 +25841,14 @@ body,
 .map-filter-select {
   flex: 1 !important;
   min-width: 0 !important;
-  height: 38px !important;
-  min-height: 38px !important;
+  height: 44px !important;
+  min-height: 44px !important;
   background: #f7ecd6 !important;
   color: #11332a !important;
   border: 1px solid #dfb96d !important;
   border-radius: 8px !important;
   padding: 0 28px 0 10px !important;
-  font-size: 11.5px !important;
+  font-size: 16px !important;
   font-weight: 500 !important;
   cursor: pointer !important;
   outline: none !important;
@@ -29765,6 +29799,7 @@ body,
   left: 0 !important;
   right: 0 !important;
   background: rgba(17, 51, 42, 0.92) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
   backdrop-filter: blur(4px) !important;
   padding: 8px 12px !important;
   display: flex !important;
@@ -38175,6 +38210,7 @@ h3,
 
 .pillar-dialog::backdrop {
   background: rgba(10, 26, 19, 0.64);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 
@@ -39506,6 +39542,7 @@ body {
   background: #ffffff !important;
   border: 1px solid #e6dfd2 !important;
   box-shadow: 0 6px 18px rgba(17, 51, 42, 0.06) !important;
+  -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
@@ -40471,6 +40508,7 @@ body {
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
+  -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   box-shadow: none !important;
   color: #9d7837 !important;

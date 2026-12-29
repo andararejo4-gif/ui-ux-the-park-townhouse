@@ -14325,6 +14325,18 @@ async function forgetSavedAccount() {
   showAppToast('Kredensial tersimpan dihapus.', 2400);
 }
 
+function getActiveDetailKprSnapshot() {
+  const detailView = document.getElementById('unitDetailView');
+  const detailOpen = !!(detailView && getComputedStyle(detailView).display !== 'none');
+  if (!detailOpen) return null;
+  const schemeEl = document.querySelector('input[name="detailCalcScheme"]:checked');
+  const schemeKey = schemeEl ? schemeEl.value : 'cash-keras';
+  const sim = schemeKey === 'kpr' && kprSimState.detail && kprSimState.detail.lastResult
+    ? { ...kprSimState.detail.lastResult }
+    : null;
+  return { schemeKey, sim };
+}
+
 function buildBookingOrder(unit, overridePriceText) {
   if (!unit || !unit.id) return null;
   const pl = typeof getUnitPricelistData === 'function' ? getUnitPricelistData(unit.cluster, unit.id) : null;
@@ -14334,6 +14346,9 @@ function buildBookingOrder(unit, overridePriceText) {
   const lb = (pricing && pricing.lb) || (pl && pl.lb) || (meta && meta.displayLb) || parseFloat(unit.lb) || 0;
   const tier = (meta && meta.tier) || (pl && pl.tier) || 'gold';
   const price = (pricing && pricing.ck) || (pl && pl.ck) || unit.basePrice || (unit.priceMillion ? Math.round(unit.priceMillion * 1000000) : 0);
+  const detailSnap = getActiveDetailKprSnapshot();
+  const schemeKey = (detailSnap && detailSnap.schemeKey) || 'cash-keras';
+  const kprSimulation = (detailSnap && detailSnap.sim) || null;
   return {
     unitId: unit.id,
     cluster: unit.cluster || 'nagoya',
@@ -14344,6 +14359,8 @@ function buildBookingOrder(unit, overridePriceText) {
     price: price,
     priceText: price ? formatRupiahCur(price) : (overridePriceText || 'Harga menyusul'),
     bookingFee: BOOKING_FEE_VALUE,
+    schemeKey: schemeKey,
+    kprSimulation: kprSimulation,
     createdAt: new Date().toISOString()
   };
 }
@@ -14478,8 +14495,24 @@ function getBookingWizardDraft() {
     scheme: { key: schemeKey, label: schemeLabel, price: schemePrice, priceText: formatRupiahCur(schemePrice) },
     schemeKey: schemeKey,
     schemeLabel: schemeLabel,
-    schemePrice: schemePrice
+    schemePrice: schemePrice,
+    kprSimulation: schemeKey === 'kpr' ? (baseOrder.kprSimulation || null) : null
   });
+}
+
+function syncBookingKprSummary(order, schemeKey) {
+  const row = document.getElementById('bwKprSummaryRow');
+  const val = document.getElementById('bwKprSummary');
+  const sim = order && order.kprSimulation;
+  if (!row || !val) return;
+  if (schemeKey === 'kpr' && sim && sim.monthlyPayment) {
+    const dpPct = sim.price > 0 ? Math.round((sim.dpAmount / sim.price) * 100) : 20;
+    val.textContent = `DP ${dpPct}% · ${sim.tenorYears} thn · ${formatRupiahCur(sim.monthlyPayment)}/bln`;
+    row.classList.remove('is-hidden');
+  } else {
+    val.textContent = '-';
+    row.classList.add('is-hidden');
+  }
 }
 
 function handleBookingWizardBack() {
@@ -14527,10 +14560,24 @@ function openBookingWizard(order) {
   setBookingWizardText('bwTier', order.tierLabel);
   setBookingWizardText('bwLt', order.lt ? order.lt + ' m²' : '-');
   setBookingWizardText('bwLb', order.lb ? order.lb + ' m²' : '-');
-  setBookingWizardText('bwPrice', order.price ? formatRupiahCur(order.price) : order.priceText);
-  setBookingWizardText('bwFee', formatRupiahCur(order.bookingFee || BOOKING_FEE_VALUE));
-
   const prices = getBookingSchemePriceMap(order);
+  const activePrice = prices[schemeKey] || order.price;
+  setBookingWizardText('bwPrice', activePrice ? formatRupiahCur(activePrice) : order.priceText);
+  setBookingWizardText('bwFee', formatRupiahCur(order.bookingFee || BOOKING_FEE_VALUE));
+  syncBookingKprSummary(order, schemeKey);
+
+  document.querySelectorAll('input[name="bwScheme"]').forEach((radio) => {
+    if (radio.dataset.bwBound === '1') return;
+    radio.dataset.bwBound = '1';
+    radio.addEventListener('change', () => {
+      const currentOrder = bookingWizardState.order || order;
+      const currentPrices = getBookingSchemePriceMap(currentOrder);
+      const nextPrice = currentPrices[radio.value] || currentOrder.price;
+      setBookingWizardText('bwPrice', nextPrice ? formatRupiahCur(nextPrice) : currentOrder.priceText);
+      syncBookingKprSummary(currentOrder, radio.value);
+    });
+  });
+
   setBookingWizardText('bwSchemePriceCash', formatRupiahCur(prices['cash-keras']));
   setBookingWizardText('bwSchemePriceTempo12', formatRupiahCur(prices['cash-12']));
   setBookingWizardText('bwSchemePriceTempo24', formatRupiahCur(prices['cash-24']));
@@ -15107,6 +15154,10 @@ function buildBookingSummaryText(order, session) {
   );
   if (order.schemeLabel) lines.push(`Skema Pembayaran: ${order.schemeLabel}`);
   if (order.schemePrice) lines.push(`Harga Skema: ${formatRupiahCur(order.schemePrice)}`);
+  if (order.schemeKey === 'kpr' && order.kprSimulation && order.kprSimulation.monthlyPayment) {
+    const sim = order.kprSimulation;
+    lines.push(`Estimasi KPR: ${formatRupiahCur(sim.monthlyPayment)}/bln (${sim.tenorYears} thn, DP ${formatRupiahCur(sim.dpAmount)})`);
+  }
   if (order.visitPlan) {
     const visitDate = order.visitDate ? ` (${formatBookingDateId(order.visitDate)})` : '';
     lines.push(`Rencana Kunjungan: ${order.visitPlan}${visitDate}`);
