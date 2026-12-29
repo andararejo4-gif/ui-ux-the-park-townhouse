@@ -433,3 +433,10 @@
 - Changes: `app.js` menyinkronkan `detailCalcScheme` dan `kprSimulation` ke `buildBookingOrder()`, memperbarui `#bwPrice` dan `#bwKprSummaryRow` saat membuka atau mengganti skema di `openBookingWizard()`, dan menyertakan estimasi KPR di `buildBookingSummaryText()`. `index.html` menambah `viewport-fit=cover`, `#bwKprSummaryRow`, serta memperbarui query `styles.css` dan `app.js`. `styles.css` menaikkan `.map-filter-select`, `.kpr-sim-percent input`, dan `.kpr-sim-suffix input` ke `16px` (`44px` untuk select), menambah `100dvh` setelah `100vh`, dan menambah `-webkit-backdrop-filter` pada 35 aturan.
 - Verification: `node --check app.js`, `node --check server.js`, `node --check admin.js` lulus; `node css_check.js` `{ depth: 0, bad: [], bytes: 1193353 }`. Playwright Chromium 1024/1280/1440px: Booking Wizard otomatis memilih `kpr`, `#bwPrice` `Rp 733.000.000`, `#bwKprSummaryRow` tampil (`DP 30% · 15 thn · Rp 4.756.500/bln`), overflow 0. Mobile 360/390px: semua input teks/angka/select >= 16px, `viewport-fit=cover` aktif, overflow 0, error non-jaringan 0.
 - Status: done
+
+### [2026-12-29] Progress #494: Samakan layout mobile Kurasi Hidup Tenang dengan bento desktop
+
+- Context: Pada mobile dan tablet, frame `#secNilaiLebihInvestasi` (Kurasi Hidup Tenang) bertumpuk menjadi 1 atau 2 kolom, berbeda dengan komposisi bento 12 kolom desktop.
+- Changes: `styles.css` mengubah breakpoint `@media (min-width: 768px) and (max-width: 1023px)` dan `@media (max-width: 767px)` pada `#panelBeranda #secNilaiLebihInvestasi` agar tetap memakai grid bento 12 kolom (atas: Skala Tenang 6 col, Clubhouse 3 col, Booking Fee 3 col span 2 row; bawah: Sukoharjo 4 col, Interior 5 col) dengan skala tipografi, padding, dan tinggi proporsional untuk mobile. `index.html` memperbarui query `styles.css`.
+- Verification: `node css_check.js` `{ depth: 0, bad: [], bytes: 1198264 }`. Playwright Chromium 360/375/390/414/768/1440px: 12 kolom bento sejajar baris atas dan bawah, `docOverflow: 0`, `gridOverflow: 0`, error 0; screenshot 390px terverifikasi visual.
+- Status: done
