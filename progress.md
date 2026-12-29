@@ -349,3 +349,10 @@
 - Changes: `styles.css` dan `index.html` dikembalikan ke kondisi sebelum commit d0034b1 sehingga frame, gradient, border, shadow, dan guard inline navbar kembali seperti semula. `styles.css` ditambah override terpisah khusus warna komponen menjadi #f7ecd6 tanpa mengubah frame. `index.html` memperbarui query aset ke `v=20261229_navbar_original_cream_components`.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1184356 }`), `node --check app.js`, `node --check server.js` lulus. Playwright Chrome: frame navbar dan bottom bar kembali gradient hijau, komponen rgb(247, 236, 214), CTA Site Plan berlatar #f7ecd6, overflow 0 di 360/375/390/414 px, tanpa error konsol.
 - Status: done
+
+### [2026-12-29] Progress #482: Kembalikan bottom bar seperti semula
+
+- Context: Pengguna meminta bottom bar dikembalikan ke tampilan semula setelah navbar utama dipulihkan.
+- Changes: `styles.css` menghapus override warna komponen untuk `.landing-bottom-bar` (tab, ikon aktif, teks aktif, CTA Site Plan) dan `.room-bottom-bar`, sehingga gradient, lingkaran emas aktif, teks, dan tombol kembali ke gaya asli. Override komponen navbar atas dan halaman lain tetap dipertahankan. `index.html` memperbarui query aset ke `v=20261229_navbar_original_bottom_bar`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1181487 }`), `node --check app.js`, `node --check server.js` lulus. Playwright Chrome: tab bawah kembali rgba(247, 236, 214, 0.72), teks aktif rgb(223, 185, 109), ikon aktif gradient emas, CTA Site Plan gradient hijau, overflow 0 di 360/375/390/414 px, tanpa error konsol.
+- Status: done

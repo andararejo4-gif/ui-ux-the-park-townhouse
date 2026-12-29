@@ -52078,50 +52078,6 @@ body {
   color: #f7ecd6 !important;
 }
 
-/* Landing bottom navigation */
-.landing-bottom-bar .bottom-nav-tab,
-.landing-bottom-bar .bottom-nav-tab:hover,
-.landing-bottom-bar .bottom-nav-tab.is-active,
-.landing-bottom-bar .bottom-nav-tab .b-text,
-.landing-bottom-bar .bottom-nav-tab:hover .b-text,
-.landing-bottom-bar .bottom-nav-tab.is-active .b-text,
-.landing-bottom-bar .bottom-nav-tab .b-icon,
-.landing-bottom-bar .bottom-nav-tab:hover .b-icon,
-.landing-bottom-bar .bottom-nav-tab.is-active .b-icon {
-  color: #f7ecd6 !important;
-}
-
-.landing-bottom-bar .bottom-nav-tab.is-active {
-  background: radial-gradient(ellipse 78% 92% at 50% 38%, rgba(247, 236, 214, 0.16) 0%, rgba(247, 236, 214, 0.06) 48%, rgba(247, 236, 214, 0) 74%) !important;
-}
-
-.landing-bottom-bar .bottom-nav-tab.is-active .b-icon {
-  background: rgba(247, 236, 214, 0.16) !important;
-  background-image: none !important;
-  box-shadow: 0 2px 5px rgba(9, 24, 19, 0.22) !important;
-}
-
-.landing-bottom-bar .bottom-nav-tab .b-icon svg,
-.landing-bottom-bar .bottom-nav-tab:hover .b-icon svg,
-.landing-bottom-bar .bottom-nav-tab.is-active .b-icon svg {
-  color: #f7ecd6 !important;
-  stroke: #f7ecd6 !important;
-  filter: none !important;
-}
-
-#phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar .siteplan-bottom-cta,
-#phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar .siteplan-bottom-cta:hover {
-  background: #f7ecd6 !important;
-  background-image: none !important;
-  color: #11332a !important;
-  border-color: #f7ecd6 !important;
-}
-
-#phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar .siteplan-bottom-cta span,
-#phoneShell:has(#panelSitePlan.is-active) .landing-bottom-bar .siteplan-bottom-cta:hover span {
-  color: #11332a !important;
-}
-
 /* Tour room top header */
 .top-header .brand-title,
 .top-header .brand-subtitle,
@@ -52159,39 +52115,3 @@ body {
   box-shadow: none !important;
 }
 
-/* Tour room bottom navigation */
-.room-bottom-bar .room-bar-pane .btn-primary-forest,
-.room-bottom-bar .room-bar-pane .btn-primary-forest:hover {
-  background: #f7ecd6 !important;
-  background-image: none !important;
-  color: #11332a !important;
-  border-color: #f7ecd6 !important;
-}
-
-.room-bottom-bar .room-bar-pane .btn-primary-forest span,
-.room-bottom-bar .room-bar-pane .btn-primary-forest:hover span {
-  color: #11332a !important;
-}
-
-.room-bottom-bar .btn-detail-nav-back.btn-back-icon-only,
-.room-bottom-bar .btn-detail-nav-back.btn-back-icon-only:hover {
-  color: #f7ecd6 !important;
-  border-color: rgba(247, 236, 214, 0.55) !important;
-}
-
-.room-bottom-bar .btn-detail-nav-back.btn-back-icon-only svg,
-.room-bottom-bar .btn-detail-nav-back.btn-back-icon-only svg path {
-  color: #f7ecd6 !important;
-  stroke: #f7ecd6 !important;
-}
-
-.room-bar-pane .btn-back-outline {
-  color: #f7ecd6 !important;
-  border-color: rgba(247, 236, 214, 0.6) !important;
-}
-
-#roomBarPane4 .nav-hint-locked,
-.room-bar-pane .nav-hint-locked {
-  color: #f7ecd6 !important;
-  border-color: #f7ecd6 !important;
-}
