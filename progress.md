@@ -356,3 +356,10 @@
 - Changes: `styles.css` menghapus override warna komponen untuk `.landing-bottom-bar` (tab, ikon aktif, teks aktif, CTA Site Plan) dan `.room-bottom-bar`, sehingga gradient, lingkaran emas aktif, teks, dan tombol kembali ke gaya asli. Override komponen navbar atas dan halaman lain tetap dipertahankan. `index.html` memperbarui query aset ke `v=20261229_navbar_original_bottom_bar`.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1181487 }`), `node --check app.js`, `node --check server.js` lulus. Playwright Chrome: tab bawah kembali rgba(247, 236, 214, 0.72), teks aktif rgb(223, 185, 109), ikon aktif gradient emas, CTA Site Plan gradient hijau, overflow 0 di 360/375/390/414 px, tanpa error konsol.
 - Status: done
+
+### [2026-12-29] Progress #483: Rapikan kolom tabel mitra-reward-table
+
+- Context: Tabel `mitra-reward-table` di halaman Mitra tampak tidak rapi karena lebar kolom tidak seimbang, isi baris tidak sejajar vertikal, dan label kolom Jalur tidak sejajar dengan pill.
+- Changes: `styles.css` menyetel grid `.mrt-row` menjadi kolom proporsional `minmax(140px, 0.9fr) minmax(0, 1.8fr) minmax(150px, 0.9fr)`, `align-items: center`, dan padding konsisten. Header Jalur dibuat rata kanan mengikuti pill, semua sel diberi `min-width: 0`, deskripsi boleh wrap, dan aturan mobile memakai kolom proporsional dengan gap 8px. `index.html` memperbarui query aset ke `v=20261229_mitra_reward_table_grid`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1181821 }`), `node --check app.js`, `node --check server.js` lulus. Playwright Chrome: kolom header dan isi sejajar di 1456px dan 390px, overflow 0, tanpa error konsol.
+- Status: done
