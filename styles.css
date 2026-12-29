@@ -50246,16 +50246,20 @@ body {
     color: #556b60 !important;
   }
 
-/* Desktop mirrors the mobile registration layout in a centered column */
+/* Desktop keeps the mobile visual language in a fluid auto layout */
 @media (min-width: 768px) {
   #panelMitra .mitra-register-view {
     width: 100% !important;
-    max-width: 480px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding-left: 16px !important;
-    padding-right: 16px !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
     box-sizing: border-box !important;
+  }
+
+  #panelMitra .mitra-register-view > .landing-section-card {
+    gap: 20px !important;
   }
 
   #panelMitra .mitra-register-view .mitra-subpage-header {
@@ -50270,6 +50274,47 @@ body {
 
   #panelMitra .mitra-register-view .mitra-subpage-header .fasilitas-nav-title {
     font-size: 17px !important;
+  }
+
+  #panelMitra .mitra-register-view .reg-guidance-card,
+  #panelMitra .mitra-register-view .mitra-form-box {
+    padding: clamp(20px, 2.4vw, 32px) !important;
+  }
+
+  #panelMitra .mitra-register-view .rgc-role-title {
+    max-width: 34ch;
+  }
+
+  #panelMitra .mitra-register-view .mitra-form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)) !important;
+    gap: 16px 18px !important;
+  }
+}
+
+@media (min-width: 1000px) {
+  #panelMitra .mitra-register-view .reg-guidance-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      "title benefits"
+      "desc benefits";
+    column-gap: clamp(24px, 3vw, 44px);
+    row-gap: 10px;
+    align-items: start;
+  }
+
+  #panelMitra .mitra-register-view .rgc-role-title {
+    grid-area: title;
+    margin-bottom: 0 !important;
+  }
+
+  #panelMitra .mitra-register-view .rgc-role-desc {
+    grid-area: desc;
+    margin-bottom: 0 !important;
+  }
+
+  #panelMitra .mitra-register-view .rgc-benefits-list {
+    grid-area: benefits;
   }
 }
 

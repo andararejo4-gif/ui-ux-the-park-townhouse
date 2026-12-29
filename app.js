@@ -5425,8 +5425,7 @@ let unitDetailReturnTab = null;
 let unitDetailOpenedFromSaved = false;
 let unitDetailSavedOriginTab = null;
 
-function openUnitDetail(clusterKey, unitId, options) {
-  playPageLoader();
+function openUnitDetailImmediate(clusterKey, unitId, options) {
   selectedLotId = unitId;
   selectedLotCluster = clusterKey || 'nagoya';
   const embeddedSiteplan = document.getElementById('panelSitePlan');
@@ -5667,6 +5666,62 @@ function openUnitDetail(clusterKey, unitId, options) {
   maybeShowPageGuide('UnitDetail');
 }
 
+function openUnitDetail(clusterKey, unitId, options) {
+  const opts = options || {};
+  const detail = document.getElementById('unitDetailView');
+  const detailOpen = !!(detail && getComputedStyle(detail).display !== 'none');
+  const activePanel = document.querySelector('.landing-tab-panel.is-active');
+  const reduced = typeof leafPrefersReducedMotion === 'function' && leafPrefersReducedMotion();
+  if (opts.instant || landingRestoringView || detailOpen || reduced || !activePanel || !window.gsap || typeof runShojiGsapTransition !== 'function' || leafTransitionRunning) {
+    openUnitDetailImmediate(clusterKey, unitId, options);
+    return;
+  }
+
+  const oldTabName = activePanel.id ? activePanel.id.replace(/^panel/, '') : 'Beranda';
+  let opened = false;
+  const openNow = () => {
+    if (opened) return;
+    opened = true;
+    openUnitDetailImmediate(clusterKey, unitId, options);
+  };
+
+  leafTransitionRunning = true;
+  const finish = () => {
+    leafTransitionRunning = false;
+    stopLeafPaintLoop();
+    clearLeafPaint();
+    const layer = document.getElementById('leafNavLayer');
+    if (layer) layer.classList.remove('is-running', 'is-covering', 'is-revealing', 'is-crest-visible');
+    const field = document.getElementById('leafNavField');
+    if (field) { cancelLeafField(field); field.textContent = ''; field._leafSparkles = null; }
+    const backField = document.getElementById('leafNavFieldBack');
+    if (backField) { cancelLeafField(backField); backField.textContent = ''; }
+    leafFlightMode = null;
+  };
+
+  let transition = null;
+  try {
+    transition = runShojiGsapTransition('UnitDetail', null, {
+      oldEl: activePanel,
+      oldTabName,
+      dir: 1,
+      meta: { title: 'Detail Unit', sub: 'Spesifikasi & Denah' },
+      newEl: detail,
+      onCover: openNow
+    });
+  } catch (_) {
+    transition = null;
+  }
+  if (!transition) {
+    finish();
+    openNow();
+    return;
+  }
+  Promise.resolve(transition)
+    .catch(() => openNow())
+    .finally(finish);
+}
+
 function renderUnitDetailRecommendations(currentUnit) {
   const container = document.getElementById('detailRecomGrid');
   if (!container) return;
@@ -5895,7 +5950,6 @@ function orderDetailCalculatedUnit() {
 }
 
 function closeUnitDetail() {
-  playPageLoader();
   closeUnitPhotoLightbox();
   clearUnitDetailSnapshot();
   const hub = document.getElementById('unitCatalogHub');
@@ -5935,6 +5989,7 @@ function closeUnitDetail() {
     return;
   }
 
+  playPageLoader();
   syncLandingNavbarVisibility();
   const scrollContainer = document.getElementById('landingScrollContent');
   if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
@@ -7678,7 +7733,8 @@ function startShojiDustLoop(durationSec, sparkles, dir) {
   leafPaintRaf = requestAnimationFrame(tick);
 }
 
-function runShojiGsapTransition(tabName, btnEl) {
+function runShojiGsapTransition(tabName, btnEl, options) {
+  const opts = options || {};
   const gsap = window.gsap;
   const layer = document.getElementById('leafNavLayer');
   const curtain = document.getElementById('shojiCurtain');
@@ -7700,16 +7756,17 @@ function runShojiGsapTransition(tabName, btnEl) {
     return null;
   }
 
-  const oldPanel = document.querySelector('.landing-tab-panel.is-active');
-  const oldTabName = oldPanel && oldPanel.id ? oldPanel.id.replace(/^panel/, '') : 'Beranda';
+  const oldPanel = opts.oldEl || document.querySelector('.landing-tab-panel.is-active');
+  const oldTabName = opts.oldTabName || (oldPanel && oldPanel.id ? oldPanel.id.replace(/^panel/, '') : 'Beranda');
   const norm = normalizeLandingTab(tabName);
-  const dir = getLeafTabDirection(oldTabName, norm);
+  const dir = opts.dir !== undefined ? opts.dir : getLeafTabDirection(oldTabName, norm);
+  const getNewPanel = () => opts.newEl || document.getElementById(`panel${norm}`);
   const orderedBlades = dir === 1 ? Array.from(blades) : Array.from(blades).reverse();
   const orderedSheens = sheens && sheens.length
     ? (dir === 1 ? Array.from(sheens) : Array.from(sheens).reverse())
     : [];
 
-  const meta = LEAF_TAB_META[norm] || { title: LEAF_TAB_LABELS[norm] || norm, sub: 'The Park Townhouse' };
+  const meta = opts.meta || LEAF_TAB_META[norm] || { title: LEAF_TAB_LABELS[norm] || norm, sub: 'The Park Townhouse' };
   if (crestDest) crestDest.textContent = meta.title;
   if (crestSub) crestSub.textContent = meta.sub;
   if (srStatus) srStatus.textContent = `Menampilkan ${meta.title}`;
@@ -7764,7 +7821,7 @@ function runShojiGsapTransition(tabName, btnEl) {
           oldPanel.classList.remove('is-gsap-transitioning');
           gsap.set(oldPanel, { clearProps: 'transform,opacity' });
         }
-        const newPanel = document.getElementById(`panel${norm}`);
+        const newPanel = getNewPanel();
         if (newPanel) {
           newPanel.classList.remove('is-gsap-transitioning');
           gsap.set(newPanel, { clearProps: 'transform,opacity' });
@@ -7848,8 +7905,12 @@ function runShojiGsapTransition(tabName, btnEl) {
         oldPanel.classList.remove('is-gsap-transitioning');
         gsap.set(oldPanel, { clearProps: 'transform,opacity' });
       }
-      applyLandingTabSwitch(tabName, btnEl);
-      const newPanel = document.getElementById(`panel${norm}`);
+      if (typeof opts.onCover === 'function') {
+        opts.onCover();
+      } else {
+        applyLandingTabSwitch(tabName, btnEl);
+      }
+      const newPanel = getNewPanel();
       if (newPanel) {
         newPanel.classList.add('is-gsap-transitioning');
         gsap.set(newPanel, {
@@ -7895,7 +7956,7 @@ function runShojiGsapTransition(tabName, btnEl) {
     }, revealStart + 0.06);
 
     tl.add(() => {
-      const newPanel = document.getElementById(`panel${norm}`);
+      const newPanel = getNewPanel();
       if (newPanel) {
         gsap.to(newPanel, {
           z: 0,
