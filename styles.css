@@ -52211,10 +52211,6 @@ body {
     gap: 10px;
   }
 
-  .booking-wizard-view .bw-card-confirm .auth-submit,
-  .booking-wizard-view .bw-card-confirm .auth-secondary-btn {
-    max-width: 420px;
-  }
 }
 
 /* Mitra desktop uses the same mobile subpage header instead of the landing navbar */
@@ -52506,5 +52502,40 @@ body {
   outline: none;
   border-color: rgba(17, 51, 42, 0.14);
   box-shadow: none;
+}
+
+.booking-wizard-view .bw-card-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px 16px;
+}
+
+.booking-wizard-view .bw-card-confirm > .pay-card-eyebrow {
+  flex: 0 0 100%;
+  margin: 0;
+}
+
+.booking-wizard-view .bw-card-confirm > .bw-consent {
+  flex: 1 0 100%;
+  margin: 0;
+}
+
+.booking-wizard-view .bw-card-confirm > .auth-submit,
+.booking-wizard-view .bw-card-confirm > .auth-secondary-btn {
+  flex: 1 1 300px;
+  width: auto;
+  max-width: none;
+  min-height: 48px;
+  margin: 0;
+}
+
+.booking-wizard-view .bw-card-confirm > .pay-status-line {
+  flex: 1 0 100%;
+  margin: 0;
+}
+
+.booking-wizard-view .bw-card-confirm > .pay-status-line:empty {
+  display: none;
 }
 

@@ -419,3 +419,10 @@
 - Changes: `styles.css` memakai frame `var(--page-max)` dengan gutter `var(--page-pad-x)` untuk auth dan booking, membuat login/daftar dua kolom grid di 960px ke atas dengan kartu hero hijau di kiri dan form di kanan, serta meratakan lebar booking dengan Beranda. `index.html` menandai input `bwName/bwPhone/bwEmail/bwCity` readonly dan menambah badge serta catatan data dari akun. `app.js` memprioritaskan data sesi saat mengisi dan membaca data pemesan, mengunci input saat wizard dibuka, dan tidak memfokuskan input readonly.
 - Verification: `node --check app.js`, `node --check server.js`, `node --check admin.js`, `node --check db.js` lulus; `node css_check.js` `{ depth: 0, bad: [], bytes: 1191324 }`. Playwright Chrome 360/375/390/414/768/1024/1440/1687px: frame auth dan booking sejajar Beranda (1440px x60 lebar 1320, konten x84 lebar 1272; 1687px x183.5 lebar 1320; 1024px gutter 24), login/daftar 2 kolom di 960px ke atas, booking 2 kolom di 1024px ke atas dan 1 kolom di 768px, overflow dokumen/auth/booking 0, error konsol 0. Mutasi nilai input lewat DOM tetap menghasilkan data pemesan dari sesi dan gate login ke booking tetap lulus.
 - Status: done
+
+### [2026-12-29] Progress #492: Rapikan tombol kartu konfirmasi booking
+
+- Context: Tombol `bw-card-confirm` tampil inline-block dengan max-width 420px sehingga berdampingan di kiri dan menyisakan ruang kosong besar di kanan kartu.
+- Changes: `styles.css` menghapus batas max-width 420px dan mengubah `.bw-card-confirm` menjadi flex wrap. Eyebrow, consent, dan status memenuhi satu baris penuh, dua tombol memakai `flex: 1 1 300px` tanpa max-width sehingga mengisi lebar kartu secara merata dan bertumpuk penuh di mobile. `index.html` memperbarui query `styles.css`.
+- Verification: `node --check app.js`, `node --check server.js`, `node --check admin.js`, `node --check db.js` lulus; `node css_check.js` `{ depth: 0, bad: [], bytes: 1191899 }`. Playwright Chrome 360/375/390/414/768/1024/1440/1687px: tombol mengisi penuh kartu, 2 kolom sama lebar di 768px ke atas (1440px masing-masing 613px dari kartu 1272px), bertumpuk di 360-414px, overflow 0, error konsol 0.
+- Status: done
