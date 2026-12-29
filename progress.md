@@ -342,3 +342,10 @@
 - Changes: `index.html` mengubah inline guard navbar menjadi latar, border, shadow, dan backdrop transparan serta memperbarui query aset ke `v=20261229_navbar_transparent_cream`. `styles.css` menambahkan override final untuk semua header, topbar, bottom bar, link, judul, tombol kembali, badge, ikon SVG, tab bawah, CTA Site Plan, Room 1-7, dan halaman Unit Tersimpan agar komponen memakai #f7ecd6 dengan frame transparan.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1131834 }`), `node --check app.js`, `node --check server.js` lulus. Playwright Chrome di 1280 px dan 360/375/390/414 px pada tab Beranda, Unit, Fasilitas, SitePlan, Mitra, dan SuratCinta: frame transparan, warna komponen rgb(247, 236, 214), overflow 0, tanpa error konsol.
 - Status: done
+
+### [2026-12-29] Progress #481: Kembalikan frame navbar seperti semula dengan elemen #f7ecd6
+
+- Context: Pengguna meminta seluruh navbar dikembalikan seperti semula, tetap memakai #f7ecd6 untuk elemen dan komponen di semua halaman.
+- Changes: `styles.css` dan `index.html` dikembalikan ke kondisi sebelum commit d0034b1 sehingga frame, gradient, border, shadow, dan guard inline navbar kembali seperti semula. `styles.css` ditambah override terpisah khusus warna komponen menjadi #f7ecd6 tanpa mengubah frame. `index.html` memperbarui query aset ke `v=20261229_navbar_original_cream_components`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1184356 }`), `node --check app.js`, `node --check server.js` lulus. Playwright Chrome: frame navbar dan bottom bar kembali gradient hijau, komponen rgb(247, 236, 214), CTA Site Plan berlatar #f7ecd6, overflow 0 di 360/375/390/414 px, tanpa error konsol.
+- Status: done
