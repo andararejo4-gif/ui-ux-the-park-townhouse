@@ -363,3 +363,10 @@
 - Changes: `styles.css` menyetel grid `.mrt-row` menjadi kolom proporsional `minmax(140px, 0.9fr) minmax(0, 1.8fr) minmax(150px, 0.9fr)`, `align-items: center`, dan padding konsisten. Header Jalur dibuat rata kanan mengikuti pill, semua sel diberi `min-width: 0`, deskripsi boleh wrap, dan aturan mobile memakai kolom proporsional dengan gap 8px. `index.html` memperbarui query aset ke `v=20261229_mitra_reward_table_grid`.
 - Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1181821 }`), `node --check app.js`, `node --check server.js` lulus. Playwright Chrome: kolom header dan isi sejajar di 1456px dan 390px, overflow 0, tanpa error konsol.
 - Status: done
+
+### [2026-12-29] Progress #484: Samakan tampilan pendaftaran mitra desktop dengan mobile
+
+- Context: Halaman pendaftaran mitra di desktop berbeda dari mobile (tanpa header subpage, kartu luar putih, pil peran tampil, form dua kolom, gaya kartu dan checkbox berbeda).
+- Changes: `styles.css` memindahkan blok gaya pendaftaran mitra keluar dari media query max-width 767.98px sehingga berlaku di semua lebar, lalu menambah media min-width 768px yang membatasi `#mitraRegisterView` ke kolom tengah 480px, menampilkan header subpage fixed dengan tombol kembali dan judul tengah, serta menyembunyikan badge peran. `index.html` memperbarui query aset ke `v=20261229_mitra_register_mobile_layout`.
+- Verification: `node css_check.js` (`{ depth: 0, bad: [], bytes: 1182582 }`), `node --check app.js`, `node --check server.js` lulus. Playwright Chrome 1440px dan 390px: header hijau dengan tombol kembali, kartu panduan 22px, form satu kolom, pil peran tersembunyi, checkbox bulat, tombol submit hijau #11332a, overflow 0 di 360/375/390/414/768/1024/1440px, tanpa error konsol.
+- Status: done

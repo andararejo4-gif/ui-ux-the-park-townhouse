@@ -50042,7 +50042,6 @@ body {
 }
 
 /* HALAMAN PENDAFTARAN MITRA (Referral, Sales, Clipper) */
-@media (max-width: 767.98px) {
   #panelMitra .mitra-register-view {
     padding-top: 77px !important;
   }
@@ -50245,6 +50244,32 @@ body {
     line-height: 1.55 !important;
     text-transform: uppercase !important;
     color: #556b60 !important;
+  }
+
+/* Desktop mirrors the mobile registration layout in a centered column */
+@media (min-width: 768px) {
+  #panelMitra .mitra-register-view {
+    width: 100% !important;
+    max-width: 480px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  #panelMitra .mitra-register-view .mitra-subpage-header {
+    display: flex !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  #panelMitra .mitra-register-view .mitra-subpage-header .fasilitas-nav-title {
+    font-size: 17px !important;
   }
 }
 
