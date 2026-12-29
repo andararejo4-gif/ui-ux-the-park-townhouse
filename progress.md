@@ -384,3 +384,10 @@
 - Changes: `app.js` menambah `runShojiSubpageTransition` berbasis `runShojiGsapTransition`, memakai transisi shoji untuk buka/tutup pendaftaran Mitra dengan crest yang sesuai, dan mengantrekan aksi subhalaman atau tab yang dipicu saat transisi masih berjalan lewat `pendingLeafAction` serta `runPendingLeafTransition`. `openUnitDetail` ikut memakai antrean dan helper yang sama. `index.html` memperbarui query `app.js`.
 - Verification: `node --check app.js`, `node --check server.js` lulus; `node css_check.js` `{ depth: 0, bad: [], bytes: 1183767 }`. Playwright Chrome desktop 1440px dan mobile 390px: buka/tutup pendaftaran memakai shoji covering lalu revealing, klik daftar saat reveal tab Mitra diantrekan tanpa glitch, overflow 0, error 0. Regresi Site Plan ke Detail Unit dan kembali tetap berjalan.
 - Status: done
+
+### [2026-12-29] Progress #487: Tampilkan kembali navbar desktop di halaman Mitra
+
+- Context: Navbar desktop hilang di halaman Mitra karena `canShowLandingNavbar` tidak memasukkan tab Mitra, dan header subpage pendaftaran memakai posisi fixed sehingga menutupi navbar saat ditampilkan.
+- Changes: `app.js` mengizinkan `Mitra` pada navbar desktop. `styles.css` mengubah header subpage pendaftaran Mitra di desktop menjadi sticky di dalam area scroll tepat di bawah navbar, menghapus padding-top 77px khusus desktop agar tidak ada celah, dan mempertahankan header fixed mobile. `index.html` memperbarui query `styles.css` dan `app.js`.
+- Verification: `node --check app.js`, `node --check server.js` lulus; `node css_check.js` `{ depth: 0, bad: [], bytes: 1183799 }`. Playwright Chrome 768/900/1024/1280/1440px: navbar grid tampil di Hub dan pendaftaran, header sekunder mulai tepat di bawah navbar tanpa tumpang tindih, overflow 0, error 0. Mobile 390px: navbar tetap tersembunyi, header fixed dan padding 77px tidak berubah, overflow 0.
+- Status: done

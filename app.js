@@ -6875,7 +6875,7 @@ function getActiveLandingTabNorm() {
 function canShowLandingNavbar(norm) {
   if (norm === 'Beranda') return true;
   if (!isLandingDesktopViewport()) return false;
-  return norm === 'Unit' || norm === 'Fasilitas' || norm === 'SuratCinta';
+  return norm === 'Unit' || norm === 'Fasilitas' || norm === 'SuratCinta' || norm === 'Mitra';
 }
 
 function syncLandingNavbarVisibility() {
