@@ -5668,58 +5668,31 @@ function openUnitDetailImmediate(clusterKey, unitId, options) {
 
 function openUnitDetail(clusterKey, unitId, options) {
   const opts = options || {};
+  if (leafTransitionRunning && !opts.instant) {
+    pendingLeafAction = () => openUnitDetail(clusterKey, unitId, options);
+    return;
+  }
   const detail = document.getElementById('unitDetailView');
   const detailOpen = !!(detail && getComputedStyle(detail).display !== 'none');
   const activePanel = document.querySelector('.landing-tab-panel.is-active');
-  const reduced = typeof leafPrefersReducedMotion === 'function' && leafPrefersReducedMotion();
-  if (opts.instant || landingRestoringView || detailOpen || reduced || !activePanel || !window.gsap || typeof runShojiGsapTransition !== 'function' || leafTransitionRunning) {
+  if (opts.instant || landingRestoringView || detailOpen || !activePanel) {
     openUnitDetailImmediate(clusterKey, unitId, options);
     return;
   }
-
-  const oldTabName = activePanel.id ? activePanel.id.replace(/^panel/, '') : 'Beranda';
   let opened = false;
   const openNow = () => {
     if (opened) return;
     opened = true;
     openUnitDetailImmediate(clusterKey, unitId, options);
   };
-
-  leafTransitionRunning = true;
-  const finish = () => {
-    leafTransitionRunning = false;
-    stopLeafPaintLoop();
-    clearLeafPaint();
-    const layer = document.getElementById('leafNavLayer');
-    if (layer) layer.classList.remove('is-running', 'is-covering', 'is-revealing', 'is-crest-visible');
-    const field = document.getElementById('leafNavField');
-    if (field) { cancelLeafField(field); field.textContent = ''; field._leafSparkles = null; }
-    const backField = document.getElementById('leafNavFieldBack');
-    if (backField) { cancelLeafField(backField); backField.textContent = ''; }
-    leafFlightMode = null;
-  };
-
-  let transition = null;
-  try {
-    transition = runShojiGsapTransition('UnitDetail', null, {
-      oldEl: activePanel,
-      oldTabName,
-      dir: 1,
-      meta: { title: 'Detail Unit', sub: 'Spesifikasi & Denah' },
-      newEl: detail,
-      onCover: openNow
-    });
-  } catch (_) {
-    transition = null;
-  }
-  if (!transition) {
-    finish();
-    openNow();
-    return;
-  }
-  Promise.resolve(transition)
-    .catch(() => openNow())
-    .finally(finish);
+  runShojiSubpageTransition({
+    tabName: 'UnitDetail',
+    oldEl: activePanel,
+    dir: 1,
+    meta: { title: 'Detail Unit', sub: 'Spesifikasi & Denah' },
+    newEl: detail,
+    onCover: openNow
+  });
 }
 
 function renderUnitDetailRecommendations(currentUnit) {
@@ -6135,8 +6108,7 @@ function switchMitraTrack(track) {
   handleProgramChange(programName);
 }
 
-function openMitraRegisterSubpage(roleKey) {
-  playPageLoader();
+function openMitraRegisterImmediate(roleKey) {
   const hub = document.getElementById('mitraHubView');
   const reg = document.getElementById('mitraRegisterView');
   if (hub) hub.style.display = 'none';
@@ -6155,8 +6127,56 @@ function openMitraRegisterSubpage(roleKey) {
   }
 }
 
+function openMitraRegisterSubpage(roleKey) {
+  if (leafTransitionRunning) {
+    pendingLeafAction = () => openMitraRegisterSubpage(roleKey);
+    return;
+  }
+  const activePanel = document.querySelector('.landing-tab-panel.is-active');
+  const reg = document.getElementById('mitraRegisterView');
+  if (!activePanel || activePanel.id !== 'panelMitra' || !reg) {
+    openMitraRegisterImmediate(roleKey);
+    return;
+  }
+  const titles = {
+    referral: 'Pendaftaran Referral',
+    sales: 'Pendaftaran Sales',
+    creator: 'Pendaftaran Kreator'
+  };
+  runShojiSubpageTransition({
+    tabName: 'Mitra',
+    oldEl: activePanel,
+    oldTabName: 'Mitra',
+    dir: 1,
+    meta: { title: titles[roleKey] || 'Pendaftaran Mitra', sub: 'Formulir Kemitraan' },
+    newEl: reg,
+    onCover: () => openMitraRegisterImmediate(roleKey)
+  });
+}
+
 function backToMitraHub() {
-  playPageLoader();
+  if (leafTransitionRunning) {
+    pendingLeafAction = () => backToMitraHub();
+    return;
+  }
+  const activePanel = document.querySelector('.landing-tab-panel.is-active');
+  const hub = document.getElementById('mitraHubView');
+  if (!activePanel || activePanel.id !== 'panelMitra' || !hub) {
+    backToMitraHubImmediate();
+    return;
+  }
+  runShojiSubpageTransition({
+    tabName: 'Mitra',
+    oldEl: activePanel,
+    oldTabName: 'Mitra',
+    dir: -1,
+    meta: LEAF_TAB_META.Mitra,
+    newEl: hub,
+    onCover: backToMitraHubImmediate
+  });
+}
+
+function backToMitraHubImmediate() {
   const hub = document.getElementById('mitraHubView');
   const reg = document.getElementById('mitraRegisterView');
   if (reg) reg.style.display = 'none';
@@ -6973,6 +6993,7 @@ let leafFlightMode = null;
 let leafLayerClearTimer = null;
 let leafTransitionRunning = false;
 let leafPendingTab = null;
+let pendingLeafAction = null;
 let leafPaintRaf = null;
 let leafSplashHoldTimer = null;
 let leafSplashLeaveTimer = null;
@@ -7431,6 +7452,92 @@ function playLeafDrift() {
 
 function playPageLoader() {
   playLeafDrift();
+}
+
+function runShojiSubpageTransition(options) {
+  const opts = options || {};
+  if (typeof leafPrefersReducedMotion === 'function' && leafPrefersReducedMotion()) {
+    opts.onCover();
+    return;
+  }
+  if (!window.gsap || typeof runShojiGsapTransition !== 'function') {
+    opts.onCover();
+    return;
+  }
+  const oldEl = opts.oldEl || document.querySelector('.landing-tab-panel.is-active');
+  if (!oldEl) {
+    opts.onCover();
+    return;
+  }
+  if (leafTransitionRunning) {
+    pendingLeafAction = () => runShojiSubpageTransition(opts);
+    return;
+  }
+  const oldTabName = opts.oldTabName || (oldEl.id ? oldEl.id.replace(/^panel/, '') : 'Beranda');
+  let covered = false;
+  const cover = () => {
+    if (covered) return;
+    covered = true;
+    opts.onCover();
+  };
+  leafTransitionRunning = true;
+  let transition = null;
+  try {
+    transition = runShojiGsapTransition(opts.tabName || 'Mitra', null, {
+      oldEl,
+      oldTabName,
+      dir: opts.dir !== undefined ? opts.dir : 1,
+      meta: opts.meta,
+      newEl: opts.newEl,
+      onCover: cover
+    });
+  } catch (_) {
+    transition = null;
+  }
+  const finish = () => {
+    leafTransitionRunning = false;
+    stopLeafPaintLoop();
+    clearLeafPaint();
+    const layer = document.getElementById('leafNavLayer');
+    if (layer) layer.classList.remove('is-running', 'is-covering', 'is-revealing', 'is-crest-visible');
+    const field = document.getElementById('leafNavField');
+    if (field) { cancelLeafField(field); field.textContent = ''; field._leafSparkles = null; }
+    const backField = document.getElementById('leafNavFieldBack');
+    if (backField) { cancelLeafField(backField); backField.textContent = ''; }
+    leafFlightMode = null;
+  };
+  if (!transition) {
+    finish();
+    cover();
+    runPendingLeafTransition();
+    return;
+  }
+  Promise.resolve(transition)
+    .catch(() => cover())
+    .finally(() => {
+      finish();
+      runPendingLeafTransition();
+    });
+}
+
+function runPendingLeafTransition() {
+  if (leafPendingTab) {
+    const next = leafPendingTab;
+    leafPendingTab = null;
+    const curActive = document.querySelector('.landing-tab-panel.is-active');
+    const nextNorm = normalizeLandingTab(next.tabName);
+    if (!curActive || curActive.id !== `panel${nextNorm}`) {
+      runLeafTabTransition(next.tabName, next.btnEl);
+    } else {
+      applyLandingTabSwitch(next.tabName, next.btnEl);
+    }
+    return;
+  }
+  if (pendingLeafAction) {
+    const next = pendingLeafAction;
+    pendingLeafAction = null;
+    next();
+  }
 }
 
 function maybeShowLeafSplash() {
@@ -8043,17 +8150,7 @@ async function runLeafTabTransition(tabName, btnEl) {
     if (field) { cancelLeafField(field); field.textContent = ''; field._leafSparkles = null; }
     if (backField) { cancelLeafField(backField); backField.textContent = ''; }
     leafFlightMode = null;
-    if (leafPendingTab) {
-      const next = leafPendingTab;
-      leafPendingTab = null;
-      const curActive = document.querySelector('.landing-tab-panel.is-active');
-      const nextNorm = normalizeLandingTab(next.tabName);
-      if (!curActive || curActive.id !== `panel${nextNorm}`) {
-        runLeafTabTransition(next.tabName, next.btnEl);
-      } else {
-        applyLandingTabSwitch(next.tabName, next.btnEl);
-      }
-    }
+    runPendingLeafTransition();
   }
 }
 
@@ -8066,6 +8163,7 @@ function switchLandingTab(tabName, btnEl) {
   const activePanel = document.querySelector('.landing-tab-panel.is-active');
   const targetPanel = document.getElementById(`panel${norm}`);
   const reduced = leafPrefersReducedMotion();
+  pendingLeafAction = null;
 
   if (leafTransitionRunning) {
     leafPendingTab = { tabName, btnEl };
