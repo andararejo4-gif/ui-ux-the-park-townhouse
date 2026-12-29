@@ -14438,11 +14438,12 @@ function setBookingWizardText(id, value) {
 }
 
 function getBookingWizardBuyer() {
+  const session = getAuthSession() || {};
   return {
-    name: String(document.getElementById('bwName')?.value || '').trim(),
-    phone: normalizePhone(document.getElementById('bwPhone')?.value || ''),
-    email: normalizeEmail(document.getElementById('bwEmail')?.value || ''),
-    city: String(document.getElementById('bwCity')?.value || '').trim()
+    name: String(session.name || document.getElementById('bwName')?.value || '').trim(),
+    phone: normalizePhone(session.phone || document.getElementById('bwPhone')?.value || ''),
+    email: normalizeEmail(session.email || document.getElementById('bwEmail')?.value || ''),
+    city: String(session.address || document.getElementById('bwCity')?.value || '').trim()
   };
 }
 
@@ -14496,10 +14497,17 @@ function openBookingWizard(order) {
     const el = document.getElementById(id);
     if (el) el.value = value || '';
   };
-  setValue('bwName', pendingBuyer.name || session.name || '');
-  setValue('bwPhone', pendingBuyer.phone || session.phone || '');
-  setValue('bwEmail', pendingBuyer.email || session.email || '');
-  setValue('bwCity', pendingBuyer.city || session.address || '');
+  const setLockedValue = (id, value) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.value = value || '';
+    el.readOnly = true;
+    el.setAttribute('aria-readonly', 'true');
+  };
+  setLockedValue('bwName', session.name || pendingBuyer.name || '');
+  setLockedValue('bwPhone', session.phone || pendingBuyer.phone || '');
+  setLockedValue('bwEmail', session.email || pendingBuyer.email || '');
+  setLockedValue('bwCity', session.address || pendingBuyer.city || '');
   const plan = order.visitPlan || 'Survei Lokasi';
   document.querySelectorAll('input[name="bwVisitPlan"]').forEach((radio) => {
     radio.checked = radio.value === plan;
@@ -14541,7 +14549,7 @@ function openBookingWizard(order) {
   if (scroll) scroll.scrollTop = 0;
   setTimeout(() => {
     const target = document.getElementById('bwName');
-    if (target && !target.value) target.focus({ preventScroll: true });
+    if (target && !target.readOnly && !target.value) target.focus({ preventScroll: true });
   }, 220);
 }
 
