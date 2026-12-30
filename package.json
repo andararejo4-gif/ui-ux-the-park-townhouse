@@ -4,6 +4,7 @@
   "private": true,
   "description": "Website The Park Townhouse dengan admin kavling berbasis SQLite",
   "scripts": {
-    "start": "node --no-warnings server.js"
+    "start": "node --no-warnings server.js",
+    "test": "node --test tests/project-layer.test.js"
   }
 }

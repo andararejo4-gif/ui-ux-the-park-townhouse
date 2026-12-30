@@ -10418,7 +10418,13 @@ function closeQuickModal() {
 /* --------------------------------------------------------------------------
    LEAFLET RADIUS ANALYZER & INTERACTIVE MAP ENGINE
    -------------------------------------------------------------------------- */
-const SUKOHARJO_CENTER = [-7.6715895814403015, 110.84084957114858];
+const SUKOHARJO_CENTER = (() => {
+  const map = window.TPT_BOOTSTRAP_PROJECT && window.TPT_BOOTSTRAP_PROJECT.map;
+  if (map && map.center && Number.isFinite(Number(map.center.lat)) && Number.isFinite(Number(map.center.lng))) {
+    return [Number(map.center.lat), Number(map.center.lng)];
+  }
+  return [-7.6715895814403015, 110.84084957114858];
+})();
 
 const MAP_FACILITIES = [
   {
@@ -10563,6 +10569,49 @@ const MAP_CLUSTERS = [
     sellingPoint: 'Kombinasi sempurna kenyamanan resort privat dan kemudahan akses ke seluruh fasilitas kota.'
   }
 ];
+
+(function applyProjectMapPins() {
+  const cfg = window.TPT_BOOTSTRAP_PROJECT && window.TPT_BOOTSTRAP_PROJECT.map;
+  if (!cfg || !Array.isArray(cfg.pins) || !cfg.pins.length) return;
+  const categoryMap = {
+    kesehatan: 'KESEHATAN',
+    pendidikan: 'PENDIDIKAN',
+    transportasi: 'TRANSPORTASI',
+    perbelanjaan: 'PERBELANJAAN',
+    pemerintahan: 'PEMERINTAHAN',
+    olahraga: 'OLAHRAGA & REKREASI',
+    akses: 'AKSES UTAMA',
+    cluster: 'KLASTER THE PARK',
+    fasilitas: 'FASILITAS'
+  };
+  const iconMap = {
+    KESEHATAN: 'hospital',
+    PENDIDIKAN: 'school',
+    TRANSPORTASI: 'train',
+    PERBELANJAAN: 'market',
+    PEMERINTAHAN: 'government',
+    'OLAHRAGA & REKREASI': 'sports',
+    'AKSES UTAMA': 'cluster',
+    'KLASTER THE PARK': 'cluster'
+  };
+  for (const pin of cfg.pins) {
+    if (!pin || !Number.isFinite(Number(pin.lat)) || !Number.isFinite(Number(pin.lng))) continue;
+    const key = String(pin.category || 'fasilitas').toLowerCase();
+    const category = categoryMap[key] || String(pin.category || 'FASILITAS').toUpperCase();
+    MAP_FACILITIES.push({
+      id: pin.id || `cfg-${MAP_FACILITIES.length + 1}`,
+      name: pin.name,
+      short: String(pin.name || '').slice(0, 14),
+      category,
+      latLng: [Number(pin.lat), Number(pin.lng)],
+      distance: Number(pin.distanceKm) || 0,
+      duration: Number(pin.travelMinutes) > 0 ? `${pin.travelMinutes} mnt berkendara` : '',
+      iconType: iconMap[category] || 'cluster',
+      desc: pin.description || pin.address || '',
+      sellingPoint: pin.address || ''
+    });
+  }
+})();
 
 let parkMap = null;
 let modalMap = null;

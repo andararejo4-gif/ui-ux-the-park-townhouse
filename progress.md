@@ -440,3 +440,10 @@
 - Changes: `styles.css` mengubah breakpoint `@media (min-width: 768px) and (max-width: 1023px)` dan `@media (max-width: 767px)` pada `#panelBeranda #secNilaiLebihInvestasi` agar tetap memakai grid bento 12 kolom (atas: Skala Tenang 6 col, Clubhouse 3 col, Booking Fee 3 col span 2 row; bawah: Sukoharjo 4 col, Interior 5 col) dengan skala tipografi, padding, dan tinggi proporsional untuk mobile. `index.html` memperbarui query `styles.css`.
 - Verification: `node css_check.js` `{ depth: 0, bad: [], bytes: 1198264 }`. Playwright Chromium 360/375/390/414/768/1440px: 12 kolom bento sejajar baris atas dan bawah, `docOverflow: 0`, `gridOverflow: 0`, error 0; screenshot 390px terverifikasi visual.
 - Status: done
+
+### [2026-12-30] Progress #495: Lapisan proyek modular, config-driven, multi-proyek, dan admin proyek
+
+- Context: Situs perlu dijadikan template modular multi-proyek tanpa menghapus fitur dan animasi lama, dengan data proyek tervalidasi dari database dan admin.
+- Changes: Menambah `config/project-schema.js`, `config/promo-engine.js`, `config/motion-presets.js`, `config/projects/the-park-sukoharjo.json`, `lib/project-routes.js`, `project-runtime.js`, `motion.css`; memperluas `db.js` dengan tabel `projects`, `project_promos`, `project_media`, `project_snapshots` dan migrasi `project_id` di `lots`; menyambungkan API proyek publik dan admin di `server.js`; menambah hook peta di `app.js`; memuat bootstrap proyek dan versi aset baru di `index.html`; menambah tab Proyek di `admin.html`, `admin.js`, `admin.css` (form lengkap, promo, media upload, siteplan, section, snapshot, clone, export/import, pratinjau iframe); menambah `tests/project-layer.test.js` dan `docs/PROJECT_ARCHITECTURE.md`.
+- Verification: `node --check` lulus untuk semua file JS; `npm test` 11/11 lulus; Playwright Chrome headless pada 360/375/390/414/1366 px overflow 0, runtime proyek aktif, promo/banner/badge/siteplan config/FAQ/legal/testimoni tampil, admin desktop dan 375 px simpan draft serta pratinjau iframe berhasil; error konsol hanya dari request eksternal yang diblokir jaringan.
+- Status: done

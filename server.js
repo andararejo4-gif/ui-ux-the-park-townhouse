@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const db = require('./db');
+const { handleProjectApi } = require('./lib/project-routes');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 3000;
@@ -170,13 +171,13 @@ function originAllowed(req) {
   return origin === `http://${host}` || origin === `https://${host}`;
 }
 
-function readJsonBody(req, res) {
+function readJsonBody(req, res, limit = MAX_BODY) {
   return new Promise((resolve) => {
     let size = 0;
     const chunks = [];
     req.on('data', (chunk) => {
       size += chunk.length;
-      if (size > MAX_BODY) {
+      if (size > limit) {
         sendError(res, 413, 'body_too_large', 'Payload terlalu besar.');
         req.destroy();
         resolve(null);
@@ -185,7 +186,7 @@ function readJsonBody(req, res) {
       chunks.push(chunk);
     });
     req.on('end', () => {
-      if (size > MAX_BODY) return;
+      if (size > limit) return;
       const raw = Buffer.concat(chunks).toString('utf8');
       if (!raw.trim()) {
         resolve({});
@@ -420,6 +421,17 @@ async function handleApi(req, res, pathname) {
     sendJson(res, 200, { ok: true });
     return true;
   }
+
+  const projectHandled = await handleProjectApi(req, res, pathname, {
+    sendJson,
+    sendError,
+    readJsonBody,
+    requireAdmin,
+    originAllowed,
+    requireJsonContentType,
+    defaultSlug: PROJECT_SLUG
+  });
+  if (projectHandled) return true;
 
   if (pathname.startsWith('/api/customer/') || pathname.startsWith('/api/public/')) {
     await proxyToDsos(req, res, req.url);
@@ -787,7 +799,7 @@ function serveStatic(req, res, pathname) {
       'Content-Type': MIME[ext],
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'same-origin',
-      'X-Frame-Options': 'DENY',
+      'X-Frame-Options': /[?&]preview=1(?:&|$)/.test(req.url || '') ? 'SAMEORIGIN' : 'DENY',
       'Cache-Control': (ext === '.html' || ext === '.css' || ext === '.js') ? 'no-store' : 'public, max-age=3600'
     };
     res.writeHead(200, headers);

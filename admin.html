@@ -60,6 +60,8 @@
             aria-controls="lotsPanel" data-tab="lots">Data Kavling</button>
           <button type="button" class="admin-tab" id="tabVisits" role="tab" aria-selected="false"
             aria-controls="visitsPanel" data-tab="visits">Kunjungan Situs</button>
+          <button type="button" class="admin-tab" id="tabProject" role="tab" aria-selected="false"
+            aria-controls="projectPanel" data-tab="project">Proyek</button>
         </div>
 
         <div id="lotsPanel" role="tabpanel" aria-labelledby="tabLots">
@@ -201,6 +203,382 @@
           </div>
           <div class="admin-cards" id="visitorCardList"></div>
         </div>
+
+        <div id="projectPanel" role="tabpanel" aria-labelledby="tabProject" hidden>
+          <div class="admin-project-toolbar">
+            <div class="admin-field">
+              <label class="admin-label" for="projectSelect">Proyek aktif</label>
+              <select class="admin-input" id="projectSelect"></select>
+            </div>
+            <div class="admin-project-actions">
+              <button type="button" class="admin-btn admin-btn-ghost" id="projectReloadBtn">Muat</button>
+              <button type="button" class="admin-btn admin-btn-ghost" id="projectPreviewBtn">Pratinjau</button>
+              <button type="button" class="admin-btn admin-btn-primary" id="projectSaveBtn">Simpan Draft</button>
+              <button type="button" class="admin-btn admin-btn-ghost" id="projectPublishBtn">Publish</button>
+              <button type="button" class="admin-btn admin-btn-ghost" id="projectCloneBtn">Duplikat</button>
+              <button type="button" class="admin-btn admin-btn-ghost" id="projectExportBtn">Export JSON</button>
+              <label class="admin-btn admin-btn-ghost admin-file-btn" for="projectImportInput">Import JSON</label>
+              <input type="file" id="projectImportInput" accept="application/json,.json" hidden />
+              <button type="button" class="admin-btn admin-btn-ghost" id="projectSnapshotBtn">Snapshot</button>
+              <button type="button" class="admin-btn admin-btn-ghost" id="projectRestoreBtn">Riwayat</button>
+            </div>
+          </div>
+          <p class="admin-project-note">Perubahan draft disimpan ke database. Publish membuat konfigurasi langsung dipakai situs publik. Pratinjau memakai iframe dengan data draft yang sama.</p>
+          <p class="admin-error admin-error-wide" id="projectError" role="alert" hidden></p>
+          <p class="admin-loading" id="projectLoading">Memuat data proyek...</p>
+          <div class="admin-project-layout" id="projectEditor" hidden>
+            <div class="admin-project-forms">
+              <details class="admin-project-card" open>
+                <summary>Identitas, status, dan merek</summary>
+                <div class="admin-project-card-body">
+                  <div class="admin-form-grid admin-form-grid-3">
+                    <div class="admin-field">
+                      <label class="admin-label" for="projName">Nama proyek</label>
+                      <input class="admin-input" type="text" id="projName" maxlength="120" required />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projSlug">Slug proyek</label>
+                      <input class="admin-input" type="text" id="projSlug" maxlength="60" pattern="[a-z0-9-]+" required />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projPreset">Preset animasi</label>
+                      <select class="admin-input" id="projPreset">
+                        <option value="subtle">Halus (subtle)</option>
+                        <option value="expressive">Ekspresif (expressive)</option>
+                        <option value="off">Mati (off)</option>
+                      </select>
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projStatus">Status publikasi</label>
+                      <select class="admin-input" id="projStatus">
+                        <option value="draft">Draft</option>
+                        <option value="published">Published</option>
+                        <option value="scheduled">Scheduled</option>
+                      </select>
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projPublishAt">Jadwal publish</label>
+                      <input class="admin-input" type="datetime-local" id="projPublishAt" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projBrandName">Nama merek</label>
+                      <input class="admin-input" type="text" id="projBrandName" maxlength="120" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projBrandTagline">Tagline</label>
+                      <input class="admin-input" type="text" id="projBrandTagline" maxlength="160" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projBrandLocation">Lokasi singkat</label>
+                      <input class="admin-input" type="text" id="projBrandLocation" maxlength="160" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projBrandLogo">Path logo</label>
+                      <input class="admin-input" type="text" id="projBrandLogo" maxlength="300" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projBrandWhatsapp">Nomor WhatsApp</label>
+                      <input class="admin-input" type="text" id="projBrandWhatsapp" inputmode="numeric" maxlength="15" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projBrandEmail">Email marketing</label>
+                      <input class="admin-input" type="email" id="projBrandEmail" maxlength="160" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projBrandAddress">Alamat</label>
+                      <input class="admin-input" type="text" id="projBrandAddress" maxlength="240" />
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="admin-project-card">
+                <summary>Harga, DP, tenor, dan skema pembayaran</summary>
+                <div class="admin-project-card-body">
+                  <div class="admin-form-grid admin-form-grid-3">
+                    <div class="admin-field">
+                      <label class="admin-label" for="projCurrency">Mata uang</label>
+                      <input class="admin-input" type="text" id="projCurrency" maxlength="3" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projLocale">Locale angka</label>
+                      <input class="admin-input" type="text" id="projLocale" maxlength="5" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projBasePrice">Harga dasar</label>
+                      <input class="admin-input" type="number" id="projBasePrice" min="0" step="1" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projRangeMin">Harga minimum</label>
+                      <input class="admin-input" type="number" id="projRangeMin" min="0" step="1" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projRangeMax">Harga maksimum</label>
+                      <input class="admin-input" type="number" id="projRangeMax" min="0" step="1" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projDp">DP default (%)</label>
+                      <input class="admin-input" type="number" id="projDp" min="0" max="100" step="1" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projTenor">Tenor default (tahun)</label>
+                      <input class="admin-input" type="number" id="projTenor" min="1" max="40" step="1" />
+                    </div>
+                    <div class="admin-field admin-field-full">
+                      <label class="admin-label" for="projPricingNotes">Catatan syarat dan ketentuan</label>
+                      <textarea class="admin-input" id="projPricingNotes" rows="2" maxlength="1000"></textarea>
+                    </div>
+                    <div class="admin-field admin-field-full">
+                      <label class="admin-label" for="projTermsUrl">Tautan ketentuan lengkap</label>
+                      <input class="admin-input" type="text" id="projTermsUrl" maxlength="500" />
+                    </div>
+                  </div>
+                  <fieldset class="admin-fieldset">
+                    <legend class="admin-label">Skema pembayaran aktif</legend>
+                    <div class="admin-scheme-grid" id="projectSchemes"></div>
+                  </fieldset>
+                </div>
+              </details>
+
+              <details class="admin-project-card">
+                <summary>Siteplan interaktif</summary>
+                <div class="admin-project-card-body">
+                  <div class="admin-form-grid admin-form-grid-3">
+                    <div class="admin-field">
+                      <label class="admin-label" for="projSiteMode">Mode siteplan</label>
+                      <select class="admin-input" id="projSiteMode">
+                        <option value="app">Pakai renderer aplikasi</option>
+                        <option value="config">Pakai gambar dan titik konfigurasi</option>
+                      </select>
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projSiteImage">Path gambar siteplan</label>
+                      <input class="admin-input" type="text" id="projSiteImage" maxlength="500" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projSiteFallback">Gambar fallback statis</label>
+                      <input class="admin-input" type="text" id="projSiteFallback" maxlength="500" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projSiteAspect">Rasio gambar</label>
+                      <input class="admin-input" type="text" id="projSiteAspect" maxlength="20" placeholder="4 / 3" />
+                    </div>
+                    <div class="admin-field admin-field-full">
+                      <label class="admin-label" for="projSiteClusters">Daftar cluster (pisahkan dengan koma)</label>
+                      <input class="admin-input" type="text" id="projSiteClusters" maxlength="200" />
+                    </div>
+                  </div>
+                  <div class="admin-list-head">
+                    <strong>Titik kavling (persen dari gambar)</strong>
+                    <button type="button" class="admin-btn admin-btn-ghost" id="projectAddPointBtn">Tambah Titik</button>
+                  </div>
+                  <p class="admin-project-note">x/y/w/h adalah persen 0 sampai 100. Status: Tersedia, Booking, Terjual, atau Promo.</p>
+                  <div class="admin-project-rows" id="projectPointsList"></div>
+                </div>
+              </details>
+
+              <details class="admin-project-card">
+                <summary>Surat Cinta dan copywriting editorial</summary>
+                <div class="admin-project-card-body">
+                  <div class="admin-form-grid admin-form-grid-2">
+                    <div class="admin-field">
+                      <label class="admin-label" for="projLoveKicker">Kicker</label>
+                      <input class="admin-input" type="text" id="projLoveKicker" maxlength="80" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projLoveTone">Tone</label>
+                      <input class="admin-input" type="text" id="projLoveTone" maxlength="40" />
+                    </div>
+                    <div class="admin-field admin-field-full">
+                      <label class="admin-label" for="projLoveTitle">Judul</label>
+                      <input class="admin-input" type="text" id="projLoveTitle" maxlength="180" />
+                    </div>
+                    <div class="admin-field admin-field-full">
+                      <label class="admin-label" for="projLoveOpening">Pembuka (HTML aman: p, strong, em, ul, li, a)</label>
+                      <textarea class="admin-input" id="projLoveOpening" rows="2" maxlength="6000"></textarea>
+                    </div>
+                    <div class="admin-field admin-field-full">
+                      <label class="admin-label" for="projLoveBody">Isi paragraf (HTML aman)</label>
+                      <textarea class="admin-input" id="projLoveBody" rows="4" maxlength="12000"></textarea>
+                    </div>
+                    <div class="admin-field admin-field-full">
+                      <label class="admin-label" for="projLoveQuote">Kutipan highlight</label>
+                      <textarea class="admin-input" id="projLoveQuote" rows="2" maxlength="2000"></textarea>
+                    </div>
+                    <div class="admin-field admin-field-full">
+                      <label class="admin-label" for="projLoveClosing">Penutup (HTML aman)</label>
+                      <textarea class="admin-input" id="projLoveClosing" rows="2" maxlength="6000"></textarea>
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projLoveCtaLabel">Label CTA</label>
+                      <input class="admin-input" type="text" id="projLoveCtaLabel" maxlength="100" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projLoveCtaUrl">URL CTA (kosongkan untuk WhatsApp)</label>
+                      <input class="admin-input" type="text" id="projLoveCtaUrl" maxlength="600" />
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="admin-project-card">
+                <summary>Peta dan lokasi</summary>
+                <div class="admin-project-card-body">
+                  <div class="admin-form-grid admin-form-grid-3">
+                    <div class="admin-field">
+                      <label class="admin-label" for="projMapProvider">Provider peta</label>
+                      <select class="admin-input" id="projMapProvider">
+                        <option value="leaflet">Leaflet interaktif</option>
+                        <option value="embed">Embed URL</option>
+                        <option value="static">Gambar statis</option>
+                      </select>
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projMapLat">Latitude pusat</label>
+                      <input class="admin-input" type="number" id="projMapLat" min="-90" max="90" step="0.000001" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projMapLng">Longitude pusat</label>
+                      <input class="admin-input" type="number" id="projMapLng" min="-180" max="180" step="0.000001" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projMapZoom">Zoom (1-22)</label>
+                      <input class="admin-input" type="number" id="projMapZoom" min="1" max="22" step="1" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projMapEmbed">Embed URL (https)</label>
+                      <input class="admin-input" type="text" id="projMapEmbed" maxlength="600" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projMapStatic">Gambar peta statis</label>
+                      <input class="admin-input" type="text" id="projMapStatic" maxlength="500" />
+                    </div>
+                    <div class="admin-field admin-field-full">
+                      <label class="admin-label" for="projMapNavigation">URL navigasi arahkan</label>
+                      <input class="admin-input" type="text" id="projMapNavigation" maxlength="600" />
+                    </div>
+                  </div>
+                  <div class="admin-list-head">
+                    <strong>Pin lokasi sekitar</strong>
+                    <button type="button" class="admin-btn admin-btn-ghost" id="projectAddPinBtn">Tambah Pin</button>
+                  </div>
+                  <div class="admin-project-rows" id="projectPinsList"></div>
+                </div>
+              </details>
+
+              <details class="admin-project-card">
+                <summary>Diskon dan promo</summary>
+                <div class="admin-project-card-body">
+                  <div class="admin-check-row">
+                    <label class="admin-checkline"><input type="checkbox" id="projPromoEnabled" /> Aktifkan promo</label>
+                    <label class="admin-checkline"><input type="checkbox" id="projPromoBadge" /> Tampilkan badge di kartu/unit</label>
+                    <label class="admin-checkline"><input type="checkbox" id="projPromoBanner" /> Tampilkan banner promo</label>
+                  </div>
+                  <div class="admin-list-head">
+                    <strong>Daftar promo</strong>
+                    <button type="button" class="admin-btn admin-btn-ghost" id="projectAddPromoBtn">Tambah Promo</button>
+                  </div>
+                  <div class="admin-project-rows" id="projectPromosList"></div>
+                </div>
+              </details>
+
+              <details class="admin-project-card">
+                <summary>Manajemen gambar dan galeri</summary>
+                <div class="admin-project-card-body">
+                  <div class="admin-upload-row">
+                    <div class="admin-field">
+                      <label class="admin-label" for="projectUploadInput">Unggah gambar (JPG, PNG, WebP, maks 8 MB)</label>
+                      <input class="admin-input" type="file" id="projectUploadInput" accept="image/jpeg,image/png,image/webp" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projectUploadAlt">Alt text</label>
+                      <input class="admin-input" type="text" id="projectUploadAlt" maxlength="200" placeholder="Deskripsi singkat gambar" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projectUploadCategory">Kategori</label>
+                      <select class="admin-input" id="projectUploadCategory">
+                        <option value="fasilitas">Fasilitas</option>
+                        <option value="interior">Interior</option>
+                        <option value="progres">Progres</option>
+                        <option value="legalitas">Legalitas</option>
+                        <option value="siteplan">Siteplan</option>
+                        <option value="lainnya">Lainnya</option>
+                      </select>
+                    </div>
+                    <button type="button" class="admin-btn admin-btn-primary" id="projectUploadBtn">Unggah</button>
+                  </div>
+                  <p class="admin-project-note">Urutan bisa diubah lewat kolom Urutan. Kategori dan alt text dipakai untuk galeri dan SEO gambar.</p>
+                  <div class="admin-project-rows" id="projectMediaList"></div>
+                </div>
+              </details>
+
+              <details class="admin-project-card">
+                <summary>Section modular (urutan dan tampil/sembunyi)</summary>
+                <div class="admin-project-card-body">
+                  <p class="admin-project-note">Matikan section untuk menyembunyikan tab atau modul. Urutan kecil tampil lebih dulu.</p>
+                  <div class="admin-project-rows" id="projectSectionsList"></div>
+                </div>
+              </details>
+
+              <details class="admin-project-card">
+                <summary>SEO dan tracking</summary>
+                <div class="admin-project-card-body">
+                  <div class="admin-form-grid admin-form-grid-2">
+                    <div class="admin-field admin-field-full">
+                      <label class="admin-label" for="projSeoTitle">Meta title</label>
+                      <input class="admin-input" type="text" id="projSeoTitle" maxlength="120" />
+                    </div>
+                    <div class="admin-field admin-field-full">
+                      <label class="admin-label" for="projSeoDescription">Meta description</label>
+                      <textarea class="admin-input" id="projSeoDescription" rows="2" maxlength="320"></textarea>
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projSeoOgImage">OG image</label>
+                      <input class="admin-input" type="text" id="projSeoOgImage" maxlength="500" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projSeoCanonical">Canonical URL</label>
+                      <input class="admin-input" type="text" id="projSeoCanonical" maxlength="500" />
+                    </div>
+                    <div class="admin-field">
+                      <label class="admin-label" for="projSeoTracking">ID tracking pixel</label>
+                      <input class="admin-input" type="text" id="projSeoTracking" maxlength="120" />
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="admin-project-card">
+                <summary>FAQ, legalitas, dan testimoni</summary>
+                <div class="admin-project-card-body">
+                  <div class="admin-list-head">
+                    <strong>FAQ</strong>
+                    <button type="button" class="admin-btn admin-btn-ghost" id="projectAddFaqBtn">Tambah FAQ</button>
+                  </div>
+                  <div class="admin-project-rows" id="projectFaqList"></div>
+                  <div class="admin-list-head">
+                    <strong>Legalitas dan dokumen</strong>
+                    <button type="button" class="admin-btn admin-btn-ghost" id="projectAddLegalBtn">Tambah Dokumen</button>
+                  </div>
+                  <div class="admin-project-rows" id="projectLegalList"></div>
+                  <div class="admin-list-head">
+                    <strong>Testimoni</strong>
+                    <button type="button" class="admin-btn admin-btn-ghost" id="projectAddTestimonialBtn">Tambah Testimoni</button>
+                  </div>
+                  <div class="admin-project-rows" id="projectTestimonialList"></div>
+                </div>
+              </details>
+            </div>
+            <aside class="admin-preview-panel" id="projectPreviewPanel" hidden>
+              <div class="admin-preview-head">
+                <strong>Pratinjau langsung</strong>
+                <button type="button" class="admin-btn admin-btn-ghost" id="projectPreviewReloadBtn">Muat Ulang</button>
+              </div>
+              <p class="admin-project-note" id="projectPreviewNote">Pratinjau memakai data draft terbaru.</p>
+              <iframe id="projectPreviewFrame" class="admin-preview-frame" title="Pratinjau situs proyek" loading="lazy"></iframe>
+            </aside>
+          </div>
+        </div>
       </section>
     </main>
   </div>
@@ -298,7 +676,7 @@
 
   <div class="admin-toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="admin.js"></script>
+  <script src="admin.js?v=20261230_project_layer"></script>
 </body>
 
 </html>

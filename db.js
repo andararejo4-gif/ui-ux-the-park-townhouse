@@ -4,6 +4,8 @@ const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'app.db');
+const PROJECT_SEED_PATH = path.join(__dirname, 'config', 'projects', 'the-park-sukoharjo.json');
+const DEFAULT_PROJECT_ID = 1;
 const SEED_VERSION = '2';
 const PRICELIST_VERSION = '2026-12-desember-r2';
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
@@ -69,6 +71,7 @@ function openDatabase() {
   db.exec(`
     CREATE TABLE IF NOT EXISTS lots (
       id INTEGER PRIMARY KEY,
+      project_id INTEGER NOT NULL DEFAULT 1,
       cluster TEXT NOT NULL CHECK (cluster IN ('nagoya','osaka','tokyo')),
       code TEXT NOT NULL,
       lt INTEGER NOT NULL,
@@ -85,7 +88,55 @@ function openDatabase() {
       status TEXT NOT NULL DEFAULT 'Tersedia' CHECK (status IN ('Tersedia','Booking','Terjual')),
       note TEXT NOT NULL DEFAULT '',
       updated_at TEXT NOT NULL,
-      UNIQUE (cluster, code)
+      UNIQUE (project_id, cluster, code)
+    );
+    CREATE TABLE IF NOT EXISTS projects (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      slug TEXT UNIQUE NOT NULL,
+      name TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','published','scheduled')),
+      preset TEXT NOT NULL DEFAULT 'subtle' CHECK (preset IN ('subtle','expressive','off')),
+      config_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS project_promos (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+      code TEXT NOT NULL,
+      label TEXT NOT NULL,
+      type TEXT NOT NULL CHECK (type IN ('percent','fixed')),
+      value INTEGER NOT NULL,
+      quota INTEGER NOT NULL DEFAULT 0,
+      used INTEGER NOT NULL DEFAULT 0,
+      starts_at TEXT,
+      ends_at TEXT,
+      priority INTEGER NOT NULL DEFAULT 0,
+      stackable INTEGER NOT NULL DEFAULT 0,
+      active INTEGER NOT NULL DEFAULT 1,
+      unit_codes TEXT NOT NULL DEFAULT '[]',
+      badge TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      UNIQUE (project_id, code)
+    );
+    CREATE TABLE IF NOT EXISTS project_media (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+      url TEXT NOT NULL,
+      alt TEXT NOT NULL DEFAULT '',
+      category TEXT NOT NULL DEFAULT 'fasilitas',
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS project_snapshots (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+      label TEXT NOT NULL DEFAULT '',
+      config_json TEXT NOT NULL,
+      created_at TEXT NOT NULL
     );
     CREATE TABLE IF NOT EXISTS admins (
       id INTEGER PRIMARY KEY,
@@ -150,6 +201,10 @@ function openDatabase() {
       expires_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_lots_cluster ON lots(cluster);
+    CREATE INDEX IF NOT EXISTS idx_projects_slug ON projects(slug);
+    CREATE INDEX IF NOT EXISTS idx_project_promos_project ON project_promos(project_id);
+    CREATE INDEX IF NOT EXISTS idx_project_media_project ON project_media(project_id);
+    CREATE INDEX IF NOT EXISTS idx_project_snapshots_project ON project_snapshots(project_id);
     CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
     CREATE INDEX IF NOT EXISTS idx_visitor_saved_session ON visitor_saved_units(session_id);
     CREATE INDEX IF NOT EXISTS idx_site_visits_visited ON site_visits(visited_at);
@@ -157,11 +212,438 @@ function openDatabase() {
     CREATE INDEX IF NOT EXISTS idx_customer_sessions_expiry ON customer_sessions(expires_at);
   `);
   ensureLotColumns();
+  ensureLotsProjectSchema();
   ensureCustomerColumns();
   seedLots();
   applyDecemberPricelist();
   seedAdmin();
+  seedProject();
   return db;
+}
+
+function ensureLotsProjectSchema() {
+  const row = db.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'lots'").get();
+  const sql = row ? String(row.sql || '') : '';
+  if (/project_id/.test(sql) && /UNIQUE\s*\(\s*project_id\s*,\s*cluster\s*,\s*code\s*\)/i.test(sql)) {
+    const columns = db.prepare('PRAGMA table_info(lots)').all().map((column) => column.name);
+    if (columns.includes('project_id')) return;
+  }
+  db.exec('PRAGMA foreign_keys = OFF');
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    db.exec(`
+      CREATE TABLE lots_migrated (
+        id INTEGER PRIMARY KEY,
+        project_id INTEGER NOT NULL DEFAULT 1,
+        cluster TEXT NOT NULL CHECK (cluster IN ('nagoya','osaka','tokyo')),
+        code TEXT NOT NULL,
+        lt INTEGER NOT NULL,
+        lb INTEGER NOT NULL,
+        ck INTEGER NOT NULL,
+        ct12 INTEGER NOT NULL,
+        ct24 INTEGER NOT NULL,
+        kpr INTEGER NOT NULL,
+        eco_ck INTEGER NOT NULL DEFAULT 0,
+        eco_ct12 INTEGER NOT NULL DEFAULT 0,
+        eco_ct24 INTEGER NOT NULL DEFAULT 0,
+        eco_kpr INTEGER NOT NULL DEFAULT 0,
+        price_million INTEGER NOT NULL,
+        status TEXT NOT NULL DEFAULT 'Tersedia' CHECK (status IN ('Tersedia','Booking','Terjual')),
+        note TEXT NOT NULL DEFAULT '',
+        updated_at TEXT NOT NULL,
+        UNIQUE (project_id, cluster, code)
+      );
+      INSERT OR IGNORE INTO lots_migrated
+        (id, project_id, cluster, code, lt, lb, ck, ct12, ct24, kpr, eco_ck, eco_ct12, eco_ct24, eco_kpr, price_million, status, note, updated_at)
+      SELECT id, 1, cluster, code, lt, lb, ck, ct12, ct24, kpr,
+        COALESCE(eco_ck, 0), COALESCE(eco_ct12, 0), COALESCE(eco_ct24, 0), COALESCE(eco_kpr, 0),
+        price_million, status, note, updated_at
+      FROM lots;
+      DROP TABLE lots;
+      ALTER TABLE lots_migrated RENAME TO lots;
+      CREATE INDEX IF NOT EXISTS idx_lots_cluster ON lots(cluster);
+    `);
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  } finally {
+    db.exec('PRAGMA foreign_keys = ON');
+  }
+}
+
+function splitProjectConfig(project) {
+  const copy = JSON.parse(JSON.stringify(project || {}));
+  delete copy.promos;
+  delete copy.media;
+  delete copy.id;
+  delete copy.createdAt;
+  delete copy.updatedAt;
+  return copy;
+}
+
+function mapPromoRow(row) {
+  let unitCodes = [];
+  try {
+    const parsed = JSON.parse(row.unit_codes || '[]');
+    if (Array.isArray(parsed)) unitCodes = parsed;
+  } catch (_) { /* ignore corrupt row */ }
+  return {
+    id: row.id,
+    code: row.code,
+    label: row.label,
+    type: row.type,
+    value: row.value,
+    quota: row.quota,
+    used: row.used,
+    startsAt: row.starts_at || null,
+    endsAt: row.ends_at || null,
+    priority: row.priority,
+    stackable: Boolean(row.stackable),
+    active: Boolean(row.active),
+    unitCodes,
+    badge: row.badge || ''
+  };
+}
+
+function mapMediaRow(row) {
+  return {
+    id: row.id,
+    url: row.url,
+    alt: row.alt,
+    category: row.category,
+    sortOrder: row.sort_order,
+    active: Boolean(row.active)
+  };
+}
+
+function listProjectPromos(projectId) {
+  return db.prepare('SELECT * FROM project_promos WHERE project_id = ? ORDER BY priority DESC, id ASC')
+    .all(projectId).map(mapPromoRow);
+}
+
+function listProjectMedia(projectId) {
+  return db.prepare('SELECT * FROM project_media WHERE project_id = ? ORDER BY sort_order ASC, id ASC')
+    .all(projectId).map(mapMediaRow);
+}
+
+function hydrateProject(row) {
+  if (!row) return null;
+  let config = {};
+  try {
+    config = JSON.parse(row.config_json || '{}');
+  } catch (_) {
+    config = {};
+  }
+  return {
+    ...config,
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    status: row.status,
+    preset: row.preset,
+    promos: listProjectPromos(row.id),
+    media: listProjectMedia(row.id),
+    createdAt: row.created_at,
+    updatedAt: row.updated_at
+  };
+}
+
+function insertProjectChildren(projectId, project) {
+  const stamp = nowIso();
+  const promoInsert = db.prepare(`
+    INSERT INTO project_promos
+      (project_id, code, label, type, value, quota, used, starts_at, ends_at, priority, stackable, active, unit_codes, badge, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  for (const promo of Array.isArray(project.promos) ? project.promos : []) {
+    promoInsert.run(
+      projectId, promo.code, promo.label, promo.type, promo.value, promo.quota || 0, promo.used || 0,
+      promo.startsAt || null, promo.endsAt || null, promo.priority || 0, promo.stackable ? 1 : 0,
+      promo.active === false ? 0 : 1, JSON.stringify(Array.isArray(promo.unitCodes) ? promo.unitCodes : []),
+      promo.badge || '', stamp, stamp
+    );
+  }
+  const mediaInsert = db.prepare(`
+    INSERT INTO project_media (project_id, url, alt, category, sort_order, active, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  for (const media of Array.isArray(project.media) ? project.media : []) {
+    mediaInsert.run(
+      projectId, media.url, media.alt || '', media.category || 'lainnya', media.sortOrder || 0,
+      media.active === false ? 0 : 1, stamp, stamp
+    );
+  }
+}
+
+function seedProject() {
+  const count = db.prepare('SELECT COUNT(*) AS total FROM projects').get().total;
+  if (count > 0) return;
+  const { sanitizeProject } = require('./config/project-schema');
+  let seed = null;
+  try {
+    seed = JSON.parse(fs.readFileSync(PROJECT_SEED_PATH, 'utf8'));
+  } catch (error) {
+    console.warn('Seed proyek tidak ditemukan, memakai default schema:', error.message);
+    seed = {};
+  }
+  const { project } = sanitizeProject(seed);
+  const stamp = nowIso();
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    db.prepare(`
+      INSERT INTO projects (slug, name, status, preset, config_json, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      project.slug, project.name, project.status, project.preset,
+      JSON.stringify(splitProjectConfig(project)), stamp, stamp
+    );
+    const projectId = db.prepare('SELECT id FROM projects WHERE slug = ?').get(project.slug).id;
+    insertProjectChildren(projectId, project);
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
+function listProjects() {
+  return db.prepare(`
+    SELECT p.id, p.slug, p.name, p.status, p.preset, p.updated_at AS updatedAt,
+      (SELECT COUNT(*) FROM project_promos pp WHERE pp.project_id = p.id) AS promoCount,
+      (SELECT COUNT(*) FROM lots l WHERE l.project_id = p.id) AS unitCount
+    FROM projects p ORDER BY p.id ASC
+  `).all();
+}
+
+function getProjectById(id) {
+  return hydrateProject(db.prepare('SELECT * FROM projects WHERE id = ?').get(Number(id)));
+}
+
+function getProjectBySlug(slug) {
+  return hydrateProject(db.prepare('SELECT * FROM projects WHERE slug = ?').get(String(slug || '')));
+}
+
+function getPublicProject(slug) {
+  const project = getProjectBySlug(slug);
+  if (!project) return null;
+  if (project.status === 'published') return project;
+  if (project.status === 'scheduled') {
+    const publishMs = project.publishAt ? Date.parse(project.publishAt) : NaN;
+    if (Number.isFinite(publishMs) && publishMs <= Date.now()) return project;
+  }
+  return null;
+}
+
+function createProject(project, options = {}) {
+  const stamp = nowIso();
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    let id;
+    if (options.overwriteSlug) {
+      const existing = db.prepare('SELECT id FROM projects WHERE slug = ?').get(project.slug);
+      if (existing) {
+        db.prepare(`
+          UPDATE projects SET name = ?, status = ?, preset = ?, config_json = ?, updated_at = ? WHERE id = ?
+        `).run(project.name, project.status, project.preset, JSON.stringify(splitProjectConfig(project)), stamp, existing.id);
+        db.prepare('DELETE FROM project_promos WHERE project_id = ?').run(existing.id);
+        db.prepare('DELETE FROM project_media WHERE project_id = ?').run(existing.id);
+        id = existing.id;
+      }
+    }
+    if (!id) {
+      const info = db.prepare(`
+        INSERT INTO projects (slug, name, status, preset, config_json, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+      `).run(project.slug, project.name, project.status, project.preset, JSON.stringify(splitProjectConfig(project)), stamp, stamp);
+      id = Number(info.lastInsertRowid);
+    }
+    insertProjectChildren(id, project);
+    db.exec('COMMIT');
+    return getProjectById(id);
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
+function updateProject(id, project) {
+  const stamp = nowIso();
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    db.prepare(`
+      UPDATE projects SET slug = ?, name = ?, status = ?, preset = ?, config_json = ?, updated_at = ? WHERE id = ?
+    `).run(project.slug, project.name, project.status, project.preset, JSON.stringify(splitProjectConfig(project)), stamp, Number(id));
+    db.prepare('DELETE FROM project_promos WHERE project_id = ?').run(Number(id));
+    db.prepare('DELETE FROM project_media WHERE project_id = ?').run(Number(id));
+    insertProjectChildren(Number(id), project);
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+  return getProjectById(id);
+}
+
+function cloneProject(id, options = {}) {
+  const source = getProjectById(id);
+  if (!source) return null;
+  const stamp = nowIso();
+  const copy = {
+    ...splitProjectConfig(source),
+    slug: options.slug,
+    name: options.name,
+    status: 'draft',
+    promos: source.promos.map(({ id: _id, ...promo }) => promo),
+    media: source.media.map(({ id: _id, ...media }) => media)
+  };
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const info = db.prepare(`
+      INSERT INTO projects (slug, name, status, preset, config_json, created_at, updated_at)
+      VALUES (?, ?, 'draft', ?, ?, ?, ?)
+    `).run(copy.slug, copy.name, copy.preset, JSON.stringify(splitProjectConfig(copy)), stamp, stamp);
+    const newId = Number(info.lastInsertRowid);
+    insertProjectChildren(newId, copy);
+    if (options.copyUnits && Array.isArray(source.siteplan?.clusters)) {
+      const rows = db.prepare('SELECT * FROM lots WHERE project_id = ?').all(source.id);
+      const insert = db.prepare(`
+        INSERT OR IGNORE INTO lots
+          (project_id, cluster, code, lt, lb, ck, ct12, ct24, kpr, eco_ck, eco_ct12, eco_ct24, eco_kpr, price_million, status, note, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `);
+      for (const row of rows) {
+        insert.run(
+          newId, row.cluster, row.code, row.lt, row.lb, row.ck, row.ct12, row.ct24, row.kpr,
+          row.eco_ck, row.eco_ct12, row.eco_ct24, row.eco_kpr, row.price_million, row.status, row.note, stamp
+        );
+      }
+    }
+    db.exec('COMMIT');
+    return getProjectById(newId);
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
+function createProjectSnapshot(projectId, label = '') {
+  const project = getProjectById(projectId);
+  if (!project) return null;
+  const snapshot = JSON.parse(JSON.stringify(project));
+  delete snapshot.createdAt;
+  delete snapshot.updatedAt;
+  const stamp = nowIso();
+  const info = db.prepare(`
+    INSERT INTO project_snapshots (project_id, label, config_json, created_at) VALUES (?, ?, ?, ?)
+  `).run(Number(projectId), String(label || '').slice(0, 120), JSON.stringify(snapshot), stamp);
+  return {
+    id: Number(info.lastInsertRowid),
+    projectId: Number(projectId),
+    label: String(label || '').slice(0, 120),
+    createdAt: stamp
+  };
+}
+
+function listProjectSnapshots(projectId) {
+  return db.prepare(`
+    SELECT id, label, created_at AS createdAt FROM project_snapshots
+    WHERE project_id = ? ORDER BY id DESC LIMIT 50
+  `).all(Number(projectId));
+}
+
+function restoreProjectSnapshot(projectId, snapshotId) {
+  const row = db.prepare('SELECT * FROM project_snapshots WHERE id = ? AND project_id = ?')
+    .get(Number(snapshotId), Number(projectId));
+  if (!row) return null;
+  let project;
+  try {
+    project = JSON.parse(row.config_json);
+  } catch (_) {
+    return null;
+  }
+  const { sanitizeProject } = require('./config/project-schema');
+  const result = sanitizeProject({
+    ...project,
+    slug: project.slug,
+    name: project.name,
+    status: project.status,
+    preset: project.preset
+  });
+  if (!result.ok) return null;
+  return updateProject(Number(projectId), result.project);
+}
+
+function createProjectPromo(projectId, promo) {
+  const stamp = nowIso();
+  const info = db.prepare(`
+    INSERT INTO project_promos
+      (project_id, code, label, type, value, quota, used, starts_at, ends_at, priority, stackable, active, unit_codes, badge, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    Number(projectId), promo.code, promo.label, promo.type, promo.value, promo.quota || 0, promo.used || 0,
+    promo.startsAt || null, promo.endsAt || null, promo.priority || 0, promo.stackable ? 1 : 0,
+    promo.active === false ? 0 : 1, JSON.stringify(promo.unitCodes || []), promo.badge || '', stamp, stamp
+  );
+  return mapPromoRow(db.prepare('SELECT * FROM project_promos WHERE id = ?').get(Number(info.lastInsertRowid)));
+}
+
+function getProjectPromoRow(id) {
+  return db.prepare('SELECT * FROM project_promos WHERE id = ?').get(Number(id)) || null;
+}
+
+function getProjectPromo(id) {
+  const row = getProjectPromoRow(id);
+  return row ? mapPromoRow(row) : null;
+}
+
+function updateProjectPromo(id, promo) {
+  db.prepare(`
+    UPDATE project_promos SET code = ?, label = ?, type = ?, value = ?, quota = ?, used = ?, starts_at = ?, ends_at = ?,
+      priority = ?, stackable = ?, active = ?, unit_codes = ?, badge = ?, updated_at = ?
+    WHERE id = ?
+  `).run(
+    promo.code, promo.label, promo.type, promo.value, promo.quota || 0, promo.used || 0,
+    promo.startsAt || null, promo.endsAt || null, promo.priority || 0, promo.stackable ? 1 : 0,
+    promo.active === false ? 0 : 1, JSON.stringify(promo.unitCodes || []), promo.badge || '', nowIso(), Number(id)
+  );
+  return mapPromoRow(getProjectPromoRow(id));
+}
+
+function deleteProjectPromo(id) {
+  return db.prepare('DELETE FROM project_promos WHERE id = ?').run(Number(id)).changes > 0;
+}
+
+function createProjectMedia(projectId, media) {
+  const stamp = nowIso();
+  const info = db.prepare(`
+    INSERT INTO project_media (project_id, url, alt, category, sort_order, active, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    Number(projectId), media.url, media.alt || '', media.category || 'lainnya', media.sortOrder || 0,
+    media.active === false ? 0 : 1, stamp, stamp
+  );
+  return mapMediaRow(db.prepare('SELECT * FROM project_media WHERE id = ?').get(Number(info.lastInsertRowid)));
+}
+
+function getProjectMediaRow(id) {
+  return db.prepare('SELECT * FROM project_media WHERE id = ?').get(Number(id)) || null;
+}
+
+function getProjectMedia(id) {
+  const row = getProjectMediaRow(id);
+  return row ? mapMediaRow(row) : null;
+}
+
+function updateProjectMedia(id, media) {
+  db.prepare(`
+    UPDATE project_media SET url = ?, alt = ?, category = ?, sort_order = ?, active = ?, updated_at = ? WHERE id = ?
+  `).run(media.url, media.alt || '', media.category || 'lainnya', media.sortOrder || 0, media.active === false ? 0 : 1, nowIso(), Number(id));
+  return mapMediaRow(getProjectMediaRow(id));
+}
+
+function deleteProjectMedia(id) {
+  return db.prepare('DELETE FROM project_media WHERE id = ?').run(Number(id)).changes > 0;
 }
 
 function ensureLotColumns() {
@@ -216,7 +698,7 @@ function applyDecemberPricelist() {
     UPDATE lots SET lt = ?, lb = ?, ck = ?, ct12 = ?, ct24 = ?, kpr = ?,
       eco_ck = ?, eco_ct12 = ?, eco_ct24 = ?, eco_kpr = ?,
       price_million = ?, updated_at = ?
-    WHERE cluster = ? AND code = ?
+    WHERE project_id = 1 AND cluster = ? AND code = ?
   `);
   db.exec('BEGIN IMMEDIATE');
   try {
@@ -250,12 +732,12 @@ function seedAdmin() {
   `).run(ADMIN_USERNAME, hashPassword(ADMIN_PASSWORD, salt), salt, stamp, stamp);
 }
 
-function getPublicLots() {
+function getPublicLots(projectId = DEFAULT_PROJECT_ID) {
   return db.prepare(`
     SELECT cluster, code, lt, lb, ck, ct12, ct24, kpr, eco_ck, eco_ct12, eco_ct24, eco_kpr,
       price_million, status, note, updated_at
-    FROM lots ORDER BY cluster, code
-  `).all();
+    FROM lots WHERE project_id = ? ORDER BY cluster, code
+  `).all(Number(projectId) || DEFAULT_PROJECT_ID);
 }
 
 function getAdminByUsername(username) {
@@ -296,11 +778,12 @@ function updateAdminPassword(adminId, password, salt) {
   `).run(hashPassword(password, salt), salt, nowIso(), adminId);
 }
 
-function getLot(cluster, code) {
-  return db.prepare('SELECT * FROM lots WHERE cluster = ? AND code = ?').get(cluster, code) || null;
+function getLot(cluster, code, projectId = DEFAULT_PROJECT_ID) {
+  return db.prepare('SELECT * FROM lots WHERE project_id = ? AND cluster = ? AND code = ?')
+    .get(Number(projectId) || DEFAULT_PROJECT_ID, cluster, code) || null;
 }
 
-function updateLot(cluster, code, fields) {
+function updateLot(cluster, code, fields, projectId = DEFAULT_PROJECT_ID) {
   const allowed = ['status', 'ck', 'ct12', 'ct24', 'kpr', 'eco_ck', 'eco_ct12', 'eco_ct24', 'eco_kpr', 'note'];
   const sets = [];
   const values = [];
@@ -316,9 +799,10 @@ function updateLot(cluster, code, fields) {
   }
   sets.push('updated_at = ?');
   values.push(nowIso());
-  values.push(cluster, code);
-  db.prepare(`UPDATE lots SET ${sets.join(', ')} WHERE cluster = ? AND code = ?`).run(...values);
-  return getLot(cluster, code);
+  const pid = Number(projectId) || DEFAULT_PROJECT_ID;
+  values.push(pid, cluster, code);
+  db.prepare(`UPDATE lots SET ${sets.join(', ')} WHERE project_id = ? AND cluster = ? AND code = ?`).run(...values);
+  return getLot(cluster, code, pid);
 }
 
 function listVisitorSavedUnits(sessionId) {
@@ -524,6 +1008,28 @@ module.exports = {
   openDatabase,
   closeDatabase,
   getPublicLots,
+  listProjects,
+  getProjectById,
+  getProjectBySlug,
+  getPublicProject,
+  createProject,
+  updateProject,
+  cloneProject,
+  createProjectSnapshot,
+  listProjectSnapshots,
+  restoreProjectSnapshot,
+  listProjectPromos,
+  createProjectPromo,
+  getProjectPromoRow,
+  getProjectPromo,
+  updateProjectPromo,
+  deleteProjectPromo,
+  listProjectMedia,
+  createProjectMedia,
+  getProjectMediaRow,
+  getProjectMedia,
+  updateProjectMedia,
+  deleteProjectMedia,
   getAdminByUsername,
   getAdminById,
   createSession,

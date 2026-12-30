@@ -1,4 +1,4 @@
-const state = {
+﻿const state = {
   lots: [],
   username: '',
   mustChangePassword: false,
@@ -175,6 +175,7 @@ function enterDashboard(profile) {
   switchAdminTab('lots');
   loadLots();
   loadVisits();
+  loadProjectAdmin();
   if (state.mustChangePassword) openPasswordDialog(true);
 }
 
@@ -188,16 +189,26 @@ const TAB_COPY = {
     eyebrow: 'KUNJUNGAN SITUS',
     title: 'Data Kunjungan Website',
     sub: 'Ringkasan kunjungan dan cache pengunjung dari situs publik.'
+  },
+  project: {
+    eyebrow: 'KONFIGURASI PROYEK',
+    title: 'Pengaturan Proyek dan Konten',
+    sub: 'Kelola identitas, harga, promo, siteplan, peta, dan konten modular. Draft bisa dipratinjau sebelum publish.'
   }
 };
 
 function switchAdminTab(tab) {
-  const target = tab === 'visits' ? 'visits' : 'lots';
+  const target = tab === 'visits' ? 'visits' : (tab === 'project' ? 'project' : 'lots');
+  const showLots = target === 'lots';
   const showVisits = target === 'visits';
+  const showProject = target === 'project';
   state.activeTab = target;
-  lotsPanel.hidden = showVisits;
+  lotsPanel.hidden = !showLots;
   visitsPanel.hidden = !showVisits;
-  for (const [button, active] of [[tabLots, !showVisits], [tabVisits, showVisits]]) {
+  const projectPanel = el('projectPanel');
+  if (projectPanel) projectPanel.hidden = !showProject;
+  for (const [button, active] of [[tabLots, showLots], [tabVisits, showVisits], [el('tabProject'), showProject]]) {
+    if (!button) continue;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-selected', active ? 'true' : 'false');
     button.tabIndex = active ? 0 : -1;
@@ -730,6 +741,7 @@ function bindEvents() {
   priceDialog.addEventListener('cancel', () => {
     state.editingLot = null;
   });
+  bindProjectEvents();
 }
 
 async function init() {
@@ -743,3 +755,967 @@ async function init() {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+/* Project configuration admin */
+
+const PROJECT_LISTS = {
+  'pricing.schemes': { get: (p) => p.pricing.schemes, render: renderSchemeRows },
+  'siteplan.points': { get: (p) => p.siteplan.points, render: renderPointRows },
+  'map.pins': { get: (p) => p.map.pins, render: renderPinRows },
+  promos: { get: (p) => p.promos, render: renderPromoRows },
+  media: { get: (p) => p.media, render: renderMediaRows },
+  sections: { get: (p) => p.sections, render: renderSectionRows },
+  faq: { get: (p) => p.faq, render: renderFaqRows },
+  legal: { get: (p) => p.legal, render: renderLegalRows },
+  testimonials: { get: (p) => p.testimonials, render: renderTestimonialRows }
+};
+
+const PROJECT_LIST_CONTAINERS = {
+  'pricing.schemes': 'projectSchemes',
+  'siteplan.points': 'projectPointsList',
+  'map.pins': 'projectPinsList',
+  promos: 'projectPromosList',
+  media: 'projectMediaList',
+  sections: 'projectSectionsList',
+  faq: 'projectFaqList',
+  legal: 'projectLegalList',
+  testimonials: 'projectTestimonialList'
+};
+
+const PROJECT_STATUS_OPTIONS = ['Tersedia', 'Booking', 'Terjual', 'Promo'];
+const PROJECT_MEDIA_CATEGORIES = ['fasilitas', 'interior', 'progres', 'legalitas', 'siteplan', 'lainnya'];
+let projectPreviewTimer = null;
+let projectSyncTimer = null;
+
+function projectModel(listPath) {
+  const project = state.project;
+  if (!project) return [];
+  if (!Array.isArray(project.__lists)) project.__lists = {};
+  if (Array.isArray(project[listPath])) return project[listPath];
+  const parts = listPath.split('.');
+  let node = project;
+  for (const part of parts) {
+    if (!node || typeof node !== 'object') return [];
+    if (!node[part]) node[part] = [];
+    node = node[part];
+  }
+  return Array.isArray(node) ? node : [];
+}
+
+function projectValue(id) {
+  const node = el(id);
+  return node ? node.value : '';
+}
+
+function projectChecked(id) {
+  const node = el(id);
+  return node ? Boolean(node.checked) : false;
+}
+
+function projectSet(id, value) {
+  const node = el(id);
+  if (node) node.value = value == null ? '' : value;
+}
+
+function projectSelect(id, value) {
+  const node = el(id);
+  if (node) node.value = value;
+}
+
+function projectCheck(id, value) {
+  const node = el(id);
+  if (node) node.checked = Boolean(value);
+}
+
+function toDatetimeLocal(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function projectSlugify(value) {
+  return String(value || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+}
+
+function renderProjectList(listPath) {
+  const config = PROJECT_LISTS[listPath];
+  const containerId = PROJECT_LIST_CONTAINERS[listPath];
+  const container = el(containerId);
+  if (!config || !container) return;
+  const list = projectModel(listPath);
+  config.render(container, list);
+}
+
+function renderAllProjectLists() {
+  for (const listPath of Object.keys(PROJECT_LISTS)) renderProjectList(listPath);
+}
+
+function rowRemoveButton(listPath, index) {
+  return `<button type="button" class="admin-btn admin-btn-ghost admin-row-remove" data-remove-row="${listPath}" data-row="${index}">Hapus</button>`;
+}
+
+function renderSchemeRows(container, list) {
+  container.innerHTML = list.map((scheme, index) => `
+    <div class="admin-row-card" data-row="${index}">
+      <div class="admin-form-grid admin-form-grid-2">
+        <div class="admin-field">
+          <label class="admin-label">ID skema</label>
+          <input class="admin-input" type="text" value="${escapeHtml(scheme.id || '')}" data-row="${index}" data-key="id" data-list="pricing.schemes" maxlength="32" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Label</label>
+          <input class="admin-input" type="text" value="${escapeHtml(scheme.label || '')}" data-row="${index}" data-key="label" data-list="pricing.schemes" maxlength="60" />
+        </div>
+        <div class="admin-field admin-field-full">
+          <label class="admin-label">Deskripsi singkat</label>
+          <input class="admin-input" type="text" value="${escapeHtml(scheme.description || '')}" data-row="${index}" data-key="description" data-list="pricing.schemes" maxlength="240" />
+        </div>
+        <label class="admin-checkline"><input type="checkbox" ${scheme.enabled !== false ? 'checked' : ''} data-row="${index}" data-key="enabled" data-type="bool" data-list="pricing.schemes" /> Aktif</label>
+        ${rowRemoveButton('pricing.schemes', index)}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPointRows(container, list) {
+  container.innerHTML = list.length ? list.map((point, index) => `
+    <div class="admin-row-card" data-row="${index}">
+      <div class="admin-form-grid admin-form-grid-4">
+        <div class="admin-field">
+          <label class="admin-label">Kode</label>
+          <input class="admin-input" type="text" value="${escapeHtml(point.code || '')}" data-row="${index}" data-key="code" data-list="siteplan.points" maxlength="24" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Cluster</label>
+          <input class="admin-input" type="text" value="${escapeHtml(point.cluster || '')}" data-row="${index}" data-key="cluster" data-list="siteplan.points" maxlength="32" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Status</label>
+          <select class="admin-input" data-row="${index}" data-key="status" data-list="siteplan.points">
+            ${PROJECT_STATUS_OPTIONS.map((status) => `<option value="${status}" ${point.status === status ? 'selected' : ''}>${status}</option>`).join('')}
+          </select>
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Label</label>
+          <input class="admin-input" type="text" value="${escapeHtml(point.label || '')}" data-row="${index}" data-key="label" data-list="siteplan.points" maxlength="40" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">X (%)</label>
+          <input class="admin-input" type="number" min="0" max="100" step="0.01" value="${Number(point.x) || 0}" data-row="${index}" data-key="x" data-type="number" data-list="siteplan.points" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Y (%)</label>
+          <input class="admin-input" type="number" min="0" max="100" step="0.01" value="${Number(point.y) || 0}" data-row="${index}" data-key="y" data-type="number" data-list="siteplan.points" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Lebar (%)</label>
+          <input class="admin-input" type="number" min="0" max="100" step="0.01" value="${Number(point.w) || 0}" data-row="${index}" data-key="w" data-type="number" data-list="siteplan.points" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Tinggi (%)</label>
+          <input class="admin-input" type="number" min="0" max="100" step="0.01" value="${Number(point.h) || 0}" data-row="${index}" data-key="h" data-type="number" data-list="siteplan.points" />
+        </div>
+        <div class="admin-field admin-field-full">
+          <label class="admin-label">Detail singkat</label>
+          <input class="admin-input" type="text" value="${escapeHtml(point.detail || '')}" data-row="${index}" data-key="detail" data-list="siteplan.points" maxlength="240" />
+        </div>
+        ${rowRemoveButton('siteplan.points', index)}
+      </div>
+    </div>
+  `).join('') : '<p class="admin-project-note">Belum ada titik kavling.</p>';
+}
+
+function renderPinRows(container, list) {
+  container.innerHTML = list.length ? list.map((pin, index) => `
+    <div class="admin-row-card" data-row="${index}">
+      <div class="admin-form-grid admin-form-grid-4">
+        <div class="admin-field">
+          <label class="admin-label">Nama</label>
+          <input class="admin-input" type="text" value="${escapeHtml(pin.name || '')}" data-row="${index}" data-key="name" data-list="map.pins" maxlength="120" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Kategori</label>
+          <input class="admin-input" type="text" value="${escapeHtml(pin.category || 'fasilitas')}" data-row="${index}" data-key="category" data-list="map.pins" maxlength="40" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Latitude</label>
+          <input class="admin-input" type="number" min="-90" max="90" step="0.000001" value="${Number(pin.lat) || 0}" data-row="${index}" data-key="lat" data-type="number" data-list="map.pins" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Longitude</label>
+          <input class="admin-input" type="number" min="-180" max="180" step="0.000001" value="${Number(pin.lng) || 0}" data-row="${index}" data-key="lng" data-type="number" data-list="map.pins" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Jarak (km)</label>
+          <input class="admin-input" type="number" min="0" step="0.01" value="${Number(pin.distanceKm) || 0}" data-row="${index}" data-key="distanceKm" data-type="number" data-list="map.pins" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Menit tempuh</label>
+          <input class="admin-input" type="number" min="0" step="1" value="${Number(pin.travelMinutes) || 0}" data-row="${index}" data-key="travelMinutes" data-type="number" data-list="map.pins" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Alamat</label>
+          <input class="admin-input" type="text" value="${escapeHtml(pin.address || '')}" data-row="${index}" data-key="address" data-list="map.pins" maxlength="200" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Deskripsi</label>
+          <input class="admin-input" type="text" value="${escapeHtml(pin.description || '')}" data-row="${index}" data-key="description" data-list="map.pins" maxlength="300" />
+        </div>
+        ${rowRemoveButton('map.pins', index)}
+      </div>
+    </div>
+  `).join('') : '<p class="admin-project-note">Belum ada pin. Pin bawaan aplikasi tetap dipakai.</p>';
+}
+
+function renderPromoRows(container, list) {
+  container.innerHTML = list.length ? list.map((promo, index) => `
+    <div class="admin-row-card" data-row="${index}">
+      <div class="admin-form-grid admin-form-grid-4">
+        <div class="admin-field">
+          <label class="admin-label">Kode</label>
+          <input class="admin-input" type="text" value="${escapeHtml(promo.code || '')}" data-row="${index}" data-key="code" data-list="promos" data-upper="1" maxlength="32" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Label</label>
+          <input class="admin-input" type="text" value="${escapeHtml(promo.label || '')}" data-row="${index}" data-key="label" data-list="promos" maxlength="120" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Tipe</label>
+          <select class="admin-input" data-row="${index}" data-key="type" data-list="promos">
+            <option value="fixed" ${promo.type === 'fixed' ? 'selected' : ''}>Nominal</option>
+            <option value="percent" ${promo.type === 'percent' ? 'selected' : ''}>Persen</option>
+          </select>
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Nilai</label>
+          <input class="admin-input" type="number" min="0" step="1" value="${Number(promo.value) || 0}" data-row="${index}" data-key="value" data-type="number" data-list="promos" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Kuota (0 = tanpa batas)</label>
+          <input class="admin-input" type="number" min="0" step="1" value="${Number(promo.quota) || 0}" data-row="${index}" data-key="quota" data-type="number" data-list="promos" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Terpakai</label>
+          <input class="admin-input" type="number" min="0" step="1" value="${Number(promo.used) || 0}" data-row="${index}" data-key="used" data-type="number" data-list="promos" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Mulai (ISO / tanggal)</label>
+          <input class="admin-input" type="text" value="${escapeHtml(promo.startsAt || '')}" placeholder="2026-12-01" data-row="${index}" data-key="startsAt" data-list="promos" maxlength="40" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Selesai (ISO / tanggal)</label>
+          <input class="admin-input" type="text" value="${escapeHtml(promo.endsAt || '')}" placeholder="2026-12-31" data-row="${index}" data-key="endsAt" data-list="promos" maxlength="40" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Prioritas (-100 s.d 100)</label>
+          <input class="admin-input" type="number" min="-100" max="100" step="1" value="${Number(promo.priority) || 0}" data-row="${index}" data-key="priority" data-type="number" data-list="promos" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Kode unit (pisahkan koma, kosong = semua)</label>
+          <input class="admin-input" type="text" value="${escapeHtml((promo.unitCodes || []).join(', '))}" data-row="${index}" data-key="unitCodes" data-type="list" data-list="promos" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Teks badge</label>
+          <input class="admin-input" type="text" value="${escapeHtml(promo.badge || '')}" data-row="${index}" data-key="badge" data-list="promos" maxlength="40" />
+        </div>
+        <div class="admin-field admin-check-cell">
+          <label class="admin-checkline"><input type="checkbox" ${promo.stackable ? 'checked' : ''} data-row="${index}" data-key="stackable" data-type="bool" data-list="promos" /> Bisa digabung</label>
+          <label class="admin-checkline"><input type="checkbox" ${promo.active !== false ? 'checked' : ''} data-row="${index}" data-key="active" data-type="bool" data-list="promos" /> Aktif</label>
+        </div>
+        ${rowRemoveButton('promos', index)}
+      </div>
+    </div>
+  `).join('') : '<p class="admin-project-note">Belum ada promo.</p>';
+}
+
+function renderMediaRows(container, list) {
+  container.innerHTML = list.length ? list.map((media, index) => `
+    <div class="admin-row-card" data-row="${index}">
+      <div class="admin-form-grid admin-form-grid-4">
+        <div class="admin-field admin-field-full">
+          <label class="admin-label">URL atau path gambar</label>
+          <input class="admin-input" type="text" value="${escapeHtml(media.url || '')}" data-row="${index}" data-key="url" data-list="media" maxlength="500" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Alt text</label>
+          <input class="admin-input" type="text" value="${escapeHtml(media.alt || '')}" data-row="${index}" data-key="alt" data-list="media" maxlength="200" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Kategori</label>
+          <select class="admin-input" data-row="${index}" data-key="category" data-list="media">
+            ${PROJECT_MEDIA_CATEGORIES.map((category) => `<option value="${category}" ${media.category === category ? 'selected' : ''}>${category}</option>`).join('')}
+          </select>
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Urutan</label>
+          <input class="admin-input" type="number" step="1" value="${Number(media.sortOrder) || 0}" data-row="${index}" data-key="sortOrder" data-type="number" data-list="media" />
+        </div>
+        <div class="admin-field admin-check-cell">
+          <label class="admin-checkline"><input type="checkbox" ${media.active !== false ? 'checked' : ''} data-row="${index}" data-key="active" data-type="bool" data-list="media" /> Aktif</label>
+        </div>
+        ${rowRemoveButton('media', index)}
+      </div>
+    </div>
+  `).join('') : '<p class="admin-project-note">Belum ada media.</p>';
+}
+
+function renderSectionRows(container, list) {
+  container.innerHTML = list.map((section, index) => `
+    <div class="admin-row-card" data-row="${index}">
+      <div class="admin-form-grid admin-form-grid-4">
+        <div class="admin-field">
+          <label class="admin-label">Section</label>
+          <input class="admin-input" type="text" value="${escapeHtml(section.id || '')}" disabled />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Label</label>
+          <input class="admin-input" type="text" value="${escapeHtml(section.label || '')}" data-row="${index}" data-key="label" data-list="sections" maxlength="60" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Urutan</label>
+          <input class="admin-input" type="number" step="1" value="${Number(section.order) || 0}" data-row="${index}" data-key="order" data-type="number" data-list="sections" />
+        </div>
+        <div class="admin-field admin-check-cell">
+          <label class="admin-checkline"><input type="checkbox" ${section.enabled !== false ? 'checked' : ''} data-row="${index}" data-key="enabled" data-type="bool" data-list="sections" /> Tampilkan</label>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderFaqRows(container, list) {
+  container.innerHTML = list.length ? list.map((item, index) => `
+    <div class="admin-row-card" data-row="${index}">
+      <div class="admin-form-grid admin-form-grid-2">
+        <div class="admin-field">
+          <label class="admin-label">Kategori</label>
+          <input class="admin-input" type="text" value="${escapeHtml(item.category || 'umum')}" data-row="${index}" data-key="category" data-list="faq" maxlength="40" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Pertanyaan</label>
+          <input class="admin-input" type="text" value="${escapeHtml(item.question || '')}" data-row="${index}" data-key="question" data-list="faq" maxlength="240" />
+        </div>
+        <div class="admin-field admin-field-full">
+          <label class="admin-label">Jawaban (HTML aman)</label>
+          <textarea class="admin-input" rows="2" data-row="${index}" data-key="answer" data-list="faq" maxlength="3000">${escapeHtml(item.answer || '')}</textarea>
+        </div>
+        ${rowRemoveButton('faq', index)}
+      </div>
+    </div>
+  `).join('') : '<p class="admin-project-note">Belum ada FAQ.</p>';
+}
+
+function renderLegalRows(container, list) {
+  container.innerHTML = list.length ? list.map((item, index) => `
+    <div class="admin-row-card" data-row="${index}">
+      <div class="admin-form-grid admin-form-grid-2">
+        <div class="admin-field">
+          <label class="admin-label">Judul</label>
+          <input class="admin-input" type="text" value="${escapeHtml(item.title || '')}" data-row="${index}" data-key="title" data-list="legal" maxlength="120" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">URL file (opsional)</label>
+          <input class="admin-input" type="text" value="${escapeHtml(item.fileUrl || '')}" data-row="${index}" data-key="fileUrl" data-list="legal" maxlength="500" />
+        </div>
+        <div class="admin-field admin-field-full">
+          <label class="admin-label">Deskripsi (HTML aman)</label>
+          <textarea class="admin-input" rows="2" data-row="${index}" data-key="description" data-list="legal" maxlength="2000">${escapeHtml(item.description || '')}</textarea>
+        </div>
+        ${rowRemoveButton('legal', index)}
+      </div>
+    </div>
+  `).join('') : '<p class="admin-project-note">Belum ada dokumen legalitas.</p>';
+}
+
+function renderTestimonialRows(container, list) {
+  container.innerHTML = list.length ? list.map((item, index) => `
+    <div class="admin-row-card" data-row="${index}">
+      <div class="admin-form-grid admin-form-grid-2">
+        <div class="admin-field">
+          <label class="admin-label">Nama</label>
+          <input class="admin-input" type="text" value="${escapeHtml(item.name || '')}" data-row="${index}" data-key="name" data-list="testimonials" maxlength="100" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Peran atau lokasi</label>
+          <input class="admin-input" type="text" value="${escapeHtml(item.role || '')}" data-row="${index}" data-key="role" data-list="testimonials" maxlength="100" />
+        </div>
+        <div class="admin-field admin-field-full">
+          <label class="admin-label">Kutipan (HTML aman)</label>
+          <textarea class="admin-input" rows="2" data-row="${index}" data-key="quote" data-list="testimonials" maxlength="2000">${escapeHtml(item.quote || '')}</textarea>
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Sumber URL</label>
+          <input class="admin-input" type="text" value="${escapeHtml(item.source || '')}" data-row="${index}" data-key="source" data-list="testimonials" maxlength="500" />
+        </div>
+        <label class="admin-checkline"><input type="checkbox" ${item.verified ? 'checked' : ''} data-row="${index}" data-key="verified" data-type="bool" data-list="testimonials" /> Terverifikasi</label>
+        ${rowRemoveButton('testimonials', index)}
+      </div>
+    </div>
+  `).join('') : '<p class="admin-project-note">Belum ada testimoni.</p>';
+}
+
+function fillProjectForm() {
+  const project = state.project;
+  if (!project) return;
+  projectSet('projName', project.name);
+  projectSet('projSlug', project.slug);
+  projectSelect('projPreset', project.preset || 'subtle');
+  projectSelect('projStatus', project.status || 'draft');
+  projectSet('projPublishAt', toDatetimeLocal(project.publishAt));
+  projectSet('projBrandName', project.brand.name);
+  projectSet('projBrandTagline', project.brand.tagline);
+  projectSet('projBrandLocation', project.brand.location);
+  projectSet('projBrandLogo', project.brand.logo);
+  projectSet('projBrandWhatsapp', project.brand.whatsapp);
+  projectSet('projBrandEmail', project.brand.email);
+  projectSet('projBrandAddress', project.brand.address);
+  projectSet('projCurrency', project.pricing.currency);
+  projectSet('projLocale', project.pricing.locale);
+  projectSet('projBasePrice', project.pricing.basePrice);
+  projectSet('projRangeMin', project.pricing.priceRange.min);
+  projectSet('projRangeMax', project.pricing.priceRange.max);
+  projectSet('projDp', project.pricing.downPaymentPct);
+  projectSet('projTenor', project.pricing.tenorYears);
+  projectSet('projPricingNotes', project.pricing.notes);
+  projectSet('projTermsUrl', project.pricing.termsUrl);
+  projectSelect('projSiteMode', project.siteplan.mode);
+  projectSet('projSiteImage', project.siteplan.image);
+  projectSet('projSiteFallback', project.siteplan.fallbackImage);
+  projectSet('projSiteAspect', project.siteplan.aspectRatio);
+  projectSet('projSiteClusters', (project.siteplan.clusters || []).join(', '));
+  projectSet('projLoveKicker', project.loveLetter.kicker);
+  projectSet('projLoveTone', project.loveLetter.tone);
+  projectSet('projLoveTitle', project.loveLetter.title);
+  projectSet('projLoveOpening', project.loveLetter.opening);
+  projectSet('projLoveBody', project.loveLetter.body);
+  projectSet('projLoveQuote', project.loveLetter.quote);
+  projectSet('projLoveClosing', project.loveLetter.closing);
+  projectSet('projLoveCtaLabel', project.loveLetter.ctaLabel);
+  projectSet('projLoveCtaUrl', project.loveLetter.ctaUrl);
+  projectSelect('projMapProvider', project.map.provider);
+  projectSet('projMapLat', project.map.center.lat);
+  projectSet('projMapLng', project.map.center.lng);
+  projectSet('projMapZoom', project.map.zoom);
+  projectSet('projMapEmbed', project.map.embedUrl);
+  projectSet('projMapStatic', project.map.staticImage);
+  projectSet('projMapNavigation', project.map.navigationUrl);
+  projectCheck('projPromoEnabled', project.promo.enabled);
+  projectCheck('projPromoBadge', project.promo.showBadge);
+  projectCheck('projPromoBanner', project.promo.showBanner);
+  projectSet('projSeoTitle', project.seo.title);
+  projectSet('projSeoDescription', project.seo.description);
+  projectSet('projSeoOgImage', project.seo.ogImage);
+  projectSet('projSeoCanonical', project.seo.canonical);
+  projectSet('projSeoTracking', project.seo.trackingPixel);
+  renderAllProjectLists();
+}
+
+function collectProjectForm() {
+  const project = state.project;
+  if (!project) return null;
+  project.name = projectValue('projName').trim();
+  project.slug = projectSlugify(projectValue('projSlug'));
+  project.preset = projectValue('projPreset');
+  project.status = projectValue('projStatus');
+  const publishLocal = projectValue('projPublishAt');
+  project.publishAt = publishLocal ? new Date(publishLocal).toISOString() : null;
+  project.brand.name = projectValue('projBrandName').trim();
+  project.brand.tagline = projectValue('projBrandTagline').trim();
+  project.brand.location = projectValue('projBrandLocation').trim();
+  project.brand.logo = projectValue('projBrandLogo').trim();
+  project.brand.whatsapp = projectValue('projBrandWhatsapp').trim();
+  project.brand.email = projectValue('projBrandEmail').trim();
+  project.brand.address = projectValue('projBrandAddress').trim();
+  project.pricing.currency = projectValue('projCurrency').trim().toUpperCase();
+  project.pricing.locale = projectValue('projLocale').trim();
+  project.pricing.basePrice = Number(projectValue('projBasePrice'));
+  project.pricing.priceRange.min = Number(projectValue('projRangeMin'));
+  project.pricing.priceRange.max = Number(projectValue('projRangeMax'));
+  project.pricing.downPaymentPct = Number(projectValue('projDp'));
+  project.pricing.tenorYears = Number(projectValue('projTenor'));
+  project.pricing.notes = projectValue('projPricingNotes').trim();
+  project.pricing.termsUrl = projectValue('projTermsUrl').trim();
+  project.siteplan.mode = projectValue('projSiteMode');
+  project.siteplan.image = projectValue('projSiteImage').trim();
+  project.siteplan.fallbackImage = projectValue('projSiteFallback').trim();
+  project.siteplan.aspectRatio = projectValue('projSiteAspect').trim() || '4 / 3';
+  project.siteplan.clusters = projectValue('projSiteClusters').split(',').map((item) => item.trim().toLowerCase()).filter(Boolean);
+  project.loveLetter.kicker = projectValue('projLoveKicker').trim();
+  project.loveLetter.tone = projectValue('projLoveTone').trim() || 'tenang';
+  project.loveLetter.title = projectValue('projLoveTitle').trim();
+  project.loveLetter.opening = projectValue('projLoveOpening').trim();
+  project.loveLetter.body = projectValue('projLoveBody').trim();
+  project.loveLetter.quote = projectValue('projLoveQuote').trim();
+  project.loveLetter.closing = projectValue('projLoveClosing').trim();
+  project.loveLetter.ctaLabel = projectValue('projLoveCtaLabel').trim();
+  project.loveLetter.ctaUrl = projectValue('projLoveCtaUrl').trim();
+  project.map.provider = projectValue('projMapProvider');
+  project.map.center.lat = Number(projectValue('projMapLat'));
+  project.map.center.lng = Number(projectValue('projMapLng'));
+  project.map.zoom = Number(projectValue('projMapZoom'));
+  project.map.embedUrl = projectValue('projMapEmbed').trim();
+  project.map.staticImage = projectValue('projMapStatic').trim();
+  project.map.navigationUrl = projectValue('projMapNavigation').trim();
+  project.promo.enabled = projectChecked('projPromoEnabled');
+  project.promo.showBadge = projectChecked('projPromoBadge');
+  project.promo.showBanner = projectChecked('projPromoBanner');
+  project.seo.title = projectValue('projSeoTitle').trim();
+  project.seo.description = projectValue('projSeoDescription').trim();
+  project.seo.ogImage = projectValue('projSeoOgImage').trim();
+  project.seo.canonical = projectValue('projSeoCanonical').trim();
+  project.seo.trackingPixel = projectValue('projSeoTracking').trim();
+  return project;
+}
+
+function setProjectError(message, fields) {
+  const node = el('projectError');
+  if (!node) return;
+  const list = fields && typeof fields === 'object' ? Object.values(fields) : [];
+  node.textContent = list.length ? `${message} ${list.slice(0, 4).join(' ')}` : (message || '');
+  node.hidden = !node.textContent;
+}
+
+function projectPayload() {
+  const project = collectProjectForm();
+  if (!project) return null;
+  const copy = JSON.parse(JSON.stringify(project));
+  delete copy.id;
+  delete copy.createdAt;
+  delete copy.updatedAt;
+  delete copy.__lists;
+  return copy;
+}
+
+function writePreviewDraft() {
+  const project = projectPayload();
+  if (!project) return;
+  try {
+    window.localStorage.setItem(`tpt:preview:${project.slug}`, JSON.stringify(project));
+  } catch (_) { /* storage may be disabled */ }
+}
+
+function refreshPreviewFrame(force) {
+  const project = state.project;
+  const frame = el('projectPreviewFrame');
+  const panel = el('projectPreviewPanel');
+  if (!project || !frame || !panel) return;
+  panel.hidden = false;
+  writePreviewDraft();
+  const nextSrc = `/?preview=1&slug=${encodeURIComponent(project.slug)}`;
+  if (force || !frame.getAttribute('src')) frame.setAttribute('src', nextSrc);
+  else if (frame.dataset.slug !== project.slug) {
+    frame.dataset.slug = project.slug;
+    frame.setAttribute('src', nextSrc);
+  }
+  el('projectPreviewNote').textContent = `Pratinjau draft ${project.name} (${project.preset}). Perubahan tersimpan otomatis ke iframe.`;
+}
+
+function schedulePreview() {
+  clearTimeout(projectSyncTimer);
+  projectSyncTimer = setTimeout(() => {
+    const panel = el('projectPreviewPanel');
+    if (panel && !panel.hidden) refreshPreviewFrame(false);
+    else writePreviewDraft();
+  }, 350);
+}
+
+async function loadProjectList(selectId) {
+  const data = await api('/api/admin/projects');
+  state.projects = Array.isArray(data.projects) ? data.projects : [];
+  const select = el('projectSelect');
+  if (!select) return;
+  select.innerHTML = state.projects.map((item) => (
+    `<option value="${item.id}">${escapeHtml(item.name)} (${escapeHtml(item.slug)}) - ${escapeHtml(item.status)}</option>`
+  )).join('');
+  if (selectId) select.value = String(selectId);
+}
+
+async function openProject(id) {
+  setProjectError('');
+  el('projectLoading').hidden = false;
+  el('projectEditor').hidden = true;
+  try {
+    const data = await api(`/api/admin/projects/${id}`);
+    state.project = data.project;
+    state.projectId = data.project.id;
+    state.project.__lists = {};
+    fillProjectForm();
+    el('projectEditor').hidden = false;
+    el('projectSelect').value = String(state.projectId);
+    const panel = el('projectPreviewPanel');
+    const frame = el('projectPreviewFrame');
+    if (panel && !panel.hidden && frame) {
+      writePreviewDraft();
+      frame.dataset.slug = state.project.slug;
+      frame.setAttribute('src', `/?preview=1&slug=${encodeURIComponent(state.project.slug)}`);
+    }
+  } catch (error) {
+    if (error.status === 401) { showLogin(); return; }
+    setProjectError(error.message);
+  } finally {
+    el('projectLoading').hidden = true;
+  }
+}
+
+async function loadProjectAdmin() {
+  try {
+    await loadProjectList();
+    if (!state.projectId && state.projects.length) state.projectId = state.projects[0].id;
+    if (state.projectId) await openProject(state.projectId);
+  } catch (error) {
+    if (error.status === 401) { showLogin(); return; }
+    setProjectError(error.message);
+  }
+}
+
+async function saveProject(showMessage) {
+  const payload = projectPayload();
+  if (!payload) return false;
+  setProjectError('');
+  try {
+    const data = await api(`/api/admin/projects/${state.projectId}`, { method: 'PUT', body: { project: payload } });
+    state.project = data.project;
+    state.project.__lists = {};
+    fillProjectForm();
+    writePreviewDraft();
+    await loadProjectList(state.projectId);
+    if (showMessage !== false) showToast('Draft proyek tersimpan.');
+    return true;
+  } catch (error) {
+    if (error.status === 401) { showLogin(); return false; }
+    const fields = error.payload && error.payload.error && error.payload.error.details && error.payload.error.fields;
+    setProjectError(error.message, fields);
+    return false;
+  }
+}
+
+async function publishProject() {
+  const saved = await saveProject(false);
+  if (!saved) return;
+  try {
+    const data = await api(`/api/admin/projects/${state.projectId}/publish`, { method: 'POST', body: {} });
+    state.project = data.project;
+    state.project.__lists = {};
+    fillProjectForm();
+    await loadProjectList(state.projectId);
+    showToast('Proyek berhasil dipublikasikan.');
+  } catch (error) {
+    if (error.status === 401) { showLogin(); return; }
+    setProjectError(error.message);
+  }
+}
+
+async function cloneCurrentProject() {
+  const project = collectProjectForm();
+  if (!project) return;
+  const suggestedSlug = `${project.slug}-salinan`.slice(0, 60);
+  const slugInput = window.prompt('Slug proyek baru (huruf kecil, angka, strip):', suggestedSlug);
+  if (!slugInput) return;
+  const slug = projectSlugify(slugInput);
+  if (!slug) { showToast('Slug tidak valid.'); return; }
+  const nameInput = window.prompt('Nama proyek baru:', `${project.name} Salinan`);
+  if (nameInput === null) return;
+  try {
+    const data = await api(`/api/admin/projects/${state.projectId}/clone`, {
+      method: 'POST',
+      body: { slug, name: nameInput.trim() || `${project.name} Salinan`, copyUnits: window.confirm('Salin juga data kavling dan harga dari proyek ini?') }
+    });
+    await loadProjectList(data.project.id);
+    await openProject(data.project.id);
+    showToast(`Proyek baru dibuat: ${data.project.slug}`);
+  } catch (error) {
+    if (error.status === 401) { showLogin(); return; }
+    const fields = error.payload && error.payload.error && error.payload.error.details && error.payload.error.fields;
+    setProjectError(error.message, fields);
+  }
+}
+
+async function exportCurrentProject() {
+  const saved = await saveProject(false);
+  if (!saved) return;
+  try {
+    const data = await api(`/api/admin/projects/${state.projectId}/export`);
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${state.project.slug}-config.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('Konfigurasi proyek diexport.');
+  } catch (error) {
+    if (error.status === 401) { showLogin(); return; }
+    setProjectError(error.message);
+  }
+}
+
+async function importProjectFile(file) {
+  try {
+    const text = await file.text();
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {
+      setProjectError('File JSON tidak bisa dibaca.');
+      return;
+    }
+    const project = parsed && parsed.project && typeof parsed.project === 'object' ? parsed.project : parsed;
+    let overwriteSlug = false;
+    let data;
+    try {
+      data = await api('/api/admin/projects/import', { method: 'POST', body: { project, overwriteSlug } });
+    } catch (error) {
+      if (error.status === 409 && window.confirm('Slug sudah dipakai. Timpa proyek dengan slug yang sama?')) {
+        overwriteSlug = true;
+        data = await api('/api/admin/projects/import', { method: 'POST', body: { project, overwriteSlug } });
+      } else if (error.status === 409) {
+        return;
+      } else {
+        throw error;
+      }
+    }
+    await loadProjectList(data.project.id);
+    await openProject(data.project.id);
+    showToast(overwriteSlug ? 'Proyek berhasil ditimpa dari JSON.' : 'Proyek baru berhasil diimport.');
+  } catch (error) {
+    if (error.status === 401) { showLogin(); return; }
+    const fields = error.payload && error.payload.error && error.payload.error.details && error.payload.error.fields;
+    setProjectError(error.message, fields);
+  }
+}
+
+function openSnapshotDialog() {
+  const existing = el('projectSnapshotDialog');
+  if (existing) existing.remove();
+  const dialog = document.createElement('dialog');
+  dialog.id = 'projectSnapshotDialog';
+  dialog.className = 'admin-dialog';
+  dialog.innerHTML = `
+    <div class="admin-dialog-card">
+      <div class="admin-dialog-head">
+        <h2 class="admin-dialog-title">Riwayat Snapshot</h2>
+        <button type="button" class="admin-btn admin-btn-ghost" data-close-dialog>Tutup</button>
+      </div>
+      <p class="admin-project-note">Pulihkan konfigurasi proyek ke salah satu snapshot. Snapshot otomatis dibuat setiap kali proyek disimpan atau dipublish.</p>
+      <div class="admin-project-rows" id="projectSnapshotList"><p class="admin-loading">Memuat snapshot...</p></div>
+    </div>`;
+  document.body.appendChild(dialog);
+  dialog.addEventListener('click', async (event) => {
+    if (event.target.closest('[data-close-dialog]')) { dialog.close(); dialog.remove(); return; }
+    const restoreBtn = event.target.closest('[data-restore-snapshot]');
+    if (!restoreBtn) return;
+    const snapshotId = Number(restoreBtn.dataset.restoreSnapshot);
+    if (!window.confirm('Pulihkan snapshot ini? Konfigurasi saat ini akan diganti dan snapshot otomatis dibuat sebelumnya.')) return;
+    try {
+      await api(`/api/admin/projects/${state.projectId}/restore`, { method: 'POST', body: { snapshotId } });
+      dialog.close();
+      dialog.remove();
+      await openProject(state.projectId);
+      showToast('Snapshot berhasil dipulihkan.');
+    } catch (error) {
+      if (error.status === 401) { showLogin(); return; }
+      setProjectError(error.message);
+    }
+  });
+  dialog.showModal();
+  api(`/api/admin/projects/${state.projectId}/snapshots`)
+    .then((data) => {
+      const list = el('projectSnapshotList');
+      const snapshots = Array.isArray(data.snapshots) ? data.snapshots : [];
+      if (!snapshots.length) { list.innerHTML = '<p class="admin-project-note">Belum ada snapshot.</p>'; return; }
+      list.innerHTML = snapshots.map((item) => `
+        <div class="admin-row-card admin-snapshot-row">
+          <div>
+            <strong>${escapeHtml(item.label || 'Snapshot')}</strong>
+            <span class="admin-project-note">${escapeHtml(formatDate(item.createdAt))}</span>
+          </div>
+          <button type="button" class="admin-btn admin-btn-ghost" data-restore-snapshot="${item.id}">Pulihkan</button>
+        </div>
+      `).join('');
+    })
+    .catch((error) => {
+      const list = el('projectSnapshotList');
+      if (list) list.innerHTML = `<p class="admin-error">${escapeHtml(error.message)}</p>`;
+    });
+}
+
+async function createProjectSnapshot() {
+  const saved = await saveProject(false);
+  if (!saved) return;
+  try {
+    await api(`/api/admin/projects/${state.projectId}/snapshots`, {
+      method: 'POST',
+      body: { label: `Snapshot manual ${formatDate(new Date().toISOString())}` }
+    });
+    showToast('Snapshot dibuat.');
+  } catch (error) {
+    if (error.status === 401) { showLogin(); return; }
+    setProjectError(error.message);
+  }
+}
+
+async function uploadProjectMedia() {
+  const input = el('projectUploadInput');
+  const file = input && input.files && input.files[0];
+  if (!file) { showToast('Pilih file gambar terlebih dahulu.'); return; }
+  const button = el('projectUploadBtn');
+  button.disabled = true;
+  try {
+    const alt = projectValue('projectUploadAlt').trim();
+    const category = projectValue('projectUploadCategory') || 'lainnya';
+    const query = new URLSearchParams({ filename: file.name, alt, category });
+    const response = await fetch(`/api/admin/projects/${state.projectId}/media/upload?${query.toString()}`, {
+      method: 'POST',
+      headers: { 'Content-Type': file.type || 'application/octet-stream', Accept: 'application/json' },
+      credentials: 'same-origin',
+      body: file
+    });
+    let data = null;
+    try { data = await response.json(); } catch (_) { data = null; }
+    if (!response.ok) {
+      if (response.status === 401) { showLogin(); return; }
+      throw new Error((data && data.error && data.error.message) || `Upload gagal (${response.status}).`);
+    }
+    state.project.media.push(data.media);
+    renderProjectList('media');
+    setProjectError('');
+    showToast('Gambar diunggah dan ditambahkan ke daftar. Simpan draft untuk menerapkan.');
+    input.value = '';
+  } catch (error) {
+    setProjectError(error.message || 'Upload gagal.');
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function applyRowInput(target) {
+  const listPath = target.dataset.list;
+  if (!listPath) return;
+  const list = projectModel(listPath);
+  const index = Number(target.dataset.row);
+  const item = list[index];
+  if (!item) return;
+  const key = target.dataset.key;
+  const type = target.dataset.type || 'string';
+  let value;
+  if (type === 'bool') value = Boolean(target.checked);
+  else if (type === 'number') value = target.value === '' ? 0 : Number(target.value);
+  else if (type === 'list') value = target.value.split(',').map((part) => part.trim().toUpperCase()).filter(Boolean);
+  else value = target.dataset.upper ? target.value.toUpperCase() : target.value;
+  const parts = key.split('.');
+  let node = item;
+  for (let i = 0; i < parts.length - 1; i += 1) {
+    if (!node[parts[i]] || typeof node[parts[i]] !== 'object') node[parts[i]] = {};
+    node = node[parts[i]];
+  }
+  node[parts[parts.length - 1]] = value;
+  schedulePreview();
+}
+
+function handleProjectRowChange(event) {
+  const target = event.target;
+  if (!target || !target.dataset || !target.dataset.list) return;
+  applyRowInput(target);
+}
+
+function handleProjectRowClick(event) {
+  const removeBtn = event.target.closest('[data-remove-row]');
+  if (!removeBtn) return;
+  const listPath = removeBtn.dataset.removeRow;
+  const index = Number(removeBtn.dataset.row);
+  const list = projectModel(listPath);
+  if (!Number.isInteger(index) || index < 0 || index >= list.length) return;
+  list.splice(index, 1);
+  renderProjectList(listPath);
+  schedulePreview();
+}
+
+function addProjectRow(listPath, defaults) {
+  const list = projectModel(listPath);
+  list.push(typeof defaults === 'function' ? defaults(list.length) : defaults);
+  renderProjectList(listPath);
+  schedulePreview();
+}
+
+function bindProjectEvents() {
+  const bind = (id, eventName, handler) => {
+    const node = el(id);
+    if (node) node.addEventListener(eventName, handler);
+  };
+  const tab = el('tabProject');
+  if (tab) tab.addEventListener('click', () => switchAdminTab('project'));
+  bind('projectSelect', 'change', (event) => {
+    state.projectId = Number(event.target.value);
+    openProject(state.projectId);
+  });
+  bind('projectReloadBtn', 'click', () => openProject(state.projectId));
+  bind('projectSaveBtn', 'click', async () => {
+    const button = el('projectSaveBtn');
+    button.disabled = true;
+    try { await saveProject(true); } finally { button.disabled = false; }
+  });
+  bind('projectPublishBtn', 'click', publishProject);
+  bind('projectCloneBtn', 'click', cloneCurrentProject);
+  bind('projectExportBtn', 'click', exportCurrentProject);
+  bind('projectImportInput', 'change', (event) => {
+    const file = event.target.files && event.target.files[0];
+    if (file) importProjectFile(file);
+    event.target.value = '';
+  });
+  bind('projectSnapshotBtn', 'click', createProjectSnapshot);
+  bind('projectRestoreBtn', 'click', openSnapshotDialog);
+  bind('projectPreviewBtn', 'click', (event) => {
+    const panel = el('projectPreviewPanel');
+    const wasHidden = panel.hidden;
+    panel.hidden = false;
+    refreshPreviewFrame(wasHidden || !el('projectPreviewFrame').getAttribute('src'));
+    event.currentTarget.textContent = wasHidden ? 'Tutup Pratinjau' : 'Pratinjau';
+    if (!wasHidden) {
+      panel.hidden = true;
+      event.currentTarget.textContent = 'Pratinjau';
+    }
+  });
+  bind('projectPreviewReloadBtn', 'click', () => refreshPreviewFrame(true));
+  bind('projectAddPointBtn', 'click', () => addProjectRow('siteplan.points', (index) => ({
+    id: `pt-${index + 1}`, code: `A${index + 1}`, cluster: (state.project.siteplan.clusters || ['nagoya'])[0], x: 50, y: 50, w: 6, h: 6, label: '', status: 'Tersedia', detail: ''
+  })));
+  bind('projectAddPinBtn', 'click', () => addProjectRow('map.pins', (index) => ({
+    id: `pin-${index + 1}`, name: 'Lokasi baru', category: 'fasilitas', lat: state.project.map.center.lat, lng: state.project.map.center.lng, distanceKm: 0, travelMinutes: 0, address: '', description: ''
+  })));
+  bind('projectAddPromoBtn', 'click', () => addProjectRow('promos', (index) => ({
+    code: `PROMO${index + 1}`, label: 'Promo baru', type: 'fixed', value: 10000000, quota: 0, used: 0, startsAt: null, endsAt: null, priority: 0, stackable: false, active: true, unitCodes: [], badge: 'Promo'
+  })));
+  bind('projectAddFaqBtn', 'click', () => addProjectRow('faq', { category: 'umum', question: 'Pertanyaan baru', answer: '<p>Jawaban singkat.</p>' }));
+  bind('projectAddLegalBtn', 'click', () => addProjectRow('legal', { title: 'Dokumen baru', description: '<p>Ringkasan dokumen.</p>', image: '', fileUrl: '' }));
+  bind('projectAddTestimonialBtn', 'click', () => addProjectRow('testimonials', { name: 'Nama penghuni', role: '', quote: '<p>Cerita singkat.</p>', source: '', verified: false }));
+  bind('projectUploadBtn', 'click', uploadProjectMedia);
+
+  const form = el('projectEditor');
+  if (form) {
+    form.addEventListener('input', (event) => {
+      if (event.target && event.target.dataset && event.target.dataset.list) applyRowInput(event.target);
+      else schedulePreview();
+    });
+    form.addEventListener('change', (event) => {
+      if (event.target && event.target.dataset && event.target.dataset.list) {
+        handleProjectRowChange(event);
+        if (event.target.dataset.key === 'type') renderProjectList(event.target.dataset.list);
+      } else if (event.target && event.target.id) {
+        schedulePreview();
+      }
+    });
+    for (const [listPath, containerId] of Object.entries(PROJECT_LIST_CONTAINERS)) {
+      const container = el(containerId);
+      if (!container) continue;
+      container.addEventListener('click', (event) => {
+        if (event.target.closest('[data-remove-row]')) handleProjectRowClick(event);
+      });
+    }
+  }
+  bind('logoutBtn', 'click', () => { clearTimeout(projectPreviewTimer); });
+  bind('logoutForcedBtn', 'click', () => { clearTimeout(projectPreviewTimer); });
+}

@@ -1,0 +1,180 @@
+{
+  "slug": "the-park-sukoharjo",
+  "name": "The Park Townhouse",
+  "status": "published",
+  "publishAt": null,
+  "preset": "subtle",
+  "brand": {
+    "name": "The Park Townhouse",
+    "tagline": "Ada Rumah, Ada Rasa Pulang",
+    "location": "Avenue Grand Gate, Sukoharjo",
+    "logo": "assets/drive/logo-tpt.png",
+    "whatsapp": "628174983251",
+    "email": "",
+    "address": "Sukoharjo, Jawa Tengah"
+  },
+  "pricing": {
+    "currency": "IDR",
+    "locale": "id-ID",
+    "basePrice": 645000000,
+    "priceRange": {
+      "min": 645000000,
+      "max": 1421000000
+    },
+    "downPaymentPct": 30,
+    "tenorYears": 15,
+    "notes": "Harga dapat berubah sewaktu-waktu. Simulasi cicilan adalah estimasi, hasil akhir mengikuti kebijakan bank.",
+    "termsUrl": "",
+    "schemes": [
+      {
+        "id": "cash_keras",
+        "label": "Cash Keras",
+        "description": "Pembayaran penuh dengan harga cash.",
+        "enabled": true
+      },
+      {
+        "id": "cash_tempo",
+        "label": "Bayar Tempo",
+        "description": "Cicilan langsung ke pengembang 12 atau 24 bulan.",
+        "enabled": true
+      },
+      {
+        "id": "kpr",
+        "label": "KPR Bank",
+        "description": "Pembiayaan bank dengan skema fix atau berjenjang.",
+        "enabled": true
+      }
+    ]
+  },
+  "siteplan": {
+    "mode": "app",
+    "image": "",
+    "fallbackImage": "assets/drive/siteplan-nagoya.jpg",
+    "aspectRatio": "4 / 3",
+    "clusters": [
+      "nagoya",
+      "osaka",
+      "tokyo"
+    ],
+    "points": []
+  },
+  "media": [],
+  "loveLetter": {
+    "title": "Masih ada yang ingin Anda tanyakan?",
+    "kicker": "Satu Langkah Tenang",
+    "opening": "",
+    "body": "",
+    "quote": "",
+    "closing": "",
+    "ctaLabel": "Tanya Mr. Andara via WhatsApp",
+    "ctaUrl": "",
+    "tone": "tenang",
+    "variants": []
+  },
+  "map": {
+    "provider": "leaflet",
+    "center": {
+      "lat": -7.671589581440301,
+      "lng": 110.84084957114858
+    },
+    "zoom": 13,
+    "embedUrl": "",
+    "staticImage": "",
+    "navigationUrl": "",
+    "pins": []
+  },
+  "promo": {
+    "enabled": true,
+    "showBadge": true,
+    "showBanner": true
+  },
+  "promos": [
+    {
+      "code": "CASH80",
+      "label": "Diskon Cash Keras s.d Rp 80 Jt",
+      "type": "fixed",
+      "value": 80000000,
+      "quota": 0,
+      "used": 0,
+      "startsAt": null,
+      "endsAt": null,
+      "priority": 1,
+      "stackable": false,
+      "active": false,
+      "unitCodes": [],
+      "badge": "Promo Cash"
+    }
+  ],
+  "sections": [
+    {
+      "id": "Beranda",
+      "label": "Beranda",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "Unit",
+      "label": "Katalog Unit",
+      "enabled": true,
+      "order": 2
+    },
+    {
+      "id": "Fasilitas",
+      "label": "Fasilitas",
+      "enabled": true,
+      "order": 3
+    },
+    {
+      "id": "SuratCinta",
+      "label": "Surat Cinta",
+      "enabled": true,
+      "order": 4
+    },
+    {
+      "id": "SitePlan",
+      "label": "Site Plan",
+      "enabled": true,
+      "order": 5
+    },
+    {
+      "id": "Mitra",
+      "label": "Mitra",
+      "enabled": true,
+      "order": 6
+    },
+    {
+      "id": "Promo",
+      "label": "Promo",
+      "enabled": true,
+      "order": 7
+    },
+    {
+      "id": "Faq",
+      "label": "FAQ",
+      "enabled": true,
+      "order": 8
+    },
+    {
+      "id": "Testimoni",
+      "label": "Testimoni",
+      "enabled": true,
+      "order": 9
+    },
+    {
+      "id": "Legal",
+      "label": "Legalitas",
+      "enabled": true,
+      "order": 10
+    }
+  ],
+  "seo": {
+    "title": "The Park Townhouse | Hunian Japandi Modern di Sukoharjo",
+    "description": "Townhouse dua lantai bernuansa Japandi di Avenue Grand Gate Sukoharjo.",
+    "ogImage": "assets/drive/house.jpeg",
+    "canonical": "",
+    "trackingPixel": ""
+  },
+  "faq": [],
+  "legal": [],
+  "testimonials": []
+}
