@@ -24,6 +24,7 @@ const PROMO_TYPES = ['percent', 'fixed'];
 const SITE_STATUSES = ['Tersedia', 'Booking', 'Terjual', 'Promo'];
 const STATUS_VALUES = ['draft', 'published', 'scheduled'];
 const PRESETS = ['subtle', 'expressive', 'off'];
+const TEMPLATES = ['estate', 'brochure'];
 
 const DEFAULT_SECTIONS = SECTION_DEFS.map((item, index) => ({
   id: item.id,
@@ -38,6 +39,7 @@ const DEFAULT_PROJECT = {
   status: 'published',
   publishAt: null,
   preset: 'subtle',
+  template: 'estate',
   brand: {
     name: 'The Park Townhouse',
     tagline: 'Ada Rumah, Ada Rasa Pulang',
@@ -71,6 +73,27 @@ const DEFAULT_PROJECT = {
     points: []
   },
   media: [],
+  brochure: {
+    kicker: '',
+    headline: '',
+    subheadline: '',
+    startPrice: 0,
+    periodLabel: '',
+    periodStart: null,
+    periodEnd: null,
+    heroImage: '',
+    houseImage: '',
+    investmentImage: '',
+    heroLocations: [],
+    heroBadges: [],
+    why: { title: '', subtitle: '', items: [] },
+    typeSpec: { kicker: '', title: '', subtitle: '', description: '', customTitle: '', customText: '', features: [], rooms: [] },
+    pricing: { kicker: '', title: '', subtitle: '', cards: [], extras: [], periodLabel: '', examples: [], verifiedText: '', disclaimer: '' },
+    locations: [],
+    whyNow: { kicker: '', title: '', subtitle: '', socialLabel: '', socialValue: '', socialText: '', investmentTitle: '', investmentPoints: [], investmentNote: '', trendTitle: '', trendValues: [], urgencyTitle: '', urgencyText: '', urgencyNote: '' },
+    steps: { kicker: '', title: '', subtitle: '', items: [] },
+    contact: { ctaTitle: '', ctaText: '', whatsappLabel: '', gallery: '', instagram: '', linktree: '', footerNote: '' }
+  },
   loveLetter: {
     title: 'Masih ada yang ingin Anda tanyakan?',
     kicker: 'Satu Langkah Tenang',
@@ -335,6 +358,198 @@ function validateMapPin(raw, index, errors) {
   };
 }
 
+function stringList(value, maxItems = 40, maxLen = 200) {
+  if (!Array.isArray(value)) return [];
+  return value.map((item) => str(item, maxLen)).filter(Boolean).slice(0, maxItems);
+}
+
+function nonNegativeInt(value, field, errors, label, max = PRICE_MAX, fallback = 0) {
+  if (value === undefined || value === null || value === '') return fallback;
+  const num = Number(value);
+  if (!Number.isSafeInteger(num) || num < 0 || num > max) {
+    errors[field] = `${label} harus bilangan bulat 0 sampai ${max}.`;
+    return fallback;
+  }
+  return num;
+}
+
+function sanitizeBrochureUnit(raw, index, locKey, errors) {
+  const base = isObject(raw) ? raw : {};
+  const key = `${locKey}.units.${index}`;
+  const code = str(base.code, 24);
+  if (!code) errors[`${key}.code`] = 'Kode unit wajib diisi.';
+  const fields = ['lb', 'lt', 'excess', 'cash', 'cb6', 'cb12', 'landPrice', 'housePrice'];
+  const nums = {};
+  for (const field of fields) {
+    nums[field] = nonNegativeInt(base[field], `${key}.${field}`, errors, field, PRICE_MAX, 0);
+  }
+  return {
+    code,
+    typeLabel: str(base.typeLabel, 24),
+    ...nums,
+    status: str(base.status, 24) || 'Tersedia',
+    note: str(base.note, 240)
+  };
+}
+
+function sanitizeBrochure(raw, errors) {
+  const input = isObject(raw) ? raw : {};
+  const img = (value, key, label) => {
+    const url = safeUrl(value, 500);
+    if (value && !url) errors[key] = `URL ${label} tidak valid.`;
+    return url || '';
+  };
+  const whyIn = isObject(input.why) ? input.why : {};
+  const why = {
+    title: str(whyIn.title, 300),
+    subtitle: str(whyIn.subtitle, 300),
+    items: (Array.isArray(whyIn.items) ? whyIn.items : []).slice(0, 12).map((item, index) => {
+      const entry = isObject(item) ? item : {};
+      return {
+        number: str(entry.number, 8),
+        title: str(entry.title, 120),
+        text: str(entry.text, 400)
+      };
+    }).filter((item) => item.title || item.text)
+  };
+
+  const typeIn = isObject(input.typeSpec) ? input.typeSpec : {};
+  const typeSpec = {
+    kicker: str(typeIn.kicker, 120),
+    title: str(typeIn.title, 120),
+    subtitle: str(typeIn.subtitle, 160),
+    description: str(typeIn.description, 400),
+    customTitle: str(typeIn.customTitle, 160),
+    customText: str(typeIn.customText, 800),
+    features: stringList(typeIn.features, 16, 200),
+    rooms: stringList(typeIn.rooms, 24, 60)
+  };
+
+  const pricingIn = isObject(input.pricing) ? input.pricing : {};
+  const pricing = {
+    kicker: str(pricingIn.kicker, 120),
+    title: str(pricingIn.title, 160),
+    subtitle: str(pricingIn.subtitle, 400),
+    cards: (Array.isArray(pricingIn.cards) ? pricingIn.cards : []).slice(0, 8).map((item, index) => {
+      const entry = isObject(item) ? item : {};
+      const price = nonNegativeInt(entry.price, `brochure.pricing.cards.${index}.price`, errors, 'Harga kartu', PRICE_MAX, 0);
+      return { title: str(entry.title, 80), price, note: str(entry.note, 300) };
+    }).filter((item) => item.title),
+    extras: stringList(pricingIn.extras, 12, 120),
+    periodLabel: str(pricingIn.periodLabel, 80),
+    examples: stringList(pricingIn.examples, 12, 200),
+    verifiedText: str(pricingIn.verifiedText, 600),
+    disclaimer: str(pricingIn.disclaimer, 600)
+  };
+
+  const locations = (Array.isArray(input.locations) ? input.locations : []).slice(0, 12).map((item, index) => {
+    const entry = isObject(item) ? item : {};
+    const locKey = `brochure.locations.${index}`;
+    const id = sanitizeSlug(entry.id) || `lokasi-${index + 1}`;
+    const units = (Array.isArray(entry.units) ? entry.units : []).slice(0, 120)
+      .map((unit, unitIndex) => sanitizeBrochureUnit(unit, unitIndex, locKey, errors));
+    const gridIn = isObject(entry.grid) ? entry.grid : {};
+    const amenities = (Array.isArray(entry.amenities) ? entry.amenities : []).slice(0, 16).map((amenity, amenityIndex) => {
+      const a = isObject(amenity) ? amenity : {};
+      const minutes = nonNegativeInt(a.minutes, `${locKey}.amenities.${amenityIndex}.minutes`, errors, 'Menit tempuh', 600, 0);
+      return { name: str(a.name, 120), minutes };
+    }).filter((item) => item.name);
+    return {
+      id,
+      order: Number.isFinite(Number(entry.order)) ? Math.round(Number(entry.order)) : index + 1,
+      number: str(entry.number, 8),
+      area: str(entry.area, 80),
+      name: str(entry.name, 120),
+      address: str(entry.address, 240),
+      description: str(entry.description, 1200),
+      availableBadge: str(entry.availableBadge, 120),
+      landSummary: str(entry.landSummary, 200),
+      pricingMode: entry.pricingMode === 'split' ? 'split' : 'schemes',
+      image: img(entry.image, `${locKey}.image`, 'gambar lokasi'),
+      amenities,
+      grid: {
+        left: stringList(gridIn.left, 20, 24),
+        right: stringList(gridIn.right, 20, 24)
+      },
+      units
+    };
+  }).filter((item) => item.name);
+
+  const nowIn = isObject(input.whyNow) ? input.whyNow : {};
+  const whyNow = {
+    kicker: str(nowIn.kicker, 120),
+    title: str(nowIn.title, 160),
+    subtitle: str(nowIn.subtitle, 400),
+    socialLabel: str(nowIn.socialLabel, 80),
+    socialValue: str(nowIn.socialValue, 40),
+    socialText: str(nowIn.socialText, 400),
+    investmentTitle: str(nowIn.investmentTitle, 120),
+    investmentPoints: stringList(nowIn.investmentPoints, 10, 300),
+    investmentNote: str(nowIn.investmentNote, 160),
+    trendTitle: str(nowIn.trendTitle, 300),
+    trendValues: stringList(nowIn.trendValues, 20, 80),
+    urgencyTitle: str(nowIn.urgencyTitle, 80),
+    urgencyText: str(nowIn.urgencyText, 200),
+    urgencyNote: str(nowIn.urgencyNote, 300)
+  };
+
+  const stepsIn = isObject(input.steps) ? input.steps : {};
+  const steps = {
+    kicker: str(stepsIn.kicker, 200),
+    title: str(stepsIn.title, 160),
+    subtitle: str(stepsIn.subtitle, 300),
+    items: (Array.isArray(stepsIn.items) ? stepsIn.items : []).slice(0, 12).map((item) => {
+      const entry = isObject(item) ? item : {};
+      return { number: str(entry.number, 8), title: str(entry.title, 120), text: str(entry.text, 400) };
+    }).filter((item) => item.title)
+  };
+
+  const contactIn = isObject(input.contact) ? input.contact : {};
+  const contact = {
+    ctaTitle: str(contactIn.ctaTitle, 200),
+    ctaText: str(contactIn.ctaText, 1000),
+    whatsappLabel: str(contactIn.whatsappLabel, 120),
+    gallery: str(contactIn.gallery, 300),
+    instagram: str(contactIn.instagram, 80),
+    linktree: str(contactIn.linktree, 160),
+    footerNote: str(contactIn.footerNote, 200)
+  };
+
+  const periodStart = isoOrNull(input.periodStart, 'brochure.periodStart', errors, 'Tanggal mulai promo');
+  const periodEnd = isoOrNull(input.periodEnd, 'brochure.periodEnd', errors, 'Tanggal selesai promo');
+  if (periodStart && periodEnd && Date.parse(periodStart) > Date.parse(periodEnd)) {
+    errors['brochure.periodEnd'] = 'Tanggal selesai harus setelah tanggal mulai.';
+  }
+
+  return {
+    kicker: str(input.kicker, 120),
+    headline: str(input.headline, 300),
+    subheadline: str(input.subheadline, 300),
+    startPrice: nonNegativeInt(input.startPrice, 'brochure.startPrice', errors, 'Harga mulai', PRICE_MAX, 0),
+    periodLabel: str(input.periodLabel, 80),
+    periodStart,
+    periodEnd,
+    heroImage: img(input.heroImage, 'brochure.heroImage', 'gambar hero'),
+    houseImage: img(input.houseImage, 'brochure.houseImage', 'gambar rumah'),
+    investmentImage: img(input.investmentImage, 'brochure.investmentImage', 'gambar investasi'),
+    heroLocations: (Array.isArray(input.heroLocations) ? input.heroLocations : []).slice(0, 6).map((item) => {
+      const entry = isObject(item) ? item : {};
+      return { name: str(entry.name, 80), text: str(entry.text, 200) };
+    }).filter((item) => item.name),
+    heroBadges: (Array.isArray(input.heroBadges) ? input.heroBadges : []).slice(0, 6).map((item) => {
+      const entry = isObject(item) ? item : {};
+      return { title: str(entry.title, 60), text: str(entry.text, 120) };
+    }).filter((item) => item.title),
+    why,
+    typeSpec,
+    pricing,
+    locations,
+    whyNow,
+    steps,
+    contact
+  };
+}
+
 function sanitizeProject(raw) {
   const input = isObject(raw) ? raw : {};
   const errors = {};
@@ -345,6 +560,7 @@ function sanitizeProject(raw) {
   const name = str(input.name, 120) || base.name;
   const status = STATUS_VALUES.includes(input.status) ? input.status : 'draft';
   const preset = PRESETS.includes(input.preset) ? input.preset : 'subtle';
+  const template = TEMPLATES.includes(input.template) ? input.template : base.template;
   const publishAt = isoOrNull(input.publishAt, 'publishAt', errors, 'Waktu publish');
   if (status === 'scheduled' && !publishAt) errors.publishAt = 'Status scheduled wajib memiliki waktu publish.';
 
@@ -577,6 +793,7 @@ function sanitizeProject(raw) {
   const media = (Array.isArray(input.media) ? input.media : [])
     .slice(0, 200)
     .map((item, index) => sanitizeMedia(item, index, errors));
+  const brochure = sanitizeBrochure(input.brochure, errors);
 
   const project = {
     slug: slug || base.slug,
@@ -584,10 +801,12 @@ function sanitizeProject(raw) {
     status,
     publishAt,
     preset,
+    template,
     brand,
     pricing,
     siteplan,
     media,
+    brochure,
     loveLetter,
     map,
     promo,
@@ -613,6 +832,8 @@ module.exports = {
   SECTION_DEFS,
   SECTION_IDS,
   MEDIA_CATEGORIES,
+  PRESETS,
+  TEMPLATES,
   DEFAULT_PROJECT,
   DEFAULT_SECTIONS,
   sanitizeRichText,

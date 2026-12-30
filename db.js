@@ -4,7 +4,7 @@ const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'app.db');
-const PROJECT_SEED_PATH = path.join(__dirname, 'config', 'projects', 'the-park-sukoharjo.json');
+const PROJECT_SEED_DIR = path.join(__dirname, 'config', 'projects');
 const DEFAULT_PROJECT_ID = 1;
 const SEED_VERSION = '2';
 const PRICELIST_VERSION = '2026-12-desember-r2';
@@ -377,33 +377,47 @@ function insertProjectChildren(projectId, project) {
 }
 
 function seedProject() {
-  const count = db.prepare('SELECT COUNT(*) AS total FROM projects').get().total;
-  if (count > 0) return;
   const { sanitizeProject } = require('./config/project-schema');
-  let seed = null;
+  let files = [];
   try {
-    seed = JSON.parse(fs.readFileSync(PROJECT_SEED_PATH, 'utf8'));
+    files = fs.readdirSync(PROJECT_SEED_DIR).filter((name) => name.endsWith('.json'));
   } catch (error) {
-    console.warn('Seed proyek tidak ditemukan, memakai default schema:', error.message);
-    seed = {};
+    console.warn('Direktori seed proyek tidak ditemukan:', error.message);
   }
-  const { project } = sanitizeProject(seed);
-  const stamp = nowIso();
-  db.exec('BEGIN IMMEDIATE');
-  try {
-    db.prepare(`
-      INSERT INTO projects (slug, name, status, preset, config_json, created_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
-    `).run(
-      project.slug, project.name, project.status, project.preset,
-      JSON.stringify(splitProjectConfig(project)), stamp, stamp
-    );
-    const projectId = db.prepare('SELECT id FROM projects WHERE slug = ?').get(project.slug).id;
-    insertProjectChildren(projectId, project);
-    db.exec('COMMIT');
-  } catch (error) {
-    db.exec('ROLLBACK');
-    throw error;
+  // Seed lama lebih dulu agar lots historis tetap menjadi milik proyek pertama.
+  files.sort((a, b) => {
+    if (a === 'the-park-sukoharjo.json') return -1;
+    if (b === 'the-park-sukoharjo.json') return 1;
+    return a.localeCompare(b);
+  });
+  for (const file of files) {
+    let seed = null;
+    try {
+      seed = JSON.parse(fs.readFileSync(path.join(PROJECT_SEED_DIR, file), 'utf8'));
+    } catch (error) {
+      console.warn(`Seed proyek ${file} tidak dapat dibaca:`, error.message);
+      continue;
+    }
+    const { project } = sanitizeProject(seed);
+    const exists = db.prepare('SELECT id FROM projects WHERE slug = ?').get(project.slug);
+    if (exists) continue;
+    const stamp = nowIso();
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      db.prepare(`
+        INSERT INTO projects (slug, name, status, preset, config_json, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        project.slug, project.name, project.status, project.preset,
+        JSON.stringify(splitProjectConfig(project)), stamp, stamp
+      );
+      const projectId = db.prepare('SELECT id FROM projects WHERE slug = ?').get(project.slug).id;
+      insertProjectChildren(projectId, project);
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
   }
 }
 

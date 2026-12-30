@@ -10,7 +10,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
 const DSOS_APP_URL = (process.env.DSOS_APP_URL || 'https://developerproperti.giivepro.com').replace(/\/+$/, '');
 const DSOS_API_URL = (process.env.DSOS_API_URL || '').replace(/\/+$/, '');
-const PROJECT_SLUG = (process.env.PROJECT_SLUG || 'the-park-sukoharjo').trim().toLowerCase();
+const PROJECT_SLUG = (process.env.PROJECT_SLUG || 'andara-property-klaten').trim().toLowerCase();
 const COOKIE_NAME = 'tpt_admin';
 const VISITOR_COOKIE_NAME = 'tpt_visitor';
 const SESSION_HOURS = 12;
@@ -768,7 +768,15 @@ function serveStatic(req, res, pathname) {
     sendError(res, 400, 'invalid_path', 'Path tidak valid.');
     return;
   }
-  if (decoded === '/' || decoded === '') decoded = '/index.html';
+  if (decoded === '/' || decoded === '') {
+    let requestedSlug = PROJECT_SLUG;
+    try {
+      const url = new URL(req.url, 'http://localhost');
+      requestedSlug = (url.searchParams.get('slug') || PROJECT_SLUG).trim().toLowerCase();
+    } catch (_) { /* pakai slug default */ }
+    const activeProject = db.getProjectBySlug(requestedSlug);
+    decoded = activeProject && activeProject.template === 'brochure' ? '/brochure.html' : '/index.html';
+  }
   if (decoded === '/admin' || decoded === '/admin/' || decoded === '/admin.html') {
     const target = `${DSOS_APP_URL}/login?next=${encodeURIComponent('/website-proyek')}&project=${encodeURIComponent(PROJECT_SLUG)}`;
     res.writeHead(302, { Location: target, 'Cache-Control': 'no-store' });

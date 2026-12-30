@@ -1296,6 +1296,11 @@ function writePreviewDraft() {
   } catch (_) { /* storage may be disabled */ }
 }
 
+function projectPreviewUrl(project) {
+  const base = project && project.template === 'brochure' ? '/brochure.html' : '/';
+  return `${base}?preview=1&slug=${encodeURIComponent(project.slug)}`;
+}
+
 function refreshPreviewFrame(force) {
   const project = state.project;
   const frame = el('projectPreviewFrame');
@@ -1303,7 +1308,7 @@ function refreshPreviewFrame(force) {
   if (!project || !frame || !panel) return;
   panel.hidden = false;
   writePreviewDraft();
-  const nextSrc = `/?preview=1&slug=${encodeURIComponent(project.slug)}`;
+  const nextSrc = projectPreviewUrl(project);
   if (force || !frame.getAttribute('src')) frame.setAttribute('src', nextSrc);
   else if (frame.dataset.slug !== project.slug) {
     frame.dataset.slug = project.slug;
@@ -1349,7 +1354,7 @@ async function openProject(id) {
     if (panel && !panel.hidden && frame) {
       writePreviewDraft();
       frame.dataset.slug = state.project.slug;
-      frame.setAttribute('src', `/?preview=1&slug=${encodeURIComponent(state.project.slug)}`);
+      frame.setAttribute('src', projectPreviewUrl(state.project));
     }
   } catch (error) {
     if (error.status === 401) { showLogin(); return; }

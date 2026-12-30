@@ -149,6 +149,31 @@ test('promo engine: discount, unit targeting, and stacking plans', () => {
   assert.equal(skipped.finalPrice, 100000000);
 });
 
+test('schema: brochure seed validates with brochure template and structured data', () => {
+  const seed = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'projects', 'andara-property-klaten.json'), 'utf8'));
+  const result = schema.sanitizeProject(seed);
+  assert.equal(result.ok, true, JSON.stringify(result.errors));
+  const project = result.project;
+  assert.equal(project.template, 'brochure');
+  assert.equal(project.slug, 'andara-property-klaten');
+  assert.equal(project.brochure.startPrice, 166000000);
+  assert.equal(project.brochure.locations.length, 5);
+  assert.equal(project.brochure.locations.reduce((total, loc) => total + loc.units.length, 0), 14);
+  assert.equal(project.brochure.locations[0].amenities[0].name, 'RSIA Aisyiyah Klaten');
+  assert.equal(project.brochure.whyNow.socialValue, '19/22');
+
+  const invalid = JSON.parse(JSON.stringify(seed));
+  invalid.template = 'unknown';
+  invalid.brochure.periodStart = '2026-12-31';
+  invalid.brochure.periodEnd = '2026-12-01';
+  invalid.brochure.locations[0].units[0].cash = -1;
+  const bad = schema.sanitizeProject(invalid);
+  assert.equal(bad.ok, false);
+  assert.equal(bad.project.template, 'estate');
+  assert.ok(bad.errors['brochure.periodEnd']);
+  assert.ok(bad.errors['brochure.locations.0.units.0.cash']);
+});
+
 test('motion presets: normalize and apply tokens to fake element', () => {
   assert.equal(motion.normalizePreset('expressive'), 'expressive');
   assert.equal(motion.normalizePreset('unknown'), 'subtle');
@@ -169,8 +194,9 @@ test('db: seed, migration, clone with units, snapshot/restore, and promo/media r
   db.openDatabase();
   try {
     const projects = db.listProjects();
-    assert.equal(projects.length, 1);
-    const source = db.getProjectById(1);
+    assert.equal(projects.length, 2);
+    const source = db.getProjectBySlug('the-park-sukoharjo');
+    assert.equal(source.id, 1);
     assert.equal(source.slug, 'the-park-sukoharjo');
     assert.equal(source.status, 'published');
     assert.equal(db.getPublicLots(1).length, 31);
@@ -292,19 +318,36 @@ test('http: public project bootstrap and admin project flow', async () => {
     const bootstrap = await request('/api/project.js');
     assert.equal(bootstrap.status, 200);
     assert.match(bootstrap.text, /window\.TPT_BOOTSTRAP_PROJECT = \{/);
-    assert.match(bootstrap.text, /the-park-sukoharjo/);
+    assert.match(bootstrap.text, /andara-property-klaten/);
+    assert.match(bootstrap.text, /"template":"brochure"/);
 
     const publicProject = await request('/api/project?slug=the-park-sukoharjo');
     assert.equal(publicProject.status, 200);
     assert.equal(publicProject.json.project.slug, 'the-park-sukoharjo');
     assert.equal(publicProject.json.project.promos.length, 0, 'inactive promo is hidden publicly');
 
+    const brochureProject = await request('/api/project?slug=andara-property-klaten');
+    assert.equal(brochureProject.status, 200);
+    assert.equal(brochureProject.json.project.template, 'brochure');
+    assert.equal(brochureProject.json.project.brochure.locations.length, 5);
+
     const home = await fetch(`${base}/`);
     assert.equal(home.status, 200);
     const html = await home.text();
-    assert.ok(html.includes('/api/project.js'));
-    assert.ok(html.includes('project-runtime.js?v=20261230_project_layer'));
-    assert.ok(html.includes('motion.css?v=20261230_project_layer'));
+    assert.ok(html.includes('brochure.js'));
+
+    const legacy = await fetch(`${base}/index.html`);
+    assert.equal(legacy.status, 200);
+    const legacyHtml = await legacy.text();
+    assert.ok(legacyHtml.includes('/api/project.js'));
+    assert.ok(legacyHtml.includes('project-runtime.js?v=20261230_project_layer'));
+    assert.ok(legacyHtml.includes('motion.css?v=20261230_project_layer'));
+
+    const brochure = await fetch(`${base}/brochure.html`);
+    assert.equal(brochure.status, 200);
+    const brochureHtml = await brochure.text();
+    assert.ok(brochureHtml.includes('/api/project.js'));
+    assert.ok(brochureHtml.includes('brochure.js'));
 
     const unauth = await request('/api/admin/projects');
     assert.equal(unauth.status, 401);
@@ -318,7 +361,7 @@ test('http: public project bootstrap and admin project flow', async () => {
 
     const list = await request('/api/admin/projects');
     assert.equal(list.status, 200);
-    assert.equal(list.json.projects.length, 1);
+    assert.equal(list.json.projects.length, 2);
 
     const detail = await request('/api/admin/projects/1');
     assert.equal(detail.status, 200);
@@ -347,7 +390,7 @@ test('http: public project bootstrap and admin project flow', async () => {
     assert.equal(saved.json.project.promos.length, 1);
     assert.ok(!/script/i.test(saved.json.project.faq[0].answer));
 
-    const afterSave = await request('/api/project');
+    const afterSave = await request('/api/project?slug=the-park-sukoharjo');
     assert.equal(afterSave.status, 200);
     assert.equal(afterSave.json.project.promos.length, 1);
     assert.equal(afterSave.json.project.promos[0].status, 'active');

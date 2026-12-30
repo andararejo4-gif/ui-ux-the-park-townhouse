@@ -1,0 +1,470 @@
+{
+  "slug": "andara-property-klaten",
+  "name": "Andara Property Klaten - Desember Golden Deals",
+  "status": "published",
+  "publishAt": null,
+  "preset": "subtle",
+  "template": "brochure",
+  "brand": {
+    "name": "PT. Andara Rejo Makmur",
+    "tagline": "Desember Golden Deals",
+    "location": "Klaten, Jawa Tengah",
+    "logo": "assets/andara/logo-andara.png",
+    "whatsapp": "62882007392379",
+    "email": "",
+    "address": "Marketing Gallery Jl. Dr. Soeradji Tirtonegoro No. 99, Bendogantungan, Sumberejo, Klaten."
+  },
+  "pricing": {
+    "currency": "IDR",
+    "locale": "id-ID",
+    "basePrice": 166000000,
+    "priceRange": {
+      "min": 166000000,
+      "max": 395000000
+    },
+    "downPaymentPct": 0,
+    "tenorYears": 1,
+    "notes": "Harga periode Desember 2026; dapat berubah tanpa pemberitahuan.",
+    "termsUrl": "",
+    "schemes": [
+      {
+        "id": "cash_keras",
+        "label": "Cash Keras",
+        "description": "Harga termurah, khusus promo Desember.",
+        "enabled": true
+      },
+      {
+        "id": "tempo_6",
+        "label": "Tempo 6 Bulan",
+        "description": "Tanpa bunga, tanpa BI Checking.",
+        "enabled": true
+      },
+      {
+        "id": "tempo_12",
+        "label": "Tempo 12 Bulan",
+        "description": "Tanpa bunga, tanpa BI Checking.",
+        "enabled": true
+      }
+    ]
+  },
+  "siteplan": {
+    "mode": "config",
+    "image": "",
+    "fallbackImage": "",
+    "aspectRatio": "4 / 3",
+    "clusters": [
+      "green-gumulan"
+    ],
+    "points": []
+  },
+  "media": [
+    {
+      "url": "assets/andara/rumah-deret.jpg",
+      "alt": "Deretan rumah Andara Property Klaten",
+      "category": "lainnya",
+      "sortOrder": 1,
+      "active": true
+    },
+    {
+      "url": "assets/andara/rumah-tipe-29.jpg",
+      "alt": "Rumah Tipe 29 dengan carport dan taman depan",
+      "category": "lainnya",
+      "sortOrder": 2,
+      "active": true
+    },
+    {
+      "url": "assets/andara/rumah-b04.jpg",
+      "alt": "Fasad rumah unit B-04",
+      "category": "lainnya",
+      "sortOrder": 3,
+      "active": true
+    }
+  ],
+  "brochure": {
+    "kicker": "Desember Golden Deals",
+    "headline": "Kesempatan emas ini untuk kehidupan Anda yang lebih baik.",
+    "subheadline": "Dua lokasi emas dalam kota Klaten.",
+    "startPrice": 166000000,
+    "periodLabel": "1 - 31 Desember 2026",
+    "periodStart": "2026-12-01",
+    "periodEnd": "2026-12-31",
+    "heroImage": "assets/andara/rumah-deret.jpg",
+    "houseImage": "assets/andara/rumah-tipe-29.jpg",
+    "investmentImage": "assets/andara/rumah-b04.jpg",
+    "heroLocations": [
+      {
+        "name": "Green Gumulan",
+        "text": "Lingkungan hijau dan asri"
+      },
+      {
+        "name": "Puri Alam Gayamprit",
+        "text": "Bagian dari dua lokasi emas dalam kota Klaten"
+      }
+    ],
+    "heroBadges": [
+      {
+        "title": "Hanya Berlaku",
+        "text": "1 - 31 Desember 2026"
+      },
+      {
+        "title": "Penawaran Spesial",
+        "text": "Unit Terbatas"
+      }
+    ],
+    "why": {
+      "title": "Memiliki rumah strategis adalah langkah emas Anda untuk kehidupan yang lebih baik, mengapa?",
+      "subtitle": "Desember ini, jangan sia-siakan kesempatan emas ini.",
+      "items": [
+        {
+          "number": "01",
+          "title": "Jika Mengontrak",
+          "text": "Rp1 juta/bulan selama 5 tahun, tetapi rumah tetap bukan milik Anda."
+        },
+        {
+          "number": "02",
+          "title": "Belum Punya Ruang Sendiri",
+          "text": "Anak butuh kamar sendiri dan keluarga butuh ruang lebih."
+        },
+        {
+          "number": "03",
+          "title": "Subsidi Tapi Jauh",
+          "text": "Rumah murah yang jauh dari kota, waktu dan biaya Anda habis di jalan."
+        },
+        {
+          "number": "04",
+          "title": "Rumah Murah, Tetapi Kehidupan Mahal",
+          "text": "Jangan sampai 5 tahun lagi Anda masih di titik yang sama, mengontrak dan masih mengejar kesempatan emas."
+        }
+      ]
+    },
+    "typeSpec": {
+      "kicker": "Penawaran Emas Untuk Anda",
+      "title": "Tipe 29",
+      "subtitle": "Modern - Nyaman - Elegan",
+      "description": "Bangunan 29 m² fungsional, setiap meter punya fungsi.",
+      "customTitle": "Built by Order + Custom Design",
+      "customText": "Rumah Anda dibangun sesuai pesanan. Denah, warna fasad, dan finishing bisa disesuaikan. Rumah Anda adalah cerminan dan ekspresi dari keluarga Anda.",
+      "features": [
+        "Taman depan + carport mobil pertama",
+        "Tanah masih tersisa untuk memperluas",
+        "Cocok untuk dihuni atau kos-kosan",
+        "Cocok keluarga kecil / pasangan baru"
+      ],
+      "rooms": [
+        "Carport",
+        "Ruang Tamu",
+        "Kamar Tidur 2",
+        "Kamar Mandi",
+        "Dapur",
+        "Kamar Tidur 1"
+      ]
+    },
+    "pricing": {
+      "kicker": "Harga Desember Golden Deals",
+      "title": "Harga Promo",
+      "subtitle": "Harga yang biasanya mungkin di luar kota, kini di dalam kota.",
+      "cards": [
+        {
+          "title": "Cash Keras",
+          "price": 166000000,
+          "note": "Harga terbaik. Promo Desember. Subsidi developer sendiri."
+        },
+        {
+          "title": "Tempo 6 Bulan",
+          "price": 177000000,
+          "note": "Angsuran 6 bulan tanpa bunga bank."
+        },
+        {
+          "title": "Tempo 12 Bulan",
+          "price": 188000000,
+          "note": "Angsuran 12 bulan tanpa BI checking."
+        }
+      ],
+      "extras": [
+        "Kelebihan tanah +1,5 jt/m²",
+        "Tanpa BI Checking",
+        "Tanpa bunga"
+      ],
+      "periodLabel": "1 - 31 Desember 2026",
+      "examples": [
+        "Harga acuan Tanah 60 m² + Tipe 29: Cash Keras Rp166 JT; Tempo 6 Bln Rp177 JT; Tempo 12 Bln Rp188 JT",
+        "A.01: LT 62 (lebih 2) -> 166 + 3 = 169 JT",
+        "B.03: LT 75 (lebih 15) -> 166 + 22,5 = 188,5 JT",
+        "B.4: LT 84 (lebih 24) -> 166 + 36 = 202 JT",
+        "Tempo 6/12: rumus sama, basis 177/188 JT"
+      ],
+      "verifiedText": "Terverifikasi sampai rupiah.",
+      "disclaimer": "Harga periode Desember 2026; dapat berubah tanpa pemberitahuan. Butuh simulasi kavling Anda? WA 0882-0073-92379 (Mr Andara)."
+    },
+    "locations": [
+      {
+        "id": "green-gumulan",
+        "order": 1,
+        "number": "01",
+        "area": "Klaten Tengah",
+        "name": "Green Gumulan",
+        "address": "Panglon, Gumulan, Kec. Klaten Tengah, Kabupaten Klaten, Jawa Tengah",
+        "description": "Satu cluster asri di tengah kota: tanah 60-75 m², jalan lingkungan rapi, cocok rumah maupun kos. Lingkungan yang terus berkembang - investasi yang bekerja.",
+        "availableBadge": "7 Unit Tersedia",
+        "landSummary": "LT 60 + 60 + 62 + 62 + 72 + 73 + 75 M²",
+        "pricingMode": "schemes",
+        "image": "",
+        "amenities": [
+          { "name": "RSIA Aisyiyah Klaten", "minutes": 3 },
+          { "name": "Stasiun Klaten", "minutes": 6 },
+          { "name": "Univ. Muhammadiyah Klaten", "minutes": 6 },
+          { "name": "Klaten Town Square", "minutes": 8 },
+          { "name": "Pasar Gede Klaten", "minutes": 8 },
+          { "name": "Alun-Alun Klaten", "minutes": 9 }
+        ],
+        "grid": {
+          "left": ["B.03", "B.02", "B.01"],
+          "right": ["A.04", "A.03", "A.02", "A.01"]
+        },
+        "units": [
+          { "code": "A.01", "typeLabel": "29/62", "lb": 29, "lt": 62, "excess": 2, "cash": 169000000, "cb6": 180000000, "cb12": 191000000, "status": "Tersedia" },
+          { "code": "A.02", "typeLabel": "29/60", "lb": 29, "lt": 60, "excess": 0, "cash": 166000000, "cb6": 177000000, "cb12": 188000000, "status": "Tersedia" },
+          { "code": "A.03", "typeLabel": "29/60", "lb": 29, "lt": 60, "excess": 0, "cash": 166000000, "cb6": 177000000, "cb12": 188000000, "status": "Tersedia" },
+          { "code": "A.04", "typeLabel": "29/62", "lb": 29, "lt": 62, "excess": 2, "cash": 169000000, "cb6": 180000000, "cb12": 192000000, "status": "Tersedia" },
+          { "code": "B.01", "typeLabel": "29/72", "lb": 29, "lt": 72, "excess": 12, "cash": 184000000, "cb6": 184000000, "cb12": 206000000, "status": "Tersedia" },
+          { "code": "B.02", "typeLabel": "29/73", "lb": 29, "lt": 73, "excess": 13, "cash": 185500000, "cb6": 136000000, "cb12": 207500000, "status": "Tersedia" },
+          { "code": "B.03", "typeLabel": "29/75", "lb": 29, "lt": 75, "excess": 15, "cash": 185500000, "cb6": 195500000, "cb12": 210500000, "status": "Tersedia" }
+        ]
+      },
+      {
+        "id": "puri-alam-gayamprit",
+        "order": 2,
+        "number": "02",
+        "area": "Klaten Selatan",
+        "name": "Puri Alam Gayamprit",
+        "address": "Jl. Bromo, Karanglo, Klaten Selatan",
+        "description": "Bagian dari dua lokasi emas dalam kota Klaten.",
+        "availableBadge": "Tersisa 3 Unit (19 Sold)",
+        "landSummary": "LT 69 - 84 M²",
+        "pricingMode": "schemes",
+        "image": "",
+        "amenities": [
+          { "name": "Pasar Gayamprit", "minutes": 1 },
+          { "name": "Stadion Trikoyo", "minutes": 3 },
+          { "name": "RS Cakra Husada Klaten", "minutes": 3 },
+          { "name": "Alun-Alun Klaten", "minutes": 5 },
+          { "name": "Klaten Town Square", "minutes": 5 },
+          { "name": "Stasiun Klaten", "minutes": 7 }
+        ],
+        "grid": { "left": [], "right": [] },
+        "units": [
+          { "code": "B.4", "typeLabel": "29/84", "lb": 29, "lt": 84, "excess": 24, "cash": 202000000, "cb6": 212000000, "cb12": 224000000, "status": "Tersedia" },
+          { "code": "B.5", "typeLabel": "29/83", "lb": 29, "lt": 83, "excess": 23, "cash": 0, "cb6": 0, "cb12": 0, "status": "SOLD" },
+          { "code": "B.6", "typeLabel": "29/82", "lb": 29, "lt": 82, "excess": 22, "cash": 199000000, "cb6": 210000000, "cb12": 221000000, "status": "Tersedia" },
+          { "code": "B.9", "typeLabel": "29/69", "lb": 29, "lt": 69, "excess": 9, "cash": 0, "cb6": 0, "cb12": 0, "status": "SOLD" }
+        ]
+      },
+      {
+        "id": "griya-andara-tegalyoso",
+        "order": 3,
+        "number": "03",
+        "area": "Klaten Selatan",
+        "name": "Griya Andara Tegalyoso",
+        "address": "Ds. Kunden, Kel. Sumberrejo, Kec. Klaten Selatan, Kab. Klaten, Jawa Tengah",
+        "description": "",
+        "availableBadge": "Tersedia",
+        "landSummary": "",
+        "pricingMode": "split",
+        "image": "",
+        "amenities": [
+          { "name": "SMK 1 Klaten", "minutes": 4 },
+          { "name": "Alun-Alun Klaten", "minutes": 5 },
+          { "name": "RSUP Dr. Soeradji Tirtonegoro", "minutes": 3 },
+          { "name": "SMA 1 Klaten", "minutes": 4 },
+          { "name": "Town Square", "minutes": 5 },
+          { "name": "Stasiun Klaten", "minutes": 5 }
+        ],
+        "grid": { "left": [], "right": [] },
+        "units": [
+          { "code": "C.2", "typeLabel": "30/78", "lb": 30, "lt": 78, "excess": 0, "landPrice": 210000000, "housePrice": 310000000, "status": "Tersedia" }
+        ]
+      },
+      {
+        "id": "griya-andara-jomboran",
+        "order": 4,
+        "number": "04",
+        "area": "Klaten Tengah",
+        "name": "Griya Andara Jomboran",
+        "address": "Jomboran, Kec. Klaten Tengah, Kabupaten Klaten, Jawa Tengah",
+        "description": "",
+        "availableBadge": "Tersedia",
+        "landSummary": "",
+        "pricingMode": "split",
+        "image": "",
+        "amenities": [
+          { "name": "SMPN 5 Klaten", "minutes": 4 },
+          { "name": "Alun-Alun Klaten", "minutes": 5 },
+          { "name": "RSUD Bagas Waras", "minutes": 2 },
+          { "name": "Pasar Srago", "minutes": 3 },
+          { "name": "Town Square", "minutes": 5 },
+          { "name": "Stasiun Klaten", "minutes": 5 }
+        ],
+        "grid": { "left": [], "right": [] },
+        "units": [
+          { "code": "C.12a", "typeLabel": "36/72", "lb": 30, "lt": 72, "excess": 0, "landPrice": 0, "housePrice": 395000000, "status": "Tersedia" }
+        ]
+      },
+      {
+        "id": "griya-andara-prambanan",
+        "order": 5,
+        "number": "05",
+        "area": "Prambanan",
+        "name": "Griya Andara Prambanan",
+        "address": "Ds. Joho, Kecamatan Prambanan, Kab. Klaten, Jawa Tengah",
+        "description": "Rumah lokasi strategis di kawasan Prambanan dengan suasana asri dan eksklusif. Ideal untuk hunian keluarga maupun investasi kos. Mengusung sistem pesan bangun yang fleksibel, dilengkapi akses mudah ke pusat kota dan kawasan heritage, serta lingkungan yang terus berkembang.",
+        "availableBadge": "Tersedia",
+        "landSummary": "",
+        "pricingMode": "split",
+        "image": "",
+        "amenities": [
+          { "name": "SMP N 2 Jogonalan", "minutes": 8 },
+          { "name": "Stasiun Brambanan", "minutes": 7 },
+          { "name": "Mitra Paramedika RS Bhayangkara POLDA DIY", "minutes": 10 },
+          { "name": "SMA N 1 Prambanan", "minutes": 4 },
+          { "name": "Pasar Kridomulyo", "minutes": 3 },
+          { "name": "Stasiun Srowot", "minutes": 9 }
+        ],
+        "grid": { "left": [], "right": [] },
+        "units": [
+          { "code": "B.2", "typeLabel": "30/76", "lb": 30, "lt": 76, "excess": 0, "landPrice": 170000000, "housePrice": 275000000, "status": "Tersedia" }
+        ]
+      }
+    ],
+    "whyNow": {
+      "kicker": "Investasi & Bukti Sosial",
+      "title": "Kenapa Harus Sekarang?",
+      "subtitle": "Kesempatan memiliki hunian strategis dengan harga terbaik di Desember Golden Deals.",
+      "socialLabel": "Bukti Sosial",
+      "socialValue": "19/22",
+      "socialText": "unit Gayamprit sudah dipilih 19 keluarga dengan kepercayaan mereka.",
+      "investmentTitle": "Mesin Investasi",
+      "investmentPoints": [
+        "Dekat kampus Muhammadiyah & stasiun; sempurna untuk kos-kosan / rumah sewa.",
+        "Beli di 166 jt, sewakan, biarkan harga tanah kota Klaten terus naik."
+      ],
+      "investmentNote": "Uang yang akan bekerja untuk Anda",
+      "trendTitle": "Ilustrasi: Harga tanah kota Klaten tidak pernah turun, terus naik.",
+      "trendValues": [
+        "Rp 90 Jt/m²",
+        "Rp 105 Jt/m²",
+        "Rp 125 Jt/m²",
+        "Rp 145 Jt/m²",
+        "Rp 160 Jt/m² (2025)",
+        "Rp 175 Jt/m² (2026)"
+      ],
+      "urgencyTitle": "Sisa 10 Unit!",
+      "urgencyText": "7 Green Gumulan + 3 Puri Alam Gayamprit",
+      "urgencyNote": "Harga 166 juta hanya untuk Desember, setelah itu naik setiap bulan."
+    },
+    "steps": {
+      "kicker": "Cara Memiliki Rumah yang Mudah, Fleksibel, Terpercaya",
+      "title": "6 Langkah Memiliki Rumahmu",
+      "subtitle": "Tanpa bunga, tanpa BI checking, tanpa antre bertahun-tahun.",
+      "items": [
+        { "number": "01", "title": "Cash Keras", "text": "Harga termurah. Khusus promo Desember." },
+        { "number": "02", "title": "Tempo 6 Bulan", "text": "Tanpa bunga, tanpa BI Checking." },
+        { "number": "03", "title": "Tempo 12 Bulan", "text": "Tanpa bunga, tanpa BI Checking." },
+        { "number": "04", "title": "Kontak", "text": "WA Mr Andara 0882-0073-92379." },
+        { "number": "05", "title": "Survey & Ngopi", "text": "Marketing Gallery Jl. Dr. Soeradji Tirtonegoro No. 99, Klaten." },
+        { "number": "06", "title": "Pilih Kavling", "text": "Amankan unit dengan booking fee." }
+      ]
+    },
+    "contact": {
+      "ctaTitle": "Kesempatan emas ini hanya sekali.",
+      "ctaText": "Rumah adalah bagian dari Anda. Aroma masakan di dapur sendiri, furnitur yang tertata rapi, dan lingkungan yang asri. Dan nama di sertifikat, NAMA ANDA.",
+      "whatsappLabel": "0882-0073-92379 (Mr Andara)",
+      "gallery": "Marketing Gallery Jl. Dr. Soeradji Tirtonegoro No. 99, Bendogantungan, Sumberejo, Klaten.",
+      "instagram": "@andaraproperty",
+      "linktree": "linktr.ee/andaraproperty",
+      "footerNote": "Desember Golden Deals - Andara Property Klaten"
+    }
+  },
+  "loveLetter": {
+    "title": "Masih ada yang ingin Anda tanyakan?",
+    "kicker": "Satu Langkah Tenang",
+    "opening": "",
+    "body": "",
+    "quote": "",
+    "closing": "",
+    "ctaLabel": "Tanya Mr. Andara via WhatsApp",
+    "ctaUrl": "",
+    "tone": "tenang",
+    "variants": []
+  },
+  "map": {
+    "provider": "leaflet",
+    "center": {
+      "lat": -7.705,
+      "lng": 110.606
+    },
+    "zoom": 13,
+    "embedUrl": "",
+    "staticImage": "",
+    "navigationUrl": "",
+    "pins": []
+  },
+  "promo": {
+    "enabled": false,
+    "showBadge": false,
+    "showBanner": false
+  },
+  "promos": [],
+  "sections": [
+    { "id": "Beranda", "label": "Beranda", "enabled": true, "order": 1 },
+    { "id": "Unit", "label": "Unit", "enabled": true, "order": 2 },
+    { "id": "Fasilitas", "label": "Fasilitas", "enabled": true, "order": 3 },
+    { "id": "SuratCinta", "label": "Lokasi", "enabled": true, "order": 4 },
+    { "id": "SitePlan", "label": "Site Plan", "enabled": true, "order": 5 },
+    { "id": "Mitra", "label": "Mitra", "enabled": true, "order": 6 },
+    { "id": "Promo", "label": "Promo", "enabled": true, "order": 7 },
+    { "id": "Faq", "label": "FAQ", "enabled": true, "order": 8 },
+    { "id": "Testimoni", "label": "Testimoni", "enabled": true, "order": 9 },
+    { "id": "Legal", "label": "Legalitas", "enabled": true, "order": 10 }
+  ],
+  "seo": {
+    "title": "Desember Golden Deals | Andara Property Klaten",
+    "description": "Penawaran spesial Desember 2026 mulai Rp166 juta di Green Gumulan dan Puri Alam Gayamprit, dalam kota Klaten. Berlaku 1 - 31 Desember 2026.",
+    "ogImage": "assets/andara/rumah-deret.jpg",
+    "canonical": "",
+    "trackingPixel": ""
+  },
+  "faq": [
+    {
+      "category": "promo",
+      "question": "Apa itu Desember Golden Deals?",
+      "answer": "<p>Penawaran spesial dari Andara Property Klaten dengan harga mulai <strong>Rp166 juta</strong> untuk hunian di dalam kota Klaten. Berlaku <strong>1 - 31 Desember 2026</strong>.</p>"
+    },
+    {
+      "category": "harga",
+      "question": "Apa saja skema pembayaran yang tersedia?",
+      "answer": "<p>Cash Keras mulai <strong>Rp166 juta</strong>, Tempo 6 Bulan mulai <strong>Rp177 juta</strong>, dan Tempo 12 Bulan mulai <strong>Rp188 juta</strong>. Tanpa bunga dan tanpa BI Checking.</p>"
+    },
+    {
+      "category": "harga",
+      "question": "Bagaimana cara menghitung harga unit?",
+      "answer": "<p>Harga acuan adalah tanah 60 m² + Tipe 29 sebesar Rp166 juta. Kelebihan tanah dihitung <strong>+1,5 jt/m²</strong>. Contoh: A.01 dengan LT 62 (lebih 2) menjadi 166 + 3 = 169 JT.</p>"
+    },
+    {
+      "category": "lokasi",
+      "question": "Di mana saja lokasi unit tersedia?",
+      "answer": "<p>Green Gumulan (Klaten Tengah), Puri Alam Gayamprit (Klaten Selatan), Griya Andara Tegalyoso, Griya Andara Jomboran (Klaten Tengah), dan Griya Andara Prambanan.</p>"
+    },
+    {
+      "category": "promo",
+      "question": "Berapa sisa unit yang tersedia?",
+      "answer": "<p>Brochure mencatat sisa <strong>10 unit</strong>: 7 Green Gumulan + 3 Puri Alam Gayamprit.</p>"
+    },
+    {
+      "category": "kontak",
+      "question": "Bagaimana cara menghubungi marketing?",
+      "answer": "<p>Hubungi WA Mr Andara di <strong>0882-0073-92379</strong> atau kunjungi Marketing Gallery Jl. Dr. Soeradji Tirtonegoro No. 99, Bendogantungan, Sumberejo, Klaten.</p>"
+    }
+  ],
+  "legal": [],
+  "testimonials": []
+}

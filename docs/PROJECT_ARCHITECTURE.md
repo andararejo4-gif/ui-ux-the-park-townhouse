@@ -39,6 +39,10 @@ config/
   motion-presets.js               UMD, token motion subtle/expressive/off
   project-schema.js               CommonJS, default proyek, validator, sanitizer
   projects/the-park-sukoharjo.json  Seed proyek benchmark
+  projects/andara-property-klaten.json  Seed brosur Desember Golden Deals
+brochure.html                     Template publik berbasis brosur
+brochure.css                      Gaya template brosur
+brochure.js                       Runtime template brosur dari config proyek
 lib/
   project-routes.js               Handler API proyek publik dan admin
 motion.css                        Token motion, modul proyek, reduced motion
@@ -71,7 +75,7 @@ Tabel baru:
 
 | Bagian | Isi |
 | --- | --- |
-| `slug`, `name`, `status`, `publishAt`, `preset` | Identitas dan status publikasi. |
+| `slug`, `name`, `status`, `publishAt`, `preset`, `template` | Identitas, status publikasi, dan template (`estate` atau `brochure`). |
 | `brand` | Nama, tagline, lokasi, logo, WhatsApp, email, alamat. |
 | `pricing` | Mata uang, locale, harga dasar, rentang harga, DP, tenor, catatan, URL ketentuan, skema pembayaran. |
 | `siteplan` | Mode `app` atau `config`, gambar, fallback, rasio, cluster, titik kavling. |
@@ -83,6 +87,7 @@ Tabel baru:
 | `sections` | Sepuluh section yang dikenal: `Beranda`, `Unit`, `Fasilitas`, `SuratCinta`, `SitePlan`, `Mitra`, `Promo`, `Faq`, `Testimoni`, `Legal`, masing-masing dengan label, enabled, order. |
 | `seo` | Judul, deskripsi, OG image, canonical, ID tracking pixel. |
 | `faq`, `legal`, `testimonials` | Konten modular opsional. Default kosong agar tampilan lama tidak berubah. |
+| `brochure` | Data terstruktur template brosur: hero, alasan, tipe hunian, kartu harga, lima lokasi dengan unit dan fasilitas jarak, bukti sosial, tren, langkah, dan kontak. |
 
 ### Validasi dan Sanitasi
 
@@ -95,6 +100,8 @@ Tabel baru:
 - Rich text: hanya `b, strong, i, em, u, p, br, ul, ol, li, blockquote, h3, h4, a`; atribut event, tag script/style/iframe/object/embed/svg, dan URL `javascript:` atau `data:` dibuang. Aturan yang sama diterapkan lagi di klien saat merender.
 - URL: hanya path lokal dan http(s); `javascript:`, `data:`, `vbscript:`, dan `file:` ditolak.
 - Tracking pixel: hanya karakter aman untuk ID.
+- Template: hanya `estate` atau `brochure`; nilai lain kembali ke `estate`.
+- Brosur: `periodStart` tidak boleh setelah `periodEnd`; harga, luas, dan menit tempuh bilangan bulat non-negatif; kode unit wajib; URL gambar tervalidasi; daftar dibatasi jumlah item dan panjang teks.
 
 ## 5. Mesin Promo
 
@@ -154,6 +161,16 @@ Upload media menerima `image/jpeg`, `image/png`, atau `image/webp` sampai 8 MB, 
 - Badge promo ditempel ke marker kavling lewat `MutationObserver` agar tetap muncul setelah render ulang.
 - Mode pratinjau admin memakai `?preview=1&slug=...`. Draft dibaca dari localStorage `tpt:preview:<slug>` dan perubahan disiarkan lewat event `storage` ke iframe.
 
+## 8A. Template Brosur Andara Property Klaten
+
+- Proyek default saat ini adalah `andara-property-klaten` dengan `template: "brochure"`. Permintaan `/` diarahkan ke `brochure.html`; proyek `estate` tetap diarahkan ke `index.html` sehingga situs The Park Townhouse tidak berubah.
+- Seluruh konten template berasal dari `brochure` di konfigurasi proyek. Sumber data hanya PDF `November Golden Deals - Andara Property Klaten` (halaman 1 sampai 14): identitas, alasan membeli, Tipe 29, tiga skema harga, lima lokasi beserta jarak fasilitas, pricelist per unit, bukti sosial 19/22, ilustrasi tren harga tanah, enam langkah, dan kontak.
+- Angka yang tidak konsisten di brosur dipertahankan apa adanya: badge Gayamprit `Tersisa 3 Unit (19 Sold)` dengan dua unit berstatus Tersedia, harga B.02 Tempo 6 Bln `Rp 136.000.000`, serta tabel B.03 `Rp 185.500.000` dibanding contoh rumus `188,5 JT`. Tidak ada rekonsiliasi atau data karangan.
+- Unit berstatus SOLD ditampilkan redup dan tanpa tautan tanya. Setiap tautan tanya membuka `wa.me/62882007392379` dengan pesan awal yang menyebut kode unit dan lokasi.
+- Template memakai header desktop, bottom bar tetap khusus mobile dengan lima tujuan, target sentuh minimal 44 px, reservasi tinggi bottom bar, serta `reveal` yang menghormati `prefers-reduced-motion`.
+- Mode pratinjau admin memakai `/brochure.html?preview=1&slug=...`; draft dibaca dari localStorage `tpt:preview:<slug>`.
+- Gambar diambil dari aset PDF (`assets/andara/rumah-deret.jpg`, `rumah-tipe-29.jpg`, `rumah-b04.jpg`, `logo-andara.png`).
+
 ## 9. Rencana Migrasi dan Kompatibilitas Mundur
 
 1. Database lama tanpa tabel proyek: `openDatabase()` membuat tabel baru, menambahkan kolom `project_id` pada `lots` lewat rebuild tabel dalam transaksi, lalu menyalin data dengan `project_id = 1`.
@@ -188,6 +205,7 @@ node --check server.js
 node --check admin.js
 node --check db.js
 node --check project-runtime.js
+node --check brochure.js
 node --check lib/project-routes.js
 node --check config/project-schema.js
 node --check config/promo-engine.js
@@ -197,7 +215,10 @@ npm test
 
 Checklist manual dan otomatis:
 
-- [x] `npm test`: 11 test lulus (schema, sanitizer, promo engine, motion, DB clone/snapshot/promo/media, HTTP API publik dan admin).
+- [x] `npm test`: 12 test lulus (schema termasuk seed brosur, sanitizer, promo engine, motion, DB clone/snapshot/promo/media, HTTP API publik dan admin).
+- [x] Template brosur: 4 alasan, 3 kartu harga, 5 lokasi, 5 tabel dengan 14 baris unit, 1 siteplan mini, 5 kartu lokasi, 6 langkah, 6 FAQ, 17 tautan WhatsApp; harga hero `Rp166 Juta`.
+- [x] Playwright template brosur pada 360/375/390/414 px: bottom bar tampil, target sentuh minimal 44 px, overflow 0, tanpa error aplikasi; 1366 px tanpa bottom bar, overflow 0.
+- [x] Pratinjau admin proyek brosur memuat `/brochure.html?preview=1&slug=andara-property-klaten` di iframe dengan data draft.
 - [x] `GET /api/project` dan `GET /api/project.js` mengembalikan proyek published; proyek draft menghasilkan 404 publik.
 - [x] Admin tanpa sesi mendapat 401; origin asing ditolak 403; validasi negatif mengembalikan 400 dengan field error.
 - [x] Clone membuat draft baru dan tidak tampil publik sampai publish.
