@@ -461,3 +461,10 @@
 - Changes: Menambah `phone` dan `facebook` pada skema kontak brosur di `config/project-schema.js`; melengkapi kontak (`0882-0073-92379`, Facebook `Andara Property`), akses `Stadion Trikoyo` (4 menit) di Tegalyoso, dan harga acuan Tipe 30 + Tanah 70+ m² di `config/projects/andara-property-klaten.json`; merender `brand.logo`, telepon, dan Facebook di `brochure.js`; menambah favicon dan versi aset baru di `brochure.html`; menyinkronkan SQLite lokal.
 - Verification: `node --check` lulus untuk `brochure.js`, `config/project-schema.js`, `db.js`, `server.js`, `admin.js`; `npm test` 12/12 lulus; Playwright Chrome headless pada 360/375/390/414/1366 px `docOverflow: 0`, `logoOk: true`, bottom bar 63 px di mobile, FAQ toggle aktif, `errors: []`, `notFound: []`.
 - Status: done
+
+### [2026-12-30] Progress #498: Audit penuh brosur Desember Golden Deals dan sinkronisasi DB
+
+- Context: Memastikan 100% data website hanya berasal dari brosur PDF (menghapus FAQ yang tidak ada di brosur), menyamakan copy hero lokasi, dan memperbaiki spasi `splitHeadline`.
+- Changes: `config/projects/andara-property-klaten.json` menyelaraskan teks `Puri Alam Gayamprit` ("Dua lokasi emas dalam kota Klaten") dan mengosongkan `faq`; `brochure.js` menambah spasi di `splitHeadline`; `brochure.html` memperbarui versi `brochure.js`; SQLite lokal disinkronkan.
+- Verification: `node --check brochure.js`, `npm test` 12/12 lulus; Chrome DevTools di `http://localhost:3499/` (mobile 502px dan desktop 1368px) zero console errors, `faqHidden: true`, `docOverflow <= 0`, bottom bar 64px dengan target sentuh 63px.
+- Status: done

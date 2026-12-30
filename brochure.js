@@ -109,7 +109,7 @@
     const cut = words.length > 4 ? words.length - 3 : words.length - 1;
     const lead = words.slice(0, cut).join(' ');
     const tail = words.slice(cut).join(' ');
-    return `${lead ? `<span>${esc(lead)}</span>` : ''}<span class="hero-title-gold">${esc(tail)}</span>`;
+    return `${lead ? `<span>${esc(lead)}</span> ` : ''}<span class="hero-title-gold">${esc(tail)}</span>`;
   }
 
   function sectionHead(kicker, title, subtitle, titleId) {

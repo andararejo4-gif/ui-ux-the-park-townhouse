@@ -98,7 +98,7 @@
       },
       {
         "name": "Puri Alam Gayamprit",
-        "text": "Bagian dari dua lokasi emas dalam kota Klaten"
+        "text": "Dua lokasi emas dalam kota Klaten"
       }
     ],
     "heroBadges": [
@@ -239,7 +239,7 @@
         "area": "Klaten Selatan",
         "name": "Puri Alam Gayamprit",
         "address": "Jl. Bromo, Karanglo, Klaten Selatan",
-        "description": "Bagian dari dua lokasi emas dalam kota Klaten.",
+        "description": "Dua lokasi emas dalam kota Klaten.",
         "availableBadge": "Tersisa 3 Unit (19 Sold)",
         "landSummary": "LT 69 - 84 M²",
         "pricingMode": "schemes",
@@ -437,38 +437,7 @@
     "canonical": "",
     "trackingPixel": ""
   },
-  "faq": [
-    {
-      "category": "promo",
-      "question": "Apa itu Desember Golden Deals?",
-      "answer": "<p>Penawaran spesial dari Andara Property Klaten dengan harga mulai <strong>Rp166 juta</strong> untuk hunian di dalam kota Klaten. Berlaku <strong>1 - 31 Desember 2026</strong>.</p>"
-    },
-    {
-      "category": "harga",
-      "question": "Apa saja skema pembayaran yang tersedia?",
-      "answer": "<p>Cash Keras mulai <strong>Rp166 juta</strong>, Tempo 6 Bulan mulai <strong>Rp177 juta</strong>, dan Tempo 12 Bulan mulai <strong>Rp188 juta</strong>. Tanpa bunga dan tanpa BI Checking.</p>"
-    },
-    {
-      "category": "harga",
-      "question": "Bagaimana cara menghitung harga unit?",
-      "answer": "<p>Harga acuan adalah tanah 60 m² + Tipe 29 sebesar Rp166 juta. Kelebihan tanah dihitung <strong>+1,5 jt/m²</strong>. Contoh: A.01 dengan LT 62 (lebih 2) menjadi 166 + 3 = 169 JT.</p>"
-    },
-    {
-      "category": "lokasi",
-      "question": "Di mana saja lokasi unit tersedia?",
-      "answer": "<p>Green Gumulan (Klaten Tengah), Puri Alam Gayamprit (Klaten Selatan), Griya Andara Tegalyoso, Griya Andara Jomboran (Klaten Tengah), dan Griya Andara Prambanan.</p>"
-    },
-    {
-      "category": "promo",
-      "question": "Berapa sisa unit yang tersedia?",
-      "answer": "<p>Brochure mencatat sisa <strong>10 unit</strong>: 7 Green Gumulan + 3 Puri Alam Gayamprit.</p>"
-    },
-    {
-      "category": "kontak",
-      "question": "Bagaimana cara menghubungi marketing?",
-      "answer": "<p>Hubungi WA Mr Andara di <strong>0882-0073-92379</strong> atau kunjungi Marketing Gallery Jl. Dr. Soeradji Tirtonegoro No. 99, Bendogantungan, Sumberejo, Klaten.</p>"
-    }
-  ],
+  "faq": [],
   "legal": [],
   "testimonials": []
 }
