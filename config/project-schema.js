@@ -92,7 +92,7 @@ const DEFAULT_PROJECT = {
     locations: [],
     whyNow: { kicker: '', title: '', subtitle: '', socialLabel: '', socialValue: '', socialText: '', investmentTitle: '', investmentPoints: [], investmentNote: '', trendTitle: '', trendValues: [], urgencyTitle: '', urgencyText: '', urgencyNote: '' },
     steps: { kicker: '', title: '', subtitle: '', items: [] },
-    contact: { ctaTitle: '', ctaText: '', whatsappLabel: '', gallery: '', instagram: '', linktree: '', footerNote: '' }
+    contact: { ctaTitle: '', ctaText: '', whatsappLabel: '', phone: '', gallery: '', instagram: '', facebook: '', linktree: '', footerNote: '' }
   },
   loveLetter: {
     title: 'Masih ada yang ingin Anda tanyakan?',
@@ -509,8 +509,10 @@ function sanitizeBrochure(raw, errors) {
     ctaTitle: str(contactIn.ctaTitle, 200),
     ctaText: str(contactIn.ctaText, 1000),
     whatsappLabel: str(contactIn.whatsappLabel, 120),
+    phone: str(contactIn.phone, 80),
     gallery: str(contactIn.gallery, 300),
     instagram: str(contactIn.instagram, 80),
+    facebook: str(contactIn.facebook, 120),
     linktree: str(contactIn.linktree, 160),
     footerNote: str(contactIn.footerNote, 200)
   };

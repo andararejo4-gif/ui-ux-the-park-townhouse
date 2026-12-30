@@ -454,3 +454,10 @@
 - Changes: Menambah template `brochure` di `config/project-schema.js` (validasi dan sanitasi data brosur), seed `config/projects/andara-property-klaten.json`, serta `brochure.html`, `brochure.css`, `brochure.js` dengan seluruh section brosur dan bottom bar mobile. `db.js` kini men-seed semua JSON di `config/projects`; `server.js` memilih template dari slug default atau `?slug=`; `admin.js` memakai URL pratinjau sesuai template. Aset PDF disalin ke `assets/andara/`. Test dan dokumen arsitektur diperbarui.
 - Verification: `node --check` lulus untuk brochure.js, config/project-schema.js, db.js, server.js, admin.js; `npm test` 12/12 lulus; Playwright Chrome headless 360/375/390/414 px bottom bar tampil, target sentuh minimal 44 px, overflow 0, error aplikasi 0; 1366 px overflow 0; pratinjau admin iframe brosur tampil.
 - Status: done
+
+### [2026-12-30] Progress #497: Sinkronisasi detail brosur PDF Desember Golden Deals
+
+- Context: Memastikan data dan tampilan `brochure` sesuai 100% dengan PDF brosur `November Golden Deals — Andara Property Klaten Master Draft` (isi Desember Golden Deals).
+- Changes: Menambah `phone` dan `facebook` pada skema kontak brosur di `config/project-schema.js`; melengkapi kontak (`0882-0073-92379`, Facebook `Andara Property`), akses `Stadion Trikoyo` (4 menit) di Tegalyoso, dan harga acuan Tipe 30 + Tanah 70+ m² di `config/projects/andara-property-klaten.json`; merender `brand.logo`, telepon, dan Facebook di `brochure.js`; menambah favicon dan versi aset baru di `brochure.html`; menyinkronkan SQLite lokal.
+- Verification: `node --check` lulus untuk `brochure.js`, `config/project-schema.js`, `db.js`, `server.js`, `admin.js`; `npm test` 12/12 lulus; Playwright Chrome headless pada 360/375/390/414/1366 px `docOverflow: 0`, `logoOk: true`, bottom bar 63 px di mobile, FAQ toggle aktif, `errors: []`, `notFound: []`.
+- Status: done

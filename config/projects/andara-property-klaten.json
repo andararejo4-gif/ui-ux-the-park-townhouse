@@ -188,6 +188,7 @@
       "periodLabel": "1 - 31 Desember 2026",
       "examples": [
         "Harga acuan Tanah 60 m² + Tipe 29: Cash Keras Rp166 JT; Tempo 6 Bln Rp177 JT; Tempo 12 Bln Rp188 JT",
+        "Harga acuan Tanah 70+ m² + Tipe 30: Harga Tanah Rp170 JT; Harga Rumah Rp275 JT",
         "A.01: LT 62 (lebih 2) -> 166 + 3 = 169 JT",
         "B.03: LT 75 (lebih 15) -> 166 + 22,5 = 188,5 JT",
         "B.4: LT 84 (lebih 24) -> 166 + 36 = 202 JT",
@@ -277,7 +278,8 @@
           { "name": "RSUP Dr. Soeradji Tirtonegoro", "minutes": 3 },
           { "name": "SMA 1 Klaten", "minutes": 4 },
           { "name": "Town Square", "minutes": 5 },
-          { "name": "Stasiun Klaten", "minutes": 5 }
+          { "name": "Stasiun Klaten", "minutes": 5 },
+          { "name": "Stadion Trikoyo", "minutes": 4 }
         ],
         "grid": { "left": [], "right": [] },
         "units": [
@@ -378,8 +380,10 @@
       "ctaTitle": "Kesempatan emas ini hanya sekali.",
       "ctaText": "Rumah adalah bagian dari Anda. Aroma masakan di dapur sendiri, furnitur yang tertata rapi, dan lingkungan yang asri. Dan nama di sertifikat, NAMA ANDA.",
       "whatsappLabel": "0882-0073-92379 (Mr Andara)",
+      "phone": "0882-0073-92379",
       "gallery": "Marketing Gallery Jl. Dr. Soeradji Tirtonegoro No. 99, Bendogantungan, Sumberejo, Klaten.",
       "instagram": "@andaraproperty",
+      "facebook": "Andara Property",
       "linktree": "linktr.ee/andaraproperty",
       "footerNote": "Desember Golden Deals - Andara Property Klaten"
     }

@@ -133,8 +133,12 @@
 
     const brandName = document.getElementById('brandName');
     const brandTagline = document.getElementById('brandTagline');
+    const brandMark = document.querySelector('.brand-mark');
     if (brandName) brandName.textContent = brand.name || '';
     if (brandTagline) brandTagline.textContent = brand.tagline || brochure.kicker || '';
+    if (brandMark && brand.logo) {
+      brandMark.innerHTML = `<img src="${esc(brand.logo)}" alt="" width="30" height="30" style="width:100%;height:100%;object-fit:contain" />`;
+    }
 
     const headerWa = document.getElementById('headerWa');
     if (headerWa) headerWa.setAttribute('href', waLink(project));
@@ -160,7 +164,6 @@
 
     const heroImage = b.heroImage || '';
     const waHref = waLink(project);
-    const scrollTo = waNumber(project) ? 'https://wa.me/' + waNumber(project) : '#kontak';
 
     section.innerHTML = `
       <div class="wrap hero-grid">
@@ -533,7 +536,10 @@
     if (!section) return;
     const c = (project.brochure && project.brochure.contact) || {};
     const waHref = waLink(project);
+    const phoneDigits = String(c.phone || '').replace(/\D/g, '');
+    const phoneHref = phoneDigits ? `tel:${phoneDigits}` : '';
     const instagram = c.instagram || '';
+    const facebook = c.facebook || '';
     const linktree = c.linktree || '';
     const instagramUrl = instagram ? 'https://instagram.com/' + instagram.replace(/^@/, '') : '';
     const linktreeUrl = linktree ? 'https://' + linktree.replace(/^https?:\/\//, '') : '';
@@ -553,8 +559,10 @@
           <h3>Marketing Gallery</h3>
           <ul class="contact-list">
             ${c.whatsappLabel ? `<li><span>WhatsApp</span><a href="${esc(waHref)}"${externalAttrs(waHref)}>${esc(c.whatsappLabel)}</a></li>` : ''}
+            ${c.phone ? `<li><span>Telepon</span><a href="${esc(phoneHref)}">${esc(c.phone)}</a></li>` : ''}
             ${c.gallery ? `<li><span>Alamat</span><strong>${esc(c.gallery)}</strong></li>` : ''}
             ${instagram ? `<li><span>Instagram</span><a href="${esc(instagramUrl)}"${externalAttrs(instagramUrl)}>${esc(instagram)}</a></li>` : ''}
+            ${facebook ? `<li><span>Facebook</span><strong>${esc(facebook)}</strong></li>` : ''}
             ${linktree ? `<li><span>Linktree</span><a href="${esc(linktreeUrl)}"${externalAttrs(linktreeUrl)}>${esc(linktree)}</a></li>` : ''}
           </ul>
         </div>
